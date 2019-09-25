@@ -20,6 +20,34 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
             <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <Style x:Key="ListBoxItemStyle_BuyChip" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                <Setter Property="Width" Value="Auto" />
+                <Setter Property="Height" Value="Auto" />
+                <Setter Property="Foreground" Value="Black" />
+                <Setter Property="FontSize" Value="15" />
+                <Style.Triggers>
+                    <MultiTrigger>
+                        <MultiTrigger.Conditions>
+                            <Condition Property="IsEnabled" Value="False" />
+                            <Condition Property="IsSelected" Value="True" />
+                        </MultiTrigger.Conditions>
+                        <MultiTrigger.Setters>
+                            <Setter Property="Foreground" Value="{StaticResource DisabledBrush}" />
+                            <Setter Property="Background" Value="{StaticResource InformationActionBrush}" />
+                            <Setter Property="Foreground" Value="Black" />
+                        </MultiTrigger.Setters>
+                    </MultiTrigger>
+                    <MultiTrigger>
+                        <MultiTrigger.Conditions>
+                            <Condition Property="IsSelected" Value="False" />
+                        </MultiTrigger.Conditions>
+                        <MultiTrigger.Setters>
+                            <Setter Property="Background" Value="White" />
+                            <Setter Property="Foreground" Value="Black" />
+                        </MultiTrigger.Setters>
+                    </MultiTrigger>
+                </Style.Triggers>
+            </Style>
         </DockPanel.Resources>
        
 
@@ -85,40 +113,19 @@
         <DockPanel Margin="60,15,0,0" >
             <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip2">
                 <TextBlock Text="{x:Static lang:Lang.txtBuyChipDailyDetails}" Style="{StaticResource LabelStyle}" TextAlignment="Left" />
-                <Border  Padding="1" BorderBrush="Black"  Width="180" Height="120" >
+                <Border  Padding="1" BorderBrush="Black" BorderThickness="1" Width="180" Height="120" >
                     <AdornerDecorator>
-                        <b:ListBoxEx  x:Name="lvBuyChip2"  ItemsSource="{Binding CounterBalDtlResultList}" >
+                        <b:ListBoxEx  x:Name="lvBuyChip2"  ItemsSource="{Binding CounterBalDtlResultList}" ItemContainerStyle="{StaticResource ListBoxItemStyle_BuyChip}" >
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
                                     <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBuyChip2}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
-                            <b:ListBoxEx.Style>
-                                <Style TargetType="{x:Type b:ListBoxEx}">
-                                    <Setter Property="Foreground" Value="Black" />
-                                    <Setter Property="FontSize" Value="16" />
-                                    <Setter Property="ItemContainerStyle">
-                                        <Setter.Value>
-                                            <Style BasedOn="{StaticResource SelectorsItemsBaseStyle}" TargetType="{x:Type ListBoxItem}">
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsEnabled" Value="False">
-                                                        <Setter Property="Foreground" Value="{StaticResource DisabledBrush}" />
-                                                    </Trigger>
-                                                    <Trigger Property="IsSelected" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource InformationActionBrush}" />
-                                                        <Setter Property="Foreground" Value="Black" />
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                            </b:ListBoxEx.Style>
                             <b:ListBoxEx.ItemTemplate>
                                 <DataTemplate>
-                                    <StackPanel Margin="3,0" Orientation="Horizontal">
-                                        <TextBlock VerticalAlignment="Center" Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
-                                        <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <StackPanel  Orientation="Horizontal">
+                                        <TextBlock VerticalAlignment="Center"  Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                        <TextBlock Margin="3,0,0,0" VerticalAlignment="Center" Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </b:ListBoxEx.ItemTemplate>
@@ -138,40 +145,19 @@
         <DockPanel Margin="25,15,0,0">
             <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip4">
                 <TextBlock Text="{x:Static lang:Lang.txtAccBuyChipDailyDetails}" Style="{StaticResource LabelStyle}"  TextAlignment="Left" />
-            <Border  Padding="1" BorderBrush="Black"  Width="180" Height="120">
+                <Border  Padding="1" BorderBrush="Black" BorderThickness="1" Width="180" Height="120">
                 <AdornerDecorator>
-                        <b:ListBoxEx  x:Name="lvBuyChip3"  ItemsSource="{Binding CounterBalDtlResultList}" >
+                        <b:ListBoxEx  x:Name="lvBuyChip3"  ItemsSource="{Binding CounterBalDtlResultList}" ItemContainerStyle="{StaticResource ListBoxItemStyle_BuyChip}" >
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
                                     <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBuyChip3}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
-                            <b:ListBoxEx.Style>
-                                <Style TargetType="{x:Type b:ListBoxEx}">
-                                    <Setter Property="Foreground" Value="Black" />
-                                    <Setter Property="FontSize" Value="16" />
-                                    <Setter Property="ItemContainerStyle">
-                                        <Setter.Value>
-                                            <Style BasedOn="{StaticResource SelectorsItemsBaseStyle}" TargetType="{x:Type ListBoxItem}">
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsEnabled" Value="False">
-                                                        <Setter Property="Foreground" Value="{StaticResource DisabledBrush}" />
-                                                    </Trigger>
-                                                    <Trigger Property="IsSelected" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource InformationActionBrush}" />
-                                                        <Setter Property="Foreground" Value="Black" />
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                            </b:ListBoxEx.Style>
                             <b:ListBoxEx.ItemTemplate>
                                 <DataTemplate>
-                                    <StackPanel Margin="3,0" Orientation="Horizontal">
-                                        <TextBlock VerticalAlignment="Center" Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
-                                        <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <StackPanel  Orientation="Horizontal" HorizontalAlignment="Left">
+                                        <TextBlock VerticalAlignment="Center"  Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                        <TextBlock Margin="3,0,0,0" VerticalAlignment="Center" Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </b:ListBoxEx.ItemTemplate>
