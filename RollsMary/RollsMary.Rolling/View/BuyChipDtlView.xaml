@@ -19,6 +19,8 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl3" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl4" />
             <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <Style x:Key="HeaderStyle" TargetType="{x:Type GridViewColumnHeader}">
                 <Setter Property="Visibility" Value="Collapsed"/>
@@ -91,10 +93,10 @@
             
             <Border  Padding="1" BorderBrush="Black" BorderThickness="1" Width="180" Height="120" >
                 <AdornerDecorator>
-                    <!--<b:ListViewEx x:Name="lvBuyChip2"  ItemsSource="{Binding CounterBalDtlResultList}" 
+                        <b:ListViewEx x:Name="lvBuyChip2"  ItemsSource="{Binding CounterBalDtlResultList}" 
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                               VerticalAlignment="Stretch"
-                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl3}" 
                               HorizontalAlignment="Left" 
                               Width="175">
                             <i:Interaction.Triggers>
@@ -102,26 +104,35 @@
                                     <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBuyChip2}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
+                            <b:ListViewEx.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding wShowType}" Value="Y">
+                                            <Setter  Property="Foreground" Value="Black" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </b:ListViewEx.ItemContainerStyle>
                             <b:ListViewEx.View>
                                 <GridView AllowsColumnReorder="False" ColumnHeaderContainerStyle="{StaticResource HeaderStyle}">
                                     <GridViewColumn  Header="{x:Static lang:Lang.wDate}" Width="100">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}"/>
+                                                <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" Foreground ="Black" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn  Header="{x:Static lang:Lang.global_txtAmount10k}" Width="40"> 
+                                    <GridViewColumn  Header="{x:Static lang:Lang.global_txtAmount10k}" Width="55">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                <TextBlock Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground ="Black" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                 </GridView>
                             </b:ListViewEx.View>
-                        </b:ListViewEx>-->
-                </AdornerDecorator>
+                        </b:ListViewEx>
+                    </AdornerDecorator>
                 </Border>
             </StackPanel>
         </DockPanel>
@@ -138,10 +149,10 @@
             
             <Border  Padding="1" BorderBrush="Black" BorderThickness="1" Width="180" Height="120">
                 <AdornerDecorator>
-                        <!--<b:ListViewEx x:Name="lvBuyChip3"  ItemsSource="{Binding CounterBalDtlResultList}" 
+                        <b:ListViewEx x:Name="lvBuyChip3"  ItemsSource="{Binding CounterBalDtlResultList}" 
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                               VerticalAlignment="Stretch"
-                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl4}" 
                               HorizontalAlignment="Left" 
                               Width="175">
                             <i:Interaction.Triggers>
@@ -149,25 +160,34 @@
                                     <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBuyChip3}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
+                            <b:ListViewEx.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding wShowType}" Value="Y">
+                                            <Setter  Property="Foreground" Value="Black" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </b:ListViewEx.ItemContainerStyle>
                             <b:ListViewEx.View>
                                 <GridView AllowsColumnReorder="False" ColumnHeaderContainerStyle="{StaticResource HeaderStyle}">
                                     <GridViewColumn  Header="{x:Static lang:Lang.wDate}" Width="100">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}"/>
+                                                <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" Foreground ="Black"/>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn  Header="{x:Static lang:Lang.global_txtAmount10k}" Width="40"> 
+                                    <GridViewColumn  Header="{x:Static lang:Lang.global_txtAmount10k}" Width="55"> 
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                <TextBlock Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground ="Black" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                 </GridView>
                             </b:ListViewEx.View>
-                        </b:ListViewEx>-->
+                        </b:ListViewEx>
                     </AdornerDecorator>
                 </Border>
             </StackPanel>
