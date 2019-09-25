@@ -105,48 +105,68 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         _ws.Cells["H" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
                         _ws.Cells["I" + _currRow].Value = (double)(item.wGroupMthRollingMthInt_DnLv ?? 0) / _sBase;
                         _ws.Cells["I" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
-                        _ws.Cells["J" + _currRow].Value = (double)(item.wGroupMthInt ?? 0) / _sBase;
+                        /*
+                        2019-09-25_09:32:42 OP#33830 新月息報表修改
+                          wGroupMthRollingPHPMthInt_Self NUMERIC(22,4) DEFAULT 0,
+		                wGroupMthRollingPHPMthInt_DnLv NUMERIC(22,4) DEFAULT 0,
+		                wGroupPHPMthInt NUMERIC(22,4) DEFAULT 0,
+		                wGroupPHPMthInt_DnLv NUMERIC(22,4) DEFAULT 0,
+                        */
+                        //J &  K 換爲 J本戶新月息達標轉碼數(萬) K下線新月息達標轉碼數(萬)
+
+                        _ws.Cells["J" + _currRow].Value = (double)(item.wGroupMthRollingPHPMthInt_Self ?? 0) / _sBase;
                         _ws.Cells["J" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
-                        _ws.Cells["K" + _currRow].Value = (double)(item.wGroupMthInt_DnLv ?? 0) / _sBase;
+                        _ws.Cells["K" + _currRow].Value = (double)(item.wGroupMthRollingPHPMthInt_DnLv ?? 0) / _sBase; //--M
                         _ws.Cells["K" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
 
 
-                        _ws.Cells["L" + _currRow].Value = (double)(item.wGroupShare ?? 0) / _sBase;
+                        _ws.Cells["L" + _currRow].Value = (double)(item.wGroupMthInt ?? 0) / _sBase;//J-->L
                         _ws.Cells["L" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
-                        _ws.Cells["M" + _currRow].Value = item.wGroupLstMthMultiple;
+                        _ws.Cells["M" + _currRow].Value = (double)(item.wGroupMthInt_DnLv ?? 0) / _sBase; //K--M
+                        _ws.Cells["M" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+
+                        //N &  O
+                        _ws.Cells["N" + _currRow].Value = (double)(item.wGroupPHPMthInt ?? 0) / _sBase;
+                        _ws.Cells["N" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Cells["O" + _currRow].Value = (double)(item.wGroupPHPMthInt_DnLv ?? 0) / _sBase; //--M
+                        _ws.Cells["O" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+
+                        _ws.Cells["P" + _currRow].Value = (double)(item.wGroupShare ?? 0) / _sBase;//L-->P
+                        _ws.Cells["P" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Cells["Q" + _currRow].Value = item.wGroupLstMthMultiple;
                         if (Convert.ToDouble(item.wGroupLstMthMultiple) == 0) {
-                            _ws.Cells["M" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
+                            _ws.Cells["Q" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
                         } else if (Convert.ToDouble(item.wGroupLstMthMultiple) < 6) {
-                            _ws.Cells["M" + _currRow].Style.Font.Color = Color.Red;
+                            _ws.Cells["Q" + _currRow].Style.Font.Color = Color.Red;
                         }
-                        _ws.Cells["N" + _currRow].Value = item.wGroupLstMthRanking ?? 0;
+                        _ws.Cells["R" + _currRow].Value = item.wGroupLstMthRanking ?? 0;
                         //if ((item.wManilaLstMthRanking ?? 0) > 100) {
                         //    _ws.Cells["J" + _currRow].Style.Font.Color = Color.Red;
                         //}
-                        _ws.Cells["O" + _currRow].Value = item.wGroupLstTwoMthMultiple;
+                        _ws.Cells["S" + _currRow].Value = item.wGroupLstTwoMthMultiple;
                         if (Convert.ToDouble(item.wGroupLstTwoMthMultiple) == 0) {
-                            _ws.Cells["O" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
+                            _ws.Cells["S" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
                         } else if (Convert.ToDouble(item.wGroupLstTwoMthMultiple) < 6) {
-                            _ws.Cells["O" + _currRow].Style.Font.Color = Color.Red;
+                            _ws.Cells["S" + _currRow].Style.Font.Color = Color.Red;
                         }
 
-                        _ws.Cells["P" + _currRow].Value = item.wGroupLstTwoMthRanking ?? 0;
+                        _ws.Cells["T" + _currRow].Value = item.wGroupLstTwoMthRanking ?? 0;
 
                         ////OP#15915  股東轉碼報表加入欄位 20180307
-                        _ws.Cells["Q" + _currRow].Value = item.wOrgDividendsRate;
-                        _ws.Cells["Q" + _currRow].Style.NumberFormat = "##0.00%";
+                        _ws.Cells["U" + _currRow].Value = item.wOrgDividendsRate;
+                        _ws.Cells["U" + _currRow].Style.NumberFormat = "##0.00%";
 
-                        _ws.Cells["R" + _currRow].Value = item.wDividendsRate;
-                        _ws.Cells["R" + _currRow].Style.NumberFormat = "##0.00%";
+                        _ws.Cells["V" + _currRow].Value = item.wDividendsRate;
+                        _ws.Cells["V" + _currRow].Style.NumberFormat = "##0.00%";
 
-                        _ws.Cells["S" + _currRow].Value = item.wExtraBonusRate;
-                        _ws.Cells["S" + _currRow].Style.NumberFormat = "##0.00%";
+                        _ws.Cells["W" + _currRow].Value = item.wExtraBonusRate;
+                        _ws.Cells["W" + _currRow].Style.NumberFormat = "##0.00%";
 
 
-                        _ws.Cells["T" + _currRow].Value = item.wRealDividendsRate;
-                        _ws.Cells["T" + _currRow].Style.NumberFormat = "##0.00%";
+                        _ws.Cells["X" + _currRow].Value = item.wRealDividendsRate;
+                        _ws.Cells["X" + _currRow].Style.NumberFormat = "##0.00%";
 
-                        _ws.Cells["U" + _currRow].Value = item.wGroupLstYearMthMultiple;
+                        _ws.Cells["Y" + _currRow].Value = item.wGroupLstYearMthMultiple;
                         //if ((item.wManilaLstTwoMthRanking ?? 0) > 100) {
                         //    _ws.Cells["L" + _currRow].Style.Font.Color = Color.Red;
                         //}
