@@ -32803,4 +32803,10 @@
   <data name="wIsBossCustomer" xml:space="preserve">
     <value>老闆客</value>
   </data>
+  <data name="SMS_PITTRAN_RELATED_AGENT" xml:space="preserve">
+    <value>關聯欠M戶口訊息</value>
+  </data>
+  <data name="SMS_REMITTANCETRAN" xml:space="preserve">
+    <value>匯款系統訊息</value>
+  </data>
 </root>
