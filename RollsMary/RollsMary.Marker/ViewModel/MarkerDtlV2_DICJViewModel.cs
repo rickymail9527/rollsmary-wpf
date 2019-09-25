@@ -420,7 +420,7 @@ namespace RollsMary.Marker.ViewModel {
                     Set_CommandEnable(CommandLst.SavePrintCommand, false);
                     Set_CommandEnable(CommandLst.DelCommand, false);
                     Set_CommandEnable(CommandLst.SMSCommand, false);
-                    Set_CommandEnable(CommandLst.PrintCommand, false);
+                    //Set_CommandEnable(CommandLst.PrintCommand, false);   //2019-09-24，OP#25225,FEATURE 借貸單列印功能,可跨公司
                 }
             }
         }
