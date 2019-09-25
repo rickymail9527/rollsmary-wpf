@@ -241,6 +241,13 @@ namespace RollsMary.WebAPI.TG.DataContext
 			pErrMessage = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<GetAgentPointExp_V2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAgentCardCreditAmt")]
+		public ISingleResult<SUNTrip_GetAgentCardCreditAmtResult> SUNTrip_GetAgentCardCreditAmt([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCardCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCardCodeIn);
+			return ((ISingleResult<SUNTrip_GetAgentCardCreditAmtResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNTrip_GetPointBalanceResult
@@ -7990,7 +7997,7 @@ namespace RollsMary.WebAPI.TG.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -8660,6 +8667,32 @@ namespace RollsMary.WebAPI.TG.DataContext
 				if ((this._wAmount_NonShare != value))
 				{
 					this._wAmount_NonShare = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNTrip_GetAgentCardCreditAmtResult
+	{
+		
+		private System.Nullable<decimal> _wCreditAmt;
+		
+		public SUNTrip_GetAgentCardCreditAmtResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCreditAmt
+		{
+			get
+			{
+				return this._wCreditAmt;
+			}
+			set
+			{
+				if ((this._wCreditAmt != value))
+				{
+					this._wCreditAmt = value;
 				}
 			}
 		}
