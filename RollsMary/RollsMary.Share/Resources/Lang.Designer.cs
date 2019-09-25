@@ -67533,7 +67533,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 身份重計報表.
+        ///   Looks up a localized string similar to 戶口身份判定報表.
         /// </summary>
         public static string typeCALAGENTTYPERPT_Core {
             get {
@@ -67542,7 +67542,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 身份重計報表.
+        ///   Looks up a localized string similar to 戶口身份判定報表.
         /// </summary>
         public static string typeCALAGENTTYPERPT_Report {
             get {

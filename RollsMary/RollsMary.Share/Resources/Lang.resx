@@ -12929,10 +12929,10 @@
     <value>櫃數表</value>
   </data>
   <data name="typeCALAGENTTYPERPT_Core" xml:space="preserve">
-    <value>身份重計報表</value>
+    <value>戶口身份判定報表</value>
   </data>
   <data name="typeCALAGENTTYPERPT_Report" xml:space="preserve">
-    <value>身份重計報表</value>
+    <value>戶口身份判定報表</value>
   </data>
   <data name="typeCAPITALDEPOSIT_Core" xml:space="preserve">
     <value>資金存入</value>
@@ -32353,7 +32353,7 @@
   </data>
   <data name="txtUpdateAccountType" xml:space="preserve">
     <value>計算會籍</value>
-  </data>  
+  </data>
   <data name="action_RESETDEPTSTATUS_type" xml:space="preserve">
     <value>重置部門狀態</value>
   </data>
