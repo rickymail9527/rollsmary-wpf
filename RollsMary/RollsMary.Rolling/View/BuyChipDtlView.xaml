@@ -19,12 +19,7 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
-            <uc:UcBusyCtrl x:Key="BusyCtrl3" />
-            <uc:UcBusyCtrl x:Key="BusyCtrl4" />
             <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
-            <Style x:Key="HeaderStyle" TargetType="{x:Type GridViewColumnHeader}">
-                <Setter Property="Visibility" Value="Collapsed"/>
-            </Style>
         </DockPanel.Resources>
        
 
@@ -90,48 +85,45 @@
         <DockPanel Margin="60,15,0,0" >
             <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip2">
                 <TextBlock Text="{x:Static lang:Lang.txtBuyChipDailyDetails}" Style="{StaticResource LabelStyle}" TextAlignment="Left" />
-            
-            <Border  Padding="1" BorderBrush="Black" BorderThickness="1" Width="180" Height="120" >
-                <AdornerDecorator>
-                        <b:ListViewEx x:Name="lvBuyChip2"  ItemsSource="{Binding CounterBalDtlResultList}" 
-                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                              VerticalAlignment="Stretch"
-                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl3}" 
-                              HorizontalAlignment="Left" 
-                              Width="175">
+                <Border  Padding="1" BorderBrush="Black"  Width="180" Height="120" >
+                    <AdornerDecorator>
+                        <b:ListBoxEx  x:Name="lvBuyChip2"  ItemsSource="{Binding CounterBalDtlResultList}" >
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
                                     <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBuyChip2}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
-                            <b:ListViewEx.ItemContainerStyle>
-                                <Style TargetType="ListViewItem">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding wShowType}" Value="Y">
-                                            <Setter  Property="Foreground" Value="Black" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
+                            <b:ListBoxEx.Style>
+                                <Style TargetType="{x:Type b:ListBoxEx}">
+                                    <Setter Property="Foreground" Value="Black" />
+                                    <Setter Property="FontSize" Value="16" />
+                                    <Setter Property="ItemContainerStyle">
+                                        <Setter.Value>
+                                            <Style BasedOn="{StaticResource SelectorsItemsBaseStyle}" TargetType="{x:Type ListBoxItem}">
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter Property="Foreground" Value="{StaticResource DisabledBrush}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter Property="Background" Value="{StaticResource InformationActionBrush}" />
+                                                        <Setter Property="Foreground" Value="Black" />
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Setter.Value>
+                                    </Setter>
                                 </Style>
-                            </b:ListViewEx.ItemContainerStyle>
-                            <b:ListViewEx.View>
-                                <GridView AllowsColumnReorder="False" ColumnHeaderContainerStyle="{StaticResource HeaderStyle}">
-                                    <GridViewColumn  Header="{x:Static lang:Lang.wDate}" Width="100">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" Foreground ="Black" />
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                    <GridViewColumn  Header="{x:Static lang:Lang.global_txtAmount10k}" Width="55">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground ="Black" />
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                </GridView>
-                            </b:ListViewEx.View>
-                        </b:ListViewEx>
+                            </b:ListBoxEx.Style>
+                            <b:ListBoxEx.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="3,0" Orientation="Horizontal">
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                        <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </b:ListBoxEx.ItemTemplate>
+
+                        </b:ListBoxEx>
                     </AdornerDecorator>
                 </Border>
             </StackPanel>
@@ -146,48 +138,45 @@
         <DockPanel Margin="25,15,0,0">
             <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip4">
                 <TextBlock Text="{x:Static lang:Lang.txtAccBuyChipDailyDetails}" Style="{StaticResource LabelStyle}"  TextAlignment="Left" />
-            
-            <Border  Padding="1" BorderBrush="Black" BorderThickness="1" Width="180" Height="120">
+            <Border  Padding="1" BorderBrush="Black"  Width="180" Height="120">
                 <AdornerDecorator>
-                        <b:ListViewEx x:Name="lvBuyChip3"  ItemsSource="{Binding CounterBalDtlResultList}" 
-                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                              VerticalAlignment="Stretch"
-                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl4}" 
-                              HorizontalAlignment="Left" 
-                              Width="175">
+                        <b:ListBoxEx  x:Name="lvBuyChip3"  ItemsSource="{Binding CounterBalDtlResultList}" >
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
                                     <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBuyChip3}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
-                            <b:ListViewEx.ItemContainerStyle>
-                                <Style TargetType="ListViewItem">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding wShowType}" Value="Y">
-                                            <Setter  Property="Foreground" Value="Black" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
+                            <b:ListBoxEx.Style>
+                                <Style TargetType="{x:Type b:ListBoxEx}">
+                                    <Setter Property="Foreground" Value="Black" />
+                                    <Setter Property="FontSize" Value="16" />
+                                    <Setter Property="ItemContainerStyle">
+                                        <Setter.Value>
+                                            <Style BasedOn="{StaticResource SelectorsItemsBaseStyle}" TargetType="{x:Type ListBoxItem}">
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter Property="Foreground" Value="{StaticResource DisabledBrush}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter Property="Background" Value="{StaticResource InformationActionBrush}" />
+                                                        <Setter Property="Foreground" Value="Black" />
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Setter.Value>
+                                    </Setter>
                                 </Style>
-                            </b:ListViewEx.ItemContainerStyle>
-                            <b:ListViewEx.View>
-                                <GridView AllowsColumnReorder="False" ColumnHeaderContainerStyle="{StaticResource HeaderStyle}">
-                                    <GridViewColumn  Header="{x:Static lang:Lang.wDate}" Width="100">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" Foreground ="Black"/>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                    <GridViewColumn  Header="{x:Static lang:Lang.global_txtAmount10k}" Width="55"> 
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground ="Black" />
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                </GridView>
-                            </b:ListViewEx.View>
-                        </b:ListViewEx>
+                            </b:ListBoxEx.Style>
+                            <b:ListBoxEx.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="3,0" Orientation="Horizontal">
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                        <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </b:ListBoxEx.ItemTemplate>
+
+                        </b:ListBoxEx>
                     </AdornerDecorator>
                 </Border>
             </StackPanel>
