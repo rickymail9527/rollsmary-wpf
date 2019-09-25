@@ -88,7 +88,7 @@
         <DockPanel Margin="60,15,0,0" >
             <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip2">
                 <TextBlock Text="{x:Static lang:Lang.txtBuyChipDailyDetails}" Style="{StaticResource LabelStyle}" TextAlignment="Left" />
-            </StackPanel>
+            
             <Border  Padding="1" BorderBrush="Black" BorderThickness="1" Width="180" Height="120" >
                 <AdornerDecorator>
                     <!--<b:ListViewEx x:Name="lvBuyChip2"  ItemsSource="{Binding CounterBalDtlResultList}" 
@@ -123,7 +123,7 @@
                         </b:ListViewEx>-->
                 </AdornerDecorator>
                 </Border>
-          
+            </StackPanel>
         </DockPanel>
         <DockPanel Margin="15,15,0,0">
             <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip3" HorizontalAlignment="Left">
@@ -135,7 +135,7 @@
         <DockPanel Margin="25,15,0,0">
             <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip4">
                 <TextBlock Text="{x:Static lang:Lang.txtAccBuyChipDailyDetails}" Style="{StaticResource LabelStyle}"  TextAlignment="Left" />
-            </StackPanel>
+            
             <Border  Padding="1" BorderBrush="Black" BorderThickness="1" Width="180" Height="120">
                 <AdornerDecorator>
                         <!--<b:ListViewEx x:Name="lvBuyChip3"  ItemsSource="{Binding CounterBalDtlResultList}" 
@@ -170,8 +170,8 @@
                         </b:ListViewEx>-->
                     </AdornerDecorator>
                 </Border>
+            </StackPanel>
 
-           
         </DockPanel>
 
         <DockPanel Margin="10,15,0,0">
