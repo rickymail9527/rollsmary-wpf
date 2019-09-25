@@ -30657,22 +30657,22 @@
     <value>轉場的入場/離場</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_S" xml:space="preserve">
-    <value>沒有在其他機關入股或有批額及有轉碼</value>
+    <value>在其他機關沒有入股, 批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_A" xml:space="preserve">
-    <value>有在其他機關有批額及有轉碼</value>
+    <value>在其他機關有批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_B" xml:space="preserve">
-    <value>有在其他機關入股</value>
+    <value>在其他機關有入股, 批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_C" xml:space="preserve">
     <value>在其他機關業績高於本公司</value>
   </data>
   <data name="txtLoyaltyRating_AGENT_A" xml:space="preserve">
-    <value>沒有在其他機關入股或有批額及有轉碼</value>
+    <value>在其他機關沒有入股, 批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_AGENT_B" xml:space="preserve">
-    <value>有在其他機關有批額及有轉碼</value>
+    <value>在其他機關有批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_AGENT_C" xml:space="preserve">
     <value>在其他機關業績高於本公司</value>
@@ -32486,7 +32486,7 @@
   </data>
  <data name="txtUpdateAccountType" xml:space="preserve">
     <value>計算會籍</value>
-  </data>  
+  </data>
   <data name="action_RESETDEPTSTATUS_type" xml:space="preserve">
     <value>重置部門狀態</value>
   </data>
@@ -32799,5 +32799,21 @@
   </data>
   <data name="txtCurrentMtBuyChip" xml:space="preserve">
     <value>全月買碼數</value>
+  </data>
+
+  <data name="txtAGENTSMSMESSAGEWITHTEL_Core" xml:space="preserve">
+    <value>訊息及電話設定</value>
+  </data>
+  <data name="typeINACTIVEAGENTWHITELISTDTL_Core" xml:space="preserve">
+    <value>不活躍白名單戶口記錄</value>
+  </data>
+  <data name="typeINACTIVEAGENTWHITELISTLST_Core" xml:space="preserve">
+    <value>不活躍白名單戶口管理</value>
+  </data>
+  <data name="typeAGENTSMSMESSAGEWITHTEL_Core" xml:space="preserve">
+    <value>訊息及電話設定</value>
+  </data>
+  <data name="wIsBossCustomer" xml:space="preserve">
+    <value>老闆客</value>
   </data>
 </root>
