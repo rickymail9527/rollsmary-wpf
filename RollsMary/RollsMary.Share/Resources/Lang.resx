@@ -32788,4 +32788,16 @@
   <data name="txtToCageRemark" xml:space="preserve">
     <value>給帳房備註</value>
   </data>
+  <data name="txtAccBuyChipDailyDetails" xml:space="preserve">
+    <value>大帳買碼日細明表</value>
+  </data>
+  <data name="txtBuyChipDailyDetails" xml:space="preserve">
+    <value>買碼日細明表</value>
+  </data>
+  <data name="txtCurrentMtAccBuyChip" xml:space="preserve">
+    <value>全月大帳買碼數</value>
+  </data>
+  <data name="txtCurrentMtBuyChip" xml:space="preserve">
+    <value>全月買碼數</value>
+  </data>
 </root>

@@ -17836,6 +17836,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 大帳買碼日細明表.
+        /// </summary>
+        public static string txtAccBuyChipDailyDetails {
+            get {
+                return ResourceManager.GetString("txtAccBuyChipDailyDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 只接受為數字.
         /// </summary>
         public static string txtAccecptNumericOnly {
@@ -23491,6 +23500,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 買碼日細明表.
+        /// </summary>
+        public static string txtBuyChipDailyDetails {
+            get {
+                return ResourceManager.GetString("txtBuyChipDailyDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賣永利積分佣金.
         /// </summary>
         public static string txtBuyWynnPointComm {
@@ -28791,6 +28809,24 @@ namespace RollsMary.Share.Resources {
         public static string txtCurrentMonthNewMarkerAgentCnt {
             get {
                 return ResourceManager.GetString("txtCurrentMonthNewMarkerAgentCnt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 全月大帳買碼數.
+        /// </summary>
+        public static string txtCurrentMtAccBuyChip {
+            get {
+                return ResourceManager.GetString("txtCurrentMtAccBuyChip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 全月買碼數.
+        /// </summary>
+        public static string txtCurrentMtBuyChip {
+            get {
+                return ResourceManager.GetString("txtCurrentMtBuyChip", resourceCulture);
             }
         }
         
