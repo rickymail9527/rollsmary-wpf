@@ -685,6 +685,7 @@
     <Compile Include="Extend\Report\GetRptAccountingSummaryDailyAmt.cs" />
     <Compile Include="Extend\Report\GetRptAccountingSummaryMonthAmt.cs" />
     <Compile Include="Extend\Report\GetRptAccountingSummaryResult.cs" />
+    <Compile Include="Extend\Report\GetRptChipTranDtl_WithoutLineGrpResult.cs" />
     <Compile Include="Extend\Report\GetRptCustWinLossResult.cs" />
     <Compile Include="Extend\Report\GetRptMDAgentFollowMovementDtlResult.cs" />
     <Compile Include="Extend\Report\GetRptMthEndExpenseResult.cs" />
