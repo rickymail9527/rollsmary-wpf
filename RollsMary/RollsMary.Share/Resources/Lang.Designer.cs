@@ -16765,6 +16765,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 關聯欠M戶口訊息.
+        /// </summary>
+        public static string SMS_PITTRAN_RELATED_AGENT {
+            get {
+                return ResourceManager.GetString("SMS_PITTRAN_RELATED_AGENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯款系統訊息.
+        /// </summary>
+        public static string SMS_REMITTANCETRAN {
+            get {
+                return ResourceManager.GetString("SMS_REMITTANCETRAN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 轉碼日結.
         /// </summary>
         public static string SMS_ROLLDAILY {

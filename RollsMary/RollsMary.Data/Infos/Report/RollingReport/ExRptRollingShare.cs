@@ -215,24 +215,54 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     _ws.Cells["I" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells["I" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells["I" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
-
-                    _ws.Cells["J" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupMthInt) ?? 0) / _sBase;
+                    //J &  K 換爲 J本戶新月息達標轉碼數(萬) K下線新月息達標轉碼數(萬)
+                    _ws.Cells["J" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupMthRollingPHPMthInt_Self) ?? 0) / _sBase;
                     _ws.Cells["J" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
                     _ws.Cells["J" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells["J" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells["J" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
 
-                    _ws.Cells["K" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupMthInt_DnLv) ?? 0) / _sBase;
+                    _ws.Cells["K" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupMthRollingPHPMthInt_DnLv) ?? 0) / _sBase;
                     _ws.Cells["K" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
                     _ws.Cells["K" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells["K" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells["K" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
 
-                    _ws.Cells["L" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupShare) ?? 0) / _sBase;
+
+                    //J-->L
+                    _ws.Cells["L" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupMthInt) ?? 0) / _sBase;
                     _ws.Cells["L" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
                     _ws.Cells["L" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells["L" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells["L" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    //K--M
+                    _ws.Cells["M" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupMthInt_DnLv) ?? 0) / _sBase;
+                    _ws.Cells["M" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["M" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["M" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["M" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    //N &  O
+                    _ws.Cells["N" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupPHPMthInt) ?? 0) / _sBase;
+                    _ws.Cells["N" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["N" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["N" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["N" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+
+                    _ws.Cells["O" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupPHPMthInt_DnLv) ?? 0) / _sBase;
+                    _ws.Cells["O" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["O" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["O" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["O" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    //L-->P
+                    _ws.Cells["P" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupShare) ?? 0) / _sBase;
+                    _ws.Cells["P" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["P" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["P" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["P" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
 
 
                     //外線

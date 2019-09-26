@@ -223,8 +223,8 @@ namespace RollsMary.Marketing.ViewModel {
                                 wMonth = g.Key.wMonth,
                                 wDeptRid = g.Key.wDeptRid,
                                 wGroupID = g.Key.wGroupID,
-                                wUpdByCName = g.Select(a => a.wUpdByCName).FirstOrDefault(),
-                                wUpdDt = g.Select(a => a.wUpdDt).FirstOrDefault(),
+                                wUpdByCName = g.OrderByDescending(x => x.wUpdDt).Select(a => a.wUpdByCName).FirstOrDefault(),
+                                wUpdDt = g.OrderByDescending(x => x.wUpdDt).Select(a => a.wUpdDt).FirstOrDefault(),
                                 wDeptCName = g.Select(a => a.wDeptCName).FirstOrDefault(),
                             }
                             ).ToArray();
