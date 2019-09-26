@@ -3163,9 +3163,9 @@ namespace RollsMary.Rolling.ViewModel {
 
             wCapitalAmt = IOULst.Where(x => new string[] { "CAPITAL", "CAPITAL_M", "CREDIT", "HOLD_COMM", "MTHINT_M" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
-            wIOUAmt = IOULst.Where(x => new string[] { "IOU", "POKER" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
+            wIOUAmt = IOULst.Where(x => new string[] { "IOU" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
-            wCIOUAmt = IOULst.Where(x => x.wSourceType == "CIO").Select(x => x.wAmount).Sum();
+            wCIOUAmt = IOULst.Where(x => new string[] { "CIO", "POKER" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
             wMIOUAmt = IOULst.Where(x => x.wSourceType == "MTHINT").Select(x => x.wAmount).Sum();
 
