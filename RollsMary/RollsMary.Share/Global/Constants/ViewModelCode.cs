@@ -38,6 +38,7 @@
         public const string POPUPAGENTACCOUNTTYPEDTL = "POPUPAGENTACCOUNTTYPEDTL";
         public const string AGENTSMSMESSAGE = "AGENTSMSMESSAGE";
         public const string AGENTSMSMESSAGESET = "AGENTSMSMESSAGESET";
+        public const string AGENTSMSMESSAGEWITHTEL = "AGENTSMSMESSAGEWITHTEL";
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
         public const string UCMDNEWASSIGNLIST = "UCMDNEWASSIGNLIST";
@@ -94,6 +95,8 @@
         public const string AGENTREMARKHISLST = "AGENTREMARKHISLST";
         public const string AGENTRECENTREMARKHIS = "AGENTRECENTREMARKHIS";
         public const string GROUPMARKERSET = "GROUPMARKERSET";
+        public const string BLACKLISTLST = "BLACKLISTLST";
+        public const string BLACKLISTDTL = "BLACKLISTDTL";
         //public const string AGENTROVEDTL = "AGENTROVEDTL";
         //public const string AGENTROVELST = "AGENTROVELST";
         //public const string AGENTROVETRANLST = "AGENTROVETRANLST";
@@ -279,6 +282,9 @@
         public const string ROLLINGCENTRESPECIALSETLST = "ROLLINGCENTRESPECIALSETLST";
         public const string SYSSUPPORTTOOLS = "SYSSUPPORTTOOLS";
         public const string COMPLAINTNOTIFICATIONSETTING = "COMPLAINTNOTIFICATIONSETTING";
+        public const string INACTIVEAGENTLST = "INACTIVEAGENTWHITELISTLST";
+        public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
+
 
         //User Control
         public const string USRDTL = "USRDTL";

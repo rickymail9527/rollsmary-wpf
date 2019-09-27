@@ -953,7 +953,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private ObservableCollection<Option> LoadPaymentMethod() {
-            var _paymentMethodLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
+            var _paymentMethodLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
             _paymentMethodLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "PAYMENT_TYPE").Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode.ToString() }));
 
             return _paymentMethodLst;

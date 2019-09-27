@@ -76,7 +76,7 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new UcAgentViewModel(this.FunctionCd);
                     //_UcAgentVM.isUseCardCode = true;
-                    _UcAgentVM.IsShowAgentRemark = false;
+                    //_UcAgentVM.IsShowAgentRemark = false; //2019-08-30 R#61962,OP#31790,[ATA/BTA] 加入提示
                     _UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
                 return _UcAgentVM;
@@ -1988,7 +1988,7 @@ namespace RollsMary.Rolling.ViewModel {
                 return false;
             }
             //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 保存彈出提示框  
-            if (IsBeforeMarkerNotify ||  IsCashInRolling) {
+            if (IsBeforeMarkerNotify || IsCashInRolling) {
                 if (MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                     return false;
                 }
@@ -2052,7 +2052,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (pParam.bFunctionCd == "UpdateSource") {
                 UpdateSource();
                 LoadData(curBatchGuid);
-                
+
             }
             base.px_ProcessAction(pFunctionCd, pActionType, pParam);
         }
@@ -2083,6 +2083,9 @@ namespace RollsMary.Rolling.ViewModel {
                         richTextData += Lang.wRemark + ": " + rollDtlData.wRemark + "\r\n";
                     }
                 }
+                string promoterRefNo = PromoterRefNoOptLst.Options.Where(opt => opt.Key.Equals(LoginInfo.wCompNo.ToString())).Select(opt => opt.Title).FirstOrDefault();
+                if (!string.IsNullOrWhiteSpace(promoterRefNo))
+                    richTextData += promoterRefNo + "\r\n";
                 rtbPrintContenttxt = richTextData;
 
 
@@ -2536,26 +2539,26 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => EnableManualProcessing, ref _EnableManualProcessing, value);
-                
+
             }
 
         }
 
         private void OnSourceProcess(object pObject) {
             if (ShowDialogMessage(Lang.msgAskConfirmUseSource, DialogType.WarningConfirm)) {
-                Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = "UpdateSource"}, ViewModelCode.ROLLCENTERDTL);
+                Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = "UpdateSource" }, ViewModelCode.ROLLCENTERDTL);
             }
 
         }
         private async void UpdateSource() {
-            
+
             string pJson = "[";
             string _msg = string.Empty;
             try {
                     IsBusy2 = true;
                     foreach (var item in _PendingProcessingLst) {
                     
-                        pJson += "{\"sRowID\":\"" + item + "\"}";
+                        pJson += "{\"RowID\":\"" + item + "\",\"wUpdBy\":" + (UpdateUserRid ?? 0) + "}";
                         if (item != _PendingProcessingLst.Last())
                             pJson += ",";
                    
@@ -2563,16 +2566,19 @@ namespace RollsMary.Rolling.ViewModel {
                     pJson += "]";
                 
                     SetRollingCentreSourceStatusRt _rt = new SetRollingCentreSourceStatusRt() {
-                       jsonString = pJson
+                       jsonString = pJson,
+                       BaseJsonString = "{\"TestMode\":0, \"NonceToken\": \"\"}",
+                       ReturnResultSet = 'N',
+                       bMainCompNo = LoginInfo.wCompMainNo
                     };
                     _msg =  await _repository.SetRollingCentreSourceStatus(_rt);
-                
+                       
 
-            } 
-            finally {
+
+            } finally {
                 IsBusy2 = false;
             }
-            
+
         }
         private List<long> _PendingProcessingLst;
         public List<long> PendingProcessingLst {
@@ -2599,7 +2605,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                 if (_a.msg == "OK" && _a.wRecordCount > 0) {
                     GetRollingCenterSourceHistoryRst = _a.wLst.ToList();
-                    
+
 
                     //左手邊LIST
                     //------------------------------------------------------------------------------------------------------------------
@@ -2620,7 +2626,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 wStatus = cl.First().wStatus,
                                 wTotSetAmt = cl.Sum(c => c.wTotSetAmt)
                             }).ToList();
-                    
+
                     foreach (var item in _Rst) {
 
                         if (item.wType == "ECHIP_B" && item.wTranType == "CR" && item.wStatus == 'O') {
@@ -2639,11 +2645,11 @@ namespace RollsMary.Rolling.ViewModel {
                             wHasPrint = GetRollingCenterSourceHistoryRst.Where(q => q.wGuid == item.wGuid && q.wType == "ECHIP_B").Count() > 0
 
                         });
-                        
-                        
+
+
 
                     }
-                    
+
 
                     EnableManualProcessing = nonProcessedAmt < 10000 && nonProcessedAmt > 0;
                     GetRollingCenterLst_CR = chipmodelLst;
@@ -3057,6 +3063,9 @@ namespace RollsMary.Rolling.ViewModel {
             }
             richTextData += Lang.wDailyBal + ": " + Func.GetValueByBase(RollTranDtl.wCageDailyBal).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
             richTextData += Lang.wGame10K + ": " + Func.GetValueByBase(RollTranDtl.wRollTranRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+            string promoterRefNo = PromoterRefNoOptLst.Options.Where(opt => opt.Key.Equals(LoginInfo.wCompNo.ToString())).Select(opt => opt.Title).FirstOrDefault();
+            if (!string.IsNullOrWhiteSpace(promoterRefNo))
+                richTextData += promoterRefNo + "\r\n";
             FlowDocument myFlowDoc = new FlowDocument();
 
             rtbPrintContenttxt = richTextData;
@@ -3098,6 +3107,9 @@ namespace RollsMary.Rolling.ViewModel {
             }
             richTextData += Lang.wDailyBal + ": " + Func.GetValueByBase(RollTranDtl.wCageDailyBal).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
             richTextData += Lang.wGame10K + ": " + Func.GetValueByBase(RollTranDtl.wRollTranRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+            string promoterRefNo = PromoterRefNoOptLst.Options.Where(opt => opt.Key.Equals(LoginInfo.wCompNo.ToString())).Select(opt => opt.Title).FirstOrDefault();
+            if (!string.IsNullOrWhiteSpace(promoterRefNo))
+                richTextData += promoterRefNo + "\r\n";
             FlowDocument myFlowDoc = new FlowDocument();
 
             rtbPrintContenttxt = richTextData;
@@ -3149,11 +3161,11 @@ namespace RollsMary.Rolling.ViewModel {
             wCashAmt = ChipTranLst.Select(x => x.wAmount).Sum() + IOULst.Where(x => x.wSourceType == "HOLD_STORE").Select(x => x.wAmount).Sum();
             wCashAmt = wCashAmt + wDrawAmount;
 
-            wCapitalAmt = IOULst.Where(x => (x.wSourceType == "CAPITAL" || x.wSourceType == "CAPITAL_M" || x.wSourceType == "CREDIT" || x.wSourceType == "HOLD_COMM" || x.wSourceType == "MTHINT_M")).Select(x => x.wAmount).Sum();
+            wCapitalAmt = IOULst.Where(x => new string[] { "CAPITAL", "CAPITAL_M", "CREDIT", "HOLD_COMM", "MTHINT_M" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
-            wIOUAmt = IOULst.Where(x => x.wSourceType == "IOU").Select(x => x.wAmount).Sum();
+            wIOUAmt = IOULst.Where(x => new string[] { "IOU" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
-            wCIOUAmt = IOULst.Where(x => x.wSourceType == "CIO").Select(x => x.wAmount).Sum();
+            wCIOUAmt = IOULst.Where(x => new string[] { "CIO", "POKER" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
             wMIOUAmt = IOULst.Where(x => x.wSourceType == "MTHINT").Select(x => x.wAmount).Sum();
 
@@ -3585,7 +3597,7 @@ namespace RollsMary.Rolling.ViewModel {
         private void OnPopChipTranDetail(object pRecord) {
             CreatePopup_TransferAllTran(((GetRollingCenterSourceHistoryModel)pRecord).wGuid);
         }
-        
+
         private void OnReturnPokerChip(object pObject) {
             string pRtnToken = "RollingCentreReturnPokerChip";
 

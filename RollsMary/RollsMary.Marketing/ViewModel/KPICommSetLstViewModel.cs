@@ -223,8 +223,8 @@ namespace RollsMary.Marketing.ViewModel {
                                 wMonth = g.Key.wMonth,
                                 wDeptRid = g.Key.wDeptRid,
                                 wGroupID = g.Key.wGroupID,
-                                wUpdByCName = g.Select(a => a.wUpdByCName).FirstOrDefault(),
-                                wUpdDt = g.Select(a => a.wUpdDt).FirstOrDefault(),
+                                wUpdByCName = g.OrderByDescending(x => x.wUpdDt).Select(a => a.wUpdByCName).FirstOrDefault(),
+                                wUpdDt = g.OrderByDescending(x => x.wUpdDt).Select(a => a.wUpdDt).FirstOrDefault(),
                                 wDeptCName = g.Select(a => a.wDeptCName).FirstOrDefault(),
                             }
                             ).ToArray();
@@ -342,7 +342,7 @@ namespace RollsMary.Marketing.ViewModel {
                 try {
                     List<KPICommSetImportModel> _import = await Task.Run(() => Utils.ImportFromExcelWithModelDesc<KPICommSetImportModel>(file));
                     List<GetKPICommSetResult> _list = new List<GetKPICommSetResult>();
-
+                    _import = _import.Where(q => q.wYear != null && q.wMonth != null).ToList();
                     _import.ForEach(e => {
                         e.wMonth = e.wMonth.PadLeft(2, '0'); // special handling for 1 - 9
                         _list.Add(e.CastWithPropertyNames<GetKPICommSetResult>());
