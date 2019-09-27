@@ -430,6 +430,8 @@ namespace RollsMary.Data.Infos.SMS {
                         SMSIOURejectModel __IOURejectModel = new SMSIOURejectModel();
                         SMSChangePwdModel __changePwdModel = new SMSChangePwdModel();
 
+                        GetAgentProfileCheckInSMSSetResult _CheckInSMSSet = new GetAgentProfileCheckInSMSSetResult();
+
                         bool _IsSendToRelatedAgentFollower = false;
                         string _agentCodeDisplay = string.Empty;
                         string _tmpLabelStr = string.Empty;
@@ -478,7 +480,6 @@ namespace RollsMary.Data.Infos.SMS {
 
                         string _SpecialEnquiryTel = "";
 
-                        GetAgentProfileCheckInSMSSetResult _smsSet = new GetAgentProfileCheckInSMSSetResult();
 
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
@@ -2234,7 +2235,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSRollingCash = _dc.GetSMSRollingCash(pRt.pRowID).Select(s => s.CastWithPropertyNames<SMSRollingCashModel>()).FirstOrDefault();
                                 _agent = _dc.GetAgent_ByKey(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
                                 //2019-06-19 個人化設定-接收現金開工信息 
-                                _smsSet = _dc.GetAgentProfileCheckInSMSSet(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
+                                _CheckInSMSSet = _dc.GetAgentProfileCheckInSMSSet(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
 
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _AgentIOUOutStanding = _dc.GetAgentIOUOutstandingHKD(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
@@ -3841,6 +3842,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     #region check send sms
                                     bool smsSend = true;
                                     //如果不是股東組, 公司(share group) 就需要收到SMS
+                                    //2019-08-27 OP#30229,OP#33119 股東下線設定 接收現金開工信息(股東本戶設定了收，就要發給股東本戶，下線獨立戶口設定了收，就要發給股東) 和 wRollSMSUnderAgent編輯戶口裡面的接收下線訊息（轉碼和上下數）是OR的關係
                                     if (_IOU.wRollSMSUnderAgent == 'N') {
                                         if (_IOU.wIsShareGrp == 'Y' /*|| _IOU.wAgentLevel == 1*/) {
                                             smsSend = false;
@@ -3853,6 +3855,11 @@ namespace RollsMary.Data.Infos.SMS {
                                                 (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))*/) {
                                                 smsSend = false;
                                             }
+
+                                            //2019-08-27 R#61729,OP#30229 如果股東設定了下線獨立戶口接收現金開工信息,就需要發給股東
+                                            if (smsSend == false && _CheckInSMSSet.UpLvlAgentCodeIn == _IOU.wAgentCodeIn && _CheckInSMSSet.IsReceiveCashCheckInSMS == "Y") {
+                                                smsSend = true;
+                                            }
                                         }
                                         if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL) {
                                             if ((_smsDataObj as SMSRollingModel).wOutStandingAmt == 0 && (_smsDataObj as SMSRollingModel).wCapitalCIOU == 0 &&
@@ -3863,14 +3870,6 @@ namespace RollsMary.Data.Infos.SMS {
                                                 (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))*/) {
                                                 smsSend = false;
                                             }
-                                        }
-                                    }
-
-
-                                    //2019-06-19 個人化設定,是否接收現金開工信息 
-                                    if (smsSend && pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH) {
-                                        if (_smsSet.wLvlAgentCodeIn == _agent.wAgentCodeIn && _smsSet.wIsReceiveCashCheckInSMS == "N") {
-                                            smsSend = false;
                                         }
                                     }
                                     #endregion check send sms

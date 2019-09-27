@@ -1,5 +1,4 @@
 ﻿using RollsMary.Queue.DataContext;
-using RollsMary.Queue.Helper;
 using System;
 using System.Xml;
 
@@ -11,7 +10,7 @@ namespace RollsMary.Queue {
             //foreach (var _apiLog in list) {
             try {
                 //__res = PostDataToRESTSimpleRAW(_apiLog.wQueryStr, _apiLog.wPostData);
-                __res = PostDataToRESTSimple(_apiLog.wQueryStr, _apiLog.wPostData, false, "", null, QueueType.SUNPBX);
+                __res = PostDataToRESTSimple(_apiLog.wQueryStr, _apiLog.wPostData, false, "", null);
 
 
                 _apiLog.wResponse = __res;
