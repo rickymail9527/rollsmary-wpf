@@ -128,7 +128,7 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["L" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPayMth", _ws.Cells["L" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["M" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPayDate", _ws.Cells["M" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["N" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtInterestPaid", _ws.Cells["N" + _headerRowStr].Value.ToString(), _langType);
-                _ws.Cells["Q" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPenalty", _ws.Cells["Q" + _headerRowStr].Value.ToString(), _langType);
+                _ws.Cells["O" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPenalty", _ws.Cells["O" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["R" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPoint", _ws.Cells["R" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["S" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFinalInterest", _ws.Cells["S" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["V" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFinalPenality", _ws.Cells["V" + _headerRowStr].Value.ToString(), _langType);
@@ -247,24 +247,24 @@ namespace RollsMary.Data.Infos.Report {
                                     _ws.Cells["E" + rownum].Value = _lstT[i].wTtlRolling / _sBase;
                                     _ws.Cells["F" + rownum].Value = _lstT[i].wCustCName;
                                     _ws.Cells["G" + rownum].Value = _lstT[i].wRefNo;
-                                    _ws.Cells["H" + rownum].Value = _lstS[i].wMIType != "PHP_XIGANG" ? "" : IswMITypeOptionLst.Options.Where(w => w.Key == _lstS[i].wMIType).FirstOrDefault()?.Title; //OP#33830 新月息報表修改  加一行新月息，顯示單號是否為新月息 
-                                    _ws.Cells["I" + rownum].Value = _lstS[i].wCapitalAmount / _sBase;
-                                    _ws.Cells["J" + rownum].Value = _lstS[i].wDepositDateTime.ToString(ConstantString.STR_DATE);
-                                    _ws.Cells["K" + rownum].Value = _lstS[i].wRate;
-                                    _ws.Cells["L" + rownum].Value = _lstS[i].wYearMth;
-                                    _ws.Cells["M" + rownum].Value = _lstS[i].wInterestDate.ToString(ConstantString.STR_DATE);
-                                    _ws.Cells["N" + rownum].Value = _lstS[i].wInterestAmount / _sBase;
-                                    _ws.Cells["O" + rownum].Value = _lstS[i].wChargePenalty / _sBase;
-                                    _ws.Cells["P" + rownum].Value = _lstS[i].wChargeBFExpAmount / _sBase;
-                                    _ws.Cells["Q" + rownum].Value = _lstS[i].wChargeBFExpCardAmount / _sBase;
-                                    _ws.Cells["R" + rownum].Value = _lstS[i].wPoint;
-                                    _ws.Cells["S" + rownum].Value = _lstS[i].wConfrimInterestAmount / _sBase;
-                                    _ws.Cells["T" + rownum].Value = _lstS[i].wConfrimPenalty / _sBase;
-                                    _ws.Cells["U" + rownum].Value = _lstS[i].wConfrimBFExpAmount / _sBase;
-                                    _ws.Cells["V" + rownum].Value = _lstS[i].wConfrimBFExpCardAmount / _sBase;
-                                    _ws.Cells["W" + rownum].Value = _lstS[i].wRemark;
-                                    _ws.Cells["X" + rownum].Value = _lstS[i].wUpdDt.ToString(ConstantString.STR_DATEMINUTE);
-                                    _ws.Cells["Y" + rownum].Value = pShowUsrId ? _lstS[i].wUsrId : _lstS[i].wUpdCName;
+                                    _ws.Cells["H" + rownum].Value = _lstT[i].wMIType != "PHP_XIGANG" ? "" : IswMITypeOptionLst.Options.Where(w => w.Key == _lstS[i].wMIType).FirstOrDefault()?.Title; //OP#33830 新月息報表修改  加一行新月息，顯示單號是否為新月息 
+                                    _ws.Cells["I" + rownum].Value = _lstT[i].wCapitalAmount / _sBase;
+                                    _ws.Cells["J" + rownum].Value = _lstT[i].wDepositDateTime.ToString(ConstantString.STR_DATE);
+                                    _ws.Cells["K" + rownum].Value = _lstT[i].wRate;
+                                    _ws.Cells["L" + rownum].Value = _lstT[i].wYearMth;
+                                    _ws.Cells["M" + rownum].Value = _lstT[i].wInterestDate.ToString(ConstantString.STR_DATE);
+                                    _ws.Cells["N" + rownum].Value = _lstT[i].wInterestAmount / _sBase;
+                                    _ws.Cells["O" + rownum].Value = _lstT[i].wChargePenalty / _sBase;
+                                    _ws.Cells["P" + rownum].Value = _lstT[i].wChargeBFExpAmount / _sBase;
+                                    _ws.Cells["Q" + rownum].Value = _lstT[i].wChargeBFExpCardAmount / _sBase;
+                                    _ws.Cells["R" + rownum].Value = _lstT[i].wPoint;
+                                    _ws.Cells["S" + rownum].Value = _lstT[i].wConfrimInterestAmount / _sBase;
+                                    _ws.Cells["T" + rownum].Value = _lstT[i].wConfrimPenalty / _sBase;
+                                    _ws.Cells["U" + rownum].Value = _lstT[i].wConfrimBFExpAmount / _sBase;
+                                    _ws.Cells["V" + rownum].Value = _lstT[i].wConfrimBFExpCardAmount / _sBase;
+                                    _ws.Cells["W" + rownum].Value = _lstT[i].wRemark;
+                                    _ws.Cells["X" + rownum].Value = _lstT[i].wUpdDt.ToString(ConstantString.STR_DATEMINUTE);
+                                    _ws.Cells["Y" + rownum].Value = pShowUsrId ? _lstT[i].wUsrId : _lstT[i].wUpdCName;
                                     //set border                     
                                     foreach (var row in _ALChars) {
                                         _ws.Cells[row + rownum].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
@@ -276,13 +276,13 @@ namespace RollsMary.Data.Infos.Report {
                                     //_ws.Cells[row + (_startRow + _lstT.Count).ToString()].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                                     _ws.Cells[row + (_startRow + _lstT.Count).ToString()].Style.FillPattern.SetSolid(Color.LightGray);
                                 }
-                                _ws.Cells["Q" + (_startRow + _lstS.Count).ToString()].Value = langDict["txtSum"] + ":";
+                                _ws.Cells["Q" + (_startRow + _lstT.Count).ToString()].Value = langDict["txtSum"] + ":";
 
-                                _ws.Cells["R" + (_startRow + _lstS.Count).ToString()].Value = _lstS.Sum(p => p.wPoint);
+                                _ws.Cells["R" + (_startRow + _lstT.Count).ToString()].Value = _lstT.Sum(p => p.wPoint);
 
-                                _ws.Cells["S" + (_startRow + _lstS.Count).ToString()].Value = _lstS.Sum(p => p.wConfrimInterestAmount) / _sBase;
+                                _ws.Cells["S" + (_startRow + _lstT.Count).ToString()].Value = _lstT.Sum(p => p.wConfrimInterestAmount) / _sBase;
 
-                                _ws.Cells["T" + (_startRow + _lstS.Count).ToString()].Value = _lstS.Sum(p => p.wConfrimPenalty) / _sBase;
+                                _ws.Cells["T" + (_startRow + _lstT.Count).ToString()].Value = _lstT.Sum(p => p.wConfrimPenalty) / _sBase;
                             }
 
                             //auto fit
