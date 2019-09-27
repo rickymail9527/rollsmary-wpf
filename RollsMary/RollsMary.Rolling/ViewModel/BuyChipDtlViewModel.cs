@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Rolling.Model;
 using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
@@ -58,6 +59,20 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => CounterBalDtlRt, ref _CounterBalDtlRt, value); }
         }
 
+
+
+        private UcDateViewModel _UcDateVM;
+        public UcDateViewModel UcDateVM {
+            get {
+                //Load when using control
+                if (_UcDateVM == null) {
+                    _UcDateVM = new UcDateViewModel();
+                    _UcDateVM.IsShowYearMth = true;
+                }
+                return _UcDateVM;
+            }
+        }
+
         private bool _CheckCurrCode;
         public bool CheckCurrCode {
             get { return _CheckCurrCode; }
@@ -86,6 +101,12 @@ namespace RollsMary.Rolling.ViewModel {
         public string wRemark {
             get { return _wRemark; }
             set { Set(() => wRemark, ref _wRemark, value); }
+        }
+
+        private DateTime? _wDate;
+        public DateTime? wDate {
+            get { return _wDate; }
+            set { Set(() => wDate, ref _wDate, value); }
         }
 
         private bool _IsShowTypeBPlay = false;
@@ -179,6 +200,8 @@ namespace RollsMary.Rolling.ViewModel {
             IsBusy = true;
             IsShowTypeBPlay = false;
             try {
+                UcDateVM.wYearMth = LoginInfo.wYearMth;
+                wDate = LoginInfo.wInputDate;
                 CounterBalDtlRt = new GetCounterBalDtlRt();
                 if (ParamIn is EditCounterBalMessage || ParamIn.bData is EditCounterBalMessage) {
                     EditCounterBalMessage _data = (ParamIn is EditCounterBalMessage) ? (ParamIn as EditCounterBalMessage) : (ParamIn.bData as EditCounterBalMessage);

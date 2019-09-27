@@ -20,40 +20,11 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
             <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
-            <Style x:Key="ListBoxItemStyle_BuyChip" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
-                <Setter Property="Width" Value="Auto" />
-                <Setter Property="Height" Value="Auto" />
-                <Setter Property="Foreground" Value="Black" />
-                <Setter Property="FontSize" Value="15" />
-                <Style.Triggers>
-                    <MultiTrigger>
-                        <MultiTrigger.Conditions>
-                            <Condition Property="IsEnabled" Value="False" />
-                            <Condition Property="IsSelected" Value="True" />
-                        </MultiTrigger.Conditions>
-                        <MultiTrigger.Setters>
-                            <Setter Property="Foreground" Value="{StaticResource DisabledBrush}" />
-                            <Setter Property="Background" Value="{StaticResource InformationActionBrush}" />
-                            <Setter Property="Foreground" Value="Black" />
-                        </MultiTrigger.Setters>
-                    </MultiTrigger>
-                    <MultiTrigger>
-                        <MultiTrigger.Conditions>
-                            <Condition Property="IsSelected" Value="False" />
-                        </MultiTrigger.Conditions>
-                        <MultiTrigger.Setters>
-                            <Setter Property="Background" Value="White" />
-                            <Setter Property="Foreground" Value="Black" />
-                        </MultiTrigger.Setters>
-                    </MultiTrigger>
-                </Style.Triggers>
-            </Style>
         </DockPanel.Resources>
-       
+        <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
 
         <DockPanel Margin="3">
             <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip">
-                <TextBlock Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.global_txtAmount10k}" Style="{StaticResource LabelStyle}" />
                     <TextBox Text="{Binding wAmount,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" MinWidth="120" PreviewTextInput="NumberValidationTextBox"></TextBox>
@@ -62,8 +33,26 @@
                     <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"/>
                     <TextBox Text="{Binding wRemark,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" x:Name="tbRemark" MinWidth="120"  MaxWidth="500"/>
                 </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                    <uc:UcDateView DataContext="{Binding DataContext.UcDateVM,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
+       
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDate}" />
+                    <DatePicker Style="{StaticResource DatePickerStyle}">
+                        <DatePicker.SelectedDate>
+                            <Binding   Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="wDate"
+                                            ValidatesOnExceptions="True" />
+                        </DatePicker.SelectedDate>
+                    </DatePicker>
+                </StackPanel>
+          
             </StackPanel>
-            <AdornerDecorator>
+            <AdornerDecorator Visibility="Collapsed">
                 <b:ListViewEx x:Name="lvBuyChip"  ItemsSource="{Binding CounterBalDtlResultList}" 
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                               VerticalAlignment="Stretch"
@@ -109,77 +98,6 @@
                 </b:ListViewEx>
             </AdornerDecorator>
         </DockPanel>
-        <!--2019-09-24 櫃數表(OP#33237, 櫃數表中加入大賬買碼數) 買碼Popup UI處理 -->
-        <DockPanel Margin="60,15,0,0" >
-            <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip2">
-                <TextBlock Text="{x:Static lang:Lang.txtBuyChipDailyDetails}" Style="{StaticResource LabelStyle}" TextAlignment="Left" />
-                <Border  Padding="1" BorderBrush="Black" BorderThickness="1" Width="180" Height="120" >
-                    <AdornerDecorator>
-                        <b:ListBoxEx  x:Name="lvBuyChip2"  ItemsSource="{Binding CounterBalDtlResultList}" ItemContainerStyle="{StaticResource ListBoxItemStyle_BuyChip}" >
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="SelectionChanged">
-                                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBuyChip2}" />
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                            <b:ListBoxEx.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel  Orientation="Horizontal">
-                                        <TextBlock VerticalAlignment="Center"  Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
-                                        <TextBlock Margin="3,0,0,0" VerticalAlignment="Center" Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </b:ListBoxEx.ItemTemplate>
-
-                        </b:ListBoxEx>
-                    </AdornerDecorator>
-                </Border>
-            </StackPanel>
-        </DockPanel>
-        <DockPanel Margin="15,15,0,0">
-            <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip3" HorizontalAlignment="Left">
-                <TextBlock Text="{x:Static lang:Lang.txtCurrentMtBuyChip}" Style="{StaticResource LabelStyle}" TextAlignment="Left" />
-                <TextBox Text="{Binding wAmount,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" Width="115" MinHeight="30" PreviewTextInput="NumberValidationTextBox"></TextBox>
-            </StackPanel>
-        </DockPanel>
-
-        <DockPanel Margin="25,15,0,0">
-            <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip4">
-                <TextBlock Text="{x:Static lang:Lang.txtAccBuyChipDailyDetails}" Style="{StaticResource LabelStyle}"  TextAlignment="Left" />
-                <Border  Padding="1" BorderBrush="Black" BorderThickness="1" Width="180" Height="120">
-                <AdornerDecorator>
-                        <b:ListBoxEx  x:Name="lvBuyChip3"  ItemsSource="{Binding CounterBalDtlResultList}" ItemContainerStyle="{StaticResource ListBoxItemStyle_BuyChip}" >
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="SelectionChanged">
-                                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBuyChip3}" />
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                            <b:ListBoxEx.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel  Orientation="Horizontal" HorizontalAlignment="Left">
-                                        <TextBlock VerticalAlignment="Center"  Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
-                                        <TextBlock Margin="3,0,0,0" VerticalAlignment="Center" Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </b:ListBoxEx.ItemTemplate>
-
-                        </b:ListBoxEx>
-                    </AdornerDecorator>
-                </Border>
-            </StackPanel>
-
-        </DockPanel>
-
-        <DockPanel Margin="10,15,0,0">
-            <StackPanel DockPanel.Dock="Top" x:Name="spBuyChip5"  >
-                <TextBlock Text="{x:Static lang:Lang.txtCurrentMtAccBuyChip}" Style="{StaticResource LabelStyle}"  TextAlignment="Left"/>
-                <TextBox Text="{Binding wAmount,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" Width="115" MinHeight="30" PreviewTextInput="NumberValidationTextBox"></TextBox>
-            </StackPanel>
-            <StackPanel Orientation="Vertical" Margin="50,55,5,0">
-                <Button DockPanel.Dock="bottom" Command="{Binding ShiftCutCommand}"  MaxWidth="40" Content="{x:Static lang:Lang.global_txtShiftCut}"/>
-            </StackPanel>
-        </DockPanel>
-        <!--2019-09-24 櫃數表(OP#33237, 櫃數表中加入大賬買碼數) 買碼Popup UI處理  END -->
-        
         <DockPanel Margin="15,3,3,3" Visibility="Collapsed">
             <!--2018-08-13 21:47  好E投詳情 不用顯示 連同b櫃的 都hidden -->
             <!--<DockPanel Margin="15,3,3,3" Visibility="{Binding IsShowTypeBPlay,Converter={StaticResource BoolToVisibilityConverter}}">-->
