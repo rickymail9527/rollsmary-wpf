@@ -1,0 +1,123 @@
+﻿1.[dbo].[eOperateTranDtl]
+2.[spq].[GetOperateTranDtl]
+
+3.[spa].[eOperateTranInsertUpdate]
+
+4.[spq].[GetSMSOperateCustStatus]
+
+5.[spq].[GetSMSOperateCustStatus_Resend]
+
+6.[spa].[SetProcessOperateTableHisSMS]
+
+7.update and insert sms template:
+
+
+--開場SMS
+UPDATE dbo.mSMSLexL1 SET wTemplateValue = N'<w2OperateSMSType>(管理層)
+營運<wDateChi1>
+<w2OperateAgentStr><wtxtOperateRefNo>: <wOperateRefNo> <wOperateSeqNo> <wOperateSectionNo><w2OperateCust><w2GameSite><w2TableName><w2SeatID>
+<wtxtCapital>: <w2Capital>
+<wExchangeRateStr>成數: 提交<wMutiplyPercentage>%/<wCommRate10>
+<w2CompPortion>
+<wtxtPlayType>: <wPlayType>
+<wtxtRemark>: <wRemark><w2StaffInfo><w2GunnerInfo>
+發送時間:<wDateTimeEng2>' 
+WHERE wTemplateType = 'SMS_OPERATE_RM_OPEN' AND wLang = 'zh-TW' AND wRecipientType = '5'
+
+--加彩SMS
+UPDATE dbo.mSMSLexL1 SET wTemplateValue = N'<wtxtOperateSMSType>(管理層)
+營運<wDateChi1>
+<w2OperateAgentStr><wtxtOperateRefNo>: <wOperateRefNo> <wOperateSeqNo> <wOperateSectionNo><w2OperateCust><w2GameSite><w2TableName><w2SeatID>
+<wtxtCapital>: <wCapitalSMSStr> <wCapitalCurrCodeCName><w2Capital><w2CapitalTempRemark>
+<wExchangeRateStr>成數: 提交<wMutiplyPercentage>%/<wCommRate10>
+<w2CompPortion>
+<wtxtPlayType>: <wPlayType><w2ShowRollingAndWinLoss><w2OpenAmountSMSStr>
+<wtxtRemark>: <wRemark><w2StaffInfo><w2GunnerInfo>
+發送時間:<wDateTimeEng2>' 
+WHERE wTemplateType = 'SMS_OPERATE_RM_ADDCAPITAL' AND wLang = 'zh-TW' AND wRecipientType = '5'
+
+--離場SMS
+UPDATE dbo.mSMSLexL1 SET wTemplateValue = N'<wtxtOperateSMSType>(管理層)
+營運<wDateChi1>
+<w2OperateAgentStr><wtxtOperateRefNo>: <wOperateRefNo> <wOperateSeqNo> <wOperateSectionNo><w2OperateCust><w2GameSite><w2TableName><w2SeatID>
+<wtxtCapital>: <w2Capital>
+<wExchangeRateStr>成數: 提交<wMutiplyPercentage>%/<wCommRate10>
+<w2CompPortion>
+<wtxtPlayType>: <wPlayType>
+<wtxtRolling>: <wRolling> <w2RollingTotal> \r\n<wtxtWinLoss>: <w2CustWin><w2TtlCustWin><w2OpenAmountSMSStr>
+<wtxtRemark>: <wRemark><w2StaffInfo><w2GunnerInfo>
+發送時間:<wDateTimeEng2>' 
+WHERE wTemplateType = 'SMS_OPERATE_RM_CLOSE' AND wLang = 'zh-TW' AND wRecipientType = '5' 
+
+--續場SMS
+UPDATE dbo.mSMSLexL1 SET wTemplateValue = N'<w2OperateSMSType>(管理層)
+營運<wDateChi1>
+<w2OperateAgentStr><wtxtOperateRefNo>: <wOperateRefNo> <wOperateSeqNo> <wOperateSectionNo><w2OperateCust><w2GameSite><w2TableName><w2SeatID>
+<wtxtCapital>: <w2Capital>
+<wExchangeRateStr>成數: 提交<wMutiplyPercentage>%/<wCommRate10>
+<w2CompPortion>
+<wtxtPlayType>: <wPlayType>
+<wtxtRolling>: <w2RollingTotal> \r\n<wtxtWinLoss>: <w2TtlCustWin><w2TtlCustWinNonHKD> <w2OpenAmountSMSStr>
+<wtxtRemark>: <wRemark><w2StaffInfo><w2GunnerInfo>
+發送時間:<wDateTimeEng2>' 
+WHERE wTemplateType = 'SMS_OPERATE_RM_OPENCONT' AND wLang = 'zh-TW' AND wRecipientType = '5' 
+
+--續場的離場SMS
+UPDATE dbo.mSMSLexL1 SET wTemplateValue = N'<wtxtOperateSMSType>(管理層)
+營運<wDateChi1>
+<w2OperateAgentStr><wtxtOperateRefNo>: <wOperateRefNo> <wOperateSeqNo> <wOperateSectionNo><w2OperateCust><w2GameSite><w2TableName><w2SeatID>
+<wtxtCapital>: <w2Capital>
+<wExchangeRateStr>成數: 提交<wMutiplyPercentage>%/<wCommRate10>
+<w2CompPortion>
+<wtxtPlayType>: <wPlayType>
+<wtxtRolling>: <wRolling> <w2RollingTotal> \r\n<wtxtWinLoss>: <w2CustWin><w2CustWinNonHKD> <w2TtlCustWin><w2TtlCustWinNonHKD>
+<wtxtRemark>: <wRemark><w2StaffInfo><w2GunnerInfo>
+發送時間:<wDateTimeEng2>' 
+WHERE wTemplateType = 'SMS_OPERATE_RM_CLOSECONT' AND wLang = 'zh-TW' AND wRecipientType = '5' 
+
+--修改佔成SMS
+UPDATE dbo.mSMSLexL1 SET wTemplateValue = N'<wtxtOperateSMSType>(管理層)
+營運<wDateChi1>
+<w2OperateAgentStr><wtxtOperateRefNo>: <wOperateRefNo> <wOperateSeqNo> <wOperateSectionNo><w2OperateCust><w2GameSite><w2TableName><w2SeatID>
+<wtxtCapital>: <w2Capital>
+<wExchangeRateStr>成數: 提交<wMutiplyPercentage>%/<wCommRate10>
+<w2CompPortion>
+<wtxtPlayType>: <wPlayType>
+<wtxtRemark>: <wRemark><w2StaffInfo><w2GunnerInfo>
+發送時間:<wDateTimeEng2>' 
+WHERE wTemplateType = 'SMS_OPERATE_RM_UPRATIO' AND wLang = 'zh-TW' AND wRecipientType = '5' 
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL2 WHERE  wTemplateType = 'SMS_OPERATE_RM_OPEN' AND  wTemplateName = 'w2SeatID')
+BEGIN
+	INSERT INTO dbo.mSMSLexL2(wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue, wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall, wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall)
+	SELECT NULL,'SMS_OPERATE_RM_OPEN','zh-TW',5,'w2SeatID',NULL,'string.IsNullOrEmpty(opstatus.wTableName) || opstatus.wIsOpsMan != "Y" || opstatus.wSeatID == null','','\r\n<wtxtSeatID>: <wSeatID>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_OPEN','zh-TW',5,'wSeatID',NULL,NULL,NULL,NULL,'opstatus.wSeatID',NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL 
+
+	SELECT NULL,'SMS_OPERATE_RM_ADDCAPITAL','zh-TW',5,'w2SeatID',NULL,'string.IsNullOrEmpty(opstatus.wTableName) || opstatus.wIsOpsMan != "Y" || opstatus.wSeatID == null','','\r\n<wtxtSeatID>: <wSeatID>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_ADDCAPITAL','zh-TW',5,'wSeatID',NULL,NULL,NULL,NULL,'opstatus.wSeatID',NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL 
+
+	SELECT NULL,'SMS_OPERATE_RM_CLOSE','zh-TW',5,'w2SeatID',NULL,'string.IsNullOrEmpty(opstatus.wTableName) || opstatus.wIsOpsMan != "Y" || opstatus.wSeatID == null','','\r\n<wtxtSeatID>: <wSeatID>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_CLOSE','zh-TW',5,'wSeatID',NULL,NULL,NULL,NULL,'opstatus.wSeatID',NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL 
+
+	SELECT NULL,'SMS_OPERATE_RM_OPENCONT','zh-TW',5,'w2SeatID',NULL,'string.IsNullOrEmpty(opstatus.wTableName) || opstatus.wIsOpsMan != "Y" || opstatus.wSeatID == null','','\r\n<wtxtSeatID>: <wSeatID>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_OPENCONT','zh-TW',5,'wSeatID',NULL,NULL,NULL,NULL,'opstatus.wSeatID',NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL 
+	
+	SELECT NULL,'SMS_OPERATE_RM_CLOSECONT','zh-TW',5,'w2SeatID',NULL,'string.IsNullOrEmpty(opstatus.wTableName) || opstatus.wIsOpsMan != "Y" || opstatus.wSeatID == null','','\r\n<wtxtSeatID>: <wSeatID>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_CLOSECONT','zh-TW',5,'wSeatID',NULL,NULL,NULL,NULL,'opstatus.wSeatID',NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL 
+		
+	SELECT NULL,'SMS_OPERATE_RM_UPRATIO','zh-TW',5,'w2SeatID',NULL,'string.IsNullOrEmpty(opstatus.wTableName) || opstatus.wIsOpsMan != "Y" || opstatus.wSeatID == null','','\r\n<wtxtSeatID>: <wSeatID>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_UPRATIO','zh-TW',5,'wSeatID',NULL,NULL,NULL,NULL,'opstatus.wSeatID',NULL,NULL,NULL,NULL,NULL,NULL,NULL  
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL3 WHERE  wTemplateType = 'SMS_OPERATE_RM_OPEN' AND  wTemplateName = 'txtSeatID')
+BEGIN
+	INSERT INTO dbo.mSMSLexL3(wSMSLex3Id, wTemplateType, wLang, wRecipientType, wTemplateName, wTemplateDesc, wValue)
+	SELECT NULL,'SMS_OPERATE_RM_OPEN','zh-TW',1,'txtSeatID',N'座位 - 繁體中文',N'座位'  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_ADDCAPITAL','zh-TW',1,'txtSeatID',N'座位 - 繁體中文',N'座位'  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_CLOSE','zh-TW',1,'txtSeatID',N'座位 - 繁體中文',N'座位'  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_OPENCONT','zh-TW',1,'txtSeatID',N'座位 - 繁體中文',N'座位'  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_CLOSECONT','zh-TW',1,'txtSeatID',N'座位 - 繁體中文',N'座位'  UNION ALL
+	SELECT NULL,'SMS_OPERATE_RM_UPRATIO','zh-TW',1,'txtSeatID',N'座位 - 繁體中文',N'座位' 
+END
+
+

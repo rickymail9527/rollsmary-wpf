@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="Rollex">
+  <DataContextMoniker Name="/RollexDataContext" />
+  <nestedChildShapes>
+    <classShape Id="af403ded-20db-42ce-9f5c-e081cfc4bf0c" absoluteBounds="0.5, 0.5, 2, 1.9631982421875">
+      <DataClassMoniker Name="/RollexDataContext/mSMSLexL1" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d3efa0eb-e3d6-46b5-a055-d757192f150b" absoluteBounds="0.51500000000000012, 0.96, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2d12279a-298d-4418-9c87-dae03381cdb9" absoluteBounds="0.5, 6.125, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/RollexDataContext/mSMSLexL3" />
+      <nestedChildShapes>
+        <elementListCompartment Id="04e7214c-04ec-41db-8af8-82981d3c8569" absoluteBounds="0.51500000000000057, 6.585, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1eb6db6f-7b19-41e6-9533-394f6828c3a5" absoluteBounds="0.5, 2.625, 2, 3.3093082682291666">
+      <DataClassMoniker Name="/RollexDataContext/mSMSLexL2" />
+      <nestedChildShapes>
+        <elementListCompartment Id="51e747ac-3ff5-4958-ae2f-063c1540efa1" absoluteBounds="0.51500000000000012, 3.085, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>
