@@ -659,4 +659,20 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentRollingRoomCntSMS" Method="SUNCRM_GetAgentRollingRoomCntSMS">
+    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNCRM_GetAgentRollingRoomCntSMSResult">
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDeptRoomRequestChatImage" Method="GetDeptRoomRequestChatImage">
+    <Parameter Name="pFileStreamID" Type="System.String" DbType="VarChar(4000)" />
+    <ElementType Name="GetDeptRoomRequestChatImageResult">
+      <Column Name="wID" Type="System.String" DbType="VarChar(32) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

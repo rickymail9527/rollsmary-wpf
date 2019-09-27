@@ -13,7 +13,7 @@
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         SizeToContent="WidthAndHeight"
-        MaxWidth="800"
+        MaxWidth="1000"
         MinWidth="350"
         MinHeight="150"
         WindowStyle="None" 
@@ -26,10 +26,10 @@
     </intr:Interaction.Triggers>
     <Border BorderThickness="1" BorderBrush="LightBlue">
         <DockPanel>
-            <DockPanel x:Name="TitleBar" DockPanel.Dock="Top">
+            <DockPanel x:Name="TitleBar" DockPanel.Dock="Top" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                 <Border Padding="5,0,10,0">
                     <Grid>
-                        <TextBlock Text="{Binding Title}" Foreground="Red" FontWeight="Bold"  Style="{StaticResource Header4Style }" />
+                        <TextBlock Text="{Binding Title}" Foreground="{Binding Backcolor}" FontWeight="Bold"  Style="{StaticResource Header4Style }" />
                         <Button MaxWidth="25"  HorizontalAlignment="Right" Style="{StaticResource ButtonStyle_CRM_Close}" Command="{Binding CloseCommand}"/>
                     </Grid>
                 </Border>
@@ -39,7 +39,7 @@
                 <ScrollViewer MaxHeight="600" DockPanel.Dock="Top" >
                     <StackPanel>
                         <!--<TextBlock Style="{StaticResource Header4Style }" Text="{Binding Path=Title}" />-->
-                        <TextBlock Style="{StaticResource DataTextBlock}"  Text="{Binding Message}" FontWeight="Bold" Margin="10,10,10,10" TextAlignment="{Binding MsgAlignment}"  Foreground="Red"/>
+                        <TextBlock Style="{StaticResource DataTextBlock}"  Text="{Binding Message}" FontWeight="Bold" Margin="10,10,10,10" TextAlignment="{Binding MsgAlignment}"  Foreground="{Binding Backcolor}"/>
                     </StackPanel>
                 </ScrollViewer>
                 <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom"  DockPanel.Dock="Bottom" >

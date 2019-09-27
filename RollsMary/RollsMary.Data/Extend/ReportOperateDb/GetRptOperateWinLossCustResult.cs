@@ -1,16 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace RollsMary.Data.DataContext.ReportOperateDbContext {
+﻿namespace RollsMary.Data.DataContext.ReportOperateDbContext {
     public partial class GetRptOperateWinLossCustResult {
         public string wAgentCode_Display { get; set; }
 
         public string wAgentCName { get; set; }
 
-        public string wCustCName { get; set; }
+        //public string wCustCName { get; set; }
 
         public string wGameSiteName { get; set; }
 

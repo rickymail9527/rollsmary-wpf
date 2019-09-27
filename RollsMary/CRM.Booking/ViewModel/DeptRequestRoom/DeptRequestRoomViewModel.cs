@@ -265,7 +265,7 @@ namespace CRM.Booking.ViewModels {
         }
 
         private void UnRegisterMessenger() {
-            Messenger.Default.Unregister<string>(typeof(DeptRequestRoomViewModel));
+            Messenger.Default.Unregister(typeof(DeptRequestRoomViewModel));
         }
 
         #region Save Message

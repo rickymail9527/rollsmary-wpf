@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="BTMDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.BTM.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="WebSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.WriteErrorLog" Method="WriteErrorLog">
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -17,12 +17,6 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.BTM_GetCheckExpense" Method="BTM_GetCheckExpense">
-    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="BTM_GetCheckExpenseResult">
-      <Column Name="wProcessID" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetAgentPointExp_V2" Method="GetAgentPointExp_V2">
@@ -54,6 +48,13 @@
       <Column Name="wFxRateDivide" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
       <Column Name="wFxRateDaily" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
       <Column Name="wFxRateDivideDaily" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.BTM_GetCheckExpense" Method="BTM_GetCheckExpense">
+    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="BTM_GetCheckExpenseResult">
+      <Column Name="wProcessID" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wQueryStr" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

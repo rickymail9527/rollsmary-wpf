@@ -20,38 +20,34 @@ namespace RollsMary.Data.Infos.Rolling {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
-        
-        public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt, ref string pMsg) {
-            int _rtn;
 
+        public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt, ref string pMsg) {
+            int? _errorCode = 0;
+            object _obj;
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.SetRollingCentreSourceStatus(pRt.jsonString);
+                    _obj = _dc.SetRollingCentreSourceStatus(pRt.BaseJsonString, pRt.jsonString,pRt.bMainCompNo, pRt.ReturnResultSet, ref _errorCode, ref pMsg);
                 }
+                return pMsg;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetRollingCentreSourceStatus", _ex);
                 throw new Exception(_ex.Message);
             }
-            return _rtn == 0 ? "OK" : "Error";
+            
         }
-        public List<GetRollingCenterPitLstResult> GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt, ref string pMsg)
-        {
+        public List<GetRollingCenterPitLstResult> GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt, ref string pMsg) {
             List<GetRollingCenterPitLstResult> _rtnList = new List<GetRollingCenterPitLstResult>();
 
-            try
-            {
-                using (RollingDataContext _dc = new RollingDataContext(connectionString))
-                {
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetRollingCenterPitLst(pRt.pJson).ToList();
 
                     pMsg = "OK";
                 }
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPitTran", _ex);
                 throw new Exception(_ex.Message);
@@ -1589,7 +1585,7 @@ namespace RollsMary.Data.Infos.Rolling {
                     //Update PropsChipTran Status and rollTranRid
                     List<GetPropsChipTranResult> _lst = new List<GetPropsChipTranResult>();
                     GetPropsChipTranResult _data = new GetPropsChipTranResult();
-                    _data = _dc.GetPropsChipTran(pRt.pCompNo, pRt.pCageCodeIn, null, null, pRt.pChipCode, pRt.pCurrCode).Where(w => w.RowID == pRt.pFundInTranRid).FirstOrDefault();
+                    _data = _dc.GetPropsChipTran(pRt.pCompNo, pRt.pCageCodeIn, null, null, pRt.pChipCode, pRt.pCurrCode, null, null, 1, int.MaxValue).Where(w => w.RowID == pRt.pFundInTranRid).FirstOrDefault();
                     _data.wRollTranRid = pRt.pRollTranRid;
 
                     if (_scmAPIModel.errCd == 0) {
@@ -2423,7 +2419,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCenterLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pStartDate, pRt.pEndDate, pRt.pRefNo, pRt.pStatus, pRt.pShowOutStanding, pRt.pPageSize, pRt.pPageNum, pRt.pCurrCode, pRt.pRefTranNo).ToList();
+                    _rtnList = _dc.GetRollingCenterLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pStartDate, pRt.pEndDate, pRt.pRefNo, pRt.pStatus, pRt.pShowOutStanding, pRt.pPageSize, pRt.pPageNum, pRt.pCurrCode, pRt.pRefTranNo, pRt.bSort).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }

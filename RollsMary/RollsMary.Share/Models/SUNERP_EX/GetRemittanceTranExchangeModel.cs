@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace RollsMary.Share.Models.SUNERP_EX {
@@ -59,6 +58,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public string Remark { get; set; }
         public string DtlRemark { get; set; }
+        public string ToCageRemark { get; set; }
         public string Store { get; set; }
         public string IsPriority { get; set; }
         public int RecStatus { get; set; }
@@ -93,5 +93,6 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public int RecordCount { get; set; }
 
+        public char WithStore { get; set; }
     }
 }

@@ -696,7 +696,7 @@ namespace RollsMary.Web.Api_For_CRM {
                 __errCode = 2;
                 __errMsg = "Invalid parameter(s) provided";
             } else {
-                List<GetRptAgentFirstCheckInInfoResult> _result = _webApiInfo.GetAgentFirstCheckInInfo(__amount, "", "", __fDate, __tDate, "H");
+                List<GetRptAgentFirstCheckInInfoResult> _result = _webApiInfo.GetAgentFirstCheckInInfo(__amount, "", "", __fDate, __tDate, "H", "");
 
                 if (__errCode == 0) {
                     __responseXml = new XElement("result",
@@ -731,7 +731,7 @@ namespace RollsMary.Web.Api_For_CRM {
                     __agentCodeIn = _mAgent.FirstOrDefault().wAgentCodeIn;
                 }
 
-                List<GetRptAgentFirstCheckInInfoResult> _result = _webApiInfo.GetAgentFirstCheckInInfo(0, "", __agentCodeIn, __fDate, __tDate, "D");
+                List<GetRptAgentFirstCheckInInfoResult> _result = _webApiInfo.GetAgentFirstCheckInInfo(0, "", __agentCodeIn, __fDate, __tDate, "D", "");
 
                 if (__errCode == 0) {
                     __responseXml = new XElement("result",
