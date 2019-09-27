@@ -114,6 +114,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
+    <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\CreditApplication.cs" />
+    <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
+    <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\DocumentStatus.cs" />
+    <Compile Include="Global\Constants\CreditApplicationStatus.cs" />
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
       <DependentUpon>Calendar.xaml</DependentUpon>
     </Compile>
@@ -168,10 +174,25 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\Constants\DocumentType.cs" />
+    <Compile Include="Global\Constants\LookupType.cs" />
+    <Compile Include="Global\Constants\IsNew.cs" />
+    <Compile Include="Global\Constants\RecordStatus.cs" />
+    <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
+    <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
+    <Compile Include="Global\OptionLst\MDYearLst.cs" />
     <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
     <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
+    <Compile Include="Global\OptionLst\IswMITypeOptionLst.cs" />
+    <Compile Include="Global\OptionLst\LogConditionOptLst.cs" />
+    <Compile Include="Global\OptionLst\LogTransferTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\LogBlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\LogTypeBlackListOptLst.cs" />
+    <Compile Include="Global\OptionLst\NationalityOptionLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerNewsRelatedCategoryOptLst.cs" />
@@ -181,6 +202,8 @@
     <Compile Include="Global\OptionLst\Poker\PokerNewsStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerOperatorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerOwnerOrMDBOSSPlaySelfOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerLeaveActionTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCompOptLst.cs" />
@@ -224,6 +247,7 @@
     <Compile Include="Global\OptionLst\Pit\RequestTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestStatusLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerSeatNumberList.cs" />
+    <Compile Include="Global\OptionLst\PromoterRefNoOptLst.cs" />
     <Compile Include="Global\OptionLst\RecStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\AgentStageOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerGameStageOptLst.cs" />
@@ -232,7 +256,9 @@
     <Compile Include="Global\OptionLst\Poker\PokerInsBettingResultOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\McTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Remittance\RecStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\RemittanceTransTypeLst.cs" />
     <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
@@ -371,6 +397,7 @@
     <Compile Include="Helper\APIMsg.cs" />
     <Compile Include="Helper\BgWorker.cs" />
     <Compile Include="Helper\CallApiRpMsg.cs" />
+    <Compile Include="Helper\Converters\AmountWordConvertorDec.cs" />
     <Compile Include="Helper\Converters\CRM\CRMOptionProvider.cs" />
     <Compile Include="Helper\Converters\IsSysTranConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
@@ -650,7 +677,6 @@
     <Compile Include="Global\OptionLst\ProvinceOptLst.cs" />
     <Compile Include="Global\OptionLst\ReadCardOrActCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\RemarkImportanceLst.cs" />
-    <Compile Include="Global\OptionLst\RemittanceTransTypeLst.cs" />
     <Compile Include="Global\OptionLst\ReturnedMarkerTypeLst.cs" />
     <Compile Include="Global\OptionLst\RoleOptLst.cs" />
     <Compile Include="Global\OptionLst\RollChipOptLst.cs" />
@@ -907,6 +933,7 @@
     <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
     <Compile Include="Models\APICallLoggingModel.cs" />
+    <Compile Include="Models\BlackListMatchModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartPieModel.cs" />
@@ -939,6 +966,7 @@
     <Compile Include="Models\CRM\SC_LookUpByTypeModel.cs" />
     <Compile Include="Models\CRM\SC_TaskSheetModel.cs" />
     <Compile Include="Models\CRM\MultipleSelection.cs" />
+    <Compile Include="Models\CustBlackHitTranModel.cs" />
     <Compile Include="Models\DeviceModel.cs" />
     <Compile Include="Models\eAgentMDModel.cs" />
     <Compile Include="Models\GetAgentIsCreateQualifiedCashChipModel.cs" />
@@ -1101,6 +1129,8 @@
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SUNERP\GetTelebetGameHistByAdmissionIDModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeHeaderModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranCageModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
     <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
@@ -1780,6 +1810,7 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Constants\" />
     <Folder Include="Models\GoogleTranslate\" />
   </ItemGroup>
   <ItemGroup>

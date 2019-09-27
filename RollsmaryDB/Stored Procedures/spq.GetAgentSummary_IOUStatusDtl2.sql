@@ -29,6 +29,7 @@ CREATE PROCEDURE [spq].[GetAgentSummary_IOUStatusDtl2]
 )
 AS
 BEGIN
+
 	SET NOCOUNT ON
     -- Clone for VS get DataStructure ------
  --   DECLARE @sRtnLst TABLE
@@ -38,7 +39,7 @@ BEGIN
 	--	wCageCName		NVARCHAR(20), --Mod by Ivan Tsang 2017/02/23
 	--	wHasIOUBonusHold	NVARCHAR(1),
 	--	wAgentCode		NVARCHAR(20),
-	--	wAgentCName		NVARCHAR(30),
+	--	wAgentCName		NVARCHAR(50),
 	--	wCurDateTime	datetime,
 	--	wBorrower		NVARCHAR(30),
 	--	wRefNo			VARCHAR(15),
@@ -136,7 +137,7 @@ BEGIN
 			From cteAllIOUTran e
         	--inner join (Select * from #sTmpLevelList) va on va.wAgentCodeIn = e.wAgentCodeIn			
 		WHERE
-			e.wTranType In ('IO','CIO','SO')  
+			e.wTranType In ('IO','CIO','SO','PO')  
 			And e.wStatus = 'O'
 			And (@pCompNo = 0 Or e.wCompNo = @pCompNo)
 			And (@pCageCodeIn = 0 Or e.wCageCodeIn = @pCageCodeIn)
@@ -177,9 +178,11 @@ BEGIN
 	--Bonus IOU?
 	,cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wIOURefNo from arch.vwRollTranDtl WITH (nolock)
+		Select vrtd.RowID, vrtd.wTranNo, vrtd.wIOURefNo from arch.vwRollTranDtl vrtd WITH (nolock)
+		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=vrtd.RowID
 		UNION ALL
-		Select RowID, wTranNo, wIOURefNo from dbo.eRollTranDtl WITH (nolock)
+		Select rtd.RowID, rtd.wTranNo, ertdi.wIOURefNo from dbo.eRollTranDtl rtd WITH (nolock)
+		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=rtd.RowID
 	),
 	cteAllIOUBonus AS (
 	   SELECT wRollTranNo, wStatus FROM dbo.eIOUBonus AS eib
@@ -236,6 +239,8 @@ BEGIN
 		DROP TABLE #sTmpLevelList
 
 END
+
+
 
 
 GO

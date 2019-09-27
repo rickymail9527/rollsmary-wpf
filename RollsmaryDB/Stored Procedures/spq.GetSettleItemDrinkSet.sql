@@ -72,8 +72,25 @@ BEGIN
 	SET @sIsMacauCompNo = (CASE WHEN (SELECT count(*) FROM mCompany WHERE wCompNo=@pCompNo and wLocationGrp = 'mac01') >0 THEN 'Y' ELSE 'N' END)
 	----
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1),
+				@sUseArchSettleItemSetLevel VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleItemSetLevel';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleItemSetLevel OUTPUT;	--varchar(1)
 
 	--------------------------------------------------------------------------------------
 	Declare @sInclude smallint
@@ -117,7 +134,7 @@ BEGIN
 			WITH cteAllSettleItemSet AS (
 			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM dbo.eSettleItemSet AS esis
 			    UNION ALL
-			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		     )
 			INSERT INTO @sSettleItemSet
 				SELECT  s.RowID, s.wCompNo, s.wAgentCodeIn, '', '', '', wPeriodCodeIn
@@ -135,7 +152,7 @@ BEGIN
 			WITH cteAllSettleItemSet AS (
 			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM dbo.eSettleItemSet AS esis
 			    UNION ALL
-			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		     )
 			INSERT INTO @sSettleItemSet
 				SELECT  s.RowID, s.wCompNo, s.wAgentCodeIn, '', '', '', wPeriodCodeIn
@@ -153,7 +170,7 @@ BEGIN
 		WITH cteAllSettleItemSetLevel AS (
 			 SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wType FROM dbo.eSettleItemSetLevel AS esisl
 			 UNION ALL
-			 SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wType FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+			 SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wType FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArchSettleItemSetLevel = 'Y'
 		)
 		INSERT INTO @sAgentLstAllTemp
 			SELECT DISTINCT t.wAgentCodeIn
@@ -178,7 +195,7 @@ BEGIN
 		WITH cteAllSettleItemSet AS (
 			 SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo FROM dbo.eSettleItemSet AS esis
 			 UNION ALL
-			 SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		)
 		INSERT INTO @sSettleItemSet
 			SELECT s.RowID, s.wCompNo, s.wAgentCodeIn, '', '', '', wPeriodCodeIn

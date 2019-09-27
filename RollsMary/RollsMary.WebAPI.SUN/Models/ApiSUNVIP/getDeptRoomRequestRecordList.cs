@@ -285,6 +285,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         [XmlAttribute]
         [JsonProperty("content")]
         public string wMessage { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("file")]
+        public string wFile { get; set; }
     }
 
     public class getDeptRoomOptionSetRp : SUNVIPApiResponseBase {
@@ -366,6 +370,81 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
     public class DeptRoomResponeModel {
         [JsonProperty("rowid")]
         public long RowID { get; set; }
+    }
+
+    [JsonObject]
+    [Serializable]
+    [XmlRoot("Filter")]
+    public class GetDeptRoomSummaryReportRt {
+        [XmlAttribute]
+        [JsonProperty("adAccount")]
+        public string pADAccount { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("region")]
+        public string pRegion { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("longRoom")]
+        public string pLongRoom { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("hotelRID")]
+        public long pHotelRID { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("startDate")]
+        public string pStartDate { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("endDate")]
+        public string pEndDate { get; set; }
+    }
+
+    public class GetDeptRoomSummaryReportRp : SUNVIPApiResponseBase {
+        [JsonProperty("result")]
+        public string wResult { get; set; }
+    }
+
+    [JsonObject]
+    [Serializable]
+    [XmlRoot("Filter")]
+    public class GetAgentRollingRoomCntSMSRt {
+        [XmlAttribute]
+        [JsonProperty("lunarCalendar")]
+        public string pLunarCalendar { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("firstStartDate")]
+        public string pFirstStartDate { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("firstEndDate")]
+        public string pFirstEndDate { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("secondStartDate")]
+        public string pSecondStartDate { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("secondEndDate")]
+        public string pSecondEndDate { get; set; }
+    }
+
+    public class GetAgentRollingRoomCntSMSRp : SUNVIPApiResponseBase {
+        [JsonProperty("result")]
+        public string wResult { get; set; }
+    }
+
+    [JsonObject]
+    public class GetDeptRoomRequestChatImageRt {
+        [JsonProperty("file")]
+        public string pFileStreamID { get; set; }
+    }
+
+    public class GetDeptRoomRequestChatImageRp : SUNVIPApiResponseBase {
+        [JsonProperty("result")]
+        public string wResult { get; set; }
     }
 
     public class DateTimeConverter : IsoDateTimeConverter {

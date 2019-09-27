@@ -56,8 +56,19 @@ AS
 	SET @pBorrower = ISNULL(@pBorrower,'');
 
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pCurDateFrom, '1990-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pCurDateFrom, '1990-01-01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchIOUTran VARCHAR(1);
+
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@pCurDateFrom, '1990-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchIOUTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllIOUTran AS (
 		  SELECT RowID, wRefNo, wCurrCode, wAmountHKD, wTranType, wTotSetAmt, wPenaltyRtnAmount, wBPlayRefNo, wCreditDay,
@@ -68,7 +79,7 @@ AS
 		  SELECT RowID, wRefNo, wCurrCode, wAmountHKD, wTranType, wTotSetAmt, wPenaltyRtnAmount, wBPlayRefNo, wCreditDay,
 		  wCheckOutDateTime, wCurDateTime, wOrgDate, wTelbSessionID, wAgentCodeIn, wUpdBy, wCompNo, wCustomerRid, wCageCodeIn,
 		  wRoveRefNo, wDate, wRoveUpdBy
-		  FROM arch.vwIOUTran AS vit WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  FROM arch.vwIOUTran AS vit WITH (NOLOCK) WHERE @sUseArchIOUTran = 'Y'
 	),
 	cteIOUData
 	AS (
@@ -126,7 +137,7 @@ AS
 				@pCageCodeIn = '' 
 				OR @pCageCodeIn = iou.wCageCodeIn
 				)
-			AND wTranType IN ('SO','IO','CIO')
+			AND wTranType IN ('SO','IO','CIO','PO')
 			AND (
 				@pAgentCodeIn = '' OR iou.wAgentCodeIn = @pAgentCodeIn
 				)
@@ -150,7 +161,7 @@ AS
 			ON iou.wUpdBy = u.RowID
 		LEFT OUTER JOIN dbo.mUsr AS ru WITH (NOLOCK)
 			ON iou.wRoveUpdBy = ru.RowID
-		WHERE wTranType IN ('SR','IR','CIR')
+		WHERE wTranType IN ('SR','IR','CIR','PR')
 	)
 	SELECT 
 		iou.RowID,

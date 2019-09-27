@@ -190,7 +190,12 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// CustChipTranBShiftCommand操作，For 本更電投存卡數 Popup
         /// </summary>
-        CustChipTranBShift
+        CustChipTranBShift,
+
+        /// <summary>
+        /// 切換櫃數表
+        /// </summary>
+        SwitchCounterBal,
     }
 
     /// <summary>
@@ -982,6 +987,11 @@ namespace RollsMary.Share.Global.Constants {
         SALARY_COPY = 1 << 14,
         SALARY_PREVIEW = 1 << 15,
         MD_AGENT_DOC = 1 << 16,
+        MD_CONTRACT = 1 << 17,
+        MD_PROMISSORY = 1 << 18,
+        MD_PROMISSORY_DOC = 1 << 19,
+        MD_CHEQUE = 1 << 20,
+        MD_CHEQUE_DOC = 1 << 21,
     }
 
     public enum StatusType {
@@ -1254,7 +1264,14 @@ namespace RollsMary.Share.Global.Constants {
 
         Confirm,
 
-        WarningConfirm
+        WarningConfirm,
+
+        /// <summary>
+        /// Poup信息
+        /// <para>黑</para>
+        /// </summary>
+        PopupInfo
+
     }
 
     public enum TransferTranType {

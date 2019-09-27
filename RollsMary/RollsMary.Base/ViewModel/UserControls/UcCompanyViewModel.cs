@@ -904,6 +904,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         #endregion
 
         public void Reset() {
+            wLocation = Share.Global.LoginInfo.wLocation;
+            wCompNo = Share.Global.LoginInfo.wCompNo;
         }
     }
 }

@@ -609,3 +609,5 @@ CREATE NONCLUSTERED INDEX [PI_eCapitalTran04] ON [dbo].[eCapitalTran] ([wType], 
 GO
 CREATE NONCLUSTERED INDEX [IdxNC_eCapitalTran_02_wType] ON [dbo].[eCapitalTran] ([wType], [wMType]) INCLUDE ([wAgentCodeIn], [wAmountHKD], [wCompNo], [wTranType]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eCapitalTran_04] ON [dbo].[eCapitalTran] ([wType], [wStatus], [wIOURefNo]) INCLUDE ([wTranType]) ON [OLTP_IFG]
+GO

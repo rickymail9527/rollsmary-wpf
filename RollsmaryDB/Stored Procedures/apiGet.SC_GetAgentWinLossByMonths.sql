@@ -63,8 +63,18 @@ BEGIN
 	END
 	SET @sFromYearMth = substring(convert(NVARCHAR, (dateadd(month, (@sShowMonths - 1)*-1, convert(DATE, @sYear+@sMonth + '01'))), 112), 1, 6)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sFromYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sFromYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @sFromYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	--get 下線
 	SELECT * INTO #subAgentCodeInRolling FROM dbo.fnGetLevelListWithFilter(NULL, @sYear + @sMonth, 'N', 'Y', '', @sAgentCodeIn, 0, 'N')
@@ -73,7 +83,7 @@ BEGIN
 	--------------------------------------------------------------------------------------------------------------------------------
 			;With cteAllRollTran AS
 			(
-				Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wShowType from dbo.eRollTran WITH (nolock)
 			)
@@ -97,4 +107,5 @@ BEGIN
 					DATEDIFF(MONTH, convert(DATE, s.wYear+ s.wMonth + '01'), convert(DATE, @sYear+@sMonth + '01')) +1  > 0
 					GROUP BY s.wYear, s.wMonth, cwt.wCurrCode
 END
+
 GO

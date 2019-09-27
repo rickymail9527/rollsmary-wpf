@@ -14,6 +14,7 @@ using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.Others.ViewModel {
@@ -26,10 +27,11 @@ namespace RollsMary.Others.ViewModel {
 
         #region private properties
         private IOthersRepository _repository = new OthersRepository();
+        private Base.Service.IBaseRepository _baserepository = new Base.Service.BaseRepository();
         #endregion private properties
 
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.SUNERP_REMITTANCE_EXCHNAGE;
+            FunctionCd = ViewModelCode.SUNERP_REMITTANCE_EXCHANGE;
             ModuleTitle = Lang.typeREMITTANCETRANLST_Core;
             TitleName = Lang.typeREMITTANCETRANLST_Core;
 
@@ -38,7 +40,7 @@ namespace RollsMary.Others.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            Run_SearchCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -70,10 +72,19 @@ namespace RollsMary.Others.ViewModel {
 
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusExchangeOptLst.Options, pUcList_ItemListName = Lang.wTradingStatus });
 
-                    _spvm.UcList1VM.SelectedValue = "A";
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusOptLst.Options, pUcList_ItemListName = Lang.txtType
+                    });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = Share.Global.OptionLst.Remittance.RecStatusExchangeOptLst.Options.Where(q => q.Key != "R").ToList(), pUcList_ItemListName = Lang.wTradingStatus
+                    });
+
+                    _spvm.UcList1VM.SelectedValue = "0";
+                    _spvm.UcList2VM.SelectedValue = "A";
 
 
                 }
@@ -126,6 +137,36 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
+        private RelayCommand<object> __CancelCommand;
+        public RelayCommand<object> CancelCommand {
+            get {
+                if (__CancelCommand == null) {
+                    __CancelCommand = new RelayCommand<object>((param) => OnCancel(param));
+                }
+                return __CancelCommand;
+            }
+        }
+
+        private RelayCommand<object> __ReserveCommand;
+        public RelayCommand<object> ReserveCommand {
+            get {
+                if (__ReserveCommand == null) {
+                    __ReserveCommand = new RelayCommand<object>((param) => OnReserve(param));
+                }
+                return __ReserveCommand;
+            }
+        }
+
+        private RelayCommand<object> __RemarkCommand;
+        public RelayCommand<object> RemarkCommand {
+            get {
+                if (__RemarkCommand == null) {
+                    __RemarkCommand = new RelayCommand<object>((param) => PopUpAgentRemark(param));
+                }
+                return __RemarkCommand;
+            }
+        }
+
         private ICommand _PopDetail;
 
         public ICommand PopDetail {
@@ -144,12 +185,13 @@ namespace RollsMary.Others.ViewModel {
         public override bool Before_SearchCommand() {
             SearchStr = _spvm.GetSearchStr();
 
-
             return base.Before_SearchCommand();
         }
         public override void Run_SearchCommand() {
+
             SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
+
             base.Run_SearchCommand();
         }
 
@@ -168,10 +210,33 @@ namespace RollsMary.Others.ViewModel {
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            ((EditRemittanceTranMessage)pParam).pUpdBy = UpdateUserRid ?? 0;
             switch (pActionType) {
                 case "UPDATE":
-                    ((EditRemittanceTranMessage)pParam).pUpdBy = UpdateUserRid ?? 0;
-                    CreatePopup(typeof(View.Popup.RemittanceExchangeView), ViewModelCode.REMITTANCETRAN_EXCHANGE, pParam, false, pParam.bActionType, true, false);
+                    CreatePopup(typeof(View.Popup.RemittanceExchangeView), ViewModelCode.REMITTANCETRAN_EXCHANGE, pParam, false, pParam.bActionType, true, true);
+                    break;
+                case "RESERVE":
+                    SetRemittanceExchangeRp _ur = _repository.SetRemittanceExchange(
+                    new SetRemittanceExchangeRt() {
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        pCompNo = LoginInfo.wCompNo,
+                        bCageCodeIn = LoginInfo.wCageCodeIn,
+                        bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
+                        bMainCounter = LoginInfo.wCounterMain,
+                        pData = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)pParam).bData).SubList.ToArray(),
+                        pUpdBy = UpdateUserRid ?? 0,
+                        pAuthBy = UpdateAuthRid ?? 0,
+                        pTryRun = 'N',
+                        pIsCancel = 'N',
+                        pIsReserved = 'Y',
+                    });
+
+                    if (_ur.ErrCode == 0) {
+                        LoadData();
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + _ur.msg);
+                    }
+
                     break;
             }
         }
@@ -196,7 +261,8 @@ namespace RollsMary.Others.ViewModel {
                 _rt.pCageCodeIn = LoginInfo.wCageCodeIn;
                 _rt.pFmDT = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wFmDateTime : null;
                 _rt.pToDT = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wToDateTime : null;
-                _rt.pRecStatus = (_spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? _spvm.UcList1VM.SelectedItem.Key : "A"; ;
+                _rt.pRemittanceRecStatus = (_spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? int.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0;
+                _rt.pRecStatus = (_spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.Key : "A";
                 _rt.pageNum = _UcPagerVM.PageNum;
                 _rt.pageSize = _UcPagerVM.PageSize;
 
@@ -209,10 +275,11 @@ namespace RollsMary.Others.ViewModel {
 
                     List<GetRemittanceTranExchangeHeaderModel> result = _u.wLst.GroupBy(g => g.BatchUUID)
                         .Select(s => new GetRemittanceTranExchangeHeaderModel {
+                            AgentCodeIn = s.First().AgentCodeIn,
                             BatchUUID = s.First().BatchUUID,
                             IsPriority = s.Max(c => c.IsPriority),
                             RecStatus = s.First().RecStatus,
-                            
+                            TranType = s.First().TranType,
                             UUID = s.First().UUID,
                             UpdBy = s.First().UpdBy,
                             AuthBy = s.First().AuthBy,
@@ -223,8 +290,10 @@ namespace RollsMary.Others.ViewModel {
                             AuthByCName = s.First().AuthByCName,
                             UpdByExchangeCName = s.First().UpdByExchangeCName,
                             AuthByExchangeCName = s.First().AuthByExchangeCName,
+                            ReservedByCName = s.First().ReservedByCName,
                             UpdDtExchange = s.First().UpdDtExchange,
                             RecStatusExchange = s.First().RecStatusExchange,
+                            CancelRemark = s.First().CancelRemark,
                             //Amt_CR = s.Where(c => c.TranType == "CR").Sum(c => c.RecStatus == 3 ? c.TransferredAmt : c.RefundedAmt),
                             //Amt_CS = s.Where(c => c.TranType == "CS").Sum(c => c.RecStatus == 3 ? c.TransferredAmt : c.RefundedAmt),
                         }).ToList();
@@ -255,15 +324,54 @@ namespace RollsMary.Others.ViewModel {
 
         private void OnExchange(object pData) {
             var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
+            __PageAgentCodeIn = selectedItem.AgentCodeIn;
+            selectedItem.SubList.ForEach(sub => sub.WithStore = selectedItem.WithStore ? 'Y' : 'N');
 
             Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE });
 
         }
+        private void OnCancel(object pData) {
+            var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
+            if (ShowDialogMessage(Lang.msgConfirmCancel, DialogType.WarningConfirm)) {
+                selectedItem.SubList.ForEach(sub => sub.WithStore = selectedItem.WithStore ? 'Y' : 'N');
+                CreatePopup(typeof(View.Popup.RemittanceExchangeCancelView), ViewModelCode.SUNERP_REMITTANCE_CANCEL
+                    , new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE }
+                    , true, ActionType.UPDATE, true, false);
+
+            }
+        }
+        private void OnReserve(object pData) {
+            var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
+            selectedItem.SubList.ForEach(sub => sub.WithStore = selectedItem.WithStore ? 'Y' : 'N');
+            Check_ActionCodeProcess("RESERVE", new EditRemittanceTranMessage() { bData = selectedItem });
+        }
+
 
         private void OnPopDetail(object pRecord) {
             var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pRecord);
 
             CreatePopup_TransferAllTran(selectedItem.UUID);
+        }
+
+
+        private async void PopUpAgentRemark(object pData) {
+            var selectedItem = ((GetRemittanceTranExchangeModel)pData);
+            string pAgentCodeIn = selectedItem.AgentCodeIn;
+
+            var _AgentRemarkResult = new List<Base.BaseService.GetAgentRemarkHisForAgentSummayResult>();
+
+            Base.BaseService.GetAgentRemarkHistoryRp _agentRemarkHistoryRp = await _baserepository.GetAgentRemarkHistoryListAsync(new Base.BaseService.GetAgentRemarkHistoryRt() {
+                pAgentCodeIn = pAgentCodeIn,
+                pCompNo = LoginInfo.wCompNo,
+                pUserRid = LoginInfo.wUserRid ?? 0,
+                pForFunc = "",
+                pLocation = ""
+            });
+
+            if (_agentRemarkHistoryRp.mLst != null)
+                _agentRemarkHistoryRp.mLst.ToList().ForEach(e => _AgentRemarkResult.Add(e.CastWithPropertyNames<Base.BaseService.GetAgentRemarkHisForAgentSummayResult>()));
+
+            new Task(() => CreatePopup_AgentRemark(pAgentCodeIn, _AgentRemarkResult.ToArray())).Start();
         }
 
 

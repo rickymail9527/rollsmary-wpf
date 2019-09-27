@@ -1269,6 +1269,7 @@ namespace RollsMary.Agent.ViewModel {
             get { return __highlyValuedRemark; }
             set { Set(() => HighlyValuedRemark, ref __highlyValuedRemark, value); }
         }
+
         //IsBusy
 
         private bool __IsCompAllStatusBusy = false;

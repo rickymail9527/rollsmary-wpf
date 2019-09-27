@@ -43,6 +43,7 @@ BEGIN
 		,wDate				DATETIME2(7)
 		,wUpdBy				BIGINT
 		,wUpdByCName		NVARCHAR(30)
+		,wCageCName			NVARCHAR(30)
 	);
 	/*
 	--EDMX
@@ -67,12 +68,13 @@ BEGIN
 		,wDate				DATETIME2(7)
 		,wUpdBy				BIGINT
 		,wUpdByCName		NVARCHAR(30)
+		,wCageCName			NVARCHAR(30)
 	);
 
 	SELECT wRowId, wCompNo,wCompCName,wAgentCodeIn	   
 				,wAgentCName,wAgentCode_Display, wCustomerRid, wTelbCustomerID,wStoreType, wCurrCode,wCashChip			
 				,wCashChipBal,wRemark, wCurDateTime, wDepositor, wTranType, wTranTypeDesc		
-				,wDate,wUpdBy, wUpdByCName 
+				,wDate,wUpdBy, wUpdByCName, wCageCName 
 	FROM @sRtnList
 	return
 	*/
@@ -81,7 +83,7 @@ BEGIN
 		INSERT INTO #RtnList (wCompNo,wCompCName,wAgentCodeIn	   
 				,wAgentCName,wAgentCode_Display, wCustomerRid, wTelbCustomerID,wStoreType, wCurrCode,wCashChip			
 				,wCashChipBal,wRemark, wCurDateTime, wDepositor, wTranType, wTranTypeDesc		
-				,wDate,wUpdBy, wUpdByCName)
+				,wDate,wUpdBy, wUpdByCName, wCageCName)
 		SELECT	0 as wCompNo 
 				, '' as wCompCName
 				, e.wAgentCodeIn
@@ -101,10 +103,11 @@ BEGIN
 				, cast(null as datetime2(7)) as wDate	
 				, '' as wUpdBy
 				, '' as wUpdByCName
+				, '' AS wCageCName
 		FROM dbo.eCustomerChipTran e with (nolock)
 		inner join dbo.mAgent a with (nolock) on a.wAgentCodeIn=e.wAgentCodeIn
 		inner join dbo.mCustomer c with (nolock) on c.RowID = e.wCustomerRid
-		inner join dbo.mCompany m on m.wCompNo =e.wCompNo	
+		inner join dbo.mCompany m on m.wCompNo =e.wCompNo
 		where e.wType='TB' 
 				and wStoreType=@pStoreType
 				and (@pCurrCode='' or e.wCurrCode=@pCurrCode)
@@ -121,7 +124,7 @@ BEGIN
 		INSERT INTO #RtnList (wCompNo,wCompCName,wAgentCodeIn	   
 				,wAgentCName,wAgentCode_Display, wCustomerRid, wTelbCustomerID,wStoreType, wCurrCode,wCashChip			
 				,wCashChipBal,wRemark, wCurDateTime, wDepositor, wTranType, wTranTypeDesc		
-				,wDate,wUpdBy, wUpdByCName)
+				,wDate,wUpdBy, wUpdByCName, wCageCName)
 		SELECT	e.wCompNo 
 				, m.wCName as wCompCName
 				, e.wAgentCodeIn
@@ -141,11 +144,13 @@ BEGIN
 				, e.wDate	
 				, e.wUpdBy
 				, u.wCName as wUpdByCName
+				, mcg.wCName AS wCageCName
 		FROM dbo.eCustomerChipTran e with (nolock)
 		inner join dbo.mAgent a with (nolock) on a.wAgentCodeIn=e.wAgentCodeIn
 		inner join dbo.mCustomer c with (nolock) on c.RowID = e.wCustomerRid
 		inner join dbo.mCompany m on m.wCompNo=e.wCompNo
 		inner join dbo.mUsr u with (nolock) on u.RowID = e.wUpdBy
+		LEFT JOIN dbo.mCage mcg WITH (NOLOCK) ON mcg.wCageCodeIn = e.wCageCodeIn
 		where e.wType='TB' 
 				and wStoreType=@pStoreType
 				and e.wCurrCode=@pCurrCode
@@ -160,7 +165,7 @@ BEGIN
 	SELECT wRowId, wCompNo,wCompCName,wAgentCodeIn	   
 				,wAgentCName,wAgentCode_Display, wCustomerRid, wTelbCustomerID,wStoreType, wCurrCode,wCashChip			
 				,wCashChipBal,wRemark, wCurDateTime, wDepositor, wTranType, wTranTypeDesc		
-				,wDate,wUpdBy, wUpdByCName 
+				,wDate,wUpdBy, wUpdByCName, wCageCName 
 	FROM #RtnList
 	ORDER BY wTelbCustomerID
 

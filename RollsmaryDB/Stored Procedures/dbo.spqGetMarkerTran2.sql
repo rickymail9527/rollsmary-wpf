@@ -38,28 +38,31 @@ BEGIN
 	SET NOCOUNT ON
 	DECLARE @sAmtUnit int = 10000
 
-  --  declare @taResult table 
-  --  (
-  --  	wRowID				BIGINT IDENTITY (1, 1) NOT NULL,
-		--wRptType			NVARCHAR(1) NOT NULL,
-		--wAgentCodeIn varchar(14) NOT NULL,
-		--wAgentCode			NVARCHAR(30) NULL,
-		--wAgentCode_Display	NVARCHAR(40) NULL,
-		--wAgentName			NVARCHAR(40) NULL,
-		--wTranDate			DATETIME NOT NULL DEFAULT GETDATE(),
-		--wCompName			NVARCHAR(40) NULL,
-		--wORefNo varchar(15) NULL DEFAULT '',
-		--wRRefNo varchar(15) NULL DEFAULT '',
-		--wTranType varchar(5)	NULL DEFAULT '',
-		--wOAmt				NUMERIC(18,4)	NOT NULL DEFAULT 0,
-		--wRAmt				NUMERIC(18,4)	NOT NULL DEFAULT 0,
-		--wTranAmt			NUMERIC(18,4)	NOT NULL DEFAULT 0,
-		--wBalAmt				NUMERIC(18,4)	NOT NULL DEFAULT 0
-		----wSubLineOAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0,
-		----wSubLineRAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0,
-		----wSubLineTranAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0,
-		----wSubLineBalAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0
-  --  )
+ --   declare @taResult table 
+ --   (
+ --   	wRowID				BIGINT IDENTITY (1, 1) NOT NULL,
+	--	wRptType			NVARCHAR(1) NOT NULL,
+	--	wAgentCodeIn varchar(14) NOT NULL,
+	--	wAgentCode			NVARCHAR(30) NULL,
+	--	wAgentCode_Display	NVARCHAR(40) NULL,
+	--	wAgentName			NVARCHAR(40) NULL,
+	--	wTranDate			DATETIME NOT NULL DEFAULT GETDATE(),
+	--	wCompName			NVARCHAR(40) NULL,
+	--	wORefNo varchar(15) NULL DEFAULT '',
+	--	wRRefNo varchar(15) NULL DEFAULT '',		
+	--	wOAmt				NUMERIC(18,4)	NOT NULL DEFAULT 0,
+	--	wOAmtHKD			NUMERIC(18,4)	NOT NULL DEFAULT 0,
+	--	wRAmt				NUMERIC(18,4)	NOT NULL DEFAULT 0,
+	--	wRAmtHKD			NUMERIC(18,4)	NOT NULL DEFAULT 0,
+	--	wBalAmt				NUMERIC(18,4)	NOT NULL DEFAULT 0,
+	--	wBalAmtHKD			NUMERIC(18,4)	NOT NULL DEFAULT 0,
+	--	wCurrCode varchar(3) NULL DEFAULT ''
+	--	--wSubLineOAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0,
+	--	--wSubLineRAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0,
+	--	--wSubLineTranAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0,
+	--	--wSubLineBalAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0
+ --   )
+	--SELECT * FROM @taResult tr RETURN
     
     CREATE TABLE #taResult
     (
@@ -72,9 +75,12 @@ BEGIN
 		wRRefNo varchar(15) NULL DEFAULT '',
 		wTranType varchar(5)	NULL DEFAULT '',
 		wOAmt				NUMERIC(18,4)	NOT NULL DEFAULT 0,
+		wOAmtHKD			NUMERIC(18,4)	NOT NULL DEFAULT 0,
 		wRAmt				NUMERIC(18,4)	NOT NULL DEFAULT 0,
+		wRAmtHKD			NUMERIC(18,4)	NOT NULL DEFAULT 0,
 		wTranAmt			NUMERIC(18,4)	NOT NULL DEFAULT 0,
 		wBalAmt				NUMERIC(18,4)	NOT NULL DEFAULT 0,
+		wBalAmtHKD			NUMERIC(18,4)	NOT NULL DEFAULT 0,
 		wSortID				BIGINT DEFAULT 0,
 		wCurrCode varchar(3) NULL DEFAULT ''
 		--wSubLineOAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0,
@@ -94,8 +100,11 @@ BEGIN
 		wTranDate			DATETIME NOT NULL DEFAULT GETDATE(),
 		wCompName			NVARCHAR(5)	NULL DEFAULT '',
 		wBalAmt				NUMERIC(18,4)	NOT NULL DEFAULT 0,
+		wBalAmtHKD			NUMERIC(18,4)	NOT NULL DEFAULT 0,
 		wSubLineIOUAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0,
+		wSubLineIOUAmtHKD	NUMERIC(18,4)	NOT NULL DEFAULT 0,
 		wSubLineSIOUAmt		NUMERIC(18,4)	NOT NULL DEFAULT 0,
+		wSubLineSIOUAmtHKD	NUMERIC(18,4)	NOT NULL DEFAULT 0,
 		wCurrCode 			varchar(3) NULL DEFAULT ''
 	)
     
@@ -152,18 +161,22 @@ BEGIN
 	if (@pAgentCodeIn = '') begin
 		Insert #sTmpLevelList 
 			Select vs.wAgentCodeIn, vs.wLvlAgentCodeIn, 0 From mAgentLevel vs
+			INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = vs.wAgentCodeIn
 			Where (wEffectYearMth <= @sYearMth And (wExpireYearMth ='' Or wExpireYearMth >= @sYearMth)) And
-					((@pShowSubLevel = 'N' And wAgentCodeIn = wLvlAgentCodeIn) Or 
+					((@pShowSubLevel = 'N' And vs.wAgentCodeIn = wLvlAgentCodeIn) Or 
 					@pShowSubLevel In ('Y'))
+					AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 	end
 	else begin
 	-- SHR_MODE ---------------------------------------------------------------- 
 			Insert into #sTmpLevelList
-			Select wAgentCodeIn, wLvlAgentCodeIn, 0 as wLevel
-			From dbo.fnGetLevelListWithFilter(null, @sYearMth, 'N', 'N','',@pAgentCodeIn,'0','Y')
+			Select vs.wAgentCodeIn, wLvlAgentCodeIn, 0 as wLevel
+			From dbo.fnGetLevelListWithFilter(null, @sYearMth, 'N', 'N','',@pAgentCodeIn,'0','Y') vs
+			INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = vs.wAgentCodeIn
 			where
-				((@pShowSubLevel = 'N' And wAgentCodeIn = wLvlAgentCodeIn And wLvlAgentCodeIn = @pAgentCodeIn) Or
+				((@pShowSubLevel = 'N' And vs.wAgentCodeIn = wLvlAgentCodeIn And wLvlAgentCodeIn = @pAgentCodeIn) Or
 				(@pShowSubLevel In ('Y') And wLvlAgentCodeIn = @pAgentCodeIn))
+				AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 	------------------------------------------------------------------------------
 	end
 	---------------------------------------------------------------------------------------------------
@@ -184,14 +197,17 @@ BEGIN
 	----
 	-- Normal Marker
 	Insert into #taResult (wRptType, wCompNo, wAgentCodeIn, wTranDate, wORefNo, wRRefNo , 
-				wTranType, wOAmt, wRAmt, wTranAmt, wBalAmt, wCurrCode)
+				wTranType, wOAmt, wOAmtHKD, wRAmt, wRAmtHKD, wTranAmt, wBalAmt, wBalAmtHKD, wCurrCode)
 		select 'D', iou.wCompNo, iou.wAgentCodeIn, iou.wCurDateTime, 
 				(case when right(iou.wTranType,1) = 'O' then iou.wRefNo else '' end),
 				(case when right(iou.wTranType,1) = 'R' then iou.wRefNo else '' end),
 				iou.wTranType, 
 				(case when right(iou.wTranType,1) = 'O' then iou.wAmount else 0 end),
+				(case when right(iou.wTranType,1) = 'O' then iou.wAmountHKD else 0 end),
 				(case when right(iou.wTranType,1) = 'R' then iou.wAmount else 0 end),
+				(case when right(iou.wTranType,1) = 'R' then iou.wAmountHKD else 0 end),
 				(case when right(iou.wTranType,1) = 'O' then 1 else -1 end) * iou.wAmount,
+				0,
 				0,
 				wCurrCode
 		from eIOUTran iou 
@@ -215,7 +231,7 @@ BEGIN
 		and		((iou.wTranType in (@sOTranType, @sRTranType)) or @pIOUGroup = '')
 		and		(@pRefNo = '' or iou.wRefNo = @pRefNo)
 		and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
-		and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
+		and		(iou.wTranType In ('IO','CIO','PO','IR','CIR','PR') or  
 				(iou.wTranType IN ('SO','SR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 		And 
 				(@pType = '' Or iou.wIOUType = @pType)
@@ -225,14 +241,17 @@ BEGIN
 	IF (@sSHRInterfaceOn = 'Y') BEGIN
 		
 		Insert into #taResult (wRptType, wCompNo, wAgentCodeIn, wTranDate, wORefNo, wRRefNo , 
-					wTranType, wOAmt, wRAmt, wTranAmt, wBalAmt, wCurrCode)
+					wTranType, wOAmt, wOAmtHKD, wRAmt, wRAmtHKD, wTranAmt, wBalAmt, wBalAmtHKD, wCurrCode)
 			select 'D', iou.wCompNo, iou.wAgentCodeIn, iou.wCurDateTime, 
 					(case when right(iou.wTranType,1) = 'O' then iou.wRefNo else '' end),
 					(case when right(iou.wTranType,1) = 'R' then iou.wRefNo else '' end),
 					iou.wTranType, 
 					(case when right(iou.wTranType,1) = 'O' then iou.wAmount else 0 end),
+					(case when right(iou.wTranType,1) = 'O' then iou.wAmountHKD else 0 end),
 					(case when right(iou.wTranType,1) = 'R' then iou.wAmount else 0 end),
+					(case when right(iou.wTranType,1) = 'R' then iou.wAmountHKD else 0 end),
 					(case when right(iou.wTranType,1) = 'O' then 1 else -1 end) * iou.wAmount,
+					0,
 					0,
 					wCurrCode
 			from eSpecialIOUTran iou 
@@ -270,7 +289,9 @@ BEGIN
 		with tmpSumIOU as (
 			select iou.wAgentCodeIn,
 				sum(case when right(iou.wTranType,1) = 'O' then iou.wAmount else 0 end) as wSumOAmt,
+				sum(case when right(iou.wTranType,1) = 'O' then iou.wAmountHKD else 0 end) as wSumOAmtHKD,
 				sum(case when right(iou.wTranType,1) = 'R' then iou.wAmount else 0 end) as wSumRAmt,
+				sum(case when right(iou.wTranType,1) = 'R' then iou.wAmountHKD else 0 end) as wSumRAmtHKD,
 				wCurrCode
 			from eIOUTran iou
 				inner join #sTmpLevelList v on v.wAgentCodeIn=iou.wAgentCodeIn
@@ -288,7 +309,7 @@ BEGIN
 				--		))
 			and		(CONVERT(date, wCurDateTime) < @pFDate) 
 			and		((iou.wTranType in (@sOTranType, @sRTranType)) or @pIOUGroup = '')
-			and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
+			and		(iou.wTranType In ('IO','CIO','PO','IR','CIR','PR') or  
 					(iou.wTranType IN ('SO','SR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			And 
 					(@pType = '' Or iou.wIOUType = @pType)
@@ -299,7 +320,9 @@ BEGIN
 		Union All
 			select iou.wAgentCodeIn,
 				sum(case when right(iou.wTranType,1) = 'O' then iou.wAmountHKD else 0 end) as wSumOAmt,
+				sum(case when right(iou.wTranType,1) = 'O' then iou.wAmountHKD else 0 end) as wSumOAmtHKD,
 				sum(case when right(iou.wTranType,1) = 'R' then iou.wAmountHKD else 0 end) as wSumRAmt,
+				sum(case when right(iou.wTranType,1) = 'R' then iou.wAmountHKD else 0 end) as wSumRAmtHKD,
 				wCurrCode
 			from eSpecialIOUTran iou
 				inner join #sTmpLevelList v on v.wAgentCodeIn=iou.wAgentCodeIn
@@ -333,7 +356,7 @@ BEGIN
 		
 		---------------------------------------------------------------------------------------------------------------
 				Select 
-					wAgentCodeIn,Sum(wSumOAmt) as wSumOAmt,sum(wSumRAmt) as wSumRAmt, wCurrCode
+					wAgentCodeIn,Sum(wSumOAmt) as wSumOAmt, Sum(wSumOAmtHKD) as wSumOAmtHKD,sum(wSumRAmt) as wSumRAmt, sum(wSumRAmtHKD) as wSumRAmtHKD, wCurrCode
 				into #SumIOU
 				From
 					tmpSumIOU
@@ -343,8 +366,8 @@ BEGIN
 		--select * from #sTmpLevelList
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-		Insert into #taResult (wRptType, wCompNo, wAgentCodeIn, wTranDate, wOAmt, wRAmt, wCurrCode)
-			select 'B', 0, iou.wAgentCodeIn, @pFDate, iou.wSumOAmt, iou.wSumRAmt , wCurrCode
+		Insert into #taResult (wRptType, wCompNo, wAgentCodeIn, wTranDate, wOAmt, wOAmtHKD, wRAmt, wRAmtHKD, wCurrCode)
+			select 'B', 0, iou.wAgentCodeIn, @pFDate, iou.wSumOAmt, iou.wSumOAmtHKD, iou.wSumRAmt, iou.wSumRAmtHKD, wCurrCode
 			from #SumIOU iou
 				inner join mAgent a on iou.wAgentCodeIn = a.wAgentCodeIn and a.wType = 'Agent'
 				--Left Join @exAgentList at on at.rAgentCodeIn = iou.wAgentCodeIn
@@ -355,8 +378,8 @@ BEGIN
         ---------------------------------------------------------------------------------------------------
 		--select * from #taResult
 		---------------------------------------------------------------------------------------------------
-		Insert into #taResult (wRptType, wCompNo, wAgentCodeIn, wTranDate, wOAmt, wRAmt, wCurrCode)
-			select distinct 'B', 0, m.wAgentCodeIn, @pFDate, 0, 0, wCurrCode
+		Insert into #taResult (wRptType, wCompNo, wAgentCodeIn, wTranDate, wOAmt, wOAmtHKD, wRAmt, wRAmtHKD, wCurrCode)
+			select distinct 'B', 0, m.wAgentCodeIn, @pFDate, 0, 0, 0, 0, wCurrCode
 				from #taResult m 
 				where wRptType = 'D' 
 				and not exists(select wRowID from #taResult bf where bf.wRptType = 'B' and bf.wAgentCodeIn = m.wAgentCodeIn)
@@ -391,8 +414,8 @@ BEGIN
 		DEALLOCATE cuTran
 		*/
 		Insert into #taResult (wRptType, wCompNo, wAgentCodeIn, wTranDate, wORefNo, wRRefNo , 
-								wTranType, wOAmt, wRAmt, wTranAmt, wBalAmt, wCurrCode)
-					Select  'A' , 0, wAgentCodeIn, '1900/01/01', '', '', '', 0,0, wTranAmt, wBalAmt, wCurrCode from #taResult where wRptType ='B'
+								wTranType, wOAmt, wOAmtHKD, wRAmt, wRAmtHKD, wTranAmt, wBalAmt, wCurrCode)
+					Select  'A' , 0, wAgentCodeIn, '1900/01/01', '', '', '', 0,0, 0, 0, wTranAmt, wBalAmt, wCurrCode from #taResult where wRptType ='B'
 
 		update t set wSortID = v.rSortID
 		from #taResult t 
@@ -410,8 +433,8 @@ BEGIN
 		delete from #taResult where wRptType ='A'
 
 		---------------------------------------------------------------------------------------------------
-		INSERT INTO #taResult (wRptType, wCompNo, wAgentCodeIn, wTranDate, wOAmt, wRAmt, wBalAmt, wCurrCode)
-			SELECT 'S', 0, wAgentCodeIn, @pTDate, sum(wOAmt), sum(wRAmt), sum(wTranAmt), wCurrCode
+		INSERT INTO #taResult (wRptType, wCompNo, wAgentCodeIn, wTranDate, wOAmt, wOAmtHKD, wRAmt, wRAmtHKD, wBalAmt, wCurrCode)
+			SELECT 'S', 0, wAgentCodeIn, @pTDate, sum(wOAmt), SUM(wOAmtHKD), sum(wRAmt), sum(wRAmtHKD), sum(wTranAmt), wCurrCode
 				FROM #taResult
 				GROUP BY wAgentCodeIn ,wCurrCode
 		----
@@ -425,13 +448,16 @@ BEGIN
 	---------------------------------------------------------------------------------------------------
 		-------------------------------------------------------------------------------------------------------------------------------------------------------------------	
 --To calculate the subline amount for each agent in the #taResult	
-		INSERT INTO #sublineBalAmt (wRptType,wAgentCodein,wAgentCode,wAgentCode_Display,wAgentName,wTranDate,wCompName,wBalAmt,wSubLineIOUAmt,wSubLineSIOUAmt, wCurrCode)
-		    SELECT 'T',wAgentCodein,'','','',wTranDate,'',0 ,0,0, wCurrCode
+		INSERT INTO #sublineBalAmt (wRptType,wAgentCodein,wAgentCode,wAgentCode_Display,wAgentName,wTranDate,wCompName,wBalAmt,wSubLineIOUAmt, wSubLineIOUAmtHKD,wSubLineSIOUAmt, wSubLineSIOUAmtHKD, wCurrCode)
+		    SELECT 'T',wAgentCodein,'','','',wTranDate,'',0 ,0,0, 0, 0, wCurrCode
 			FROM   #taResult 	
 			WHERE  wRptType = 'S'
 
 		;with tmpIouSubLineAmt as (
-			SELECT mgl.wLvlAgentCodeIn as wAgentCodeIn,sum((case when right(e.wTranType,1) = 'O' then 1 else -1 end) * e.wAmount) as wIouBalAmt, t.wCurrCode as wCurrCode FROM #subLineBalAmt t
+			SELECT mgl.wLvlAgentCodeIn as wAgentCodeIn,
+			SUM((case when right(e.wTranType,1) = 'O' then 1 else -1 end) * e.wAmount) as wIouBalAmt, 
+			SUM((case when right(e.wTranType,1) = 'O' then 1 else -1 end) * e.wAmountHKD) as wIouBalAmtHKD, 
+			t.wCurrCode as wCurrCode FROM #subLineBalAmt t
 									  left join #sTmpLevelList s on  t.wAgentCodeIn = s.wAgentCodeIn
 									  left join mAgentLevel mgl on s.wAgentCodeIn = mgl.wLvlAgentCodeIn 
 									  left join eIOUTRan e on mgl.wAgentCodeIn = e.wAgentCodeIn
@@ -442,7 +468,7 @@ BEGIN
 									  group by mgl.wLvlAgentCodeIn, t.wCurrCode
 		)
 
-		update tempSub set tempSub.wSubLineIOUAmt = t.wIouBalAmt
+		update tempSub set tempSub.wSubLineIOUAmt = t.wIouBalAmt, tempSub.wSubLineIOUAmtHKD = t.wIouBalAmtHKD
 		  from #subLineBalAmt tempSub 
 	inner join tmpIouSubLineAmt t on tempSub.wAgentCodeIn = t.wAgentCodeIn and tempSub.wCurrCode = t.wCurrCode
 	
@@ -453,7 +479,10 @@ BEGIN
 	IF (@sSHRInterfaceOn = 'Y') 
 	BEGIN
 	 ;with tmpSIouSubLineAmt as(
-		select  mgl.wLvlAgentCodeIn as wAgentCodeIn,sum((case when right(e.wTranType,1) = 'O' then 1 else -1 end) * e.wAmount) as wSIouBalAmt, t.wCurrCode
+		select  mgl.wLvlAgentCodeIn as wAgentCodeIn,
+		SUM((case when right(e.wTranType,1) = 'O' then 1 else -1 end) * e.wAmount) as wSIouBalAmt, 
+		SUM((case when right(e.wTranType,1) = 'O' then 1 else -1 end) * e.wAmountHKD) as wSIouBalAmtHKD, 
+		t.wCurrCode
 		  from #subLineBalAmt t
 			left join mAgentLevel mgl on t.wAgentCodeIn = mgl.wLvlAgentCodeIn 
 		    left join #sTmpLevelList s on mgl.wAgentCodeIn = s.wAgentCodeIn 
@@ -468,13 +497,13 @@ BEGIN
 
 	 -- SELECT * from tmpSIouSubLineAmt
 
-	  update tempSub set tempSub.wSubLineSIOUAmt = t.wSIouBalAmt
+	  update tempSub set tempSub.wSubLineSIOUAmt = t.wSIouBalAmt, tempSub.wSubLineSIOUAmtHKD = t.wSIouBalAmtHKD
 		  from #subLineBalAmt tempSub 
 	  inner join tmpSIouSubLineAmt t on tempSub.wAgentCodeIn = t.wAgentCodeIn and tempSub.wCurrCode = t.wCurrCode
 
 	END
 
-	update #subLineBalAmt  set wBalAmt = wSubLineIOUAmt + wSubLineSIOUAmt 
+	update #subLineBalAmt  set wBalAmt = wSubLineIOUAmt + wSubLineSIOUAmt, wBalAmtHKD = wSubLineIOUAmtHKD + wSubLineSIOUAmtHKD
 
 	----------------------------------------------------------------------------------------------------------------------
 		--select * from #subLineBalAmt
@@ -488,7 +517,9 @@ BEGIN
 	---------------------------------------------------------------------------------------------------
 	SELECT t.wRowId as wRowId, t.wRptType as wRptType,t.wAgentCodeIn as wAgentCodeIn, a.wAgentCode as wAgentCode, a.wAgentCode_Display as wAgentCode_Display,
 		   a.wCName as wAgentName, t.wTranDate, c.wShortName as wCompName, t.wORefNo, t.wRRefNo,
-			(t.wOAmt/@sAmtUnit) as wOAmt, (t.wRAmt/@sAmtUnit) as wRAmt, (t.wBalAmt/@sAmtUnit) as wBalAmt, t.wCurrCode as wCurrCode
+			(t.wOAmt/@sAmtUnit) as wOAmt, (t.wOAmtHKD/@sAmtUnit) as wOAmtHKD, 
+			(t.wRAmt/@sAmtUnit) as wRAmt, (t.wRAmtHKD/@sAmtUnit) as wRAmtHKD, 
+			(t.wBalAmt/@sAmtUnit) as wBalAmt, (t.wBalAmtHKD/@sAmtUnit) as wBalAmtHKD, t.wCurrCode as wCurrCode
 	FROM #taResult t
 		inner join mAgent a on t.wAgentCodeIn = a.wAgentCodeIn
 		left join mCompany c on t.wCompNo = c.wCompNo 
@@ -519,6 +550,7 @@ BEGIN
 		DROP TABLE #sTmpSubLineBfList
 
 END
+
 
 
 

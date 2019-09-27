@@ -58,7 +58,7 @@ GO
 	    FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 			RowID BIGINT, wCompNo INT, wCageCodeIn VARCHAR(14), wType VARCHAR(20), wLevel INT, wInstantCodeIn VARCHAR(14), wDesc NVARCHAR(300), 
-			wLineGrp NVARCHAR(10), wLvlAgentCodeIn VARCHAR(14), wCustomerRID BIGINT, wValue VARCHAR(20), wStatus VARCHAR(1), wUpdBy BIGINT, wUpdDt DATETIME2,
+			wLineGrp NVARCHAR(10), wLvlAgentCodeIn VARCHAR(14), wCustomerRID BIGINT, wValue VARCHAR(100), wStatus VARCHAR(1), wUpdBy BIGINT, wUpdDt DATETIME2,
 			RecordState VARCHAR(1)
 	    )
 

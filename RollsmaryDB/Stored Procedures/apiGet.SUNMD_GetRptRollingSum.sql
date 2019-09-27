@@ -58,8 +58,25 @@ BEGIN
 	INSERT INTO #sAgentTypeRatioLst (wAgentCodeIn, wAgentCount, wGamblersCount, wAgentCapital, wGamblersCapital, wAgentType)
 		EXEC [spq].[GetAgentTypeRatioV2] '','','',0
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@sFromDate,'1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@sFromDate,'1900-01-01'))
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCustWinLossTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = ISNULL(@sFromDate,'1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = ISNULL(@sFromDate,'1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	-- All RollTranDtl By Date Range
 	;WITH cteAllRollTranDtl AS
@@ -67,7 +84,7 @@ BEGIN
 		Select
 			RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, wMonth, wDate, wFxRate, wIsMthInterestRoll, wIsLocalCapital
 		from arch.vwRollTranDtl rtd WITH (nolock)
-		WHERE @sUseArch = 'Y' AND (@sFromDate is null or rtd.wDate >= @sFromDate) AND (@sToDate is null or rtd.wDate <= @sToDate)
+		WHERE @sUseArchRollTran = 'Y' AND (@sFromDate is null or rtd.wDate >= @sFromDate) AND (@sToDate is null or rtd.wDate <= @sToDate)
 		UNION ALL
 		Select
 			RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, wMonth, wDate, wFxRate, wIsMthInterestRoll, wIsLocalCapital
@@ -82,7 +99,7 @@ BEGIN
 		Select 
 			rt.RowID, rt.wTranNo, rt.wDate, rt.wAgentCodeIn, rt.wShowType, rt.wCurrCode, rt.wCageCodeIn, rt.wPlayType, rt.wChipCode, rt.wCustType, rt.wTelbSessionID, rt.wCompNo, rt.wCardCode, rt.wWinLoss
 		from arch.vwRollTran rt WITH (nolock)
-		inner join #sAllRollTranDtlByDR rtd ON @sUseArch = 'Y' AND rt.wTranNo = rtd.wTranNo
+		inner join #sAllRollTranDtlByDR rtd ON @sUseArchRollTran = 'Y' AND rt.wTranNo = rtd.wTranNo
 		UNION ALL
 		Select 
 			rt.RowID, rt.wTranNo, rt.wDate, rt.wAgentCodeIn, rt.wShowType, rt.wCurrCode, rt.wCageCodeIn, rt.wPlayType, rt.wChipCode, rt.wCustType, rt.wTelbSessionID, rt.wCompNo, rt.wCardCode, rt.wWinLoss
@@ -103,7 +120,7 @@ BEGIN
 			wRollTypeCode, wReferRID, wRollRatio 
 		FROM arch.vwRollTranDtlRatio AS vrtdr
 		INNER JOIN #sAllRollTranByDR sartbd
-			ON @sUseArch = 'Y' AND sartbd.RowID = vrtdr.wReferRID
+			ON @sUseArchRollTran = 'Y' AND sartbd.RowID = vrtdr.wReferRID
 	), cteAllCustWinLossTran AS (
 		SELECT 
 			ecwlt.RowID, ecwlt.wRollTranNo, ecwlt.wWinLoss, ecwlt.wFxRate 
@@ -115,7 +132,7 @@ BEGIN
 			ecwlt.RowID, ecwlt.wRollTranNo, ecwlt.wWinLoss, ecwlt.wFxRate 
 		FROM arch.vwCustWinLossTran AS ecwlt
 		INNER JOIN #sAllRollTranByDR sartbd
-			ON @sUseArch = 'Y' AND sartbd.wTranNo = ecwlt.wRollTranNo
+			ON @sUseArchCustWinLossTran = 'Y' AND sartbd.wTranNo = ecwlt.wRollTranNo
 	)
 	Select 
 		tat.wAgentType, rt.wCompNo, rt.wDate, m.wAgentCode_Display,
@@ -147,6 +164,7 @@ BEGIN
 		DROP TABLE #sAllRollTranByDR
 
 END
+
 
 
 GO

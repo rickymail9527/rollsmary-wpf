@@ -435,6 +435,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //GetRptOperateExternal_V2Result
+        public List<GetRptOperateExternal_V2Result> GetRptOperateExternalV2List(DateTime? pFromDate, DateTime? pToDate, string pLineGrp) {
+            try {
+                List<GetRptOperateExternal_V2Result> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptOperateExternal_V2(pLineGrp, pFromDate, pToDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //GetRptOperateWinLossCompResult
         public List<GetRptOperateWinLossCompResult> GetRptOperateWinLossComp(string pType, long pOperateCompRID, string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pShowType) {
             try {
@@ -1387,7 +1400,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetAgentSummary_AllIOUTraceResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetAgentSummary_AllIOUTrace(pAgentCodeIn, "", "Y", null, "|IOU||CIOU||F||Y|", 1, int.MaxValue).ToList();
+                    _return = _db.GetAgentSummary_AllIOUTrace(pAgentCodeIn, "", "Y", null, "|IOU||CIOU||F||Y|", "", 1, int.MaxValue).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1445,7 +1458,7 @@ namespace RollsMary.Data.Infos {
                         null,
                         'N',
                         'N',
-                        'Y'
+                        'Y', 'A', "", ""
                         ).ToList();
                 }
                 return _rtnList;
@@ -2437,6 +2450,20 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(e.Message);
             }
         }
+
+        public List<GetRptAgentRemarkHisResult> GetRptAgentRemarkHis(string pLineGrp, string pAgentCodeIn, string pLocation, int pForCompNo, string pCrtDept, int pCompNo, int pImportance, DateTime? pExpireDatetime, DateTime? pFUpdDt, DateTime? pTUpdDt,
+                                                               string pCrtByCName, string pUpdByCName, string pForFunc, string pStatus, string pAgentStatus, string pKeyWords, string pSort) {
+            List<GetRptAgentRemarkHisResult> _lst = null;
+            try {
+                using (var _dc = new ReportDataContext(connectionString_rpt)) {
+                    _lst = _dc.GetRptAgentRemarkHis(pLineGrp, pAgentCodeIn, pLocation, pForCompNo, pCrtDept, pCompNo, pImportance, pExpireDatetime, pFUpdDt, pTUpdDt, pCrtByCName, pUpdByCName, pForFunc, pStatus, pAgentStatus, pKeyWords, pSort).ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptAgentRemarkHis", e);
+                throw new Exception(e.Message);
+            }
+        }
         // 2019-07-12 OP#31598 Add 報表: 股東下線設定->操作日誌報表 
         public List<DataContext.SUNERP.ReportContext.GetRptAgentProfileLogResult> GetRptAgentProfileLog(string pAgentCodeIn, DateTime? pFDate, DateTime? pToDate, string pLogGroup) {
             List<DataContext.SUNERP.ReportContext.GetRptAgentProfileLogResult> _rtnList = null;
@@ -2450,7 +2477,7 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
-		
+
         public List<WS_OPDB.GetRptOperateResult> GetRptOperate(WS_OPDB.GetRptOperateRt pRt) {
             List<WS_OPDB.GetRptOperateResult> _lst = new List<WS_OPDB.GetRptOperateResult>();
             WS_OPDB.OperateDbSoapClient _opDbs = new WS_OPDB.OperateDbSoapClient();
@@ -2533,6 +2560,62 @@ namespace RollsMary.Data.Infos {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("OP_GetValue_RptOperate", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetLookUpByTypeByActiveResult> GetLookUpByTypeByActive(string pType, string pCode) {
+            try {
+                List<GetLookUpByTypeByActiveResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetLookUpByTypeByActive(pType, pCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetLookUpByTypeByActive", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.ReportContext.GetRptBlackListTranLogResult> GetRptBlackListTranLog(DateTime? pFDate, DateTime? pToDate, string pAgentCodeIn, int pCompNo, string pLogTransferType) {
+            List<DataContext.SUNERP.ReportContext.GetRptBlackListTranLogResult> _rtnList = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _rtnList = _dc.GetRptBlackListTranLog(pFDate, pToDate, pAgentCodeIn, pCompNo, pLogTransferType).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAgentProfileLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+		
+		
+        public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
+                                                                char? pShowOutStanding, int pPageSize, int pPageNum, string pCurrCode, string pRefTranNo, string pSort) {
+            try {
+                List<GetRollingCenterLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRollingCenterLst(pAgentCodeIn, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
+                                                      pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, pSort).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public Dictionary<string, List<GetRollingCenterDetailsLstResult>> GetRollingCenterDetailsLst(List<RollingCentreGuidModel> pGuidBatchList) {
+            try {
+                Dictionary<string, List<GetRollingCenterDetailsLstResult>> _return = null;
+                XElement pXML = null;
+                string _pXMLStr = Transform.ToXML<RollingCentreGuidModel>(pGuidBatchList).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRollingCenterDetailsLst(pXML).GroupBy(r => r.wBatchGuid).ToDictionary(r => r.Key, r => r.ToList());
+                }
+                return _return;
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }

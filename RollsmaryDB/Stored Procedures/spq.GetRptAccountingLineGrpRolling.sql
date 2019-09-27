@@ -5,7 +5,7 @@ GO
 
 CREATE PROCEDURE [spq].[GetRptAccountingLineGrpRolling] ( /*
 		會計: 各線轉碼報表 (OP#15916)
-		EXEC spq.GetRptAccountingLineGrpRolling '201410'
+		EXEC spq.GetRptAccountingLineGrpRolling '201802'
 	*/ @pYearMth AS VARCHAR(6) )
 AS
     BEGIN
@@ -111,28 +111,31 @@ AS
                     )
                     SELECT  'LINEGRP' ,
                             r.wCompNo ,
-                            wLineGrp = ISNULL(a.wLineGrp, 'ZCD') ,
+                            CASE WHEN a.wShareGrp='ZCD' THEN 'ZCD' ELSE  a. wLineGrp  END AS wLingGrp,   -- = ISNULL(a.wLineGrp, 'ZCD') ,
                             'HKD' AS wCurrCode ,
                             'N' ,
                             wRolling = SUM(r.wRolling / ISNULL(wFxRateDivide, 1)) / 10000 ,
                             '' ,
                             ''
                     FROM    cteRolling r
-                            LEFT JOIN cteRateToHKD ra ON r.wCurrCode = ra.wCurrCode
-                            LEFT JOIN mAgent a ( NOLOCK ) ON r.wAgentCodeIn = a.wAgentCodeIn
-                                                             AND a.wLineGrp IN ( 'F', 'N', 'Q', 'R', 'S', 'V', 'U', 'P', 'ZCD' )
-                            LEFT JOIN ( SELECT  wAgentCodeIn
-                                        FROM    mAgentLevel al
-                                        WHERE   wLvlAgentCodeIn = '9500026671'
-                                        GROUP BY wAgentCodeIn
-                                      ) al ON al.wAgentCodeIn = r.wAgentCodeIn
+                            INNER JOIN mAgent a ( NOLOCK ) ON r.wAgentCodeIn = a.wAgentCodeIn
+                                                             AND ( a.wLineGrp IN ( 'F', 'N', 'Q', 'R', 'S', 'V', 'U', 'P' )
+                                                                   OR a.wShareGrp IN ( 'ZCD' )
+                                                                 )
+							LEFT JOIN cteRateToHKD ra ON r.wCurrCode = ra.wCurrCode                            
+                            --LEFT JOIN ( SELECT  wAgentCodeIn
+                            --            FROM    mAgentLevel al
+                            --            WHERE   wLvlAgentCodeIn = '9500026671'
+                            --            GROUP BY wAgentCodeIn
+                            --          ) al ON al.wAgentCodeIn = r.wAgentCodeIn
                             INNER JOIN mCompany c ON r.wCompNo = c.wCompNo
-                    WHERE   ( a.wAgentCodeIn IS NOT NULL
-                              OR al.wAgentCodeIn IS NOT NULL
-                            )
+                    --WHERE   ( a.wAgentCodeIn IS NOT NULL
+                    --         -- OR al.wAgentCodeIn IS NOT NULL
+                    --        )
                     GROUP BY r.wCompNo ,
                             c.wSortSeq ,
-                            a.wLineGrp
+                            --a.wLineGrp
+							CASE WHEN a.wShareGrp='ZCD' THEN 'ZCD' ELSE  a. wLineGrp  END
                     UNION ALL
                     SELECT  'ALL_ROLLING' ,
                             r.wCompNo ,

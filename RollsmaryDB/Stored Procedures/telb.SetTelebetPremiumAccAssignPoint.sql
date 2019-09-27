@@ -28,6 +28,7 @@ CREATE PROCEDURE [telb].[SetTelebetPremiumAccAssignPoint]
 	@pAgentTotCustCurTableBal_PHP		NUMERIC(18,4) = 0,
 
 	@pFundInRid							BIGINT = 0,
+	@pFmCustCurTableBal					NUMERIC(18,4) = 0,
 	@pXML								XML,
 
     @pErrCode							INT = 0 OUTPUT,
@@ -38,7 +39,7 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	--/* DBML
+	/* DBML
 	DECLARE @sRtn TABLE (
 		wZoneCD					VARCHAR(5),
 		wChipCode				VARCHAR(10),
@@ -53,13 +54,20 @@ BEGIN
 	SELECT * FROM @sRtn sr
 	--*/
 
+	IF (SELECT patindex('%.%',reverse(replace(rtrim(replace(convert(varchar(100),@pAmount),'0',' ')),' ','0')))-1) > 0
+	BEGIN
+		SET @pErrCode = 999
+		SET @pErrMsg = 'System Error'
+		RETURN;
+	END
+
 	DECLARE
 		@sBeginTranCount		INT = 0,
 		@sXMLStr				XML,
 		@sDefaultCompNo			INT = 34,
 		@sDefaultCageCodeIn		VARCHAR(14) = '3400000001',
 		@sDefaultZoneCD			VARCHAR(5),
-		@sDefaultChipCode		VARCHAR(10) = 'HKDCNY',
+		@sDefaultChipCode		VARCHAR(10) = 'EB',
 		@sTelebetTranRid		BIGINT,
 		@sTelebetTranDtlRid		BIGINT,	
 		@sAmount_C				NUMERIC(18,4),
@@ -68,7 +76,8 @@ BEGIN
 		@sAmount_CI				NUMERIC(18,4),
 		@sAmount_MI				NUMERIC(18,4),
 		@sGuid					VARCHAR(30) = dbo.fnGetGuid(34,'TBW'),
-		@sDocHandle				INT;
+		@sDocHandle				INT,
+		@sWinLoss				NUMERIC(18,4);
 
 	CREATE TABLE #sFundOutList (
 		wZoneCD				VARCHAR(5),
@@ -77,22 +86,20 @@ BEGIN
 		wAgentCodeIn		VARCHAR(14),
 		wRefRid				BIGINT,
 		wWithdrawal_Capital	NUMERIC(18,4),
-		wWithdrawal_Win		NUMERIC(18,4),
-		wCustCurTableBal	NUMERIC(18,4)
+		wWithdrawal_Win		NUMERIC(18,4)		
 	)
 
 	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
 
 	INSERT INTO #sFundOutList
-			( wZoneCD, wRefRid, withdrawal_Capital, withdrawal_Win, wCustCurTableBal )
+			( wZoneCD, wRefRid, wWithdrawal_Capital, wWithdrawal_Win )
 	SELECT * 
 	FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (	
 		wZoneCD					VARCHAR(5),
 		wFundOutRid				BIGINT,
 		wWithdrawal_Capital		NUMERIC(18,4),
-		wWithdrawal_Win			NUMERIC(18,4),
-		wCustCurTableBal		NUMERIC(18,4)
+		wWithdrawal_Win			NUMERIC(18,4)
 	)
 
 	
@@ -136,6 +143,7 @@ BEGIN
 		wCurrCode				VARCHAR(3),
 		wRatio					NUMERIC(18,4),
 		wAmountBal				NUMERIC(18,4),
+		wFundInBal				NUMERIC(18,4),
 		wAmount_C				NUMERIC(18,4),
 		wAmount_S				NUMERIC(18,4),
 		wAmount_I				NUMERIC(18,4),
@@ -170,7 +178,6 @@ BEGIN
 		SET @pErrCode = 1001
 		SET @pErrMsg = 'ERR_SESSIONID_NOT_EXIST'
 
-		SELECT @pErrMsg
 		RETURN;
 	END
 
@@ -180,7 +187,6 @@ BEGIN
 		SET @pErrCode = 1006
 		SET @pErrMsg = 'ERR_INCORRECT_CURRCODE'
 
-		SELECT @pErrMsg
 		RETURN;
 	END
 
@@ -190,7 +196,6 @@ BEGIN
 		SET @pErrCode = 1006
 		SET @pErrMsg = 'ERR_RATIO_NOT_MATCH'
 
-		SELECT @pErrMsg
 		RETURN;
 	END
 
@@ -199,7 +204,6 @@ BEGIN
 		SET @pErrCode = 1001
 		SET @pErrMsg = 'ERR_CUSTOMER_NOT_PREMIUMACC'
 
-		SELECT @pErrMsg
 		RETURN;
 	END
 
@@ -209,31 +213,23 @@ BEGIN
 		SET @pErrCode = 1001
 		SET @pErrMsg = 'ERR_UPLVLCUSTOMER_NOT_MATCH'
 
-		SELECT @pErrMsg
 		RETURN;
 	END
 
-	IF (@pAmount <> (@pAmount_C + @pAmount_S + @pAmount_I + @pAmount_CI + @pAmount_MI))
-	BEGIN
-		SET @pErrCode = 999
-		SET @pErrMsg = 'ERR_AMOUNT_NOT_MATCH'
-
-		SELECT @pErrMsg
-		RETURN;
-	END
-
+	
 	INSERT INTO #sAgentTelbAmtBal
-			( wAgentCodeIn, wCurrCode, wRatio, wAmountBal, wAmount_C, wAmount_S, wAmount_I, wAmount_CI, wAmount_MI )		
+			( wAgentCodeIn, wCurrCode, wRatio, wAmountBal, wFundInBal, wAmount_C, wAmount_S, wAmount_I, wAmount_CI, wAmount_MI )		
 	SELECT 
 		ett.wAgentCodeIn,
 		ett.wCurrCode,
 		ett.wRatio,
 		SUM(ettd.wAmount * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE -1 END) AS wAmountBal,
-		SUM(ettd.wAmount_C * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE -1 END) AS wAmount_C,
-		SUM(ettd.wAmount_S * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE -1 END) AS wAmount_S,
-		SUM(ettd.wAmount_I * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE -1 END) AS wAmount_I,
-		SUM(ettd.wAmount_CI * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE -1 END) AS wAmount_CI,
-		SUM(ettd.wAmount_MI * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE -1 END) AS wAmount_MI
+		SUM(ettd.wAmount * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE 0 END) AS wFundInBal,
+		SUM(ettd.wAmount_C * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE 0 END) AS wAmount_C,
+		SUM(ettd.wAmount_S * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE 0 END) AS wAmount_S,
+		SUM(ettd.wAmount_I * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE 0 END) AS wAmount_I,
+		SUM(ettd.wAmount_CI * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE 0 END) AS wAmount_CI,
+		SUM(ettd.wAmount_MI * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE 0 END) AS wAmount_MI
 	FROM dbo.eTelebetTranDtl ettd
 	INNER JOIN dbo.eTelebetTran ett
 		ON ett.RowID = ettd.wTelebetTranRid
@@ -245,26 +241,67 @@ BEGIN
 		ett.wCurrCode,
 		ett.wRatio
 
+	SELECT @sWinLoss = SUM(eebgh.wWinlossAmt) FROM telb.eEasyBetGameHist eebgh
+	WHERE eebgh.wSessionID = @pFmSessionID
+	AND eebgh.wTranType = 'BH'
+
+	UPDATE satab SET satab.wAmountBal = wAmountBal + @sWinLoss
+	FROM #sAgentTelbAmtBal satab
+
 	IF (SELECT sawb.wAmountBal FROM #sAgentTelbAmtBal sawb) < @pAmount OR (SELECT COUNT(*) FROM #sAgentTelbAmtBal sawb) = 0
 	BEGIN
 		SET @pErrCode = 4004
 		SET @pErrMsg = 'Credit not enough'
+
 		RETURN;
 	END
 
+	IF (SELECT COUNT(*) FROM #sAgentTelbAmtBal satab WHERE satab.wRatio = @pRatio AND satab.wCurrCode = @pCurrCode AND (satab.wAmount_C <> @pAmount_C OR satab.wAmount_S <> @pAmount_S
+				OR satab.wAmount_I <> @pAmount_I OR satab.wAmount_CI <> @pAmount_CI OR satab.wAmount_MI <> @pAmount_MI)) > 0
+	BEGIN
+		SET @pErrCode = 7091
+		SET @pErrMsg = 'AMOUNT_NOT_MATCH'
+
+		RETURN;
+	END
+
+	DECLARE @sIsCheckSum VARCHAR(1) = 'N'
+	SELECT @sIsCheckSum = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'IS_SCM_CHECKSUM_ON'
+
+	IF @sIsCheckSum = 'Y' BEGIN
+		DECLARE @sAmountBal NUMERIC(18,4)
+		SELECT @sAmountBal = sawb.wAmountBal FROM #sAgentTelbAmtBal sawb
+
+		IF @sAmountBal <> (@pFmCustCurTableBal + @pAmount) BEGIN
+			SET @pErrCode = 7081
+			SET @pErrMsg = 'Check sum not match, (' + CAST(@pFmSessionID AS VARCHAR(10)) + ' : ' + CAST(@sAmountBal AS VARCHAR(20)) + ')'
+			
+			RETURN;
+		END
+	END
+
+	
+	
+
 	SELECT
-		@sAmount_C = @pAmount * (1 - (@pRatio/ 100)) * sawb.wAmount_C / sawb.wAmountBal,
-		@sAmount_S = @pAmount * (1 - (@pRatio/ 100)) * sawb.wAmount_S / sawb.wAmountBal,
-		@sAmount_I = @pAmount * (1 - (@pRatio/ 100)) * sawb.wAmount_I / sawb.wAmountBal,
-		@sAmount_CI = @pAmount * (1 - (@pRatio/ 100)) * sawb.wAmount_CI / sawb.wAmountBal,
-		@sAmount_MI = @pAmount * (1 - (@pRatio/ 100)) * sawb.wAmount_MI / sawb.wAmountBal
+		@sAmount_C = @pAmount * (1 - (@pRatio/ 100)) * sawb.wAmount_C / sawb.wFundInBal,
+		@sAmount_S = @pAmount * (1 - (@pRatio/ 100)) * sawb.wAmount_S / sawb.wFundInBal,
+		@sAmount_I = @pAmount * (1 - (@pRatio/ 100)) * sawb.wAmount_I / sawb.wFundInBal,
+		@sAmount_CI = @pAmount * (1 - (@pRatio/ 100)) * sawb.wAmount_CI / sawb.wFundInBal,
+		@sAmount_MI = @pAmount * (1 - (@pRatio/ 100)) * sawb.wAmount_MI / sawb.wFundInBal
 	FROM #sAgentTelbAmtBal sawb
 
-	SET @sAmount_C = @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))
-	SET @sAmount_S = @pAmount - (FLOOR(@sAmount_C) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))
-	SET @sAmount_I = @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_C) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))
-	SET @sAmount_CI = @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_C) + FLOOR(@sAmount_MI))
-	SET @sAmount_MI = @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_C))
+	SET @sAmount_C = @pAmount * (1 - (@pRatio/ 100)) * @sAmount_C / (@sAmount_C + @sAmount_S + @sAmount_I + @sAmount_CI + @sAmount_MI)
+	SET @sAmount_S = @pAmount * (1 - (@pRatio/ 100)) * @sAmount_S / (@sAmount_C + @sAmount_S + @sAmount_I + @sAmount_CI + @sAmount_MI) 
+	SET @sAmount_I = @pAmount * (1 - (@pRatio/ 100)) * @sAmount_I / (@sAmount_C + @sAmount_S + @sAmount_I + @sAmount_CI + @sAmount_MI) 
+	SET @sAmount_CI = @pAmount * (1 - (@pRatio/ 100)) * @sAmount_CI / (@sAmount_C + @sAmount_S + @sAmount_I + @sAmount_CI + @sAmount_MI) 
+	SET @sAmount_MI = @pAmount * (1 - (@pRatio/ 100)) * @sAmount_MI / (@sAmount_C + @sAmount_S + @sAmount_I + @sAmount_CI + @sAmount_MI)
+
+	SET @sAmount_C = CASE WHEN @sAmount_C <= 0 THEN 0 ELSE @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))	END
+	SET @sAmount_S = CASE WHEN @sAmount_S <= 0 THEN	0 ELSE @pAmount - (FLOOR(@sAmount_C) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))	END
+	SET @sAmount_I = CASE WHEN @sAmount_I <= 0 THEN	0 ELSE @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_C) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_MI))	END
+	SET @sAmount_CI = CASE WHEN @sAmount_CI <= 0 THEN 0	ELSE @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_C) + FLOOR(@sAmount_MI)) END 
+	SET @sAmount_MI = CASE WHEN @sAmount_MI <= 0 THEN 0	ELSE @pAmount - (FLOOR(@sAmount_S) + FLOOR(@sAmount_I) + FLOOR(@sAmount_CI) + FLOOR(@sAmount_C)) END 
 
 	UPDATE sawb
 	SET 
@@ -273,12 +310,12 @@ BEGIN
 		sawb.wAmount_I = @sAmount_I,
 		sawb.wAmount_CI = @sAmount_CI,
 		sawb.wAmount_MI = @sAmount_MI		
-	FROM #sAgentTelbAmtBal sawb
+	FROM #sAgentTelbAmtBal sawb	
 
-	IF (@sAmount_C <> @pAmount_C OR @sAmount_S <> @pAmount_S OR @sAmount_I <> @pAmount_I OR @sAmount_CI <> @pAmount_CI OR @sAmount_MI <> @pAmount_MI)
+	IF (@sAmount_C < 0 OR @sAmount_S < 0 OR @sAmount_I < 0 OR @sAmount_CI < 0 OR @sAmount_MI < 0)
 	BEGIN
 		SET @pErrCode = 999
-		SET @pErrMsg = 'AMOUNT_NOT_MATCH'
+		SET @pErrMsg = 'System Error'
 		RETURN;
 	END
 
@@ -306,7 +343,7 @@ BEGIN
 					@sAmount_CI AS wAmount_CI,
 					@sAmount_MI AS wAmount_MI,
 					@pCurrCode AS wCurrCode,
-					@sDefaultChipCode + CASE WHEN @pRatio > 0 THEN 'B' ELSE 'A' END AS wChipCode,
+					@sDefaultChipCode AS wChipCode,
 					0 AS wWinLossAmt,
 					203 AS wSysStage,
 					2 AS wTelbTranVer,
@@ -324,7 +361,7 @@ BEGIN
 					@sGuid AS wGuid,
 					sfol.wWithdrawal_Capital,
 					sfol.wWithdrawal_Win,
-					sfol.wCustCurTableBal
+					@pFmCustCurTableBal AS wCustCurTableBal
 				FROM #sFundOutList sfol
 				INNER JOIN dbo.mAgent ma
 					ON ma.wAgentCodeIn = sfol.wAgentCodeIn
@@ -383,7 +420,7 @@ BEGIN
 					@sAmount_CI AS wAmount_CI,
 					@sAmount_MI AS wAmount_MI,
 					@pCurrCode AS wCurrCode,
-					@sDefaultChipCode + CASE WHEN @pRatio > 0 THEN 'B' ELSE 'A' END AS wChipCode,
+					@sDefaultChipCode AS wChipCode,
 					0 AS wWinLossAmt,
 					203 AS wSysStage,
 					2 AS wTelbTranVer,
@@ -427,7 +464,7 @@ BEGIN
 					( wZoneCD, wChipCode, wTelebetTranDtlRowID, wAmount_C, wAmount_S, wAmount_I, wAmount_CI, wAmount_MI )
 			SELECT
 				@sDefaultZoneCD AS wZoneCD,
-				@sDefaultChipCode + CASE WHEN @pRatio > 0 THEN 'B' ELSE 'A' END AS wChipCode,
+				@sDefaultChipCode AS wChipCode,
 				@sTelebetTranDtlRid AS wTelebetTranDtlRowID,
 				sawb.wAmount_C,
 				sawb.wAmount_S,
@@ -487,5 +524,11 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sTmpTelebetTran') IS NOT NULL
 		DROP TABLE #sTmpTelebetTran
+
+	IF OBJECT_ID('tempdb..#sFundOutList') IS NOT NULL
+		DROP TABLE #sFundOutList
+
+	IF OBJECT_ID('tempdb..#sRtn') IS NOT NULL
+		DROP TABLE #sRtn
 END
 GO

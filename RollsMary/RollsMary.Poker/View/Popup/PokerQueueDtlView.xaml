@@ -48,8 +48,35 @@
                 <AdornerDecorator>
 
 
+
                     <StackPanel Orientation="Vertical">
-                        <Border>
+
+                        <!--  戶口名稱  -->
+                        <!--
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentCode_Display}" Margin="1000,0,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical">
+                            <uc:UcAgentView
+                                Margin="500,0,0,0"
+                                DataContext="{Binding UcAgentCodeVM}"
+                                DockPanel.Dock="Top" />
+                        </StackPanel>-->
+                        <StackPanel Margin="20,0,0,0" Orientation="Horizontal">
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentCode_Display}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Vertical">
+                                <uc:UcAgentView
+                                    Margin="0,0,0,0"
+                                    DataContext="{Binding UcAgentCodeVM}"
+                                    DockPanel.Dock="Top" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Margin="0,-20,0,0">
                             <Grid Margin="20">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="35" />
@@ -60,59 +87,31 @@
                                 </Grid.RowDefinitions>
 
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100" />
                                     <ColumnDefinition Width="200" />
-                                    <ColumnDefinition Width="200" />
-                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="100" />
                                     <ColumnDefinition Width="300" />
 
                                 </Grid.ColumnDefinitions>
-                                <!--  活動ID  -->
-                                <!--    <StackPanel
+
+
+                                <!--  戶口名稱  -->
+                                <!--<StackPanel
                                     Grid.Row="0"
                                     Grid.Column="0"
                                     Orientation="Vertical">
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtActivityID}" />
-
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentCode_Display}" />
                                 </StackPanel>
+
                                 <StackPanel
                                     Grid.Row="0"
                                     Grid.Column="1"
                                     Orientation="Vertical">
-
-
-                                    <TextBox
-                                        Width="200"
-                                        Height="25"
-                                        Margin="0,2,0,0"
-                                        HorizontalAlignment="Left"
-                                        IsEnabled="False"
-                                        Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding PokerReserveData.RefNo, Mode=TwoWay}" />
-
+                                    <uc:UcAgentView
+                                        Margin="0,0,0,0"
+                                        DataContext="{Binding UcAgentCodeVM}"
+                                        DockPanel.Dock="Top" />
                                 </StackPanel>-->
-
-                                <!--  賭局類型/活動組ID  -->
-                                <StackPanel
-                                    Grid.Row="1"
-                                    Grid.Column="0"
-                                    Orientation="Vertical">
-
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerGameType}" />
-
-                                </StackPanel>
-                                <StackPanel
-                                    Grid.Row="1"
-                                    Grid.Column="1"
-                                    Orientation="Vertical">
-                                    <ComboBox
-                                        x:Name="cbStandSit"
-                                        DisplayMemberPath="Title"
-                                        IsEnabled="{Binding IsEditMode}"
-                                        ItemsSource="{x:Static opt:PokerGameTypeOptLst.Options}"
-                                        SelectedValue="{Binding wPokerGameType, Mode=TwoWay}"
-                                        SelectedValuePath="Key" />
-                                </StackPanel>
-
 
                                 <!--  公司  -->
                                 <StackPanel
@@ -133,68 +132,171 @@
                                     <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" />
                                 </StackPanel>
 
-
-                                <!--  戶口名稱  -->
+                                <!--  Poker Nick Name  -->
                                 <StackPanel
                                     Grid.Row="0"
                                     Grid.Column="0"
                                     Orientation="Vertical">
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentCode_Display}" />
-                                </StackPanel>
 
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtNickName}" />
+
+                                </StackPanel>
                                 <StackPanel
                                     Grid.Row="0"
                                     Grid.Column="1"
                                     Orientation="Vertical">
-
-                                    <!-- <uc:UcCompanyView DataContext="{Binding UcLocationVM}" IsEnabled="False" />-->
-                                    <uc:UcAgentView
-                                        Margin="10,0,0,0"
-                                        DataContext="{Binding UcAgentCodeVM}"
-                                        DockPanel.Dock="Top" />
+                                    <TextBox
+                                        Width="100"
+                                        HorizontalAlignment="Left"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding PokerReserveData.PokerNickName, Mode=TwoWay}" />
                                 </StackPanel>
 
-                                <!--  Poker Date  -->
+                                <!--  賭局類型/活動組ID  -->
                                 <StackPanel
-                                    Grid.Row="3"
-                                    Grid.Column="0"
+                                    Grid.Row="1"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDate}" />
+
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerGameType}" />
+
+                                </StackPanel>
+                                <StackPanel
+                                    Grid.Row="1"
+                                    Grid.Column="3"
+                                    Orientation="Vertical">
+                                    <ComboBox
+                                        Width="100"
+                                        HorizontalAlignment="Left"
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="{Binding IsEditMode}"
+                                        ItemsSource="{x:Static opt:PokerGameTypeOptLst.Options}"
+                                        SelectedValue="{Binding wPokerGameType, Mode=TwoWay}"
+                                        SelectedValuePath="Key" />
                                 </StackPanel>
 
+
+                                <!--  枱號  -->
                                 <StackPanel
-                                    Grid.Row="3"
-                                    Grid.Column="1"
+                                    Grid.Row="2"
+                                    Grid.Column="2"
                                     Orientation="Vertical">
-                                    <uc:UcDateViewV2 Margin="0,0,5,0" DataContext="{Binding UcDateVM_PokerDate}" />
+
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTableCName}" />
                                 </StackPanel>
+                                <StackPanel
+                                    Grid.Row="2"
+                                    Grid.Column="3"
+                                    Orientation="Vertical">
+                                    <ComboBox
+                                        Width="100"
+                                        HorizontalAlignment="Left"
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="{Binding IsEditMode}"
+                                        ItemsSource="{Binding GameLst}"
+                                        SelectedValue="{Binding CageCodeIn, Mode=TwoWay}"
+                                        SelectedValuePath="Key" />
+                                </StackPanel>
+
 
                                 <!--  預定時間  -->
                                 <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="1"
                                     Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerReservedDT}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="1"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <uc:UcDateViewV2 Margin="0,0,5,0" DataContext="{Binding UcDateVM_ReservedDT}" />
                                 </StackPanel>
 
 
+
+                                <!--<StackPanel
+                                    Grid.Row="3"
+                                    Grid.Column="2"
+                                    Orientation="Vertical">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerDate}" />
+                                </StackPanel>
+
+                                <StackPanel
+                                    Grid.Row="3"
+                                    Grid.Column="3"
+                                    Orientation="Vertical">
+                                    <uc:UcDateViewV2 Margin="0,0,5,0" DataContext="{Binding UcDateVM_PokerDate}" />
+                                </StackPanel>-->
+
+
+
+                                <!--  Poker Date  -->
+                                <StackPanel
+                                    Grid.Row="3"
+                                    Grid.Column="2"
+                                    Orientation="Vertical"
+                                    Visibility="{Binding VisOpenArea}">
+
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerDate}" />
+                                </StackPanel>
+                                <StackPanel
+                                    Grid.Row="3"
+                                    Grid.Column="3"
+                                    Orientation="Vertical"
+                                    Visibility="{Binding VisOpenArea}">
+                                    <ComboBox
+                                        Width="100"
+                                        HorizontalAlignment="Left"
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="{Binding IsEditMode}"
+                                        ItemsSource="{Binding PokerDateLst}"
+                                        SelectedValue="{Binding PokerDate, Mode=TwoWay}"
+                                        SelectedValuePath="Key" />
+                                </StackPanel>
+
+
+                                <!--  Poker RefNo  -->
+                                <StackPanel
+                                    Grid.Row="4"
+                                    Grid.Column="2"
+                                    Orientation="Vertical"
+                                    Visibility="{Binding VisPublic}">
+
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerTranRefNo}" />
+                                </StackPanel>
+                                <StackPanel
+                                    Grid.Row="4"
+                                    Grid.Column="3"
+                                    Orientation="Vertical"
+                                    Visibility="{Binding VisPublic}">
+                                    <ComboBox
+                                        Width="100"
+                                        HorizontalAlignment="Left"
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="{Binding IsEditMode}"
+                                        ItemsSource="{Binding PokerRefNoLst}"
+                                        SelectedValue="{Binding PokerTranRID, Mode=TwoWay}"
+                                        SelectedValuePath="KeyID" />
+                                </StackPanel>
+
+
+
+
+
+
+
                                 <!--  預定人數  -->
                                 <StackPanel
                                     Grid.Row="2"
-                                    Grid.Column="2"
+                                    Grid.Column="0"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerReservedCount}" />
                                 </StackPanel>
 
                                 <StackPanel
                                     Grid.Row="2"
-                                    Grid.Column="3"
+                                    Grid.Column="1"
                                     Orientation="Vertical">
                                     <TextBox
                                         Width="100"
@@ -205,17 +307,19 @@
                                 </StackPanel>
                                 <!--  狀態  -->
                                 <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="3"
                                     Grid.Column="0"
                                     Orientation="Vertical">
 
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtStatus}" />
                                 </StackPanel>
                                 <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="3"
                                     Grid.Column="1"
                                     Orientation="Vertical">
                                     <ComboBox
+                                        Width="100"
+                                        HorizontalAlignment="Left"
                                         DisplayMemberPath="Title"
                                         ItemsSource="{x:Static opt:PokerReserveStageOptLst.Options}"
                                         SelectedValue="{Binding Path=PokerReserveData.RecStage, Mode=TwoWay}"
@@ -223,26 +327,6 @@
                                 </StackPanel>
 
 
-                                <!--  賭局編號  -->
-                                <StackPanel
-                                    Grid.Row="1"
-                                    Grid.Column="2"
-                                    Orientation="Vertical">
-
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerTranRefNo}" />
-                                </StackPanel>
-                                <StackPanel
-                                    Grid.Row="1"
-                                    Grid.Column="3"
-                                    Orientation="Vertical">
-                                    <ComboBox
-                                        Width="300"
-                                        DisplayMemberPath="Title"
-                                        IsEnabled="{Binding IsEditMode}"
-                                        ItemsSource="{Binding GameLst}"
-                                        SelectedValue="{Binding PokerTranRID, Mode=TwoWay}"
-                                        SelectedValuePath="KeyID" />
-                                </StackPanel>
                             </Grid>
                         </Border>
                     </StackPanel>

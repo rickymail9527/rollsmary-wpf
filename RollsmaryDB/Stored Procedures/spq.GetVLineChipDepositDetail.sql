@@ -21,9 +21,9 @@ CREATE PROCEDURE  [spq].[GetVLineChipDepositDetail]
 AS
 BEGIN
 	SET NOCOUNT ON;
-	DECLARE @dFDate AS Datetime,
-			@dTDate AS Datetime,
-			@dData	AS Datetime;
+	DECLARE @dFDate AS DATETIME2,
+			@dTDate AS DATETIME2,
+			@dData	AS DATETIME2;
 
 
 	IF @pPageSize <=0 BEGIN
@@ -38,7 +38,7 @@ BEGIN
 	SET @pAgentCode = ISNULL(@pAgentCode,'');
 
 	IF (ISNULL(@pYearMonth, '') <> '' AND LEN(@pYearMonth) = 6) BEGIN
-		SET @dData = CONVERT(DATETIME,@pYearMonth+'01');
+		SET @dData = CONVERT(DATETIME2,@pYearMonth+'01');
 			--FirstDayOfMonth & LastDayOfMonth
 		SET @dFDate =  DATEADD(mm , DATEDIFF (mm, 0, @dData ), 0) ;
 		SET @dTDate =  DATEADD(mm , DATEDIFF (mm, 0, @dData )+1, -1 );
@@ -57,17 +57,17 @@ BEGIN
 
 	;WITH cteAllChipTran 
 	AS (
-		SELECT RowID, wCompNo, wDate, wTranType, wCashChip, wRemark, wCurDateTime, wNNChip, wTotSetAmt_Cash, wStatus , wType, wRefNo, wAgentCodeIn
+		SELECT RowID, wCompNo, wDate, wTranType, wCurrCode, wCashChip, wRemark, wCurDateTime, wNNChip, wTotSetAmt_Cash, wStatus , wType, wRefNo, wAgentCodeIn
 		FROM dbo.eChipTran AS ect WITH (nolock)
 		UNION ALL
-		SELECT RowID, wCompNo, wDate, wTranType, wCashChip, wRemark, wCurDateTime, wNNChip, wTotSetAmt_Cash, wStatus , wType, wRefNo, wAgentCodeIn 
+		SELECT RowID, wCompNo, wDate, wTranType, wCurrCode, wCashChip, wRemark, wCurDateTime, wNNChip, wTotSetAmt_Cash, wStatus , wType, wRefNo, wAgentCodeIn 
 		FROM arch.vwChipTran AS vct WITH (nolock) 
 	), cteView 
 	AS(
 		SELECT	ct.RowID,
 				--a.wAgentCode,
 				a.wAgentCode_Old as wAgentCode,
-				ct.wCompNo,ct.wDate,ct.wTranType,ct.wCashChip,ct.wRemark,ct.wCurDateTime,
+				ct.wCompNo,ct.wDate,ct.wTranType, ct.wCurrCode, ct.wCashChip,ct.wRemark,ct.wCurDateTime,
 				(ct.wCashChip + ct.wNNChip) AS wTotalAmount,ct.wTotSetAmt_Cash,ct.wStatus,ct.wType,ct.wRefNo,a.wLineGrp
 		FROM
 			cteAllChipTran ct WITH (NOLOCK)
@@ -81,7 +81,7 @@ BEGIN
 	),tCount AS(
 		SELECT COUNT(*) AS wRecordCount FROM tResult
 	)
-	SELECT RowID, wAgentCode, wCompNo,((CASE WHEN wTranType='CS' THEN 1 ELSE -1 END)* wCashChip) AS wAmount, wRemark, wDate, wCurDateTime, wTotalAmount, 
+	SELECT RowID, wAgentCode, wCompNo, wCurrCode,((CASE WHEN wTranType='CS' THEN 1 ELSE -1 END)* wCashChip) AS wAmount, wRemark, wDate, wCurDateTime, wTotalAmount, 
 		  wTotSetAmt_Cash as wCageBalance,
 		  wStatus, wType, wRefNo, tCount.wRecordCount 
 		FROM tResult, tCount

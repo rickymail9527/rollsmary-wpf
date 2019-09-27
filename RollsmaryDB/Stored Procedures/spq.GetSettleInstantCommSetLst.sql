@@ -30,41 +30,42 @@ BEGIN
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 	
 	--dbml
-
-  --  DECLARE @rtn TABLE (
-		--RowID			BIGINT, 
-		--wCompNo			INT, 
-		--wCompanyCName	NVARCHAR(30),
-		--wCageCodeIn		VARCHAR(14), 
-		--wCageCName		NVARCHAR(30),
-		--wLineGrp		NVARCHAR(10), 
-		--wAgentCodeIn	VARCHAR(14), 
-		--wAgentCode_Display NVARCHAR(30),
-		--wAgentCName		NVARCHAR(30),
-		--wSettleType		VARCHAR(5),
-		--wCurrCode		VARCHAR(3), 
-		--wChipCode		VARCHAR(10), 
-		--wPlayType		VARCHAR(10), 
-		--wCommRate_C		NUMERIC(9,4), 
-		--wCommRate_S		NUMERIC(9,4), 
-		--wCommRate_I		NUMERIC(9,4), 
-		--wCommRate_CI	NUMERIC(9,4), 
-		--wCommRate_MI	NUMERIC(9,4), 
-		--wDrinkRate_C	NUMERIC(9,4),
-		--wDrinkRate_S	NUMERIC(9,4),
-		--wDrinkRate_I	NUMERIC(9,4),
-		--wDrinkRate_CI	NUMERIC(9,4),
-		--wDrinkRate_MI	NUMERIC(9,4),
-		--wType			VARCHAR(1), 
-		--wStatus			VARCHAR(1), 
-		--wHaveMthInstant	VARCHAR(1),
-		--wHavePoint		VARCHAR(1),
-		--wUpdBy			BIGINT, 
-		--wUpdByCName		NVARCHAR(30),
-		--wUpdDt			DATETIME2
-  --  );
-  --  SELECT * FROM @rtn;
-  --  RETURN;
+	/*
+    DECLARE @rtn TABLE (
+		RowID			BIGINT, 
+		wCompNo			INT, 
+		wCompanyCName	NVARCHAR(30),
+		wCageCodeIn		VARCHAR(14), 
+		wCageCName		NVARCHAR(30),
+		wLineGrp		NVARCHAR(10), 
+		wAgentCodeIn	VARCHAR(14), 
+		wAgentCode_Display NVARCHAR(30),
+		wAgentCName		NVARCHAR(50),
+		wSettleType		VARCHAR(5),
+		wCurrCode		VARCHAR(3), 
+		wChipCode		VARCHAR(10), 
+		wPlayType		VARCHAR(10), 
+		wCommRate_C		NUMERIC(9,4), 
+		wCommRate_S		NUMERIC(9,4), 
+		wCommRate_I		NUMERIC(9,4), 
+		wCommRate_CI	NUMERIC(9,4), 
+		wCommRate_MI	NUMERIC(9,4), 
+		wDrinkRate_C	NUMERIC(9,4),
+		wDrinkRate_S	NUMERIC(9,4),
+		wDrinkRate_I	NUMERIC(9,4),
+		wDrinkRate_CI	NUMERIC(9,4),
+		wDrinkRate_MI	NUMERIC(9,4),
+		wType			VARCHAR(1), 
+		wStatus			VARCHAR(1), 
+		wHaveMthInstant	VARCHAR(1),
+		wHavePoint		VARCHAR(1),
+		wUpdBy			BIGINT, 
+		wUpdByCName		NVARCHAR(30),
+		wUpdDt			DATETIME2
+    );
+    SELECT * FROM @rtn;
+    RETURN;
+	--*/
 
 	CREATE TABLE #tmpAgentLvl(
 		wAgentCodeIn VARCHAR(14)
@@ -102,7 +103,7 @@ BEGIN
 	SELECT  
 		sics.RowID, 
 		sics.wCompNo, 
-		c.wCName AS wCompanyCName,
+		c.wCName  AS wCompanyCName,
 		sics.wCageCodeIn, 
 		ca.wCName AS wCageCName,
 		sics.wLineGrp,
@@ -152,7 +153,7 @@ BEGIN
 		(ISNULL(@pChipCode,'') = '' OR sics.wChipCode = @pChipCode) AND
 		(@pPlayType IS NULL OR sics.wPlayType = @pPlayType) AND
 		sics.wStatus = 'O'
-	ORDER BY sics.wType,sics.wAgentCodeIn, sics.wCageCodeIn, sics.wCurrCode, sics.wChipCode, sics.wPlayType
+	ORDER BY sics.wLineGrp, sics.wType,sics.wAgentCodeIn, sics.wCageCodeIn, sics.wCurrCode, sics.wChipCode, sics.wPlayType
 
 	IF object_id('tempdb..#tmpAgentLvl') IS NOT NULL
 		DROP TABLE #tmpAgentLvl 

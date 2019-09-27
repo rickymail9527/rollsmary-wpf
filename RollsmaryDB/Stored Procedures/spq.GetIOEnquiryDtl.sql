@@ -15,8 +15,17 @@ CREATE PROCEDURE [spq].[GetIOEnquiryDtl]
 )
 AS
 BEGIN
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -1, @pFDate))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(DATEADD(DAY, -1, @pFDate))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime =DATEADD(DAY, -1, @pFDate) ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
 
 	DECLARE @sTranType1 VARCHAR(3)
 	DECLARE @sTranType2 VARCHAR(3)
@@ -36,21 +45,26 @@ BEGIN
 		SET @sTranType1 = 'CIR'
 		SET @sTranType2 = 'CIO'		
 	END
+	ELSE IF @pTranType = 'PO'
+	BEGIN
+		SET @sTranType1 = 'PR'
+		SET @sTranType2 = 'PO'		
+	END
 		
 	IF @pType = 'SHIFT'
 	BEGIN
 		WITH cteAllIOUTran AS (
 		  SELECT RowID, wDate, wCompNo, wAgentCodeIn, wCurrCode, wTranType, wRefNo, wAmount, wCageCodeIn FROM dbo.eIOUTran AS eit WITH (nolock)
 		  UNION ALL
-		  SELECT RowID, wDate, wCompNo, wAgentCodeIn, wCurrCode, wTranType, wRefNo, wAmount, wCageCodeIn FROM arch.vwIOUTran AS vit WITH (nolock) WHERE @sUseArch = 'Y'
+		  SELECT RowID, wDate, wCompNo, wAgentCodeIn, wCurrCode, wTranType, wRefNo, wAmount, wCageCodeIn FROM arch.vwIOUTran AS vit WITH (nolock) WHERE @sUseArcheIOUTran = 'Y'
 		)
 		SELECT a.RowID,a.wDate AS rDate,a.wCompNo AS rCompNo,c.wCName AS rCompCName,c.wEName AS rCompEName,b.wCName AS rCName,b.wEName AS rEName,a.wCageCodeIn AS rCageCodeIn,
 		a.wAgentCodeIn AS rAgentCodeIn,
 		a.wCurrCode AS rCurrCode,
-		(CASE WHEN a.wTranType = 'SO' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'IO' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'CIO' THEN a.wRefNo ELSE '' END END END) AS rRefNo,
-		(CASE WHEN a.wTranType = 'SR' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'IR' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'CIR' THEN a.wRefNo ELSE '' END END END) AS rRtnRefNo,
-		ISNULL((CASE WHEN a.wTranType = 'SR' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'IR' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'CIR' THEN a.wAmount ELSE 0 END END END),0)  AS rInAmt,
-		ISNULL((CASE WHEN a.wTranType = 'SO' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'IO' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'CIO' THEN a.wAmount ELSE 0 END END END),0)  AS rOutAmt, 
+		(CASE WHEN a.wTranType IN ('SO','IO','CIO','PO')   THEN a.wRefNo ELSE '' END  ) AS rRefNo,
+		(CASE WHEN a.wTranType IN ('SR','IR','CIR','PR') THEN a.wRefNo ELSE '' END  ) AS rRtnRefNo,
+		ISNULL((CASE WHEN a.wTranType IN ('SR','IR','CIR','PR') THEN a.wAmount ELSE 0 END ),0)  AS rInAmt,
+		ISNULL((CASE WHEN a.wTranType IN ('SO','IO','CIO','PO')  THEN a.wAmount ELSE 0 END),0)  AS rOutAmt, 
 		CONVERT(NUMERIC(18,4),0) AS rSumAmt 
 		FROM cteAllIOUTran a LEFT JOIN dbo.mCage b ON a.wCageCodeIn = b.wCageCodeIn 
 		LEFT JOIN dbo.mCompany c ON a.wCompNo = c.wCompNo  WHERE a.wAgentCodeIn = @pAgentCodeIn AND a.wDate BETWEEN DATEADD(DAY,-1,@pFDate) AND @pTDate
@@ -66,10 +80,10 @@ BEGIN
 		SELECT a.RowID,a.wDate AS rDate,a.wCompNo AS rCompNo,c.wCName AS rCompCName,c.wEName AS rCompEName,b.wCName AS rCName,b.wEName AS rEName,a.wCageCodeIn AS rCageCodeIn,
 		a.wAgentCodeIn AS rAgentCodeIn,
 		a.wCurrCode AS rCurrCode,
-		(CASE WHEN a.wTranType = 'SO' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'IO' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'CIO' THEN a.wRefNo ELSE '' END END END) AS rRefNo,
-		(CASE WHEN a.wTranType = 'SR' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'IR' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'CIR' THEN a.wRefNo ELSE '' END END END) AS rRtnRefNo,
-		ISNULL((CASE WHEN a.wTranType = 'SR' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'IR' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'CIR' THEN a.wAmount ELSE 0 END END END),0)  AS rInAmt,
-		ISNULL((CASE WHEN a.wTranType = 'SO' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'IO' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'CIO' THEN a.wAmount ELSE 0 END END END),0)  AS rOutAmt, 
+		(CASE WHEN  a.wTranType IN ('SO','IO','CIO','PO') THEN a.wRefNo ELSE ''   END) AS rRefNo,
+		(CASE WHEN a.wTranType IN ('SR','IR','CIR','PR') THEN a.wRefNo ELSE '' END ) AS rRtnRefNo,
+		ISNULL((CASE WHEN a.wTranType IN ('SR','IR','CIR','PR') THEN a.wAmount ELSE 0 END ),0)  AS rInAmt,
+		ISNULL((CASE WHEN a.wTranType IN ('SO','IO','CIO','PO') THEN a.wAmount ELSE 0 END),0)  AS rOutAmt, 
 		CONVERT(NUMERIC(18,4),0) AS rSumAmt 
 		FROM cteAllIOUTran a LEFT JOIN dbo.mCage b ON a.wCageCodeIn = b.wCageCodeIn 
 		LEFT JOIN dbo.mCompany c ON a.wCompNo = c.wCompNo  WHERE a.wAgentCodeIn = @pAgentCodeIn  
@@ -80,14 +94,14 @@ BEGIN
 	     WITH cteAllIOUTran AS (
 		  SELECT RowID, wDate, wCompNo, wAgentCodeIn, wCurrCode, wTranType, wRefNo, wAmount, wCageCodeIn FROM dbo.eIOUTran AS eit WITH (nolock)
 		  UNION ALL
-		  SELECT RowID, wDate, wCompNo, wAgentCodeIn, wCurrCode, wTranType, wRefNo, wAmount, wCageCodeIn FROM arch.vwIOUTran AS vit WITH (nolock) WHERE @sUseArch = 'Y'
+		  SELECT RowID, wDate, wCompNo, wAgentCodeIn, wCurrCode, wTranType, wRefNo, wAmount, wCageCodeIn FROM arch.vwIOUTran AS vit WITH (nolock) WHERE @sUseArcheIOUTran = 'Y'
 		)
 		SELECT a.RowID,a.wDate AS rDate,a.wCompNo AS rCompNo,c.wCName AS rCompCName,c.wEName AS rCompEName,b.wCName AS rCName,b.wEName AS rEName,a.wCageCodeIn AS rCageCodeIn,a.wAgentCodeIn AS rAgentCodeIn,
 		a.wCurrCode AS rCurrCode,
-		(CASE WHEN a.wTranType = 'SO' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'IO' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'CIO' THEN a.wRefNo ELSE '' END END END) AS rRefNo,
-		(CASE WHEN a.wTranType = 'SR' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'IR' THEN a.wRefNo ELSE CASE WHEN a.wTranType = 'CIR' THEN a.wRefNo ELSE '' END END END) AS rRtnRefNo,
-		ISNULL((CASE WHEN a.wTranType = 'SR' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'IR' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'CIR' THEN a.wAmount ELSE 0 END END END),0)  AS rInAmt,
-		ISNULL((CASE WHEN a.wTranType = 'SO' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'IO' THEN a.wAmount ELSE CASE WHEN a.wTranType = 'CIO' THEN a.wAmount ELSE 0 END END END),0)  AS rOutAmt, 
+		(CASE WHEN  a.wTranType IN ('SO','IO','CIO','PO') THEN a.wRefNo ELSE '' END ) AS rRefNo,
+		(CASE WHEN a.wTranType IN ('SR','IR','CIR','PR') THEN a.wRefNo ELSE '' END  ) AS rRtnRefNo,
+		ISNULL((CASE WHEN a.wTranType IN ('SR','IR','CIR','PR') THEN a.wAmount ELSE 0 END ),0)  AS rInAmt,
+		ISNULL((CASE WHEN a.wTranType IN ('SO','IO','CIO','PO') THEN a.wAmount ELSE 0 END  ),0)  AS rOutAmt, 
 		CONVERT(NUMERIC(18,4),0) AS rSumAmt 
 		FROM cteAllIOUTran a LEFT JOIN dbo.mCage b ON a.wCageCodeIn = b.wCageCodeIn 
 		LEFT JOIN dbo.mCompany c ON a.wCompNo = c.wCompNo  WHERE a.wAgentCodeIn = @pAgentCodeIn AND a.wDate BETWEEN @pFDate AND @pTDate
@@ -95,6 +109,7 @@ BEGIN
 		AND a.wCompNo =@pCompNo AND a.wCageCodeIn = @pCageCodeIn 
 	END
 END
+
 
 
 

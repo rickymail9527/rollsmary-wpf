@@ -2481,7 +2481,7 @@ namespace RollsMary.Others.OthersService {
         private string wMessageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wNeedNotSendField;
+        private char wNeedNotSendField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wOverDueDaysField;
@@ -2505,7 +2505,7 @@ namespace RollsMary.Others.OthersService {
         private System.Nullable<char> wShowSubLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wStatusField;
+        private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelSMSField;
@@ -2634,7 +2634,7 @@ namespace RollsMary.Others.OthersService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wNeedNotSend {
+        public char wNeedNotSend {
             get {
                 return this.wNeedNotSendField;
             }
@@ -2738,7 +2738,7 @@ namespace RollsMary.Others.OthersService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wStatus {
+        public char wStatus {
             get {
                 return this.wStatusField;
             }
@@ -4083,6 +4083,12 @@ namespace RollsMary.Others.OthersService {
         private RollsMary.Share.Models.SUNERP_EX.GetRemittanceTranExchangeModel[] pDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsCancelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsReservedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pTryRunField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4133,6 +4139,32 @@ namespace RollsMary.Others.OthersService {
                 if ((object.ReferenceEquals(this.pDataField, value) != true)) {
                     this.pDataField = value;
                     this.RaisePropertyChanged("pData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsCancel {
+            get {
+                return this.pIsCancelField;
+            }
+            set {
+                if ((this.pIsCancelField.Equals(value) != true)) {
+                    this.pIsCancelField = value;
+                    this.RaisePropertyChanged("pIsCancel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsReserved {
+            get {
+                return this.pIsReservedField;
+            }
+            set {
+                if ((this.pIsReservedField.Equals(value) != true)) {
+                    this.pIsReservedField = value;
+                    this.RaisePropertyChanged("pIsReserved");
                 }
             }
         }
@@ -18724,6 +18756,9 @@ namespace RollsMary.Others.OthersService {
         private string pRecStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pRemittanceRecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pToDTField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -18777,6 +18812,19 @@ namespace RollsMary.Others.OthersService {
                 if ((object.ReferenceEquals(this.pRecStatusField, value) != true)) {
                     this.pRecStatusField = value;
                     this.RaisePropertyChanged("pRecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pRemittanceRecStatus {
+            get {
+                return this.pRemittanceRecStatusField;
+            }
+            set {
+                if ((this.pRemittanceRecStatusField.Equals(value) != true)) {
+                    this.pRemittanceRecStatusField = value;
+                    this.RaisePropertyChanged("pRemittanceRecStatus");
                 }
             }
         }

@@ -5,9 +5,10 @@ GO
 
 
 
-create VIEW [mdRpt].[vwAgentCreditTran_MD] AS 
 
-SELECT wAgentCodeIn,
+CREATE VIEW [mdRpt].[vwAgentCreditTran_MD] AS 
+
+SELECT crr.wAgentCodeIn,
 wCurrCode,
 wCreditAmt,
 ISNULL(wCreditCapitalAmt, 0 ) AS wCreditCapitalAmt,
@@ -17,9 +18,13 @@ ISNULL(wMthInterestAmt, 0) AS wMthInterestAmt,
 ISNULL(wMasterCasinoCreditAmt, 0) AS wMasterCasinoCreditAmt,
 ISNULL(wCashLoanAmt, 0) AS wCashLoanAmt,
 wCurDateTime,
-ISNULL(wRemark,'') AS wRemark,
-wStatus
-FROM eCreditTran;
+ISNULL(crr.wRemark,'') AS wRemark,
+crr.wStatus
+FROM eCreditTran crr
+INNER JOIN dbo.mAgent ma
+	ON ma.wAgentCodeIn = crr.wAgentCodeIn
+WHERE ma.wLineGrp <> 'V'
+
 
 
 

@@ -12,7 +12,7 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	SELECT ma.wAgentCodeIn, ma.wAgentCode_Display, ma.wCName, ma.wEName, ma.wType, ma.wUpdDt
+	SELECT ma.wAgentCodeIn, ma.wAgentCode_Display, ma.wAgentCode_Old, ma.wCName, ma.wEName, ma.wType, ma.wUpdDt
 	FROM dbo.mAgent ma
 	WHERE (ma.wUpLvlAgentCodeIn = @pAgentCodeIn AND ma.wType = 'AGENT')
 	AND ma.wStatus = 'A'

@@ -74,14 +74,14 @@ BEGIN
 --*/
 
 /*
-	當存款回贈 的LocationGrp 等於 @pLocationGrp  eChipTran 時 wCompNo 會等於 @pRowCompNo
+	當回贈 的LocationGrp 等於 @pLocationGrp  eChipTran 時 wCompNo 會等於 @pRowCompNo
 	例子
-	當 星際 Gen 存款回贈時 所有 mac01的存款回贈 於存咭 的wCompNo = 10
-	SUN City 會派哂全部 LocationGrp 的存款回贈 
+	當 星際 Gen 回贈時 所有 mac01的回贈 於存咭 的wCompNo = 10
+	SUN City 會派哂全部 LocationGrp 的回贈 
 	其他地方如果是 mCompany wMain = 1 
 	就會派去 wMain = 1 的公司度 其他的會派最細 wCompNo度
 	外線只會派 Gen息的LocationGrp
-	例子:  如果F Line 在MGM 派息 只會派 mac01 的存款回贈及 存咭的 wCompNo = 16
+	例子:  如果F Line 在MGM 派息 只會派 mac01 的回贈及 存咭的 wCompNo = 16
 
 */
 BEGIN TRY
@@ -417,7 +417,7 @@ BEGIN TRY
 
 		set @sCTPeriodCodeIn = (select wPeriodCodeIn from mSettlePeriod 
 								where wCompNo = @sDefaltMainCompNo and @sCTDate between wStartDate and wEndDate )
-		set @sCTRemark = @pYear + N'年' + @pMonth + N'月份存款回贈'
+		set @sCTRemark = @pYear + N'年' + @pMonth + N'月份回贈'
 		
 		--Jay Request If 派息時 不會重新 Gen 一次 record
 		IF (@pConfirmUpdate != 'Y') BEGIN
@@ -949,7 +949,7 @@ BEGIN TRY
 					From #taInterest ti WHERE ti.wLocationGrp = @sLocationGrp
 				
 				IF (@pRowCompNo = 10 AND @pUserLineGrp = '') BEGIN 
-				--Jay Request 如果 LINEGRP 係無野而係星際度做存款回贈 就把個澳門存款回贈 由星際轉做中央
+				--Jay Request 如果 LINEGRP 係無野而係星際度做回贈 就把個澳門回贈 由星際轉做中央
 					Update ti SET wCompNo = 95
 					From #taInterest ti WHERE ti.wLocationGrp = 'mac01'
 				END 
@@ -1000,7 +1000,7 @@ BEGIN TRY
 
 				---Update 回二咭  -----------------------------
 				DECLARE @sDebAgentCodeIn varchar(14) = ''
-				SET @sCTRemark = @pYear + N'年' + @pMonth + N'月份扣除存款回贈'
+				SET @sCTRemark = @pYear + N'年' + @pMonth + N'月份扣除回贈'
 				IF @pUserLineGrp = '' BEGIN 
 					SELECT @sDebAgentCodeIn = wValue FROM mSysTable mst WHERE mst.wItemCode = @sDebitName
 				END 

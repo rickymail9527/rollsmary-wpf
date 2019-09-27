@@ -31,6 +31,7 @@ namespace RollsMary.Others.ViewModel {
                 SimpleIoc.Default.Register<RemittanceCefViewModel>();
                 SimpleIoc.Default.Register<ApprovalCefViewModel>();
                 SimpleIoc.Default.Register<RemittanceTranExchangeViewModel>();
+                SimpleIoc.Default.Register<Popup.RemittanceExchangeCancelViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<Others.Service.IOthersRepository, Others.Service.OthersRepository>();
@@ -54,6 +55,7 @@ namespace RollsMary.Others.ViewModel {
                 SimpleIoc.Default.Register<RemittanceCefViewModel>();
                 SimpleIoc.Default.Register<ApprovalCefViewModel>();
                 SimpleIoc.Default.Register<RemittanceTranExchangeViewModel>();
+                SimpleIoc.Default.Register<Popup.RemittanceExchangeCancelViewModel>();
             }
 
         }
@@ -117,6 +119,14 @@ namespace RollsMary.Others.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static Popup.RemittanceExchangeCancelViewModel RemittanceExchangeCancel(string pKey) {
+            string _key = Func.Get_RealKey<Popup.RemittanceExchangeCancelViewModel>(pKey);
+            Popup.RemittanceExchangeCancelViewModel _vm = ServiceLocator.Current.GetInstance<Popup.RemittanceExchangeCancelViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         public static EventLstViewModel EventLst(string pKey) {
             string _key = Func.Get_RealKey<EventLstViewModel>(pKey);
@@ -216,7 +226,8 @@ namespace RollsMary.Others.ViewModel {
             SimpleIoc.Default.Unregister<RemittanceCefViewModel>();
             SimpleIoc.Default.Unregister<ApprovalCefViewModel>();
             SimpleIoc.Default.Unregister<RemittanceTranExchangeViewModel>();
-            
+            SimpleIoc.Default.Unregister<Popup.RemittanceExchangeCancelViewModel>();
+
 
 
 

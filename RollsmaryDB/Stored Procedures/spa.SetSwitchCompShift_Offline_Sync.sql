@@ -174,7 +174,7 @@ AS
 				FROM dbo.eOfflineTranDtlMapping eotdm
 				INNER JOIN cteData AS cd ON cd.wTableName = eotdm.wTableName
 				AND cd.wMappingStr = eotdm.wMappingStr
-				WHERE eotdm.wTranDtlRID = @pOfflineDtlRID;
+				WHERE eotdm.wHeadTranDtlRID = @pOfflineDtlRID;
 				-- End Update Mapping with Offline RID
 
 				IF @sBeginTranCount = 0 AND @@trancount > 0

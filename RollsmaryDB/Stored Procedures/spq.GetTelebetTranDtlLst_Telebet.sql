@@ -85,9 +85,19 @@ BEGIN
 		wSessionID bigint
 	)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
 	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTelebetTran VARCHAR(1);
+
+		SET @sTable = 'eTelebetTran';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchTelebetTran OUTPUT;	--varchar(1)
+
 	;WITH cteAllTelebetTranDtl AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wTelebetTranRid, wCurDateTime, wType, wAmount, wSysStatus, wResponseStatus,
 		wHoldRefNo, wBPlayRefNo, wIOUGuid, wGuid, wUpdBy, wUpdDt, wAmount_C, wAmount_S, wAmount_I, wAmount_CI, wAmount_MI,
@@ -97,13 +107,13 @@ BEGIN
 		SELECT RowID, wCompNo, wCageCodeIn, wTelebetTranRid, wCurDateTime, wType, wAmount, wSysStatus, wResponseStatus,
 		wHoldRefNo, wBPlayRefNo, wIOUGuid, wGuid, wUpdBy, wUpdDt, wAmount_C, wAmount_S, wAmount_I, wAmount_CI, wAmount_MI,
 		wRefRid ,wCustCurTableBal
-		FROM arch.vwTelebetTranDtl AS vttd WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetTranDtl AS vttd WITH (nolock) WHERE @sUseArchTelebetTran = 'Y'
 	), cteAllTelebetTran AS (
 		SELECT RowID, wSessionID, wUpdBy, wCustomerRid, wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wStatus 
 		FROM dbo.eTelebetTran AS ett WITH (nolock)
 		UNION ALL
 		SELECT RowID, wSessionID, wUpdBy, wCustomerRid, wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wStatus  
-		FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArchTelebetTran = 'Y'
 	), cteAllTransferCentre AS (
 		SELECT wGuid, wRollBackGuid FROM dbo.eTransferCentre AS etc WITH (nolock)
 		-- UNION ALL

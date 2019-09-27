@@ -39,7 +39,9 @@ BEGIN
 			ert.wIsVoid,
 			ert.wExchangeStatus,
 			ert.wAuthBy,
-			ert.wGuid FROM dbo.eRemittanceTran AS ert
+			ert.wGuid ,
+			ert.wMoneyChanger
+	   FROM dbo.eRemittanceTran AS ert
 	   UNION ALL
 	   SELECT vrt.RowID,
 			vrt.wRefNo,
@@ -69,13 +71,15 @@ BEGIN
 			vrt.wIsVoid,
 			vrt.wExchangeStatus,
 			vrt.wAuthBy,
-			vrt.wGuid FROM arch.vwRemittanceTran AS vrt
+			vrt.wGuid ,
+			vrt.wMoneyChanger
+			FROM arch.vwRemittanceTran AS vrt
     )
     SELECT r.RowID,r.wRefNo, r.wCompNo, c.wCName as wCompCName, r.wCageCodeIn, r.wCurDateTime, r.wDate, 
     r.wShift, r.wAgentCodeIn, a.wAgentCode as wAgentCode,r.wTranType, r.wFromCurrCode, fmCurr.wCName as wFromCurrCName, fmCurr.wEName as wFromCurrEName, r.wAmount, 
     r.wFromFxRate, r.wFromFxRateDiv, r.wToCurrCode, toCurr.wCName as wToCurrCName, toCurr.wEName as wToCurrEName, r.wHandlingRate, 
     r.wHandlingAmt, r.wTrasferredAmt, r.wSysRemark, r.wPeriodCodeIn, 
-    r.wUpdBy, r.wUpdDt, r.wInputDate, r.wStore, r.wLocation, r.wRemark, r.wExchangeStatus, r.wGuid, r.wIsVoid, r.wAuthBy
+    r.wUpdBy, r.wUpdDt, r.wInputDate, r.wStore, r.wLocation, r.wRemark, r.wExchangeStatus, r.wGuid, r.wIsVoid, r.wAuthBy, r.wMoneyChanger
 FROM
 		cteAllRemittanceTran AS r
 	INNER JOIN
@@ -91,5 +95,6 @@ FROM
 	WHERE r.RowID = @pRowId AND r.wIsVoid = 'N';
 
 END
+
 
 GO

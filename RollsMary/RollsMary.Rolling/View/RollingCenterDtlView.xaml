@@ -32,6 +32,18 @@
         <uc:UcBusyCtrl x:Key="UcBusy6" />
 
 
+        <Button
+            x:Key="ManualProcessingButton"
+            Command="{Binding SourceProcessCommand}"
+            Content="{x:Static lang:Lang.txtUse}"
+            Visibility="{Binding EnableManualProcessing, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
+
+
+        <Button
+            x:Key="PrintButton"
+            Command="{Binding PrintRollDtlLstCommand}"
+            CommandParameter="{Binding ElementName=RollingDtlList, Mode=OneWay}"
+            Content="{x:Static lang:Lang.global_btnPrint}" />
         <Style x:Key="TitleLabel_Style" TargetType="TextBlock">
 
             <Setter Property="FontSize" Value="16" />
@@ -106,14 +118,13 @@
                                     Foreground="Red"
                                     Style="{StaticResource TextStyle_Data}"
                                     Text="{x:Static lang:Lang.txtBeforeMarkerNotify}"
-                                    Visibility="{Binding IsBeforeMarkerNotify,Converter={StaticResource BoolToVisibilityConverter}}"
-                                    />
+                                    Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 <TextBlock
-                                        Margin="110,10,0,0"
-                                        Foreground="Red"
-                                        Style="{StaticResource TextStyle_Data}"
-                                        Text="{x:Static lang:Lang.txtCashInRolling}"
-                                        Visibility="{Binding IsCashInRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    Margin="110,10,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtCashInRolling}"
+                                    Visibility="{Binding IsCashInRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 <Grid Margin="0,0,0,3">
 
                                     <Grid.ColumnDefinitions>
@@ -403,6 +414,7 @@
                         </StackPanel>
 
                         <b:ListViewEx
+                            x:Name="GetRollingCenterLst_CR"
                             Margin="0,0,0,10"
                             VerticalAlignment="Stretch"
                             b:GridViewSort.DataSort="True"
@@ -481,7 +493,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
 
-                                    <GridViewColumn Header="{}">
+                                    <GridViewColumn Header="{DynamicResource ManualProcessingButton}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
@@ -1275,6 +1287,8 @@
                                             </Grid.RowDefinitions>
 
                                             <!--  Header  -->
+
+
                                             <Border
                                                 Grid.Row="0"
                                                 Grid.Column="1"
@@ -1330,6 +1344,8 @@
                                             </Border>
 
                                             <!--  Header  -->
+
+
                                             <Border
                                                 Grid.Row="1"
                                                 Grid.Column="0"
@@ -2219,6 +2235,7 @@
 
                                     <Border Style="{StaticResource BorderStyle_Header}">
                                         <StackPanel Orientation="Horizontal">
+
                                             <TextBlock
                                                 Margin="10,0,0,0"
                                                 HorizontalAlignment="Left"
@@ -2253,7 +2270,7 @@
                                         Tag="GetRollTranDtlByTranNoResult">
                                         <b:ListViewEx.View>
                                             <GridView>
-                                                <GridViewColumn Header="{}">
+                                                <GridViewColumn Header="{StaticResource PrintButton}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal">

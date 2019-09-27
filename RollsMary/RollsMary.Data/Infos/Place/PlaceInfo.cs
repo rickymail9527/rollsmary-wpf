@@ -2399,7 +2399,7 @@ namespace RollsMary.Data.Infos.Place {
                     string _pDtlXMLStr = Transform.ToXML<GetMDContactNotesDtlLstResult>(pRt.pDltLst).InnerXml;
                     pDtlXML = XElement.Parse(_pDtlXMLStr);
 
-                    _rtnRowID = _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Select(s => s.RowID).FirstOrDefault();
+                    _rtnRowID = _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.pIsEditbyMDFollow, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Select(s => s.RowID).FirstOrDefault();
 
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -2594,6 +2594,23 @@ namespace RollsMary.Data.Infos.Place {
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetMDContactNotesByRollTranNo(pRt.pRollTranNo).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMDContactNotesByRefRIDResult> GetMDContactNotesByRefRID(GetMDContactNotesByRefRIDRt pRt, ref string pMsg) {
+            List<GetMDContactNotesByRefRIDResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetMDContactNotesByRefRID(pRt.pRefRID, pRt.pRefTable).ToList();
                 }
                 pMsg = "";
                 return _rtnList;

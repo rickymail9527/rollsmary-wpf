@@ -219,6 +219,11 @@ BEGIN
 			ect.wTranType = @pTranType
 			OR @pTranType = ''
 			)
+		--block no param return all data
+		AND NOT (
+			@pRowID = 0 AND @pRefNo = ''
+		)
 END
+
 
 GO

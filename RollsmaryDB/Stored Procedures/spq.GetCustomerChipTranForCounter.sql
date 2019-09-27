@@ -69,8 +69,17 @@ BEGIN TRY
 		INSERT INTO @sLineGrpLst SELECT @pLineGrp
 	END	
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCustomerChipTran VARCHAR(1);
+
+	SET @sTable = 'eCustomerChipTran';
+	SET @sDateTime = @pDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustomerChipTran OUTPUT;
 
 	;WITH cteAllCustomerChipTran AS
 	(
@@ -84,7 +93,7 @@ BEGIN TRY
 			wRemark, wStatus, wLastSettleDate, wTotSetAmt_Cash, wTotSetAmt_NN, wGrpTotAmt_Cash, wPeriodCodeIn, wPrtPage, 
 			wPrtRow, wLinkRefNo,wMonthlyRowID, wGuid, wUpdBy, wUpdDt, wIsInternal,wIsTransfer, wInterestYearMth, wIsInterest, wAuthBy, wIOURefNo,
 			wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wOrgDate, wCounter, wTranType, wAgentCodeIn, wCurrCode, wFxRate, wToken, wCustomerRid 
-		FROM arch.vwCustomerChipTran AS vcct WHERE @sUseArch = 'Y'
+		FROM arch.vwCustomerChipTran AS vcct WHERE @sUseArcheCustomerChipTran = 'Y'
 	), cteView
 	AS (
 		SELECT

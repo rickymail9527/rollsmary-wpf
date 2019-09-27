@@ -22,6 +22,7 @@ using System.Web;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
+using GetAgentByCodeInResult = RollsMary.WebAPI.SUN.DataContext.SUNDataContext.GetAgentByCodeInResult;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNController : ApiController {
@@ -1354,6 +1355,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         agent_type = _m.wType,
                         agent_code_in = _m.wAgentCodeIn,
                         old_agent_code = _m.wAgentCode_Old,
+                        account_type_code = _m.wAccountType,
                         agent_code = _m.wAgentCode,
                         agent_cn_name = _m.wCName,
                         agent_en_name = _m.wEName,
@@ -2104,10 +2106,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 string strExtend = string.Format("pReport={0}&pCompNo={1}&pCageCodeIn={2}&pAgentCodeIn={3}&pTAgentCode={4}&pFDate={5}&pTDate={6}&pType={7}&pSearchType={8}&pLineGrp={9}&" +
                                           "pCompanies={10}&pVoucherNo={11}&pIsInternal={12}&pKioskType={13}&pLangCode={14}",
-                                   "CHIPSTORE1RPT", _rp.company_no.ToString(), "", _rp.agent_codein, "", _startDate,
+                                   "CHIPSTORE1RPT_NOLINEGRP", _rp.company_no.ToString(), "", _rp.agent_codein, "", _startDate,
                                    _endDate, "DTL", _rp.return_type, "", "", "", "N", "Y",
                                    String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language);
-
                 if (strExtend != "") {
                     __valCollect = HttpUtility.ParseQueryString(strExtend);
                 }
@@ -5374,7 +5375,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
         #endregion
-
         #region ActionVerify
         public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
             ActionVerifyRtn _rtn = new ActionVerifyRtn();

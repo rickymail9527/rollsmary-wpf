@@ -28,13 +28,15 @@ BEGIN
 		wCapitalRoll			numeric(18, 4) default 0,
 		wMIRoll					numeric(18, 4) default 0,
 		wRollSum				numeric(18, 4) default 0,
+		wWinLossSum				numeric(18, 4) default 0,
 		wCashRollBE				numeric(18, 4) default 0,
 		wCIOURollBE				numeric(18, 4) default 0,
         wIOURollBE				numeric(18, 4) default 0,
         wMCashRollBE			numeric(18, 4) default 0,
 		wCapitalRollBE			numeric(18, 4) default 0,
 		wMIRollBE				numeric(18, 4) default 0,
-		wRollSumBE				numeric(18, 4) default 0
+		wRollSumBE				numeric(18, 4) default 0,
+		wWinLossSumBE			numeric(18, 4) default 0
 	);
 	Select * from @rtnList
 
@@ -92,10 +94,18 @@ BEGIN
 		wMCashRoll numeric(18, 4) default 0,
 		wCapitalRoll numeric(18, 4) default 0,
 		wMIRoll numeric(18, 4) default 0,
-		wRollSum numeric(18, 4) default 0
+		wRollSum numeric(18, 4) default 0,
+		wWinLossSum numeric(18, 4) default 0,
+		wRatio numeric(18, 4) default 0
 	)
 	--------------------------------------------------------------------------------------------------------
-	;With cteRollTranDtl AS
+	;WITH cteAllTelebetTran AS (
+		SELECT RowID, wSessionID, wCurDateTime, wCurrCode, wSysStage, wCustomerRid, wCageCodeIn, wAgentCodeIn, wStatus, wRatio
+		FROM dbo.eTelebetTran AS ett WITH (nolock)
+		UNION ALL
+		SELECT RowID, wSessionID, wCurDateTime, wCurrCode, wSysStage, wCustomerRid, wCageCodeIn, wAgentCodeIn, wStatus, wRatio
+		FROM arch.vwTelebetTran AS vtt WITH (nolock)
+	), cteRollTranDtl AS
 	(
 		SELECT RowID, wCurrCode, wCageCodeIn, wGuid, wAgentCodeIn, wYear, wMonth, wSettleInstantTranNo FROM dbo.eRollTranDtl AS ertd
 		UNION ALL
@@ -113,62 +123,65 @@ BEGIN
 		UNION ALL
 		SELECT RowID, wTelebetTranRid, wBPlayRefNo, wGuid, wType FROM arch.vwTelebetTranDtl attd
 	),
-	cteAllSettleTranInstant AS
-	(
-		SELECT RowID, wSettleTranNo, wToEasyBetAgentCodeIn FROM dbo.eSettleTranInstant esti
+	cteTelebetTranInfo_EasyBet AS( --OP#23086, 好e投轉碼月結報表加入上下數
+		SELECT ettieb.wSessionID, ettieb.wType, ettieb.wWinLoss, ettieb.wYearMth, ettieb.wCageCodeIn FROM dbo.eTelebetTranInfo_EasyBet ettieb 
 		UNION ALL
-		SELECT RowID, wSettleTranNo, wToEasyBetAgentCodeIn FROM arch.vwSettleTranInstant asti
+		SELECT vttieb.wSessionID, vttieb.wType, vttieb.wWinLoss, vttieb.wYearMth, vttieb.wCageCodeIn FROM arch.vwTelebetTranInfo_EasyBet vttieb
+	),
+	cteWinLoss_EasyBet AS(
+		SELECT wleb.wSessionID, wleb.wCageCodeIn, SUM(wleb.wWinLoss) AS wWinLossSum 
+		FROM cteTelebetTranInfo_EasyBet wleb
+		WHERE wleb.wType = 'DAY_END_SETTLE' AND 
+			  wleb.wYearMth = @pYearMth
+		Group By wleb.wSessionID, wleb.wCageCodeIn
 	)
 	INSERT INTO #rollingSum
 	SELECT 
 		ttd.wTelebetTranRid,
-		rtd.wCurrCode,
-		rtd.wCageCodeIn,
+		tt.wCurrCode,
+		wleb.wCageCodeIn,
 		ttd.wBPlayRefNo,
-		ISNULL(SUM(CASE WHEN wRollTypeCode = 'C' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCashRoll,
-		ISNULL(SUM(CASE WHEN wRollTypeCode = 'CI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCIOURoll,
-		ISNULL(SUM(CASE WHEN wRollTypeCode = 'I' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wIOURoll,
+		ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'C' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCashRoll,
+		ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'CI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCIOURoll,
+		ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'I' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wIOURoll,
 		ISNULL(SUM(CASE WHEN ISNULL(mcal.wAgentCodeIn, '') != '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wMCashRoll,
-		ISNULL(SUM(CASE WHEN wRollTypeCode = 'S' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCapitalRoll,
-		ISNULL(SUM(CASE WHEN wRollTypeCode = 'MI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wMIRoll,
-		ISNULL(SUM(rtdr.wRollRatio),0) AS wRollSum
-	FROM cteRollTranDtl rtd
-	INNER JOIN cteRollTranDtlRatio rtdr ON rtd.RowID = rtdr.wReferRID
-	INNER JOIN cteAllTelebetTranDtl ttd ON ttd.wGuid = rtd.wGuid
-	LEFT JOIN #mCashAgentList mcal ON mcal.wAgentCodeIn = rtd.wAgentCodeIn
+		ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'S' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wCapitalRoll,
+		ISNULL(SUM(CASE WHEN rtdr.wRollTypeCode = 'MI' AND ISNULL(mcal.wAgentCodeIn, '') = '' THEN rtdr.wRollRatio ELSE 0 END),0) AS wMIRoll,
+		ISNULL(SUM(rtdr.wRollRatio),0) AS wRollSum,
+		ISNULL(wleb.wWinLossSum,0) AS wWinLossSum,
+		tt.wRatio
+	FROM cteWinLoss_EasyBet wleb
+	INNER JOIN cteAllTelebetTran tt ON wleb.wSessionID = tt.wSessionID
+	INNER JOIN cteAllTelebetTranDtl ttd ON tt.RowID = ttd.wTelebetTranRid 
+	LEFT JOIN cteRollTranDtl rtd ON rtd.wGuid = ttd.wGuid AND rtd.wCageCodeIn = wleb.wCageCodeIn AND (rtd.wYear + rtd.wMonth) = @pYearMth
+	LEFT JOIN cteRollTranDtlRatio rtdr ON rtd.RowID = rtdr.wReferRID
+	LEFT JOIN #mCashAgentList mcal ON mcal.wAgentCodeIn = tt.wAgentCodeIn
 	LEFT JOIN #excludeAgentList eal ON eal.wAgentCodeIn = rtd.wAgentCodeIn
 	WHERE (@pAgentCodeIn = '' OR rtd.wAgentCodeIn = @pAgentCodeIn)
-	AND (rtd.wYear + rtd.wMonth) = @pYearMth
 	AND ttd.wType in ('Rolling','MTH_END_SETTLE')
 	AND eal.wAgentCodeIn IS NULL
-	Group by ttd.wTelebetTranRid, rtd.wCurrCode, rtd.wCageCodeIn, ttd.wBPlayRefNo
+	Group by ttd.wTelebetTranRid, tt.wCurrCode, wleb.wCageCodeIn, ttd.wBPlayRefNo, ISNULL(wleb.wWinLossSum,0), tt.wRatio
 
-	;WITH cteAllTelebetTran AS (
-		SELECT RowID, wSessionID, wCurDateTime, wCurrCode, wSysStage, wCustomerRid, wCageCodeIn, wAgentCodeIn, wStatus, wRatio
-		FROM dbo.eTelebetTran AS ett WITH (nolock)
-		UNION ALL
-		SELECT RowID, wSessionID, wCurDateTime, wCurrCode, wSysStage, wCustomerRid, wCageCodeIn, wAgentCodeIn, wStatus, wRatio
-		FROM arch.vwTelebetTran AS vtt WITH (nolock)
-	)
 	SELECT 
 		ca.wCName AS wCageCName,
 		rtd.wCurrCode,
-		ISNULL(SUM(CASE WHEN tt.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wCashRoll ELSE 0 END),0) AS wCashRoll,
-		ISNULL(SUM(CASE WHEN tt.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wCIOURoll ELSE 0 END),0) AS wCIOURoll,
-		ISNULL(SUM(CASE WHEN tt.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wIOURoll ELSE 0 END),0) AS wIOURoll,
-		ISNULL(SUM(CASE WHEN tt.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wMCashRoll ELSE 0 END),0) AS wMCashRoll,
-		ISNULL(SUM(CASE WHEN tt.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wCapitalRoll ELSE 0 END),0) AS wCapitalRoll,
-		ISNULL(SUM(CASE WHEN tt.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wMIRoll ELSE 0 END),0) AS wMIOURoll,
-		ISNULL(SUM(CASE WHEN tt.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wRollSum ELSE 0 END),0) AS wRollSum,
-		ISNULL(SUM(CASE WHEN tt.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wCashRoll ELSE 0 END),0) AS wCashRollBE,
-		ISNULL(SUM(CASE WHEN tt.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wCIOURoll ELSE 0 END),0) AS wCIOURollBE,
-		ISNULL(SUM(CASE WHEN tt.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wIOURoll ELSE 0 END),0) AS wIOURollBE,
-		ISNULL(SUM(CASE WHEN tt.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wMCashRoll ELSE 0 END),0) AS wMCashRollBE,
-		ISNULL(SUM(CASE WHEN tt.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wCapitalRoll ELSE 0 END),0) AS wCapitalRollBE,
-		ISNULL(SUM(CASE WHEN tt.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wMIRoll ELSE 0 END),0) AS wMIOURollBE,
-		ISNULL(SUM(CASE WHEN tt.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wRollSum ELSE 0 END),0) AS wRollSumBE
+		ISNULL(SUM(CASE WHEN rtd.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wCashRoll ELSE 0 END),0) AS wCashRoll,
+		ISNULL(SUM(CASE WHEN rtd.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wCIOURoll ELSE 0 END),0) AS wCIOURoll,
+		ISNULL(SUM(CASE WHEN rtd.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wIOURoll ELSE 0 END),0) AS wIOURoll,
+		ISNULL(SUM(CASE WHEN rtd.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wMCashRoll ELSE 0 END),0) AS wMCashRoll,
+		ISNULL(SUM(CASE WHEN rtd.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wCapitalRoll ELSE 0 END),0) AS wCapitalRoll,
+		ISNULL(SUM(CASE WHEN rtd.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wMIRoll ELSE 0 END),0) AS wMIOURoll,
+		ISNULL(SUM(CASE WHEN rtd.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wRollSum ELSE 0 END),0) AS wRollSum,
+		ISNULL(SUM(CASE WHEN rtd.wRatio = 0 AND ISNULL(rtd.wBPlayRefNo,'') = '' THEN  rtd.wWinLossSum ELSE 0 END),0) AS wWinLossSum,
+		ISNULL(SUM(CASE WHEN rtd.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wCashRoll ELSE 0 END),0) AS wCashRollBE,
+		ISNULL(SUM(CASE WHEN rtd.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wCIOURoll ELSE 0 END),0) AS wCIOURollBE,
+		ISNULL(SUM(CASE WHEN rtd.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wIOURoll ELSE 0 END),0) AS wIOURollBE,
+		ISNULL(SUM(CASE WHEN rtd.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wMCashRoll ELSE 0 END),0) AS wMCashRollBE,
+		ISNULL(SUM(CASE WHEN rtd.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wCapitalRoll ELSE 0 END),0) AS wCapitalRollBE,
+		ISNULL(SUM(CASE WHEN rtd.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wMIRoll ELSE 0 END),0) AS wMIOURollBE,
+		ISNULL(SUM(CASE WHEN rtd.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wRollSum ELSE 0 END),0) AS wRollSumBE,
+		ISNULL(SUM(CASE WHEN rtd.wRatio <> 0 OR ISNULL(rtd.wBPlayRefNo,'') <> '' THEN  rtd.wWinLossSum ELSE 0 END),0) AS wWinLossSumBE
 	FROM #rollingSum rtd
-	INNER JOIN cteAllTelebetTran tt ON rtd.wTelebetTranRid = tt.RowID 
 	INNER JOIN dbo.mCage ca ON ca.wCageCodeIn = rtd.wCageCodeIn
 	Group By ca.wCName, rtd.wCurrCode
 	Order by ca.wCName, rtd.wCurrCode

@@ -19,8 +19,18 @@ BEGIN
 	SET @sEndDateTime = DATEADD(HOUR, 6, CONVERT(DATETIME2, @pDate, 121))
 	SET @sStartDateTime = DATEADD(DAY, - 1, @sEndDateTime)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sStartDateTime)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sStartDateTime)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteTelebetTran
 	AS (
@@ -41,13 +51,13 @@ BEGIN
 		),
 	cteAllRollTran 
 	AS (
-		Select RowID, wTranNo, wTelbSessionID from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wTelbSessionID from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wTelbSessionID from dbo.eRollTran WITH (nolock)
 	), 
 	cteAllRollTranDtl
 	AS (
-		Select RowID, wTranNo, wRolling, wCurrCode from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wRolling, wCurrCode from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wRolling, wCurrCode from dbo.eRollTranDtl WITH (nolock)
 	),

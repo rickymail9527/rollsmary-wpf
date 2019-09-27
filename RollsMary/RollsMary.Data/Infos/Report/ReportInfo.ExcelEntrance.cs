@@ -461,6 +461,10 @@ namespace RollsMary.Data.Infos {
                 case "CALAGENTTYPERPT":
                     _rpt = new ExRptCalAgentType(__valCollect);
                     break;
+                // 客戶備註報表
+                case "AGENTREMARKHIS":
+                    _rpt = new ExRptAgentRemarkHis(__valCollect);
+                    break;
 
                 #endregion
 
@@ -538,6 +542,17 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptOperateExternal(__valCollect);
                     //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
                     break;
+
+                #endregion "GrpReport_OperateExternalReport"
+
+                #region 私營報表V2(ROPERATEEXTERNALRPT)
+
+                //私營報表                  --ok
+                case "ROPERATEEXTERNALV2RPT":
+                    _rpt = new ExRptOperateExternalV2(__valCollect);
+                    //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
+                    break;
+
 
                 #endregion "GrpReport_OperateExternalReport"
 
@@ -641,6 +656,14 @@ namespace RollsMary.Data.Infos {
                 //匯款報表                  --ok
                 case "RREMITTANCERPT":
                     _rpt = new ExRptRemittanceReport(__valCollect);
+                    //_rtnArr = ExportRptRemittance(pIsReturnStream);
+                    break;
+                case "RREMITTANCERPTV2":
+                    _rpt = new ExRptRemittanceReportV2(__valCollect);
+                    //_rtnArr = ExportRptRemittance(pIsReturnStream);
+                    break;
+                case "RREMITTANCERPTV2Cage":
+                    _rpt = new ExRptRemittanceReportV2_Cage(__valCollect);
                     //_rtnArr = ExportRptRemittance(pIsReturnStream);
                     break;
 
@@ -1574,6 +1597,19 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 一條龍服務管理
+                case "rRollingCenterListReport":
+                    _rpt = new ExRptRollingCenterListReport(__valCollect);
+                    break;
+                #endregion
+
+                #region 黑名單報表 
+                //OP#26107,2019-08-26 黑名單報表
+                case "RCUSTBLACKLISTTRANLOGRPT":
+                    _rpt = new ExRptBlackListTranLog(__valCollect);
+                    break;
+                #endregion
+				
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

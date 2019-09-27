@@ -70,27 +70,27 @@ BEGIN
     SELECT
 		wAgentCode_up	= CAST('' AS NVARCHAR(20)), 
         wAgentCodeIn_up	= CAST('' AS VARCHAR(14)), 
-        wAgentCName_up	= CAST('' AS NVARCHAR(30)),
+        wAgentCName_up	= CAST('' AS NVARCHAR(50)),
 		wAgentLevel_up	= CAST(0 AS INT),
 		
 		-- 直屬上線
 		wUpLvlAgentCode   =CAST('' AS NVARCHAR(20)), 
 		wUpLvlAgentCodeIn =CAST('' AS VARCHAR(14)), 
-		wUpLvlAgentCName  =CAST('' AS NVARCHAR(30)),
+		wUpLvlAgentCName  =CAST('' AS NVARCHAR(50)),
 		wUpLvlAgentLevel  =CAST(0 AS INT),
 
     	wAgentCode		= CAST('' AS NVARCHAR(20)), 
         wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
-        wAgentCName		= CAST('' AS NVARCHAR(30)),
+        wAgentCName		= CAST('' AS NVARCHAR(50)),
         wCreateDate		= GETDATE(),
 		wAgentLevel		= CAST(0 AS INT)
 	RETURN;
-    */
+    --*/
 
 	DECLARE @sAgentCode		NVARCHAR(20) ,
 			@sType			VARCHAR(10),
 			@sAgentLevel	INT,
-			@sAgentCName	NVARCHAR(30)
+			@sAgentCName	NVARCHAR(50)
 
 	 SELECT @sAgentCode =  ma.wAgentCode, @sType = ma.wType, @sAgentLevel=ma.wAgentLevel, @sAgentCName=ma.wCName FROM mAgent ma WHERE ma.wAgentCodeIn = @pAgentCodeIn
 	 IF (@sType != 'AGENT') BEGIN

@@ -22,9 +22,9 @@ BEGIN
 	END 
 
 	;WITH cteAllIOUTran AS (
-		  SELECT RowID, wDate, wCompNo, wAmount, wCurDateTime, wRefNo, wStatus, wCreditDay, wIOUType, wAgentCodeIn, wCustomerRid FROM dbo.eIOUTran AS eit
+		  SELECT RowID, wDate, wCompNo, wCurrCode, wAmount, wCurDateTime, wRefNo, wStatus, wCreditDay, wIOUType, wAgentCodeIn, wCustomerRid FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT RowID, wDate, wCompNo, wAmount, wCurDateTime, wRefNo, wStatus, wCreditDay, wIOUType, wAgentCodeIn, wCustomerRid FROM arch.vwIOUTran AS vit
+		  SELECT RowID, wDate, wCompNo, wCurrCode, wAmount, wCurDateTime, wRefNo, wStatus, wCreditDay, wIOUType, wAgentCodeIn, wCustomerRid FROM arch.vwIOUTran AS vit
 	),
 	cteView
 	AS(
@@ -33,7 +33,7 @@ BEGIN
 		SELECT  iou.RowID,
 				--a.wAgentCode,
 				a.wAgentCode_Old as wAgentCode,
-				ISNULL(mc.wCustCName, '') AS wBorrower,iou.wDate,a.wLineGrp,iou.wCompNo,iou.wAmount,
+				ISNULL(mc.wCustCName, '') AS wBorrower,iou.wDate,a.wLineGrp,iou.wCompNo, iou.wCurrCode, iou.wAmount,
 				iou.wCurDateTime,iou.wRefNo,iou.wStatus,iou.wCreditDay,iou.wIOUType
 		FROM  cteAllIOUTran AS iou INNER JOIN
                 dbo.mAgent AS a WITH (NOLOCK) ON iou.wAgentCodeIn = a.wAgentCodeIn LEFT OUTER JOIN
@@ -47,7 +47,7 @@ BEGIN
 	),tCount AS(
 		SELECT COUNT(*) AS wRecordCount FROM tResult
 	)
-	SELECT RowID, wAgentCode, wBorrower, wAmount, wDate, wCurDateTime, wRefNo, 
+	SELECT RowID, wAgentCode, wBorrower, wCurrCode, wAmount, wDate, wCurDateTime, wRefNo, 
 		   Case when wStatus = 'O' then DATEDIFF(day,wCurDateTime,Dateadd(HOUR, 8, getutcdate())) - wCreditDay else 0 end AS wDayPassed, 
 		   wCreditDay,wIOUType, wStatus ,tCount.wRecordCount
 	FROM tResult, tCount

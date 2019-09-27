@@ -19,7 +19,7 @@ BEGIN
 	/*
 	DECLARE @Rtn TABLE(
 		wAgentCode NVARCHAR(20),
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wTel NVARCHAR(150),
 		wProvince NVARCHAR(50),
 		wIOUOutStanding NUMERIC(18,4),

@@ -40,7 +40,7 @@ BEGIN
 		wCompCName nvarchar(30),
 		wCageCName nvarchar(30),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wUserName nvarchar(30)
     )
 	Select * from @sCustChipTran;return;
@@ -68,7 +68,7 @@ BEGIN
 		wCompCName nvarchar(30),
 		wCageCName nvarchar(30),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wUserName nvarchar(30)
     )
 	CREATE TABLE #TmpExcludeLineGrp(
@@ -98,9 +98,18 @@ BEGIN
 	-------------------------------------------------------------------------------------------------
 	--- 存卡
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCustomerChipTran VARCHAR(1);
+
+	SET @sTable = 'eCustomerChipTran';
+	SET @sDateTime = @pDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustomerChipTran OUTPUT;
+							
 	;WITH cteAllCustomerChipTran AS
 	(
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wCashChip, wNNChip, wType,
@@ -109,7 +118,7 @@ BEGIN
 		UNION
 		SELECT RowID, wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wCashChip, wNNChip, wType,
 		wCustomerRid, wUpdBy, wCurrCode, wRemark 
-		FROM arch.vwCustomerChipTran AS vcct WHERE @sUseArch = 'Y'
+		FROM arch.vwCustomerChipTran AS vcct WHERE @sUseArcheCustomerChipTran = 'Y'
 	)
 	Insert into #sCustChipTran (wCompNo, wCageCodeIn, wDate, wShift, wCurDateTime, wTranType, wAgentCodeIn, wDepositor, wTelbCustomerID, wCustomerRowID, wCashChip, wNNChip, wType, 
 							wTypeDesc, wRemark, wCompCName, wCageCName, wAgentCode_Display, wAgentCName, wUserName)

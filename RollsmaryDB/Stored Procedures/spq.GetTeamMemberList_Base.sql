@@ -15,6 +15,9 @@ BEGIN
 		SELECT RowID, wTeamRID, wUsrRID, wStatus, wYearMth FROM dbo.eTeamMembers AS etm WITH (nolock)
 		UNION ALL
 		SELECT RowID, wTeamRID, wUsrRID, wStatus, wYearMth FROM arch.vwTeamMembers AS vtm WITH (nolock)
+		UNION ALL
+		SELECT 0 AS RowID, 0 AS wTeamRID,mu.RowID AS wUsrRID, 'A' AS wStatus,'' AS wYearMth  FROM dbo.mUsr AS mu WHERE mu.wStatus = 'ACTIVE' AND mu.wDept = 'CENTRALCREDIT' AND 
+		mu.wRoleCd IN ('CentralCredit','CentralCredit_2')
 	)
 	SELECT t.RowID,
 		t.wTeamRID,

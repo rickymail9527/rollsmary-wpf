@@ -70,6 +70,7 @@
     <Compile Include="Models\TestFlowResultModel.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
+    <Compile Include="Models\TestSetPokerKeyModel.cs" />
     <Compile Include="Models\TestSetKeyModel.cs" />
     <Compile Include="Models\TestReturnModel.cs" />
     <Compile Include="Models\TestResultModel.cs">

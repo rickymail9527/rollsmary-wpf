@@ -4,6 +4,11 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetFlowSet]
 (
+/*
+版面:取得FlowSet
+
+exec  [spq].[GetFlowSet] 'SCMv3_APlay'
+*/
 	@pFlowCd				VARCHAR(40)
 )
 AS
@@ -21,7 +26,7 @@ BEGIN
 	)
 
 	SELECT fs.*,f.wNamespace,f.wDllName
-	FROM mFlowSet fs
+	FROM mFlowSet fs WITH(NOLOCK)
 	INNER JOIN ctemFunction f
 	ON fs.wFunctionCd = f.wFunctionCd
 	WHERE wFlowCd = @pFlowCd

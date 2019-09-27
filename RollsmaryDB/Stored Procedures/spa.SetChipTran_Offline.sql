@@ -59,7 +59,7 @@ GO
 	                    wPrtPage int,wPrtRow int,wLinkRefNo varchar(15),wGuid varchar(30),wUpdBy bigint,
 	                    wUpdDt datetime2(7),wGrpTotAmt_Cash numeric(18, 4),wIsInternal char(1),wIsInterest char(1),wInterestYearMth varchar(6),
 	                    wAuthBy bigint,wIOURefNo varchar(15),wGuidType varchar(15),wCustomerRid bigint,wSettleInstantTranNo varchar(20),
-	                    wCurrCode varchar(3),wFxRate numeric(12, 6),wMonthlyRowID bigint,wToken varchar(40),wIsTransfer char(1),wSysRemark nvarchar(1500)
+	                    wCurrCode varchar(3),wFxRate numeric(12, 6),wMonthlyRowID bigint,wToken varchar(40),wIsTransfer char(1),wSysRemark nvarchar(1500), wIsOffline CHAR(1)
 	    )
 
 		SELECT @sIsOnline = fgos.wIsOnline FROM RollsMary.dbo.fnGetOfflineStatus() fgos;
@@ -67,7 +67,8 @@ GO
 		--Offline Tran Dtl Row Mapping
 		CREATE TABLE #sDataSet_OfflineRIDMapping (
 			RowID BIGINT,
-			wTranDtlRID BIGINT,
+			wHeadTranDtlRID BIGINT ,
+			wTailTranDtlRID BIGINT ,
 			wTableName VARCHAR(50),
 			wOfflineRID BIGINT,
 			wMappingStr VARCHAR(50),
@@ -274,16 +275,16 @@ GO
 
 				-- Check insert company currcode available
 				-- 檢查公司可用貨幣
-				IF (SELECT COUNT(1)
-					FROM #sDataSet_SetChipTran ect
-					INNER JOIN RollsMary.dbo.mCompany mc
-						ON mc.wCompNo = ect.wCompNo
-					WHERE mc.wCurrCodeAvailable NOT LIKE '%' + ect.wCurrCode + '%') > 0
-				BEGIN 
-					SET @pErrCode = 10001004;
-					--RAISERROR ('Currency invalid to insert', 16, 1);
-					RAISERROR (N'該場館不支持該貨幣', 16, 1);
-				END
+				--IF (SELECT COUNT(1)
+				--	FROM #sDataSet_SetChipTran ect
+				--	INNER JOIN RollsMary.dbo.mCompany mc
+				--		ON mc.wCompNo = ect.wCompNo
+				--	WHERE mc.wCurrCodeAvailable NOT LIKE '%' + ect.wCurrCode + '%') > 0
+				--BEGIN 
+				--	SET @pErrCode = 10001004;
+				--	--RAISERROR ('Currency invalid to insert', 16, 1);
+				--	RAISERROR (N'該場館不支持該貨幣', 16, 1);
+				--END
 
 				-----------------------------------------------------------------------------------------              
 
@@ -320,10 +321,10 @@ GO
 					DECLARE @sWithDrawal NUMERIC(18,6) = 0
 					DECLARE @sTllWithDrawal NUMERIC(18,6) = 0
 					                
-					SELECT @sWithDrawal = CASE WHEN ds.wStoreType = 'WIN' THEN ab.wChip_Win ELSE ab.wChip_Store END + (ds.wCashChip * CASE WHEN ds.wTranType = 'CS' THEN 1 ELSE -1 END)
-					, @sTllWithDrawal = ab.wStoreCashChip + (ds.wCashChip * CASE WHEN ds.wTranType = 'CS' THEN 1 ELSE -1 END)					
+					SELECT @sWithDrawal = CASE WHEN ds.wStoreType IN ('WIN','WIN_C','WIN_R') THEN ISNULL(ab.wChip_Win,0) ELSE ISNULL(ab.wChip_Store,0) END + (ds.wCashChip * CASE WHEN ds.wTranType = 'CS' THEN 1 ELSE -1 END)
+					, @sTllWithDrawal = ISNULL(ab.wStoreCashChip,0) + (ds.wCashChip * CASE WHEN ds.wTranType = 'CS' THEN 1 ELSE -1 END)					
 					FROM #sDataSet_SetChipTran ds
-					INNER JOIN RollsMary.dbo.mAgentBal ab 
+					LEFT JOIN RollsMary.dbo.mAgentBal ab 
 					ON ds.wAgentCodeIn = ab.wAgentCodeIn
 					AND ds.wCompNo = ab.wCompNo
 					AND ds.wCageCodeIn = ab.wCageCodeIn
@@ -361,9 +362,9 @@ GO
 					'wStoreType : ', ds.wStoreType,CHAR(10),CHAR(11),CHAR(10),CHAR(11),
 					'wCurrCode : ', ds.wCurrCode,CHAR(10),CHAR(11),CHAR(10),CHAR(11),
 					'wCashChip : ', ds.wCashChip,CHAR(10),CHAR(11),CHAR(10),CHAR(11),
-					'wStoreCashChip Win : ', ab.wChip_Win,CHAR(10),CHAR(11),CHAR(10),CHAR(11),
-					'wStoreCashChip Store : ', ab.wChip_Store,CHAR(10),CHAR(11),CHAR(10),CHAR(11),
-					'wStoreCashChip Total : ', ab.wStoreCashChip,CHAR(10),CHAR(11),CHAR(10),CHAR(11),
+					'wStoreCashChip Win : ', ISNULL(ab.wChip_Win,0) ,CHAR(10),CHAR(11),CHAR(10),CHAR(11),
+					'wStoreCashChip Store : ', ISNULL(ab.wChip_Store,0) ,CHAR(10),CHAR(11),CHAR(10),CHAR(11),
+					'wStoreCashChip Total : ', ISNULL(ab.wStoreCashChip,0) ,CHAR(10),CHAR(11),CHAR(10),CHAR(11),
 					'@sWithDrawal : ', @sWithDrawal,CHAR(10),CHAR(11),CHAR(10),CHAR(11),
 					'@@sTllWithDrawal : ', @sTllWithDrawal,CHAR(10),CHAR(11),CHAR(10),CHAR(11)
 					)
@@ -374,12 +375,12 @@ GO
 					, N'貨幣: ', ds.wCurrCode,CHAR(10)
 					, N'提款類型: ', CASE WHEN ds.wStoreType = 'WIN' THEN N'贏錢' ELSE N'存C' END,CHAR(10)
 					, N'提款金額: ', FORMAT(ds.wCashChip,'##,##0.##'),CHAR(10),CHAR(10)
-					, N'該館當前 贏錢 結存: ', FORMAT(ab.wChip_Win,'##,##0.##'),CHAR(10)   
-					, N'該館當前 存C 結存: ', FORMAT(ab.wChip_Store,'##,##0.##'),CHAR(10)
-					, N'該館當前總結存: ', FORMAT(ab.wStoreCashChip,'##,##0.##'),CHAR(10)              
+					, N'該館當前 贏錢 結存: ', FORMAT(ISNULL(ab.wChip_Win,0),'##,##0.##') ,CHAR(10)   
+					, N'該館當前 存C 結存: ', FORMAT(ISNULL(ab.wChip_Store,0),'##,##0.##') ,CHAR(10)
+					, N'該館當前總結存: ', FORMAT(ISNULL(ab.wStoreCashChip,0),'##,##0.##') ,CHAR(10)              
 					)			
 					FROM #sDataSet_SetChipTran ds
-					INNER JOIN RollsMary.dbo.mAgentBal ab 
+					LEFT JOIN RollsMary.dbo.mAgentBal ab 
 					ON ds.wAgentCodeIn = ab.wAgentCodeIn
 					AND ds.wCompNo = ab.wCompNo
 					AND ds.wCageCodeIn = ab.wCageCodeIn
@@ -404,14 +405,17 @@ GO
 				-----------------------------------------------------------------------------------------
 
 				-- Fill RefNo for Chip I				
-				Declare @sRefNo AS VARCHAR(15), @sCompNo AS INT, @sLocationGrp AS VARCHAR(15),@vXML XML;
+				Declare @sRefNo AS VARCHAR(15), @sCompNo AS INT, @sLocationGrp AS VARCHAR(15),@vXML XML, @sIsOffline CHAR(1), @sType VARCHAR(20);
 				SET @sRefNo = ''
 				SET @sCompNo = -1
 				SET @sLocationGrp = ''
 
 				IF (SELECT COUNT(*) FROM #sDataSet_SetChipTran WHERE wType = 'I' AND wTranType = 'CS') > 0
 				BEGIN
-					SELECT @sRecCount = COUNT(*), @sRuningIndex = 1 FROM #sDataSet_SetChipTran
+					SELECT @sRecCount = COUNT(*), @sRuningIndex = 1, @sIsOffline = MAX(wIsOffline) FROM #sDataSet_SetChipTran
+
+					SET @sType = 'CHIPI_DO'
+
 					WHILE @sRuningIndex <= @sRecCount BEGIN
 
 						IF (SELECT COUNT(*) FROM #sDataSet_SetChipTran WHERE wRowNum = @sRuningIndex AND wType = 'I' AND wTranType = 'CS') > 0
@@ -434,7 +438,7 @@ GO
 
 							IF ((SELECT TOP 1 mst.wValue FROM RollsMary.dbo.mSysTable mst WHERE mst.wItemCode = 'IS_AUTOGEN_CHIPI_D_REFNO') = 'Y' OR ISNULL(@sRefNo,'') = '')
 							BEGIN
-								exec RollsMary.dbo.spaGetAutoGenRefNo @sCompNo,@sLocationGrp,'CHIPI_D',@sRefNo output
+								exec RollsMary.dbo.spaGetAutoGenRefNo @sCompNo,@sLocationGrp,@sType,@sRefNo output
 
 								UPDATE #sDataSet_SetChipTran SET wRefNo = @sRefNo WHERE wRowNum = @sRuningIndex
 							END
@@ -514,7 +518,8 @@ GO
 				--Offline Tran Dtl Row Mapping
 				INSERT INTO #sDataSet_OfflineRIDMapping
 				        ( RowID,
-				          wTranDtlRID,
+				          wHeadTranDtlRID ,
+						  wTailTranDtlRID ,
 				          wTableName,
 				          wOfflineRID,
 				          wMappingStr,
@@ -522,6 +527,7 @@ GO
 						  wIsDeleted
 				        )
 				SELECT 0,
+					   0,
 					   0,
 					   'eChipTran',
 					   ds.RowID,
@@ -849,7 +855,8 @@ GO
 			-- Start Offline Tran Dtl Row Mapping Output 20180424
 			SET @pOfflineRIDMappingXML = (
 				SELECT sdsorm.RowID,
-						sdsorm.wTranDtlRID,
+						sdsorm.wHeadTranDtlRID,
+						sdsorm.wTailTranDtlRID,
 						sdsorm.wTableName,
 						sdsorm.wOfflineRID,
 						sdsorm.wMappingStr,

@@ -16,7 +16,7 @@ CREATE PROCEDURE [util].[RecalAgentBalWithLineGrp_Agent]
 AS
 BEGIN
 	SET NOCOUNT ON;
-    SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+    --SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 	----------------------------------------------------------------------------------------
 	--DECLARE @sRtn TABLE
 	-- (
@@ -242,9 +242,9 @@ BEGIN
 			wStoreChip = ISNULL(cti.wBal, 0),
 			wChip_Store = ISNULL(ct.wChip_S_Cash,0)
 							+ ISNULL(ct.wChip_S_CashChip,0)
-							+ ISNULL(ct.wChip_S_Cheque,0),
-			wChip_Win = ISNULL(ct.wChip_W_Remittance,0)
-							+ ISNULL(ct.wChip_W_Comm,0)
+							+ ISNULL(ct.wChip_S_Cheque,0)
+							+ ISNULL(ct.wChip_W_Remittance,0),
+			wChip_Win = ISNULL(ct.wChip_W_Comm,0)
 							+ ISNULL(ct.wChip_W_Win,0),
 			wLineGrp = (fa.wLineGrp),
 			wChip_S_Cash = ISNULL(ct.wChip_S_Cash,0),
@@ -456,6 +456,8 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCalAgentBal') IS NOT NULL
     DROP TABLE #sCalAgentBal
 END
+
+
 
 
 GO

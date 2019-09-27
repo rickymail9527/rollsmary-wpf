@@ -16,13 +16,28 @@ BEGIN
 		SELECT RowID, wAgentCodeIn, wCapitalAmt, wForeignCapitalAmt, wFxRate, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
 		-- UNION ALL
 		-- SELECT RowID, wAgentCodeIn, wCapitalAmt, wForeignCapitalAmt, wFxRate, wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
+	),
+	cteAuthAccess AS (
+		SELECT maaa.wAgentCodeIn,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_IOU') THEN maaa.wValue END), 'N') AS wAuIOU,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_ROOM') THEN maaa.wValue END), 'N') AS wAuRoom,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_STORE') THEN maaa.wValue END), 'N') AS wAuStore,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_SHOPPING') THEN maaa.wValue END), 'N') AS wAuShopping
+		FROM dbo.mLookUp mlu
+		LEFT JOIN dbo.mAgentAuthAccess maaa
+			ON maaa.wAuTypeCode = mlu.wCode
+		WHERE mlu.wType = 'AG_AUTH_ACCESS'
+			AND mlu.wCode IN ('AU_COMM', 'AU_IOU', 'AU_ROOM', 'AU_STORE', 'AU_SHOPPING')
+		GROUP BY maaa.wAgentCodeIn
 	)
 	SELECT 
 		DISTINCT
 		a.RowID, a.wCompNo, a.wAgentCode, a.wAgentCode_Old, a.wAgentCodeIn, a.wCName, a.wNickName, a.wSex, a.wBirthDate, a.wAddress, a.wTel, a.wTelSMS, a.wTelSMS_Roll, a.wTelSMS_IOU, a.wTelSMS_Exp, 
 		a.wIDType, a.wIDNo, a.wNationality, a.wProvince, a.wLang1, a.wEmail, a.wRemark, a.wGroupRemark, a.wAgentLevel, a.wIntroducerCodeIn, 
 		a.wIntroducerCodeIn2, a.wIntroducerRemark, 
-		a.wAuComm, a.wAuStore, a.wAuIOU, a.wAuRoom, a.wAuTicket, a.wAuExp, a.wAuStoreBook, a.wAuOther, a.wAuOtherRemark, 
+		ISNULL(caa.wAuComm, 'N') AS wAuComm, ISNULL(caa.wAuStore, 'N') AS wAuStore, ISNULL(caa.wAuIOU, 'N') AS wAuIOU ,ISNULL(caa.wAuRoom, 'N') AS wAuRoom, 
+		a.wAuTicket, a.wAuExp, a.wAuStoreBook, a.wAuOther, a.wAuOtherRemark, 
 		a.wAccountType, a.wAccountType1, a.wCreateDate, a.wTerminateDate, a.wStatus, a.wCurAgentCodeIn, a.wCurAgentCode, a.wType, a.wUpdDt,
 		a.wUpLvlAgentCodeIn, a.wAuthIdentity, a.wIsDirectCreditAcc, a.wShareJoinDate,
 		isnull(ct.wCapitalAmt, 0) AS wCapitalAmt,
@@ -44,6 +59,8 @@ BEGIN
 		wIsShareLv2 = CASE WHEN mas.wIsShareGrp = '' AND mas.wShareLevel = 2 AND mas.wGroupHasCapital = 1 THEN 'Y' ELSE 'N' END
 	FROM 
 		mAgent a
+	LEFT JOIN cteAuthAccess caa
+		ON caa.wAgentCodeIn = a.wAgentCodeIn
 	--LEFT JOIN
 	--	cteAgentRemarkHis arh ON a.wAgentCodeIn = arh.wAgentCodeIn
 	LEFT JOIN

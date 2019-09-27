@@ -288,7 +288,7 @@ BEGIN
 					Where convert(varchar(8), wCurDateTime, 112) <=@sEndDateStr
 				 Group by wAgentCodeIn) as c
 				 on e.wAgentCodeIn=c.wAgentCodeIn And e.wCurDateTime=c.wInputDateTime
-			Where e.wCapitalAmt > 0 And Convert(varchar(8),e.wCurDateTime, 112) <= @sEndDateStr
+			Where (e.wCapitalAmt > 0 OR e.wForeignCapitalAmt > 0) And Convert(varchar(8),e.wCurDateTime, 112) <= @sEndDateStr
 				And e.wAgentCodeIn = @pAgentCodeIn
 	--- Add AgentLevel 1 and (AgentLevel =0 And wagentcode='COMPANY') to Share List (after 201405, 之前D週期用錯左Agent DrinkToCash計)
 	Insert into #sShareList 	

@@ -2,11 +2,14 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE VIEW [arch].[vwAgentFollowMovementDtl]
 AS
-SELECT        RowID, wAgentFollowDtlRid, wAgentCodeIn, wTeamRid, wUsrRid, wIsMainInCharge, wTeamRid_org, wUsrRid_org, wIsMainInCharge_org, wAction, wUpdDt, wUpdBy, wAgentFollowMovementRid
+SELECT        RowID, wAgentFollowDtlRid, wAgentCodeIn, wTeamRid, wUsrRid, wIsMainInCharge, wTeamRid_org, wUsrRid_org, wIsMainInCharge_org, wIsCommOrg, 
+                         wIsCommNew, wAction, wUpdDt, wUpdBy, wAgentFollowMovementRid, afm.wActionCode, afm.wActionDesc, afm.wActionRemark, afm.wType
 FROM            dbo.eAgentFollowMovementDtl AS afm
 WHERE        (1 = 0)
+
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 

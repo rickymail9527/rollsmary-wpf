@@ -11,9 +11,18 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheApiAuthTran VARCHAR(1);
+
+	SET @sTable = 'eApiAuthTran';
+	SET @sDateTime = @pFromDate;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheApiAuthTran OUTPUT; 	
+							
 	IF @@TRANCOUNT = 0
 		SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 
@@ -24,7 +33,7 @@ BEGIN
 	   UNION ALL
 	   SELECT RowID, wType, wProcessType, wAgentCodeIn, wAgentCodeIn_Auth, wCurDateTime, wReferGuid, wGuid, wOneTimePassword, 
 	   wStatus, wFailCnt, wIVRFailCnt, wSysFailCnt, wResetOTPCnt  
-	   FROM arch.vwApiAuthTran AS vaat WHERE @sUseArch = 'Y'
+	   FROM arch.vwApiAuthTran AS vaat WHERE @sUseArcheApiAuthTran = 'Y'
 	)
 	SELECT eaat.*, ag.wAgentCode_Display, ag.wCName, ag2.wCName AS wAuthCName FROM cteAllApiAuthTran eaat 
 	INNER JOIN dbo.mAgent ag

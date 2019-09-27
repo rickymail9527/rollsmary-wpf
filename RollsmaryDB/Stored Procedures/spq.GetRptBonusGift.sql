@@ -22,14 +22,25 @@ BEGIN
 	SET @pType = ISNULL(@pType,'');
 	SET @pCompNo = ISNULL(@pCompNo,0);
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchBonusGift VARCHAR(1);
+
+		SET @sTable = 'eBonusGift';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchBonusGift OUTPUT;	--varchar(1)
 
 	;WITH
 	cteAllBonusGift AS (
 	   SELECT wCompNo, wAgentCodeIn, wType, wDate, wRollingToday, wChecked, wRemark FROM dbo.eBonusGift AS ebg
 	   UNION ALL
-	   SELECT wCompNo, wAgentCodeIn, wType, wDate, wRollingToday, wChecked, wRemark FROM arch.vwBonusGift AS vbg WHERE @sUseArch = 'Y'
+	   SELECT wCompNo, wAgentCodeIn, wType, wDate, wRollingToday, wChecked, wRemark FROM arch.vwBonusGift AS vbg WHERE @sUseArchBonusGift = 'Y'
 	), 
 	cteBon AS (
 		SELECT  bg.wCompNo, mc.wCName AS wCompCName, bg.wAgentCodeIn, ag.wAgentCode, ag.wCName,ag.wLineGrp,ag.wViewGrp, bg.wType, lu.wTitle, bg.wDate, ISNULL(bg.wRollingToday, 0) 

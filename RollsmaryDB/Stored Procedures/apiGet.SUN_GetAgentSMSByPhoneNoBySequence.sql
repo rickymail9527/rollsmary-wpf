@@ -21,6 +21,16 @@ CREATE PROCEDURE [apiGet].[SUN_GetAgentSMSByPhoneNoBySequence]
 	@pMessage		NVARCHAR(200)			-- Message Contains xxxx
 )
 AS
+--DECLARE
+--	@pDialCode 		VARCHAR(5) = '853',				-- Dial Code
+--	@pTel	  		VARCHAR(20) = '62226600',			-- Telephone No.
+--	@pFromDate		DATETIME2(7) = '2019-05-01',			-- 發送時間 由
+--	@pToDate		DATETIME2(7) = '2019-05-15',			-- 發送時間 至
+--	@pTop			INT = 50,					-- 從發送時間起get最新x條
+--	@pSmsType		VARCHAR(50) = '',			-- SMS類型
+--	@pSMSGrp		VARCHAR(50) = '',
+--	@pCompNo		INT = 0,					-- 公司編號
+--	@pMessage		NVARCHAR(200) = ''			-- Message Contains xxxx
 BEGIN
 	SET NOCOUNT ON
 
@@ -47,22 +57,45 @@ BEGIN
 	--)
 	--select * from @Result RETURN
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFromDate, '1900-01-01'))
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSMS VARCHAR(1);							
+
+		SET @sTable = 'eSMS';
+		SET @sDateTime = ISNULL(@pFromDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSMS OUTPUT;	--varchar(1)
 
 	;With cteAllSMS AS
 	(
-		Select RowID, wType, wCompNo, wSendType from dbo.eSMS WITH (nolock)
-		WHERE wType <> 'SMS_ONETIME_PW'
+		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB from dbo.eSMS WITH (nolock)
+		--WHERE wType <> 'SMS_ONETIME_PW'
 		UNION ALL
-		Select RowID, wType, wCompNo, wSendType from arch.vwSMS WITH (nolock)
-		WHERE @sUseArch = 'Y' AND wType <> 'SMS_ONETIME_PW'
+		Select RowID, wType, wCompNo, wSendType, 'ROLLSMARY' AS wDB from arch.vwSMS WITH (nolock)
+		WHERE @sUseArchSMS = 'Y' 
+		--AND wType <> 'SMS_ONETIME_PW'
+		UNION ALL
+		SELECT RowID, s.[Type] AS wType, s.CompNo AS wCompNo, s.SendType AS wSendType, 'SUNERP' AS wDB FROM SUNERP.dbo.SMS AS s WITH (nolock)
+		--WHERE s.[Type] <> 'SMS_ONETIME_PW'
 	),
 	cteAllSMSDtl AS
 	(
-		Select RowID, wRefRowID, wLang, wSendDateTime, wAgentCodeIn, wTel, wSMSProvider, wSendSMS from dbo.eSMSDtl WITH (nolock)
+		Select RowID, wRefRowID, wLang, wSendDateTime, wAgentCodeIn, wTel, wSMSProvider, wSendSMS, 'ROLLSMARY' AS wDB from dbo.eSMSDtl WITH (nolock)
 		UNION ALL
-		Select RowID, wRefRowID, wLang, wSendDateTime, wAgentCodeIn, wTel, wSMSProvider, wSendSMS from arch.vwSMSDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wRefRowID, wLang, wSendDateTime, wAgentCodeIn, wTel, wSMSProvider, wSendSMS, 'ROLLSMARY' AS wDB from arch.vwSMSDtl WITH (nolock) WHERE @sUseArchSMS = 'Y'
+		UNION ALL
+        Select RowID, RefRowID AS wRefRowID, Lang AS wLang, SendDateTime AS wSendDateTime, 
+			AgentCodeIn AS wAgentCodeIn, Tel AS wTel, SMSProvider AS wSMSProvider, SendSMS AS wSendSMS, 'SUNERP' AS wDB from SUNERP.dbo.SMSDtl WITH (nolock)
+	),
+	cteSMSMessage AS 
+	(
+		SELECT esm.RowID,esm.wRefRowID,esm.wLang,esm.wMessage, 'ROLLSMARY' AS wDB FROM dbo.eSMSMessage esm
+		UNION ALL
+		SELECT sm.RowID,sm.RefRowID AS wRefRowID,sm.Lang AS wLang,sm.[Message] AS wMessage, 'SUNERP' AS wDB FROM SUNERP.dbo.SMSMessage sm
 	)
 	SELECT  TOP (@pTop)
 		sd.wAgentCodeIn,
@@ -79,8 +112,8 @@ BEGIN
 		esm.wMessage AS wMessage		
 	FROM 
 		cteAllSMS sh WITH (NOLOCK)
-		INNER JOIN cteAllSMSDtl sd WITH (NOLOCK) ON sh.RowID =sd.wRefRowID
-		INNER JOIN dbo.eSMSMessage esm ON sh.RowID = esm.wRefRowID AND sd.wLang = esm.wLang
+		INNER JOIN cteAllSMSDtl sd WITH (NOLOCK) ON sh.RowID =sd.wRefRowID AND sd.wDB = sh.wDB
+		INNER JOIN cteSMSMessage esm ON sh.RowID = esm.wRefRowID AND sd.wLang = esm.wLang AND esm.wDB = sd.wDB
 		INNER JOIN mCompany c WITH (NOLOCK) ON c.wCompNo = (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END)		
 		LEFT JOIN dbo.mUsrSMSGroup us WITH (NOLOCK) ON us.wSMSType = sh.wType AND us.wType = 'AGENT'
 	WHERE 
@@ -98,5 +131,7 @@ BEGIN
 	GROUP BY sd.wAgentCodeIn, sd.wSendDateTime, sh.wType, us.wSMSGrp, sh.wCompNo, sh.RowID, c.wCName, esm.wLang, esm.wMessage
 	ORDER BY sd.wSendDateTime DESC
 END
+
+
 
 GO

@@ -59,6 +59,15 @@ CREATE PROCEDURE [spa].[SetProcessBFTran]
 	                    wExpGroup varchar(10),wGuid varchar(30),wPointType varchar(20),wMonthlyInterestRID bigint,wIsTransfer char(1), wYear varchar(4), wMonth varchar(2)
 	    )
 
+		--OP#25788 Feature 積分累數記錄  
+		--永利才可以新增"永利通用/永利不通用"積分（mCompary - wDrinkGrp = 1）
+		IF(@pActionType = 'I' AND EXISTS(SELECT 1 FROM #sDataSetProcess ds INNER JOIN dbo.mCompany mc ON ds.wCompNo = mc.wCompNo WHERE mc.wDrinkGrp <> 1 AND ds.wPointType  IN('WYNN_POINT','WYNN_NONSHARE_POINT')))
+		BEGIN
+			SET @pErrCode = 1002;
+			SET @pErrMsg = N'不是永利公司，不能新增永利積分! ';
+			RAISERROR(@pErrMsg,16,1);
+		END
+
 		-- Hot Fix Start
 		UPDATE ebt SET ebt.wPeriodCodeIn = msp.wPeriodCodeIn
 		FROM #sDataSetProcess ebt

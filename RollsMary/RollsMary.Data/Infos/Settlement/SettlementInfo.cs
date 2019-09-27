@@ -2638,6 +2638,7 @@ namespace RollsMary.Data.Infos.Settlement {
             List<GetSettleTranMthForOpenTranRequestResult> _result = new List<GetSettleTranMthForOpenTranRequestResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _result = _dc.GetSettleTranMthForOpenTranRequest(pRt.pAgentCodeIn, pRt.pYearMthFrom, pRt.pYearMthTo, pRt.pPaidCompNo, pRt.pPaidCageCodeIn, pRt.bPageSize, pRt.bPageNum).ToList();
                     pMsg = "OK";
                 }

@@ -27,7 +27,14 @@ BEGIN
 		@sRuningIndex INT = 1,
 		@sRowID BIGINT = 0,
 		@sDocHandle INT,
-		@sUpdDt DATETIME2 = dbo.fnUTC8Now();
+		@sUpdDt DATETIME2 = dbo.fnUTC8Now(), 
+	    @pAgentCodeIn VARCHAR(14)='',
+		@pStatus_org CHAR(1)='',
+		@pStatus_new CHAR(1)='',
+		@pIsNewComm_org CHAR(1)='',
+		@pIsNewComm_new CHAR(1)='',
+		@pIsSyncToSUNPBX BIT =0;
+	
 	DECLARE @sReturnRowID TABLE (RowID BIGINT)
 
 	-- For dbml 
@@ -78,10 +85,35 @@ BEGIN
 			wStatus VARCHAR(30),
 			wUpdBy BIGINT,
 			wIsMainInCharge CHAR(1),
+			wIsComm CHAR(1),
+			wIsNewComm CHAR(1),
 			RecordState CHAR
 			)
 			
 	EXEC sys.sp_xml_removedocument @sDocHandle  
+
+	 DECLARE @tmpHdrRowID AS TABLE
+       (
+			RowID BIGINT
+	   );
+
+    -- 2019-04-11: OP#25968，當跟進人更改後，操作上會做成多少人需要更新投訴/需求Summary到SunPeople
+    -- 戶口舊跟進人
+    -------------------------------------------------------------------------------------------
+    DECLARE @vOldAgentFollowUsrXML XML;
+    SET @vOldAgentFollowUsrXML = (
+        SELECT tmp.wAgentCodeIn, wUsrRid = ISNULL(afd.wUsrRid, 0) 
+        FROM (SELECT DISTINCT t.wAgentCodeIn FROM (
+            SELECT wAgentCodeIn FROM #sDataSet
+		    UNION
+		    SELECT af.wAgentCodeIn	FROM #sDtlDataSet tmp
+		    INNER JOIN dbo.mAgentFollow af ON af.RowID = tmp.wAgentFollowRid
+        ) t ) tmp
+        LEFT JOIN dbo.mAgentFollow af ON af.wAgentCodeIn = tmp.wAgentCodeIn AND (af.wStatus = 'A' AND NULLIF(af.wYearMth, '') IS NULL)
+        LEFT JOIN dbo.mAgentFollowDtl afd ON afd.wAgentFollowRid = af.RowID AND (afd.wStatus = 'A' AND NULLIF(afd.wYearMth, '') IS NULL)
+        FOR XML RAW('User'), ROOT('AgentFollowUsers')
+    );
+    -------------------------------------------------------------------------------------------
 
 	-- better don't put everything within try, for example
 	-- getting mSysTable value
@@ -164,12 +196,75 @@ BEGIN
 				SET @sRuningIndex = @sRuningIndex + 1;
 			END
 
+			SET @sRuningIndex=1
+			SELECT @sRecCount = COUNT(*) FROM #sDtlDataSet
+			WHILE @sRuningIndex <= @sRecCount
+			BEGIN
+				IF (SELECT sd.RecordState FROM #sDtlDataSet sd WHERE sd.wRowNum = @sRuningIndex)='I' BEGIN
+
+					SELECT @pAgentCodeIn=maf.wAgentCodeIn FROM dbo.mAgentFollow maf 
+					INNER JOIN #sDtlDataSet sd ON maf.RowID = sd.wAgentFollowRid 
+					WHERE sd.wRowNum=@sRuningIndex
+
+					SET @pIsSyncToSUNPBX=1;
+				
+				END
+				IF (SELECT sd.RecordState FROM #sDtlDataSet sd WHERE sd.wRowNum = @sRuningIndex)='U' BEGIN
+
+					 SELECT @pStatus_org=mafd.wStatus,@pIsNewComm_org=mafd.wIsMainInCharge
+					 FROM dbo.mAgentFollowDtl mafd INNER JOIN #sDtlDataSet sd ON sd.RowID=mafd.RowID
+					 WHERE sd.wRowNum=@sRuningIndex
+					
+					SELECT @pStatus_new=sd.wStatus,@pIsNewComm_new=sd.wIsMainInCharge 
+					FROM #sDtlDataSet sd WHERE sd.wRowNum=@sRuningIndex
+					IF @pStatus_new<>@pStatus_org OR @pIsNewComm_new<>@pIsNewComm_org
+					BEGIN
+						SELECT @pAgentCodeIn= maf.wAgentCodeIn
+						FROM dbo.mAgentFollow maf INNER JOIN #sDtlDataSet sd ON sd.wAgentFollowRid= maf.RowID 
+						WHERE sd.wRowNum=@sRuningIndex
+							SET @pIsSyncToSUNPBX=1;
+         
+					END					                  
+				END
+				IF (SELECT sd.RecordState FROM #sDtlDataSet sd WHERE sd.wRowNum = @sRuningIndex)='D' BEGIN
+
+				 SELECT @pStatus_org=mafd.wStatus,@pIsNewComm_org=mafd.wIsMainInCharge
+					 FROM dbo.mAgentFollowDtl mafd INNER JOIN #sDtlDataSet sd ON sd.RowID=mafd.RowID
+					 WHERE sd.wRowNum=@sRuningIndex
+			
+					IF @pStatus_org<>'T' OR @pIsNewComm_org<>'N'
+					BEGIN
+						SELECT @pAgentCodeIn= maf.wAgentCodeIn
+						FROM dbo.mAgentFollow maf INNER JOIN #sDtlDataSet sd ON sd.wAgentFollowRid= maf.RowID 
+						WHERE sd.wRowNum=@sRuningIndex
+
+						SET @pIsSyncToSUNPBX=1;
+					END					                  
+				
+				END
+				
+
+				SET @sRuningIndex = @sRuningIndex + 1;
+			END
+
+
 			-- New record
 			UPDATE sd
 			SET sd.wAgentFollowRid = s.RowID
 			FROM #sDtlDataSet sd
 			INNER JOIN #sDataSet s
-				ON sd.wAgentFollowRid = s.wTempRowID
+				ON sd.wAgentFollowRid = s.wTempRowID;
+
+
+			WITH cteAgentFollowRid AS(
+				SELECT distinct tempdt.wAgentFollowRid AS wAgentFollowRid FROM #sDtlDataSet tempdt
+			)			
+			UPDATE mafd SET 
+			mafd.wIsComm='N'
+			FROM cteAgentFollowRid cteAfRid
+			INNER JOIN dbo.mAgentFollowDtl mafd ON mafd.wAgentFollowRid = cteAfRid.wAgentFollowRid
+
+
 
 			--Insert into mAgentFollowDtl
 			INSERT INTO dbo.mAgentFollowDtl
@@ -181,7 +276,9 @@ BEGIN
 					  [wUpdDt],
 					  [wYearMth],
 					  [wOrgRID],
-					  [wIsMainInCharge] )			
+					  [wIsMainInCharge],
+					  [wCurDateTime],
+					  wIsComm )			
 			SELECT [RowID] ,
 			       [wAgentFollowRid] ,
 			       [wUsrRid] ,
@@ -190,7 +287,9 @@ BEGIN
 				   @sUpdDt,
 				   '',
 				   [RowID],
-				   wIsMainInCharge
+				   wIsMainInCharge,
+				   GETDATE(),
+				   wIsComm
 			FROM #sDtlDataSet
 			WHERE RecordState = 'I'
 				AND wAgentFollowRid NOT IN ( -- Exclude duplicate record
@@ -201,15 +300,76 @@ BEGIN
 						) a
 					WHERE a.ItemNumber > 1
 				)
+								   
+			
 
-			-- UPDATE record
+			--handle wIsNewComm
+			--UPDATE mAgentFollowdtl SET wStatus = 'T', wIsComm = 'N' WHERE RowID = (SELECT RowID FROM #sDtlDataSet tmp WHERE wIsNewComm = 'Y');
+
+			--SELECT @sRecCount = COUNT(*) FROM #sDtlDataSet WHERE wIsNewComm = 'Y'
+			--SET @sRuningIndex = 1
+			--WHILE @sRuningIndex <= @sRecCount
+			--BEGIN
+			--	EXEC spa.GetRowID @pMainCompNo, 'mAgentFollowDtl', @sRowID OUTPUT
+			--	UPDATE #sDtlDataSet SET RowID = @sRowID WHERE wRowNum = @sRuningIndex 
+			--	SET @sRuningIndex = @sRuningIndex + 1;
+			--END
+
+			-- INSERT INTO dbo.mAgentFollowDtl (RowID,wAgentFollowRid,wUsrRid,wStatus,wUpdBy,wUpdDt,wYearMth,
+			--							  wOrgRID,wIsMainInCharge,wCurDateTime,wIsComm)
+			--SELECT [RowID] ,
+			--       [wAgentFollowRid] ,
+			--       [wUsrRid] ,
+			--       [wStatus] ,
+			--       @pUpdBy,
+			--	   @sUpdDt,
+			--	   '',
+			--	   [RowID],
+			--	   wIsMainInCharge,
+			--	   GETDATE(),
+			--	   wIsComm
+			--FROM #sDtlDataSet
+			-- WHERE wIsNewComm = 'Y';
+
+			-- Reset IsMainInCharge and wIsComm to 'N'
+			-- INSERT INTO @tmpHdrRowID 
+			-- SELECT maf.RowID 
+			-- FROM #sDataSet ds INNER JOIN dbo.mAgentFollow maf ON ds.wAgentCodeIn = maf.wAgentCodeIn;
+
+			--IF((SELECT TOP 1 wIsMainInCharge FROM #sDtlDataSet tmp) = 'Y')
+			-- BEGIN
+			--	 UPDATE mafd
+			--	 SET mafd.wIsMainInCharge = 'N'
+			--	 FROM @tmpHdrRowID AS tmp 
+			--	 INNER JOIN dbo.mAgentFollowDtl AS mafd ON tmp.RowID = mafd.wAgentFollowRid 
+			--	 WHERE mafd.wIsMainInCharge = 'Y'
+			--			 AND mafd.wIsMainInCharge = 'Y'
+			--			 AND mafd.wStatus = 'A'
+			--			 AND mafd.wYearMth = ''
+			--			 AND mafd.RowID != @sRowID;
+			--END;
+
+			--IF((SELECT TOP 1 wIsComm FROM #sDtlDataSet tmp) = 'Y')
+			--BEGIN
+			--	 UPDATE mafd
+			--	 SET mafd.wIsComm = 'N'
+			--	 FROM @tmpHdrRowID AS tmp 
+			--	 INNER JOIN dbo.mAgentFollowDtl AS mafd ON tmp.RowID = mafd.wAgentFollowRid 
+			--	 WHERE mafd.wIsComm = 'Y'
+			--			 AND mafd.RowID != @sRowID;
+			-- END;
+
+			---- UPDATE record
+			
+			
 			UPDATE mafd
 			SET mafd.wAgentFollowRid = tmp.wAgentFollowRid,
 				mafd.wUsrRid = tmp.wUsrRid,
 				mafd.wStatus = tmp.wStatus,
 				mafd.wIsMainInCharge = tmp.wIsMainInCharge,
 				mafd.wUpdBy = @pUpdBy,
-				mafd.wUpdDt = @sUpdDt
+				mafd.wUpdDt = @sUpdDt,
+				mafd.wIsComm = tmp.wIsComm
 			FROM dbo.mAgentFollowDtl mafd
 			INNER JOIN #sDtlDataSet tmp
 				ON tmp.RowID = mafd.RowID
@@ -219,7 +379,7 @@ BEGIN
 			---------------------------------------------------------
 			-- UPDATE Status
 			UPDATE maf
-			SET maf.wStatus = 'T',
+			SET maf.wStatus = 'T',				
 				maf.wUpdBy = @pUpdBy,
 				maf.wUpdDt = @sUpdDt
 			--SELECT * 
@@ -230,7 +390,8 @@ BEGIN
 
 			UPDATE mafd
 			SET mafd.wStatus = 'T', 
-				mafd.wIsMainInCharge = 'N',
+				mafd.wIsMainInCharge = 'N',		
+				mafd.wIsComm =sd.wIsComm,
 				mafd.wUpdBy = @pUpdBy,
 				mafd.wUpdDt = @sUpdDt
 			--SELECT * 
@@ -254,6 +415,10 @@ BEGIN
 			FROM #tmpCountLst tcl
 			INNER JOIN dbo.mAgentFollow maf ON maf.RowID = tcl.RowID
 			WHERE tcl.wActiveCount < 1
+
+			
+			
+
 		END
 
 		-- Return RowID affected
@@ -265,6 +430,45 @@ BEGIN
 		BEGIN
 			COMMIT
 		END
+		 
+		--2018.8.17 R#58071 生日系統需要拎mary 最新數據，Mary update 資料時要call 下 CRM SP
+		-----------------------------------------------------------------------------------
+	
+        DECLARE @sAgentCodeIn VARCHAR(14);
+		DECLARE @vAgent TABLE(wRowNum BIGINT IDENTITY(1, 1), wAgentCodeIn VARCHAR(14));
+
+        -- 去重複戶口，同一個戶口不需要重複Call
+		WITH cteAgentList AS(
+		  SELECT wAgentCodeIn FROM #sDataSet
+		  UNION
+		  SELECT maf.wAgentCodeIn	FROM #sDtlDataSet sdds
+			INNER JOIN dbo.mAgentFollow maf ON maf.RowID = sdds.wAgentFollowRid
+		)
+        INSERT INTO @vAgent(wAgentCodeIn)
+        SELECT DISTINCT wAgentCodeIn FROM cteAgentList;
+
+        SET @sRecCount = (SELECT COUNT(1) FROM @vAgent);
+		SET @sRuningIndex = 1;
+        
+		WHILE @sRuningIndex <= @sRecCount
+		BEGIN		
+			SELECT @sAgentCodeIn= wAgentCodeIn 
+			FROM  @vAgent 			    				
+			WHERE wRowNum = @sRuningIndex 			
+            
+			EXEC [CRM].[spa].[SetVIPPersonForAgent] @sAgentCodeIn	
+			SET @sRuningIndex =  @sRuningIndex + 1;					
+		END
+
+        -- 2019-04-11: OP#25968，當跟進人更改後，操作上會做成多少人需要更新投訴/需求Summary到SunPeople
+        EXEC spa.SUNMD_SetAgentFollowAssistantMonitorSummary @pOldAgentFollowUsrXML = @vOldAgentFollowUsrXML;
+
+		IF @pIsSyncToSUNPBX =1
+		BEGIN
+			EXEC [spa].[SetSyncApiToSUNPBX] @pAgentCodeIn
+		END
+        
+        -----------------------------------------------------------------------------------
 	END TRY
 
 	BEGIN CATCH
@@ -316,5 +520,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tmpCountLst') IS NOT NULL
 	DROP TABLE #tmpCountLst
 END
+
 
 GO

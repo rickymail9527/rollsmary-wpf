@@ -7,12 +7,15 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
 using RollsMary.Rolling.View;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace RollsMary.Rolling.ViewModel {
@@ -133,6 +136,10 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => GetRollingCenterLstRst, ref _GetRollingCenterLstRst, value); }
         }
 
+        private GetRollingCenterDetailsLstResult _GetRollingCenterDetailsRst;
+
+
+
         #region ICommand
         //private ICommand __ChangeSetTypeCommand;
         //public ICommand ChangeSetTypeCommand {
@@ -161,6 +168,35 @@ namespace RollsMary.Rolling.ViewModel {
                     __ShowSubCardCommand = new RelayCommand<object>((param) => OnShowSubCard(param));
                 }
                 return __ShowSubCardCommand;
+            }
+        }
+        private RelayCommand<object> __ShowPitCommand;
+        public RelayCommand<object> ShowPitCommand {
+            get {
+                if (__ShowPitCommand == null) {
+                    __ShowPitCommand = new RelayCommand<object>((param) => OnShowPit(param));
+                }
+                return __ShowPitCommand;
+            }
+        }
+
+        private LastDataGridSortingModel __lastSorting = new LastDataGridSortingModel();
+        private ICommand _DataGridSortingCommand;
+        public ICommand DataGridSortingCommand {
+            get {
+                if (_DataGridSortingCommand == null) {
+                    _DataGridSortingCommand = new RelayCommand<DataGridSortingEventArgs>((param) => OnDataGridSortingCommand(param));
+                }
+                return _DataGridSortingCommand;
+            }
+        }
+        private void OnDataGridSortingCommand(DataGridSortingEventArgs e) {
+            e.Handled = true;
+
+            if (e != null) {
+                if (Func.OnDataGridSorting(e, __lastSorting, FunctionCd, "GetRollingCenterLst")) {
+                    LoadData();
+                }
             }
         }
         #endregion
@@ -194,11 +230,17 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        public override void Run_ExportCommand() {
+            OnExcelReport();
+            base.Run_ExportCommand();
+        }
+
         public override void Run_SearchCommand() {
 
             _UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
+
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             GetRollingCenterLstRst = null;
@@ -239,8 +281,8 @@ namespace RollsMary.Rolling.ViewModel {
                     pShowOutStanding = 'N',
                     pCurrCode = _spvm.UcCompanyVM.wCurrCode,
                     pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
-
+                    pPageSize = UcPagerVM.PageSize,
+                    bSort = __lastSorting.SortingParam
                 };
 
 
@@ -248,7 +290,7 @@ namespace RollsMary.Rolling.ViewModel {
                 GetRollingCenterLstRp _a = await _repository.GetRollingCenterLstAsync(_rt);
                 if (_a.msg == "OK" && _a.wRecordCount > 0) {
                     this.GetRollingCenterLstRst = _a.wLst.ToList();
-                    LoadDetailsData(this.GetRollingCenterLstRst.Select(x => x.wBatchGuid).ToList());
+                    //LoadDetailsData(this.GetRollingCenterLstRst.Select(x => x.wBatchGuid).ToList());
                     UcPagerVM.RecordCount = GetRollingCenterLstRst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     if (_spvm != null) {
                         _spvm.ShowShortSearchPanel();
@@ -262,7 +304,32 @@ namespace RollsMary.Rolling.ViewModel {
                 IsBusy = false;
             }
         }
+        private async void LoadPitData(string jsonString) {
+            try {
+                IsBusy2 = true;
+                List<GetRollingCenterPitLstRp> pitList = new List<GetRollingCenterPitLstRp>();
+                List<GetRollingCenterPitLstResult> pitListRst = new List<GetRollingCenterPitLstResult>();
+                GetRollingCenterPitLstRt _rt = new GetRollingCenterPitLstRt() {
+                    pJson = jsonString,
+                    
+                };
+                GetRollingCenterPitLstRp _tmp = await _repository.GetRollingCenterPitLstAsync(_rt);
+                pitListRst = _tmp.wLst.ToList();
+                _GetRollingCenterDetailsRst.wPitTranSubList = pitListRst;
+            } finally {
+                IsBusy2 = false;
+            }
+        }
 
+        private void OnShowPit(object pData) {
+            _GetRollingCenterDetailsRst = ((GetRollingCenterDetailsLstResult)pData);
+            _GetRollingCenterDetailsRst.wIsSelected = !((GetRollingCenterDetailsLstResult)pData).wIsSelected;
+
+            if (_GetRollingCenterDetailsRst.wIsSelected && _GetRollingCenterDetailsRst.wPitTranSubList == null) {
+                string pJson = "{\"sRollTranNo\":\"" + ((GetRollingCenterDetailsLstResult)pData).wTranNo + "\"}";
+                LoadPitData(pJson);
+            }
+        }
         private async void LoadDetailsData(List<String> pGuidBatchString) {
             try {
                 IsBusy2 = true;
@@ -302,7 +369,6 @@ namespace RollsMary.Rolling.ViewModel {
                 IsBusy2 = false;
             }
         }
-
         private void OnShowSubCard(object pData) {
             var selectedItem = ((GetRollingCenterLstResult)pData);
             selectedItem.wIsSelected = !((GetRollingCenterLstResult)pData).wIsSelected;
@@ -311,6 +377,52 @@ namespace RollsMary.Rolling.ViewModel {
                 List<String> pGuidBatchString = new List<String>();
                 pGuidBatchString.Add(selectedItem.wBatchGuid);
                 LoadDetailsData(pGuidBatchString);
+            }
+        }
+
+        private void OnExcelReport() {
+            string strExtend = string.Empty;
+            strExtend = string.Format("pReport={0}&pAgentCodeIn={1}&pCompNo={2}&pRefNo={3}"
+                                    + "&pRefTranNo={4}&pStartDate={5}&pEndDate={6}"
+                                    + "&pStatus={7}&pShowOutStanding={8}&pCurrCode={9}&pSort={10}"
+                                    , "rRollingCenterListReport",
+                                    _spvm.UcAgentCodeVM.wAgentCodeIn,
+                                    _spvm.UcCompanyVM.wCompNo,
+                                    _spvm.wText1,
+                                    _spvm.wText2,
+                                    _spvm.UcDateTimePeriodVM.wFmDate?.ToString(ConstantString.STR_DATETIME_LONG),
+                                    _spvm.UcDateTimePeriodVM.wToDate?.ToString(ConstantString.STR_DATETIME_LONG),
+                                    _spvm.UcList1VM.SelectedValue == "" ? ' ' : Convert.ToChar(_spvm.UcList1VM.SelectedValue),
+                                    'N',
+                                    _spvm.UcCompanyVM.wCurrCode,
+                                    __lastSorting.SortingParam);
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await _repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
             }
         }
         #endregion

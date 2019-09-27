@@ -134,8 +134,26 @@ BEGIN
 
 	SET @sYearMth = isnull((Select top 1 rYearMth from @TmpSettlePeriod order by rPeriodCodeIn),'')
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCounterBal  VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eCounterBal';
+		SET @sDateTime = CONCAT(@sYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCounterBal  OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
 
 	----	
 	INSERT INTO @TmpExcludeLineGrp(rCompNo,rLineGrp)
@@ -147,7 +165,7 @@ BEGIN
 		FROM dbo.eCounterBal AS ecb WITH (nolock)
 		UNION ALL
 		SELECT RowID, wTranNo, wCompNo, wDate, wLineGrp, wCageCodeIn
-		FROM arch.vwCounterBal AS vcb WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCounterBal AS vcb WITH (nolock) WHERE @sUseArchCounterBal = 'Y'
 	)
 	INSERT INTO @TmpMthCounterBalTranNo(rTranNo)
 		SELECT a.wTranNo FROM cteAllCounterBal a LEFT JOIN mSettlePeriod b ON a.wCompNo = b.wCompNo 
@@ -234,20 +252,20 @@ BEGIN
 	(
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wRollDateTime, wCashType, wRolling, wDailyBal, 
                wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wSettleInstantTranNo, wPeriodCodeIn 
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wRollDateTime, wCashType, wRolling, wDailyBal, 
                wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wSettleInstantTranNo, wPeriodCodeIn  
 		from dbo.eRollTranDtl WITH (nolock)
 	), cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wCurrCode, wCounter, wRolling, wAgentCodeIn, wShowType, wCardCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wCurrCode, wCounter, wRolling, wAgentCodeIn, wShowType, wCardCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCurrCode, wCounter, wRolling, wAgentCodeIn, wShowType, wCardCode from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	),
 	cteRollTranDtl2 as (
 		SELECT        rtd.RowID, rtd.wCompNo, rtd.wCageCodeIn, rtd.wTranNo, rtd.wSeqNo, rtd.wDate, rtd.wShift, rtd.wRollDateTime, rtd.wCashType, rtd.wRolling, rtd.wDailyBal, 

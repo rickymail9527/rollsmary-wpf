@@ -66,7 +66,7 @@ BEGIN
 --   [wPaidCompCName] nvarchar(30),
 --    [wPaidCompEName] nvarchar(40), 
 --	[wAgentCode] nvarchar(20),
---	 [wAgentCName] nvarchar(30), 
+--	 [wAgentCName] nvarchar(50), 
 --	 [wAgentEName] nvarchar(40), 
 --	 [wLineGrp] nvarchar(10), 
 --	 [wViewGrp] nvarchar(10),
@@ -95,8 +95,20 @@ BEGIN
 
 --	SELECT * FROM @dbml; RETURN;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
 	
 	--OP#16032 [一熊API] GetReportCommission只返回6個月的報表數據
 	DECLARE @sLimitYearMth VARCHAR(6) = FORMAT(DATEADD(MONTH,-6,dbo.fnUTC8Now()),'yyyyMM')
@@ -134,7 +146,7 @@ BEGIN
 			wRemark, wRemarkCancel, wDrinkToCashRate, wCurTotExp_Org, wCurTotExp_CardOrg, wCurTotExpFxRate,
 			wGlobalPoint_InHKD, wGlobalPointUse_InHKD, wGlobalPointUse_InForeignCurr,
 			wGlobalPointFxRateToLocal, wCommissionCutoffHKD, wLocationGrp, wCentralUpdBy, wAuthBy, wIVRAuthBy, wIVRAuthDt, wGuid 
-			FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
 	), cteData AS
 	(
 		SELECT   st.RowID, st.wCompNo, st.wCageCodeIn, st.wSettleTranNo, st.wYearMth, st.wDate, st.wCurDateTime, st.wShift, 
@@ -161,7 +173,7 @@ BEGIN
                 dbo.mAgent AS ag ON st.wRecBy = ag.wAgentCodeIn LEFT OUTER JOIN
                     (SELECT   wAgentCodeIn, SUM(wAmountHKD - wTotSetAmtHKD) AS wIOUAmt
                      FROM      cteAllIOUTran cait
-                     WHERE   (wTranType IN ('IO', 'SO', 'CIO')) AND (wStatus = 'O')
+                     WHERE   (wTranType IN ('IO', 'SO', 'CIO','PO')) AND (wStatus = 'O')
                      GROUP BY wAgentCodeIn) AS iou ON iou.wAgentCodeIn = st.wAgentCodeIn LEFT OUTER JOIN
                 dbo.mCompany AS c ON st.wPaidCompNo = c.wCompNo LEFT OUTER JOIN
                 dbo.mCompany AS mc ON st.wCompNo = mc.wCompNo LEFT OUTER JOIN
@@ -191,4 +203,5 @@ BEGIN
 		AND @pYearMth >= @sLimitYearMth
 		
 END
+
 GO

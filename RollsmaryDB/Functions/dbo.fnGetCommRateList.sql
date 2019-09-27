@@ -144,8 +144,16 @@ BEGIN
     --		Where (wStatus In ('C', 'I') and wCompleteYear = @sYear and wCompleteMonth = @sMonth) or wStatus = 'P'	
     --------------------------------------------------------------------------------------	
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);							
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYearMth + '01';
+	SELECT @sUseArchRollTran = dbo.fnGetUseArchTable(@sTable, @sDateTime, @sUseArchRollTran)
 
     IF (@pGetAll IN ('N', 'NT'))
     BEGIN
@@ -153,13 +161,13 @@ BEGIN
 	   BEGIN
 		  ;WITH cteAllRollTran AS
 		   (
-			  SELECT wAgentCodeIn, wCompNo, wTranNo, wShowType FROM arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			  SELECT wAgentCodeIn, wCompNo, wTranNo, wShowType FROM arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			  UNION ALL
 			  SELECT wAgentCodeIn, wCompNo, wTranNo, wShowType FROM dbo.eRollTran WITH (nolock)
 		   ),
 			   cteAllRollTranDtl AS
 		   (
-			  SELECT wCompNo, wTranNo, RowID, wYear, wMonth FROM arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			  SELECT wCompNo, wTranNo, RowID, wYear, wMonth FROM arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			  UNION ALL
 			  SELECT wCompNo, wTranNo, RowID, wYear, wMonth FROM dbo.eRollTranDtl WITH (nolock)
 		   ),
@@ -277,13 +285,13 @@ BEGIN
 				  );
 		  WITH cteAllRollTran AS
 		  (
-			 SELECT wAgentCodeIn, wTranNo, wCompNo, wShowType FROM arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			 SELECT wAgentCodeIn, wTranNo, wCompNo, wShowType FROM arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			 UNION ALL
 			 SELECT wAgentCodeIn, wTranNo, wCompNo, wShowType FROM dbo.eRollTran WITH (nolock)
 		  ),
 			  cteAllRollTranDtl AS
 		  (
-			 SELECT wCompNo, wAgentCodeIn, wTranNo, RowID, wYear, wMonth FROM arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			 SELECT wCompNo, wAgentCodeIn, wTranNo, RowID, wYear, wMonth FROM arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			 UNION ALL
 			 SELECT wCompNo, wAgentCodeIn, wTranNo, RowID, wYear, wMonth FROM dbo.eRollTranDtl WITH (nolock)
 		  ),

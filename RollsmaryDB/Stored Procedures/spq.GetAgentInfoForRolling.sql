@@ -50,12 +50,22 @@ AS
 			AND @sDate BETWEEN wStartDate AND wEndDate;
 		SET @pCardCode = ISNULL(@pCardCode, '');
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYear, @sMonth, '01'))
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYear, @sMonth, '01'))
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sYear, @sMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 		;With cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wCompNo, wRolling, wCurrCode, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wCompNo, wRolling, wCurrCode, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wCompNo, wRolling, wCurrCode, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
 		)

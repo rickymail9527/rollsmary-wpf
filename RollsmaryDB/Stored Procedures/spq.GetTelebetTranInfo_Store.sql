@@ -16,19 +16,19 @@ BEGIN
 	SET NOCOUNT ON;
 
 	DECLARE @sChipCodeExchangeList TABLE (
-		wLocationGrp VARCHAR(30),
+		wCompNo int,
 		wChipCode varchar(10),
 		wFinalChipCode VARCHAR(10)
 	)
-	INSERT INTO @sChipCodeExchangeList ( wLocationGrp , wChipCode , wFinalChipCode )
-	VALUES  ( 'philip02', 'HKDCNYA', 'HKDCNYA' ),
-			( 'philip02', 'HKDCNYB', 'HKDCNYB' ),
-			( 'philip02', 'CNYA', 'HKDCNYA' ),
-			( 'philip02', 'CNYB', 'HKDCNYB' ),
-			( 'philip01', 'HKDCNYA', 'CNYA' ),
-			( 'philip01', 'HKDCNYB', 'CNYB' ),
-			( 'philip01', 'CNYA', 'CNYA' ),
-			( 'philip01', 'CNYB', 'CNYB' )
+	INSERT INTO @sChipCodeExchangeList ( wCompNo , wChipCode , wFinalChipCode )
+	VALUES  ( 34, 'HKDCNYA', 'HKDCNYA' ),
+			( 34, 'HKDCNYB', 'HKDCNYB' ),
+			( 34, 'CNYA', 'HKDCNYA' ),
+			( 34, 'CNYB', 'HKDCNYB' ),
+			( 30, 'HKDCNYA', 'CNYA' ),
+			( 30, 'HKDCNYB', 'CNYB' ),
+			( 30, 'CNYA', 'CNYA' ),
+			( 30, 'CNYB', 'CNYB' )
 
 	;WITH cteAllTelebetTran AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCustomerRid, wCurrCode, wChipCode, wTotWinLoss, wSysStage, 
@@ -82,7 +82,7 @@ BEGIN
 		ON mcy.wCompNo = ettd.wCompNo
 	LEFT JOIN @sChipCodeExchangeList sccel
 		ON sccel.wChipCode = ett.wChipCode
-		AND sccel.wLocationGrp = mcy.wLocationGrp
+			AND sccel.wCompNo = ettd.wCompNo
 	WHERE ett.wCustomerRid = @pCustomerRID
 		AND ett.wCompNo = @pCompNo
 		AND ett.wCageCodeIn = @pCageCodeIn

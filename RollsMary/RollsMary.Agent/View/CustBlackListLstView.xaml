@@ -63,6 +63,12 @@
                                                     Header="{x:Static lang:Lang.wIDType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" 
                                                     Header="{x:Static lang:Lang.wIDNo}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsDICJBlackList,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:BlackListTypeOptLst.Options}}" 
+                                                    Header="{x:Static lang:Lang.wIsDICJBlackList}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsCompBlackList,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:BlackListTypeOptLst.Options}}"
+                                                    Header="{x:Static lang:Lang.wIsCompBlackList}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsGroupBlackList,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:BlackListTypeOptLst.Options}}"
+                                                    Header="{x:Static lang:Lang.wIsGroupBlackList}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 
                                                     Header="{x:Static lang:Lang.wUpdByCName}"/>
                     </GridView>

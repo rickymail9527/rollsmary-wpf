@@ -9,7 +9,7 @@ AS
         SET NOCOUNT ON;
 	
 		;WITH cteAllUsrSMSTel AS (
-			SELECT RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, wSeq, wCountryCode 
+			SELECT RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, wSeq, wCountryCode, eust.wSunBinding
 			FROM dbo.eUsrSMSTel AS eust WITH (nolock)
 			-- UNION ALL
 			-- SELECT RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, wSeq, wCountryCode 
@@ -25,7 +25,8 @@ AS
                 ust.wSMSGrp,
                 ust.wManageLvlAgentCodeIn,
                 ust.wSeq,
-				ust.wCountryCode
+				ust.wCountryCode,
+				ust.wSunBinding
         FROM    cteAllUsrSMSTel ust
         WHERE   ust.wAgentCodeIn = @pAgentCodeIn;
 

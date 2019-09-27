@@ -21,9 +21,24 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFYearMth + '01')
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFYearMth + '01')
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1),
+			@sUseArcheCustWinLossTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pFYearMth + '01' ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+
+	SET @sTable = 'eCustWinLossTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
+													
 /*
     -- EDMX
     SELECT
@@ -63,23 +78,23 @@ BEGIN
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wFxRate, wYear, wMonth
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wFxRate, wYear, wMonth
 		from dbo.eRollTranDtl WITH (nolock)
 	),  cteAllRollTran AS
 	(
-		Select RowID, wCompNo, wTranNo, wShowType, wIsOperateTran from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wCompNo, wTranNo, wShowType, wIsOperateTran from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wTranNo, wShowType, wIsOperateTran  from dbo.eRollTran WITH (nolock)
 	),  cteAllRollTranDtlForeign AS (
 		  SELECT ertdf.wTranNo FROM dbo.eRollTranDtlForeign AS ertdf
 		  UNION ALL
-		  SELECT vrtdf.wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+		  SELECT vrtdf.wTranNo FROM arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArcheRollTran = 'Y'
 	),  cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr WITH (NOLOCK)
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
 	),  cteRollSum AS(
 		SELECT 
 			wPeriodRolling  = SUM(erd.wRolling * ISNULL(erd.wFxRate,1)) ,	
@@ -182,13 +197,13 @@ BEGIN
 			--營運比例 交公司,出貨,私營
 			;With cteAllRollTran AS
 			(
-				Select RowID, wAgentCodeIn, wShowType, wPeriodCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wAgentCodeIn, wShowType, wPeriodCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wShowType, wPeriodCodeIn from dbo.eRollTran WITH (nolock)
 			), cteAllCustWinLossTran AS (
 				SELECT ecwlt.RowID, ecwlt.wOperateType, ecwlt.wRollTranNo FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 				UNION ALL
-				SELECT vcwlt.RowID, vcwlt.wOperateType, vcwlt.wRollTranNo FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+				SELECT vcwlt.RowID, vcwlt.wOperateType, vcwlt.wRollTranNo FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArcheCustWinLossTran = 'Y'
 			), cteOperate AS (
 				SELECT 
 					ec.wOperateType 
@@ -225,13 +240,13 @@ BEGIN
 			;WITH cteAllRollTranDtl AS
 			(
 				Select RowID, wAgentCodeIn, wTranNo, wRolling, wFxRate
-				from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+				from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
 				Select RowID, wAgentCodeIn, wTranNo, wRolling, wFxRate
 				from dbo.eRollTranDtl WITH (nolock)
 			), cteAllRollTran AS
 			(
-				Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+				Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 				UNION ALL
 				Select RowID, wTranNo, wShowType  from dbo.eRollTran WITH (nolock)
 			)

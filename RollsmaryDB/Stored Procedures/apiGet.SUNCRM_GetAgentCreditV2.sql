@@ -6,7 +6,7 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentCreditV2] (
     /*
 		SUN CRM 1.5 GetAgentCreditV2
 
-		exec [apiGet].[SUNCRM_GetAgentCreditV2] '9500027473'
+		exec [apiGet].[SUNCRM_GetAgentCreditV2] '1000010180'
 	*/
 
     @pAgentCodeIn AS VARCHAR(14)
@@ -49,15 +49,19 @@ DECLARE @sCommissionConditionType VARCHAR(20) = 'AGENT'
 	   ,@sAgentExpiredMarkerAmonutHKD DECIMAL(18, 4) = 0
 	   ,@sAgentExpiredOperationMarkerAmountHKD DECIMAL(18, 4) = 0
 	   ,@sAgentExpiredOverseaMarkerAmountHKD DECIMAL(18, 4) = 0
+	   ,@sAgentExpiredPokerMarkerAmountHKD DECIMAL(18, 4) = 0
 	   ,@sAgentNonExpiredMarkerAmonutHKD DECIMAL(18, 4) = 0
 	   ,@sAgentNonExpiredOperationMarkerAmountHKD DECIMAL(18, 4) = 0
 	   ,@sAgentNonExpiredOverseaMarkerAmountHKD DECIMAL(18, 4) = 0
+	   ,@sAgentNonExpiredPokerMarkerAmountHKD DECIMAL(18, 4) = 0
 	   ,@sAgentDnExpiredMarkerAmonutHKD DECIMAL(18, 4) = 0
 	   ,@sAgentDnExpiredOperationMarkerAmountHKD DECIMAL(18, 4) = 0
 	   ,@sAgentDnExpiredOverseaMarkerAmountHKD DECIMAL(18, 4) = 0
+	   ,@sAgentDnExpiredPokerMarkerAmountHKD DECIMAL(18, 4) = 0
 	   ,@sAgentDnNonExpiredMarkerAmonutHKD DECIMAL(18, 4) = 0
 	   ,@sAgentDnNonExpiredOperationMarkerAmountHKD DECIMAL(18, 4) = 0
 	   ,@sAgentDnNonExpiredOverseaMarkerAmountHKD DECIMAL(18, 4) = 0
+	   ,@sAgentDnNonExpiredPokerMarkerAmountHKD DECIMAL(18, 4) = 0
 	   ,@sCurDateTime DATETIME2
 	   ,@sCurYearMth VARCHAR(6)
 	   ,@sLastYearMth VARCHAR(6)
@@ -119,6 +123,7 @@ CREATE TABLE #AgentSummaryCreditData
 		,wTTLEXPCreditAmt NUMERIC(18,4)
 		,wCreditAmtYellow NUMERIC(18,4)
 		,wCreditAmtForeign NUMERIC(18,4)
+		,wPokerCreditAmt NUMERIC(18,4)
 
 		,wFreezeAmt NUMERIC(18,4)
 		,wTTLFreezeAmt NUMERIC(18,4)
@@ -147,6 +152,7 @@ CREATE TABLE #AgentSummaryCreditData
 		,wOutstanding_F_loan NUMERIC(18,4)
 		,wOutstanding_F_Store NUMERIC(18,4)
 		,wOutstanding_F_NSettle NUMERIC(18,4)
+		,wOutstanding_POKER NUMERIC(18,4)
 
 		--個人 未扣凍M 借貸 -- 未過期
 		,wOutstanding_CAP_N NUMERIC(18,4)
@@ -160,6 +166,7 @@ CREATE TABLE #AgentSummaryCreditData
 		,wOutstanding_Y_N_loan NUMERIC(18,4)
 		,wOutstanding_F_N NUMERIC(18,4)
 		,wOutstanding_F_N_loan NUMERIC(18,4)
+		,wOutstanding_POKER_N NUMERIC(18,4)
 
 		--個人 未扣凍M 借貸 -- 已過期
 		,wOutstanding_CAP_OD NUMERIC(18,4)
@@ -173,6 +180,7 @@ CREATE TABLE #AgentSummaryCreditData
 		,wOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wOutstanding_F_OD NUMERIC(18,4)
 		,wOutstanding_F_OD_loan NUMERIC(18,4)
+		,wOutstanding_POKER_OD NUMERIC(18,4)
 
 	----------------------------------------------------------------------
 
@@ -192,6 +200,7 @@ CREATE TABLE #AgentSummaryCreditData
 		,wTTLOutstanding_F_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_Store NUMERIC(18,4)
 		,wTTLOutstanding_F_NSettle NUMERIC(18,4)
+		,wTTLOutstanding_POKER NUMERIC(18,4)
 	
 		--連下線 總 借貸 -- 未過期
 		,wTTLOutstanding_CAP_N NUMERIC(18,4)
@@ -205,6 +214,7 @@ CREATE TABLE #AgentSummaryCreditData
 		,wTTLOutstanding_Y_N_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_N NUMERIC(18,4)
 		,wTTLOutstanding_F_N_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 總 借貸 -- 已過期
 		,wTTLOutstanding_CAP_OD NUMERIC(18,4)
@@ -218,6 +228,7 @@ CREATE TABLE #AgentSummaryCreditData
 		,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_OD NUMERIC(18,4)
 		,wTTLOutstanding_F_OD_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_OD NUMERIC(18,4)
 
 	----------------------------------------------------------------------
 
@@ -231,6 +242,7 @@ CREATE TABLE #AgentSummaryCreditData
 		,wRealOutstanding_CH NUMERIC(18,4)
 		,wRealOutstanding_Y NUMERIC(18,4)
 		,wRealOutstanding_F NUMERIC(18,4)
+		,wRealOutstanding_POKER NUMERIC(18,4)
 	
 		--連下線 已扣凍M 借貸 -- 未過期
 		,wRealOutstanding_CAP_N NUMERIC(18,4)
@@ -242,6 +254,7 @@ CREATE TABLE #AgentSummaryCreditData
 		,wRealOutstanding_CH_N NUMERIC(18,4)
 		,wRealOutstanding_Y_N NUMERIC(18,4)
 		,wRealOutstanding_F_N NUMERIC(18,4)
+		,wRealOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 已扣凍M 借貸 -- 已過期
 		,wRealOutstanding_CAP_OD NUMERIC(18,4)
@@ -253,6 +266,7 @@ CREATE TABLE #AgentSummaryCreditData
 		,wRealOutstanding_CH_OD NUMERIC(18,4)
 		,wRealOutstanding_Y_OD NUMERIC(18,4)
 		,wRealOutstanding_F_OD NUMERIC(18,4)
+		,wRealOutstanding_POKER_OD NUMERIC(18,4)
 
 		----------------------------------------------------------------------
 
@@ -271,7 +285,7 @@ CREATE TABLE #AgentSummaryCreditData
 	)
 
 
-INSERT INTO #AgentSummaryCreditData EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn,'N'
+INSERT INTO #AgentSummaryCreditData EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn,'N','A','HKD'
 
 --借貸合同
 SELECT TOP 1
@@ -302,20 +316,29 @@ SELECT
 	@sAgentNonExpiredMarkerAmonutHKD = (wOutstanding_CAP_N + wOutstanding_MTH_N + wOutstanding_MASTER_N + wOutstanding_CREDIT_N + wOutstanding_IOU_N + wOutstanding_CIO_N + wOutstanding_CH_N)
    ,@sAgentNonExpiredOperationMarkerAmountHKD = wOutstanding_Y_N
    ,@sAgentNonExpiredOverseaMarkerAmountHKD = wOutstanding_F_N
+   ,@sAgentNonExpiredPokerMarkerAmountHKD = wOutstanding_POKER_N
    ,@sAgentExpiredMarkerAmonutHKD = (wOutstanding_CAP_OD + wOutstanding_MTH_OD + wOutstanding_MASTER_OD + wOutstanding_CREDIT_OD + wOutstanding_IOU_OD + wOutstanding_CIO_OD + wOutstanding_CH_OD)
    ,@sAgentExpiredOperationMarkerAmountHKD = wOutstanding_Y_OD
    ,@sAgentExpiredOverseaMarkerAmountHKD = wOutstanding_F_OD
+   ,@sAgentExpiredPokerMarkerAmountHKD = wOutstanding_POKER_OD
    ,@sAgentDnNonExpiredMarkerAmonutHKD = wTTLOutstanding_CAP_N + wTTLOutstanding_MTH_N + wTTLOutstanding_MASTER_N + wTTLOutstanding_CREDIT_N + wTTLOutstanding_IOU_N + wTTLOutstanding_CIO_N - @sAgentNonExpiredMarkerAmonutHKD + wOutstanding_CH_N
    ,@sAgentDnNonExpiredOperationMarkerAmountHKD = wTTLOutstanding_Y_N - wOutstanding_Y_N
    ,@sAgentDnNonExpiredOverseaMarkerAmountHKD = wTTLOutstanding_F_N - wOutstanding_F_N
+   ,@sAgentDnNonExpiredPokerMarkerAmountHKD = wTTLOutstanding_POKER_N - wOutstanding_POKER_N
    ,@sAgentDnExpiredMarkerAmonutHKD = wTTLOutstanding_CAP_OD + wTTLOutstanding_MTH_OD + wTTLOutstanding_MASTER_OD + wTTLOutstanding_CREDIT_OD + wTTLOutstanding_IOU_OD + wTTLOutstanding_CIO_OD - @sAgentExpiredMarkerAmonutHKD + wOutstanding_CH_OD
    ,@sAgentDnExpiredOperationMarkerAmountHKD = wTTLOutstanding_Y_OD - wOutstanding_Y_OD
    ,@sAgentDnExpiredOverseaMarkerAmountHKD = wTTLOutstanding_F_OD - wOutstanding_F_OD
+   ,@sAgentDnExpiredPokerMarkerAmountHKD = wTTLOutstanding_POKER_OD - wOutstanding_POKER_OD
 FROM #AgentSummaryCreditData
 
---目前批額
+
 SELECT
-	@sTotalCreditAmountHKD = SUM((ect.wCreditCapitalAmt) * curr.wFxRate)
+	--目前批額
+	@sTotalCreditAmountHKD = SUM((ISNULL(ect.wCreditAmt, 0) + ISNULL(ect.wCapitalAmt, 0) + ISNULL(ect.wMthInterestAmt, 0)
+	 + (ISNULL(ect.wCreditCapitalAmt, 0) -ISNULL(ect.wCreditPresetAmt, 0))
+	 + ISNULL(ect.wCashLoanAmt, 0) + ISNULL(ect.wMasterCasinoCreditAmt, 0)) * curr.wFxRate),
+	--臨時批額
+	 @sPresetCreditAmountHKD = SUM(ISNULL(ect.wCreditPresetAmt, 0) * curr.wFxRate)
 FROM eCreditTran ect
 LEFT JOIN #sCurrLst curr
 	ON curr.wCurrCode = ect.wCurrCode
@@ -323,14 +346,18 @@ WHERE ect.wAgentCodeIn = @pAgentCodeIn
 AND ect.wStatus = 'O'
 Group by ect.wAgentCodeIn
 
+SET @sTotalCreditAmountHKD = ISNULL(@sTotalCreditAmountHKD, 0);
+SET @sPresetCreditAmountHKD = ISNULL(@sPresetCreditAmountHKD, 0);
+
 --臨時批額
-SELECT
+/*SELECT
 	@sPresetCreditAmountHKD = SUM(ectp.wCreditCapitalAmt * curr.wFxRate)
 FROM eCreditTranPreset ectp
 LEFT JOIN #sCurrLst curr
 	ON curr.wCurrCode = ectp.wCurrCode
 WHERE ectp.wAgentCodeIn = @pAgentCodeIn
-AND ectp.wStatus = 'A'
+AND ectp.wStatus = 'A' */
+
 
 --上月總轉碼
 IF ((SELECT wType FROM dbo.mAgent ma where ma.wAgentCodeIn = @pAgentCodeIn) = 'AGENT')
@@ -352,20 +379,49 @@ BEGIN
 		mal.wLvlAgentCodeIn = @pAgentCodeIn
 	GROUP BY
 		mal.wAgentCodeIn, mal.wLvlAgentCodeIn;
+	
+	WITH cteRolling AS
+	(
+        SELECT  ( ( mabrm.wRollingAPlayHKD_WithoutInstant + mabrm.wRollingBPlayHKD_WithoutInstant ) - ( mabrm.wEasyBetSettledAPlayHKD_WithoutInstant + mabrm.wEasyBetSettledBPlayHKD_WithoutInstant ) + ( mabrm.wEasyBetAPlayHKD + mabrm.wEasyBetBPlayHKD ) + ( mabrm.wForeignTranHKD ) ) AS wRollingHKD
+        FROM    dbo.mAgentBalRollingMonth AS mabrm
+                INNER JOIN #sTmpGrpLevelList AS ULL ON ULL.wAgentCodeIn = mabrm.wAgentCodeIn
+        WHERE   mabrm.wYearMth = @sLastYearMth
+        UNION ALL
+        SELECT  otds.wMutiplyPercentage / 100 * otds.wRolling * tcr.wFxRate AS wRollingHKD
+        FROM    opt.eOPTranDtlSection AS otds WITH ( NOLOCK )
+                INNER JOIN #sCurrLst AS tcr ON tcr.wCurrCode = otds.wSettleCurrCode
+                INNER JOIN #sTmpGrpLevelList AS ULL ON ULL.wAgentCodeIn = otds.wAgentCodeIn
+        WHERE   otds.wStatusOperate NOT IN ( '4', '9' )
+                AND SUBSTRING(otds.wPeriodCodeIn, 4, 6) = @sLastYearMth
+	)
+	SELECT @sLastMonthTotalRollingAmountHKD = SUM(ISNULL(r.wRollingHKD, 0))
+	FROM cteRolling AS r;
 
-	SELECT
-	@sLastMonthTotalRollingAmountHKD = SUM(mabrm.wRollingAPlayHKD + mabrm.wRollingBPlayHKD)
-	FROM dbo.mAgentBalRollingMonth mabrm
-	INNER JOIN #sTmpGrpLevelList ULL ON ULL.wAgentCodeIn = mabrm.wAgentCodeIn
-	WHERE mabrm.wYearMth = @sLastYearMth;
+	SET @sLastMonthTotalRollingAmountHKD = ISNULL(@sLastMonthTotalRollingAmountHKD, 0);
+
+
 END
 ELSE
 BEGIN
-	SELECT
-		@sLastMonthTotalRollingAmountHKD = SUM(mabrm.wRollingAPlayHKD + mabrm.wRollingBPlayHKD)
-	FROM dbo.mAgentBalRollingMonth mabrm
-	WHERE mabrm.wAgentCodeIn = @pAgentCodeIn
-	AND mabrm.wYearMth = @sLastYearMth;
+	WITH cteRolling AS
+	(
+		SELECT ((mabrm.wRollingAPlayHKD_WithoutInstant + mabrm.wRollingBPlayHKD_WithoutInstant) - ( mabrm.wEasyBetSettledAPlayHKD_WithoutInstant + mabrm.wEasyBetSettledBPlayHKD_WithoutInstant ) + ( mabrm.wEasyBetAPlayHKD + mabrm.wEasyBetBPlayHKD ) + (mabrm.wForeignTranHKD) ) AS wRollingHKD
+		FROM dbo.mAgentBalRollingMonth AS mabrm
+		WHERE mabrm.wYearMth = @sLastYearMth
+			  AND mabrm.wAgentCodeIn = @pAgentCodeIn
+		UNION ALL
+		SELECT otds.wMutiplyPercentage / 100 * otds.wRolling * tcr.wFxRate AS wRollingHKD
+		FROM opt.eOPTranDtlSection AS otds WITH (NOLOCK)
+		INNER JOIN #sCurrLst AS tcr
+			ON tcr.wCurrCode = otds.wSettleCurrCode
+		INNER JOIN dbo.mCompany AS mc
+			ON mc.wCompNo = otds.wCompNo
+		WHERE otds.wStatusOperate NOT IN ( '4', '9' )
+			  AND SUBSTRING(otds.wPeriodCodeIn, 4, 6) = @sLastYearMth
+			  AND otds.wAgentCodeIn = @pAgentCodeIn
+	)
+	SELECT @sLastMonthTotalRollingAmountHKD = SUM(ISNULL(r.wRollingHKD, 0))
+	FROM cteRolling AS r;
 END
 
 --上月平均Check-in本金
@@ -406,15 +462,19 @@ SELECT
    ,@sAgentExpiredMarkerAmonutHKD AS wAgentExpiredMarkerAmonutHKD
    ,@sAgentExpiredOperationMarkerAmountHKD AS wAgentExpiredOperationMarkerAmountHKD
    ,@sAgentExpiredOverseaMarkerAmountHKD AS wAgentExpiredOverseaMarkerAmountHKD
+   ,@sAgentExpiredPokerMarkerAmountHKD AS wAgentExpiredPokerMarkerAmountHKD
    ,@sAgentNonExpiredMarkerAmonutHKD AS wAgentNonExpiredMarkerAmonutHKD
    ,@sAgentNonExpiredOperationMarkerAmountHKD AS wAgentNonExpiredOperationMarkerAmountHKD
    ,@sAgentNonExpiredOverseaMarkerAmountHKD AS wAgentNonExpiredOverseaMarkerAmountHKD
+   ,@sAgentNonExpiredPokerMarkerAmountHKD AS wAgentNonExpiredPokerMarkerAmountHKD
    ,@sAgentDnNonExpiredMarkerAmonutHKD AS wAgentDnNonExpiredMarkerAmonutHKD
    ,@sAgentDnNonExpiredOperationMarkerAmountHKD AS wAgentDnNonExpiredOperationMarkerAmountHKD
    ,@sAgentDnNonExpiredOverseaMarkerAmountHKD AS wAgentDnNonExpiredOverseaMarkerAmountHKD
+   ,@sAgentDnNonExpiredPokerMarkerAmountHKD AS wAgentDnNonExpiredPokerMarkerAmountHKD
    ,@sAgentDnExpiredMarkerAmonutHKD AS wAgentDnExpiredMarkerAmonutHKD
    ,@sAgentDnExpiredOperationMarkerAmountHKD AS wAgentDnExpiredOperationMarkerAmountHKD
    ,@sAgentDnExpiredOverseaMarkerAmountHKD AS wAgentDnExpiredOverseaMarkerAmountHKD
+   ,@sAgentDnExpiredPokerMarkerAmountHKD AS wAgentDnExpiredPokerMarkerAmountHKD
 
 IF OBJECT_ID('tempdb..#AgentSummaryCreditData') IS NOT NULL
 DROP TABLE #AgentSummaryCreditData

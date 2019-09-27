@@ -22,8 +22,9 @@ BEGIN
 		--SELECT RowID, wStatus, wSMSGrp, wOutputType FROM arch.vwUsrSMSGroupSet AS vusgs WITH (nolock)
 	)
 	SELECT '+'+ eus.wDialCode +'-'+ eus.wTel AS wTel, eus.wSMSGrp,
-	ISNULL(euss1.wStatus,'T') AS wIsIntApp, ISNULL(euss2.wStatus,'T') AS wIsUOApp,ISNULL(euss3.wStatus,'T') AS wIsUOSMS,ISNULL(euss4.wStatus,'T') AS wIsSunPeople,
-	ISNULL(euss5.wStatus,'T') AS wIsSunPeopleID
+	ISNULL(euss1.wStatus,'T') AS wIsIntApp, ISNULL(euss2.wStatus,'T') AS wIsUOApp,ISNULL(euss3.wStatus,'T') AS wIsUOSMS,
+    CASE WHEN eus.wSMSGrp='SMS_GRP_VIP_BIRTHDAY_MANAGE' THEN IIF(eus.wTel='Alvin','T','A') ELSE ISNULL(euss4.wStatus,'T') END AS wIsSunPeople,
+	CASE WHEN eus.wSMSGrp='SMS_GRP_VIP_BIRTHDAY_MANAGE' THEN IIF(eus.wTel='Alvin','A','T') ELSE ISNULL(euss5.wStatus,'T') END AS wIsSunPeopleID
 	--FROM dbo.eUsrSMSTel eus
 	--INNER JOIN dbo.mUsrSMSGroup mus ON mus.wSMSGrp = eus.wSMSGrp AND mus.wType = eus.wType
 	FROM mUsrSMSGroup mus

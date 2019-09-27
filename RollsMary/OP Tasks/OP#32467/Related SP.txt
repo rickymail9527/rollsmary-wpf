@@ -120,51 +120,51 @@ Date:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    'jp-JP',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
 	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'Shareholder sub-agent settings – Repayment period:
+	    N'株主サブエージェント設定– 返済期間:
 <wShareAgentCode_Display> <wShareAgentCName>
-Sub-agent:<w2DownLvlAgent>
-Responsible by:<wAgentFollowStr>
+サブエージェント:<w2DownLvlAgent>
+期限:<wAgentFollowStr>
 
-Amendment:
-Area:All area
-Number of instalments for marker repayment:<wFromMarkerReturnDay> days changed to <wToMarkerReturnDay> days
-Amendment period:<wYear>-<wMonth>
-Status:Complete
-Date:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+修正:
+エリア:全てのエリア
+借用書返済分割回数:<wFromMarkerReturnDay> 日を <wToMarkerReturnDay>日に変更
+修正時期:<wYear>年<wMonth>月
+ステータス:完了
+日付:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    ),
 	(   NULL,   -- wSMSLex1Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
 	    'ko-KO',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
 	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'Shareholder sub-agent settings – Repayment period:
+	    N'주주 서브에이전트 설정-환급기간 설정:
 <wShareAgentCode_Display> <wShareAgentCName>
-Sub-agent:<w2DownLvlAgent>
-Responsible by:<wAgentFollowStr>
+서브에이전트:<w2DownLvlAgent>
+담당자:<wAgentFollowStr>
 
-Amendment:
-Area:All area
-Number of instalments for marker repayment:<wFromMarkerReturnDay> days changed to <wToMarkerReturnDay> days
-Amendment period:<wYear>-<wMonth>
-Status:Complete
-Date:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+변경 내용:
+지역:모든 지역
+마커 환급기간:<wFromMarkerReturnDay>일을 <wToMarkerReturnDay>일로
+변경 시기:<wYear>년 <wMonth>월
+상태:완료
+일시:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    ),
 	(   NULL,   -- wSMSLex1Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
 	    'th-TH',  -- wLang - varchar(10)
 	    6,   -- wRecipientType - int
 	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'Shareholder sub-agent settings – Repayment period:
+	    N'การตั้งค่าเอเจนต์ย่อยของผู้ถือหุ้น – ระยะเวลาการจ่ายคืน:
 <wShareAgentCode_Display> <wShareAgentCName>
-Sub-agent:<w2DownLvlAgent>
-Responsible by:<wAgentFollowStr>
+เอเจนต์ย่อย:<w2DownLvlAgent>
+ผู้รับผิดชอบ:<wAgentFollowStr>
 
-Amendment:
-Area:All area
-Number of instalments for marker repayment:<wFromMarkerReturnDay> days changed to <wToMarkerReturnDay> days
-Amendment period:<wYear>-<wMonth>
-Status:Complete
-Date:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+การแก้ไข:
+พื้นที่:ทุกพื้นที่
+จำนวนงวดผ่อนจ่ายคืนยอดเครดิต:จาก <wFromMarkerReturnDay> วัน เปลี่ยนเป็น <wToMarkerReturnDay> วัน
+ช่วงเวลาการแก้ไข:<wYear>-<wMonth>
+สถานะ:เสร็จสิ้น
+วันที่:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
 	    )
 END
 
@@ -1637,7 +1637,7 @@ BEGIN
 	    6,   -- wRecipientType - int
 	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
 	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'Direct sub-agent under default conditions'  -- wValue - nvarchar(3000)
+	    N'債務不履行条件下での直接サブエージェント'  -- wValue - nvarchar(3000)
 	    ),
 	(   NULL,   -- wSMSLex3Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
@@ -1645,7 +1645,7 @@ BEGIN
 	    6,   -- wRecipientType - int
 	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
 	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'Direct sub-agent under default conditions'  -- wValue - nvarchar(3000)
+	    N'특별 조건 직속 서브에이전트'  -- wValue - nvarchar(3000)
 	    ),
 	(   NULL,   -- wSMSLex3Id - int
 	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
@@ -1653,6 +1653,6 @@ BEGIN
 	    6,   -- wRecipientType - int
 	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
 	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-	    N'Direct sub-agent under default conditions'  -- wValue - nvarchar(3000)
+	    N'เอเจนต์ย่อยสายตรงภายใต้เงื่อนไขเริ่มต้น'  -- wValue - nvarchar(3000)
 	    )
 END

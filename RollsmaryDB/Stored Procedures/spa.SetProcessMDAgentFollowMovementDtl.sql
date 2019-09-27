@@ -100,7 +100,12 @@ BEGIN
 		wTeamRid  BIGINT ,
 		wUsrRid BIGINT ,
 		wUpdDt  DATETIME2(7),
-		wUpdBy  BIGINT
+		wUpdBy  BIGINT,
+		wIsCommOrg CHAR(1),
+		wIsCommNew CHAR(1),
+		wActionCode VARCHAR(15),
+		wActionDesc VARCHAR(20),
+		wActionRemark NVARCHAR(50)
 	);
 
 	BEGIN TRY	                
@@ -182,16 +187,56 @@ BEGIN
 			--Insert
 			IF EXISTS(SELECT 1 FROM #sDs_MovementDtl WHERE RecordSet = 'I')
 			BEGIN
-				INSERT INTO dbo.eAgentFollowMovementDtl( RowID, wAgentFollowMovementRid, wAgentFollowDtlRid, wAgentCodeIn, wTeamRid, wUsrRid, wIsMainInCharge, wTeamRid_org, wUsrRid_org, wIsMainInCharge_org, wAction, wUpdDt, wUpdBy)
-				SELECT  RowID, @pAgentFollowMovementRid, wAgentFollowDtlRid, wAgentCodeIn, wTeamRid, wUsrRid, wIsMainInCharge, wTeamRid_org, wUsrRid_org, wIsMainInCharge_org, wAction, @sNow, wUpdBy
-					FROM #sDs_MovementDtl WHERE RecordSet = 'I';
+				INSERT INTO dbo.eAgentFollowMovementDtl
+				(
+				    RowID,
+				    wAgentFollowMovementRid,
+				    wAgentFollowDtlRid,
+				    wAgentCodeIn,
+				    wTeamRid,
+				    wUsrRid,
+				    wIsMainInCharge,
+				    wTeamRid_org,
+				    wUsrRid_org,
+				    wIsMainInCharge_org,
+				    wAction,
+				    wUpdDt,
+				    wUpdBy,
+				    wIsCommOrg,
+				    wIsCommNew,
+				    wActionCode,
+				    wActionDesc,
+				    wActionRemark
+				)
+				SELECT RowID,
+					   @pAgentFollowMovementRid,
+					   wAgentFollowDtlRid,
+					   wAgentCodeIn,
+					   wTeamRid,
+					   wUsrRid,
+					   wIsMainInCharge,
+					   wTeamRid_org,
+					   wUsrRid_org,
+					   wIsMainInCharge_org,
+					   wAction,
+					   @sNow,
+					   wUpdBy,
+					   wIsCommOrg,
+					   wIsCommNew,
+					   ISNULL(wActionCode, ''),
+				       ISNULL(wActionDesc, ''),
+				       ISNULL(wActionRemark, '')
+				FROM #sDs_MovementDtl
+				WHERE RecordSet = 'I';
 			END
 
 			--Update 
 			IF EXISTS(SELECT 1 FROM #sDs_MovementDtl WHERE RecordSet = 'U')
 			BEGIN
 				UPDATE afmd
-					SET wTeamRid = ds.wTeamRid, wUsrRid = ds.wUsrRid,  wIsMainInCharge = ds.wIsMainInCharge, wAction = ds.wAction, wUpdBy = ds.wUpdBy, wUpdDt = @sNow
+					SET wTeamRid = ds.wTeamRid, wUsrRid = ds.wUsrRid,  wIsMainInCharge = ds.wIsMainInCharge, wAction = ds.wAction, wUpdBy = ds.wUpdBy, wUpdDt = @sNow,
+					 wIsCommOrg = ds.wIsCommOrg , wIsCommNew = ds.wIsCommNew, 
+					 wActionCode = ISNULL(ds.wActionCode, ''), afmd.wActionDesc = ISNULL(ds.wActionDesc, ''), afmd.wActionRemark = ISNULL(ds.wActionRemark, '')
 					FROM dbo.eAgentFollowMovementDtl afmd INNER JOIN
 						  #sDs_MovementDtl as ds ON afmd.RowID = ds.RowID
 					WHERE ds.RecordSet = 'U';
@@ -207,8 +252,15 @@ BEGIN
 			SELECT @sCntSameAgentTeamUsr = COUNT(*) FROM cteSameAgentTeamUsr as sm WHERE wCntSame > 1;
 
 			;WITH cteSameAgentTeamMain AS(
-				SELECT wAgentCodeIn, wTeamRid, COUNT(*) as wCntSame FROM dbo.eAgentFollowMovementDtl AS  dtl WHERE  wAgentFollowMovementRid = @pAgentFollowMovementRid AND  ISNULL(wTeamRid,0) <> 0 AND wAction IN('U','I') AND wIsMainInCharge = 'Y' GROUP BY wAgentCodeIn, wTeamRid, wUsrRid
-
+				SELECT wAgentCodeIn, wTeamRid, COUNT(*) as wCntSame FROM dbo.eAgentFollowMovementDtl AS  dtl
+				LEFT JOIN mTeam t
+				ON t.RowID = wTeamRid
+				LEFT JOIN mDepartment dp
+				ON dp.RowID = t.wDeptRID
+				WHERE  wAgentFollowMovementRid = @pAgentFollowMovementRid AND  ISNULL(wTeamRid,0) <> 0 AND wAction IN('U','I') AND wIsMainInCharge = 'Y' 
+				AND dp.wCode <> 'HOUSEKEEPER'
+				GROUP BY wAgentCodeIn, wTeamRid, wUsrRid 
+				
 			)
 			SELECT @sCntSameAgentTeamMain = COUNT(*) FROM cteSameAgentTeamMain as sm WHERE wCntSame > 1;
 

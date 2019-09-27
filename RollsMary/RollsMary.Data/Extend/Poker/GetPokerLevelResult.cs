@@ -10,11 +10,11 @@ namespace RollsMary.Data.DataContext {
         public string LevelChanged {
             get {
 
-                if (Rank == LastRank)
+                if (Ranking == LastRank)
                     __LevelChanged = "NoChanged";
-                else if (Rank < LastRank) {
+                else if (Ranking < LastRank) {
                     __LevelChanged = "Up";
-                } else if (Rank > LastRank) {
+                } else if (Ranking > LastRank) {
                     __LevelChanged = "Down";
                 }
 

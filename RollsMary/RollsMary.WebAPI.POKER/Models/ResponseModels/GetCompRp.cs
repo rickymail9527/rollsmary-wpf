@@ -34,5 +34,8 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "location_ename")]
         public string LocationEName { get; set; }
+
+        [JsonProperty(PropertyName = "comp_no")]
+        public int CompNo { get; set; }
     }
 }

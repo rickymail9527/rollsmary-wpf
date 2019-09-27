@@ -5,6 +5,7 @@ namespace RollsMary.Poker.Service {
     public interface IPokerRepository {
 
         Task<GetPokerTranLstRp> GetPokerTranLstAsync(GetPokerTranLstRt pRt);
+        GetPokerTranLstRp GetPokerTranLst(GetPokerTranLstRt pRt);
         //Task<GetPokerInsuranceTranDtlRp> GetPokerInsuranceTranDtlAsync(GetPokerInsuranceTranDtlRt pRt);
         //Task<GenPokerInsuranceRatioLstRp> GenPokerInsuranceRatioLstAsync(GenPokerInsuranceRatioLstRt pRt);
         //Task<GetPokerInsuranceTran_ByInsTranRIDRp> GetPokerInsuranceTran_ByInsTranRIDAsync(GetPokerInsuranceTran_ByInsTranRIDRt pRt);
@@ -35,10 +36,11 @@ namespace RollsMary.Poker.Service {
         Task<SetProcessPokerTranAgentRp> SetProcessPokerTranAgentAsync(SetProcessPokerTranAgentRt pRt);
         SetProcessPokerTranAgentRp SetProcessPokerTranAgent(SetProcessPokerTranAgentRt pRt);
         Task<GetTableRp> GetTableAsync(GetTableRt pRt);
+        GetTableRp GetTable(GetTableRt pRt);
         //Task<GetPokerInsuranceTranDtl_byInsRIDRp> GetPokerInsuranceTranDtl_byInsRIDAsync(GetPokerInsuranceTranDtl_byInsRIDRt pRt);
         //Task<SetBaseRp> SetProcessPokerInsuranceTranDtlAsync(SetProcessPokerInsuranceTranDtlRt pRt);
         Task<GetPokerReserveLstRp> GetPokerReserveLstAsync(GetPokerReserveLstRt pRt);
-        Task<SetPokerReserveRp> SetPokerReserveAsync(SetPokerReserveRt pRt);
+        Task<SetPokerReserveWithPokerNickNameRp> SetPokerReserveWithPokerNickNameAsync(SetPokerReserveWithPokerNickNameRt pRt);
         Task<GetPokerAgentRollLstRp> GetPokerAgentRollLstAsync(GetPokerAgentRollLstRt pRt);
         GetPokerAgentRollLstRp GetPokerAgentRollLst(GetPokerAgentRollLstRt pRt);
         Task<GetPokerAgentRollDtl_ByRowIDRp> GetPokerAgentRollDtl_ByRowIDAsync(GetPokerAgentRollDtl_ByRowIDRt pRt);
@@ -67,5 +69,18 @@ namespace RollsMary.Poker.Service {
         Task<GetPokerAgentRp> GetPokerAgentAsync(GetPokerAgentRt pRt);
         SetPokerAgentRp SetPokerAgent(SetPokerAgentRt pRt);
         Task<SetPokerAgentRp> SetPokerAgentAsync(SetPokerAgentRt pRt);
+        Task<GetPokerTranLstWithProvisionalRp> GetPokerTranLstWithProvisionalAsync(GetPokerTranLstWithProvisionalRt pRt);
+        GetPokerTranLstWithProvisionalRp GetPokerTranLstWithProvisional(GetPokerTranLstWithProvisionalRt pRt);
+        Task<GetPokerBetLimitSetByRowIDRp> GetPokerBetLimitSetByRowIDAsync(GetPokerBetLimitSetByRowIDRt pRt);
+        GetPokerBetLimitSetByRowIDRp GetPokerBetLimitSetByRowID(GetPokerBetLimitSetByRowIDRt pRt);
+        Task<GetPokerTranAgentLstWithProvisionalbyFilterRp> GetPokerTranAgentLstWithProvisionalbyFilterAsync(GetPokerTranAgentLstWithProvisionalbyFilterRt pRt);
+        GetPokerTranAgentLstWithProvisionalbyFilterRp GetPokerTranAgentLstWithProvisionalbyFilter(GetPokerTranAgentLstWithProvisionalbyFilterRt pRt);
+        Task<SetPokerProvisionalAgentRp> SetPokerProvisionalAgentAsync(SetPokerProvisionalAgentRt pRt);
+        Task<GetPokerTranAgentLstForPlaceV2Rp> GetPokerTranAgentLstForPlaceV2Async(GetPokerTranAgentLstForPlaceV2Rt pRt);
+        Task<GetPokerCardCodeRp> GetPokerCardCodeAsync(GetPokerCardCodeRt pRt);
+        GetPokerCardCodeRp GetPokerCardCode(GetPokerCardCodeRt pRt);
+        Task<GetPitTranCustList_PokerRp> GetPitTranCustList_PokerAsync(GetPitTranCustList_PokerRt pRt);
+        GetPitTranCustList_PokerRp GetPitTranCustList_Poker(GetPitTranCustList_PokerRt pRt);
+
     }
 }

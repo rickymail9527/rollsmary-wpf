@@ -779,7 +779,7 @@ SET @sCommDiff = ROUND(@sCommDiff,-2,1) - (SELECT isnull(SUM(wAmount - wTotSetAm
 wBPlayRefNo = @sRefNo
 AND isnull(wIsVoid,'N') = 'N'
 AND wStatus = 'O'
-AND wTranType in ('CIO','IO','SO'))
+AND wTranType in ('CIO','IO','SO','PO'))
 
 -- 回M 後餘數加入尾數
 SET @sCommDiff = CASE WHEN @sCommDiff > 0 THEN @sCommDiff ELSE 0 END + @sTmpsCommDiff
@@ -1423,7 +1423,7 @@ BEGIN TRAN ExchangeTran
 					ei.wBPlayRefNo = @sRefNo
 					AND isnull(wIsVoid,'N') = 'N'
 					AND wStatus = 'O'
-					AND wTranType in ('CIO','IO','SO')
+					AND wTranType in ('CIO','IO','SO','PO')
 				END
 				ELSE
 				BEGIN
@@ -1447,7 +1447,7 @@ BEGIN TRAN ExchangeTran
 			FROM eIOUTran WHERE wBPlayRefNo = @sRefNo 
 			AND isnull(wIsVoid,'N') = 'N'
 			AND wStatus = 'O'
-			AND wTranType in ('CIO','IO','SO')
+			AND wTranType in ('CIO','IO','SO','PO')
 
 			--Correct Rtn Amt
 			UPDATE #TmpIOULst SET 
@@ -1922,7 +1922,7 @@ BEGIN TRAN ExchangeTran
 					ei.wBPlayRefNo = @sRefNo
 					AND isnull(wIsVoid,'N') = 'N'
 					AND wStatus = 'O'
-					AND wTranType in ('CIO','IO','SO')
+					AND wTranType in ('CIO','IO','SO','PO')
 				END
 				ELSE
 				BEGIN
@@ -1946,7 +1946,7 @@ BEGIN TRAN ExchangeTran
 			FROM eIOUTran WHERE wBPlayRefNo = @sRefNo 
 			AND isnull(wIsVoid,'N') = 'N'
 			AND wStatus = 'O'
-			AND wTranType in ('CIO','IO','SO')	
+			AND wTranType in ('CIO','IO','SO','PO')	
 							
 			--Correct Rtn Amt
 			UPDATE #TmpIOULst SET 

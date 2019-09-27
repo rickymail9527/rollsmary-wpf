@@ -3,11 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
-
-
-
-
 CREATE PROCEDURE  [apiGet].[SUN_GetAgentMarkerInHKD]
 (	
 	/*
@@ -120,6 +115,7 @@ BEGIN
 		,wTTLEXPCreditAmt NUMERIC(18,4)
 		,wCreditAmtYellow NUMERIC(18,4)
 		,wCreditAmtForeign NUMERIC(18,4)
+		,wPokerCreditAmt NUMERIC(18,4)
 
 		,wFreezeAmt NUMERIC(18,4)
 		,wTTLFreezeAmt NUMERIC(18,4)
@@ -148,6 +144,7 @@ BEGIN
 		,wOutstanding_F_loan NUMERIC(18,4)
 		,wOutstanding_F_Store NUMERIC(18,4)
 		,wOutstanding_F_NSettle NUMERIC(18,4)
+		,wOutstanding_POKER NUMERIC(18,4)
 
 		--個人 未扣凍M 借貸 -- 未過期
 		,wOutstanding_CAP_N NUMERIC(18,4)
@@ -161,6 +158,7 @@ BEGIN
 		,wOutstanding_Y_N_loan NUMERIC(18,4)
 		,wOutstanding_F_N NUMERIC(18,4)
 		,wOutstanding_F_N_loan NUMERIC(18,4)
+		,wOutstanding_POKER_N NUMERIC(18,4)
 
 		--個人 未扣凍M 借貸 -- 已過期
 		,wOutstanding_CAP_OD NUMERIC(18,4)
@@ -174,6 +172,7 @@ BEGIN
 		,wOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wOutstanding_F_OD NUMERIC(18,4)
 		,wOutstanding_F_OD_loan NUMERIC(18,4)
+		,wOutstanding_POKER_OD NUMERIC(18,4)
 
 	----------------------------------------------------------------------
 
@@ -193,6 +192,7 @@ BEGIN
 		,wTTLOutstanding_F_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_Store NUMERIC(18,4)
 		,wTTLOutstanding_F_NSettle NUMERIC(18,4)
+		,wTTLOutstanding_POKER NUMERIC(18,4)
 	
 		--連下線 總 借貸 -- 未過期
 		,wTTLOutstanding_CAP_N NUMERIC(18,4)
@@ -206,6 +206,7 @@ BEGIN
 		,wTTLOutstanding_Y_N_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_N NUMERIC(18,4)
 		,wTTLOutstanding_F_N_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 總 借貸 -- 已過期
 		,wTTLOutstanding_CAP_OD NUMERIC(18,4)
@@ -219,6 +220,7 @@ BEGIN
 		,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)
 		,wTTLOutstanding_F_OD NUMERIC(18,4)
 		,wTTLOutstanding_F_OD_loan NUMERIC(18,4)
+		,wTTLOutstanding_POKER_OD NUMERIC(18,4)
 
 	----------------------------------------------------------------------
 
@@ -232,6 +234,7 @@ BEGIN
 		,wRealOutstanding_CH NUMERIC(18,4)
 		,wRealOutstanding_Y NUMERIC(18,4)
 		,wRealOutstanding_F NUMERIC(18,4)
+		,wRealOutstanding_POKER NUMERIC(18,4)
 	
 		--連下線 已扣凍M 借貸 -- 未過期
 		,wRealOutstanding_CAP_N NUMERIC(18,4)
@@ -243,6 +246,7 @@ BEGIN
 		,wRealOutstanding_CH_N NUMERIC(18,4)
 		,wRealOutstanding_Y_N NUMERIC(18,4)
 		,wRealOutstanding_F_N NUMERIC(18,4)
+		,wRealOutstanding_POKER_N NUMERIC(18,4)
 
 		--連下線 已扣凍M 借貸 -- 已過期
 		,wRealOutstanding_CAP_OD NUMERIC(18,4)
@@ -254,6 +258,7 @@ BEGIN
 		,wRealOutstanding_CH_OD NUMERIC(18,4)
 		,wRealOutstanding_Y_OD NUMERIC(18,4)
 		,wRealOutstanding_F_OD NUMERIC(18,4)
+		,wRealOutstanding_POKER_OD NUMERIC(18,4)
 
 		----------------------------------------------------------------------
 
@@ -275,7 +280,7 @@ BEGIN
 	--總貸款
 	--------------------------------------------------------------------------------------------------------------------------------
 	insert into #sIOU 
-	EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @sAgentCodeIn, 'N' 
+	EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @sAgentCodeIn,'N','A','HKD'
 	
 
 	--Return Result Table
@@ -287,7 +292,7 @@ BEGIN
 				i.wAgentCodeIn,
 				'HKD' AS wCurrCode,
 				ISNULL((i.wRealOutstanding_CAP + i.wRealOutstanding_MTH + i.wRealOutstanding_MASTER + i.wRealOutstanding_CREDIT 
-				+ i.wRealOutstanding_IOU + i.wRealOutstanding_CIO + i.wOutstanding_CH + i.wRealOutstanding_F + i.wRealOutstanding_Y),0)
+				+ i.wRealOutstanding_IOU + i.wRealOutstanding_CIO + i.wOutstanding_CH + i.wRealOutstanding_F + i.wRealOutstanding_Y +i.wRealOutstanding_POKER),0)
 		FROM 
 			#sIOU AS i
 	-- Return
@@ -311,6 +316,7 @@ BEGIN
 		DROP TABLE #sIOU
 
 END
+
 
 
 

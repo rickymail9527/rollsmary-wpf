@@ -106,7 +106,7 @@ BEGIN
     -- Get Current Date of Shift
     SET @sCutOffDate = CONVERT(DATE, GETDATE());
 
-    INSERT INTO #sCurrLst (wCurrCode) VALUES ('HKD'), ('CNY'), ('AUD'), ('KRW'), ('PHP');
+    INSERT INTO #sCurrLst (wCurrCode) VALUES ('HKD'), ('CNY'), ('AUD'), ('KRW'), ('PHP'), ('USD');
 
     UPDATE #sCurrLst SET wAgentCodeIn = @sAgentCodeIn;
 
@@ -164,7 +164,7 @@ BEGIN
 		  ) AS wIOUOverdue
 	   FROM dbo.eIOUTran e WITH (NOLOCK)
 	   INNER JOIN #subAgentCodeIn al ON e.wAgentCodeIn = al.wAgentCodeIn
-	   WHERE e.wTranType IN ('SO', 'IO', 'CIO')
+	   WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
 		    --AND
 		    --	e.wStatus = 'O'
 		    AND CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate
@@ -416,4 +416,6 @@ BEGIN
 	   DROP TABLE #sIOUPenalty;
 
 END;
+
+
 GO

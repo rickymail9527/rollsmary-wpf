@@ -18,6 +18,7 @@ CREATE PROCEDURE [spa].[SetRolling_Offline]
 
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
 	*/
 ----------------------------------------------------------------------
 -- !!! ONLY 1 RECORD IS ALLOWED --------------------------------------
@@ -56,7 +57,8 @@ SET NOCOUNT ON
 		
 	CREATE TABLE #sDataSet_OfflineRIDMapping (
 		RowID BIGINT ,
-		wTranDtlRID BIGINT ,
+		wHeadTranDtlRID BIGINT ,
+		wTailTranDtlRID BIGINT ,
 		wTableName VARCHAR(50) ,
 		wOfflineRID BIGINT ,
 		wMappingStr VARCHAR(50) ,
@@ -86,7 +88,7 @@ SET NOCOUNT ON
 		wTelbSessionID BIGINT, wCustType char(1), wPlayType VARCHAR(50), wRollSource VARCHAR(15), wGuid VARCHAR(30),
 		wTableCheckOutAmt NUMERIC(22,4), wTips NUMERIC(22,4), wWinLoss NUMERIC(22,4), wShowType VARCHAR(3), wPassShowTypeCheck CHAR(1), 
 		
-		wIsTelebetV2RollingProcess CHAR(1), wSendSMS CHAR(1), wSettleCurrCode VARCHAR(3)
+		wIsTelebetV2RollingProcess CHAR(1), wSendSMS CHAR(1), wSettleCurrCode VARCHAR(3), wSettleInstantRefNo VARCHAR(20)
 	)
 
 	INSERT INTO #sDataSet_SetRolling
@@ -113,7 +115,7 @@ SET NOCOUNT ON
 		wTelbSessionID BIGINT, wCustType char(1), wPlayType VARCHAR(50), wRollSource VARCHAR(15), wGuid VARCHAR(30),
 		wTableCheckOutAmt NUMERIC(22,4), wTips NUMERIC(22,4), wWinLoss NUMERIC(22,4), wShowType VARCHAR(3), wPassShowTypeCheck CHAR(1), 
 		
-		wIsTelebetV2RollingProcess CHAR(1), wSendSMS CHAR(1), wSettleCurrCode VARCHAR(3)
+		wIsTelebetV2RollingProcess CHAR(1), wSendSMS CHAR(1), wSettleCurrCode VARCHAR(3), wSettleInstantRefNo VARCHAR(20)
 	)
 	
 	SELECT RowID, wReferRID, wSourceTypeCode, wRollInput, wRollRatio, wRatio, wUpdBy, wUpdDt INTO #sSetRollTranDtlSourceRatio FROM RollsMary_Offline.dbo.eRollTranDtlSourceRatio WHERE 1 = 0
@@ -151,6 +153,7 @@ SET NOCOUNT ON
 				@sRefNoBPlay VARCHAR(200),
 				@sTelbSessionID BIGINT,
 				@sSettleInstantTranNo VARCHAR(20),
+				@sSettleInstantRefNo VARCHAR(20),
 				@sInBackDayInsert INT = 0,
 				@sRollTranRolling NUMERIC(22,4) = 0,
 				@sRollingKey NUMERIC(22,4) = 0,
@@ -193,6 +196,8 @@ SET NOCOUNT ON
 			@sTelbSessionID = wTelbSessionID,
 			--即出
 			@sSettleInstantTranNo = wSettleInstantTranNo,
+			@sSettleInstantRefNo = wSettleInstantRefNo,
+
 			--Backday rolling
 			@sInBackDayInsert = CASE WHEN wTranNo = '-1' THEN 1 ELSE 0 END,
 			@sRollTranRolling = wRolling,
@@ -275,7 +280,7 @@ SET NOCOUNT ON
 		
 						
 		-- 修正Client 端 Date, Shift, Period 不正確問題, wTranNo = -1 為 backday insert, 不在此限
-		IF (ISNULL(@sIsTelebetV2RollingProcess,'N') = 'N') AND @sTranNo <> '-1' BEGIN
+		IF (ISNULL(@sIsTelebetV2RollingProcess,'N') = 'N') AND @sTranNo <> '-1' AND ISNULL(@sSettleInstantTranNo, '') = '' BEGIN
 			UPDATE ds SET  
 				wRollDateTime = DATEADD(millisecond, ISNULL(ds.RowID,0), dbo.fnUTC8Now()),
 				wPeriodCodeIn = sp.wPeriodCodeIn,
@@ -409,7 +414,7 @@ SET NOCOUNT ON
 		END
 		
 		-- BPlay Checking ----------------------------------------------------------------------------------------
-		IF ISNULL(@sIsTelebetV2RollingProcess,'N') = 'N' AND ISNULL(@sRefNoBPlay, '') != '' AND ISNULL(@sTranNo, '0') != '-1' BEGIN
+		IF ISNULL(@sIsTelebetV2RollingProcess,'N') = 'N' AND ISNULL(@sRefNoBPlay, '') != '' AND ISNULL(@sTranNo, '0') != '-1' AND ISNULL(@sSettleInstantTranNo, '') = '' BEGIN
     		DECLARE @sCntInvalidBPlayRefNo INT = 0
 			SELECT
         		@sCntInvalidBPlayRefNo = COUNT(*)
@@ -445,9 +450,7 @@ SET NOCOUNT ON
 		END
 		-- Start BPlay and Operate foreign Checking ----------------------------------------------------------------------------------------
 		IF ((SELECT mc.wLocationGrp FROM RollsMary.dbo.mCompany mc WHERE mc.wCompNo = @sCompNo) <> 'mac01') AND @sRefNoBPlay <> '' AND @sRefNoOperate <> ''
-				AND @sAgentCodeIn NOT IN (SELECT mal.wAgentCodeIn FROM RollsMary.dbo.mAgentLevel mal 
-									  WHERE mal.wLvlAgentCodeIn IN (SELECT wAgentCodeIn FROM RollsMary.dbo.mAgent WHERE wAgentCode_Old IN (N'AAAAJ7777', N'AAAAAT5') AND wType = 'AGENT')
-									  		AND mal.wExpireYearMth = '') 
+				AND @sAgentCodeIn NOT IN (SELECT mac.wValue FROM RollsMary.dbo.mAgentCategory mac WHERE mac.wType = 'SPECIAL_OPERATE_BPLAY_ACC') 
 		BEGIN
 			set @pErrMsg = 115
 			set @pErrMsg = N'海外廳不能同時進行B數及營運。'
@@ -546,22 +549,24 @@ SET NOCOUNT ON
 			BEGIN
 				;WITH cteAllRollTranDtl AS (
 					SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wSeqNo, ert.wDate, ert.wShift, ert.wPeriodCodeIn, ert.wRollDateTime, ert.wCashType, ert.wRolling,
-                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ert.wIOURefNo, ert.wSettleInstantTranNo,
+                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ertdi.wIOURefNo, ert.wSettleInstantTranNo,
                           ert.wYear, ert.wMonth, ert.wAgentCodeIn, ert.wCageDailyBal, ert.wCageMthBal, ert.wCurrCode, ert.wFxRate, ert.wIsMthInterestRoll, ert.wIsLocalCapital, ert.wAuthBy,ert.wFxRateChip,
                           ert.wRollingHKD, ert.wTelbSessionID, ert.wRollSource, ert.wGuid, ert.wArchive 
 					FROM RollsMary_Offline.dbo.eRollTranDtl ert
+					LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ert.RowID               
 					UNION ALL
 					SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wSeqNo, ert.wDate, ert.wShift, ert.wPeriodCodeIn, ert.wRollDateTime, ert.wCashType, ert.wRolling,
-                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ert.wIOURefNo, ert.wSettleInstantTranNo,
+                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ertdi.wIOURefNo, ert.wSettleInstantTranNo,
                           ert.wYear, ert.wMonth, ert.wAgentCodeIn, ert.wCageDailyBal, ert.wCageMthBal, ert.wCurrCode, ert.wFxRate, ert.wIsMthInterestRoll, ert.wIsLocalCapital, ert.wAuthBy,ert.wFxRateChip,
                           ert.wRollingHKD, ert.wTelbSessionID, ert.wRollSource, ert.wGuid, ert.wArchive 
-					FROM RollsMary.dbo.eRollTranDtl ert                    
+					FROM RollsMary.dbo.eRollTranDtl ert     
+					LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ert.RowID               
 				), cte_update AS (
-					SELECT TOP 1 ds.*,ert.wPeriodCodeIn AS wPeriodCodeIn_New, ert.wSeqNo + 1 AS wSeqNo_New  
+					SELECT TOP 1 ds.*, ert.wSeqNo + 1 AS wSeqNo_New  
 					FROM #sDataSet_SetRolling ds INNER JOIN cteAllRollTranDtl ert ON ds.wTranNo = ert.wTranNo
 					ORDER BY ert.wSeqNo DESC
 				)
-				UPDATE cte_update SET cte_update.wPeriodCodeIn = cte_update.wPeriodCodeIn_New, cte_update.wSeqNo = cte_update.wSeqNo_New
+				UPDATE cte_update SET cte_update.wSeqNo = cte_update.wSeqNo_New
 							
 			END
 			ELSE IF (ISNULL(@sIsTelebetV2RollingProcess,'N') = 'Y')
@@ -569,16 +574,18 @@ SET NOCOUNT ON
 				-- 好E投轉碼交收, 時間由Caller 提供
 				;WITH cteAllRollTranDtl AS (
 					SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wSeqNo, ert.wDate, ert.wShift, ert.wPeriodCodeIn, ert.wRollDateTime, ert.wCashType, ert.wRolling,
-                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ert.wIOURefNo, ert.wSettleInstantTranNo,
+                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ertdi.wIOURefNo, ert.wSettleInstantTranNo,
                           ert.wYear, ert.wMonth, ert.wAgentCodeIn, ert.wCageDailyBal, ert.wCageMthBal, ert.wCurrCode, ert.wFxRate, ert.wIsMthInterestRoll, ert.wIsLocalCapital, ert.wAuthBy,ert.wFxRateChip,
                           ert.wRollingHKD, ert.wTelbSessionID, ert.wRollSource, ert.wGuid, ert.wArchive 
 					FROM RollsMary_Offline.dbo.eRollTranDtl ert
+					LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ert.RowID           
 					UNION ALL
 					SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wSeqNo, ert.wDate, ert.wShift, ert.wPeriodCodeIn, ert.wRollDateTime, ert.wCashType, ert.wRolling,
-                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ert.wIOURefNo, ert.wSettleInstantTranNo,
+                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ertdi.wIOURefNo, ert.wSettleInstantTranNo,
                           ert.wYear, ert.wMonth, ert.wAgentCodeIn, ert.wCageDailyBal, ert.wCageMthBal, ert.wCurrCode, ert.wFxRate, ert.wIsMthInterestRoll, ert.wIsLocalCapital, ert.wAuthBy,ert.wFxRateChip,
                           ert.wRollingHKD, ert.wTelbSessionID, ert.wRollSource, ert.wGuid, ert.wArchive 
-					FROM RollsMary.dbo.eRollTranDtl ert                    
+					FROM RollsMary.dbo.eRollTranDtl ert  
+					LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ert.RowID                             
 				), cte_update AS (
 					SELECT TOP 1 ds.*,
 					ert.wSeqNo + 1 AS wSeqNo_New
@@ -593,16 +600,18 @@ SET NOCOUNT ON
 			BEGIN
 				;WITH cteAllRollTranDtl AS (
 					SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wSeqNo, ert.wDate, ert.wShift, ert.wPeriodCodeIn, ert.wRollDateTime, ert.wCashType, ert.wRolling,
-                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ert.wIOURefNo, ert.wSettleInstantTranNo,
+                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ertdi.wIOURefNo, ert.wSettleInstantTranNo,
                           ert.wYear, ert.wMonth, ert.wAgentCodeIn, ert.wCageDailyBal, ert.wCageMthBal, ert.wCurrCode, ert.wFxRate, ert.wIsMthInterestRoll, ert.wIsLocalCapital, ert.wAuthBy,ert.wFxRateChip,
                           ert.wRollingHKD, ert.wTelbSessionID, ert.wRollSource, ert.wGuid, ert.wArchive 
 					FROM RollsMary_Offline.dbo.eRollTranDtl ert
+					LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ert.RowID       
 					UNION ALL
 					SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wSeqNo, ert.wDate, ert.wShift, ert.wPeriodCodeIn, ert.wRollDateTime, ert.wCashType, ert.wRolling,
-                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ert.wIOURefNo, ert.wSettleInstantTranNo,
+                          ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ertdi.wIOURefNo, ert.wSettleInstantTranNo,
                           ert.wYear, ert.wMonth, ert.wAgentCodeIn, ert.wCageDailyBal, ert.wCageMthBal, ert.wCurrCode, ert.wFxRate, ert.wIsMthInterestRoll, ert.wIsLocalCapital, ert.wAuthBy,ert.wFxRateChip,
                           ert.wRollingHKD, ert.wTelbSessionID, ert.wRollSource, ert.wGuid, ert.wArchive 
-					FROM RollsMary.dbo.eRollTranDtl ert                    
+					FROM RollsMary.dbo.eRollTranDtl ert    
+					LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ert.RowID                       
 				), cte_update AS (
 					SELECT TOP 1 ds.*,
 					ert.wPeriodCodeIn AS wPeriodCodeIn_New, 
@@ -1015,8 +1024,9 @@ SET NOCOUNT ON
 						UPDATE ds
 						SET ds.wIsMthInterestRoll = dtl.wIsMthInterestRoll,
 							ds.wIsLocalCapital = dtl.wIsLocalCapital,
-							ds.wIOURefNo = dtl.wIOURefNo
+							ds.wIOURefNo = ertdi.wIOURefNo
 						FROM RollsMary_Offline.dbo.eRollTranDtl dtl
+						LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=dtl.RowID
 						INNER JOIN #sDataSet_SetRolling ds
 							ON dtl.wTranNo = ds.wTranNo
 						WHERE dtl.RowID = @sLastKeyDtlRowId				    
@@ -1026,8 +1036,9 @@ SET NOCOUNT ON
 						UPDATE ds
 						SET ds.wIsMthInterestRoll = dtl.wIsMthInterestRoll,
 							ds.wIsLocalCapital = dtl.wIsLocalCapital,
-							ds.wIOURefNo = dtl.wIOURefNo
+							ds.wIOURefNo = ertdi.wIOURefNo
 						FROM RollsMary.dbo.eRollTranDtl dtl
+					    LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=dtl.RowID
 						INNER JOIN #sDataSet_SetRolling ds
 							ON dtl.wTranNo = ds.wTranNo
 						WHERE dtl.RowID = @sLastKeyDtlRowId                    
@@ -1233,7 +1244,8 @@ SET NOCOUNT ON
 				--Offline Tran Dtl Row Mapping
 				INSERT INTO #sDataSet_OfflineRIDMapping
 						( RowID ,
-						  wTranDtlRID ,
+						  wHeadTranDtlRID ,
+						  wTailTranDtlRID ,
 						  wTableName ,
 						  wOfflineRID ,
 						  wMappingStr ,
@@ -1241,7 +1253,8 @@ SET NOCOUNT ON
 						  wIsDeleted
 						)
 				VALUES  ( 0 , -- RowID - bigint
-						  0 , -- wTranDtlRID - bigint
+						  0 , -- wHeadTranDtlRID - bigint
+						  0 , -- wTailTranDtlRID - bigint
 						  'eRollTran' , -- wTableName - varchar(50)
 						  @sRollTranRID , -- wOfflineRID - bigint
 						  @sGuid , -- wMappingStr - varchar(50)
@@ -1352,16 +1365,18 @@ SET NOCOUNT ON
 				SELECT * FROM cteAllReadRollTran
 			), cteAllRollTranDtl AS (
 				SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wSeqNo, ert.wDate, ert.wShift, ert.wPeriodCodeIn, ert.wRollDateTime, ert.wCashType, ert.wRolling,
-                        ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ert.wIOURefNo, ert.wSettleInstantTranNo,
+                        ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ertdi.wIOURefNo, ert.wSettleInstantTranNo,
                         ert.wYear, ert.wMonth, ert.wAgentCodeIn, ert.wCageDailyBal, ert.wCageMthBal, ert.wCurrCode, ert.wFxRate, ert.wIsMthInterestRoll, ert.wIsLocalCapital, ert.wAuthBy,ert.wFxRateChip,
                         ert.wRollingHKD, ert.wTelbSessionID, ert.wRollSource, ert.wGuid, ert.wArchive 
 				FROM RollsMary_Offline.dbo.eRollTranDtl ert
+				LEFT JOIN eRollTranDtlIOU ertdi ON ert.RowID=ertdi.wReferRID
 				UNION ALL
 				SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wSeqNo, ert.wDate, ert.wShift, ert.wPeriodCodeIn, ert.wRollDateTime, ert.wCashType, ert.wRolling,
-                        ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ert.wIOURefNo, ert.wSettleInstantTranNo,
+                        ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ertdi.wIOURefNo, ert.wSettleInstantTranNo,
                         ert.wYear, ert.wMonth, ert.wAgentCodeIn, ert.wCageDailyBal, ert.wCageMthBal, ert.wCurrCode, ert.wFxRate, ert.wIsMthInterestRoll, ert.wIsLocalCapital, ert.wAuthBy,ert.wFxRateChip,
                         ert.wRollingHKD, ert.wTelbSessionID, ert.wRollSource, ert.wGuid, ert.wArchive 
-				FROM RollsMary.dbo.eRollTranDtl ert                    
+				FROM RollsMary.dbo.eRollTranDtl ert              
+				LEFT JOIN eRollTranDtlIOU ertdi ON ert.RowID=ertdi.wReferRID      
 			), cte_Rollingbal AS (
 				SELECT 	wDailyBal = ISNULL(SUM(ertd.wRolling * 
 							CASE WHEN ertd.wDate = @sDate 
@@ -1496,6 +1511,7 @@ SET NOCOUNT ON
 				wYear = dbo.fnGetPeriodCodeInYearMth(@sPeriodCodeIn, 'Y', 'N'),
 				wMonth = dbo.fnGetPeriodCodeInYearMth(@sPeriodCodeIn, 'N', 'Y'),
 				wSettleInstantTranNo = @sSettleInstantTranNo,
+				wSettleInstantRefNo,
 				wCurrCode,
 				wFxRate,
 				wIsMthInterestRoll,
@@ -1525,7 +1541,8 @@ SET NOCOUNT ON
 			--Offline Tran Dtl Row Mapping
 			INSERT INTO #sDataSet_OfflineRIDMapping
 					( RowID ,
-						wTranDtlRID ,
+						wHeadTranDtlRID ,
+						wTailTranDtlRID ,
 						wTableName ,
 						wOfflineRID ,
 						wMappingStr ,
@@ -1533,7 +1550,8 @@ SET NOCOUNT ON
 						wIsDeleted
 					)
 			VALUES  (	0 , -- RowID - bigint
-						0 , -- wTranDtlRID - bigint
+						0 , -- wHeadTranDtlRID - bigint
+						0 , -- wTailTranDtlRID - bigint
 						'eRollTranDtl' , -- wTableName - varchar(50)
 						@sRollTranDtlRID , -- wOfflineRID - bigint
 						@sGuid , -- wMappingStr - varchar(50)
@@ -1745,11 +1763,57 @@ SET NOCOUNT ON
 			--INSERT ONCE
 			INSERT INTO eRollTranDtlRatio (RowID, wReferRID, wRollTypeCode, wRollInput, wRollRatio, wRatio, wUpdBy, wUpdDt)
 			SELECT RowID, wReferRID, wRollTypeCode, wRollInput, wRollRatio, wRatio, wUpdBy, wUpdDt FROM #tmpRollTranDtlRatio 
+
+			----------------------------------------------------------------------------------------------------------------------
+
+			--2018-08-29 OP#21412,月結特批Marker佣金顯示，更新 RollTranDtlIOURatio記錄
+			DECLARE @sRollTranDtlIOURatioXML			XML,
+					@sRollTranDtlIOURatioErrorCode		INT = 0,
+					@sRollTranDtlIOURatioErrorMsg		NVARCHAR(200) = ''
+
+			DECLARE @sTempRollTranDtlRID TABLE(
+				wRollTranDtlRID   BIGINT
+			)
+
+			--需要有IOU單的轉碼才需要計算
+			;WITH cteRollTranDtl AS(
+				SELECT ertd.RowID,ertd.wTranNo,ertd.wSeqNo
+				FROM dbo.eRollTranDtl ertd WITH(NOLOCK)
+				WHERE ertd.RowID = @sRollTranDtlRID
+			)
+			INSERT INTO @sTempRollTranDtlRID (wRollTranDtlRID)
+			SELECT crtd.RowID
+			FROM dbo.eRollTranDtl ertd WITH(NOLOCK)
+			INNER JOIN dbo.eRollTranDtlIOU ertdi WITH(NOLOCK) ON ertdi.wTranNo = ertd.wTranNo AND ertdi.wReferRID = ertd.RowID
+			INNER JOIN cteRollTranDtl crtd WITH(NOLOCK) ON crtd.wTranNo = ertd.wTranNo AND crtd.wSeqNo >= ertd.wSeqNo
+			GROUP BY crtd.RowID
+
+			IF EXISTS(SELECT 1 FROM @sTempRollTranDtlRID)
+			BEGIN
+				--插入新的記錄
+				SELECT @sRollTranDtlIOURatioXML = (SELECT wRollTranDtlRID
+													FROM @sTempRollTranDtlRID
+													FOR XML RAW('Record'), ROOT('DataSet'));
+
+				EXEC spa.SetProcessRollTranDtlIOURatio @pTranNoXML = NULL, -- xml
+					@pRollTranDtlRIDXML = @sRollTranDtlIOURatioXML,
+					@pMainCompNo = @pMainCompNo, -- int
+					@pErrCode = @sRollTranDtlIOURatioErrorCode OUTPUT, -- int
+					@pErrMsg = @sRollTranDtlIOURatioErrorMsg OUTPUT -- nvarchar(200)
+
+				IF @sRollTranDtlIOURatioErrorCode <> 0
+				BEGIN
+					RAISERROR (@sRollTranDtlIOURatioErrorMsg, 11, 1)
+				END
+			END
+
+			----------------------------------------------------------------------------------------------------------------------
 		
 			--Offline Tran Dtl Row Mapping
 			INSERT INTO #sDataSet_OfflineRIDMapping
 					( RowID ,
-						wTranDtlRID ,
+						wHeadTranDtlRID ,
+						wTailTranDtlRID ,
 						wTableName ,
 						wOfflineRID ,
 						wMappingStr ,
@@ -1757,7 +1821,8 @@ SET NOCOUNT ON
 						wIsDeleted
 					)
 			SELECT	0,
-					0,
+			        0,
+			        0,
 					'eRollTranDtlRatio',
 					RowID,
 					@sGuid + wRollTypeCode,
@@ -1803,7 +1868,8 @@ SET NOCOUNT ON
 
 			INSERT INTO #sDataSet_OfflineRIDMapping
 					( RowID ,
-						wTranDtlRID ,
+						wHeadTranDtlRID ,
+						wTailTranDtlRID ,
 						wTableName ,
 						wOfflineRID ,
 						wMappingStr ,
@@ -1811,7 +1877,8 @@ SET NOCOUNT ON
 						wIsDeleted
 					)
 			SELECT	RowID,
-					wTranDtlRID,
+					wHeadTranDtlRID,
+					wTailTranDtlRID,
 					wTableName,
 					wOfflineRID,
 					@sGuid + wMappingStr,
@@ -1819,7 +1886,8 @@ SET NOCOUNT ON
 					wIsDeleted
 			FROM	OPENXML(@sDocHandleForRtnXML, 'DataSet/Record',1)
 			WITH	( RowID BIGINT ,
-				wTranDtlRID BIGINT ,
+				wHeadTranDtlRID BIGINT ,
+				wTailTranDtlRID BIGINT ,
 				wTableName VARCHAR(50) ,
 				wOfflineRID BIGINT ,
 				wMappingStr VARCHAR(50) ,
@@ -1875,13 +1943,20 @@ SET NOCOUNT ON
 										THEN 'Y' ELSE 'N'
 									   END
 			SELECT @sRollTypeCount = COUNT(DISTINCT mrt.wRollTypeCode) FROM RollsMary.dbo.mRollType mrt WHERE mrt.wCompNo = @sCompNo AND mrt.wStatus = 'A'
+
+			DECLARE @CheckChipCode VARCHAR(10), @sLocationGrp varchar(15);
+			SELECT @sLocationGrp = mc.wLocationGrp FROM RollsMary.dbo.mCompany mc WHERE mc.wCompNo = @sCompNo
+			IF (@sShowType = 'BX') BEGIN
+				SELECT @CheckChipCode = wChipCode FROM RollsMary.dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @sPlayType AND mrc.wCurrCode = @sCurrCode AND mrc.wShowType = ''
+			END
+
 			IF (ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N')
 			BEGIN
 				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM RollsMary.dbo.eSettleItemSet esis 
 				WHERE 
 					esis.wAgentCodeIn = @sAgentCodeIn 
 					AND ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @sChipCode
+					AND esis.wChipCode = @CheckChipCode
 					AND esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
@@ -1894,7 +1969,7 @@ SET NOCOUNT ON
 				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM RollsMary.dbo.eSettleItemSet esis 
 				WHERE 
 					ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @sChipCode
+					AND esis.wChipCode = @CheckChipCode
 					AND esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
@@ -1906,7 +1981,7 @@ SET NOCOUNT ON
 				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM RollsMary.dbo.eSettleItemSet esis 
 				WHERE 
 					ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @sChipCode
+					AND esis.wChipCode = @CheckChipCode
 					AND esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
@@ -1919,18 +1994,38 @@ SET NOCOUNT ON
 			IF ((ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N' AND @sRollTypeCount != @sCurrSettleItemSetCount) OR
 				(@sRollTypeCount != @sCurrLineGrpSettleItemSetCount OR @sRollTypeCount != @sCurrShareGrpSettleItemSetCount))
 			BEGIN
-				EXEC spa.SetSettleItemSetGenerate 
-					@pCompNo = @sCompNo,
-					@pCageCodeIn = @sCageCodeIn,
-					@pAgentCodeIn = @sAgentCodeIn,
-					@pYearMth = @sYearMth,
-					@pCurrCode = @sCurrCode,
-					@pFxRate = @sFxRate,
-					@pChipCode = @sChipCode,
-					@pPlayType = @sPlayType,
-					@pShowType = @sShowType,
-					@pUpdBy	= @sUpdBy,
-					@pUpdDt = @sUpdDt
+				--EXEC spa.SetSettleItemSetGenerate 
+				--	@pCompNo = @sCompNo,
+				--	@pCageCodeIn = @sCageCodeIn,
+				--	@pAgentCodeIn = @sAgentCodeIn,
+				--	@pYearMth = @sYearMth,
+				--	@pCurrCode = @sCurrCode,
+				--	@pFxRate = @sFxRate,
+				--	@pChipCode = @sChipCode,
+				--	@pPlayType = @sPlayType,
+				--	@pShowType = @sShowType,
+				--	@pUpdBy	= @sUpdBy,
+				--	@pUpdDt = @sUpdDt
+
+				-- #2 Nick 2018-06-04, spa.SetSettleItemSetGenerate 搬入去eQueProcs
+				DECLARE @vXML XML;
+				SELECT @vXML=
+					(SELECT 
+							@sCompNo as pCompNo,
+							@sCageCodeIn AS pCageCodeIn,
+							@sAgentCodeIn AS pAgentCodeIn,
+							@sYearMth AS pYearMth,
+							@sCurrCode AS pCurrCode,
+							@sFxRate AS pFxRate,
+							@sChipCode AS pChipCode,
+							@sPlayType AS pPlayType,
+							@sShowType AS pShowType,
+							@sUpdBy AS pUpdBy,
+							@sUpdDt AS pUpdDt
+					FOR XML RAW('Record'), ROOT('DataSet'))
+
+				EXEC [spa].[SetQueProcs] 'SETSETTLEITEMSET', @vXML,@pErrCode OUTPUT, @pErrMsg OUTPUT
+				IF @pErrCode <> 0 RAISERROR (@pErrMsg, 16, 1);
 			END
 						
 		BEGIN--Carey 20160420 PlaceNotify 
@@ -1974,16 +2069,18 @@ SET NOCOUNT ON
 				SELECT * FROM cteAllReadRollTran
 			), cteAllRollTranDtl AS (
 				SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wSeqNo, ert.wDate, ert.wShift, ert.wPeriodCodeIn, ert.wRollDateTime, ert.wCashType, ert.wRolling,
-                        ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ert.wIOURefNo, ert.wSettleInstantTranNo,
+                        ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ertdi.wIOURefNo, ert.wSettleInstantTranNo,
                         ert.wYear, ert.wMonth, ert.wAgentCodeIn, ert.wCageDailyBal, ert.wCageMthBal, ert.wCurrCode, ert.wFxRate, ert.wIsMthInterestRoll, ert.wIsLocalCapital, ert.wAuthBy,ert.wFxRateChip,
                         ert.wRollingHKD, ert.wTelbSessionID, ert.wRollSource, ert.wGuid, ert.wArchive 
 				FROM RollsMary_Offline.dbo.eRollTranDtl ert
+				LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ert.RowID
 				UNION ALL
 				SELECT ert.RowID, ert.wCompNo, ert.wCageCodeIn, ert.wTranNo, ert.wSeqNo, ert.wDate, ert.wShift, ert.wPeriodCodeIn, ert.wRollDateTime, ert.wCashType, ert.wRolling,
-                        ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ert.wIOURefNo, ert.wSettleInstantTranNo,
+                        ert.wDailyBal, ert.wMthBal, ert.wRemark, ert.wSetType, ert.wUpdBy, ert.wUpdDt, ert.wPrtPage, ert.wPrtRow, ert.wRollTranBal, ertdi.wIOURefNo, ert.wSettleInstantTranNo,
                         ert.wYear, ert.wMonth, ert.wAgentCodeIn, ert.wCageDailyBal, ert.wCageMthBal, ert.wCurrCode, ert.wFxRate, ert.wIsMthInterestRoll, ert.wIsLocalCapital, ert.wAuthBy,ert.wFxRateChip,
                         ert.wRollingHKD, ert.wTelbSessionID, ert.wRollSource, ert.wGuid, ert.wArchive 
-				FROM RollsMary.dbo.eRollTranDtl ert                    
+				FROM RollsMary.dbo.eRollTranDtl ert     
+				LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ert.RowID               
 			), cteAllRollTranDtlRatio AS (
 				SELECT RowID, wReferRID, wRollTypeCode, wRollInput, wRollRatio, wRatio, wUpdBy, wUpdDt, wArchive FROM RollsMary_Offline.dbo.eRollTranDtlRatio
 				UNION ALL
@@ -2225,7 +2322,8 @@ SET NOCOUNT ON
 		-- Start Offline Tran Dtl Row Mapping Output 20180424
 		SET @pOfflineRIDMappingXML = (
 			SELECT sdsorm.RowID ,
-					sdsorm.wTranDtlRID ,
+					sdsorm.wHeadTranDtlRID ,
+					sdsorm.wTailTranDtlRID ,
 					sdsorm.wTableName ,
 					sdsorm.wOfflineRID ,
 					sdsorm.wMappingStr ,
@@ -2282,8 +2380,8 @@ SET NOCOUNT ON
 
 	IF OBJECT_ID('tempdb..#sDataSet_OfflineRIDMapping') IS NOT NULL
 		DROP TABLE #sDataSet_OfflineRIDMapping	
-
 END
+
 
 
 

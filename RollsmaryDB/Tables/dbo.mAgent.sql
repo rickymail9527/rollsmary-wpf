@@ -6,22 +6,22 @@ CREATE TABLE [dbo].[mAgent]
 [wAgentCode] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgent__wAgentCo__1F98B2C1] DEFAULT (''),
 [wSubCode] [nvarchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wSubCode__247D636F] DEFAULT (''),
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgent__wAgentCo__208CD6FA] DEFAULT (''),
-[wCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wCName__2180FB33] DEFAULT (''),
-[wEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wEName__22751F6C] DEFAULT (''),
+[wCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__mAgent__wCName__2180FB33] DEFAULT (''),
+[wEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__mAgent__wEName__22751F6C] DEFAULT (''),
 [wNickName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wNickNam__236943A5] DEFAULT (''),
 [wSex] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgent__wSex__245D67DE] DEFAULT (''),
-[wBirthDate] [date] NULL,
-[wAddress] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wAddress__257187A8] DEFAULT (''),
-[wTel] [nvarchar] (150) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wTel__2645B050] DEFAULT (''),
-[wTelSMS] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wSMSTelN__2665ABE1] DEFAULT (''),
-[wTelSMS_Roll] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wSMSTelN__2759D01A] DEFAULT (''),
+[wBirthDate] [date] MASKED WITH (FUNCTION = 'default()') NULL,
+[wAddress] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__mAgent__wAddress__257187A8] DEFAULT (''),
+[wTel] [nvarchar] (150) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__mAgent__wTel__2645B050] DEFAULT (''),
+[wTelSMS] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__mAgent__wSMSTelN__2665ABE1] DEFAULT (''),
+[wTelSMS_Roll] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__mAgent__wSMSTelN__2759D01A] DEFAULT (''),
 [wIDType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wIDType__33BFA6FF] DEFAULT (''),
-[wIDNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wIDNo__2739D489] DEFAULT (''),
+[wIDNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__mAgent__wIDNo__2739D489] DEFAULT (''),
 [wNationality] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wNationality] DEFAULT (''),
 [wProvince] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wNationO__34B3CB38] DEFAULT (''),
 [wLang1] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wLang1__2DE6D218] DEFAULT (''),
 [wLang2] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wLang2__2EDAF651] DEFAULT (''),
-[wEmail] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wEmail] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGroupRemark] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wGroupRe__284DF453] DEFAULT (''),
 [wWebPassword] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wWebPass__31B762FC] DEFAULT (''),
@@ -53,7 +53,7 @@ CREATE TABLE [dbo].[mAgent]
 [wType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wType__35A7EF71] DEFAULT (''),
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL CONSTRAINT [DF__mAgent__wUpdDt__49B9D516] DEFAULT ([dbo].[fnUTC8Now]()),
-[wTelSMS_IOU] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wTelSMS___7BC7C8A4] DEFAULT (''),
+[wTelSMS_IOU] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__mAgent__wTelSMS___7BC7C8A4] DEFAULT (''),
 [wStoreLock] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgent__wStoreLo__471EF63B] DEFAULT ('N'),
 [wStoreNegative] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgent__wStockNe__48131A74] DEFAULT ('N'),
 [wSort1] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -64,9 +64,9 @@ CREATE TABLE [dbo].[mAgent]
 [wShareLevel] [int] NULL,
 [wStoreAmt] [numeric] (18, 6) NULL,
 [wStoreNoInt] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgent__wStoreNoInt] DEFAULT ('N'),
-[wTelSMS_Exp] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wTelSMS___606070A8] DEFAULT (''),
+[wTelSMS_Exp] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__mAgent__wTelSMS___606070A8] DEFAULT (''),
 [wSmsSingleRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wSmsSing__5D8403FD] DEFAULT ('N'),
-[wTelOther] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wTelOthe__615494E1] DEFAULT (''),
+[wTelOther] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__mAgent__wTelOthe__615494E1] DEFAULT (''),
 [wIntroducerStaff] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wIntrodu__6248B91A] DEFAULT (''),
 [wAuthIdentity] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wAuthIde__5F6C4C6F] DEFAULT ('AUTH'),
 [wCity] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgent__wCity__5E782836] DEFAULT (''),
@@ -119,7 +119,7 @@ CREATE TABLE [dbo].[mAgent]
 [wOperateAppsPwd] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFailCnt] [smallint] NULL,
 [wOperateAppsDeviceID] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wTelSMS_OpIntroducer] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wTelSMS_OpIntroducer] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL,
 [wStoreNegativeAmt] [decimal] (18, 4) NULL,
 [wIVRPwd] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wOccupation] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -236,7 +236,6 @@ BEGIN
         DEALLOCATE curData
 	END
 END
-
 GO
 ALTER TABLE [dbo].[mAgent] ADD CONSTRAINT [PK__mAgent__1CBC4616] PRIMARY KEY NONCLUSTERED  ([RowID]) ON [PRIMARY]
 GO
@@ -256,25 +255,27 @@ CREATE NONCLUSTERED INDEX [mAgent_idx] ON [dbo].[mAgent] ([wAllLevelAgentCodeIn]
 GO
 CREATE NONCLUSTERED INDEX [mAgent_idx6] ON [dbo].[mAgent] ([wGroupNo], [wAgentNo]) ON [PRIMARY]
 GO
-SET ANSI_NULLS ON
+SET NUMERIC_ROUNDABORT OFF
 GO
 SET ANSI_PADDING ON
 GO
 SET ANSI_WARNINGS ON
 GO
-SET ARITHABORT ON
-GO
 SET CONCAT_NULL_YIELDS_NULL ON
 GO
-SET NUMERIC_ROUNDABORT OFF
+SET ARITHABORT ON
 GO
 SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
 GO
 CREATE UNIQUE NONCLUSTERED INDEX [UQ_mAgent_wImportRid] ON [dbo].[mAgent] ([wImportRid]) WHERE ([wImportRid] IS NOT NULL) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [mAgent_idx3] ON [dbo].[mAgent] ([wLineGrp]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [mAgent_idx7] ON [dbo].[mAgent] ([wStatus], [wType]) INCLUDE ([wAgentCode], [wAgentCode_Old], [wAgentCode_Src], [wAgentCodeIn], [wLineGrp], [wRelateAgentCodeIn]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_mAgent_11] ON [dbo].[mAgent] ([wStatus], [wType], [wAuthIdentity]) INCLUDE ([wCName], [wNickName], [wUpLvlAgentCodeIn]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [Pk_AgentType2] ON [dbo].[mAgent] ([wType]) INCLUDE ([wAgentCode], [wAgentCodeIn], [wCName], [wCreateDate], [wEName], [wLang1], [wLang2], [wTel]) ON [PRIMARY]
 GO
@@ -289,4 +290,18 @@ GO
 EXEC sp_addextendedproperty N'MS_Description', N'常住地區', 'SCHEMA', N'dbo', 'TABLE', N'mAgent', 'COLUMN', N'wCounty'
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'A-Active, T-Terminate, I-InActive', 'SCHEMA', N'dbo', 'TABLE', N'mAgent', 'COLUMN', N'wStatus'
+GO
+SET ANSI_NULLS ON
+GO
+SET ANSI_PADDING ON
+GO
+SET ANSI_WARNINGS ON
+GO
+SET ARITHABORT ON
+GO
+SET CONCAT_NULL_YIELDS_NULL ON
+GO
+SET NUMERIC_ROUNDABORT OFF
+GO
+SET QUOTED_IDENTIFIER ON
 GO

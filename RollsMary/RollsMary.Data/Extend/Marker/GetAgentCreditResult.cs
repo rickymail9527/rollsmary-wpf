@@ -98,5 +98,14 @@ namespace RollsMary.Data.DataContext.MarkerContext {
             get { return (wCreditAmt + wCreditCapitalAmt + wCapitalAmt + wForeignCapitalAmt + wMasterCasinoCreditAmt + wMthInterestAmt); }
             set { _wTotalAmt = value; }
         }
+
+        private long _wCreditAppRid = 0;
+
+        [DataMember]
+        public long wCreditAppRid
+        {
+            get { return _wCreditAppRid; }
+            set { _wCreditAppRid = value; }
+        }
     }
 }

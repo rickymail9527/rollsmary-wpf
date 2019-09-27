@@ -19,8 +19,18 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+			DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchAgentCommDrinkDtl VARCHAR(1);
+
+		SET @sTable = 'eAgentCommDrinkDtl';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchAgentCommDrinkDtl OUTPUT;	--varchar(1)
 
     ;WITH cteALLAgentCommDrinkDtl AS
     (
@@ -72,7 +82,7 @@ BEGIN
 		  vacdd.wIsBonus,
 		  vacdd.wIsLocalCapital
 	   FROM arch.vwAgentCommDrinkDtl AS vacdd
-	   WHERE @sUseArch = 'Y'
+	   WHERE @sUseArchAgentCommDrinkDtl = 'Y'
 	   		AND vacdd.wAgentCodeIn = @pAgentCodeIn
 		    AND vacdd.wYearMth = @pYearMth
 		    AND vacdd.wCurr = @pCurrCode
@@ -109,7 +119,8 @@ BEGIN
 	   (CASE WHEN (eacdd.wDrinkGrp = 1) THEN N'永利' ELSE N'共通' END) AS wDrinkGrpStr,
 	   eacdd.wIsBonus,
 	   (CASE WHEN (eacdd.wIsLocalCapital = 'Y') THEN N'是' ELSE N'否' END) AS wIsLocalCapitalStr,
-	   cg.wCName AS wCageCName
+	   cg.wCName AS wCageCName,
+	   CASE WHEN (eacdd.wRollingOrg = 0 AND eacdd.wCommOrg > 0) THEN N'POKER' ELSE N'百家樂' END AS wGameType
     FROM cteALLAgentCommDrinkDtl eacdd
     LEFT JOIN dbo.mCompany mc ON mc.wCompNo = eacdd.wCompNo
     LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = eacdd.wAgentCodeIn

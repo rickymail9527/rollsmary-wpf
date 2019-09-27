@@ -27,7 +27,7 @@ BEGIN
 	FROM eIOUTran i
 	INNER JOIN mCompany c ON i.wCompNo = c.wCompNo
 	WHERE i.wEliteCodeIn = @pEliteCodeIn
-		AND wTranType IN ('SO', 'IO', 'CIO')
+		AND wTranType IN ('SO', 'IO', 'CIO','PO')
 		AND (
 			i.wStatus = 'O'
 			OR convert(DATE, i.wLastSettleDate) > @sCutOffDate
@@ -36,6 +36,7 @@ BEGIN
 	GROUP BY i.wCompNo
 		,c.wCName
 END
+
 
 
 

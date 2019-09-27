@@ -12,18 +12,32 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(ISNULL(NULLIF(@pYearMonth, ''), '190001') , '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(ISNULL(NULLIF(@pYearMonth, ''), '190001') , '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSMS VARCHAR(1),
+			@sUseArcheChipTran VARCHAR(1);		
 
+	SET @sTable = 'eSMS';
+	SET @sDateTime = CONCAT(ISNULL(NULLIF(@pYearMonth, ''), '190001') , '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSMS OUTPUT;
+
+	SET @sTable = 'eChipTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheChipTran OUTPUT;
 	;With cteAllSMS AS
 	(
 		Select RowID, wReferRid, wType, wSendType from dbo.eSMS WITH (nolock)
 		UNION ALL
-		Select RowID, wReferRid, wType, wSendType from arch.vwSMS WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wReferRid, wType, wSendType from arch.vwSMS WITH (nolock) WHERE @sUseArcheSMS = 'Y'
 	), cteAllChipTran AS (
 		SELECT ect.RowID, ect.wGuid, ect.wAgentCodeIn, ect.wTranType FROM dbo.eChipTran AS ect WITH (nolock)
 		UNION ALL
-		SELECT vct.RowID, vct.wGuid, vct.wAgentCodeIn, vct.wTranType FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT vct.RowID, vct.wGuid, vct.wAgentCodeIn, vct.wTranType FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
 	), cteAllMonthlyInterest AS (
 	   SELECT emi.wAgentCodeIn, emi.wGuid, emi.wYearMth, emi.wStatus FROM dbo.eMonthlyInterest AS emi WITH (nolock)
 	   UNION ALL

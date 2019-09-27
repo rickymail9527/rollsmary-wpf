@@ -36,6 +36,29 @@ BEGIN
 
     SELECT @sPreviousYearMth = CONVERT(NVARCHAR(6), DATEADD(MONTH, -1, CONVERT(DATETIME, @sYearMth + '01')), 112);
 
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheMthEndFxRate VARCHAR(1),
+			@sUseArcheSettleTran_TryRun VARCHAR(1),
+			@sUseArcheSettleTran VARCHAR(1);
+
+	SET @sTable = 'eMthEndFxRate';
+	SET @sDateTime = CONCAT(@sYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheMthEndFxRate OUTPUT;
+
+	SET @sTable = 'eSettleTran_TryRun';
+	SET @sDateTime = CONCAT(@sPreviousYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
+
+	SET @sTable = 'eSettleTran';
+	SET @sDateTime = CONCAT(@sYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT;
     ------------------------
     --DECLARE @sCurrCodeDedault TABLE (wCurrCode VARCHAR(3))
 
@@ -55,8 +78,8 @@ BEGIN
 	   wFxRateDivideDaily NUMERIC(12, 6)
     );
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
 
     ;WITH cteAllMthEndFxRate AS (
 	   SELECT emefr.wCurrCode, emefr.wToCurrCode, emefr.wFxRate, emefr.wFxRateDivide, emefr.wFxRateDaily, emefr.wFxRateDivideDaily, emefr.wYearMth, emefr.wLineGrp 
@@ -65,7 +88,7 @@ BEGIN
 	   UNION ALL
 
 	   SELECT vmefr.wCurrCode, vmefr.wToCurrCode, vmefr.wFxRate, vmefr.wFxRateDivide, vmefr.wFxRateDaily, vmefr.wFxRateDivideDaily, vmefr.wYearMth, vmefr.wLineGrp 
-	   FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArch = 'Y'
+	   FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArcheMthEndFxRate = 'Y'
     )
     INSERT INTO #sMthEndFxRate (	wCurrCode,
 							wToCurrCode,
@@ -88,7 +111,7 @@ BEGIN
     WITH cteAllMthEndFxRate AS (
 	   SELECT emefr.wCurrCode, emefr.wYearMth, emefr.wLineGrp FROM dbo.eMthEndFxRate AS emefr
 	   UNION ALL
-	   SELECT vmefr.wCurrCode, vmefr.wYearMth, vmefr.wLineGrp FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArch = 'Y'
+	   SELECT vmefr.wCurrCode, vmefr.wYearMth, vmefr.wLineGrp FROM arch.vwMthEndFxRate AS vmefr WHERE @sUseArcheMthEndFxRate = 'Y'
     )
     INSERT INTO #sMthEndFxRate (	wCurrCode,
 							wToCurrCode,
@@ -119,19 +142,19 @@ BEGIN
     BEGIN
 	   --ROLLING-----
 
-		SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPreviousYearMth, '01'))
+		--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sPreviousYearMth, '01'))
 
 	   ;WITH cteAllSettleTranDtl_TryRun AS (
 			SELECT RowID, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wAgentCodeIn, wSettleTranNo, wCurrCode, wTranType 
 			FROM dbo.eSettleTranDtl_TryRun AS estd WITH (nolock)
 			UNION ALL
 			SELECT RowID, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wAgentCodeIn, wSettleTranNo, wCurrCode, wTranType  
-			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 		),
 	   cteAllSettleTran_TryRun AS (
 		  SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wSettleLineGrp FROM dbo.eSettleTran_TryRun AS esttr
 		  UNION ALL
-		  SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wSettleLineGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wSettleLineGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	   )
 	   SELECT
 		  @sPrevRollingAmt
@@ -164,19 +187,23 @@ BEGIN
 	   GROUP BY est.wAgentCodeIn
 
 	   --Ranking----
-		SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
-
+		--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+		SET @sTable = 'eSettleTran_TryRun';
+		SET @sDateTime = CONCAT(@sYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
 	   ;
 	   WITH cteAllSettleTranDtl_TryRun AS (
 			SELECT RowID, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wAgentCodeIn, wSettleTranNo, wCurrCode, wTranType 
 			FROM dbo.eSettleTranDtl_TryRun AS estd WITH (nolock)
 			UNION ALL
 			SELECT RowID, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wAgentCodeIn, wSettleTranNo, wCurrCode, wTranType 
-			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 		), cteAllSettleTran_TryRun AS (
 		  SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wSettleLineGrp FROM dbo.eSettleTran_TryRun AS esttr
 		  UNION ALL
-		  SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wSettleLineGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+		  SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wSettleLineGrp FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArcheSettleTran_TryRun = 'Y'
 	   ), cteRolling AS
 	   (
 		  SELECT
@@ -210,18 +237,18 @@ BEGIN
     BEGIN
 	   --ROLLING-----
 
-		SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+		--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
 
 	   ;WITH cteAllSettleTran AS (
 			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wStatus, wSettleLineGrp FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wStatus, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wStatus, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 	   ), cteAllSettleTranDtl AS (
 			SELECT RowID, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wAgentCodeIn, wSettleTranNo, wCurrCode, wTranType 
 			FROM dbo.eSettleTranDtl AS estd WITH (nolock)
 			UNION ALL
 			SELECT RowID, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wAgentCodeIn, wSettleTranNo, wCurrCode, wTranType 
-			FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArcheSettleTran = 'Y'
 		)
 	   SELECT
 		  @sPrevRollingAmt
@@ -258,13 +285,13 @@ BEGIN
 	   WITH cteAllSettleTran AS (
 			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wStatus, wSettleLineGrp FROM dbo.eSettleTran AS est
 			UNION ALL
-			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wStatus, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			SELECT wSettleTranNo, wAgentCodeIn, wYearMth, wStatus, wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 	   ), cteAllSettleTranDtl AS (
 			SELECT RowID, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wAgentCodeIn, wSettleTranNo, wCurrCode, wTranType 
 			FROM dbo.eSettleTranDtl AS estd WITH (nolock)
 			UNION ALL
 			SELECT RowID, wC_RollOrg, wS_RollOrg, wI_RollOrg, wCI_RollOrg, wAgentCodeIn, wSettleTranNo, wCurrCode, wTranType
-			FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArcheSettleTran = 'Y'
 		),
 	   cteRolling AS
 	   (

@@ -69,6 +69,12 @@ BEGIN
 		RETURN;
 	END
 	
+	     --OP#20113 好E投錢包SMS  -> 電投戶口錢包 寫入Queue
+	 DECLARE @sRtnWalletTran AS TABLE (
+		RowID  BIGINT
+	 );
+
+
 	DECLARE @sTmpInsertTable TABLE (
 		wCompNo int,
 		wCageCodeIn varchar(14),
@@ -131,7 +137,7 @@ BEGIN
 				-
 				CAST(FLOOR(SUM(ettco.wWinLoss - ettco.wWithdrawal_Win)) AS NUMERIC(18, 4))
 				) >= 1 THEN 1 ELSE 0 END AS wOverFlowPoint
-			INTO #sTeleBetOverFlowPointData
+			INTO #sTeleBetOverfloatPointData
 			FROM dbo.eTelebetTranCheckOut ettco
 			INNER JOIN dbo.eTelebetTran ett
 				ON ett.wSessionID = ettco.wSessionID
@@ -235,7 +241,7 @@ BEGIN
 				ON wl.wCompNo = cca.wCompNo
 					AND wl.wCageCodeIn = cca.wCageCodeIn
 					AND wl.wCounter = cca.wCounter
-			LEFT JOIN #sTeleBetOverFlowPointData stofpd
+			LEFT JOIN #sTeleBetOverfloatPointData stofpd
 				ON stofpd.wCompNo = wl.wCompNo
 					AND stofpd.wCageCodeIn = wl.wCageCodeIn
 			---------------------------------------------------------------------------------------
@@ -310,9 +316,9 @@ BEGIN
 
 								SELECT @sTranOutAmt = wBalAmt - wTranOutAmt FROM #stmpTeleBetTranData_Source WHERE wRunID = @sRunIndex_Source
 
-								UPDATE td SET wTranInAmt = CASE WHEN @sTranOutAmt > 0 THEN CASE WHEN @sTranOutAmt > (wBalAmt + wTranOutAmt) * -1 THEN (wBalAmt + wTranOutAmt) * -1 ELSE @sTranOutAmt END ELSE 0 END ,
-								@sTranInAmt =  CASE WHEN @sTranOutAmt > 0 THEN CASE WHEN @sTranOutAmt > (wBalAmt + wTranOutAmt) * -1 THEN (wBalAmt + wTranOutAmt) * -1 ELSE @sTranOutAmt END ELSE 0 END
-								FROM #stmpTeleBetTranData td WHERE wRunID = @sRunIndex AND (wBalAmt + wTranOutAmt) < 0
+								UPDATE td SET wTranInAmt = CASE WHEN @sTranOutAmt > 0 THEN CASE WHEN @sTranOutAmt > (wBalAmt + wTranInAmt) * -1 THEN (wBalAmt + wTranInAmt) * -1 ELSE @sTranOutAmt END ELSE 0 END ,
+								@sTranInAmt =  CASE WHEN @sTranOutAmt > 0 THEN CASE WHEN @sTranOutAmt > (wBalAmt + wTranInAmt) * -1 THEN (wBalAmt + wTranInAmt) * -1 ELSE @sTranOutAmt END ELSE 0 END
+								FROM #stmpTeleBetTranData td WHERE wRunID = @sRunIndex AND (wBalAmt + wTranInAmt) < 0
 
 								UPDATE td SET td.wTranOutAmt = td.wTranOutAmt + @sTranInAmt FROM #stmpTeleBetTranData_Source td WHERE td.wRunID = @sRunIndex_Source
 
@@ -350,7 +356,7 @@ BEGIN
 								FROM #sTeleBetTranData td INNER JOIN #stmpTeleBetTranData_Source tds ON td.wCompNo = tds.wCompNo AND td.wCageCodeIn = tds.wCageCodeIn AND td.wCounter = tds.wCounter
 								WHERE tds.wRunID = @sRunIndex_Source
 
-								UPDATE td SET td.wTranInAmt = tds.wTranInAmt
+								UPDATE td SET td.wTranInAmt += tds.wTranInAmt
 								FROM #sTeleBetTranData td INNER JOIN #stmpTeleBetTranData tds ON td.wCompNo = tds.wCompNo AND td.wCageCodeIn = tds.wCageCodeIn AND td.wCounter = tds.wCounter
 								WHERE tds.wRunID = @sRunIndex
 
@@ -452,19 +458,31 @@ BEGIN
 						FROM @sTmpInsertTable s
 						FOR XML RAW('Record'),
 							ROOT('DataSet')
-						)
+						);
+
+		 INSERT INTO @sRtnWalletTran ( RowID )	
 			EXEC [telb].[SetTelebetAgentWalletTran] 
 				@pXML = @sXMLStr, -- xml
 			    @pMainCompNo = 34, -- int
 			    @pTestMode = 0, -- int
 			    @pNonceToken = '', -- varchar(64)
-			    @pRtnTable = 'N', -- char(1)
+			    @pRtnTable = 'Y', -- char(1)
 			    @pErrCode = @pErrCode OUTPUT, -- int
 			    @pErrMsg = @pErrMsg OUTPUT -- nvarchar(200)
 
 			IF @pErrCode > 0 BEGIN
 				RAISERROR (@pErrMsg, 16, 1);
 			END
+
+			--2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+			--寫入eQueProcs wProcsType = 'TELEBET_WALLET_CUST_FUND_OUT_SMS'
+			SELECT  @sXMLStr = (
+				  SELECT RowID 
+					FROM @sRtnWalletTran
+				FOR XML RAW('Record'), ROOT('DataSet'));
+
+			EXEC [spa].[SetQueProcs] 'TELEBET_WALLET_CUST_FUND_OUT_SMS', @sXMLStr, 0, '';
+
 
 			----------------------------------------------------------------------------
 
@@ -553,9 +571,11 @@ BEGIN
 			@sRtnCodeLog OUTPUT,
 			@sErrMessageLog OUTPUT
 	END CATCH
-
-	IF OBJECT_ID('tempdb..#sTeleBetOverFlowPointData') IS NOT NULL
-	DROP TABLE #sTeleBetOverFlowPointData
+	
+	IF OBJECT_ID('tempdb..#sTeleBetCapitalData') IS NOT NULL
+	DROP TABLE #sTeleBetCapitalData
+	IF OBJECT_ID('tempdb..#sTeleBetOverfloatPointData') IS NOT NULL
+	DROP TABLE #sTeleBetOverfloatPointData
 	IF OBJECT_ID('tempdb..#sTeleBetHoldData') IS NOT NULL
 	DROP TABLE #sTeleBetHoldData
 	IF OBJECT_ID('tempdb..#sTeleBetRtnMarkerData') IS NOT NULL

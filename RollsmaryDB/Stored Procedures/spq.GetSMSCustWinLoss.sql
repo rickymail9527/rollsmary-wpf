@@ -96,7 +96,14 @@ BEGIN
 		wCity NVARCHAR(20),
 		wCounty NVARCHAR(20),
 		wStreet NVARCHAR(20),
-	  wCRMAgentIdentity varchar(20)
+		wCRMAgentIdentity varchar(20),
+		wOnSiteUsrId VARCHAR(15),
+		wOnSiteUsrCName NVARCHAR(30),
+		wOnSiteContactDatetime  DATETIME2(7),
+		wFollowUsrId VARCHAR(15),
+		wFollowUsrCName NVARCHAR(30),
+		wFollowContactDatetime  DATETIME2(7),
+		wFollowTeam NVARCHAR(30)
 	)
 	SELECT * FROM @sRtn sr 
 	return;
@@ -192,7 +199,14 @@ BEGIN
 		@sCity NVARCHAR(20),
 		@sCounty NVARCHAR(20),
 		@sStreet NVARCHAR(20),
-		@sAgentIdentity varchar(20)
+		@sAgentIdentity varchar(20),
+		@sOnSiteUsrId VARCHAR(15),
+		@sOnSiteUsrCName NVARCHAR(30),
+		@sOnSiteContactDatetime  DATETIME2(7),
+		@sFollowUsrId VARCHAR(15),
+		@sFollowUsrCName NVARCHAR(30),
+		@sFollowContactDatetime  DATETIME2(7),
+		@sFollowTeam NVARCHAR(30)
 	-- 各部門電話
 	--SELECT @sMarketingTel = wValue FROM mSysTable WHERE wItemCode='STAFF_CASHROLLSMS';
 	-- Temp Use    
@@ -287,7 +301,8 @@ BEGIN
 		wBPlayCompAgentPortionStr NVARCHAR(300),
 		wBPlayIsSecretPlay CHAR(1),
 		wRemark NVARCHAR(500),
-		wBPlayRatio numeric(18,4)
+		wBPlayRatio numeric(18,4),
+		wIsSameLineGrp VARCHAR(1)
 		)
 
 	CREATE TABLE #sBPlayShareTelList (
@@ -463,8 +478,18 @@ BEGIN
 	WHERE wCompNo = @sCompNo AND wCageCodeIn = @sCageCodeIn
 		AND (CONVERT(DATE, @sStartTime) BETWEEN wStartDateTime AND wEndDateTime)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchCustWinLossTran VARCHAR(1);
+
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = CONCAT(@sYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
 
 	-- 在場戶口人數
 	SELECT @sTtlAgentCount = COUNT(DISTINCT rt.wAgentCodeIn)
@@ -582,7 +607,7 @@ BEGIN
 	;WITH cteAllCustWinLossTran AS (
 		SELECT RowID, wRollTranNo, wRelateCustWLTranRID FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 		UNION ALL
-		SELECT RowID, wRollTranNo, wRelateCustWLTranRID FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wRollTranNo, wRelateCustWLTranRID FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 	)
 	SELECT @sThisMonthCageCount = SUM(CASE WHEN art.wCompNo = @sCompNo AND art.wCageCodeIn = @sCageCodeIn THEN 1 ELSE 0 END),
 		@sThisMonthGrpCount = COUNT(1)
@@ -594,12 +619,16 @@ BEGIN
 	--AND 
 	--	ISNULL(wShowType,'') in ('','BX')
 
-	SELECT @sUseArch = dbo.fnGetUseArch(@sDate)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sDate)
+		SET @sDateTime = @sDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllCustWinLossTran AS (
 		SELECT RowID, wStatus, wCompNo, wCageCodeIn, wDate FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 		UNION ALL
-		SELECT RowID, wStatus, wCompNo, wCageCodeIn, wDate FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wStatus, wCompNo, wCageCodeIn, wDate FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 	)
 	SELECT @sDailyClientCount = SUM(CASE WHEN cwt.wStatus = 'O'
 					AND cwt.wCompNo = @sCompNo AND cwt.wCageCodeIn = @sCageCodeIn THEN 1 ELSE 0 END),
@@ -809,6 +838,15 @@ BEGIN
 
 	SELECT @sAgentIdentity = ai.wAgentIdentity, @sAgentType = (CASE WHEN ai.wIsCapital = 'Y' THEN 'AGENT' ELSE @sAgentType END) FROM dbo.fnGetAgentIdentity(@sAgentCodeIn) AS ai;
 
+	SELECT @sOnSiteUsrCName = ISNULL(mu.wCName,''), @sOnSiteContactDatetime = emn.wOnSiteContactDt, @sOnSiteUsrId = ISNULL(mu.wUsrId,''),
+		@sFollowUsrCName = ISNULL(mu2.wCName,''), @sFollowContactDatetime = emn.wFollowDt, @sFollowUsrId = ISNULL(mu2.wUsrId,''), @sFollowTeam = ISNULL(mt.wName,'')
+	FROM dbo.eMDContactNotes emn
+	LEFT JOIN dbo.mUsr mu ON emn.wOnSiteContactBy = mu.RowID
+	LEFT JOIN dbo.mUsr mu2 ON emn.wFollowBy = mu2.RowID
+	LEFT JOIN dbo.eTeamMembers etm ON etm.wUsrRID = emn.wFollowBy AND etm.wStatus = 'A' AND etm.wYearMth = ''
+	LEFT JOIN dbo.mTeam mt ON mt.RowID = etm.wTeamRID
+	WHERE emn.wRollTranNo = @sRollTranNo
+
 	---- default value "GAMBLERS" if @sAgentType is empty
 	--SELECT @sAgentType = CASE WHEN @sAgentType = '' THEN 'GAMBLERS'
 	--						  ELSE @sAgentType
@@ -817,7 +855,7 @@ BEGIN
 	--WHERE mlu.wType = 'ACCT_AGENTTYPE'
 	--	  AND mlu.wCode = 'GAMBLERS';
 
-	WITH  cteAllCustWinLossTran AS (
+	;WITH  cteAllCustWinLossTran AS (
 		SELECT RowID, wRollTranNo, wRealStartTime, wRealEndTime, wStatus, wRollingAmt, wCompNo, wBatchNo, wOperateType, wUpdBy,
 		wCurrCode, wPlayType, wCapitalRemark, wLeaveRemark, wRelateCustWLTranRID, wPotentialSMS, wIsShareGame, wIsGambleTableUp, 
 		wGambleTableUpAmt, wAgentType, wLikeRemark, wCustRemark, wShowSMSRemark, wSMSRemark, wCageCodeIn, wCustomerRid, wDate,
@@ -916,7 +954,13 @@ BEGIN
 		wCity = ISNULL(@sCity, ''),
 		wCounty = ISNULL(@sCounty,''),
 		wStreet = ISNULL(@sStreet,''),
-		wCRMAgentIdentity = @sAgentIdentity
+		wCRMAgentIdentity = @sAgentIdentity,
+		wOnSiteContactDatetime = @sOnSiteContactDatetime,
+		wOnSiteUsrCName = @sOnSiteUsrCName,
+		wOnSiteUsrId = @sOnSiteUsrId,
+		wFollowContactDatetime = @sFollowContactDatetime,
+		wFollowUsrCName = @sFollowUsrCName,
+		wFollowUsrId = @sFollowUsrId
 	FROM cteAllCustWinLossTran cwt WITH (NOLOCK)
 	INNER JOIN cteOverShiftFilter fil
 		ON cwt.RowID = fil.RowID

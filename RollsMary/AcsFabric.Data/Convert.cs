@@ -30,7 +30,7 @@ namespace AcsFabric.Data.Helper {
                 foreach (var _rec in pList) {
                     XmlNode _recNode = _xdoc.CreateElement(pElementName);
                     foreach (var _fld in _tp) {
-                        if (_fld.GetValue(_rec, null) != null) {
+                        if ((_fld.GetValue(_rec, null) != null && GetTypeName(_fld.PropertyType) != "char") || (_fld.GetValue(_rec, null) != null && _fld.GetValue(_rec, null).ToString() != "\0" && GetTypeName(_fld.PropertyType) == "char")) {
                             XmlAttribute _attribute = _xdoc.CreateAttribute(_fld.Name);
                             if (_fld.GetValue(_rec, null) is DateTime)
                                 _attribute.Value = ((DateTime)_fld.GetValue(_rec, null)).ToString("yyyy-MM-dd HH:mm:ss.ffffff");

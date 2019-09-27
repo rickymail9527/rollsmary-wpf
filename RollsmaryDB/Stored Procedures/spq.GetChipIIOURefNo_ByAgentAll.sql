@@ -60,7 +60,7 @@ BEGIN
 		AND IOU.wIOUType = 'IOU'
 		AND IOU.wStatus = 'O'
 		AND IOU.wIsVoid = 'N'
-		AND IOU.wTranType in ('IO','SO','CIO')
+		AND IOU.wTranType in ('IO','SO','CIO','PO')
 		AND (@pLocationGrp = '' OR mc.wLocationGrp = @pLocationGrp)
 		--AND ISNULL(chip.wTtlCashChip,0) < iou.wAmount - IOU.wTotSetAmt 
 	ORDER BY IOU.wCurDateTime DESC
