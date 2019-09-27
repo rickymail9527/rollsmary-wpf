@@ -51,8 +51,18 @@ BEGIN
 
 	IF ISNULL(@pUpdBy, '') <> '' SELECT TOP 1 @dUpdBy = RowID FROM dbo.mUsr WHERE wUsrId = CONVERT(VARCHAR(15),@pUpdBy) OR wCName = @pUpdBy OR wName = @pUpdBy;
 
-    DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+    --DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheTranLog VARCHAR(1);
+
+	SET @sTable = 'eTranLog';
+	SET @sDateTime = @pFromDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTranLog OUTPUT;
+
 	---------------------
 	IF (@pDataCode In ('mAgent_A')) BEGIN
 		INSERT INTO @sAgentList ( wAgentCodeIn )	    
@@ -71,9 +81,13 @@ BEGIN
 	;WITH cteAllTranLog AS (
 		SELECT RowID, wUpdDt, wLogDesc, wAgentCodeIn, wUpdBy, wDataCode, wCompNo, wOperation, wAuthBy, wCageCodeIn, wCurDateTime 
 		FROM dbo.eTranLog AS etl WITH (nolock)
+		WHERE (etl.wCurDateTime >= @pFromDate OR @pFromDate IS NULL)
+			  AND (etl.wCurDateTime <= @pToDate OR @pToDate IS NULL)
 		UNION ALL
 		SELECT RowID, wUpdDt, wLogDesc, wAgentCodeIn, wUpdBy, wDataCode, wCompNo, wOperation, wAuthBy, wCageCodeIn, wCurDateTime 
-		FROM arch.vwTranLog AS vtl WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwTranLog AS vtl WITH (nolock) WHERE @sUseArcheTranLog = 'Y'
+			AND (vtl.wCurDateTime >= @pFromDate OR @pFromDate IS NULL)
+			AND (vtl.wCurDateTime <= @pToDate OR @pToDate IS NULL)
 	),	tResult AS (
 		SELECT e.RowID, e.wCompNo, e.wDataCode, e.wLogDesc, e.wOperation, e.wUpdBy, e.wUpdDt, 
 			CASE WHEN ISNULL(a.wLineGrp_CompCName,'') = '' THEN c.wCName ELSE a.wLineGrp_CompCName END AS wCompCName,
@@ -118,4 +132,5 @@ BEGIN
 		  OFFSET @pPageSize * (@pPageNum - 1) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
 END
+
 GO

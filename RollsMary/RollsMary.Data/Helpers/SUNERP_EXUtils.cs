@@ -15,6 +15,91 @@ namespace RollsMary.Data.Helpers {
 
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
 
+        public List<GetRptRemittanceTranModel> SUNERP_EX_GetRptRemittanceTran(GetRptRemittanceTranRt _request, ref int? pErrCode, ref string pErrMsg) {
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            pErrCode = 0;
+            pErrMsg = "";
+            List<GetRptRemittanceTranModel> _rtn = new List<GetRptRemittanceTranModel>();
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            var settings = new JsonSerializerSettings {
+                DateFormatString = "yyyy-MM-ddTH:mm:ss.fffZ",
+                DateTimeZoneHandling = DateTimeZoneHandling.Utc
+            };
+            Dictionary<string, string> _dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(_request, settings));
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode_Base("SUNERP_EX_SERVER_URL").Select(s => s.wValue).FirstOrDefault();
+                    //_syncURL += "/api/v3/remittance/GetRemittanceTranExchange";
+
+
+                    SUNERP_EX_ApiResponseObj _apiRtn = Utils.CallApi_JsonStr<SUNERP_EX_ApiResponseObj>(_syncURL, "/api/v3/remittance/GetRptRemittanceTran", JsonConvert.SerializeObject(_request));
+
+
+                    if (_apiRtn.baseRp.errCode == 0) {
+                        _rtn = JsonConvert.DeserializeObject<List<GetRptRemittanceTranModel>>(_apiRtn.result);
+                    } else {
+                        pErrCode = _apiRtn.baseRp.errCode;
+                        pErrMsg = _apiRtn.baseRp.errmsg;
+                    }
+                    
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                
+                using (StaticSysDataContext _db = new StaticSysDataContext()) {
+                    _db.WriteErrorLog(99, 99, "SUNERP_EX_GetRptRemittanceTran", _ex.Message.ToString() + _syncURL, ref __ApierrorCode, ref __ApierrMsg);
+                }
+
+                throw new Exception("Cannot connect to SUNERP_EX ");
+            }
+        }
+        public List<GetRptRemittanceTranCageModel> SUNERP_EX_GetRptRemittanceTranCage(GetRptRemittanceTranCageRt _request, ref int? pErrCode, ref string pErrMsg) {
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            pErrCode = 0;
+            pErrMsg = "";
+            List<GetRptRemittanceTranCageModel> _rtn = new List<GetRptRemittanceTranCageModel>();
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            var settings = new JsonSerializerSettings {
+                DateFormatString = "yyyy-MM-ddTH:mm:ss.fffZ",
+                DateTimeZoneHandling = DateTimeZoneHandling.Utc
+            };
+            Dictionary<string, string> _dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(_request, settings));
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode_Base("SUNERP_EX_SERVER_URL").Select(s => s.wValue).FirstOrDefault();
+                    //_syncURL += "/api/v3/remittance/GetRemittanceTranExchange";
+
+
+                    SUNERP_EX_ApiResponseObj _apiRtn = Utils.CallApi_JsonStr<SUNERP_EX_ApiResponseObj>(_syncURL, "/api/v3/remittance/GetRptRemittanceTranCage", JsonConvert.SerializeObject(_request));
+
+
+                    if (_apiRtn.baseRp.errCode == 0) {
+                        _rtn = JsonConvert.DeserializeObject<List<GetRptRemittanceTranCageModel>>(_apiRtn.result);
+                    } else {
+                        pErrCode = _apiRtn.baseRp.errCode;
+                        pErrMsg = _apiRtn.baseRp.errmsg;
+                    }
+
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+
+                using (StaticSysDataContext _db = new StaticSysDataContext()) {
+                    _db.WriteErrorLog(99, 99, "SUNERP_EX_GetRptRemittanceTranCage", _ex.Message.ToString() + _syncURL, ref __ApierrorCode, ref __ApierrMsg);
+                }
+
+                throw new Exception("Cannot connect to SUNERP_EX ");
+            }
+        }
+
         public List<GetRemittanceTranExchangeModel> SUNERP_EX_GetRemittanceTranExchange(GetRemittanceTranExchangeRt _request, ref int? pErrCode, ref string pErrMsg) {
             string _res = string.Empty;
             string _syncURL = string.Empty;

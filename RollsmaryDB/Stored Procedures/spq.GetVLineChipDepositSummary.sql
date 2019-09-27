@@ -19,56 +19,35 @@ BEGIN
 		SET @pPageNo = 1;
 	END
 
-
-	;WITH cteAllChipTran AS (
-		SELECT RowID, wAgentCodeIn, wCompNo, wCashChip, wTotSetAmt_Cash, wFxRate, wType, wTranType, wStatus 
-		FROM dbo.eChipTran AS ect WITH (nolock)
-		UNION ALL
-		SELECT RowID, wAgentCodeIn, wCompNo, wCashChip, wTotSetAmt_Cash, wFxRate, wType, wTranType, wStatus  
-		FROM arch.vwChipTran AS vct WITH (nolock) 
-	), cteChipIBal AS (
-		SELECT  
-			wAgentCodeIn, wCompNo, wCashChip = SUM((ct.wCashChip - ct.wTotSetAmt_Cash) * ct.wFxRate)
-		FROM 
-        	cteAllChipTran ct WITH (NOLOCK)
-		WHERE 
-        	wType = 'I' AND wTranType = 'CS' AND wStatus = 'O'
-        GROUP BY
-        	wAgentCodeIn, wCompNo
-	), tGroup AS(
+	;WITH tGroup AS (
 	 SELECT 
      	ROW_NUMBER() OVER(ORDER BY 
-						--a.wAgentCode, 
 						a.wAgentCode_Old, 
 						c.wCompNo) AS wRowNum, 
-        --a.wAgentCode, 
 		a.wAgentCode_Old as wAgentCode, 
         c.wCompNo,
-     	wChipBBalance = ISNULL(ab.wStoreCashChip  * ISNULL(cp.wFxRate, 1), 0),
-		wChipIBalance = ISNULL(ct.wCashChip, 0)
+		ab.wCurrCode,
+     	wChipBBalanceHKD = ISNULL(ab.wStoreCashChip  * ISNULL(cp.wFxRate, 1), 0),
+		wChipIBalanceHKD = ISNULL(ab.wStoreChip * ISNULL(cp.wFxRate, 1), 0),
+     	wChipBBalance = ISNULL(ab.wStoreCashChip, 0),
+		wChipIBalance = ISNULL(ab.wStoreChip, 0)
 		FROM 
-        	mAgent a
+        	dbo.mAgent a
 		FULL JOIN
-        	mCompany c ON 1=1
-        LEFT JOIN 
-        	cteChipIBal ct ON ct.wAgentCodeIn = a.wAgentCodeIn AND ct.wCompNo = c.wCompNo
+        	dbo.mCompany c ON 1=1
         LEFT JOIN
-        	mAgentBal ab WITH (NOLOCK) ON ab.wAgentCodeIn = a.wAgentCodeIn AND ab.wCompNo = c.wCompNo
-		LEFT JOIN (
-		SELECT *
-		FROM dbo.fnGetCurrList('', 'HKD', '', '', '')
-		) cp
-		ON ab.wCurrCode = cp.wCurr
-
+        	dbo.mAgentBal ab WITH (NOLOCK) ON ab.wAgentCodeIn = a.wAgentCodeIn AND ab.wCompNo = c.wCompNo
+		LEFT JOIN 
+			dbo.fnGetCurrList('', 'HKD', '', '', '') AS cp ON ab.wCurrCode = cp.wToCurr
         WHERE
         	a.wLineGrp = 'V'
         AND
-        	(ISNULL(ab.wStoreCashChip, 0) > 0 OR ISNULL(ct.wCashChip, 0) > 0)
+        	(ISNULL(ab.wStoreCashChip, 0) > 0 OR ISNULL(ab.wStoreChip, 0) > 0)
 	)
 	,tCount AS(
 		SELECT COUNT(*) AS wRecordCount FROM tGroup
 	)
-	SELECT wAgentCode, wCompNo, wChipBBalance, wChipIBalance, tCount.wRecordCount 
+	SELECT wAgentCode, wCompNo, wCurrCode, wChipBBalanceHKD, wChipIBalanceHKD, wChipBBalance, wChipIBalance, tCount.wRecordCount 
 		FROM tGroup, tCount
 		--WHERE wRowNum BETWEEN @dFirstRow AND (CASE WHEN @dLastRow = 0 THEN tCount.wRecordCount ELSE @dLastRow END)
 		ORDER BY wRowNum

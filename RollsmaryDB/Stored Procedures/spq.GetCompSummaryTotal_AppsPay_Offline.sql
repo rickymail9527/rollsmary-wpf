@@ -14,8 +14,8 @@ BEGIN
 	SET NOCOUNT ON;
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 
-	
-	----for edmx
+	--/*
+	--for edmx
 	--DECLARE @sRtnLst TABLE
 	--(
 	--	wCompNo int, 
@@ -23,7 +23,7 @@ BEGIN
 	--	wTotalAppsPay NUMERIC(19, 4)  NOT NULL
 	--);
 	--Select * from @sRtnLst;
-	--return
+	--*/
 
 	--Get Currency Rate------------------------------------------------------
 	CREATE TABLE #tmpCurrRate

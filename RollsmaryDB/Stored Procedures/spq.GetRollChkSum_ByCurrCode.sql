@@ -68,12 +68,23 @@ BEGIN
 
 	----------------------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+
+			DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYear, @pMonth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType, wChipCode from dbo.eRollTran WITH (nolock)
 	)
@@ -83,7 +94,7 @@ BEGIN
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wYear, wMonth, wCurrCode, wCompNo, wCageCodeIn, wRollDateTime, wRolling,
 		wDailyBal, wMthBal, wCageDailyBal, wCageMthBal, wUpdBy
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wYear, wMonth, wCurrCode, wCompNo, wCageCodeIn, wRollDateTime, wRolling,
 		wDailyBal, wMthBal, wCageDailyBal, wCageMthBal, wUpdBy
@@ -92,7 +103,7 @@ BEGIN
 	cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr (NOLOCK)
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr (NOLOCK) WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 	),
 	cteRollSum 
 	as (

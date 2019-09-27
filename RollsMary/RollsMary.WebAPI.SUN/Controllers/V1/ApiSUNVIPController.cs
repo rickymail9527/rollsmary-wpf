@@ -1,18 +1,23 @@
 ﻿using AcsFabric.Data.Helper;
 using RollsMary.Share;
+using RollsMary.Share.CRM.Utils;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using RollsMary.WebAPI.SUN.CRMReportService;
 using RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext;
 using RollsMary.WebAPI.SUN.Helper;
 using RollsMary.WebAPI.SUN.IMService;
 using RollsMary.WebAPI.SUN.Models;
 using RollsMary.WebAPI.SUN.Models.ApiSUNVIP;
+using RollsMary.WebAPI.SUN.Service.CRMReport;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Results;
@@ -2058,7 +2063,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         private async void SendMessage(string requestNo, string deptCd, string userId, string userCName, string message) {
             var xmpp = XMPPChatService.GetSingleton();
-            var nickname = deptCd + "_" + userId + "_" + userCName;
+            var nickname = deptCd + "_" + userId + "_" + userCName + "_sun";//加上_sun区别resource name，能够mary，sun同时在线
             var isSuccess = await xmpp.Login(userId, XMPPHelper.LoginKey);
             if (!isSuccess) {
                 await XMPPHelper.CreateUser(userId, XMPPHelper.LoginKey);
@@ -2112,6 +2117,129 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return Json(_rp);
         }
+
+        // 5.5 酒店房间报表
+        [HttpPost]
+        public JsonResult<GetDeptRoomSummaryReportRp> GetDeptRoomSummaryReport([FromBody]GetDeptRoomSummaryReportRt pRt) {
+            var _rp = new GetDeptRoomSummaryReportRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                var _params = string.Empty;
+                if (pRt != null) {
+                    _params += "pReport=SUNCRM_GETDEPTROOMSUMMARYRPT&";
+                    _params += $"{nameof(pRt.pADAccount)}={pRt.pADAccount}&";
+                    _params += $"{nameof(pRt.pRegion)}={pRt.pRegion}&";
+                    _params += $"{nameof(pRt.pLongRoom)}={pRt.pLongRoom}&";
+                    _params += $"{nameof(pRt.pHotelRID)}={pRt.pHotelRID}&";
+                    _params += $"{nameof(pRt.pStartDate)}={pRt.pStartDate}&";
+                    _params += $"{nameof(pRt.pEndDate)}={pRt.pEndDate}";
+                }
+
+                var _repository = new CRMReportRepository();
+                var _token = _repository.GetAccessToken(new GetAccessTokenRt { pParam = _params });
+                if (_token?.msg == "OK") {
+                    var _rpt = _repository.GetExcelReport(new GetExcelReportRt { wReportToken = _token.bToken });
+
+                    if (_rpt?.msg == "OK") {
+                        if (_rpt.pData?.Length > 0) {
+                            _rp.wResult = Convert.ToBase64String(_rpt.pData);
+                        }
+                    } else {
+                        if (_rpt != null) {
+                            _rp.wCode = _rpt.ErrCode ?? 999;
+                            _rp.wSuccess = false;
+                            _rp.wMessage = _rpt.msg;
+                        }
+                    }
+                } else {
+                    if (_token != null) {
+                        _rp.wCode = _token.ErrCode ?? 999;
+                        _rp.wSuccess = false;
+                        _rp.wMessage = _token.msg;
+                    }
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        // 5.6 OP#33064，特別日子對比SMS
+        [HttpPost]
+        public JsonResult<GetAgentRollingRoomCntSMSRp> GetAgentRollingRoomCntSMS([FromBody]GetAgentRollingRoomCntSMSRt pRt) {
+            var _rp = new GetAgentRollingRoomCntSMSRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                var _errCode = default(int?);
+                var _errMsg = default(string);
+                SUNCRM_GetAgentRollingRoomCntSMSResult[] _lst = null;
+
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    _lst = _dc.SUNCRM_GetAgentRollingRoomCntSMS(pRt == null ? null : XElement.Parse(Xml.Serializer(pRt)), ref _errCode, ref _errMsg).ToArray();
+                }
+
+                if (!string.IsNullOrWhiteSpace(_errMsg)) {
+                    _rp.wCode = _errCode ?? 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _errMsg;
+                } else {
+                    if (_lst?.Length > 0 && !string.IsNullOrWhiteSpace(_lst[0].wValue)) {
+                        var _sb = new StringBuilder(_lst[0].wValue);
+                        var _solarDates = Regex.Matches(_lst[0].wValue, @"\d{4}-\d{2}-\d{2}");
+                        foreach (var date in _solarDates) {
+                            _sb.Replace(date.ToString(), ChineseCalendar.GetLunarDay(DateTime.Parse(date.ToString())));
+                        }
+
+                        _rp.wResult = _sb.ToString();
+                    }
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        // 5.7 ChatBox Image
+        [HttpPost]
+        public JsonResult<GetDeptRoomRequestChatImageRp> GetDeptRoomRequestChatImage([FromBody]GetDeptRoomRequestChatImageRt pRt) {
+            var _rp = new GetDeptRoomRequestChatImageRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                GetDeptRoomRequestChatImageResult[] _lst = null;
+
+                using (var _dc = new SUNVIPDataContext(__cs_IM_API)) {
+                    _lst = _dc.GetDeptRoomRequestChatImage(pRt?.pFileStreamID).ToArray();
+                }
+
+                if (_lst?.Length > 0)
+                    _rp.wResult = Convert.ToBase64String(_lst[0].wFileData.ToArray());
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
         #endregion
 
         #region 訂務需求

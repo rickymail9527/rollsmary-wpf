@@ -7,7 +7,8 @@ GO
 
 
 
-create VIEW [mdRpt].[vwAgentCreditBal_MD] AS 
+
+CREATE VIEW [mdRpt].[vwAgentCreditBal_MD] AS 
 
 WITH cteCurrFx AS
 (
@@ -29,7 +30,19 @@ WITH cteCurrFx AS
 		AND curr.wToCurrCode = 'HKD'
 		WHERE eip.wStatus = 'O' AND eip.wDisable_Permanent != 1 AND eip.wDisable_Current != 1 AND ISNULL(eip.wActionType,'') = ''
 		GROUP BY eip.wAgentCodeIn
-) 
+),
+cteIOUMaxDayPass AS (
+		SELECT MAX(   CASE
+						  WHEN miou.wMType IN ( 'Y', 'F' ) THEN
+							  DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), dbo.fnUTC8Now()) - ISNULL(miou.wCreditDay, 0) + 1
+						  ELSE DATEDIFF(DAY, miou.wCurDateTime, dbo.fnUTC8Now()) - ISNULL(miou.wCreditDay, 0) + 1
+					  END
+				  ) AS wMaxDayPassed,
+			   miou.wAgentCodeIn
+		FROM dbo.mAgentIOU AS miou
+		WHERE miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
+		GROUP BY miou.wAgentCodeIn
+)
 SELECT
 mac.wAgentCodeIn, 
 chipB.wBAmount, -- 存卡
@@ -38,25 +51,33 @@ mac.wCapitalAmt, --  股本
 mac.wMthInterestAmt, -- 月息
 mac.wFreezeAmt, -- 凍結
 p.wIOUPenalty, -- 罰息
-(mac.wTTLOutstanding_CAP + mac.wTTLOutstanding_MTH + mac.wTTLOutstanding_MASTER + mac.wTTLOutstanding_CREDIT 
-+ mac.wTTLOutstanding_IOU + mac.wTTLOutstanding_CIO + mac.wOutstanding_CH 
-+ mac.wTTLOutstanding_F + mac.wTTLOutstanding_Y) AS wTTLOutstanding_Sum, --總已簽額
-(mac.wTTLOutstanding_CAP + mac.wTTLOutstanding_MTH + mac.wTTLOutstanding_MASTER + mac.wTTLOutstanding_CREDIT 
-+ mac.wTTLOutstanding_IOU + mac.wTTLOutstanding_CIO + mac.wOutstanding_CH ) AS wTTLOutstanding_M, --已簽M
-mac.wTTLOutstanding_F, -- 已簽海外
-mac.wTTLOutstanding_Y, -- 已簽營運
-(mac.wTTLOutstanding_CAP_N + mac.wTTLOutstanding_MTH_N + mac.wTTLOutstanding_MASTER_N + mac.wTTLOutstanding_CREDIT_N 
-+ mac.wTTLOutstanding_IOU_N + mac.wTTLOutstanding_CIO_N + mac.wOutstanding_CH_N 
-+ mac.wTTLOutstanding_F_N + mac.wTTLOutstanding_Y_N) AS wTTLOutstanding_Sum_N, --總已簽額 - 未過期
-(mac.wTTLOutstanding_CAP_N + mac.wTTLOutstanding_MTH_N + mac.wTTLOutstanding_MASTER_N + mac.wTTLOutstanding_CREDIT_N 
-+ mac.wTTLOutstanding_IOU_N + mac.wTTLOutstanding_CIO_N + mac.wOutstanding_CH_N) AS wTTLOutstanding_M_N, --已簽M - 未過期
-mac.wTTLOutstanding_F_N, -- 已簽海外 – 未過期
-mac.wTTLOutstanding_Y_N, -- 已簽營運 – 未過期
+ISNULL(imdp.wMaxDayPassed, 0) AS wMaxDayPassed, -- 批額戶口最長過期天數
+(mac.wOutstanding_CAP + mac.wOutstanding_MTH + mac.wOutstanding_MASTER + mac.wOutstanding_CREDIT 
++ mac.wOutstanding_IOU + mac.wOutstanding_CIO + mac.wOutstanding_CH 
++ mac.wOutstanding_F + mac.wOutstanding_Y) AS wOutstanding_Sum, --總已簽額
+(mac.wOutstanding_CAP + mac.wOutstanding_MTH + mac.wOutstanding_MASTER + mac.wOutstanding_CREDIT 
++ mac.wOutstanding_IOU + mac.wOutstanding_CIO + mac.wOutstanding_CH ) AS wOutstanding_M, --已簽M
+mac.wOutstanding_F, -- 已簽海外
+mac.wOutstanding_Y, -- 已簽營運
+(mac.wOutstanding_CAP_N + mac.wOutstanding_MTH_N + mac.wOutstanding_MASTER_N + mac.wOutstanding_CREDIT_N 
++ mac.wOutstanding_IOU_N + mac.wOutstanding_CIO_N + mac.wOutstanding_CH_N 
++ mac.wOutstanding_F_N + mac.wOutstanding_Y_N) AS wOutstanding_Sum_N, --總已簽額 - 未過期
+(mac.wOutstanding_CAP_N + mac.wOutstanding_MTH_N + mac.wOutstanding_MASTER_N + mac.wOutstanding_CREDIT_N 
++ mac.wOutstanding_IOU_N + mac.wOutstanding_CIO_N + mac.wOutstanding_CH_N) AS wOutstanding_M_N, --已簽M - 未過期
+mac.wOutstanding_F_N, -- 已簽海外 – 未過期
+mac.wOutstanding_Y_N, -- 已簽營運 – 未過期
 mac.wUpdDt
 FROM mAgentCredit mac
 LEFT JOIN cteChipB chipB ON chipB.wAgentCodeIn = mac.wAgentCodeIn
 LEFT JOIN cte_AgentIOUPenalty p ON p.wAgentCodeIn = mac.wAgentCodeIn
-WHERE mac.wType = 'LIVE'
+LEFT JOIN cteIOUMaxDayPass imdp ON imdp.wAgentCodeIn = mac.wAgentCodeIn AND imdp.wMaxDayPassed > 0
+INNER JOIN dbo.mAgent ma
+	ON ma.wAgentCodeIn = mac.wAgentCodeIn
+WHERE mac.wType = 'LIVE' AND ma.wLineGrp <> 'V'
+
+
+
+
 
 
 

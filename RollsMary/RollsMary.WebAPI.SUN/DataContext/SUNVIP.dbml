@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext" Class="SUNVIPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="WebSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SUNVIP_GetTipsOptionLst" Method="SUNVIP_GetTipsOptionLst">
     <ElementType Name="SUNVIP_GetTipsOptionLstResult">
       <Column Name="wType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
@@ -657,6 +657,22 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SUNVIP_ActionReqBookingResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentRollingRoomCntSMS" Method="SUNCRM_GetAgentRollingRoomCntSMS">
+    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNCRM_GetAgentRollingRoomCntSMSResult">
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDeptRoomRequestChatImage" Method="GetDeptRoomRequestChatImage">
+    <Parameter Name="pFileStreamID" Type="System.String" DbType="VarChar(4000)" />
+    <ElementType Name="GetDeptRoomRequestChatImageResult">
+      <Column Name="wID" Type="System.String" DbType="VarChar(32) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -286,9 +286,9 @@ BEGIN
 					IF (@sRtnAmt > 0) 
 					BEGIN
 						WITH cteAllIOUPenaltyDtl AS (
-							 SELECT RowID FROM dbo.eIOUPenaltyDtl AS eipd WITH (NOLOCK)
+							 SELECT RowID, eipd.wDate FROM dbo.eIOUPenaltyDtl AS eipd WITH (NOLOCK)
 							 UNION ALL
-							 SELECT RowID FROM arch.vwIOUPenaltyDtl AS vipd WITH (NOLOCK)
+							 SELECT RowID, vipd.wDate FROM arch.vwIOUPenaltyDtl AS vipd WITH (NOLOCK)
 						)
 						INSERT INTO #tmp_IOUP_AgentDtl
 						SELECT ROW_NUMBER() OVER (ORDER BY Dtl.wDate desc) AS TmpID
@@ -316,9 +316,9 @@ BEGIN
 					ELSE
 					BEGIN
 						WITH cteAllIOUPenaltyDtl AS (
-							 SELECT RowID FROM dbo.eIOUPenaltyDtl AS eipd WITH (NOLOCK)
+							 SELECT RowID, eipd.wDate FROM dbo.eIOUPenaltyDtl AS eipd WITH (NOLOCK)
 							 UNION ALL
-							 SELECT RowID FROM arch.vwIOUPenaltyDtl AS vipd WITH (NOLOCK)
+							 SELECT RowID, vipd.wDate FROM arch.vwIOUPenaltyDtl AS vipd WITH (NOLOCK)
 						)
 						INSERT INTO #tmp_IOUP_AgentDtl
 						SELECT ROW_NUMBER() OVER (ORDER BY Dtl.wDate desc) AS TmpID

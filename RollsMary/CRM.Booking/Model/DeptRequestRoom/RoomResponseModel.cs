@@ -293,6 +293,7 @@ namespace CRM.Booking.Model {
 
                     switch (value) {
                         case "RA":
+                        case "CB":
                         case "CS_RA":
                         case "CS_RU":
                         case "CS_RC":
@@ -308,6 +309,9 @@ namespace CRM.Booking.Model {
                             break;
                         case "CS_RJ": // 部門狀態 --> “CS拒絕”，需求狀態 --> “已拒絕”
                             this.ResponseStatus = "RJ";
+                            break;
+                        default:
+                            this.ResponseStatus = this.OldResponseStatus;
                             break;
                     }
 

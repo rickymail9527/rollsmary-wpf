@@ -179,7 +179,9 @@ BEGIN
 			Select c.wCompNo, c.RowID, c.wCompNo, c.wCName, c.wEName, c.wShortName, c.wSortSeq, c.wCurrCode, 
 					c.wLocation, c.wLocationGrp,  (CASE WHEN c.wLocationGrp != 'mac01' THEN 'Y' ELSE 'N' END) as wIsOverseaLocation,
 					c.wStatus, c.wTerminateDate, c.wUpdBy, c.wUpdDt, @sShowLocalOnly_Cfg, @sShowLocalOnly_Data,
-					'', '', '', '', '', null, '', null, c.wCName, c.wEName, c.wNotForRolling, c.wUserGrp,c.wCurrCodeAvailable
+					isnull(cg.wCageCode,''), isnull(cg.wCageCodeIn,''), isnull(cg.wCName,''), isnull(cg.wEName,''), isnull(cg.wStatus,''), 
+					cg.wTerminateDate, isnull(cg.wUpdby,0), cg.wUpdDt,  
+					c.wCName, c.wEName, c.wNotForRolling, c.wUserGrp,c.wCurrCodeAvailable
 					,
 					(SELECT wCurrCodeAvailable + ',' From
 								(Select Bl2.wCurrCodeAvailable as wCurrCodeAvailable
@@ -190,6 +192,12 @@ BEGIN
 								ORDER BY comp.wCurrCodeAvailable
 								FOR XML PATH(''))
 				From mCompany c
+				INNER JOIN (
+					SELECT cg.wCompNo,MIN(cg.wCageCodeIn) AS wCageCodeIn --2018-6-1因為Rollex的UcCompany一個公司多個賬房的時候沒Get到wCageCodeIn，所以參考RollsMary Get第一個wCageCodeIn
+					FROM dbo.mCage cg
+					GROUP BY cg.wCompNo 
+				) AS mcg ON c.wCompNo = mcg.wCompNo
+				INNER JOIN dbo.mCage cg ON cg.wCageCodeIn = mcg.wCageCodeIn
 				Where c.wCompNo In (Select wCompNo From #sCompShowList Where wCageCount >1) And @pShowCageCodeIn=''
 	END
 	--
@@ -230,7 +238,6 @@ BEGIN
 		DROP TABLE #sCompLst
 
 END
-
 
 
 

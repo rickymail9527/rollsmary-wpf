@@ -23,7 +23,7 @@ BEGIN
 		wBAmount NUMERIC(18, 4) DEFAULT 0,
 		wMacauAmount NUMERIC(18, 4) DEFAULT 0,
 		wPhilipAmount NUMERIC(18, 4) DEFAULT 0,
-		wManilaAmount NUMERIC(18, 4) DEFAULT 0,
+		--wManilaAmount NUMERIC(18, 4) DEFAULT 0,--OP#20646, 信貸監控修改全球結存地區,菲律賓區和馬尼拉區已經合並為菲律賓區
 		wKoreaAmount NUMERIC(18, 4) DEFAULT 0,
 		wAustAmount NUMERIC(18, 4) DEFAULT 0,
 		wVietAmount NUMERIC(18, 4) DEFAULT 0,
@@ -37,7 +37,7 @@ BEGIN
 		wBAmount NUMERIC(18, 4) DEFAULT 0,
 		wMacauAmount NUMERIC(18, 4) DEFAULT 0,
 		wPhilipAmount NUMERIC(18, 4) DEFAULT 0,
-		wManilaAmount NUMERIC(18, 4) DEFAULT 0,
+		--wManilaAmount NUMERIC(18, 4) DEFAULT 0,
 		wKoreaAmount NUMERIC(18, 4) DEFAULT 0,
 		wAustAmount NUMERIC(18, 4) DEFAULT 0,
 		wVietAmount NUMERIC(18, 4) DEFAULT 0,
@@ -62,8 +62,8 @@ BEGIN
             mab.wCurrCode AS wCurrCode,
             SUM(mab.wStoreCashChip) AS wBAmount,
 			SUM(CASE WHEN mc.wLocationGrp = 'mac01' THEN mab.wStoreCashChip ELSE 0 END) AS wMacauAmount,
-			SUM(CASE WHEN mc.wLocationGrp = 'philip01' THEN mab.wStoreCashChip ELSE 0 END) AS wPhilipAmount,
-			SUM(CASE WHEN mc.wLocationGrp = 'philip02' THEN mab.wStoreCashChip ELSE 0 END) AS wManilaAmount,
+			SUM(CASE WHEN mc.wLocationGrp IN ('philip01','philip02') THEN mab.wStoreCashChip ELSE 0 END) AS wPhilipAmount, --OP#20646, 信貸監控修改全球結存地區,菲律賓區和馬尼拉區已經合並為菲律賓區
+			--SUM(CASE WHEN mc.wLocationGrp = 'philip02' THEN mab.wStoreCashChip ELSE 0 END) AS wManilaAmount, --OP#20646, 信貸監控修改全球結存地區,菲律賓區和馬尼拉區已經合並為菲律賓區
 			SUM(CASE WHEN mc.wLocationGrp = 'kor01' THEN mab.wStoreCashChip ELSE 0 END) AS wKoreaAmount,
 			SUM(CASE WHEN mc.wLocationGrp = 'aust01' THEN mab.wStoreCashChip ELSE 0 END) AS wAustAmount,
 			SUM(CASE WHEN mc.wLocationGrp = 'viet01' THEN mab.wStoreCashChip ELSE 0 END) AS wVietAmount,
@@ -82,7 +82,7 @@ BEGIN
 				SUM(wBAmount * mcp.wFxRate) AS wBAmount,
 				SUM(wMacauAmount * mcp.wFxRate) AS wMacauAmount,
 				SUM(wPhilipAmount * mcp.wFxRate) AS wPhilipAmount,
-				SUM(wManilaAmount * mcp.wFxRate) AS wManilaAmount,
+				--SUM(wManilaAmount * mcp.wFxRate) AS wManilaAmount,
 				SUM(wKoreaAmount * mcp.wFxRate) AS wKoreaAmount,
 				SUM(wAustAmount * mcp.wFxRate) AS wAustAmount,
 				SUM(wVietAmount * mcp.wFxRate) As wVietAmount,
@@ -91,12 +91,12 @@ BEGIN
 		LEFT JOIN #sCurrRate mcp 
 			ON rl.wCurrCode = mcp.wCurrCode
 	)
-	INSERT INTO @sTmpRtnList (wCurrCode, wBAmount, wMacauAmount, wPhilipAmount, wManilaAmount, wKoreaAmount, wAustAmount, wVietAmount, wCambAmount)
+	INSERT INTO @sTmpRtnList (wCurrCode, wBAmount, wMacauAmount, wPhilipAmount, wKoreaAmount, wAustAmount, wVietAmount, wCambAmount)
 	SELECT cta.wCurrCode,
            cta.wBAmount,
            cta.wMacauAmount,
            cta.wPhilipAmount,
-           cta.wManilaAmount,
+           --cta.wManilaAmount,
            cta.wKoreaAmount,
            cta.wAustAmount,
 		   cta.wVietAmount,
@@ -109,7 +109,7 @@ BEGIN
            cba.wBAmount ,
            cba.wMacauAmount ,
            cba.wPhilipAmount ,
-           cba.wManilaAmount ,
+           --cba.wManilaAmount ,
            cba.wKoreaAmount ,
            cba.wAustAmount ,
 		   cba.wVietAmount ,
@@ -124,7 +124,7 @@ BEGIN
 		trl.wBAmount,
 		trl.wMacauAmount,
 		trl.wPhilipAmount,
-		trl.wManilaAmount,
+		--trl.wManilaAmount,
 		trl.wKoreaAmount,
 		trl.wAustAmount ,
 		trl.wVietAmount,

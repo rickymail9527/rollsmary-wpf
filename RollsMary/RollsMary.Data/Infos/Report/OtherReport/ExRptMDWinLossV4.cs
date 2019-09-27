@@ -113,14 +113,17 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             long _usrRid = Int64.TryParse(pUsrRid, out _tempid) ? Convert.ToInt64(pUsrRid) : 0;
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDWinLossFormV4.xlsx";
-            pYear = DateTime.Now.Year.ToString();
-            pMonth = DateTime.Now.Month.ToString();
+            DateTime currentDate = DateTime.Today;
+            DateTime yearMonth2 = currentDate.AddMonths(-1);
+            DateTime yearMonth3 = currentDate.AddMonths(-2);
+            pYear = currentDate.Year.ToString();
+            pMonth = currentDate.Month.ToString();
             if (pMonth.Length == 1) pMonth = "0" + pMonth;
 
             pYearMth = pYear + pMonth;
 
-            string pYearMonth2 = DateTime.Now.AddMonths(-1).Year + ((DateTime.Now.AddMonths(-1).Month.ToString().Length == 1) ? "0" + DateTime.Now.AddMonths(-1).Month.ToString() : DateTime.Now.AddMonths(-1).Month.ToString());
-            string pYearMonth3 = DateTime.Now.AddMonths(-2).Year + ((DateTime.Now.AddMonths(-2).Month.ToString().Length == 1) ? "0" + DateTime.Now.AddMonths(-2).Month.ToString() : DateTime.Now.AddMonths(-2).Month.ToString());
+            string pYearMonth2 = yearMonth2.Year + ((yearMonth2.Month.ToString().Length == 1) ? "0" + yearMonth2.Month.ToString() : yearMonth2.Month.ToString());
+            string pYearMonth3 = yearMonth3.Year + ((yearMonth3.Month.ToString().Length == 1) ? "0" + yearMonth3.Month.ToString() : yearMonth3.Month.ToString());
 
 
             try {
@@ -152,13 +155,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
                 var _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
                 //var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, pYear).ToList());
-                //var _Task_MDDtl2 = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, DateTime.Now.AddYears(-1).Year.ToString()).ToList());
+                //var _Task_MDDtl2 = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, currentDate.AddYears(-1).Year.ToString()).ToList());
                 //var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
                 var _Task_MDLabel = Task.Run(() => _info.GetRptMDV4Label(pAgentCodeIn).ToList());
                 var _Task_ContactCount = Task.Run(() => _info.GetAgentContactCount(pAgentCodeIn, "zh-tw").ToList());
                 var _Task_ContactDtl = Task.Run(() => _info.GetAgentContactDtl(pAgentCodeIn, 10, "zh-tw").ToList());
                 var _Task_MDGift = Task.Run(() => _info.GetRptMDGift(pAgentCodeIn).ToList());
-                var _Task_SuggestCompAmt = Task.Run(() => _info.GetSuggestCompAmount(pAgentCodeIn, pYear + DateTime.Now.Month.ToString(), ref _pCompAmount, ref _pThisMthCompAmount));
+                var _Task_SuggestCompAmt = Task.Run(() => _info.GetSuggestCompAmount(pAgentCodeIn, pYear + currentDate.Month.ToString(), ref _pCompAmount, ref _pThisMthCompAmount));
                 // var _Task_AgentMthBal = Task.Run(() => _info.GetMDWinLossAgentMthBal(pYear, pAgentCodeIn, "").ToList());
                 var _Task_MDAsset = Task.Run(() => _info.GetMDAssetByCurrCodeV2(pAgentCodeIn, pYear, pMonth, pShowSubLevel).ToList());
                 var _Task_MDLastCheckIn = Task.Run(() => _info.GetMDLastCheckInInfo(pAgentCodeIn).ToList());
@@ -1823,7 +1826,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow += 2;
 
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtBirthDay;
-            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 4, 6);
 
@@ -1836,8 +1839,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wAgentCreateDate;
-            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wCreateDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)
-                + "(" + (DateTime.Now - LstMDInfo[0].wCreateDate.Value).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.wDay + ")";
+            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wCreateDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)
+                + "(" + (DateTime.Today - LstMDInfo[0].wCreateDate.Value).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.wDay + ")";
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 4, 8);
 
@@ -2008,7 +2011,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 CurrRow += 3;
                 _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wBirthDate;
-                _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 4, 6);
 
@@ -2847,7 +2850,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
 
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = (LstMDInfo[0].wBackDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["B" + (CurrRow + 1)].Value = (LstMDInfo[0].wBackDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left);
             _ws.Cells["C" + (CurrRow + 1)].Value = LstMDInfo[0].wSolution;
             FormatFreeStyle(_ws, "C", CurrRow, Color.White, Color.White, _ValueTextColor,
@@ -5771,7 +5774,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             }
 
-            //_ws.Cells["B" + (CurrRow + 1)].Value = (LstMDInfo[0].wBackDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            //_ws.Cells["B" + (CurrRow + 1)].Value = (LstMDInfo[0].wBackDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             //FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left);
             //_ws.Cells["C" + (CurrRow + 1)].Value = LstMDInfo[0].wSolution;
             //FormatFreeStyle(_ws, "C", CurrRow, Color.White, Color.White, _ValueTextColor,
@@ -7066,7 +7069,7 @@ false, "", true, 6, 10);
             CurrRow += 2;
 
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtBirthDay;
-            _ws.Cells["J" + (CurrRow + 1)].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["J" + (CurrRow + 1)].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 17);
 
@@ -7079,8 +7082,8 @@ false, "", true, 6, 10);
 
 
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wAgentCreateDate;
-            _ws.Cells["J" + (CurrRow + 1)].Value = (LstMDInfo[0].wCreateDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)
-            + "(" + (DateTime.Now - LstMDInfo[0].wCreateDate.Value).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.wDay + ")";
+            _ws.Cells["J" + (CurrRow + 1)].Value = (LstMDInfo[0].wCreateDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)
+            + "(" + (DateTime.Today - LstMDInfo[0].wCreateDate.Value).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.wDay + ")";
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 24);
 
@@ -7312,7 +7315,7 @@ false, "", true, 6, 10);
 
                 CurrRow += 3;
                 _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wBirthDate;
-                _ws.Cells["J" + (CurrRow + 1)].Value = (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                _ws.Cells["J" + (CurrRow + 1)].Value = (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 17);
 
@@ -7717,7 +7720,7 @@ false, "", true, 6, 10);
 
                 int _year = 0;
                 int.TryParse(LstProfleAcctCompInfo[0].wEstablishment, out _year);
-                _year = DateTime.Now.Year - (_year <= 0 ? 0 : _year);
+                _year = DateTime.Today.Year - (_year <= 0 ? 0 : _year);
                 _ws.Cells["AP" + (CurrRow + 1)].Value = _year;
 
 
@@ -8542,7 +8545,7 @@ false, "", true, 6, 10);
                     //_ws.Cells["E" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wOtherComp) ? (SysInfo.mLookup.Where(q => q.wType == "MDCOMP" && q.wCode == _rc.wOtherComp).Select(s => s.wTitle).FirstOrDefault()) : "-");
                     _ws.Cells["L" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wOtherCompName) ? _rc.wOtherCompName : "-");
                     _ws.Cells["X" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wAgentCode) ? _rc.wAgentCode : "-");
-                    _ws.Cells["AH" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wRollingYearAmt);
+                    _ws.Cells["AH" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wRollingMonthAmt);
                     _ws.Cells["AV" + (CurrRow + 1)].Value = _rc.wCurrCode;
 
                     FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, Color.White, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 350, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);
@@ -8931,7 +8934,7 @@ false, "", true, 6, 10);
             CurrRow += 2;
 
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtBirthDay;
-            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 6);
 
@@ -8944,8 +8947,8 @@ false, "", true, 6, 10);
 
 
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wAgentCreateDate;
-            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wCreateDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)
-                + "(" + (DateTime.Now - LstMDInfo[0].wCreateDate.Value).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.wDay + ")";
+            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wCreateDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)
+                + "(" + (DateTime.Today - LstMDInfo[0].wCreateDate.Value).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.wDay + ")";
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 8);
 
@@ -9129,7 +9132,7 @@ false, "", true, 6, 10);
 
                 CurrRow += 3;
                 _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wBirthDate;
-                _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Today).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 6);
 
@@ -9439,7 +9442,7 @@ false, "", true, 6, 10);
 
                 int _year = 0;
                 int.TryParse(LstProfleAcctCompInfo[0].wEstablishment, out _year);
-                _year = DateTime.Now.Year - (_year <= 0 ? 0 : _year);
+                _year = DateTime.Today.Year - (_year <= 0 ? 0 : _year);
                 _ws.Cells["O" + (CurrRow + 1)].Value = _year;
 
 
@@ -10162,7 +10165,7 @@ false, "", true, 6, 10);
                     //_ws.Cells["E" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wOtherComp) ? (SysInfo.mLookup.Where(q => q.wType == "MDCOMP" && q.wCode == _rc.wOtherComp).Select(s => s.wTitle).FirstOrDefault()) : "-");
                     _ws.Cells["E" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wOtherCompName) ? _rc.wOtherCompName : "-");
                     _ws.Cells["H" + (CurrRow + 1)].Value = (!string.IsNullOrEmpty(_rc.wAgentCode) ? _rc.wAgentCode : "-");
-                    _ws.Cells["K" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wRollingYearAmt);
+                    _ws.Cells["K" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_rc.wRollingMonthAmt);
                     _ws.Cells["O" + (CurrRow + 1)].Value = _rc.wCurrCode;
 
                     FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, Color.White, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 350, MultipleBorders.None, GemBox.Spreadsheet.LineStyle.None);

@@ -6,6 +6,7 @@ using RollsMary.Agent.View;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -60,6 +61,8 @@ namespace RollsMary.Agent.ViewModel {
             get { return _agentRemarkResult; }
             set { Set(() => AgentRemarkResult, ref _agentRemarkResult, value); }
         }
+
+
 
         //Search Panel Binding
         private SearchPanelViewModel _spvm;
@@ -169,6 +172,97 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            //IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await _repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new Share.Helper.CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (Share.Helper.CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                //  IsBusy = false;
+            }
+        }
+        private async void OnExportExcel() {
+
+            GetAgentRemarkHisLstRt AgentRemarkHisLstRt = new GetAgentRemarkHisLstRt();
+            AgentRemarkHisLstRt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
+
+            AgentRemarkHisLstRt.pCrtDept = _spvm.UcList1VM.SelectedItem == null ? String.Empty : _spvm.UcList1VM.SelectedItem.Key;
+            AgentRemarkHisLstRt.pCompNo = _spvm.UcList2VM.SelectedItem == null ? 0 : Convert.ToInt32(_spvm.UcList2VM.SelectedItem.Key);
+            AgentRemarkHisLstRt.pLocation = _spvm.UcList3VM.SelectedItem == null ? String.Empty : _spvm.UcList3VM.SelectedItem.Key;
+            if (_spvm.UcList4VM.SelectedItem != null && _spvm.UcList4VM.SelectedItem.Key != "0") {
+                AgentRemarkHisLstRt.pForCompNo = Convert.ToInt32(_spvm.UcList4VM.SelectedItem.Key);
+            } else {
+                AgentRemarkHisLstRt.pForCompNo = null;
+            }
+            if (_spvm.UcList5VM.SelectedItem != null && _spvm.UcList5VM.SelectedItem.Key != "0") {
+                AgentRemarkHisLstRt.pImportance = Convert.ToInt32(_spvm.UcList5VM.SelectedItem.Key);
+            } else {
+                AgentRemarkHisLstRt.pImportance = null;
+            }
+
+            AgentRemarkHisLstRt.pExpireDatetime = _spvm.UcDateVM.wDate;
+            AgentRemarkHisLstRt.pLineGrp = LoginInfo.wLineGrp;
+            AgentRemarkHisLstRt.pForFunc = _spvm.UcList6VM.SelectedItem.Key;
+            AgentRemarkHisLstRt.pKeyWords = _spvm.wText3;
+
+            AgentRemarkHisLstRt.bPageNum = _UcPagerVM.PageNum;
+            AgentRemarkHisLstRt.bPageSize = _UcPagerVM.PageSize;
+            AgentRemarkHisLstRt.bSort = _UcPagerVM.SortParam;
+
+
+
+            AgentRemarkHisLstRt.pFUpdDt = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wFmDate : null; ;
+            AgentRemarkHisLstRt.pTUpdDt = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wToDate : null; ;
+            AgentRemarkHisLstRt.pUpdByCName = _spvm.wText2;
+
+            AgentRemarkHisLstRt.pStatus = "B";
+            if ((_spvm.wCheckBox1 ?? "N").Equals("Y") && (_spvm.wCheckBox2 ?? "N").Equals("N"))
+                AgentRemarkHisLstRt.pStatus = "A";
+            else if ((_spvm.wCheckBox1 ?? "N").Equals("N") && (_spvm.wCheckBox2 ?? "N").Equals("Y"))
+                AgentRemarkHisLstRt.pStatus = "T";
+
+            AgentRemarkHisLstRt.pAgentStatus = _spvm.UcList7VM.SelectedItem.Key;
+            String strExtend = string.Format("pReport={0}&pLineGrp={1}&pAgentCodeIn={2}&pLocation={3}&pForCompNo={4}&pCrtDept={5}&pCompNo={6}&pImportance={7}&pExpireDatetime={8}&pFUpdDt={9}" +
+                                             "&pTUpdDt={10}&pCrtByCName={11}&pUpdByCName={12}&pForFunc={13}&pStatus={14}&pAgentStatus={15}&pKeyWords={16}&pSort={17}"
+                                              , "AGENTREMARKHIS", AgentRemarkHisLstRt.pLineGrp, AgentRemarkHisLstRt.pAgentCodeIn, AgentRemarkHisLstRt.pLocation, AgentRemarkHisLstRt.pForCompNo,
+                                               AgentRemarkHisLstRt.pCrtDept, AgentRemarkHisLstRt.pCompNo, AgentRemarkHisLstRt.pImportance,
+                                               Utils.DateTimeToString(AgentRemarkHisLstRt.pExpireDatetime, ConstantString.STR_DATETIME),
+                                               Utils.DateTimeToString(AgentRemarkHisLstRt.pFUpdDt, ConstantString.STR_DATETIME),
+                                               Utils.DateTimeToString(AgentRemarkHisLstRt.pTUpdDt, ConstantString.STR_DATETIME),
+                                               AgentRemarkHisLstRt.pCrtByCName, AgentRemarkHisLstRt.pUpdByCName, AgentRemarkHisLstRt.pForFunc, AgentRemarkHisLstRt.pStatus,
+                                               AgentRemarkHisLstRt.pAgentStatus, AgentRemarkHisLstRt.pKeyWords, AgentRemarkHisLstRt.bSort);
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        public override void Run_ExportCommand() {
+
+            if (_spvm.UcDateVM.wYearMth != null) {
+                OnExportExcel();
+                base.Run_ExportCommand();
+
+
+            } else {
+                ShowMessage(DialogType.Warning, Lang.txtMDWinLossReportWarningMsg);
+            }
+
+        }
+
         #region Function
         private async void LoadData() {
             try {
@@ -212,7 +306,6 @@ namespace RollsMary.Agent.ViewModel {
                     _rt.pStatus = "T";
 
                 _rt.pAgentStatus = _spvm.UcList7VM.SelectedItem.Key;
-
                 GetAgentRemarkHisLstRp _rp = await _repository.GetAgentRemarkHisLst(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.mLst.Any()) {

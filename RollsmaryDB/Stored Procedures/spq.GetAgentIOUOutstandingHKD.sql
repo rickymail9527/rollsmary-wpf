@@ -2,14 +2,15 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetAgentIOUOutstandingHKD] 
-(
-@pAgentCodeIn	 as varchar(14)=''
-)
+CREATE PROCEDURE [spq].[GetAgentIOUOutstandingHKD]
+(@pAgentCodeIn AS VARCHAR(14) = '')
 WITH RECOMPILE
 AS
 BEGIN
-	SET NOCOUNT ON;
-	SELECT SUM(wOutstandingHKD) AS wTotOutstandingHKD FROM mAgentIOU WHERE wAgentCodeIn = @pAgentCodeIn
-END
+    SET NOCOUNT ON;
+    SELECT SUM(wOutstandingHKD) AS wTotOutstandingHKD
+    FROM dbo.mAgentIOU
+    WHERE wAgentCodeIn = @pAgentCodeIn
+          AND wRollSource NOT IN ( 'HOLD_STORE' );
+END;
 GO

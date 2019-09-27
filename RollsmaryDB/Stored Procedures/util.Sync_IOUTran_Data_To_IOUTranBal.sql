@@ -111,7 +111,7 @@ BEGIN
 		SELECT @sRecCount = COUNT(1) FROM #sIOUTranData
 		WHILE @sRuningIndex <= @sRecCount
 		BEGIN
-			SELECT @sAgentCodeIn = itd.wAgentCodeIn, @sCurAmountHKD = IIF(itd.wTranType IN ('CIO', 'IO', 'SO', 'CWO', 'TSO'),ISNULL(itd.wAmountHKD,0),IIF(itd.wTranType IN ('CIR', 'IR', 'SR', 'CWR', 'TSR'),ISNULL(itd.wAmountHKD,0) * (-1),0))
+			SELECT @sAgentCodeIn = itd.wAgentCodeIn, @sCurAmountHKD = IIF(itd.wTranType IN ('CIO', 'IO', 'SO', 'CWO', 'TSO','PO'),ISNULL(itd.wAmountHKD,0),IIF(itd.wTranType IN ('CIR', 'IR', 'SR', 'CWR', 'TSR','PR'),ISNULL(itd.wAmountHKD,0) * (-1),0))
 			FROM #sIOUTranData itd
 			WHERE itd.wIndex = @sRuningIndex
 

@@ -51,7 +51,7 @@ BEGIN
 		UPDATE eotdm
 		SET eotdm.wOnlineRID = @pCounterBalDtlRID
 		FROM dbo.eOfflineTranDtlMapping AS eotdm
-		WHERE eotdm.wTranDtlRID = @pOfflineDtlRID
+		WHERE eotdm.wHeadTranDtlRID = @pOfflineDtlRID
 		AND eotdm.wMappingStr = @sOfflineCounterBalDtlRIDStr;
 
 		-- End Update Mapping with Offline RID

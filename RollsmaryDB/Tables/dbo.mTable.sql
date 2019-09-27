@@ -17,3 +17,5 @@ CREATE TABLE [dbo].[mTable]
 GO
 ALTER TABLE [dbo].[mTable] ADD CONSTRAINT [PK_mTable] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_mTable_01] ON [dbo].[mTable] ([wTableCodeIn]) INCLUDE ([wGameRid], [wRoomCName], [wTableCName]) ON [OLTP_DFG]
+GO

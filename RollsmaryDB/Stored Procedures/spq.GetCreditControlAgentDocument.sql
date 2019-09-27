@@ -86,6 +86,17 @@ BEGIN
     	INSERT INTO @sAgentCodeIn(wAgentCodeIn) SELECT @pAgentCodeIn
 
     SET @sSql ='
+	DECLARE  @wLvlAgentCodeIn VARCHAR(14) = '''+ @pAgentCodeIn +''',
+	         @wSizeType  varchar(1) =   '''+ @pSizeType +''',
+			 @wRefTable varchar(20) =  ''mAgent'',
+			 @wStatus varchar(1) = ''D'',
+			 @offsetRow int = '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+' * ('+ CAST (ISNULL(@pPageNum,0) AS VARCHAR(100))+' - 1),
+			 @pageSize int =  '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+',
+			 @empty varchar(1) = '''',
+			 @wType1 varchar(20) = ''CC_DOC'',
+			 @wType2 varchar(20) = ''ASSET'',
+			 @wType3 varchar(20) = ''CONTRACT'',
+			 @wType4 varchar(20) = ''RECORD'';
 	IF '''+@pIncludeSubsidiary+''' = ''Y'' BEGIN
         ;WITH cteView 
 		AS
@@ -113,17 +124,17 @@ BEGIN
 				doc.wSizeType
 			FROM ' + @sDbName + '_Doc.dbo.eDocument doc
 			INNER JOIN
-				(SELECT wAgentCodeIn FROM mAgentLevel al WHERE al.wLvlAgentCodeIn = '''+@pAgentCodeIn+''' AND al.wExpireYearMth = '''' GROUP BY wAgentCodeIn) as fil ON doc.wRefRID = fil.wAgentCodeIn
+				(SELECT wAgentCodeIn FROM mAgentLevel al WHERE al.wLvlAgentCodeIn = @wLvlAgentCodeIn AND al.wExpireYearMth = '''' GROUP BY wAgentCodeIn) as fil ON doc.wRefRID = fil.wAgentCodeIn
 			LEFT JOIN
 				mUsr s ON doc.wUpdBy = s.RowID
 			LEFT JOIN
 				mAgent a ON doc.wRefRID = a.RowID
 			WHERE
-				doc.wRefTable = ''mAgent''
+				doc.wRefTable = @wRefTable
 			AND
-				doc.wType IN (''CC_DOC'',''ASSET'',''CONTRACT'',''RECORD'')
-			AND doc.wStatus != ''D''
-			AND (doc.wSizeType = ''' + @pSizeType + ''' OR ISNULL(doc.wGuid,'''') = '''')
+				doc.wType IN (@wType1,@wType2,@wType3,@wType4)
+			AND doc.wStatus != @wStatus
+			AND (doc.wSizeType = @wSizeType OR doc.wGuid is null OR doc.wGuid = @empty)
 		),tResult AS (
 		SELECT ROW_NUMBER() OVER (ORDER BY RowID ASC) AS wRowNum
 			,cteView.*
@@ -135,8 +146,8 @@ BEGIN
 		FROM tResult,tCount
 		ORDER BY
 			wUpdDt DESC
-		OFFSET '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+' * ('+ CAST (ISNULL(@pPageNum,0) AS VARCHAR(100))+' - 1) ROWS 
-		FETCH NEXT '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+' ROWS ONLY
+		OFFSET @offsetRow ROWS 
+		FETCH NEXT @pageSize ROWS ONLY
 	END
     ELSE BEGIN
 		;WITH cteView 
@@ -170,13 +181,13 @@ BEGIN
 			LEFT JOIN
     			mAgent a ON doc.wRefRID = a.RowID
 			WHERE
-				doc.wRefRID = '''+@pAgentCodeIn+'''
+				doc.wRefRID = @wLvlAgentCodeIn
 			AND
-    			doc.wRefTable = ''mAgent''
+    			doc.wRefTable = @wRefTable
 			AND
-    			doc.wType IN (''CC_DOC'',''ASSET'',''CONTRACT'',''RECORD'')
-			AND doc.wStatus != ''D''
-			AND (doc.wSizeType = ''' + @pSizeType + ''' OR ISNULL(doc.wGuid,'''') = '''')
+    			doc.wType IN (@wType1,@wType2,@wType3,@wType4)
+			AND doc.wStatus != @wStatus
+			AND (doc.wSizeType = @wSizeType OR doc.wGuid is null OR doc.wGuid =@empty )
 		),tResult AS (
 		SELECT ROW_NUMBER() OVER (ORDER BY RowID ASC) AS wRowNum
 			,cteView.*
@@ -188,8 +199,8 @@ BEGIN
 		FROM tResult,tCount
 		ORDER BY
     		wUpdDt DESC
-		OFFSET '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+' * ('+ CAST (ISNULL(@pPageNum,0) AS VARCHAR(100))+' - 1) ROWS 
-		FETCH NEXT '+CAST (ISNULL(@pPageSize,0) AS VARCHAR(100))+' ROWS ONLY
+		OFFSET @offsetRow ROWS 
+		FETCH NEXT @pageSize ROWS ONLY
 	END'
 
 			--AND

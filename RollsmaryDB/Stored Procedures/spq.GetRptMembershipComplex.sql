@@ -6,76 +6,79 @@ CREATE PROCEDURE [spq].[GetRptMembershipComplex] (
     /*	
 	  會籍部綜合報表
 	*/
-    -- exec spq.GetRptMembershipComplex '4000029818', '201704', ''
-    -- exec spq.GetRptMembershipComplex '', '201803', ''
+    -- exec spq.GetRptMembershipComplex '4000029818', '201704', '','N'
+    -- exec spq.GetRptMembershipComplex '', '201803', '','N'
 
     @pAgentCodeIn VARCHAR(14),
     @pYearMth	   VARCHAR(6),
-    @pLineGrp	   NVARCHAR(20) = ''
+    @pLineGrp	   NVARCHAR(20) = '',
+	@pIncludeInactiveAccount VARCHAR(1) = 'N'
 )
 AS
 BEGIN
     SET NOCOUNT ON;
-
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
-
+		
     --FOR dbml
     /*
-	declare  @sRtnLst as Table (
-		wAgentCodeIn				varchar(14),		
-		wAgentCode					nvarchar(40), 
-		wAgentCode_Old				nvarchar(40),
-		wAgentCode_Display			nvarchar(60),		
-		wCName						nvarchar(60),					
-		wEName						nvarchar(80),
-		wCreateDate					datetime2(7) not null,			
-		wIsShareGrpDesc				nvarchar(10),		
-		wAccountType				varchar(10), 
-		wAccountTypeDesc			nvarchar(100),	
-		wAgentType					varchar(15),
-		wAgentTypeDesc				nvarchar(100),
-		wMainCardNo					varchar(50),	
-		wMacau_BFNonShare_HKD		numeric(18,4) default (0),
-		wMacau_BFNonShare_CNY		numeric(18,4) default (0),
-		wMacau_BFShare_HKD			numeric(18,4) default (0),
-		wMacau_BFShare_CNY			numeric(18,4) default (0),
-		wMacau_BFShare_MTHINT_HKD	numeric(18,4) default (0),
-		wMacau_BFShare_MTHINT_CNY	numeric(18,4) default (0),
-		wPhilip_BFShare_HKD			numeric(18,4) default (0),
-		wPhilip_BFShare_CNY			numeric(18,4) default (0),
-		wPhilip_BFShare_PHP			numeric(18,4) default (0),
-		wPhilip_BFShare_NTD		  NUMERIC(18, 4) DEFAULT (0),
-		wPhilip_BFShare_TELEB_HKD	numeric(18,4) default (0),
-		wPhilip_BFShare_TELEB_CNY	numeric(18,4) default (0),
-		wPhilip_BFShare_TELEB_PHP	numeric(18,4) default (0),
-		wPhilip_BFShare_TELEB_NTD	  NUMERIC(18, 4) DEFAULT (0),
-		wAust_BFShare_CNY			numeric(18,4) default (0),
-		wAust_BFShare_AUD			numeric(18,4) default (0),
-		wViet_BFShare_HKD			numeric(18,4) default (0),
-		wViet_BFShare_CNY			numeric(18,4) default (0),
-		wCamb_BFShare_USD		NUMERIC(18, 4) DEFAULT (0),
-		wMacau_CurExpired_HKD		numeric(18,4) default (0),
-		wMacau_CurExpired_CNY		numeric(18,4) default (0),
+	DECLARE @sRtnLst Table (
+		wAgentCodeIn					varchar(14),		
+		wAgentCode						nvarchar(40), 
+		wAgentCode_Old					nvarchar(40),
+		wAgentCode_Display				nvarchar(60),		
+		wCName							nvarchar(60),					
+		wEName							nvarchar(80),
+		wCreateDate						datetime2(7) not null,			
+		wIsShareGrpDesc					nvarchar(10),		
+		wAccountType					varchar(10), 
+		wAccountTypeDesc				nvarchar(100),	
+		wAgentType						varchar(15),
+		wAgentTypeDesc					nvarchar(100),
+		wMainCardNo						varchar(50),	
+		wMacau_BFNonShare_HKD			numeric(18,4) default (0),
+		wMacau_BFNonShare_CNY			numeric(18,4) default (0),
+		wMacau_BFShare_HKD				numeric(18,4) default (0),
+		wMacau_BFShare_CNY				numeric(18,4) default (0),
+		wMacau_BFShare_MTHINT_HKD		numeric(18,4) default (0),
+		wMacau_BFShare_MTHINT_CNY		numeric(18,4) default (0),
+		wPhilip_BFShare_HKD				numeric(18,4) default (0),
+		wPhilip_BFShare_CNY				numeric(18,4) default (0),
+		wPhilip_BFShare_PHP				numeric(18,4) default (0),
+		wPhilip_BFShare_NTD				NUMERIC(18, 4) DEFAULT (0),
+		wPhilip_BFShare_TELEB_HKD		numeric(18,4) default (0),
+		wPhilip_BFShare_TELEB_CNY		numeric(18,4) default (0),
+		wPhilip_BFShare_TELEB_PHP		numeric(18,4) default (0),
+		wPhilip_BFShare_TELEB_NTD		NUMERIC(18, 4) DEFAULT (0),
+		wAust_BFShare_CNY				numeric(18,4) default (0),
+		wAust_BFShare_AUD				numeric(18,4) default (0),
+		wKorea_BFShare_KRW				NUMERIC(18,4) default (0),
+		wViet_BFShare_HKD				numeric(18,4) default (0),
+		wViet_BFShare_CNY				numeric(18,4) default (0),
+		wCamb_BFShare_USD				NUMERIC(18, 4) DEFAULT (0),
+		wMacau_CurExpired_HKD			numeric(18,4) default (0),
+		wMacau_CurExpired_CNY			numeric(18,4) default (0),
 		wMacau_CurExpired_MthInt_HKD	numeric(18,4) default (0),	
 		wMacau_CurExpired_MthInt_CNY	numeric(18,4) default (0),
 		wPhilip_CurExpired_HKD			numeric(18,4) default (0),
 		wPhilip_CurExpired_CNY			numeric(18,4) default (0),
 		wPhilip_CurExpired_PHP			numeric(18,4) default (0),
+		wPhilip_CurExpired_NTD			numeric(18,4) default (0),
 		wPhilip_CurTeleExpired_HKD		numeric(18,4) default (0),
 		wPhilip_CurTeleExpired_CNY		numeric(18,4) default (0),
+		wPhilip_CurTeleExpired_NTD		numeric(18,4) default (0),
 		wAust_CurExpired_CNY			numeric(18,4) default (0),
 		wAust_CurExpired_AUD			numeric(18,4) default (0),
+		wKorea_CurExpired_KRW			numeric(18,4) default (0),
 		wViet_CurExpired_HKD			numeric(18,4) default (0),
 		wViet_CurExpired_CNY			numeric(18,4) default (0),
-		wCamb_CurExpired_USD		NUMERIC(18, 4) DEFAULT (0),
+		wCamb_CurExpired_USD			NUMERIC(18, 4) DEFAULT (0),
 		wMacau_PointToCash_HKD			numeric(18,4) default (0),
 		wMacau_PointToCash_CNY			numeric(18,4) default (0),
 		wPhilip_PointToCash_HKD			numeric(18,4) default (0),
 		wPhilip_PointToCash_CNY			numeric(18,4) default (0),
 		wPhilip_PointToCash_PHP			numeric(18,4) default (0),
-		wAust_PointToCash_AUD			NUMERIC(18, 4) DEFAULT (0),
+		wAust_PointToCash_AUD			NUMERIC(18, 4) DEFAULT (0),		
 		wAust_PointToCash_CNY			NUMERIC(18, 4) DEFAULT (0),
+		wKorea_PointToCash_KRW			NUMERIC(18, 4) DEFAULT (0),
 		wViet_PointToCash_HKD			numeric(18,4) default (0),
 		wViet_PointToCash_CNY			numeric(18,4) default (0),
 		wCamb_PointToCash_USD			NUMERIC(18, 4) DEFAULT (0),
@@ -88,94 +91,114 @@ BEGIN
 		wAust_Expired_CNY				numeric(18,4) default (0),
 		wAust_Expired_AUD				numeric(18,4) default (0)
 	)		
-	select * from @sRtnLst
-	return 
-	*/
+	select * from @sRtnLst;return;
+	--*/
+
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
 
     CREATE TABLE #sTranList (
-	   wAgentCodeIn			  VARCHAR(14),
-	   wMacau_BFNonShare_HKD		  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_BFNonShare_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_BFShare_HKD		  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_BFShare_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_BFShare_MTHINT_HKD	  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_BFShare_MTHINT_CNY	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_BFShare_HKD		  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_BFShare_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_BFShare_PHP		  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_BFShare_NTD		  NUMERIC(18, 4) DEFAULT (0), --OP#16443 通用館累數 
-	   wPhilip_BFShare_TELEB_HKD	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_BFShare_TELEB_CNY	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_BFShare_TELEB_PHP	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_BFShare_TELEB_NTD	  NUMERIC(18, 4) DEFAULT (0),--OP#16443 通用電投累數
-	   wAust_BFShare_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wAust_BFShare_AUD		  NUMERIC(18, 4) DEFAULT (0),
-	   wViet_BFShare_HKD		  NUMERIC(18, 4) DEFAULT (0),
-	   wViet_BFShare_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wCamb_BFShare_USD	  NUMERIC(18, 4) DEFAULT (0),--OP#16443 柬埔寨累數
-	   wMacau_CurExpired_HKD		  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_CurExpired_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_CurExpired_MthInt_HKD NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_CurExpired_MthInt_CNY NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_CurExpired_HKD	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_CurExpired_CNY	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_CurExpired_PHP	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_CurTeleExpired_HKD	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_CurTeleExpired_CNY	  NUMERIC(18, 4) DEFAULT (0),
-	   wAust_CurExpired_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wAust_CurExpired_AUD		  NUMERIC(18, 4) DEFAULT (0),
-	   wViet_CurExpired_HKD		  NUMERIC(18, 4) DEFAULT (0),
-	   wViet_CurExpired_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wCamb_CurExpired_USD   NUMERIC(18, 4) DEFAULT (0),--OP#16443 本月到期積分 柬埔寨USD
-	   wMacau_PointToCash_HKD	  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_PointToCash_CNY	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_PointToCash_HKD	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_PointToCash_CNY	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_PointToCash_PHP	  NUMERIC(18, 4) DEFAULT (0),
-	   wAust_PointToCash_CNY	  NUMERIC(18, 4) DEFAULT (0),--OP#16443 折現積分  澳洲
-	   wAust_PointToCash_AUD	  NUMERIC(18, 4) DEFAULT (0),--OP#16443 折現積分  澳洲
-	   wViet_PointToCash_HKD		  NUMERIC(18, 4) DEFAULT (0),
-	   wViet_PointToCash_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wCamb_PointToCash_USD   NUMERIC(18, 4) DEFAULT (0),--OP#16443 折現積分 柬埔寨
-	   wMacau_MthIntExpired_HKD	  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_MthIntExpired_CNY	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_TeleExpired_HKD	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_TeleExpired_CNY	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_TeleExpired_PHP    NUMERIC(18, 4) DEFAULT (0),--OP#16443 殺分 馬尼拉 PHP
-	   wPhilip_TeleExpired_NTD    NUMERIC(18, 4) DEFAULT (0),--OP#16443 殺分 馬尼拉 NTD
-	   wAust_Expired_CNY		  NUMERIC(18, 4) DEFAULT (0), --OP#16443 刪除 wAust_Expired_CNY
-	   wAust_Expired_AUD		  NUMERIC(18, 4) DEFAULT (0)  --OP#16443 刪除  wAust_Expired_AUD
+	   wAgentCodeIn							VARCHAR(14),
+	   wMacau_BFNonShare_HKD				NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_BFNonShare_CNY				NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_BFShare_HKD					NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_BFShare_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_BFShare_MTHINT_HKD			NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_BFShare_MTHINT_CNY			NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_BFShare_HKD					NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_BFShare_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_BFShare_PHP					NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_BFShare_NTD					NUMERIC(18, 4) DEFAULT (0), --OP#16443 通用館累數 
+	   wPhilip_BFShare_TELEB_HKD			NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_BFShare_TELEB_CNY			NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_BFShare_TELEB_PHP			NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_BFShare_TELEB_NTD			NUMERIC(18, 4) DEFAULT (0),--OP#16443 通用電投累數
+	   wAust_BFShare_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wAust_BFShare_AUD					NUMERIC(18, 4) DEFAULT (0),
+	   wKorea_BFShare_KRW					NUMERIC(18, 4) default (0),
+	   wViet_BFShare_HKD					NUMERIC(18, 4) DEFAULT (0),
+	   wViet_BFShare_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_BFShare_USD					NUMERIC(18, 4) DEFAULT (0),--OP#16443 柬埔寨累數
+	   wMacau_CurExpired_HKD				NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_CurExpired_CNY				NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_CurExpired_MthInt_HKD			NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_CurExpired_MthInt_CNY			NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_CurExpired_HKD				NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_CurExpired_CNY				NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_CurExpired_PHP				NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_CurExpired_NTD				NUMERIC(18, 4) default (0),
+	   wPhilip_CurTeleExpired_HKD			NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_CurTeleExpired_CNY			NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_CurTeleExpired_NTD			NUMERIC(18, 4) default (0),
+	   wAust_CurExpired_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wAust_CurExpired_AUD					NUMERIC(18, 4) DEFAULT (0),
+	   wKorea_CurExpired_KRW				NUMERIC(18, 4) default (0),
+	   wViet_CurExpired_HKD					NUMERIC(18, 4) DEFAULT (0),
+	   wViet_CurExpired_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_CurExpired_USD					NUMERIC(18, 4) DEFAULT (0),--OP#16443 本月到期積分 柬埔寨USD
+	   wMacau_PointToCash_HKD				NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_PointToCash_CNY				NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_PointToCash_HKD				NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_PointToCash_CNY				NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_PointToCash_PHP				NUMERIC(18, 4) DEFAULT (0),
+	   wAust_PointToCash_CNY				NUMERIC(18, 4) DEFAULT (0),--OP#16443 折現積分  澳洲
+	   wAust_PointToCash_AUD				NUMERIC(18, 4) DEFAULT (0),--OP#16443 折現積分  澳洲
+	   wKorea_PointToCash_KRW				NUMERIC(18, 4) DEFAULT (0),
+	   wViet_PointToCash_HKD				NUMERIC(18, 4) DEFAULT (0),
+	   wViet_PointToCash_CNY				NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_PointToCash_USD				NUMERIC(18, 4) DEFAULT (0),--OP#16443 折現積分 柬埔寨
+	   wMacau_MthIntExpired_HKD				NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_MthIntExpired_CNY				NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_TeleExpired_HKD				NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_TeleExpired_CNY				NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_TeleExpired_PHP				NUMERIC(18, 4) DEFAULT (0),--OP#16443 殺分 馬尼拉 PHP
+	   wPhilip_TeleExpired_NTD				NUMERIC(18, 4) DEFAULT (0),--OP#16443 殺分 馬尼拉 NTD
+	   wAust_Expired_CNY					NUMERIC(18, 4) DEFAULT (0), --OP#16443 刪除 wAust_Expired_CNY
+	   wAust_Expired_AUD					NUMERIC(18, 4) DEFAULT (0)  --OP#16443 刪除  wAust_Expired_AUD
     );
 
     CREATE TABLE #sBFTranLst (
-	   wAgentCodeIn		  VARCHAR(14),
-	   wMacau_NormalPoint_HKD  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_NormalPoint_CNY  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_MthIntPoint_HKD  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_MthIntPoint_CNY  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_NormalPoint_HKD NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_NormalPoint_CNY NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_NormalPoint_PHP NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_TelePoint_HKD	  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_TelePoint_CNY	  NUMERIC(18, 4) DEFAULT (0),
-	   wAust_Point_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wAust_Point_AUD		  NUMERIC(18, 4) DEFAULT (0),
-	   wViet_Point_HKD		  NUMERIC(18, 4) DEFAULT (0),
-	   wViet_Point_CNY		  NUMERIC(18, 4) DEFAULT (0),
-	   wCamb_Point_USD	  NUMERIC(18, 4) DEFAULT (0) --OP#16443 本月到期積分 柬埔寨USD
+	   wAgentCodeIn					VARCHAR(14),
+	   wMacau_NormalPoint_HKD		NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_NormalPoint_CNY		NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_MthIntPoint_HKD		NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_MthIntPoint_CNY		NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_NormalPoint_HKD		NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_NormalPoint_CNY		NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_NormalPoint_PHP		NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_TelePoint_HKD		NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_TelePoint_CNY		NUMERIC(18, 4) DEFAULT (0),
+	   wAust_Point_CNY				NUMERIC(18, 4) DEFAULT (0),
+	   wAust_Point_AUD				NUMERIC(18, 4) DEFAULT (0),
+	   wKorea_Point_KRW				NUMERIC(18, 4) DEFAULT (0),
+	   wViet_Point_HKD				NUMERIC(18, 4) DEFAULT (0),
+	   wViet_Point_CNY				NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_Point_USD				NUMERIC(18, 4) DEFAULT (0) --OP#16443 本月到期積分 柬埔寨USD
     );
     CREATE TABLE #sPointToCash (
-	   wAgentCodeIn		  VARCHAR(14),
-	   wMacau_PointToCash_HKD  NUMERIC(18, 4) DEFAULT (0),
-	   wMacau_PointToCash_CNY  NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_PointToCash_HKD NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_PointToCash_CNY NUMERIC(18, 4) DEFAULT (0),
-	   wPhilip_PointToCash_PHP NUMERIC(18, 4) DEFAULT (0),
-	   wAust_PointToCash_CNY   NUMERIC(18, 4) DEFAULT (0), --OP#16443
-	   wAust_PointToCash_AUD	  NUMERIC(18, 4) DEFAULT (0),--OP#16443
-	   wViet_PointToCash_HKD	  NUMERIC(18, 4) DEFAULT (0),
-	   wViet_PointToCash_CNY	  NUMERIC(18, 4) DEFAULT (0),
-	   wCamb_PointToCash_USD	  NUMERIC(18, 4) DEFAULT (0) --OP#16443
+	   wAgentCodeIn					VARCHAR(14),
+	   wMacau_PointToCash_HKD		NUMERIC(18, 4) DEFAULT (0),
+	   wMacau_PointToCash_CNY		NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_PointToCash_HKD		NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_PointToCash_CNY		NUMERIC(18, 4) DEFAULT (0),
+	   wPhilip_PointToCash_PHP		NUMERIC(18, 4) DEFAULT (0),
+	   wAust_PointToCash_CNY		NUMERIC(18, 4) DEFAULT (0), --OP#16443
+	   wAust_PointToCash_AUD		NUMERIC(18, 4) DEFAULT (0),--OP#16443
+	   wKorea_PointToCash_KRW		NUMERIC(18, 4) DEFAULT (0),
+	   wViet_PointToCash_HKD		NUMERIC(18, 4) DEFAULT (0),
+	   wViet_PointToCash_CNY		NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_PointToCash_USD		NUMERIC(18, 4) DEFAULT (0) --OP#16443
     );
 
     CREATE TABLE #sPointExpired (
@@ -187,7 +210,8 @@ BEGIN
 	   wPhilip_TeleExpired_PHP    NUMERIC(18, 4) DEFAULT (0),--OP#16443 
 	   wPhilip_TeleExpired_NTD    NUMERIC(18, 4) DEFAULT (0),--OP#16443
 	   wAust_Expired_CNY	   NUMERIC(18, 4) DEFAULT (0),
-	   wAust_Expired_AUD	   NUMERIC(18, 4) DEFAULT (0)
+	   wAust_Expired_AUD	   NUMERIC(18, 4) DEFAULT (0),
+	   wKorea_Expired_KRW	   NUMERIC(18, 4) DEFAULT (0)
     );
     CREATE TABLE #sAgentTypeLst (
 	   wAgentCodeIn	VARCHAR(14),
@@ -274,7 +298,7 @@ BEGIN
     cteAllSettleTran AS (
 	   SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM dbo.eSettleTran AS est
 	   UNION ALL
-	   SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+	   SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
     ),
     cteData AS
     (
@@ -408,6 +432,9 @@ BEGIN
 		  --澳洲累數(AUD) [B/F]
 		  SUM((CASE WHEN ebt.wCurrCode = 'AUD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'aust01' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wAust_BFShare_AUD,
 
+		  -- Korea
+		  SUM((CASE WHEN ebt.wCurrCode = 'KRW' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'kor01' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wKorea_BFShare_KRW,
+
 		  -- Vietnam
 		  --越南累數(CNY) [B/F]
 		  SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'viet01' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wViet_BFShare_HKD,
@@ -426,140 +453,143 @@ BEGIN
 		    AND ebt.wActionType = ''
 		    AND (ebt.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
 		    AND msp2.wYear + msp2.wMonth <= @pYearMth
-		    AND ebt.wExpirePeriod > @pYearMth
-		    AND (ebt.wStatus = 'O' OR ebt.wLastSettleDate IS NULL OR (ebt.wStatus = 'C' AND ebt.wLastSettleDate > msp3.wEndDate))
+		    AND ebt.wExpirePeriod >= @pYearMth
+		    AND (ebt.wStatus = 'O' OR ebt.wLastSettleDate IS NULL OR (ebt.wStatus = 'C' AND ebt.wLastSettleDate >= msp3.wEndDate))
 	   GROUP BY ebt.wAgentCodeIn
-	   UNION ALL
-	   -- Current month point
-	   SELECT
-		  ebt.wAgentCodeIn,
-		  -- Macau  -------------------------------------------------------------------------------------------------------------------------------
+	  -- UNION ALL
+	  -- -- Current month point
+	  -- SELECT
+		 -- ebt.wAgentCodeIn,
+		 -- -- Macau  -------------------------------------------------------------------------------------------------------------------------------
 
-		  --永利累數(HKD) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '1' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wMacau_BFNonShare_HKD,
-		  --永利累數(CNY) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '1' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wMacau_BFNonShare_CNY,
-
-
-		  --通用館累數(HKD) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wMacau_BFShare_HKD,
-		  --通用館累數(CNY) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wMacau_BFShare_CNY,
+		 -- --永利累數(HKD) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '1' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wMacau_BFNonShare_HKD,
+		 -- --永利累數(CNY) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '1' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wMacau_BFNonShare_CNY,
 
 
-		  --月息積分累數(HKD) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'MTHINT_POINT' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wMacau_BFShare_MTHINT_HKD,
-		  --月息積分累數(CNY) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'MTHINT_POINT' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wMacau_BFShare_MTHINT_CNY,
-		  -- Manila -------------------------------------------------------------------------------------------------------------------------------
+		 -- --通用館累數(HKD) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wMacau_BFShare_HKD,
+		 -- --通用館累數(CNY) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wMacau_BFShare_CNY,
 
-		  --通用館累數(HKD) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wPhilip_BFShare_HKD,
-		  --通用館累數(CNY) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wPhilip_BFShare_CNY,
-		  --通用館累數(PHP) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'PHP' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wPhilip_BFShare_PHP,
-		   --通用館累數(NTD) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'NTD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wPhilip_BFShare_NTD,
-		  --電投累數(HKD) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ebt.wPointType = 'TELEBET_POINT' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wPhilip_BFShare_TELEB_HKD,
-		  --電投累數(CNY) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ebt.wPointType = 'TELEBET_POINT' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wPhilip_BFShare_TELEB_CNY,
-		  --電投累數(PHP) [B/F]
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'PHP' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ebt.wPointType = 'TELEBET_POINT' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wPhilip_BFShare_TELEB_PHP,
-		 --電投累數(NTD) [B/F] OP#16443
-		  SUM(   (CASE
-				    WHEN ebt.wCurrCode = 'NTD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ebt.wPointType = 'TELEBET_POINT' THEN (ISNULL(ebt.wInAmt, 0))
-				    ELSE 0
-			    END
-			    )
-			) AS wPhilip_BFShare_TELEB_NTD,
-		  -------------------------------------------------------------------------------------------------------------------------------
 
-		  -- Australia
-		  --澳洲累數(CNY) [B/F]
-		  SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'aust01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wAust_BFShare_CNY,
-		  --澳洲累數(AUD) [B/F]
-		  SUM((CASE WHEN ebt.wCurrCode = 'AUD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'aust01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wAust_BFShare_AUD,
+		 -- --月息積分累數(HKD) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'MTHINT_POINT' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wMacau_BFShare_MTHINT_HKD,
+		 -- --月息積分累數(CNY) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'mac01' AND ISNULL(ebt.wPointType, 'NORMAL') = 'MTHINT_POINT' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wMacau_BFShare_MTHINT_CNY,
+		 -- -- Manila -------------------------------------------------------------------------------------------------------------------------------
 
-		  -- Vietnam
-		  --越南累數(CNY) [B/F]
-		  SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'viet01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wViet_BFShare_HKD,
-		  --越南累數(AUD) [B/F]
-		  SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'viet01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wViet_BFShare_CNY,
-		  --柬埔寨(USD) [B/F] OP#16443
-		  SUM((CASE WHEN ebt.wCurrCode = 'USD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'camb01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wCamb_BFShare_USD
-	   FROM cteAllBFTran ebt
-	   INNER JOIN dbo.mCompany mc ON mc.wCompNo = ebt.wCompNo
-	   INNER JOIN dbo.mSettlePeriod msp ON msp.wPeriodCodeIn = ebt.wPeriodCodeIn
-	   INNER JOIN cteAllSettleTran est ON est.wSettleTranNo = ebt.wSettleTranNo AND est.wAgentCodeIn = ebt.wAgentCodeIn
-	   WHERE ebt.wItemGrp = 'DRINK' AND ebt.wActionType = '' AND (ebt.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '') AND est.wYearMth = @pYearMth AND ebt.wExpirePeriod > @pYearMth
-	   GROUP BY ebt.wAgentCodeIn
+		 -- --通用館累數(HKD) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wPhilip_BFShare_HKD,
+		 -- --通用館累數(CNY) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wPhilip_BFShare_CNY,
+		 -- --通用館累數(PHP) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'PHP' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wPhilip_BFShare_PHP,
+		 --  --通用館累數(NTD) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'NTD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ISNULL(ebt.wPointType, 'NORMAL') = 'NORMAL' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wPhilip_BFShare_NTD,
+		 -- --電投累數(HKD) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ebt.wPointType = 'TELEBET_POINT' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wPhilip_BFShare_TELEB_HKD,
+		 -- --電投累數(CNY) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ebt.wPointType = 'TELEBET_POINT' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wPhilip_BFShare_TELEB_CNY,
+		 -- --電投累數(PHP) [B/F]
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'PHP' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ebt.wPointType = 'TELEBET_POINT' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wPhilip_BFShare_TELEB_PHP,
+		 ----電投累數(NTD) [B/F] OP#16443
+		 -- SUM(   (CASE
+			--	    WHEN ebt.wCurrCode = 'NTD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'philip02' AND ebt.wPointType = 'TELEBET_POINT' THEN (ISNULL(ebt.wInAmt, 0))
+			--	    ELSE 0
+			--    END
+			--    )
+			--) AS wPhilip_BFShare_TELEB_NTD,
+		 -- -------------------------------------------------------------------------------------------------------------------------------
+
+		 -- -- Australia
+		 -- --澳洲累數(CNY) [B/F]
+		 -- SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'aust01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wAust_BFShare_CNY,
+		 -- --澳洲累數(AUD) [B/F]
+		 -- SUM((CASE WHEN ebt.wCurrCode = 'AUD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'aust01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wAust_BFShare_AUD,
+
+		 -- -- Korea
+		 -- SUM((CASE WHEN ebt.wCurrCode = 'KRW' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'kor01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wKorea_BFShare_KRW,
+
+		 -- -- Vietnam
+		 -- --越南累數(CNY) [B/F]
+		 -- SUM((CASE WHEN ebt.wCurrCode = 'HKD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'viet01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wViet_BFShare_HKD,
+		 -- --越南累數(AUD) [B/F]
+		 -- SUM((CASE WHEN ebt.wCurrCode = 'CNY' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'viet01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wViet_BFShare_CNY,
+		 -- --柬埔寨(USD) [B/F] OP#16443
+		 -- SUM((CASE WHEN ebt.wCurrCode = 'USD' AND mc.wDrinkGrp = '0' AND mc.wLocationGrp = 'camb01' THEN (ISNULL(ebt.wInAmt, 0)) ELSE 0 END)) AS wCamb_BFShare_USD
+	  -- FROM cteAllBFTran ebt
+	  -- INNER JOIN dbo.mCompany mc ON mc.wCompNo = ebt.wCompNo
+	  -- INNER JOIN dbo.mSettlePeriod msp ON msp.wPeriodCodeIn = ebt.wPeriodCodeIn
+	  -- INNER JOIN cteAllSettleTran est ON est.wSettleTranNo = ebt.wSettleTranNo AND est.wAgentCodeIn = ebt.wAgentCodeIn
+	  -- WHERE ebt.wItemGrp = 'DRINK' AND ebt.wActionType = '' AND (ebt.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '') AND est.wYearMth = @pYearMth AND ebt.wExpirePeriod > @pYearMth
+	  -- GROUP BY ebt.wAgentCodeIn
     )
     INSERT INTO #sTranList (	 wAgentCodeIn,
 						 wMacau_BFNonShare_HKD,
@@ -578,6 +608,7 @@ BEGIN
 						 wPhilip_BFShare_TELEB_NTD, --OP#16443
 						 wAust_BFShare_CNY,
 						 wAust_BFShare_AUD,
+						 wKorea_BFShare_KRW,
 						 wViet_BFShare_HKD,
 						 wViet_BFShare_CNY,
 						 wCamb_BFShare_USD, --OP#16443
@@ -588,10 +619,13 @@ BEGIN
 						 wPhilip_CurExpired_HKD,
 						 wPhilip_CurExpired_CNY,
 						 wPhilip_CurExpired_PHP,
+						 wPhilip_CurExpired_NTD,
 						 wPhilip_CurTeleExpired_HKD,
 						 wPhilip_CurTeleExpired_CNY,
+						 wPhilip_CurTeleExpired_NTD,
 						 wAust_CurExpired_CNY,
 						 wAust_CurExpired_AUD,
+						 wKorea_CurExpired_KRW,
 						 wViet_CurExpired_HKD,
 						 wViet_CurExpired_CNY,--OP#16443
 						 wCamb_CurExpired_USD,
@@ -600,8 +634,9 @@ BEGIN
 						 wPhilip_PointToCash_HKD,
 						 wPhilip_PointToCash_CNY,
 						 wPhilip_PointToCash_PHP,
+						 wKorea_PointToCash_KRW,
 						 wViet_PointToCash_HKD,
-						 wViet_PointToCash_CNY,
+						 wViet_PointToCash_CNY,						 
 						 wCamb_PointToCash_USD,--OP#16443
 						 wMacau_MthIntExpired_HKD,
 						 wMacau_MthIntExpired_CNY,
@@ -630,6 +665,7 @@ BEGIN
 	   ISNULL(SUM(cd.wPhilip_BFShare_TELEB_NTD), 0) AS wPhilip_BFShare_TELEB_NTD, --OP#16443
 	   ISNULL(SUM(cd.wAust_BFShare_CNY), 0) AS wAust_BFShare_CNY,
 	   ISNULL(SUM(cd.wAust_BFShare_AUD), 0) AS wAust_BFShare_AUD,
+	   ISNULL(SUM(cd.wKorea_BFShare_KRW), 0) AS wKorea_BFShare_KRW,
 	   ISNULL(SUM(cd.wViet_BFShare_HKD), 0) AS wViet_BFShare_HKD,
 	   ISNULL(SUM(cd.wViet_BFShare_CNY), 0) AS wViet_BFShare_CNY,
 	   ISNULL(SUM(cd.wCamb_BFShare_USD), 0) AS wCamb_BFShare_USD, --OP#16443
@@ -648,14 +684,20 @@ BEGIN
 	   0 AS wPhilip_CurExpired_CNY,
 	   --馬尼拉 通用館 到期(PHP)
 	   0 AS wPhilip_CurExpired_PHP,
+	    --馬尼拉 通用館 到期(NTD)
+	   0 AS wPhilip_CurExpired_NTD,
 	   --馬尼拉 電投  到期(HKD)
 	   0 AS wPhilip_CurTeleExpired_HKD,
 	   --馬尼拉 電投  到期(CNY)
 	   0 AS wPhilip_CurTeleExpired_CNY,
+	   --馬尼拉 電投  到期(NTD)
+	   0 AS wPhilip_CurTeleExpired_NTD,
 	   --澳洲  到期(CNY)
 	   0 AS wAust_CurExpired_CNY,
 	   --澳洲  到期(AUD)
 	   0 AS wAust_CurExpired_AUD,
+	   --韓國  到期(KRW)
+	   0 AS wKorea_CurExpired_KRW,
 	   --越南  到期(HKD)
 	   0 AS wViet_CurExpired_HKD,
 	   --越南  到期(CNY)
@@ -673,6 +715,8 @@ BEGIN
 	   0 AS wPhilip_PointToCash_CNY,
 	   --馬尼拉 折現積分(PHP)
 	   0 AS wPhilip_PointToCash_PHP,
+	   --韓國   折現積分(KRW)
+	   0 AS wKorea_PointToCash_KRW,
 	   --越南   折現積分(HKD)
 	   0 AS wViet_PointToCash_HKD,
 	   --越南   折現積分(CNY)
@@ -698,19 +742,12 @@ BEGIN
 	   0 AS wAust_Expired_AUD
     FROM dbo.mAgent AS ma
     LEFT JOIN cteData AS cd ON cd.wAgentCodeIn = ma.wAgentCodeIn
-    WHERE ma.wType = 'AGENT' AND (ma.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
+    WHERE ma.wType = 'AGENT' AND ma.wStatus = 'A' AND (ma.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
     GROUP BY ma.wAgentCodeIn;
 
 
 
     -- BF Settle
-
-
-
-
-
-
-
 
     ;
     --WITH cteBFPointSettle AS
@@ -760,6 +797,7 @@ BEGIN
 						  wPhilip_TelePoint_CNY,
 						  wAust_Point_CNY,
 						  wAust_Point_AUD,
+						  wKorea_Point_KRW,
 						  wViet_Point_HKD,
 						  wViet_Point_CNY,
 						  wCamb_Point_USD
@@ -840,6 +878,9 @@ BEGIN
 	   --澳洲(AUD)
 	   SUM((CASE WHEN mc.wLocationGrp IN ('aust01') AND ebt.wCurrCode = 'AUD' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wAust_Point_AUD,
 
+	   --韓國(KRW)
+	   SUM((CASE WHEN mc.wLocationGrp IN ('kor01') AND ebt.wCurrCode = 'KRW' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wKorea_Point_KRW,
+
 	   --越南(HKD)
 	   SUM((CASE WHEN mc.wLocationGrp IN ('viet01') AND ebt.wCurrCode = 'HKD' THEN (ISNULL(ebt.wInAmt, 0) - ISNULL(csp.wTotSetAmt, 0)) ELSE 0 END)) AS wViet_Point_HKD,
 	   --越南(CNY)
@@ -877,6 +918,7 @@ BEGIN
 	   t.wPhilip_CurTeleExpired_CNY = b.wPhilip_TelePoint_CNY,
 	   t.wAust_CurExpired_CNY = b.wAust_Point_CNY,
 	   t.wAust_CurExpired_AUD = b.wAust_Point_AUD,
+	   t.wKorea_CurExpired_KRW = b.wKorea_Point_KRW,
 	   t.wViet_CurExpired_HKD = b.wViet_Point_HKD,
 	   t.wViet_CurExpired_CNY = b.wViet_Point_CNY,
 	   t.wCamb_CurExpired_USD = b.wCamb_Point_USD --OP#16443
@@ -888,12 +930,12 @@ BEGIN
     WITH cteAllSettleTran AS (
 	  SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM dbo.eSettleTran AS est WITH (NOLOCK)
 	  UNION ALL
-	  SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran AS vst WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	  SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran AS vst WITH (NOLOCK) WHERE @sUseArchSettleTran = 'Y'
     ),
 	cteAllSettleTranDtlSum AS (
 		SELECT RowID, wAgentCodeIn, wCurrCode, wPoint, wGuid, wSettleTranNo, wTranType FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wCurrCode, wPoint, wGuid, wSettleTranNo, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wCurrCode, wPoint, wGuid, wSettleTranNo, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 	)
     INSERT INTO #sPointToCash (   wAgentCodeIn,
 						    wMacau_PointToCash_HKD,
@@ -903,6 +945,7 @@ BEGIN
 						    wPhilip_PointToCash_PHP,
 							wAust_PointToCash_CNY,--OP#16443
 							wAust_PointToCash_AUD,--OP#16443
+							wKorea_PointToCash_KRW,
 						    wViet_PointToCash_HKD,
 						    wViet_PointToCash_CNY,
 							wCamb_PointToCash_USD --OP#16443
@@ -915,7 +958,8 @@ BEGIN
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('philip02') AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) AS wPhilip_PointToCash_CNY,
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('philip02') AND estds.wCurrCode = 'PHP' THEN estds.wPoint ELSE 0 END)) AS wPhilip_PointToCash_PHP,
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('aust01') AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) AS wAust_PointToCash_CNY, --OP#16443
-	   SUM((CASE WHEN esttr.wLocationGrp IN ('aust01') AND estds.wCurrCode = 'AUD' THEN estds.wPoint ELSE 0 END)) AS  wAust_PointToCash_AUD, --OP#16443
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('aust01') AND estds.wCurrCode = 'AUD' THEN estds.wPoint ELSE 0 END)) AS wAust_PointToCash_AUD, --OP#16443
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('kor01') AND estds.wCurrCode = 'KRW' THEN estds.wPoint ELSE 0 END)) AS wKorea_PointToCash_KRW,
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('viet01') AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) AS wViet_PointToCash_HKD,
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('viet01') AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) AS wViet_PointToCash_CNY,
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('camb01') AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) AS wCamb_PointToCash_USD --OP#16443
@@ -934,6 +978,7 @@ BEGIN
 	   t.wPhilip_PointToCash_PHP = p.wPhilip_PointToCash_PHP,
 	   t.wAust_PointToCash_CNY = p.wAust_PointToCash_CNY,--OP#16443
 	   t.wAust_PointToCash_AUD = p.wAust_PointToCash_AUD, --OP#16443
+	   t.wKorea_PointToCash_KRW = p.wKorea_PointToCash_KRW,
 	   t.wViet_PointToCash_HKD = p.wViet_PointToCash_HKD,
 	   t.wViet_PointToCash_CNY = p.wViet_PointToCash_CNY,
 	   t.wCamb_PointToCash_USD = p.wCamb_PointToCash_USD --OP#16443
@@ -944,22 +989,23 @@ BEGIN
     WITH cteAllSettleTran AS (
 	  SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM dbo.eSettleTran AS est WITH (NOLOCK)
 	  UNION ALL
-	  SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran AS vst WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	  SELECT wLocationGrp, wGuid, wAgentCodeIn, wSettleTranNo, wYearMth FROM arch.vwSettleTran AS vst WITH (NOLOCK) WHERE @sUseArchSettleTran = 'Y'
     ),
 	cteAllSettleTranDtlSum AS (
 		SELECT RowID, wAgentCodeIn, wCurrCode, wProcessType, wGuid, wPoint, wSettleTranNo, wTranType FROM dbo.eSettleTranDtlSum AS estds WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wCurrCode, wProcessType, wGuid, wPoint, wSettleTranNo, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wCurrCode, wProcessType, wGuid, wPoint, wSettleTranNo, wTranType FROM arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArchSettleTran = 'Y'
 	)
     INSERT INTO #sPointExpired (	wAgentCodeIn,
 							wMacau_MthIntExpired_HKD,
 							wMacau_MthIntExpired_CNY,
 							wPhilip_TeleExpired_HKD,
 							wPhilip_TeleExpired_CNY,
+							wPhilip_TeleExpired_PHP,--OP#16443
+							wPhilip_TeleExpired_NTD,--OP#16443
 							wAust_Expired_CNY,
 							wAust_Expired_AUD,
-							wPhilip_TeleExpired_PHP,--OP#16443
-							wPhilip_TeleExpired_NTD--OP#16443
+							wKorea_Expired_KRW
 						 )
     SELECT
 	   estds.wAgentCodeIn,
@@ -967,10 +1013,12 @@ BEGIN
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('mac01') AND estds.wCurrCode = 'CNY' AND estds.wProcessType = 'MTHINT_POINT' THEN estds.wPoint ELSE 0 END)) AS wMacau_MthIntExpired_CNY,
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('philip02') AND estds.wCurrCode = 'HKD' AND estds.wProcessType = 'BF_TELB_POINT' THEN estds.wPoint ELSE 0 END)) AS wPhilip_TeleExpired_HKD,
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('philip02') AND estds.wCurrCode = 'CNY' AND estds.wProcessType = 'BF_TELB_POINT' THEN estds.wPoint ELSE 0 END)) AS wPhilip_TeleExpired_CNY,
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('philip02') AND estds.wCurrCode = 'PHP' AND estds.wProcessType = 'BF_TELB_POINT' THEN estds.wPoint ELSE 0 END)) AS wPhilip_TeleExpired_PHP,--OP#16443
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('philip02') AND estds.wCurrCode = 'NTD' AND estds.wProcessType = 'BF_TELB_POINT' THEN estds.wPoint ELSE 0 END)) AS wPhilip_TeleExpired_NTD, --OP#16443
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('aust01') AND estds.wCurrCode = 'CNY' AND estds.wProcessType = 'BF_TELB_POINT' THEN estds.wPoint ELSE 0 END)) AS wAust_Expired_CNY,
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('aust01') AND estds.wCurrCode = 'AUD' AND estds.wProcessType = 'BF_TELB_POINT' THEN estds.wPoint ELSE 0 END)) AS wAust_Expired_AUD,
-	   SUM((CASE WHEN esttr.wLocationGrp IN ('philip02') AND estds.wCurrCode = 'PHP' AND estds.wProcessType = 'BF_TELB_POINT' THEN estds.wPoint ELSE 0 END)) AS wPhilip_TeleExpired_PHP,--OP#16443
-	   SUM((CASE WHEN esttr.wLocationGrp IN ('philip02') AND estds.wCurrCode = 'NTD' AND estds.wProcessType = 'BF_TELB_POINT' THEN estds.wPoint ELSE 0 END)) AS wPhilip_TeleExpired_NTD --OP#16443
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('kor01') AND estds.wCurrCode = 'KRW' AND estds.wProcessType = 'BF_TELB_POINT' THEN estds.wPoint ELSE 0 END)) AS wKorea_Expired_KRW
+	   
     FROM cteAllSettleTran esttr
     INNER JOIN cteAllSettleTranDtlSum estds WITH (NOLOCK) ON esttr.wGuid = estds.wGuid AND estds.wAgentCodeIn = esttr.wAgentCodeIn AND estds.wSettleTranNo = esttr.wSettleTranNo
     WHERE esttr.wYearMth = @pYearMth AND (esttr.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '') AND /*estds.wProcessType = 'DrinkToCash' AND*/ estds.wTranType = 'H_PointExpire'
@@ -986,7 +1034,8 @@ BEGIN
 	   t.wPhilip_TeleExpired_PHP = e.wPhilip_TeleExpired_PHP,--OP#16443
 	   t.wPhilip_TeleExpired_NTD = e.wPhilip_TeleExpired_NTD,--OP#16443
 	   t.wAust_Expired_CNY = e.wAust_Expired_CNY,
-	   t.wAust_Expired_AUD = e.wAust_Expired_AUD
+	   t.wAust_Expired_AUD = e.wAust_Expired_AUD,
+	   t.wKorea_CurExpired_KRW = e.wKorea_Expired_KRW
     FROM #sTranList t
     INNER JOIN #sPointExpired e ON e.wAgentCodeIn = t.wAgentCodeIn
 
@@ -1051,6 +1100,7 @@ BEGIN
 	   t.wPhilip_BFShare_TELEB_NTD,--OP#16443 
 	   t.wAust_BFShare_CNY,
 	   t.wAust_BFShare_AUD,
+	   t.wKorea_BFShare_KRW,
 	   t.wViet_BFShare_HKD,
 	   t.wViet_BFShare_CNY,
 	   t.wCamb_BFShare_USD,--OP#16443 
@@ -1061,10 +1111,13 @@ BEGIN
 	   t.wPhilip_CurExpired_HKD,
 	   t.wPhilip_CurExpired_CNY,
 	   t.wPhilip_CurExpired_PHP,
+	   t.wPhilip_BFShare_NTD,
 	   t.wPhilip_CurTeleExpired_HKD,
 	   t.wPhilip_CurTeleExpired_CNY,
+	   t.wPhilip_CurTeleExpired_NTD,
 	   t.wAust_CurExpired_CNY,
 	   t.wAust_CurExpired_AUD,
+	   t.wKorea_CurExpired_KRW,
 	   t.wViet_CurExpired_HKD,
 	   t.wViet_CurExpired_CNY,
 	   t.wCamb_CurExpired_USD, --OP#16443 
@@ -1075,6 +1128,7 @@ BEGIN
 	   t.wPhilip_PointToCash_PHP,
 	   t.wAust_PointToCash_CNY,--OP#16443 
 	   t.wAust_PointToCash_AUD,--OP#16443 
+	   t.wKorea_PointToCash_KRW,
 	   t.wViet_PointToCash_HKD,
 	   t.wViet_PointToCash_CNY,
 	   t.wCamb_PointToCash_USD,--OP#16443 
@@ -1094,6 +1148,7 @@ BEGIN
     LEFT JOIN dbo.mLookUp l2 WITH (NOLOCK) ON l2.wCode = agType.wAgentType AND l2.wType = 'AGENTTYPE'
     LEFT JOIN cteAgentBal bal ON bal.wAgentCodeIn = t.wAgentCodeIn
     WHERE (@pLineGrp = '' OR m.wLineGrp = @pLineGrp OR m.wViewGrp = @pLineGrp) --20170515 R#30577 加上wLineGrp處理
+	AND (m.wStatus='A' OR @pIncludeInactiveAccount='Y')
 
     ORDER BY m.wSort1;
 

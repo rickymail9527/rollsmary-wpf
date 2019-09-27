@@ -28,7 +28,7 @@ BEGIN
 	--	wAgentLevel			INT,
 	--	wAgentIOUContractNo NVARCHAR(50) NULL DEFAULT '',
 	--	wAgentCode_Display  NVARCHAR(30) NULL DEFAULT '',
-	--	wAgentCName			NVARCHAR(30) NULL DEFAULT '',
+	--	wAgentCName			NVARCHAR(50) NULL DEFAULT '',
 	--	wGroupNo			NVARCHAR(15) NULL DEFAULT '',
 	--	wAgentNo			NVARCHAR(20) NULL DEFAULT ''
 	--)
@@ -44,7 +44,7 @@ BEGIN
 		wAgentLevel			INT,
 		wAgentIOUContractNo NVARCHAR(50) NULL DEFAULT '',
 		wAgentCode_Display  NVARCHAR(30) NULL DEFAULT '',
-		wAgentCName			NVARCHAR(30) NULL DEFAULT '',
+		wAgentCName			NVARCHAR(50) NULL DEFAULT '',
 		wGroupNo			NVARCHAR(15) NULL DEFAULT '',
 		wAgentNo			NVARCHAR(20) NULL DEFAULT ''
 	)

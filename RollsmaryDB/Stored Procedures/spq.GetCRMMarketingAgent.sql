@@ -27,9 +27,17 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1);
 
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pFromDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
 	/*
 	DECLARE @Result TABLE (
 		wAgentCodeIn  NVARCHAR(20)
@@ -102,7 +110,7 @@ BEGIN
 		-- All RollTran
 		;WITH cteAllRollTran AS
 		(
-			Select RowID, wInDateTime, wShowType, wAgentCodeIn, wFxRate, wRollingKey, wCustWinLoss from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wInDateTime, wShowType, wAgentCodeIn, wFxRate, wRollingKey, wCustWinLoss from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wInDateTime, wShowType, wAgentCodeIn, wFxRate, wRollingKey, wCustWinLoss from dbo.eRollTran WITH (nolock)
 		)
@@ -113,7 +121,7 @@ BEGIN
 		;WITH cteAllRollTranDtl AS
 		(
 			Select RowID, wRollDateTime, wAgentCodeIn, wFxRate, wRolling
-			from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 			UNION ALL
 			Select RowID, wRollDateTime, wAgentCodeIn, wFxRate, wRolling
 			from dbo.eRollTranDtl WITH (nolock)

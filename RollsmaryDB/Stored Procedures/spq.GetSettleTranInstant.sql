@@ -166,11 +166,11 @@ BEGIN
 			c1.wLocationGrp AS wCompLocationGrp,
 			cust.wCustCName AS wRecByCName,
 			st.wRemark AS wRemark,
-			st.wRemarkCancel
-			,cast((case when SILog.wSettleTranNo is not null then 'V3' ELSE case when DtlSum.wSettleTranNo is not null then 'V2' else 'V1' end END) as varchar(5) ) as wInstantVersion
+			ISNULL(st.wRemarkCancel, '') AS wRemarkCancel
+			,cast((case when SILog.wSettleTranNo is not NULL AND SILog.wPage <> 'SetSettleInstantV2' then 'V3' ELSE case when DtlSum.wSettleTranNo is not null then 'V2' else 'V1' end END) as varchar(5) ) as wInstantVersion
 			,cast(isnull(DtlSum_HD.wCommDtlSum_Display, st.wSettleCurrCode +':'+ dbo.FormatNumber(st.wCommissionCutoff/10000, 4, 0))   as nvarchar(200)) as wCommDtlSum_Display,
 			ISNULL(st.wEliteMember,'') as wEliteMember,
-			a.wViewGrp,
+			ISNULL(a.wViewGrp, '') AS wViewGrp,
 			st.wCommissionCutoff
 		FROM
 			cteAllSettleTranInstant st with (nolock)
@@ -211,11 +211,11 @@ BEGIN
 			) AS DtlSum ON DtlSum.wSettleTranNo = st.wSettleTranNo
 		LEFT JOIN
 			(SELECT
-				wSettleTranNo
+				wSettleTranNo, wPage
 			 FROM
 				eSettleInstantLog with (nolock)
 			 GROUP BY
-				wSettleTranNo
+				wSettleTranNo, wPage
 			) AS SILog ON SILog.wSettleTranNo = st.wSettleTranNo
 		LEFT JOIN 
 			( 
@@ -223,7 +223,7 @@ BEGIN
 					STUFF((SELECT ', ' + ds.wPt_SettleCurrCode +': '+  dbo.FormatNumber(ds.wComm/10000,  4, 0) 
 					FROM (
 							Select
-								wSettleTranNo, wPt_SettleCurrCode, wCurrCode, sum(wComm / wPt_FxRateDaily) as wComm
+								wSettleTranNo, wPt_SettleCurrCode, wCurrCode, SUM(wComm) as wComm
 							FROM 
 								eSettleTranInstantDtlSum with (nolock)
 							where							
@@ -275,7 +275,7 @@ BEGIN
 		          wCommDtlSum_Display,
 				  wCommissionCutoff
 		        )
-		SELECT DISTINCT 
+		SELECT 
 		    v.wCompNo , -- wCompNo - int
 		    v.wCageCodeIn , -- wCageCodeIn - varchar(14)
 		    v.wSettleTranNo , -- wSettleTranNo - varchar(20)
@@ -308,7 +308,7 @@ BEGIN
 		    v.wEliteMember , -- wEliteMember - varchar(15)
 		    v.wInstantVersion , -- wInstantVersion - varchar(5)
 		    v.wCommDtlSum_Display, -- wCommDtlSum_Display - nvarchar(200) ,
-			v.wCommissionCutoff
+			SUM(v.wCommissionCutoff) AS wCommissionCutoff
 		FROM cteView v
 		WHERE ((@pUserLineGrp = '' AND  v.wLineGrp NOT IN(SELECT wLineGrp FROM @tempLineGrp))OR 
 				@pUserLineGrp <>'' AND ( v.wLineGrp = @pUserLineGrp OR v.wViewGrp = @pUserLineGrp)) AND
@@ -322,6 +322,39 @@ BEGIN
 				(ISNULL(@pType,'') = '' OR v.wType = @pType) AND
 				(ISNULL(@pSettleType,'') ='' OR v.wSettleType = @pSettleType) AND
 				(ISNULL(@pEliteMember,'') = '' OR v.wEliteMember = @pEliteMember)
+		GROUP BY
+			v.wCompNo , -- wCompNo - int
+		    v.wCageCodeIn , -- wCageCodeIn - varchar(14)
+		    v.wSettleTranNo , -- wSettleTranNo - varchar(20)
+		    v.wYearMth , -- wYearMth - varchar(6)
+		    v.wDate , -- wDate - date
+		    v.wCurDateTime , -- wCurDateTime - datetime2
+		    v.wShift , -- wShift - char(1)
+		    v.wSettleType , -- wSettleType - varchar(2)
+		    v.wAgentCodeIn , -- wAgentCodeIn - varchar(14)
+		    v.wStatus , -- wStatus - char(1)
+		    v.wPaidCompNo , -- wPaidCompNo - int
+		    v.wPaidDate , -- wPaidDate - date
+		    v.wPaidShift , -- wPaidShift - varchar(50)
+		    v.wPaidBy , -- wPaidBy - bigint
+		    v.wPaidDt , -- wPaidDt - datetime2
+		    v.wPaidByCName , -- wPaidByCName - nvarchar(30)
+		    v.wPaidCompCName , -- wPaidCompCName - nvarchar(30)
+		    v.wAgentCode , -- wAgentCode - nvarchar(20)
+		    v.wAgentCName , -- wAgentCName - nvarchar(30)
+		    v.wLineGrp , -- wLineGrp - nvarchar(10)
+		    v.wViewGrp , -- wViewGrp - nvarchar(10)
+		    v.wAgentCode_Display , -- wAgentCode_Display - nvarchar(30)
+		    v.wType , -- wType - varchar(50)
+		    v.wToAgentCode , -- wToAgentCode - nvarchar(20)
+		    v.wIsRunMonthEnd, -- wIsRunMonthEnd - int
+		    v.wCompLocationGrp , -- wCompLocationGrp - varchar(15)
+		    v.wRecByCName , -- wRecByCName - nvarchar(30)
+		    v.wRemark , -- wRemark - nvarchar(100)
+		    v.wRemarkCancel , -- wRemarkCancel - nvarchar(100)
+		    v.wEliteMember , -- wEliteMember - varchar(15)
+		    v.wInstantVersion , -- wInstantVersion - varchar(5)
+		    v.wCommDtlSum_Display
 
 		SELECT
 		    wCompNo ,

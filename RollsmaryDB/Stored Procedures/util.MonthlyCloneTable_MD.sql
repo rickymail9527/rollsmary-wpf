@@ -28,10 +28,67 @@ BEGIN
 			RETURN
 		END
 
-		CREATE TABLE #stmpTeam ( [tmpid] BIGINT IDENTITY,  [RowID] bigint, [wName] nvarchar(40), [wDeptRID] bigint, [wCreateDt] datetime2(7), [wStatus] char(1), [wUpdBy] bigint, [wUpdDt] datetime2(7), [wYearMth] varchar(6), [wOrgRID] BIGINT, [wNewRowID] BIGINT, [wGroupID] NVARCHAR(50), [wSunPeopleID] VARCHAR(50), [wLocation] VARCHAR(50) )
-		CREATE TABLE #stmpTeamMembers ( [tmpid] BIGINT IDENTITY, [RowID] bigint, [wTeamRID] bigint, [wUsrRID] bigint, [wCreateDt] datetime2(7), [wStatus] char(1), [wYearMth] varchar(6), [wOrgRID] BIGINT, [wNewRowID] BIGINT, [wNewTeamRID] BIGINT, [wRole] VARCHAR(30))
-		CREATE TABLE #stmpAgentFollow ( [tmpid] BIGINT IDENTITY, [RowID] bigint, [wCurDateTime] datetime2(7), [wAgentCodeIn] varchar(14), [wDeptRid] bigint, [wTeamRid] bigint, [wStatus] char(1), [wUpdBy] bigint, [wUpdDt] datetime2(7), [wYearMth] varchar(6), [wOrgRID] BIGINT, [wNewRowID] BIGINT, [wNewTeamRID] BIGINT )
-		CREATE TABLE #stmpAgentFollowDtl ( [tmpid] BIGINT IDENTITY, [RowID] bigint, [wAgentFollowRid] bigint, [wUsrRid] bigint, [wStatus] char(1), [wUpdBy] bigint, [wUpdDt] datetime2(7), [wYearMth] varchar(6), [wOrgRID] BIGINT, [wIsMainInCharge] CHAR(1), [wNewRowID] BIGINT, [wNewAgentFollowRid] bigint )
+		CREATE TABLE #stmpTeam ( 
+			[tmpid] BIGINT IDENTITY,  
+			[RowID] bigint, 
+			[wName] nvarchar(40), 
+			[wDeptRID] bigint, 
+			[wCreateDt] datetime2(7), 
+			[wStatus] char(1), 
+			[wUpdBy] bigint, 
+			[wUpdDt] datetime2(7), 
+			[wYearMth] varchar(6), 
+			[wOrgRID] BIGINT, 
+			[wNewRowID] BIGINT, 
+			[wGroupID] NVARCHAR(50), 
+			[wSunPeopleID] VARCHAR(50), 
+			[wLocation] VARCHAR(50),
+			[wExcludeMDKPI] char(1), 
+			[wKPIDevelopmentRateType] varchar(10)
+		)
+		CREATE TABLE #stmpTeamMembers ( 
+			[tmpid] BIGINT IDENTITY, 
+			[RowID] bigint, 
+			[wTeamRID] bigint, 
+			[wUsrRID] bigint, 
+			[wCreateDt] datetime2(7), 
+			[wStatus] char(1), 
+			[wYearMth] varchar(6), 
+			[wOrgRID] BIGINT, 
+			[wNewRowID] BIGINT, 
+			[wNewTeamRID] BIGINT, 
+			[wRole] VARCHAR(30)
+		)
+		CREATE TABLE #stmpAgentFollow ( 
+			[tmpid] BIGINT IDENTITY, 
+			[RowID] bigint, 
+			[wCurDateTime] datetime2(7), 
+			[wAgentCodeIn] varchar(14), 
+			[wDeptRid] bigint, 
+			[wTeamRid] bigint, 
+			[wStatus] char(1), 
+			[wUpdBy] bigint, 
+			[wUpdDt] datetime2(7), 
+			[wYearMth] varchar(6), 
+			[wOrgRID] BIGINT, 
+			[wNewRowID] BIGINT, 
+			[wNewTeamRID] BIGINT
+		)
+		CREATE TABLE #stmpAgentFollowDtl ( 
+			[tmpid] BIGINT IDENTITY, 
+			[RowID] bigint, 
+			[wAgentFollowRid] bigint, 
+			[wUsrRid] bigint, 
+			[wStatus] char(1), 
+			[wUpdBy] bigint, 
+			[wUpdDt] datetime2(7), 
+			[wYearMth] varchar(6), 
+			[wOrgRID] BIGINT, 
+			[wIsMainInCharge] CHAR(1), 
+			[wNewRowID] BIGINT, 
+			[wNewAgentFollowRid] bigint,
+			[wIsComm] CHAR(1)
+		)
 
 		INSERT INTO #stmpTeam (
 			RowID,
@@ -45,7 +102,9 @@ BEGIN
 			wOrgRID,
             wGroupID,
 			wSunPeopleID,
-			wLocation
+			wLocation,
+			wExcludeMDKPI,
+			wKPIDevelopmentRateType
 			)
 		SELECT mt.RowID,
 			mt.wName,
@@ -58,7 +117,9 @@ BEGIN
 			wOrgRID,
             mt.wGroupID,
 			mt.wSunPeopleID,
-			mt.wLocation
+			mt.wLocation,
+			mt.wExcludeMDKPI,
+			mt.wKPIDevelopmentRateType
 		FROM dbo.mTeam mt
 		WHERE mt.wYearMth = ''
 
@@ -98,15 +159,15 @@ BEGIN
 			wOrgRID
 			)
 		SELECT RowID,
-			wCurDateTime,
-			wAgentCodeIn,
-			wDeptRid,
-			wTeamRid,
-			wStatus,
-			wUpdBy,
-			wUpdDt,
+			maf.wCurDateTime,
+			maf.wAgentCodeIn,
+			maf.wDeptRid,
+			maf.wTeamRid,
+			maf.wStatus,
+			maf.wUpdBy,
+			maf.wUpdDt,
 			@pCloneYearMth AS wYearMth,
-			wOrgRID
+			maf.wOrgRID
 		FROM dbo.mAgentFollow maf
 		WHERE maf.wYearMth = ''
 
@@ -120,17 +181,19 @@ BEGIN
 			wUpdDt,
 			wYearMth,
 			wOrgRID,
-			wIsMainInCharge
+			wIsMainInCharge,
+			wIsComm
 			)
 		SELECT RowID,
-			wAgentFollowRid,
-			wUsrRid,
-			wStatus,
-			wUpdBy,
-			wUpdDt,
+			mafd.wAgentFollowRid,
+			mafd.wUsrRid,
+			mafd.wStatus,
+			mafd.wUpdBy,
+			mafd.wUpdDt,
 			@pCloneYearMth AS wYearMth,
-			wOrgRID,
-			mafd.wIsMainInCharge
+			mafd.wOrgRID,
+			mafd.wIsMainInCharge,
+			mafd.wIsComm
 		FROM dbo.mAgentFollowDtl mafd
 		WHERE mafd.wYearMth = ''
 
@@ -253,7 +316,10 @@ BEGIN
 					  wYearMth,
 					  wOrgRID,
                       wGroupID,
-					  wSunPeopleID
+					  wSunPeopleID,
+					  wLocation,
+					  wExcludeMDKPI,
+					  wKPIDevelopmentRateType
 					)
 			SELECT wNewRowID ,
 				   wName ,
@@ -265,7 +331,10 @@ BEGIN
 				   wYearMth,
 				   wOrgRID,
                    wGroupID,
-				   wSunPeopleID
+				   wSunPeopleID,
+				   wLocation,
+				   wExcludeMDKPI,
+				   wKPIDevelopmentRateType
 			FROM #stmpTeam
 
 
@@ -324,7 +393,8 @@ BEGIN
 					  wUpdDt,
 					  wYearMth,
 					  wOrgRID,
-					  wIsMainInCharge )
+					  wIsMainInCharge,
+					  wIsComm )
 			SELECT wNewRowID ,
 				   wAgentFollowRid ,--wNewAgentFollowRid ,
 				   wUsrRid ,
@@ -333,8 +403,35 @@ BEGIN
 				   wUpdDt ,
 				   wYearMth,
 				   wOrgRID,
-				   wIsMainInCharge
+				   wIsMainInCharge,
+				   wIsComm
 			FROM #stmpAgentFollowDtl
+
+			UPDATE mafd SET mafd.wIsComm = 'N'
+			FROM dbo.mAgentFollow maf 
+			INNER JOIN dbo.mAgentFollowDtl mafd ON maf.RowID = mafd.wAgentFollowRid AND mafd.wYearMth = maf.wYearMth
+			INNER JOIN dbo.mDepartment md ON md.wCode = 'DEVELOP' AND md.RowID = maf.wDeptRid
+			WHERE maf.wStatus = 'A' AND maf.wYearMth = '' AND mafd.wStatus = 'T' AND mafd.wIsComm = 'Y'
+
+			;WITH cteAgentFollow AS (
+				SELECT maf.wAgentCodeIn, ma.wAgentCode_Display,ma.wCName, count(1) AS wCount
+				FROM dbo.mAgentFollow maf 
+				INNER JOIN dbo.mAgentFollowDtl mafd ON maf.RowID = mafd.wAgentFollowRid AND mafd.wStatus = maf.wStatus AND mafd.wYearMth = maf.wYearMth
+				INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = maf.wAgentCodeIn
+				INNER JOIN dbo.mTeam mt ON mt.RowId = maf.wTeamRid AND mt.wStatus = 'A' AND mt.wYearMth = ''
+				INNER JOIN dbo.mUsr mu ON mu.RowID = mafd.wUsrRid AND mu.wStatus = 'ACTIVE'
+				INNER JOIN dbo.mDepartment md ON md.wCode = 'DEVELOP' AND md.RowID = maf.wDeptRid
+				WHERE maf.wStatus = 'A' AND maf.wYearMth = ''
+				GROUP BY maf.wAgentCodeIn, ma.wAgentCode_Display,ma.wCName
+				HAVING count(1) > 1
+			)
+			UPDATE mafd SET mafd.wIsComm = 'Y'
+			FROM dbo.mAgentFollow maf 
+			INNER JOIN dbo.mAgentFollowDtl mafd ON maf.RowID = mafd.wAgentFollowRid AND mafd.wStatus = maf.wStatus AND mafd.wYearMth = maf.wYearMth AND mafd.wIsComm = 'N'
+			INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = maf.wAgentCodeIn 
+			INNER JOIN dbo.mDepartment md ON md.wCode = 'DEVELOP' AND md.RowID = maf.wDeptRid
+			LEFT JOIN cteAgentFollow caf ON maf.wAgentCodeIn = caf.wAgentCodeIn
+			WHERE maf.wStatus = 'A' AND maf.wYearMth = '' AND caf.wAgentCodeIn IS NULL
 
 		--SELECT * FROM #stmpTeam st
 		--SELECT * FROM #stmpTeamMembers stm

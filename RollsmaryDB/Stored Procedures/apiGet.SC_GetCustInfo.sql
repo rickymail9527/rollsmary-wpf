@@ -22,7 +22,7 @@ BEGIN
 
 	BEGIN TRY
 		SET @pCageCodeIn = ISNULL(@pCageCodeIn,'');
-	  /*
+		/*
 		--dbml
 		DECLARE @sRtnLst TABLE
 		(
@@ -30,7 +30,7 @@ BEGIN
 			wRollAgentCodeIn		VARCHAR(14),
 			wRollTranNo				VARCHAR(14),
 			wAgentCode_Display		NVARCHAR(30),
-			wAgentName				NVARCHAR(40),
+			wAgentName				NVARCHAR(50),
     		wAccountType			NVARCHAR(120),
 			wRollInDateTime			DATETIME2,
 			wRollCurrCode			VARCHAR(3),
@@ -58,14 +58,24 @@ BEGIN
 			wRecType				VARCHAR(1)
 		);
 		SELECT * FROM @sRtnLst return
-		*/
+		--*/
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);							
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 		;With cteAllRollTran AS
 		(
-			Select RowID, wTranNo, wAgentCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wTranNo, wAgentCodeIn from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wTranNo, wAgentCodeIn from dbo.eRollTran WITH (nolock)
 		)
@@ -98,7 +108,7 @@ BEGIN
 		(
 			Select RowID, wAgentCodeIn, wCurrCode, wInDateTime, wStatus, wShowType, wRefNoBPlay, wRefNoOperate, wTelbSessionID,
 			wTranNo
-			from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wCurrCode, wInDateTime, wStatus, wShowType, wRefNoBPlay, wRefNoOperate, wTelbSessionID,
 			wTranNo 
@@ -178,7 +188,7 @@ BEGIN
 						+ (CASE WHEN ISNULL(ac.wShareAmt,0) >0 THEN ', ' + N'股東' ELSE '' END)					
 						+ (CASE WHEN DATEDIFF(day, ISNULL(a.wCreateDate, GETDATE()), GETDATE())<=14 THEN ', ' + N'新開戶' ELSE '' END)
 						+ (CASE WHEN ISNULL(ab.wStoreCashChip,0) > 5000000 THEN ', ' + N'大額' ELSE '' END)
-						+ (CASE WHEN ISNULL(mae.wMarketLevelType, 'EMPTY') != 'EMPTY' THEN lup2.wTitle ELSE '' END)
+						+ (CASE WHEN (CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END)  != 'EMPTY' THEN lup2.wTitle ELSE '' END)
 			) as wAccountType, 
 			cwlg.wRollInDateTime, cwlg.wRollCurrCode, ISNULL(cwlg.wTotCapitalAmt,0) as wTotCapitalAmt, cwlg.wCustomerCount, cwlg.wBetType,	
 			ISNULL(cwlg.wTotWinLoss,0) as wTotWinLoss, ISNULL(cwlg.wTotRollingAmt,0) as wTotRollingAmt,
@@ -189,6 +199,7 @@ BEGIN
 		FROM cteWinLossTranGroup cwlg
 			INNER JOIN dbo.mAgent a on a.wAgentCodeIn = cwlg.wRollAgentCodeIn
 			LEFT JOIN dbo.mAgentExt AS mae ON a.wAgentCodeIn = mae.wAgentCodeIn
+			LEFT JOIN mAgentIdentity mi ON mi.wAgentCodeIn = a.wAgentCodeIn AND mi.wType = 'STAR'
 			LEFT JOIN dbo.mLookUp lup on lup.wType = 'AGENT_ACCT_TYPE' And lup.wCode = a.wAccountType
 			LEFT JOIN dbo.mLookUp lup2 on lup2.wType = 'MarketLevelType' And lup2.wCode = a.wAccountType
 			LEFT JOIN cteAgentBal AS ab ON ab.wAgentCodeIn = cwlg.wRollAgentCodeIn AND ab.wCurrCode = cwlg.wRollCurrCode
@@ -221,4 +232,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#WinLossTran') IS NOT NULL
 		DROP TABLE #WinLossTran
 END
+
+
 GO

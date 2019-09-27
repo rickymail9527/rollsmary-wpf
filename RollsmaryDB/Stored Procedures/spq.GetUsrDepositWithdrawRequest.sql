@@ -55,9 +55,20 @@ AS
 		--	@dFirstRow = ( @pPageNum - 1 ) * @pPageSize + 1,
 		--	@dLastRow = @pPageNum * @pPageSize;
 
-		DECLARE @sUseArch VARCHAR(1)
-    	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+		--DECLARE @sUseArch VARCHAR(1)
+  --  	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
         
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1),
+				@sUseArchUsrDepositWithdrawRequest VARCHAR(1);
+
+		SET @sTable = 'eUsrDepositWithdrawRequest';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchUsrDepositWithdrawRequest OUTPUT;	--varchar(1)
+
         ;WITH	cteAllUsrDepositWithdrawRequest
 				  AS (
 					SELECT RowID, wTranType, wUsrRid, wAmount, wCompNo, wCageCodeIn, wCurrCode, wFxRate, wRemark, wIsVoid,
@@ -66,7 +77,7 @@ AS
 					UNION ALL
 					SELECT RowID, wTranType, wUsrRid, wAmount, wCompNo, wCageCodeIn, wCurrCode, wFxRate, wRemark, wIsVoid,
 					wCurDateTime, wUpdBy, wRefNo, wOrgDate, wStatus, wUpdDt, wCounter 
-					FROM arch.vwUsrDepositWithdrawRequest AS vudwr WITH (nolock) WHERE @sUseArch = 'Y'
+					FROM arch.vwUsrDepositWithdrawRequest AS vudwr WITH (nolock) WHERE @sUseArchUsrDepositWithdrawRequest = 'Y'
 					),
 				cteComp
 				  AS (

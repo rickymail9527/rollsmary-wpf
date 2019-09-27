@@ -51,7 +51,7 @@ BEGIN
 	declare @sYearMth varchar(6)
 	declare @sStartDate datetime
 	declare	@sEndDate	DATETIME
-    DECLARE @sExpType VARCHAR(2)
+    --DECLARE @sExpType VARCHAR(2)
 
 	If @pYearMth !=''	
 		-- User Assigned YYYYMM
@@ -60,7 +60,7 @@ BEGIN
 		-- Get Current Date of Shift
 		SET @sYearMth = CONVERT(VARCHAR(6), GETDATE(),112)
 	
-	SET @sExpType = IIF(@pExpType = 'CardExp','UO','');
+	--SET @sExpType = IIF(@pExpType = 'CardExp','UO','');
 	
 
 	----######Testing purpose
@@ -71,7 +71,7 @@ BEGIN
 
 	;WITH cteTran AS(
 		SELECT 
-		   (CASE WHEN e.wExpGroup = 'UO' THEN 'CardExp' ELSE 'Exp' END) AS wExpType,  -- 返回wExpType 20180313
+		   (CASE WHEN (e.wExpGroup = 'UO' AND e.wExpType In ('E')) THEN 'CardExp' ELSE 'Exp' END) AS wExpType,  -- 返回wExpType 20180313
 			e.wAgentCodeIn,
 			e.wCompNo,
 			e.wCageCodeIn,
@@ -90,8 +90,8 @@ BEGIN
 			wAgentCodeIn = @pAgentCodeIn		
 			AND (wCurCode=@pCurrCode OR @pCurrCode='')
 			AND m.wYear+m.wMonth=@sYearMth
-			AND ((@pExpType = 'CardExp' AND  e.wExpGroup = @sExpType) 
-				  OR (@pExpType = 'Exp' AND ISNULL(e.wExpGroup,'') <> 'UO')
+			AND ((@pExpType = 'CardExp' AND  e.wExpGroup = 'UO' AND e.wExpType = 'E') 
+				  OR (@pExpType = 'Exp' AND (ISNULL(e.wExpGroup,'') <> 'UO' OR (e.wExpGroup = 'UO' AND e.wExpType = 'I')))
 				  OR (ISNULL(@pExpType,'') = ''))			-- @pExpType 可選填或全部 20180312  API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
 	)
 	SELECT 

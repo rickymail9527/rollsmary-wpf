@@ -248,7 +248,7 @@ CREATE PROCEDURE [apiSet].[SC_SetExpTran]
 					wForeignTranRefNo = '', 
 					wFxRateHKD = @sFxRateHKD, 
 					wFxRateRMB = @sFxRateRMB, 
-					wExpDesc = '',
+					wExpDesc = N'戶口扣數',
 					wExtUpdBy = '',
 					wAmountActual_CRM=@pAmountActual_CRM,
 					wInvoiceDateTime_CRM = NULL,
@@ -294,4 +294,5 @@ ERRHANDLE:
 		EXEC spa.WriteErrorLog -1, -1, @sProcedureName, @sErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 		SELECT * FROM @sReturn 
 	END
+
 GO

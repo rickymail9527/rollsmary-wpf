@@ -51,7 +51,11 @@ BEGIN
 
 	if isnull(@pYearMth,'')=''
 	begin		
-		set @pYearMth =convert(varchar (6), getdate(), 112)
+		--set @pYearMth =convert(varchar (6), getdate(), 112) 
+		--2018-10-09 OP#22408 改成用mSettlePeriod的中央賬房拿數據
+		SELECT @pYearMth = msp.wYear + msp.wMonth
+		FROM dbo.mSettlePeriod msp WITH(NOLOCK)
+		WHERE msp.wCompNo = 95 AND getdate() BETWEEN msp.wStartDateTime AND msp.wEndDateTime
 	end
 	
 

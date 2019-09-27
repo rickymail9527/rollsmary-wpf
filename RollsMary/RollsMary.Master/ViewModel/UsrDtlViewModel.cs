@@ -119,6 +119,11 @@ namespace RollsMary.Master.ViewModel {
                 return false;
             }
 
+            if (IsAddNew && UsrResult.wCheckActionMode == null) {
+                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+                return false;
+            }
+
             // Check Password
             if (!string.IsNullOrEmpty(UsrResult.wNewPwd)) {
                 //Regex _reg = new Regex("^(?=.*[0-9a-zA-Z]).{6,10}$");   // no special characters, 6-10 characters in length.

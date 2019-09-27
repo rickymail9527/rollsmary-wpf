@@ -220,7 +220,7 @@
                                                     <TextBlock
                                                         Margin="0"
                                                         HorizontalAlignment="Center"
-                                                        Text="{Binding Path=Rank}" />
+                                                        Text="{Binding Path=Ranking}" />
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -291,7 +291,7 @@
                                                     <TextBlock
                                                         Margin="0"
                                                         HorizontalAlignment="Center"
-                                                        Text="{Binding Path=Level}" />
+                                                        Text="{Binding Path=RecLevel}" />
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -302,7 +302,7 @@
                                                     <TextBlock
                                                         Margin="0"
                                                         HorizontalAlignment="Center"
-                                                        Text="{Binding Path=Exp}" />
+                                                        Text="{Binding Path=RecExp}" />
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>

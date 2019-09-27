@@ -23,13 +23,22 @@ BEGIN
 	FROM cteAllCustWinLossTran ecwlt
 	WHERE ecwlt.wRollTranNo = @pRollTranNo
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sMaxDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sMaxDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCustWinLossTran VARCHAR(1);
+
+	SET @sTable = 'eCustWinLossTran';
+	SET @sDateTime = @sMaxDate ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustWinLossTran OUTPUT;
 
 	;WITH cteAllCustWinLossTran AS (
 		SELECT RowID, wDate, wRollTranNo, wWinLoss FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 		UNION ALL
-		SELECT RowID, wDate, wRollTranNo, wWinLoss FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wDate, wRollTranNo, wWinLoss FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArcheCustWinLossTran = 'Y'
 	)
 	SELECT @pRollTranNo AS wRollTranNo,
 		SUM(ISNULL(ecwlt.wWinLoss, 0)) AS wTotWinLoss

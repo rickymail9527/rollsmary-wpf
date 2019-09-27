@@ -76,7 +76,7 @@ BEGIN
 		WHERE 
 			wLvlAgentCodeIn = @pAgentCodeIn 
 		AND 
-			(wEffectYearMth <= @sYearMth AND (wExpireYearMth='' OR wExpireYearMth > = @sYearMth))
+			(wEffectYearMth <= @sYearMth AND (wExpireYearMth='' OR wExpireYearMth > = @sYearMth)) 
 		GROUP BY 
 			wAgentCodein
 	)
@@ -159,6 +159,7 @@ BEGIN
 		dbo.mAgent m with (nolock) on m.wAgentCodeIn =s.wAgentCodeIn
 	inner join 
 		dbo.mAgent up with (nolock) on up.wAgentCodeIn =s.wAgentCodeIn_Up
+	WHERE m.wStatus = 'A'
 	order by 
 		wLevel, m.wAgentCode
 

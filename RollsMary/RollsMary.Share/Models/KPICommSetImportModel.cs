@@ -83,6 +83,15 @@ namespace RollsMary.Share.Models {
             }
         }
 
+        [Description("老闆客")]
+        public string wIsBossCustomerStr { get; set; }
+
+        public string wIsBossCustomer {
+            get {
+                return Global.OptionLst.YesNoOptLst.Options.Where(m => m.Title == wIsBossCustomerStr).Select(s => s.Key).FirstOrDefault();
+            }
+        }
+
         [Description("佣金(每10萬)")]
         public decimal wCommRate { get; set; }
     }

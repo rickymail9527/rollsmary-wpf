@@ -31,8 +31,25 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran VARCHAR(1),
+				@sUseArchSettleTranInstant VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleTranInstant';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleTranInstant OUTPUT;	--varchar(1)
 
 	SET @pUserLineGrp = ISNULL(@pUserLineGrp,'');
 	DECLARE @tempLineGrp TABLE(
@@ -154,11 +171,11 @@ BEGIN
 		vsti.wSettleType, vsti.wAgentCodeIn, vsti.wType, vsti.wPaidCompNo, vsti.wVoidDate, vsti.wStatus, vsti.wPaidDate, vsti.wVoidShift,
 		vsti.wPaidShift, vsti.wVoidUpdBy, vsti.wPaidBy, vsti.wVoidUpdDt, vsti.wPaidDt, vsti.wSettleLineGrp, vsti.wRemark, vsti.wRemarkCancel,
 		vsti.wSettleCurrCode, vsti.wCommissionCutoff, vsti.wEliteMember, vsti.wToAgentCodeIn, vsti.wVoidCompNo, vsti.wCustomerRid
-		FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArchSettleTranInstant = 'Y'
 	), cteAllSettleTran AS (
 		 SELECT wYearMth, wAgentCodeIn FROM dbo.eSettleTran AS est with (nolock)
 		 UNION ALL
-		 SELECT wYearMth, wAgentCodeIn FROM arch.vwSettleTran AS vst with (nolock) WHERE @sUseArch = 'Y'
+		 SELECT wYearMth, wAgentCodeIn FROM arch.vwSettleTran AS vst with (nolock) WHERE @sUseArchSettleTran = 'Y'
 	),
 	cteView
 		AS

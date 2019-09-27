@@ -71,6 +71,15 @@ BEGIN
 	   LEFT JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = a.wAgentCodeIn
 	   WHERE emcn.RowID = @pReferRid
 		    AND @pType = 'MDCONTACT'
+	   UNION
+	   SELECT TOP 1
+		  a.wAgentCodeIn,
+		  mae.wIsPatron
+	   FROM dbo.eRollTran AS ert
+	   INNER JOIN dbo.mAgent AS a ON ert.wAgentCodeIn = a.wAgentCodeIn
+	   LEFT JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = a.wAgentCodeIn
+	   WHERE ert.RowID = @pReferRid
+		    AND @pType = 'ROLLTRAN'
     )
     SELECT @sAgentCodeIn = wAgentCodeIn, @sIsPatron = wIsPatron FROM cteAllTran;
 

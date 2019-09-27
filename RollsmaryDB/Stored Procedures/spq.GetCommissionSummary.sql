@@ -30,8 +30,22 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
+	--DECLARE @sUseArch VARCHAR(1)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran_TryRun VARCHAR(1),
+			@sUseArcheSettleTran VARCHAR(1);
 
+	SET @sTable = 'eSettleTran_TryRun';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT; 	
+
+	SET @sTable = 'eSettleTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT; 	
 	/* For edmx*/
 	/*
 	DECLARE @rtn TABLE (
@@ -586,7 +600,7 @@ BEGIN
 					--SELECT @sSettleExcludeLineGrp
 			END
 
-			SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+			--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
 
 			;WITH cteAllSettleTran AS (
 			    SELECT RowID,
@@ -727,7 +741,7 @@ BEGIN
 				    wIVRAuthBy,
 				    wIVRAuthDt,
 				    wExpRemainFinal_Normal,
-				    wExpRemainFinal_Card FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+				    wExpRemainFinal_Card FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 			)
 			INSERT INTO #sSettleTranOrgData (
 				RowID,
@@ -1178,7 +1192,7 @@ BEGIN
 					--SELECT @sSettleExcludeLineGrp
 			END
 
-			SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+			--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
 
 			;WITH cteAllSettleTran_TryRun AS (
 				SELECT
@@ -1199,7 +1213,7 @@ BEGIN
 				    wRemarkCancel, wDrinkToCashRate, wLocationGrp, wCurTotExp_Org, wCurTotExp_CardOrg, wCurTotExpFxRate, wGlobalPoint_InHKD, wGlobalPointUse_InHKD,
 				    wGlobalPointUse_InForeignCurr, wGlobalPointFxRateToLocal, wCommissionCutoffHKD, wCentralUpdBy, wAuthBy, wIVRAuthBy, wIVRAuthDt, wExpRemainFinal_Normal,
 				    wExpRemainFinal_Card
-				FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArch = 'Y'
+				FROM arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArcheSettleTran_TryRun = 'Y'
 			)
 			INSERT INTO #sSettleTranOrgData (
 				RowID,

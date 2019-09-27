@@ -4,8 +4,8 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[SUNMD_GetMDContactNotesByRowID] (
 /*
-	exec [apiGet].[SUNMD_GetMDContactNotesByRowID] 10000000010000
-
+	exec [apiGet].[SUNMD_GetMDContactNotesByRowID] 10000000010969,0
+	
 */
 	@pRollTranNo    VARCHAR(14),
 	@pRowID			BIGINT
@@ -22,6 +22,7 @@ BEGIN
 				rd.wTranNo,
 				SUM(rd.wRollingHKD) AS wTotalRolling
 			FROM dbo.eRollTranDtl rd
+			WHERE wTranNo = @pRollTranNo
 			GROUP BY rd.wCompNo,
 				rd.wTranNo
 			),
@@ -45,6 +46,7 @@ BEGIN
 			ISNULL(wls.wWinLoss, 0) AS wWinLoss,
 
 			md.wAgentType,
+			md.wAuthIdentity,
 			md.wContactRemark,
 			md.wOnSiteContactBy,
 			mu.wCName AS wOnSiteContactByCName,
@@ -53,11 +55,16 @@ BEGIN
 			md.wUpdBy,
 			mu3.wCName AS wUpdByCName,
 			md.wUpdDt,
-			md.wOnSiteRemark
+			md.wOnSiteRemark,
+			md.wMDAgentType,
+			ag.wNickName, 
+			mdag.wAgentCodeIn AS wMDAgentCodeIn,
+			mdag.wNickName AS wMDNickName
+
 		FROM dbo.eMDContactNotes AS md
 		INNER JOIN dbo.eRollTran ert
 			ON ert.wTranNo = md.wRollTranNo
-		INNER JOIN cteRollingSum rd
+		LEFT JOIN cteRollingSum rd
 			ON ert.wTranNo = rd.wTranNo
 		LEFT JOIN cteWinLossSum wls
 			ON wls.wRollTranNo = ert.wTranNo
@@ -69,7 +76,12 @@ BEGIN
 			ON mu2.RowID = md.wFollowBy
 		LEFT OUTER JOIN dbo.mUsr mu3
 			ON mu3.RowID = md.wUpdBy
+		INNER JOIN mAgent ag
+		ON ag.wAgentCodeIn = ert.wAgentCodeIn AND ag.wType = 'AGENT'
+		LEFT JOIN mAgent mdag
+		ON mdag.wUpLvlAgentCodeIn = ert.wAgentCodeIn AND mdag.wType = 'AUTH' AND mdag.wStatus = 'A' AND mdag.wAuthIdentity ='MDBOSS'
 		WHERE md.RowID = @pRowID
+		
 	END
 	ELSE
     BEGIN
@@ -90,9 +102,9 @@ BEGIN
 			GROUP BY wRollTranNo
 			)
 		SELECT 
-			md.RowID,
+			ISNULL(md.RowID,0) AS RowID,
 			ert.wAgentCodeIn,
-			md.wRollTranNo,
+			ert.wTranNo as wRollTranNo,
 			ert.wInDateTime,
 			ert.wOutDateTime,
 			ert.wCompNo,
@@ -101,20 +113,26 @@ BEGIN
 			rd.wTotalRolling,
 			ISNULL(wls.wWinLoss, 0) AS wWinLoss,
 
-			md.wAgentType,
-			md.wContactRemark,
-			md.wOnSiteContactBy,
-			mu.wCName AS wOnSiteContactByCName,
-			md.wFollowBy,
-			mu2.wCName AS wFollowByCName,
-			md.wUpdBy,
-			mu3.wCName AS wUpdByCName,
-			md.wUpdDt,
-			md.wOnSiteRemark
-		FROM dbo.eMDContactNotes AS md
-		INNER JOIN dbo.eRollTran ert
+			ISNULL(md.wAgentType,'') as wAgentType,
+			ISNULL(md.wAuthIdentity,'') AS wAuthIdentity,
+			ISNULL(md.wContactRemark,'') as wContactRemark,
+			ISNULL(md.wOnSiteContactBy,0) as wOnSiteContactBy,
+			ISNULL(mu.wCName,'') AS wOnSiteContactByCName,
+			ISNULL(md.wFollowBy,0) as wFollowBy,
+			ISNULL(mu2.wCName,'') AS wFollowByCName,
+			ISNULL(md.wUpdBy,0) as wUpdBy,
+			ISNULL(mu3.wCName,'') AS wUpdByCName,
+			ISNULL(md.wUpdDt,'') as wUpdDt,
+			ISNULL(md.wOnSiteRemark,'') as wOnSiteRemark,
+			ISNULL(md.wMDAgentType,'') as wMDAgentType,
+			ag.wNickName, 
+			mdag.wAgentCodeIn AS wMDAgentCodeIn,
+			mdag.wNickName AS wMDNickName
+
+		FROM dbo.eRollTran ert
+		LEFT JOIN dbo.eMDContactNotes AS md
 			ON ert.wTranNo = md.wRollTranNo
-		INNER JOIN cteRollingSum rd
+		LEFT JOIN cteRollingSum rd
 			ON ert.wTranNo = rd.wTranNo
 		LEFT JOIN cteWinLossSum wls
 			ON wls.wRollTranNo = ert.wTranNo
@@ -126,7 +144,11 @@ BEGIN
 			ON mu2.RowID = md.wFollowBy
 		LEFT OUTER JOIN dbo.mUsr mu3
 			ON mu3.RowID = md.wUpdBy
-		WHERE md.wRollTranNo = @pRollTranNo
+		INNER JOIN mAgent ag
+		ON ag.wAgentCodeIn = ert.wAgentCodeIn AND ag.wType = 'AGENT'
+		LEFT JOIN mAgent mdag
+		ON mdag.wUpLvlAgentCodeIn = ert.wAgentCodeIn AND mdag.wType = 'AUTH' AND mdag.wStatus = 'A' AND mdag.wAuthIdentity ='MDBOSS'
+		WHERE ert.wTranNo = @pRollTranNo
 	END
 END
 

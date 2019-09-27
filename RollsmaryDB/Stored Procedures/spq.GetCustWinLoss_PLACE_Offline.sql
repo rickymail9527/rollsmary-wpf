@@ -26,6 +26,8 @@ BEGIN
 		by Nick
 		*****
 	*/
+
+	/*
 	DECLARE @RTN table(
 			RowID bigint not null,
 			wCompLocation varchar(50),
@@ -122,10 +124,16 @@ BEGIN
 			wIpadTableAmount numeric,
 			wFollower nVARCHAR(30),
 			wOpenSMSStatus CHAR(1),
-			wCnt INT	
+			wCnt INT,
+			wLastRowID bigint,
+			wLastStatus char(1),
+			wLastPotentialSMS CHAR(1)
 	)
-	--select * from @RTN 
-	--return
+
+
+	select * from @RTN 
+	return
+	--*/
 
 	DECLARE @sOpNewDbFlow  VARCHAR(1);
 	SET @sOpNewDbFlow =  RollsMary.dbo.fnGetIsOpNewDbFlow();
@@ -210,7 +218,7 @@ BEGIN
 		SELECT RowID, wCompNo, wCageCodeIn, wRollTranNo, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wLikeRemark,
 		wCustRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wCurrCode,
 		wOperateType, wPlayType, wStatus, wUpdBy, wUpdDt, wAgentType, wCustomerRid, wRollingAmt, wBatchNo, wRouteSessionID,
-		wRouteUsrID, wRemark, wRelateCustWLTranRID, wIsShareGame, wIsGambleTableUp, wGambleTableUpAmt, wPotentialSMS, wSeatType,
+		wRouteUsrID, wRemark, (CASE WHEN ISNULL(ecwlt.wRelateCustWLTranRID,0) = 0 THEN ecwlt.RowID ELSE ecwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, wIsShareGame, wIsGambleTableUp, wGambleTableUpAmt, wPotentialSMS, wSeatType,
 		wOccupiedTable, wSMSRemark, wShowSMSRemark, wMDAgentType, wOpenSMSStatus
 		FROM RollsMary_Offline.dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 		WHERE @pCurrCode = '' OR ecwlt.wCurrCode = @pCurrCode
@@ -218,7 +226,7 @@ BEGIN
 		SELECT RowID, wCompNo, wCageCodeIn, wRollTranNo, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wLikeRemark,
 		wCustRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wCurrCode,
 		wOperateType, wPlayType, wStatus, wUpdBy, wUpdDt, wAgentType, wCustomerRid, wRollingAmt, wBatchNo, wRouteSessionID,
-		wRouteUsrID, wRemark, wRelateCustWLTranRID, wIsShareGame, wIsGambleTableUp, wGambleTableUpAmt, wPotentialSMS, wSeatType,
+		wRouteUsrID, wRemark, (CASE WHEN ISNULL(wRelateCustWLTranRID,0) = 0 THEN RowID ELSE wRelateCustWLTranRID END) AS wRelateCustWLTranRID, wIsShareGame, wIsGambleTableUp, wGambleTableUpAmt, wPotentialSMS, wSeatType,
 		wOccupiedTable, wSMSRemark, wShowSMSRemark, wMDAgentType , wOpenSMSStatus
 		FROM RollsMary_Offline.arch.vwCustWinLossTran AS vcwlt WITH (nolock)
 		WHERE @pCurrCode = '' OR vcwlt.wCurrCode = @pCurrCode
@@ -226,7 +234,7 @@ BEGIN
 		SELECT ecwlt.RowID, ecwlt.wCompNo, ecwlt.wCageCodeIn, ecwlt.wRollTranNo, ecwlt.wDate, ecwlt.wCapitalAmt, ecwlt.wCapitalRemark, ecwlt.wLeaveRemark, ecwlt.wLikeRemark,
 		ecwlt.wCustRemark, ecwlt.wStartTime, ecwlt.wEndTime, ecwlt.wWinLoss, ecwlt.wFxRate, ecwlt.wTableCodeIn, ecwlt.wRealEndTime, ecwlt.wRealStartTime, ecwlt.wCurrCode,
 		ecwlt.wOperateType, ecwlt.wPlayType, ecwlt.wStatus, ecwlt.wUpdBy, ecwlt.wUpdDt, ecwlt.wAgentType, ecwlt.wCustomerRid, ecwlt.wRollingAmt, ecwlt.wBatchNo, ecwlt.wRouteSessionID,
-		ecwlt.wRouteUsrID, ecwlt.wRemark, ecwlt.wRelateCustWLTranRID, ecwlt.wIsShareGame, ecwlt.wIsGambleTableUp, ecwlt.wGambleTableUpAmt, ecwlt.wPotentialSMS, ecwlt.wSeatType,
+		ecwlt.wRouteUsrID, ecwlt.wRemark, (CASE WHEN ISNULL(ecwlt.wRelateCustWLTranRID,0) = 0 THEN ecwlt.RowID ELSE ecwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, ecwlt.wIsShareGame, ecwlt.wIsGambleTableUp, ecwlt.wGambleTableUpAmt, ecwlt.wPotentialSMS, ecwlt.wSeatType,
 		ecwlt.wOccupiedTable, ecwlt.wSMSRemark, ecwlt.wShowSMSRemark, ecwlt.wMDAgentType, ecwlt.wOpenSMSStatus
 		FROM RollsMary.dbo.eCustWinLossTran AS ecwlt WITH (nolock)		
 		LEFT JOIN cteAllWriteCustWinLossTran wcwlt ON wcwlt.RowID = ecwlt.RowID
@@ -236,7 +244,7 @@ BEGIN
 		SELECT vcwlt.RowID, vcwlt.wCompNo, vcwlt.wCageCodeIn, vcwlt.wRollTranNo, vcwlt.wDate, vcwlt.wCapitalAmt, vcwlt.wCapitalRemark, vcwlt.wLeaveRemark, vcwlt.wLikeRemark,
 		vcwlt.wCustRemark, vcwlt.wStartTime, vcwlt.wEndTime, vcwlt.wWinLoss, vcwlt.wFxRate, vcwlt.wTableCodeIn, vcwlt.wRealEndTime, vcwlt.wRealStartTime, vcwlt.wCurrCode,
 		vcwlt.wOperateType, vcwlt.wPlayType, vcwlt.wStatus, vcwlt.wUpdBy, vcwlt.wUpdDt, vcwlt.wAgentType, vcwlt.wCustomerRid, vcwlt.wRollingAmt, vcwlt.wBatchNo, vcwlt.wRouteSessionID,
-		vcwlt.wRouteUsrID, vcwlt.wRemark, vcwlt.wRelateCustWLTranRID, vcwlt.wIsShareGame, vcwlt.wIsGambleTableUp, vcwlt.wGambleTableUpAmt, vcwlt.wPotentialSMS, vcwlt.wSeatType,
+		vcwlt.wRouteUsrID, vcwlt.wRemark, (CASE WHEN ISNULL(vcwlt.wRelateCustWLTranRID,0) = 0 THEN vcwlt.RowID ELSE vcwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID, vcwlt.wIsShareGame, vcwlt.wIsGambleTableUp, vcwlt.wGambleTableUpAmt, vcwlt.wPotentialSMS, vcwlt.wSeatType,
 		vcwlt.wOccupiedTable, vcwlt.wSMSRemark, vcwlt.wShowSMSRemark, vcwlt.wMDAgentType, vcwlt.wOpenSMSStatus
 		FROM RollsMary.arch.vwCustWinLossTran AS vcwlt WITH (nolock)
 		LEFT JOIN cteAllWriteCustWinLossTran wcwlt ON wcwlt.RowID = vcwlt.RowID
@@ -301,6 +309,25 @@ BEGIN
 		where wStatus = 'O'
 		group by wAgentCodeIn
 	),
+
+	cteLastCustWinLossRelateMaxDate AS(
+		SELECT MAX(ecwlt2.wDate) AS wDate, ecwlt.wRelateCustWLTranRID
+		FROM #sAllCustWinLossTran AS ecwlt WITH (nolock)
+		INNER JOIN #sAllCustWinLossTran ecwlt2 ON ecwlt2.wRelateCustWLTranRID = ecwlt.wRelateCustWLTranRID
+		WHERE ecwlt.RowID = @pRowID
+		GROUP BY ecwlt.wRelateCustWLTranRID
+	), cteCustWinLossRelate AS (
+		SELECT @pRowID AS RowID, ecwlt.RowID AS wLastRowID, ecwlt.wStatus AS wLastStatus, ecwlt.wPotentialSMS AS wLastPotentialSMS
+		FROM cteLastCustWinLossRelateMaxDate clcwlrmd 
+		INNER JOIN #sAllCustWinLossTran AS ecwlt WITH (nolock) ON clcwlrmd.wRelateCustWLTranRID = ecwlt.wRelateCustWLTranRID AND ecwlt.wDate = clcwlrmd.wDate
+	),
+	cteWinLossTran
+	AS (
+		SELECT *
+		FROM #sAllCustWinLossTran ecwlt
+		WHERE ecwlt.wCurrCode = @pCurrCode
+			OR @pCurrCode = ''
+		),
 	cteAllOperateTranDtl AS (
 		  SELECT eotd.RowID, eotd.wStatusOperate, eotd.wStatusPlace, eotd.wAmount, eotd.wRolling, eotd.wWinLoss, eotd.wRollTranNo FROM RollsMary.dbo.eOperateTranDtl AS eotd
 		--   UNION ALL
@@ -408,7 +435,10 @@ BEGIN
 			cwdr.wLeaveRemark_IPad AS wIpadLeaveRemark,
 			cwdr.wTableAmt_IPad AS wIpadTableAmount,
 			@sFollowStaff AS wFollower,
-			cwt.wOpenSMSStatus
+			cwt.wOpenSMSStatus,
+			ccwlr.wLastRowID,
+			ccwlr.wLastStatus,
+			ccwlr.wLastPotentialSMS
 		FROM #sAllCustWinLossTran AS cwt
 		LEFT JOIN #sAllCustWinLossDtl cwld
 			ON cwld.wCustWinLossTranRID = cwt.RowID
@@ -437,6 +467,8 @@ BEGIN
 			ON bpd.RowID = rbp.wBPlayTranDtlRID
 		LEFT JOIN RollsMary.dbo.eCustWinLossDtl_Draft AS cwdr 
 			ON cwdr.wCustWinLossTranRID = cwt.RowID
+		LEFT JOIN cteCustWinLossRelate ccwlr
+			ON ccwlr.RowID = cwt.RowID
 		WHERE (
 				(
 					@pLineGrp = ''

@@ -66,6 +66,8 @@ namespace RollsMary.Rolling.ViewModel {
         private string __pxCageCodeIn = "";
         private bool __CheckCurrCode = false;
         private string __prevCurrCodeAvailable = "";
+        private int __CurrCounterBalIndex = 0;
+        private System.ComponentModel.BackgroundWorker _bwForBack;
         #endregion private properties
 
         //Constructor
@@ -194,6 +196,54 @@ namespace RollsMary.Rolling.ViewModel {
                 }
                 return _spvm;
             }
+        }
+
+        public List<Option> CounterBalList {
+            get {
+                return new List<Option>() {
+                    new Option { Key = "A", Title = Lang.txtACounterBal },
+                    new Option { Key = "B", Title = Lang.txtBCounterBal }
+                };
+            }
+        }
+
+        private int _SelectCounterBalIndex;
+        public int SelectCounterBalIndex {
+            get { return _SelectCounterBalIndex; }
+            set { Set(() => SelectCounterBalIndex, ref _SelectCounterBalIndex, value); }
+        }
+
+        private Option _SelectCounterBal;
+        public Option SelectCounterBal {
+            get { return _SelectCounterBal; }
+            set {
+                //2019-09-11 OP#26300,加入櫃數表切換功能
+                if (SelectCounterBalIndex != __CurrCounterBalIndex) {
+                    Type = CounterBalActionType.SwitchCounterBal;
+                    Check_ActionCodeProcess(ActionType.SEARCH.ToString(), new ModelBase { }, value.Key == "A" ? ViewModelCode.COUNTERBAL : ViewModelCode.COUNTERBAL_B);
+
+                    if (_bwForBack == null) {
+                        _bwForBack = new System.ComponentModel.BackgroundWorker();
+                        _bwForBack.DoWork += _bwForBack_DoWork;
+                    }
+                    if (!_bwForBack.IsBusy) {
+                        _bwForBack.RunWorkerAsync();
+                    }
+                }
+                Set(() => SelectCounterBal, ref _SelectCounterBal, value);
+            }
+        }
+
+        private void _bwForBack_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e) {
+            //切換沒權限時，還原選擇的櫃數表
+            System.Threading.Thread.Sleep(100);
+            SelectCounterBalIndex = __CurrCounterBalIndex;
+        }
+
+        private bool _CounterBalListVis = false;
+        public bool CounterBalListVis {
+            get { return _CounterBalListVis; }
+            set { Set(() => CounterBalListVis, ref _CounterBalListVis, value); }
         }
 
         //貨幣 是否可以修改IsEnabled
@@ -597,6 +647,8 @@ namespace RollsMary.Rolling.ViewModel {
                 Set_CommandEnable(CommandLst.ExportCommand, true, false);
                 Set_CommandEnable(CommandLst.PrintCommand, true, false);
                 Set_CommandEnable(CommandLst.SaveCommand, true, false);
+                SelectCounterBalIndex = __CurrCounterBalIndex = 1;
+                CounterBalListVis = true;
             } else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
                 //2018-08-13 OP#20985 好E投櫃數表
                 FunctionCd = ViewModelCode.COUNTERBAL_EASYBET;
@@ -622,6 +674,8 @@ namespace RollsMary.Rolling.ViewModel {
                 VisHiddenIsEasyBetShowType = Visibility.Visible;
                 this.TitleName = Lang.txtCounterBal;
                 CounterBalV3Rt.pShowType = "";
+                SelectCounterBalIndex = __CurrCounterBalIndex = 0;
+                CounterBalListVis = true;
             }
             int _tempCompNo = _spvm.UcCompanyVM.wCompNo;
 
@@ -742,6 +796,9 @@ namespace RollsMary.Rolling.ViewModel {
                     break;
                 case CounterBalActionType.SaveCounterbalAudit:
                     SaveCounterBalAuditV2();
+                    break;
+                case CounterBalActionType.SwitchCounterBal:
+                    CreatePage(typeof(CounterBalView).Module.Name, typeof(CounterBalView).FullName, pFunctionCd, new ModelBase());
                     break;
             }
         }

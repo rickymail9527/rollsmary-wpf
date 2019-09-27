@@ -1393,7 +1393,7 @@ namespace CRM.Report.ViewModel {
                     throw new CustomException(DialogType.Error, Lang.msgRptNeedAgentCd);
                 }
 
-                if (__crtFunCd == "RREMITTANCERPT") {
+                if (__crtFunCd == "RREMITTANCERPT" || __crtFunCd == "RREMITTANCERPTV2") {
                     _strExtend += @"&" + string.Format("pCompNo={0}", LoginInfo.wCompNo);
                 }
 

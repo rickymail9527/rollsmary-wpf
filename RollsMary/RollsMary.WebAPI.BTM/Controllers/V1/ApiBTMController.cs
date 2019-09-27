@@ -1,4 +1,6 @@
-﻿using RollsMary.Share.Global;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using RollsMary.Share.Global;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.BTM.DataContext;
 using RollsMary.WebAPI.BTM.Models;
@@ -88,24 +90,34 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
                     using (BTMDataContext _dc = new BTMDataContext(__cs_API)) {
                         var result = _dc.BTM_GetCheckExpense(pRt.wRequestId).FirstOrDefault();//use agent code to search agent info
                         //to be define
-                        switch (result.wProcessID) {
-                            case "RESPONSE_SUCCESS":
-                                _rtn.wCode = 1;
-                                _rtn.wMessage = "Success";
-                                break;
-                            case "RESPONSE_ERROR":
-                                _rtn.wCode = 0;
-                                _rtn.wMessage = "Error";
-                                break;
-                            case "REQUEST_CHECKING":
-                                _rtn.wCode = 1000;
-                                _rtn.wMessage = Lang.txtRequestChecking;
-                                break;
-                            //to be further determine.
-                            case "RESPONSE_FAIL":
-                                _rtn.wCode = 2000;
-                                _rtn.wMessage = Lang.txtNotEnoughPoint;
-                                break;
+                        if (result != null) {
+                            switch (result.wProcessID) {
+                                case "RESPONSE_SUCCESS":
+                                    _rtn.wCode = 1;
+                                    _rtn.wMessage = "Success";
+                                    break;
+                                case "RESPONSE_ERROR":
+                                    _rtn.wCode = 0;
+                                    _rtn.wMessage = "Error";
+                                    break;
+                                case "REQUEST_CHECKING":
+                                    _rtn.wCode = 1000;
+                                    _rtn.wMessage = Lang.txtRequestChecking;
+                                    break;
+                                //to be further determine.
+                                case "RESPONSE_FAIL":
+                                    _rtn.wCode = 2000;
+                                    _rtn.wMessage = Lang.txtNotEnoughPoint;
+                                    break;
+                            }
+                            if (result.wQueryStr != null) {
+                                var data = (JObject)JsonConvert.DeserializeObject(result.wQueryStr);
+                                if (data != null)
+                                    _rtn.wDetail = data.SelectToken("BTM_SubmitExpense_Data").ToObject<CheckExpenseDetail[]>();
+                            }
+                        } else {
+                            _rtn.wCode = 20000011;
+                            _rtn.wMessage = "RequestID Not Found";
                         }
                     }
 

@@ -172,12 +172,21 @@ namespace RollsMary.Agent.ViewModel.Popup {
             string sNew = AgentDtlResult.wAccountType.Substring(0, 1);
             string sOld = string.IsNullOrWhiteSpace(wAccountType_Org) ? "" : wAccountType_Org.Substring(0, 1);
             string sUpLvl = string.IsNullOrWhiteSpace(wAccountType_UpLvl) ? "" : wAccountType_UpLvl.Substring(0, 1);
-
-            if (AgentDtlResult.wAgentLevel <= 3) {
+            //2019-09-10 10:18:05 OP#33491, LEVEL3的尊悅戶口可以更改到任何級別（尊悅標準，尊悅星級，尊悅王者），尊華會可以改到尊悅層級 
+            //級別說明:N 尊華,G 尊悅, A 尊盈,S 尊皇
+            if (AgentDtlResult.wAgentLevel < 3) {
                 if (sOld == "A" && sNew == "N") {
                     ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3ErrA);
                     return false;
                 } else if (!(sOld == "G" && sNew == "N")) {
+                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3Err);
+                    return false;
+                }
+            } else if (AgentDtlResult.wAgentLevel == 3) {
+                if (sOld == "A" && sNew == "N") {
+                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3ErrA);
+                    return false;
+                } else if (!((sOld == "G" && sNew == "N") || (sOld == "G" && sNew == "G") || (sOld == "N" && sNew == "G"))) {
                     ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3Err);
                     return false;
                 }
@@ -196,22 +205,28 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         private async void SaveData() {
+            IsBusy = true;
+            try {
+                var _rtn = await __repository.SetProcessAgentAccountType(new SetProcessAgentAccountTypeRt {
+                    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                    pAccountType = AgentDtlResult.wAccountType,
+                    pRemark = EditRemark,
+                    pUpdBy = (base.UpdateUserRid ?? 0),
+                    bMainCompNo = RollsMary.Share.Global.LoginInfo.wCompMainNo
+                });
 
-            var _rtn = await __repository.SetProcessAgentAccountType(new SetProcessAgentAccountTypeRt {
-                pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                pAccountType = AgentDtlResult.wAccountType,
-                pRemark = EditRemark,
-                pUpdBy = (base.UpdateUserRid ?? 0),
-                bMainCompNo = RollsMary.Share.Global.LoginInfo.wCompMainNo
-            });
-
-            if (_rtn.msg == "OK") {
-                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                //refresh查數易AccountType
-                Messenger.Default.Send<MessengerAction>(MessengerAction.RETURN_REFRESH);
-                Run_CloseCommand(true);
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                if (_rtn.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    //refresh查數易AccountType
+                    Messenger.Default.Send<MessengerAction>(MessengerAction.RETURN_REFRESH);
+                    Run_CloseCommand(true);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + ex.Message);
+            } finally {
+                IsBusy = false;
             }
         }
 

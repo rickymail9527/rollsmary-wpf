@@ -5,8 +5,8 @@ GO
 CREATE PROCEDURE [util].[GetUserEnquiryLog]
 (	
 	/*
-		exec [util].[GetUserEnquiryLog] 'XX7936', '', '2016/07/01', '2016/08/1'
-		exec [util].[GetUserEnquiryLog] 'XX7936', '01030028', '2016/07/01', '2016/08/1'
+		exec [util].[GetUserEnquiryLog] 'XX7936', '', '2016/07/01', '2016/08/1', ''
+		exec [util].[GetUserEnquiryLog] 'XX7936', '01030028', '2016/07/01', '2016/08/1', ''
 	*/
 	@pAgentCode NVARCHAR(20),
 	@pUsrId VARCHAR(15),
@@ -211,7 +211,7 @@ BEGIN
 	SET @sSql = '
 
 	;WITH cteAllUserEnquiryLog AS (
-		  SELECT wDateTime, wComputerName, wAction, wPage, wPageName, wUserRID, wAgentCodeIn, wCompNo FROM ' + @sDbName + '_Sync.dbo.eUserEnquiryLog AS euel
+		  SELECT wDateTime, wComputerName, wAction, wPage, wPageName, wUserRID, wAgentCodeIn, wCompNo, wActionDesc FROM ' + @sDbName + '_Sync.dbo.eUserEnquiryLog AS euel
 	 ),
 	 cteFunctionStart AS
 	 (
@@ -251,7 +251,7 @@ BEGIN
 				INNER JOIN cteFunctionStep fs ON m.wParentCd = fs.wFunctionCd
 	)	
 	SELECT u.wUsrId, u.wCName, lg.wDateTime, lg.wComputerName, a.wAgentCodeIn, a.wAgentCode_Display, a.wCName as wAgentCName,
-			lg.wAction, c.wCName as wCompCName, fs.wFunctionName, fs.wStep_Name, lg.wPage, lg.wPageName 
+			lg.wAction, c.wCName as wCompCName, fs.wFunctionName, fs.wStep_Name, lg.wPage, lg.wPageName, lg.wActionDesc
 		FROM cteAllUserEnquiryLog lg
 		LEFT JOIN cteFunctionStep fs ON fs.wFunctionCd = lg.wPageName
 		LEFT JOIN dbo.mUsr u ON u.RowID = lg.wUserRID

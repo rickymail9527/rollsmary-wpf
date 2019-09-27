@@ -8,7 +8,7 @@ namespace RollsMary.Data.DataContext.OthersContext {
 
         [DataMember]
         public bool wCanSelect {
-            get { return (wNeedNotSend??'N') == 'N' && (wStatus??'O') == 'O'; }
+            get { return wNeedNotSend == 'N' && wStatus == 'O'; }
             set { _wCanSelect = value; }
         }
 

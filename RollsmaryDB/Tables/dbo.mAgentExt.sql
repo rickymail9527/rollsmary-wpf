@@ -56,8 +56,17 @@ CREATE TABLE [dbo].[mAgentExt]
 [wStreetCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wStreetCode] DEFAULT (''),
 [wIsCompRelate] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsCompRelate] DEFAULT (''),
 [wAgentCodeIn_CompRelate] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wAgen__508C5D97] DEFAULT (''),
-[wStatusRecoverCount] [int] NULL
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+[wStatusRecoverCount] [int] NULL,
+[wFollowByUsrID] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wFollowByUsrID] DEFAULT (''),
+[wAuRemark] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wAuRemarkValue] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wIsSpecialCreateAcct] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsSpecialCreateAcct] DEFAULT ('N'),
+[wSpecialCreateDept] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wSpecialCreateDept] DEFAULT (''),
+[wSpecialCreateContent] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wSpecialCreateContent] DEFAULT (''),
+[wIsSpecialCreateQualified] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsSpecialCreateQualified] DEFAULT ('I'),
+[wOtherLineGrpStoreNegative] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegative] DEFAULT ('N'),
+[wOtherLineGrpStoreNegativeAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegativeAmt] DEFAULT ((0))
+) ON [PRIMARY]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -126,7 +135,7 @@ BEGIN
 							,[wUpdBy],[wUpdDt],[wIsSupremacy],[wStoreOutPeriodLimit],[wStoreOutPeriodLimitAmt],[wStoreOutOneTimeLimit],[wStoreOutOneTimeLimitAmt],[wIsManualAgentType]
 							,[wIsPatron], [wIsMDCount], [wMDAdjust],[wIsNewsSubscripted],[wIsIntroSunChat],[wIsOnDontDisturbList],[wAgentTypeRemark]
 							,[wExtGrpProfitRate],[wIsExtGrp],[wLabelCashSecretPlay],[wLabelCreditSecretPlay],[wLabelIsFreeMargin],[wSunAppTransferLimit],[wIsFamous],[wPlaceOfIssue]
-							,[wProvinceCode],[wCityCode],[wCountyCode],[wStreetCode],[wIsCompRelate],[wAgentCodeIn_CompRelate]
+							,[wProvinceCode],[wCityCode],[wCountyCode],[wStreetCode],[wIsCompRelate],[wAgentCodeIn_CompRelate],[wFollowByUsrID],[wIsSpecialCreateAcct],[wIsSpecialCreateQualified]
 						FROM inserted WHERE wAgentCodeIn = @sAgentCodeIn FOR XML AUTO)
 
 				SET @sContentOld =
@@ -136,7 +145,7 @@ BEGIN
 							,[wUpdBy],[wUpdDt],[wIsSupremacy],[wStoreOutPeriodLimit],[wStoreOutPeriodLimitAmt],[wStoreOutOneTimeLimit],[wStoreOutOneTimeLimitAmt],[wIsManualAgentType]
 							,[wIsPatron], [wIsMDCount], [wMDAdjust],[wIsNewsSubscripted],[wIsIntroSunChat],[wIsOnDontDisturbList],[wAgentTypeRemark]
 							,[wExtGrpProfitRate],[wIsExtGrp],[wLabelCashSecretPlay],[wLabelCreditSecretPlay],[wLabelIsFreeMargin],[wSunAppTransferLimit],[wIsFamous],[wPlaceOfIssue]
-							,[wProvinceCode],[wCityCode],[wCountyCode],[wStreetCode],[wIsCompRelate],[wAgentCodeIn_CompRelate]
+							,[wProvinceCode],[wCityCode],[wCountyCode],[wStreetCode],[wIsCompRelate],[wAgentCodeIn_CompRelate],[wFollowByUsrID],[wIsSpecialCreateAcct],[wIsSpecialCreateQualified]
 						FROM deleted WHERE wAgentCodeIn = @sAgentCodeIn FOR XML AUTO)			
 			END
 
@@ -155,9 +164,9 @@ END
 GO
 ALTER TABLE [dbo].[mAgentExt] ADD CONSTRAINT [PK__mAgentEx__A23A7F57CEABF2AD] PRIMARY KEY CLUSTERED  ([wAgentCodeIn]) ON [PRIMARY]
 GO
-CREATE NONCLUSTERED INDEX [mAgentExt_idx02] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wCreditBlackList], [wLabelCashSecretPlay], [wLabelCreditSecretPlay], [wLabelIsFreeMargin], [wSmallAmount], [wStopM], [wStopSettleTran]) ON [PRIMARY]
-GO
 CREATE NONCLUSTERED INDEX [mAgentExt_idx] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wLastOverdueSettleDt], [wLastSettleDt]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [mAgentExt_idx02] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wCreditBlackList], [wLabelCashSecretPlay], [wLabelCreditSecretPlay], [wLabelIsFreeMargin], [wSmallAmount], [wStopM], [wStopSettleTran]) ON [PRIMARY]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'remark agent type change reason', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wAgentTypeRemark'
 GO

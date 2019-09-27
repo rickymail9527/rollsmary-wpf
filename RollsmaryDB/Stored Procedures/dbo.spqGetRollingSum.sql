@@ -104,7 +104,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wLineGrp nvarchar(10),
 		wViewGrp nvarchar(10),
 		wYearMth varchar(6),
@@ -139,7 +139,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-		wAgentCName nvarchar(30),
+		wAgentCName nvarchar(50),
 		wSort1 nvarchar(20),
 		wSort2 nvarchar(20),
 		wSort3 nvarchar(20),
@@ -219,7 +219,7 @@ BEGIN
 	SET @sLocationGrp = (Select top 1 wLocationGrp From mCompany Where wCompNo In (Select wCompNo From @sCompList))
     SET @sDefaultMainCompNo=dbo.fnGetMainCompNo(null, @sLocationGrp)	
     
-    IF (@pIncludeOthLineGrp = 'N') begin
+    IF (@pIncludeOthLineGrp = 'N' AND @pLineGrp = '') begin
 		Insert into @taExcludeAgentLst (rAgentCodeIn,rCompNo)
 			select rAgentCodeIn, rCompNo FROM dbo.fnCounterExcludeLineGrpByStr(@pCompNo)
 	END
@@ -248,7 +248,7 @@ BEGIN
 		Insert into #sTmpLevelList
 			Select vs.wAgentCodeIn, vs.wLvlAgentCodeIn, ag.wShareLevel, 0 as mAgentLevel
 			From dbo.fnGetLevelListWithFilter(null, @sYearMth, 'N', 'Y','',@pAgentCodeIn,@pAgentLevel,'Y') vs 
-				Left Join mAgent ag on ag.wAgentCodeIn=vs.wAgentCodeIn
+				INNER Join mAgent ag on ag.wAgentCodeIn=vs.wAgentCodeIn
 				where
 				((@pShowSubLevel = 'N' And vs.wAgentCodeIn = vs.wLvlAgentCodeIn) Or
 				(@pShowSubLevel In ('Y','G')))
@@ -256,7 +256,7 @@ BEGIN
 		Insert #sTmpLevelListOwn
 			Select vs.wAgentCodeIn, m.wAgentCode, m.wAgentCode_Display, m.wCName, m.wSort1, m.wSort2, m.wSort3, vs.wShareLevel, m.wLineGrp, m.wViewGrp
 				From mAgentLevel vs
-					Left Join mAgent m on m.wAgentCodeIn = vs.wAgentCodeIn 
+					INNER Join mAgent m on m.wAgentCodeIn = vs.wAgentCodeIn 
 				Where (vs.wEffectYearMth <= @sYearMth And (vs.wExpireYearMth ='' Or vs.wExpireYearMth >= @sYearMth)) And
 						vs.wAgentCodeIn = vs.wLvlAgentCodeIn
 	end
@@ -264,7 +264,7 @@ BEGIN
 		Insert into #sTmpLevelList
 			Select vs.wAgentCodeIn, vs.wLvlAgentCodeIn, 0, wLevel
 			From dbo.fnGetLevelListWithFilter(null, @sYearMth, 'N', 'Y','',@pAgentCodeIn,@pAgentLevel,'Y') vs 
-				Left Join mAgent ag on ag.wAgentCodeIn=vs.wAgentCodeIn
+				INNER Join mAgent ag on ag.wAgentCodeIn=vs.wAgentCodeIn
 				where wLevel = @pAgentLevel And
 				((@pShowSubLevel = 'N' And vs.wAgentCodeIn = vs.wLvlAgentCodeIn) Or
 				(@pShowSubLevel In ('Y','G')))
@@ -272,7 +272,7 @@ BEGIN
 		Insert #sTmpLevelListOwn
 			Select vs.wAgentCodeIn, m.wAgentCode, m.wAgentCode_Display, m.wCName, m.wSort1, m.wSort2, m.wSort3, vs.wShareLevel, m.wLineGrp, m.wViewGrp
 				From mAgentLevel vs
-					Left Join mAgent m on m.wAgentCodeIn = vs.wAgentCodeIn 
+					INNER Join mAgent m on m.wAgentCodeIn = vs.wAgentCodeIn 
 				Where (vs.wEffectYearMth <= @sYearMth And (vs.wExpireYearMth ='' Or vs.wExpireYearMth >= @sYearMth)) And
 						vs.wAgentCodeIn = vs.wLvlAgentCodeIn
 
@@ -347,10 +347,7 @@ BEGIN
 					inner Join eRollTran rt on rt.wTranNo = rd.wTranNo
 					inner Join eRollTranDtlRatio rr	on rd.RowID = rr.wReferRid
 					inner join mCompany mc on rd.wCompNo = mc.wCompNo
-
-					--inner join #sCurrList cl on cl.wCurr = rd.wCurrCode 
-					--	AND cl.wToCurr = @pRtnCur
-					--	AND cl.wYearMth = rd.wYear + rd.wMonth					
+					INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn				
 				Where rd.wYear = @sYear And rd.wMonth = @sMonth					
 					 and (@pShowTour ='' or 
 						      (@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from eRollTranDtlForeign)) or
@@ -362,6 +359,7 @@ BEGIN
 					 AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 					 AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
 					 AND (@pCustType = '' or @pCustType = isnull(rt.wCustType,'N'))
+					 AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 				Group by rt.wCompNo, rt.wAgentCodeIn, rd.wYear, rd.wMonth, rt.wCardCode, rt.wCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,rt.wShowType,rt.wCustType,rt.wPlayType,rt.wChipCode)
 			---
 			Insert into #sRollList (wCompNo, wAgentCodeIn, wAgentCode, wAgentCode_Display, wAgentCName, wLineGrp, wViewGrp,
@@ -416,9 +414,7 @@ BEGIN
 						inner Join eRollTran rt on rt.wTranNo = rd.wTranNo
 						inner Join eRollTranDtlRatio rr	on rd.RowID = rr.wReferRid
 						inner join mCompany mc on rd.wCompNo = mc.wCompNo
-						--inner join #sCurrList cl on cl.wCurr = rd.wCurrCode 
-						--	AND cl.wToCurr = @pRtnCur
-						--	AND cl.wYearMth = rd.wYear + rd.wMonth							
+						INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn
 					Where rd.wYear = @sYear And rd.wMonth = @sMonth
 						 and (@pShowTour ='' or 
 						      (@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from eRollTranDtlForeign)) or
@@ -430,6 +426,7 @@ BEGIN
 						 AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 						 AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
 						 AND (@pCustType = '' or @pCustType = isnull(rt.wCustType,'N'))
+						 AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 					Group by rt.wCompNo, rt.wAgentCodeIn, rd.wYear, rd.wMonth, rt.wCardCode, rt.wCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,rt.wShowType,rt.wCustType,rt.wPlayType,rt.wChipCode)
 				---
 				Insert into #sRollList (wCompNo, wAgentCodeIn, wAgentCode, wAgentCode_Display, wAgentCName, wLineGrp, wViewGrp,
@@ -465,9 +462,7 @@ BEGIN
 						inner Join eRollTran rt on rt.wTranNo = rd.wTranNo
 						inner Join eRollTranDtlRatio rr	on rd.RowID = rr.wReferRid
 						inner join mCompany mc on rd.wCompNo = mc.wCompNo
-						--inner join #sCurrList cl on cl.wCurr = rd.wCurrCode 
-						--	AND cl.wToCurr = @pRtnCur
-						--	AND cl.wYearMth = rd.wYear + rd.wMonth
+						INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn
 					Where rd.wYear = @sYear And rd.wMonth = @sMonth
 						and (@pShowTour ='' or 
 						      (@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from eRollTranDtlForeign)) or
@@ -479,6 +474,7 @@ BEGIN
 						AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 						AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
 						AND (@pCustType = '' or @pCustType = isnull(rt.wCustType,'N'))
+						AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 					Group by rt.wCompNo, rt.wAgentCodeIn, rd.wYear, rd.wMonth, rt.wCardCode, rt.wCurrCode, rt.wCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,rt.wShowType,rt.wCustType,rt.wPlayType,rt.wChipCode)
 				---
 				Insert into #sRollList (wCompNo, wAgentCodeIn, wAgentCode, wAgentCode_Display, wAgentCName, wLineGrp, wViewGrp,
@@ -557,9 +553,7 @@ BEGIN
 					inner Join eRollTran rt on rt.wTranNo = rd.wTranNo
 					inner Join eRollTranDtlRatio rr	on rd.RowID = rr.wReferRid
 					inner join mCompany mc on rd.wCompNo = mc.wCompNo
-					--inner join #sCurrList cl on cl.wCurr = rd.wCurrCode 
-					--		AND cl.wToCurr = @pRtnCur
-					--		AND cl.wYearMth = rd.wYear + rd.wMonth					
+					INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn
 				Where (@pFromDate is null or rd.wDate >= @pFromDate) 
 					And	(@pToDate is null or rd.wDate <= @pToDate)
 					And (@pShowTour ='' or 
@@ -572,6 +566,7 @@ BEGIN
 					AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 					AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
 					AND (@pCustType = '' or @pCustType = isnull(rt.wCustType,'N'))
+					AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 				Group by rt.wCompNo, rt.wAgentCodeIn, rt.wCardCode, rt.wCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,rt.wShowType,rt.wCustType,rt.wPlayType,rt.wChipCode)
 			---
 			Insert into #sRollList (wCompNo, wAgentCodeIn, wAgentCode, wAgentCName, wAgentCode_Display, wLineGrp, wViewGrp,
@@ -622,9 +617,7 @@ BEGIN
 						inner Join eRollTranDtlRatio rr	on rd.RowID = rr.wReferRid
 						inner Join eRollTran rt on rt.wTranNo = rd.wTranNo
 						inner join mCompany mc on rd.wCompNo = mc.wCompNo
-						--inner join #sCurrList cl on cl.wCurr = rd.wCurrCode 
-						--	AND cl.wToCurr = @pRtnCur
-						--	AND cl.wYearMth = rd.wYear + rd.wMonth
+						INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn
 					Where (@pFromDate is null or rd.wDate >= @pFromDate) 
 						And	(@pToDate is null or rd.wDate <= @pToDate)
 						And (@pShowTour ='' or 
@@ -637,6 +630,7 @@ BEGIN
 						AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 						AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
 						AND (@pCustType = '' or @pCustType = isnull(rt.wCustType,'N'))
+						AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 					Group by rt.wCompNo, rt.wAgentCodeIn, rt.wCardCode, rt.wCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,rt.wShowType,rt.wCustType,rt.wPlayType,rt.wChipCode)
 				---
 				Insert into #sRollList (wCompNo, wAgentCodeIn, wAgentCode, wAgentCode_Display, wAgentCName, wLineGrp, wViewGrp,
@@ -671,9 +665,7 @@ BEGIN
 						inner Join eRollTran rt on rt.wTranNo = rd.wTranNo
 						inner Join eRollTranDtlRatio rr	on rd.RowID = rr.wReferRid
 						inner join mCompany mc on rd.wCompNo = mc.wCompNo
-						--inner join #sCurrList cl on cl.wCurr = rd.wCurrCode 
-						--	AND cl.wToCurr = @pRtnCur
-						--	AND cl.wYearMth = rd.wYear + rd.wMonth
+						INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = rd.wAgentCodeIn
 					Where (@pFromDate is null or rd.wDate >= @pFromDate) 
 						And	(@pToDate is null or rd.wDate <= @pToDate)
 						And (@pShowTour ='' or 
@@ -686,6 +678,7 @@ BEGIN
 						AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 						AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
 						AND (@pCustType = '' or @pCustType = isnull(rt.wCustType,'N'))
+						AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 					Group by rt.wCompNo, rt.wAgentCodeIn, rt.wCardCode, rt.wCurrCode,rd.wIsMthInterestRoll,rd.wIsLocalCapital,rt.wShowType,rt.wCustType,rt.wPlayType,rt.wChipCode)
 				---
 				Insert into #sRollList (wCompNo, wAgentCodeIn, wAgentCode, wAgentCode_Display, wAgentCName, wLineGrp, wViewGrp,
@@ -882,6 +875,7 @@ BEGIN
 		DROP TABLE #sCurrList
 
 END
+
 
 
 

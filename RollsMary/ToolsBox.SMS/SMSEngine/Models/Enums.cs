@@ -402,6 +402,9 @@
         SMS_EXPENSE,
 
         //R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
-        SMS_AGENTPROFILECREDITSET
+        SMS_AGENTPROFILECREDITSET,
+
+        //R#61423,OP#32467，股東下線設定 - 個人設天期 SMS
+        SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY
     }
 }

@@ -53,7 +53,9 @@ namespace RollsMary.Poker.ViewModel {
         }
         public override void Preload() {
 
+
             LoadPokerTranLst();
+
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
@@ -141,7 +143,7 @@ namespace RollsMary.Poker.ViewModel {
 
                     // 公司
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.Company2,
+                        pControl = SearchControl.Company,
                         pSeq = 3,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
@@ -159,6 +161,47 @@ namespace RollsMary.Poker.ViewModel {
                         pUcList_ItemList = Share.Global.OptionLst.Poker.PokerGameTypeOptLst.Options,
                         pUcList_ItemListName = Lang.txtPokerGameType
                     });
+
+                    //賭局狀態
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList3,
+                        pSeq = 5,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ShowType = UcListShowType.ComboBox,
+                        pUcList_ItemList = Share.Global.OptionLst.Poker.PokerGameStageOptLst.Options_all,
+
+                        pUcList_ItemListName = Lang.wPokerGameStage
+                    });
+
+                    _spvm.UcList3VM.SelectedValue = "OPEN";
+
+                    //Table Name
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList4,
+                        pSeq = 6,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ShowType = UcListShowType.ComboBox,
+                        pUcList_ItemList = Share.Global.OptionLst.Poker.AgentStageOptLst.Options_all,
+                        pUcList_ItemListName = Lang.wTableCName
+                    });
+
+                    //Poker Date
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.Date,
+                        pSeq = 7,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pDateIsShowDate = true
+                    });
+                    LoadTableLst();
+
+                    if (_spvm != null) {
+                        _spvm.UcCompanyVM.PropertyChanged += UcCompany_PropertyChanged;
+                    }
+
+
                 }
                 return _spvm;
 
@@ -192,6 +235,14 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        void UcCompany_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "SelectedCompany":
+                    LoadTableLst();
+                    break;
+
+            }
+        }
         #endregion
 
 
@@ -266,9 +317,13 @@ namespace RollsMary.Poker.ViewModel {
                 if (search) {
                     rt.pPokerTranRID = _spvm.UcList1VM.SelectedItem == null ? 0 : _spvm.UcList1VM.SelectedItem.KeyID;
                     rt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn == null ? "" : _spvm.UcAgentCodeVM.wAgentCodeIn;
-                    rt.pCompNo = _spvm.UcCompanyVM2.SelectedCompany.wCompNo;
-                    rt.pCageCodeIn = _spvm.UcCompanyVM2.SelectedCompany.wCageCodeIn;
+                    rt.pCompNo = _spvm.UcCompanyVM.SelectedCompany.wCompNo;
+                    rt.pCageCodeIn = _spvm.UcCompanyVM.SelectedCompany.wCageCodeIn;
                     rt.pGameType = _spvm.UcList2VM.SelectedValue;
+                    rt.pPokerTranRecStage = _spvm.UcList3VM.SelectedValue;
+                    rt.pTableCodeIn = _spvm.UcList4VM.SelectedItem == null ? "" : _spvm.UcList4VM.SelectedItem.Key;
+                    rt.pPokerDate = _spvm.UcDateVM.wDate;
+
                 }
 
                 if (SearchPanelVM != null)
@@ -280,6 +335,8 @@ namespace RollsMary.Poker.ViewModel {
                     PokerReserveLst_Org = new DataList<GetPokerReserveLstResult>(_rtn.wLst);
                     //PokerReserveLst = new DataList<GetPokerReserveLstResult>(_rtn.wLst);
                     EReturnPokerReserveLst = new DataList<GetPokerReserveLstResult>(_rtn.wLst.Skip(pageNum * pageSize).Take(pageSize));
+                    //  EReturnPokerReserveLst = new DataList<GetPokerReserveLstResult>(EReturnPokerReserveLst.GroupBy(p => new { p.CompCName }).Select(g => g.).ToList());
+
                     _UcPagerVM.RecordCount = _rtn.wLst.Count();
 
 
@@ -308,6 +365,33 @@ namespace RollsMary.Poker.ViewModel {
                 IsBusy = false;
             }
 
+        }
+
+        private void LoadTableLst() {
+            List<Option> _opLst = new List<Option>();
+            try {
+                GetTableRt _rt = new GetTableRt() {
+                    pCompNo = _spvm.UcCompanyVM.SelectedCompany.wCompNo,
+                    pCageCodeIn = _spvm.UcCompanyVM.SelectedCompany.wCageCodeIn,
+                    pPageSize = 9999,
+                    bPageNum = 1
+                };
+                GetTableRp _rp = _repository.GetTable(_rt);
+                if (_rp.msg == "OK") {
+                    _opLst.Add(new Option { KeyID = 0, Title = "" });
+                    if (_rp.wRecordCount > 0) {
+                        foreach (GetTableResult item in _rp.wLst.Where(q => q.wGameRid == 5 && q.wStatus == 'O')) {
+                            _opLst.Add(new Option { Key = item.wTableCodeIn.ToString(), Title = item.wTableCName });
+                        }
+
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                }
+                _spvm.UcList4VM.ItemList = _opLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+            }
         }
 
         private async void LoadPokerTranLst() {

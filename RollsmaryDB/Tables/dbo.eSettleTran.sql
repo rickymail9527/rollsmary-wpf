@@ -168,6 +168,8 @@ CREATE NONCLUSTERED INDEX [PI_eSettleTran06] ON [dbo].[eSettleTran] ([wSettleTra
 GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTran02] ON [dbo].[eSettleTran] ([wStatus], [wCurDateTime]) INCLUDE ([wAgentCodeIn], [wCommissionCutoff], [wCurrCode]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eSettleTran08] ON [dbo].[eSettleTran] ([wStatus], [wGuid]) ON [OLTP_IFG]
+GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTran03] ON [dbo].[eSettleTran] ([wStatus], [wYearMth]) INCLUDE ([wAgentCodeIn], [wCommissionCutoffHKD], [wCompNo], [wCurrCode], [wLocationGrp], [wPaidCompNo], [wRecBy], [wSettleTranNo]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTran05] ON [dbo].[eSettleTran] ([wYearMth], [wAgentCodeIn], [wStatus]) ON [PRIMARY]

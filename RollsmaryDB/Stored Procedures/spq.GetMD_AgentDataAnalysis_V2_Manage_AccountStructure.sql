@@ -99,7 +99,7 @@ AS
               [wTeamRID] BIGINT ,
               [wGroupID] NVARCHAR(100) ,
               [wUsrRiD] BIGINT ,
-              [wRole] VARCHAR(10) ,
+              [wRole] VARCHAR(30) ,
               [wLvlAgentCodeIn] VARCHAR(14) ,
               [wAgentCodeIn] VARCHAR(14) ,
               [wIsFollow] VARCHAR(1)
@@ -114,6 +114,8 @@ AS
               wAgentCodeIn VARCHAR(14) ,
               wTeamRID BIGINT
             );
+		CREATE CLUSTERED INDEX sMDAS_TmpAgentList_idx ON #sMDAS_TmpAgentList (wAgentCodeIn ASC)
+		
 
 	   -- 跟進戶口(轉碼數)
 	   ;
@@ -136,6 +138,9 @@ AS
 			  wRollingHKD90Days NUMERIC(18, 4), --轉碼數, 90日
 			  wMasterCasinoCreditAmt NUMERIC(18, 4)
             );
+
+		CREATE NONCLUSTERED INDEX sMDAS_TmpAgentListAmt_idx ON #sMDAS_TmpAgentListAmt (wAgentCodeIn ASC)
+		INCLUDE ([wRollingHKD],[wIsCredit],[wCapitalAmt],[wRollingHKD90Days])
 
 	--跟進戶口的下線
         CREATE TABLE #sMDAS_TmpGrpLevelList
@@ -493,35 +498,35 @@ AS
                             LEFT JOIN dbo.mUsr mu ON mu.RowID = tal.wUsrRiD
                             INNER JOIN cteOption co ON 1 = 1;
 
+		SELECT   mac.wAgentCodeIn ,
+                ISNULL(SUM(wRealOutstanding_CAP_OD
+                            + wRealOutstanding_MTH_OD
+                            + wRealOutstanding_MASTER_OD
+                            + wRealOutstanding_CREDIT_OD
+                            + wRealOutstanding_IOU_OD
+                            + wRealOutstanding_CIO_OD
+                            + wOutstanding_CH_OD
+                            + wRealOutstanding_Y_OD
+                            + wRealOutstanding_F_OD), 0) AS wTTLOutstanding_OD　-- 總過期
+		INTO #sAgentCredit
+        FROM     dbo.mAgentCredit mac
+		INNER JOIN #sMDAS_TmpAgentList tal ON ( tal.wAgentCodeIn = mac.wAgentCodeIn )
+        WHERE    ( ( @sIsCurrent = 'Y'
+                    AND mac.wType = 'LIVE'
+                    )
+                    OR ( @sIsCurrent = 'N'
+                        AND mac.wDate = FORMAT(@sCurDateTime,
+                                                'yyyy-MM-dd')
+                        )
+                )
+        GROUP BY mac.wAgentCodeIn
 
-        WITH    cteBossSpecial
+        ;WITH    cteBossSpecial
                   AS ( SELECT   mai.wAgentCodeIn
                        FROM     dbo.mAgentIdentity mai
                        WHERE    mai.wType = 'BOSS_SPECIAL'
                      ),
-                cteAgentSummaryCredit
-                  AS ( SELECT   mac.wAgentCodeIn ,
-                                ISNULL(SUM(wRealOutstanding_CAP_OD
-                                           + wRealOutstanding_MTH_OD
-                                           + wRealOutstanding_MASTER_OD
-                                           + wRealOutstanding_CREDIT_OD
-                                           + wRealOutstanding_IOU_OD
-                                           + wRealOutstanding_CIO_OD
-                                           + wOutstanding_CH_OD
-                                           + wRealOutstanding_Y_OD
-                                           + wRealOutstanding_F_OD), 0) AS wTTLOutstanding_OD　-- 總過期
-                       FROM     dbo.mAgentCredit mac
-                       WHERE    ( ( @sIsCurrent = 'Y'
-                                    AND mac.wType = 'LIVE'
-                                  )
-                                  OR ( @sIsCurrent = 'N'
-                                       AND mac.wDate = FORMAT(@sCurDateTime,
-                                                              'yyyy-MM-dd')
-                                     )
-                                )
-                       GROUP BY mac.wAgentCodeIn
-                     ),
-                cteRtnDetail
+                 cteRtnDetail
                   AS ( SELECT   tal.wUsrRiD AS wSecondGroupCode ,
                                 tala.wAgentCodeIn ,
                                 CASE WHEN mae.wCreditBlackList = 'Y'
@@ -564,7 +569,7 @@ AS
                                 INNER JOIN #sMDAS_TmpAgentList tal ON ( tal.wAgentCodeIn = tala.wAgentCodeIn )
                                 INNER JOIN dbo.mAgentExt mae ON ( mae.wAgentCodeIn = tala.wAgentCodeIn )
                                 LEFT JOIN cteBossSpecial cbs ON ( cbs.wAgentCodeIn = tala.wAgentCodeIn )
-                                LEFT JOIN cteAgentSummaryCredit casc ON ( casc.wAgentCodeIn = tala.wAgentCodeIn )
+                                LEFT JOIN #sAgentCredit casc ON ( casc.wAgentCodeIn = tala.wAgentCodeIn )
                      ),
                 cteRtnResult
                   AS ( SELECT   crd.wFirstGroupCode ,
@@ -605,7 +610,10 @@ AS
             DROP TABLE #sMDAS_TmpCurrRate;
         IF OBJECT_ID('tempdb..#sMDAS_TmpAgentFollow') IS NOT NULL
             DROP TABLE #sMDAS_TmpAgentFollow;
+		IF OBJECT_ID('tempdb..#sAgentCredit') IS NOT NULL
+			DROP TABLE #sAgentCredit
     END;
+
 
 
 

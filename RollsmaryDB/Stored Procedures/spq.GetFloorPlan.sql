@@ -77,7 +77,7 @@ BEGIN
 		wUpdEName NVARCHAR (40),
 		wAgentCodeIn VARCHAR (14),
 		wAgentCode NVARCHAR (30),
-		wCName NVARCHAR (30),
+		wCName NVARCHAR (50),
 		wNickName NVARCHAR(80),
 		wAccountType VARCHAR (10),
 		wAgentType VARCHAR (15),
@@ -129,7 +129,10 @@ BEGIN
 		wIpadRemark NVARCHAR(800),
 		wMemberCardNo VARCHAR(50), --ipad, for create QRCode,20180326
 
-		wSortSeq	INT		-- 客人List預設Sorting
+		wSortSeq	INT,		-- 客人List預設Sorting
+
+		wOnSiteContactBy BIGINT,
+		wFollowBy BIGINT
 	)
 
 	--SELECT *,CAST(NULL AS INT ) AS wCnt FROM @sData;
@@ -161,7 +164,7 @@ BEGIN
 	CREATE TABLE #sAgentLst (
 		wAgentCodeIn VARCHAR(14),
 		wAgentCode_Display NVARCHAR(30),
-		wCName NVARCHAR(30),
+		wCName NVARCHAR(50),
 		wNickName NVARCHAR(80),
 		wAccountType VARCHAR(10),
 		wAgentType VARCHAR(15),
@@ -170,6 +173,7 @@ BEGIN
 		wCreateDate DATETIME2,
 		wStoreLock CHAR(1),
 		wLineGrp NVARCHAR(10),
+		wViewGrp NVARCHAR(10),
 		wType VARCHAR(50),
 		wStoreCashChip NUMERIC(22, 4),
 		wCapitalAmt NUMERIC(22, 4),
@@ -242,8 +246,20 @@ BEGIN
 	)
 	CREATE CLUSTERED INDEX idx_sAgentShareAmt ON #sAgentShareAmt(wAgentCodeIn)
 
+	CREATE TABLE #sExcludeLineGrp (
+		wPlaceExcludeLineGrp	NVARCHAR(10)
+	)
+
 	SET @pCageCodeIn = ISNULL(@pCageCodeIn,'');
 	SET @pLineGrp = ISNULL(@pLineGrp,'');
+
+	INSERT INTO #sExcludeLineGrp	
+	EXEC spq.GetPlaceExcludeLineGrp @pCompNo = @pCompNo,      -- int
+                                @pCageCodeIn = @pCageCodeIn, -- varchar(14)
+                                @pLineGrp = @pLineGrp,   -- nvarchar(10)
+                                @pYearMth = ''     -- varchar(6)
+
+	SELECT TOP 1 @pPlaceExcludeLineGrp = selg.wPlaceExcludeLineGrp FROM #sExcludeLineGrp selg
 
 	INSERT INTO #sAgentRollLst
 	( 
@@ -429,6 +445,7 @@ BEGIN
 	    wCreateDate ,
 	    wStoreLock ,
 	    wLineGrp ,
+		wViewGrp,
 	    wType ,
 	    wStoreCashChip ,
 	    wCapitalAmt ,
@@ -448,11 +465,12 @@ BEGIN
 		a.wCreateDate,
 		a.wStoreLock,
 		a.wLineGrp,
+		a.wViewGrp,
 		a.wType,
 		sum(ISNULL(ab.wStoreCashChip, 0)) AS wStoreCashChip,
 		sum(ISNULL(ab.wCapitalAmt, 0)) AS wCapitalAmt,
 		sum(ISNULL(ab.wMthInterestAmt, 0)) AS wMthInterestAmt,
-		ISNULL(mae.wMarketLevelType, 'EMPTY') AS wMarketLevelType, --ipad需要用來判斷市場星級
+		CASE WHEN ISNULL(mi.wValue,'N') = 'Y' then 'STAR' else 'EMPTY' end AS wMarketLevelType, --ipad需要用來判斷市場星級
     a.wMemberCardNo
 	FROM #sAgentRollLst sarl
 	INNER join mAgent a WITH (NOLOCK)
@@ -461,6 +479,8 @@ BEGIN
 		ON a.wAgentCodeIn = ab.wAgentCodeIn
 	LEFT JOIN mAgentExt mae WITH (NOLOCK)
 		ON a.wAgentCodeIn = mae.wAgentCodeIn
+	LEFT JOIN mAgentIdentity mi 
+		ON a.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
 	GROUP BY 
 		a.wAgentCodeIn,
 		a.wAgentCode_Display,
@@ -473,8 +493,9 @@ BEGIN
 		a.wCreateDate,
 		a.wStoreLock,
 		a.wLineGrp,
+		a.wViewGrp,
 		a.wType,
-		mae.wMarketLevelType,
+		CASE WHEN ISNULL(mi.wValue,'N') = 'Y' then 'STAR' else 'EMPTY' end,
     a.wMemberCardNo
 
 	SELECT 
@@ -551,7 +572,7 @@ BEGIN
 	)	
 	SELECT 
 		cwlt.RowID,
-		cwlt.wTableCodeIn,
+		cwld.wTableCodeIn,
 		rt.wAgentCodeIn,
 		rt.wRollTranRID,
 		cwlt.wRollTranNo,
@@ -820,7 +841,9 @@ BEGIN
 				  wIpadRemark,
 				  wIpadEndTime,
 				  wMemberCardNo,
-				  wSortSeq
+				  wSortSeq,
+				  wOnSiteContactBy,
+				  wFollowBy
 				)
 		SELECT 
 			t.wCompNo,
@@ -919,7 +942,12 @@ BEGIN
 			cwdf.wRemark AS wIpadRemark,
 			cwdf.wEndTime AS wIpadEndTime,
 			cteA.wMemberCardNo,
-			CASE WHEN cwts.wFollowBy = ISNULL(@pFollowStaffRid, 0) THEN 0 ELSE 1 END AS wSortSeq 
+			CASE WHEN cwts.wFollowBy = ISNULL(@pFollowStaffRid, 0) THEN 0 ELSE 1 END AS wSortSeq,
+			emn.wOnSiteContactBy,
+			( CASE WHEN ISNULL(emn.wFollowBy, 0) <> 0
+                                       THEN emn.wFollowBy
+                                       ELSE NULL
+                                  END ) AS wFollowBy
 		FROM #sTable t
 		LEFT JOIN dbo.mFloorPlan fp
 			ON t.wTableCodeIn = fp.wRefRID
@@ -945,6 +973,7 @@ BEGIN
 			ON fm.RowID = cwts.wFollowBy
 		LEFT JOIN dbo.eCustWinLossDtl_Draft AS cwdf 
 			ON cwdf.wCustWinLossTranRID = cteWL.RowID
+		LEFT OUTER JOIN dbo.eMDContactNotes emn ON cteWL.wRollTranNo = emn.wRollTranNo
 		WHERE
 			(@pType = '' OR fp.wType = @pType) 
 			AND (
@@ -964,6 +993,7 @@ BEGIN
 				rt.wCurrCode, 
 				ISNULL(ct.wCapitalAmt, 0) AS wShareAmt,
 				rt.wCardCode,
+				rt.wStatus_SMS,
 				--(SELECT TOP 1 wSetType FROM dbo.eRollTranDtl WHERE wTranNo = rt.wTranNo ORDER BY wSeqNo DESC) AS 'wSetType',
 				--客人List果到, 要改做:做過1次以上既Rolling, 而最後果次Rolling係加彩先會有黃色highlight 20171101
 				CASE WHEN (SELECT COUNT(*) FROM dbo.eRollTranDtl WHERE wTranNo = rt.wTranNo) > 1 THEN (SELECT TOP 1 wSetType FROM dbo.eRollTranDtl WHERE wTranNo = rt.wTranNo ORDER BY wSeqNo DESC) ELSE 'NORM' END AS 'wSetType',			
@@ -1001,7 +1031,7 @@ BEGIN
 			wStoreCashChip,wCapitalAmt,wMthInterestAmt,wFollowStaffRID,wFollowStaff,wCardCode,
 			wBCName,wPotentialSMS,wCheckInCapitalAmt ,wIsShowNoIn,IsCustInLobby,
 			wSeatLeft,wSeatTop,wObjectId,wShareAmt,wMarketLevelType,wCustCapital,
-			wPlayType,wCustRemark,wLikeRemark,wWLRemark,wAgentTranType,wSetType,wMemberCardNo, wSortSeq
+			wPlayType,wCustRemark,wLikeRemark,wWLRemark,wAgentTranType,wSetType,wMemberCardNo, wSortSeq, wOnSiteContactBy, wFollowBy
 			)
 		SELECT rt.wCompNo,'' AS wTableCodeIn,0 AS wWinLossRowID,cteA.wCName AS wCustName,
 			rt.wCurrCode AS wCurrCode,rt.RowID,rt.RowID,0 AS wLeft,0 AS wTop,0 AS wRotation,
@@ -1022,7 +1052,12 @@ BEGIN
 			cwlt.wPlayType,		
 			cwlt.wCustRemark,cwlt.wLikeRemark,cwlt.wRemark,rt.wAgentTranType,
 			rt.wSetType,		--客人List果到, 新加黃色的定義, 如果果位客人的轉碼卡最後果次係加彩, 就全行show黃色 20170622
-			cteA.wMemberCardNo, 99 AS wSortSeq
+			cteA.wMemberCardNo, 99 AS wSortSeq,
+			emn.wOnSiteContactBy,
+			( CASE WHEN ISNULL(emn.wFollowBy, 0) <> 0
+					THEN emn.wFollowBy
+					ELSE NULL
+				END ) AS wFollowBy
 		FROM cteRollTran rt (NOLOCK)
 		LEFT JOIN cteRollTranDtl rtd 
 			ON rtd.wTranNo = rt.wTranNo
@@ -1030,12 +1065,15 @@ BEGIN
 			ON rt.wTranNo = cwlt.wRollTranNo
 		LEFT JOIN #sAgentLst cteA WITH (NOLOCK) 
 			ON rt.wAgentCodeIn = cteA.wAgentCodeIn
+		LEFT OUTER JOIN dbo.eMDContactNotes emn ON cwlt.wRollTranNo = emn.wRollTranNo
 		WHERE  
 			cwlt.RowID IS NULL
+			AND (ISNULL(rt.wStatus_SMS, '') = '')
 			--參考sp:GetRollTranInForPlaceByCage
 			AND cteA.wType = 'AGENT'
 			AND (
 				cteA.wLineGrp = @pLineGrp
+				OR cteA.wViewGrp = @pLineGrp  --R#30577 LineGrp處理 加上wViewGrp
 				OR @pLineGrp = ''
 				)
 			AND (CHARINDEX(cteA.wLineGrp, @pPlaceExcludeLineGrp) <= 0)
@@ -1053,7 +1091,7 @@ BEGIN
 			wStoreCashChip,wCapitalAmt,wMthInterestAmt,wFollowStaffRID,wFollowStaff,wCardCode,
 			wBCName,wPotentialSMS,wCheckInCapitalAmt ,wIsShowNoIn,IsCustInLobby,
 			wSeatLeft,wSeatTop,wObjectId,wShareAmt,wMarketLevelType ,wCustCapital,
-			wPlayType,wCustRemark,wLikeRemark,wWLRemark,wAgentTranType,wSetType,wIpadWinLoss,wIpadStatus,wIpadEndTime,wIpadRemark,wMemberCardNo,wSortSeq
+			wPlayType,wCustRemark,wLikeRemark,wWLRemark,wAgentTranType,wSetType,wIpadWinLoss,wIpadStatus,wIpadEndTime,wIpadRemark,wMemberCardNo,wSortSeq,wOnSiteContactBy,wFollowBy
 			)
 		SELECT cteWL.wCompNo,cteWL.wCageCodeIn,cg.wCName,cg.wEName,cteWL.wTableCodeIn,cteWL.RowID AS wWinLossRowID,cteWL.wCustName,
 			cteWL.wCurrCode,0 AS RowID,
@@ -1083,7 +1121,12 @@ BEGIN
 			cteWL.wSetType, --客人List果到, 新加黃色的定義, 如果果位客人的轉碼卡最後果次係加彩, 就全行show黃色 20170622
 			cwdf.wWinLoss AS wIpadWinLoss,ISNULL(cwdf.wStatus,'O') AS wIpadStatus,cwdf.wEndTime as wIpadEndTime,cwdf.wRemark AS wIpadRemark,
 			cteA.wMemberCardNo,
-			98 AS wSortSeq
+			98 AS wSortSeq,
+			emn.wOnSiteContactBy,
+			( CASE WHEN ISNULL(emn.wFollowBy, 0) <> 0
+                THEN emn.wFollowBy
+                ELSE NULL
+				END ) AS wFollowBy
 		FROM #sWinLoss cteWL
 		LEFT JOIN mCompany c WITH (NOLOCK)
 			ON c.wCompNo = cteWL.wCompNo
@@ -1093,6 +1136,7 @@ BEGIN
 			ON cteWL.wAgentCodeIn = cteA.wAgentCodeIn
 		LEFT JOIN dbo.eCustWinLossDtl_Draft AS cwdf 
 			ON cwdf.wCustWinLossTranRID = cteWL.RowID
+		LEFT OUTER JOIN dbo.eMDContactNotes emn ON cteWL.wRollTranNo = emn.wRollTranNo
 		WHERE 
 			cteWL.wTableCodeIn IS NULL  --wTableCodeIn IS NULL 表示在大堂
 			AND ISNULL(cteA.wAgentCodeIn,'') <> ''
@@ -1131,6 +1175,9 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sWinLoss') IS NOT NULL 
 		DROP TABLE #sWinLoss
+
+	IF OBJECT_ID('tempdb..#sExcludeLineGrp') IS NOT NULL 
+		DROP TABLE #sExcludeLineGrp
 
 	IF OBJECT_ID('tempdb..#sAgentRollLst') IS NOT NULL 
 		DROP TABLE #sAgentRollLst

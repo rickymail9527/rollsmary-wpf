@@ -16,9 +16,36 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran_TryRun VARCHAR(1),
+			@sUseArcheSettleTran VARCHAR(1),
+			@sUseArcheTelebetTranInfo_EasyBet VARCHAR(1),
+			@sUseArcheTelebetTran VARCHAR(1);
 
+	SET @sTable = 'eSettleTran_TryRun';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
+
+	SET @sTable = 'eSettleTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT;
+
+	SET @sTable = 'eTelebetTranInfo_EasyBet';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTelebetTranInfo_EasyBet OUTPUT;
+						
+	SET @sTable = 'eTelebetTran';	
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheTelebetTran OUTPUT;
+																								 	
 	DECLARE @cnt int
 
 	DECLARE @rtn TABLE (
@@ -46,7 +73,7 @@ BEGIN
 		;WITH cteAllSettleTranDtl_TryRun AS (
 			SELECT RowID, wYearMth, wAgentCodeIn, wShowType FROM dbo.eSettleTranDtl_TryRun AS estd WITH (nolock)
 			UNION ALL
-			SELECT RowID, wYearMth, wAgentCodeIn, wShowType FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wYearMth, wAgentCodeIn, wShowType FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock) WHERE @sUseArcheSettleTran_TryRun = 'Y'
 		)
 		SELECT @cnt = COUNT(1)
 		FROM cteAllSettleTranDtl_TryRun estd with (nolock)
@@ -59,7 +86,7 @@ BEGIN
 		;WITH cteAllSettleTranDtl AS (
 			SELECT RowID, wYearMth, wAgentCodeIn, wShowType FROM dbo.eSettleTranDtl AS estd WITH (nolock)
 			UNION ALL
-			SELECT RowID, wYearMth, wAgentCodeIn, wShowType FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wYearMth, wAgentCodeIn, wShowType FROM arch.vwSettleTranDtl AS vstd WITH (nolock) WHERE @sUseArcheSettleTran = 'Y'
 		)
 		SELECT @cnt = COUNT(1)
 		FROM cteAllSettleTranDtl estd with (nolock)
@@ -73,15 +100,15 @@ BEGIN
 		;WITH cteAllTelebetTranInfo_EasyBet AS (
 			SELECT RowID, wSessionID, wYearMth FROM dbo.eTelebetTranInfo_EasyBet AS ettieb WITH (nolock)
 			UNION ALL
-			SELECT RowID, wSessionID, wYearMth FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wSessionID, wYearMth FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (nolock) WHERE @sUseArcheTelebetTranInfo_EasyBet = 'Y'
 		), cteAllTelebetTranDtl AS (
 			SELECT RowID, wBPlayRefNo, wTelebetTranRid FROM dbo.eTelebetTranDtl AS ettd WITH (nolock)
 			UNION ALL
-			SELECT RowID, wBPlayRefNo, wTelebetTranRid FROM arch.vwTelebetTranDtl AS vttd WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wBPlayRefNo, wTelebetTranRid FROM arch.vwTelebetTranDtl AS vttd WITH (nolock) WHERE @sUseArcheTelebetTran = 'Y'
 		), cteAllTelebetTran AS (
 			SELECT RowID, wSessionID, wAgentCodeIn FROM dbo.eTelebetTran AS ett WITH (nolock)
 			UNION ALL
-			SELECT RowID, wSessionID, wAgentCodeIn FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT RowID, wSessionID, wAgentCodeIn FROM arch.vwTelebetTran AS vtt WITH (nolock) WHERE @sUseArcheTelebetTran = 'Y'
 		), cteEasyBet AS (
 			SELECT 
 				DISTINCT ettd.wBPlayRefNo 

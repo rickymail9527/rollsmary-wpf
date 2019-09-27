@@ -494,6 +494,43 @@ namespace RollsMary.Data.Infos.Base {
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }
+                //2019-08-20 綜合理財 客人名稱中存在客人黑名單時記錄及當時SAVE 經手人及授權人
+                //2019-09-18 11:03:17 Client中了黑名單才Log
+                if (pMsg == "OK" && pRt.pTryRun == 'N' && pRt.pTransferModel != null && pRt.pTransferModel.wIsBlackListTran) {
+                    using (DataContext.SUNERP.BaseContext.BaseDataContext _dcs = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                        SetTransferCentreResult _transfer = null;
+                        _transfer = _rtn.Where(s => s.wIsInternalTran == 'N').FirstOrDefault() != null ? _rtn.Where(s => s.wIsInternalTran == 'N').FirstOrDefault() : _rtn.FirstOrDefault();
+                        string _pBaseJson = string.Empty;
+                        string _pJson = string.Empty;
+                        int? _ErrCode = 0;
+                        string _ErrMsg = "";
+                        BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                            TestMode = "",
+                            NonceToken = ""
+                        };
+                        List<CustBlackHitTranModel> _Json = new List<CustBlackHitTranModel>();
+                        _Json.Add(new CustBlackHitTranModel() {
+                            CompNo = pRt.pTransferModel.wCompNo,
+                            CageCodeIn = pRt.pTransferModel.wCageCodeIn,
+                            AgentCodeIn = pRt.pTransferModel.wAgentCodeIn,
+                            CustFromDB = "Rollsmary",
+                            CustomerRID = _transfer.wCustomerRID,
+                            LogTransferType = (pRt.pTransferModel.wFuncCd == "FINANCIAL_CENTRE" && pRt.pTransferModelExtend.ActionType == "REPAYMENT") ? "MARKERDTLV2" : pRt.pTransferModel.wFuncCd,
+                            LogTranType = _transfer.wTranType,
+                            LogFinancialTranType = pRt.pTransferModelExtend.FinancialTranType,
+                            LogActionType = pRt.pTransferModelExtend.ActionType,
+                            UUID = pRt.pGUID,
+                            TranNo = string.IsNullOrWhiteSpace(_transfer.wRefNo) ? _transfer.RowID.ToString() : _transfer.wRefNo,
+                            AuthBy = pRt.pTransferModel.wAuthBy,
+                            UpdBy = pRt.pTransferModel.wUpdBy
+                        });
+
+                        _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                        _pJson = JsonConvert.SerializeObject(_Json);
+                        _dcs.SetProcessBlackListTranLog(_pBaseJson, _pJson, ref _ErrCode, ref _ErrMsg);
+                    }
+                }
+
                 return _rtn;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -3322,7 +3359,7 @@ namespace RollsMary.Data.Infos.Base {
         public void SetPokerTranCentreResponse(SetPokerTranCentreResponseRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
-                    _dc.SetPokerTranCentreResponse(pRt.pRowID, pRt.pAgentCodeIn, pRt.pUUID, pRt.pRecType, pRt.pUpdBy, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
+                    _dc.SetPokerTranCentreResponse(pRt.pRowID, pRt.pAgentCodeIn, pRt.pCardCode, pRt.pUUID, pRt.pRecType, pRt.pUpdBy, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
 
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                         pMsg = "OK";
@@ -3331,6 +3368,59 @@ namespace RollsMary.Data.Infos.Base {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetPokerTranCentreResponse", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetDocumentByCategoryTypeResult> GetDocumentByCategoryTypeSUNERP(GetDocumentByCategoryTypeRt pRt, ref string pMsg) {
+            List<GetDocumentByCategoryTypeResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp)) {
+                    _rtnList = _dc.GetDocumentByCategoryType(pRt.pRefRID, pRt.pCategory, pRt.pType, pRt.pSizeType, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetDocumentResult> SetDocumentSUNERP(SetDocumentRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetDocumentResult> _rtnLst = null;
+            List<SetDocumentWithThumbnailResult> _rtnLst2 = null;
+            var _guid = string.IsNullOrEmpty(pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?
+                Share.Global.Func.GenGuid("DOC") :
+                pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
+            pRt.pDocumentModel.ForEach(m => m.wGuid = _guid);
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
+                        _rtnLst2 = _dc.SetDocumentWithThumbnail(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pByteFile, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 75), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                        if (_rtnLst2 != null && _rtnLst2.Count > 0)
+                            _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();
+                    } else {
+                        _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                    }
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+
+                }
+
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetDocument", _ex);
+                //AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -3354,6 +3444,7 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
 
     }
 

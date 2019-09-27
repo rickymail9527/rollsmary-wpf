@@ -9,6 +9,11 @@ CREATE PROCEDURE [spq].[GetSMSCustWinLossRemark]
 AS
 BEGIN
 	 SET NOCOUNT ON;
+
+	 if exists(select * from sys.servers where name = N'RMDB-RLM-DB01' and [catalog] = 'Rollsmary') BEGIN
+		exec [RMDB-RLM-DB01].[Rollsmary].[spq].[GetSMSCustWinLossRemark] @pCustWinLossTranRID
+		Return;
+	END
 	
 	;WITH cteAllCustWinLossRemark AS (
 		  SELECT RowID, wRemarkType, wAmt, wAmtType, wIsAddCapital, wAction, wCustWinLossTranRID, wSeqNo, wInputType FROM dbo.eCustWinLossRemark AS ect WITH (nolock)

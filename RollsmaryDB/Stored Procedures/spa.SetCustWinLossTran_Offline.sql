@@ -49,11 +49,41 @@ BEGIN
         RowID BIGINT
     );
     --SELECT * FROM @sReturnRowID RETURN;
+    
+    DECLARE @spLogXml XML,
+            @tmpGuid VARCHAR(30)
+        =   CONCAT(FORMAT(DATEADD(HOUR, 8, dbo.fnUTC8Now()), 'yyyyMMddHHmmssfff'), '_', @pMainCompNo, '00_SCWL'),
+            @custWinLossTranRid BIGINT,
+            @spLogRemark VARCHAR(255),
+            @spLogUpdBy BIGINT,
+            @spLogUpdDt DATETIME = @sUpdDt,
+            @currSPName VARCHAR(255) =
+            (
+                SELECT OBJECT_NAME(@@PROCID)
+            );
+
+    SELECT @spLogXml =
+    (
+        SELECT @tmpGuid AS wGuid,
+               dbo.fnUTC8Now() AS wExecDateTime,
+               @currSPName AS wSPName,
+               'Start of ' + @currSPName AS wRemark,
+               @spLogUpdDt AS wUpdDt,
+               'I' AS RecordState
+        FOR XML RAW('Record'), ROOT('DataSet')
+    );
+    
+    EXEC [spa].[SetSPExecutionLog] @spLogXml,
+                                   @pMainCompNo,
+                                   'N',
+                                   @pErrCode OUTPUT,
+                                   @pErrMsg OUTPUT;
 
     CREATE TABLE #sDataSet_OfflineRIDMapping
     (
         RowID BIGINT,
-        wTranDtlRID BIGINT,
+		wHeadTranDtlRID BIGINT ,
+		wTailTranDtlRID BIGINT ,
         wTableName VARCHAR(50),
         wOfflineRID BIGINT,
         wMappingStr VARCHAR(50),
@@ -120,7 +150,7 @@ BEGIN
             wGunterPassword VARCHAR(30),
             wSMSRemark NVARCHAR(200),
             wShowSMSRemark CHAR(1),
-            wAgentStaffName NVARCHAR(100),
+            wAgentStaffName NVARCHAR(50),
             wAgentNickName NVARCHAR(80),
 
             --20171010 客人詳細 新修改
@@ -134,7 +164,8 @@ BEGIN
             wOpenSMSStatus CHAR(1),
 
             --2018-04-17 Solution of OP#18208 [場面IPAD] 重複顯示記錄問題
-            wGuid VARCHAR(30)
+            wGuid VARCHAR(30),
+            wAgentCodeIn VARCHAR(14)
         );
 
     DECLARE @sOrgCustWinLossTranData AS TABLE
@@ -199,8 +230,30 @@ BEGIN
         wOpenSMSStatus CHAR(1),
 
         --2018-04-17 Solution of OP#18208 [場面IPAD] 重複顯示記錄問題
-        wGuid VARCHAR(30)
+        wGuid VARCHAR(30),
+        wAgentCodeIn VARCHAR(14)
     );
+
+    DECLARE @sLogTraceTime NVARCHAR(MAX),
+            @sLogTracePrevTime DATETIME2,
+            @sLogTraceCurTime DATETIME2,
+            @sLogTraceBeginTranTime DATETIME2,
+            @sLogTraceDuration NUMERIC(12, 3),
+            @sLogStartTime DATETIME;
+    DECLARE @sLogRtnCode INT,
+            @sLogErrMsg NVARCHAR(2000);
+    --DECLARE @sProcessGuid uniqueidentifier
+    --SET @sProcessGuid=newid()
+
+    /* Trace Time */
+    SET @sLogStartTime = GETDATE();
+    SET @sLogTraceCurTime = @sLogStartTime;
+    SELECT TOP 1
+           @sLogTraceTime
+               = (' Begin of SP (RollTranNo' + ds.wRollTranNo + ',CWLRID' + CAST(ds.RowID AS VARCHAR(20)) + ') : '
+                  + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + CHAR(13) + CHAR(10)
+                 ) -- trace time
+    FROM #sSetCustWinLossTranDataSet ds;
 
     -- Get param from select dbo.fnGetAllFieldNameInTable('eCustWinLossTran','','Y','N','N','')
     -- better don't put everything within try, for example
@@ -219,7 +272,7 @@ BEGIN
                    ISNULL(ert.wShowType, '') AS wShowType,
                    ert.wAgentStaffName,
                    ert.wRefNoBPlay
-            FROM RollsMary_Offline.dbo.eRollTran ert),
+            FROM RollsMary_Offline.dbo.eRollTran ert WITH (NOLOCK)),
              cteAllReadRollTran
         AS (SELECT ert.wAgentCodeIn,
                    ert.wTranNo,
@@ -227,7 +280,7 @@ BEGIN
                    ISNULL(ert.wShowType, '') AS wShowType,
                    ert.wAgentStaffName,
                    ert.wRefNoBPlay
-            FROM RollsMary.dbo.eRollTran ert
+            FROM RollsMary.dbo.eRollTran ert WITH (NOLOCK)
                 LEFT JOIN cteAllWriteRollTran wrt
                     ON wrt.wTranNo = ert.wTranNo
             WHERE wrt.wTranNo IS NULL),
@@ -293,7 +346,7 @@ BEGIN
                    wMDAgentType,
                    wOpenSMSStatus,
                    wGuid
-            FROM RollsMary_Offline.dbo.eCustWinLossTran),
+            FROM RollsMary_Offline.dbo.eCustWinLossTran WITH (NOLOCK)),
              cteAllReadCustWinLossTran
         AS (SELECT ecwlt.RowID,
                    ecwlt.wCompNo,
@@ -340,7 +393,7 @@ BEGIN
                    ecwlt.wMDAgentType,
                    ecwlt.wOpenSMSStatus,
                    ecwlt.wGuid
-            FROM RollsMary.dbo.eCustWinLossTran ecwlt
+            FROM RollsMary.dbo.eCustWinLossTran ecwlt WITH (NOLOCK)
                 LEFT JOIN cteAllWriteCustWinLossTran wcwlt
                     ON wcwlt.RowID = ecwlt.RowID
             WHERE wcwlt.RowID IS NULL),
@@ -360,7 +413,7 @@ BEGIN
                    wRolling,
                    wUpdBy,
                    wUpdDt
-            FROM RollsMary_Offline.dbo.eCustWinLossDtl
+            FROM RollsMary_Offline.dbo.eCustWinLossDtl WITH (NOLOCK)
             UNION ALL
             SELECT RowID,
                    wCustWinLossTranRID,
@@ -371,7 +424,7 @@ BEGIN
                    wRolling,
                    wUpdBy,
                    wUpdDt
-            FROM RollsMary.dbo.eCustWinLossDtl),
+            FROM RollsMary.dbo.eCustWinLossDtl WITH (NOLOCK)),
              cteCwl
         AS (SELECT cwl.RowID AS wCustWinLossTranRID,
                    cwl.wCustomerRid,
@@ -407,7 +460,8 @@ BEGIN
                    rt.wRefNoBPlay,
                    cwl.wCustName,
                    tmp.wOpenSMSStatus,
-                   tmp.wGuid
+                   tmp.wGuid,
+                   tmp.wAgentCodeIn
             FROM #sSetCustWinLossTranDataSet AS tmp
                 INNER JOIN cteAllCustWinLossTran AS cwl
                     ON cwl.RowID = tmp.RowID
@@ -417,20 +471,11 @@ BEGIN
                     ON cwl.wRollTranNo = rt.wTranNo
                 --LEFT JOIN dbo.eBPlayTran AS ebpt ON ebpt.wRefNo = rt.wRefNoBPlay
                 --LEFT JOIN dbo.eBPlayTranAgent AS ebpta ON ebpta.wBPlayTranRID = ebpt.RowID				
-                LEFT JOIN RollsMary.dbo.mAgent AS ma
+                LEFT JOIN RollsMary.dbo.mAgent AS ma WITH (NOLOCK)
                     ON rt.wAgentCodeIn = ma.wAgentCodeIn
-                LEFT JOIN RollsMary.dbo.eCustWinLossDtl_Draft AS drf
+                LEFT JOIN RollsMary.dbo.eCustWinLossDtl_Draft AS drf WITH (NOLOCK)
                     ON cwl.RowID = drf.wCustWinLossTranRID
-            WHERE tmp.wRowNum = @sLoopStart
-
-             --SELECT cwl.RowID AS wCustWinLossTranRID,cwl.wCustomerRid,rt.wAgentStaffName,ma.wNickName AS wAgentNickName,cwl.wTableCodeIn,cwl.wSeatType,cwld.wSeatID,
-             --cwl.wOccupiedTable,cwl.wCapitalRemark,cwl.wLeaveRemark,cwl.wCustRemark,cwl.wLikeRemark,cwl.wOperateType,cwl.wPlayType
-             --FROM dbo.eCustWinLossTran AS cwl
-             --LEFT JOIN dbo.eCustWinLossDtl AS cwld ON cwl.RowID = cwld.wCustWinLossTranRID
-             --LEFT OUTER JOIN cteAllRollTran AS rt ON cwl.wRollTranNo = rt.wTranNo	
-             --INNER JOIN #sSetCustWinLossTranDataSet AS data ON cwl.RowID = data.RowID and data.wRowNum = @sLoopStart
-             --LEFT JOIN dbo.mAgent AS ma ON rt.wAgentCodeIn = ma.wAgentCodeIn
-             )
+            WHERE tmp.wRowNum = @sLoopStart)
         INSERT INTO @sOrgCustWinLossTranData
         (
             RowID,
@@ -457,8 +502,6 @@ BEGIN
             wMDAgentType,
             wUpdBy,
             wUpdDt,
-            --wPlayRatio,
-            --wTopAmt,
             wRemark,
             wStartTime,
             wEndTime,
@@ -468,7 +511,8 @@ BEGIN
             wRefNoBPlay,
             wCustName,
             wOpenSMSStatus,
-            wGuid
+            wGuid,
+            wAgentCodeIn
         )
         SELECT wCustWinLossTranRID,
                wCapitalRemark,
@@ -494,8 +538,6 @@ BEGIN
                wMDAgentType,
                wUpdBy,
                dbo.fnUTC8Now(),
-               --wPlayRatio,
-               --wTopAmt,
                wRemark,
                wStartTime,
                wEndTime,
@@ -505,13 +547,26 @@ BEGIN
                wRefNoBPlay,
                wCustName,
                wOpenSMSStatus,
-               wGuid
+               wGuid,
+               wAgentCodeIn
         FROM cteCwl;
+
+        SET @sLogTracePrevTime = @sLogTraceCurTime;
+        SET @sLogTraceCurTime = GETDATE();
+        SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+        SET @sLogTraceTime
+            = @sLogTraceTime + N' SetCustWinLossTran Action Line336(Start) : '
+              + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+              + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
+        DECLARE @vCntRec INT;
+        SELECT @vCntRec = COUNT(*)
+        FROM #sSetCustWinLossTranDataSet;
 
 
         SET @sLoopStart = 1;
 
-        WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #sSetCustWinLossTranDataSet))
+        WHILE (@sLoopStart <= @vCntRec)
         BEGIN
             IF @pActionType = 'I'
             BEGIN
@@ -530,7 +585,14 @@ BEGIN
                     );
                 END;
 
-                -- Get Guid For Offline Mapping
+                SET @sLogTracePrevTime = @sLogTraceCurTime;
+                SET @sLogTraceCurTime = GETDATE();
+                SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                SET @sLogTraceTime
+                    = @sLogTraceTime + N' Insert eCustWinLossTran Line367(Start) : ' + CAST(@sRowID AS VARCHAR(20))
+                      + N' ,' + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100))
+                      + N' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
                 SELECT @sGuid = wGuid
                 FROM #sSetCustWinLossTranDataSet
                 WHERE wRowNum = @sLoopStart;
@@ -581,7 +643,9 @@ BEGIN
                     wShowSMSRemark,
                     wMDAgentType,
                     wOpenSMSStatus,
-                    wGuid
+                    wGuid,
+                    wAgentCodeIn,
+                    wAgentStaffName
                 )
                 SELECT @sRowID,
                        wCompNo,
@@ -627,9 +691,43 @@ BEGIN
                        ISNULL(wShowSMSRemark, ''),
                        ISNULL(wMDAgentType, ''),
                        ISNULL(wOpenSMSStatus, 'Y'),
-                       ISNULL(wGuid, '')
+                       ISNULL(wGuid, ''),
+                       wAgentCodeIn,
+                       wAgentStaffName
                 FROM #sSetCustWinLossTranDataSet
                 WHERE wRowNum = @sLoopStart;
+
+                SET @sLogTracePrevTime = @sLogTraceCurTime;
+                SET @sLogTraceCurTime = GETDATE();
+                SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                SET @sLogTraceTime
+                    = @sLogTraceTime + N' Insert eCustWinLossTran Line466(End) : ' + CAST(@sRowID AS VARCHAR(20))
+                      + N' ,' + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100))
+                      + N' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
+                --Log SP Execution
+                SET @spLogUpdBy =
+                (
+                    SELECT wUpdBy FROM #sSetCustWinLossTranDataSet WHERE wRowNum = @sLoopStart
+                );
+                SELECT @spLogXml =
+                (
+                    SELECT @tmpGuid AS wGuid,
+                           @sRowID AS wReferRid,
+                           dbo.fnUTC8Now() AS wExecDateTime,
+                           @currSPName AS wSPName,
+                           'Insert ' + @currSPName AS wRemark,
+                           @spLogUpdBy AS wUpdBy,
+                           @spLogUpdDt AS wUpdDt,
+                           'I' AS RecordState
+                    FOR XML RAW('Record'), ROOT('DataSet')
+                );
+                EXEC [spa].[SetSPExecutionLog] @spLogXml,
+                                               @pMainCompNo,
+                                               'N',
+                                               @pErrCode OUTPUT,
+                                               @pErrMsg OUTPUT;
+                --End Log Sp Execution
 
                 SET @sNewSeatID = -1;
                 SET @sNewTableCodeIn = '';
@@ -643,7 +741,8 @@ BEGIN
                 INSERT INTO #sDataSet_OfflineRIDMapping
                 (
                     RowID,
-                    wTranDtlRID,
+					wHeadTranDtlRID ,
+					wTailTranDtlRID ,
                     wTableName,
                     wOfflineRID,
                     wMappingStr,
@@ -652,7 +751,8 @@ BEGIN
                 )
                 VALUES
                 (   0,                  -- RowID - bigint
-                    0,                  -- wTranDtlRID - bigint
+			        0 ,					-- wHeadTranDtlRID - bigint
+			        0 ,					-- wTailTranDtlRID - bigint
                     'eCustWinLossTran', -- wTableName - varchar(50)
                     @sRowID,            -- wOfflineRID - bigint
                     @sGuid,             -- wMappingStr - varchar(50)
@@ -695,6 +795,29 @@ BEGIN
 
                     IF (@sXMLStr <> '')
                     BEGIN
+
+                        SET @sLogTracePrevTime = @sLogTraceCurTime;
+                        SET @sLogTraceCurTime = GETDATE();
+                        SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                        SET @sLogTraceTime
+                            = @sLogTraceTime + N' SetCustWinLossDtl Line510(Start) : '
+                              + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100))
+                              + N' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
+                        EXEC spa.SetCustWinLossDtl @pXML = @sXMLStr,             -- xml
+                                                   @pMainCompNo = @pMainCompNo,  -- int
+                                                   @pNonceToken = @pNonceToken,  -- varchar(64)
+                                                   @pErrCode = @pErrCode OUTPUT, -- int
+                                                   @pErrMsg = @pErrMsg OUTPUT;   -- nvarchar(200)				    
+
+                        SET @sLogTracePrevTime = @sLogTraceCurTime;
+                        SET @sLogTraceCurTime = GETDATE();
+                        SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                        SET @sLogTraceTime
+                            = @sLogTraceTime + N' SetCustWinLossDtl Line520(End) : '
+                              + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100))
+                              + N' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
                         EXEC spa.SetCustWinLossDtl_Offline @pXML = @sXMLStr,                         -- xml
                                                            @pMainCompNo = @pMainCompNo,              -- int
                                                            @pNonceToken = @pNonceToken,              -- varchar(64)
@@ -708,7 +831,8 @@ BEGIN
                         INSERT INTO #sDataSet_OfflineRIDMapping
                         (
                             RowID,
-                            wTranDtlRID,
+							wHeadTranDtlRID ,
+							wTailTranDtlRID ,
                             wTableName,
                             wOfflineRID,
                             wMappingStr,
@@ -716,7 +840,8 @@ BEGIN
                             wIsDeleted
                         )
                         SELECT RowID,
-                               wTranDtlRID,
+                               wHeadTranDtlRID,
+							   wTailTranDtlRID,
                                wTableName,
                                wOfflineRID,
                                @sGuid + '_' + wMappingStr, -- Append Guid
@@ -727,7 +852,8 @@ BEGIN
                             WITH
                             (
                                 RowID BIGINT,
-                                wTranDtlRID BIGINT,
+                                wHeadTranDtlRID BIGINT,
+								wTailTranDtlRID BIGINT,
                                 wTableName VARCHAR(50),
                                 wOfflineRID BIGINT,
                                 wMappingStr VARCHAR(50),
@@ -764,6 +890,31 @@ BEGIN
                 --Offline Tran Dtl Row Mapping
                 IF (@sXMLStr <> '')
                 BEGIN
+
+                    SET @sLogTracePrevTime = @sLogTraceCurTime;
+                    SET @sLogTraceCurTime = GETDATE();
+                    SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                    SET @sLogTraceTime
+                        = @sLogTraceTime + N' SetCustWinLossDtl_Draft Line549(Start) : '
+                          + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                          + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
+                    EXEC [spa].[SetCustWinLossDtl_Draft] @sXMLStr,
+                                                         'I',
+                                                         @pMainCompNo,
+                                                         @pNonceToken,
+                                                         0,
+                                                         @pErrCode OUTPUT,
+                                                         @pErrMsg OUTPUT;
+
+                    SET @sLogTracePrevTime = @sLogTraceCurTime;
+                    SET @sLogTraceCurTime = GETDATE();
+                    SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                    SET @sLogTraceTime
+                        = @sLogTraceTime + N' SetCustWinLossDtl_Draft Line561(End) : '
+                          + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                          + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
                     EXEC [spa].[SetCustWinLossDtl_Draft_Offline] @sXMLStr,
                                                                  'I',
                                                                  @pMainCompNo,
@@ -779,7 +930,8 @@ BEGIN
                     INSERT INTO #sDataSet_OfflineRIDMapping
                     (
                         RowID,
-                        wTranDtlRID,
+                        wHeadTranDtlRID,
+						wTailTranDtlRID,
                         wTableName,
                         wOfflineRID,
                         wMappingStr,
@@ -787,7 +939,8 @@ BEGIN
                         wIsDeleted
                     )
                     SELECT RowID,
-                           wTranDtlRID,
+                           wHeadTranDtlRID,
+						   wTailTranDtlRID,
                            wTableName,
                            wOfflineRID,
                            @sGuid, -- Append Guid
@@ -798,7 +951,8 @@ BEGIN
                         WITH
                         (
                             RowID BIGINT,
-                            wTranDtlRID BIGINT,
+                            wHeadTranDtlRID BIGINT,
+							wTailTranDtlRID BIGINT,
                             wTableName VARCHAR(50),
                             wOfflineRID BIGINT,
                             wMappingStr VARCHAR(50),
@@ -812,6 +966,7 @@ BEGIN
             BEGIN
                 -- Comment field(s) not allow to update
                 -- For exmaple Here, wCashChip & wNNChip is not allowed to update
+
                 UPDATE cwl
                 SET
                     -- Can use select dbo.fnGetAllFieldNameInTable('eCustWinLossTran','','N','N','Y','tmp') to get below string
@@ -848,7 +1003,20 @@ BEGIN
                     wIsShareGame = ISNULL(tmp.wIsShareGame, 'N'),
                     wIsGambleTableUp = ISNULL(tmp.wIsGambleTableUp, 'N'),
                     wGambleTableUpAmt = tmp.wGambleTableUpAmt,
-                    wPotentialSMS = tmp.wPotentialSMS,
+                    wPotentialSMS = (CASE
+                                         WHEN cwl.wPotentialSMS <> 'N'
+                                              AND cwl.wPotentialSMS <> '' THEN
+                    (CASE
+                         WHEN ISNULL(tmp.wPotentialSMS, 'N') = 'N' THEN
+                             cwl.wPotentialSMS
+                         ELSE
+                             tmp.wPotentialSMS
+                     END
+                    )
+                                         ELSE
+                                             tmp.wPotentialSMS
+                                     END
+                                    ),
                     wSeatType = ISNULL(tmp.wSeatType, 'SIT'),
                     wOccupiedTable = ISNULL(tmp.wOccupiedTable, 'N'),
                     cwl.wGunterLogin = ISNULL(tmp.wGunterLogin, ''),
@@ -856,37 +1024,95 @@ BEGIN
                     cwl.wSMSRemark = ISNULL(tmp.wSMSRemark, ''),
                     cwl.wShowSMSRemark = ISNULL(tmp.wShowSMSRemark, ''),
                     cwl.wMDAgentType = ISNULL(tmp.wMDAgentType, ''),
-                    cwl.wOpenSMSStatus = ISNULL(tmp.wOpenSMSStatus, 'Y')
-                FROM [RollsMary_Offline].[dbo].[eCustWinLossTran] cwl
-                    INNER JOIN #sSetCustWinLossTranDataSet tmp
-                        ON tmp.wRowNum = @sLoopStart
-                           AND cwl.RowID = tmp.RowID;
+                    cwl.wOpenSMSStatus = ISNULL(tmp.wOpenSMSStatus, 'Y'),
+                    cwl.wAgentCodeIn = tmp.wAgentCodeIn,
+                    cwl.wAgentStaffName = tmp.wAgentStaffName
+                FROM #sSetCustWinLossTranDataSet tmp
+                    INNER JOIN [RollsMary_Offline].[dbo].[eCustWinLossTran] cwl
+                        ON cwl.RowID = tmp.RowID
+                WHERE tmp.wRowNum = @sLoopStart
+                      AND cwl.RowID = tmp.RowID;
+
+                SET @sLogTracePrevTime = @sLogTraceCurTime;
+                SET @sLogTraceCurTime = GETDATE();
+                SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                SET @sLogTraceTime
+                    = @sLogTraceTime + N' UPDATE eCustWinLossTran Line621(End) : '
+                      + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                      + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
+                --Log SP Execution
+                SET @spLogUpdBy =
+                (
+                    SELECT wUpdBy FROM #sSetCustWinLossTranDataSet WHERE wRowNum = @sLoopStart
+                );
+                SET @sRowID =
+                (
+                    SELECT cwl.RowID
+                    FROM [dbo].[eCustWinLossTran] cwl
+                        INNER JOIN #sSetCustWinLossTranDataSet tmp
+                            ON tmp.wRowNum = @sLoopStart
+                               AND cwl.RowID = tmp.RowID
+                );
+                SELECT @spLogXml =
+                (
+                    SELECT @tmpGuid AS wGuid,
+                           @sRowID AS wReferRid,
+                           dbo.fnUTC8Now() AS wExecDateTime,
+                           @currSPName AS wSPName,
+                           'Update ' + @currSPName AS wRemark,
+                           @spLogUpdBy AS wUpdBy,
+                           @spLogUpdDt AS wUpdDt,
+                           'I' AS RecordState
+                    FOR XML RAW('Record'), ROOT('DataSet')
+                );
+                EXEC [spa].[SetSPExecutionLog] @spLogXml,
+                                               @pMainCompNo,
+                                               'N',
+                                               @pErrCode OUTPUT,
+                                               @pErrMsg OUTPUT;
+                --End Log Sp Execution
 
                 UPDATE cwl
                 SET wCustName = tmp.wCustName,
                     wCustomerRid = tmp.wCustomerRid
-                FROM [RollsMary_Offline].[dbo].[eCustWinLossTran] cwl
-                    INNER JOIN #sSetCustWinLossTranDataSet tmp
-                        ON tmp.wRowNum = @sLoopStart
-                           AND cwl.wRelateCustWLTranRID = tmp.RowID;
+                FROM #sSetCustWinLossTranDataSet tmp
+                    INNER JOIN [RollsMary_Offline].[dbo].[eCustWinLossTran] cwl
+                        ON cwl.wRelateCustWLTranRID = tmp.RowID
+                WHERE tmp.wRowNum = @sLoopStart
+                      AND
+                      (
+                          cwl.wCustName <> tmp.wCustName
+                          OR cwl.wCustomerRid = tmp.wCustomerRid
+                      );
+
+                SET @sLogTracePrevTime = @sLogTraceCurTime;
+                SET @sLogTraceCurTime = GETDATE();
+                SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                SET @sLogTraceTime
+                    = @sLogTraceTime + N' UPDATE eCustWinLossTran Line633(End) : '
+                      + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                      + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
 
                 SET @sCurrSeatID = -1;
                 SET @sCurrTableCodeIn = '';
 
                 SELECT TOP 1
                        @sCurrSeatID = ecwld.wSeatID
-                FROM RollsMary_Offline.dbo.eCustWinLossDtl ecwld
-                    INNER JOIN #sSetCustWinLossTranDataSet tmp
-                        ON tmp.wRowNum = @sLoopStart
-                           AND ecwld.wCustWinLossTranRID = tmp.RowID
+                FROM #sSetCustWinLossTranDataSet tmp
+                    INNER JOIN RollsMary_Offline.dbo.eCustWinLossDtl ecwld WITH
+                    (NOLOCK)
+                        ON ecwld.wCustWinLossTranRID = tmp.RowID
+                WHERE tmp.wRowNum = @sLoopStart
                 ORDER BY ecwld.RowID DESC;
 
                 SELECT TOP 1
                        @sCurrTableCodeIn = ecwt.wTableCodeIn
-                FROM RollsMary_Offline.dbo.eCustWinLossTran ecwt
-                    INNER JOIN #sSetCustWinLossTranDataSet tmp
-                        ON tmp.wRowNum = @sLoopStart
-                           AND ecwt.RowID = tmp.RowID
+                FROM #sSetCustWinLossTranDataSet tmp
+                    INNER JOIN RollsMary_Offline.dbo.eCustWinLossTran ecwt WITH
+                    (NOLOCK)
+                        ON ecwt.RowID = tmp.RowID
+                WHERE tmp.wRowNum = @sLoopStart
                 ORDER BY ecwt.RowID DESC;
 
                 SET @sNewSeatID = -1;
@@ -894,18 +1120,20 @@ BEGIN
 
                 SELECT @sNewSeatID = tmp.wSeatID,
                        @sNewTableCodeIn = tmp.wTableCodeIn
-                FROM [RollsMary_Offline].[dbo].[eCustWinLossTran] cwl
-                    INNER JOIN #sSetCustWinLossTranDataSet tmp
-                        ON tmp.wRowNum = @sLoopStart
-                           AND cwl.RowID = tmp.RowID;
+                FROM #sSetCustWinLossTranDataSet tmp
+                    INNER JOIN [RollsMary_Offline].[dbo].[eCustWinLossTran] cwl WITH
+                    (NOLOCK)
+                        ON cwl.RowID = tmp.RowID
+                WHERE tmp.wRowNum = @sLoopStart;
 
                 SET @sCurrCustWinLossRID = -1;
 
                 SELECT @sCurrCustWinLossRID = cwl.RowID
-                FROM [RollsMary_Offline].[dbo].[eCustWinLossTran] cwl
-                    INNER JOIN #sSetCustWinLossTranDataSet tmp
-                        ON tmp.wRowNum = @sLoopStart
-                           AND cwl.RowID = tmp.RowID;
+                FROM #sSetCustWinLossTranDataSet tmp
+                    INNER JOIN [RollsMary_Offline].[dbo].[eCustWinLossTran] cwl WITH
+                    (NOLOCK)
+                        ON cwl.RowID = tmp.RowID
+                WHERE tmp.wRowNum = @sLoopStart;
 
                 --SET @pErrMsg = CAST(@sCurrTableCodeIn AS nvarchar)
                 --RAISERROR(@pErrMsg, 11,1)
@@ -919,10 +1147,20 @@ BEGIN
                     --		1
                     --		)
                     DELETE cwd
-                    FROM [RollsMary_Offline].[dbo].[eCustWinLossDtl] cwd
-                        INNER JOIN #sSetCustWinLossTranDataSet tmp
-                            ON tmp.wRowNum = @sLoopStart
-                               AND cwd.wCustWinLossTranRID = tmp.RowID;
+                    FROM #sSetCustWinLossTranDataSet tmp
+                        INNER JOIN [RollsMary_Offline].[dbo].[eCustWinLossDtl] cwd WITH
+                        (NOLOCK)
+                            ON cwd.wCustWinLossTranRID = tmp.RowID
+                    WHERE tmp.wRowNum = @sLoopStart;
+
+                    SET @sLogTracePrevTime = @sLogTraceCurTime;
+                    SET @sLogTraceCurTime = GETDATE();
+                    SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                    SET @sLogTraceTime
+                        = @sLogTraceTime + N' DELETE eCustWinLossDtl Line688(End) : '
+                          + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                          + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
                 --INSERT INTO dbo.eCustWinLossDtl (
                 --	--RowID - this column value is auto-generated
                 --	wCustWinLossTranRID,
@@ -990,10 +1228,20 @@ BEGIN
                             FROM #sSetCustWinLossTranDataSet tmp
                             WHERE tmp.wRowNum = @sLoopStart
                         )
-                    FROM RollsMary_Offline.dbo.eCustWinLossDtl cwd
-                        INNER JOIN #sSetCustWinLossTranDataSet tmp
-                            ON tmp.wRowNum = @sLoopStart
-                               AND cwd.wCustWinLossTranRID = tmp.RowID;
+                    FROM #sSetCustWinLossTranDataSet tmp
+                        INNER JOIN RollsMary_Offline.dbo.eCustWinLossDtl cwd WITH
+                        (NOLOCK)
+                            ON cwd.wCustWinLossTranRID = tmp.RowID
+                    WHERE tmp.wRowNum = @sLoopStart;
+
+                    SET @sLogTracePrevTime = @sLogTraceCurTime;
+                    SET @sLogTraceCurTime = GETDATE();
+                    SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                    SET @sLogTraceTime
+                        = @sLogTraceTime + N' UPDATE eCustWinLossDtl Line760(End) : '
+                          + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                          + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
                 END;
                 ELSE IF ISNULL(@sCurrTableCodeIn, '') <> ''
                         AND ISNULL(@sCurrSeatID, 0) <= 0
@@ -1055,6 +1303,15 @@ BEGIN
                                                            @pOfflineRIDMappingXML = @sRtnXML OUTPUT, -- XML
                                                            @pErrCode = @pErrCode OUTPUT,             -- int
                                                            @pErrMsg = @pErrMsg OUTPUT;               -- nvarchar(200)				    
+
+                        SET @sLogTracePrevTime = @sLogTraceCurTime;
+                        SET @sLogTraceCurTime = GETDATE();
+                        SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                        SET @sLogTraceTime
+                            = @sLogTraceTime + N' SetCustWinLossDtl Line823(End) : '
+                              + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100))
+                              + N' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
                     END;
                 END;
 
@@ -1090,6 +1347,15 @@ BEGIN
                                                                  @sRtnXML OUTPUT, -- XML
                                                                  @pErrCode OUTPUT,
                                                                  @pErrMsg OUTPUT;
+
+                    SET @sLogTracePrevTime = @sLogTraceCurTime;
+                    SET @sLogTraceCurTime = GETDATE();
+                    SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                    SET @sLogTraceTime
+                        = @sLogTraceTime + N' SetCustWinLossDtl_Draft Line859(End) : '
+                          + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                          + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
                 END;
 
             END;
@@ -1111,8 +1377,9 @@ BEGIN
                                'D' AS wStatus,
                                ecwls.wUpdDt AS wUpdDt,
                                ecwls.wAuthBy AS wAuthBy
-                        FROM RollsMary_Offline.dbo.eCustWinLossStaff ecwls
-                            INNER JOIN #sSetCustWinLossTranDataSet scwt
+                        FROM #sSetCustWinLossTranDataSet scwt
+                            INNER JOIN RollsMary_Offline.dbo.eCustWinLossStaff ecwls WITH
+                            (NOLOCK)
                                 ON ecwls.wCustWinLossTranRID = scwt.RowID
                     ) AS tempXML
                     FOR XML RAW('Record'), ROOT('DataSet')
@@ -1126,21 +1393,47 @@ BEGIN
                                                  @pErrCode OUTPUT,
                                                  @pErrMsg OUTPUT;
 
+                SET @sLogTracePrevTime = @sLogTraceCurTime;
+                SET @sLogTraceCurTime = GETDATE();
+                SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                SET @sLogTraceTime
+                    = @sLogTraceTime + N' SetCustWinLossStaff Line896(End) : '
+                      + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                      + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
+
                 --DELETE
                 --FROM dbo.eCustWinLossRemark
                 --WHERE wCustWinLossTranRID IN (SELECT wCustWinLossTranRID FROM #sSetCustWinLossTranDataSet)
 
                 DELETE cwl
-                FROM [RollsMary_Offline].[dbo].[eCustWinLossRemark] cwl
-                    INNER JOIN #sSetCustWinLossTranDataSet tmp
-                        ON tmp.wRowNum = @sLoopStart
-                           AND cwl.wCustWinLossTranRID = tmp.RowID;
+                FROM #sSetCustWinLossTranDataSet tmp
+                    INNER JOIN [RollsMary_Offline].[dbo].[eCustWinLossRemark] cwl WITH
+                    (NOLOCK)
+                        ON cwl.wCustWinLossTranRID = tmp.RowID
+                WHERE tmp.wRowNum = @sLoopStart;
+
+                SET @sLogTracePrevTime = @sLogTraceCurTime;
+                SET @sLogTraceCurTime = GETDATE();
+                SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                SET @sLogTraceTime
+                    = @sLogTraceTime + N' DELETE eCustWinLossRemark Line909(End) : '
+                      + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                      + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
 
                 DELETE cwl
-                FROM [RollsMary_Offline].[dbo].[eCustWinLossTran] cwl
-                    INNER JOIN #sSetCustWinLossTranDataSet tmp
-                        ON tmp.wRowNum = @sLoopStart
-                           AND cwl.RowID = tmp.RowID;
+                FROM #sSetCustWinLossTranDataSet tmp
+                    INNER JOIN [RollsMary_Offline].[dbo].[eCustWinLossTran] cwl WITH
+                    (NOLOCK)
+                        ON cwl.RowID = tmp.RowID
+                WHERE tmp.wRowNum = @sLoopStart;
+
+                SET @sLogTracePrevTime = @sLogTraceCurTime;
+                SET @sLogTraceCurTime = GETDATE();
+                SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                SET @sLogTraceTime
+                    = @sLogTraceTime + N' DELETE eCustWinLossTran Line918(End) : '
+                      + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                      + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
 
                 --20171010 客人詳細 新修改
                 SET @sXMLStr =
@@ -1170,6 +1463,14 @@ BEGIN
                                                              @sRtnXML OUTPUT,
                                                              @pErrCode OUTPUT,
                                                              @pErrMsg OUTPUT;
+
+                SET @sLogTracePrevTime = @sLogTraceCurTime;
+                SET @sLogTraceCurTime = GETDATE();
+                SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                SET @sLogTraceTime
+                    = @sLogTraceTime + N' SetCustWinLossDtl_Draft Line949(End) : '
+                      + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                      + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
 
             END;
 
@@ -1201,13 +1502,15 @@ BEGIN
 
                 SELECT TOP 1
                        @dAgentLineGrp = wLineGrp
-                FROM dbo.mAgent
+                FROM dbo.mAgent WITH
+                    (NOLOCK)
                 WHERE wAgentCodeIn = @dAgentCodeIn;
                 SET @dAgentLineGrp = ISNULL(@dAgentLineGrp, '');
 
                 SELECT TOP 1
                        @dSyncUrl = wValue
-                FROM dbo.mSysTable
+                FROM dbo.mSysTable WITH
+                    (NOLOCK)
                 WHERE wItemCode = 'SYNC_URL_' + CONVERT(VARCHAR(10), @dAgentLineGrp);
 
                 IF @dSyncUrl IS NOT NULL
@@ -1242,6 +1545,14 @@ BEGIN
                                              @vXML,
                                              @pErrCode OUTPUT,
                                              @pErrMsg OUTPUT;
+
+                    SET @sLogTracePrevTime = @sLogTraceCurTime;
+                    SET @sLogTraceCurTime = GETDATE();
+                    SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                    SET @sLogTraceTime
+                        = @sLogTraceTime + N' SetQueProcs Line1007(End) : '
+                          + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                          + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
                 END;
 
                 SET @sRuningIndex = @sRuningIndex + 1;
@@ -1254,6 +1565,13 @@ BEGIN
                                                  @pCompNo = @dCompNo,           -- int
                                                  @pCageCodeIn = @dCageCodeIn;   -- varchar(14)
 
+                SET @sLogTracePrevTime = @sLogTraceCurTime;
+                SET @sLogTraceCurTime = GETDATE();
+                SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                SET @sLogTraceTime
+                    = @sLogTraceTime + N' SetQueProcsRecalRollDay Line1022(End) : '
+                      + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                      + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
             /*
 					2018-03-16 14:50 改為Queue
 					 EXEC util.RecalAgentBalRollingDay @pAgentCodeIn = @dAgentCodeIn, -- varchar(14)
@@ -1280,7 +1598,8 @@ BEGIN
                                   ); --IIF(@pActionType = 'D','17','');
 
             SELECT @sTableFollowBy = wFollowBy
-            FROM dbo.eCustWinLossTableStaff
+            FROM dbo.eCustWinLossTableStaff WITH
+                (NOLOCK)
             WHERE wTableRID IN
                   (
                       SELECT CAST(wTableCodeIn AS BIGINT)FROM #sSetCustWinLossTranDataSet
@@ -1330,11 +1649,14 @@ BEGIN
                            tempXML.wCustName,
                            tempXML.wOpenSMSStatus
                     FROM #sSetCustWinLossTranDataSet AS tempXML
-                        LEFT JOIN dbo.eRollTran AS ert
+                        LEFT JOIN dbo.eRollTran AS ert WITH
+                        (NOLOCK)
                             ON ert.wTranNo = tempXML.wRollTranNo
-                        LEFT JOIN dbo.eBPlayTran AS ebpt
+                        LEFT JOIN dbo.eBPlayTran AS ebpt WITH
+                        (NOLOCK)
                             ON ebpt.wRefNo = ert.wRefNoBPlay
-                        LEFT JOIN dbo.eBPlayTranAgent AS ebpta
+                        LEFT JOIN dbo.eBPlayTranAgent AS ebpta WITH
+                        (NOLOCK)
                             ON ebpta.wAgentCodeIn = ert.wAgentCodeIn
                                AND ebpta.wBPlayTranRID = ebpt.RowID
                     FOR XML RAW('Record'), ROOT('DataSet')
@@ -1344,7 +1666,15 @@ BEGIN
                                                @pMainCompNo = @pMainCompNo,  -- int
                                                @pNonceToken = @pNonceToken,  -- varchar(64)
                                                @pErrCode = @pErrCode OUTPUT, -- int
-                                               @pErrMsg = @pErrMsg OUTPUT;   -- nvarchar(200)						
+                                               @pErrMsg = @pErrMsg OUTPUT;   -- nvarchar(200)
+
+                SET @sLogTracePrevTime = @sLogTraceCurTime;
+                SET @sLogTraceCurTime = GETDATE();
+                SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+                SET @sLogTraceTime
+                    = @sLogTraceTime + N' SetCustWinLossTranLog Line1100(End) : '
+                      + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)) + N' , Duration (s):'
+                      + CAST(@sLogTraceDuration AS VARCHAR(15)) + CHAR(13) + CHAR(10); -- trace time
             END;
             ELSE
             BEGIN
@@ -1387,11 +1717,14 @@ BEGIN
                            tempXML.wCustName,
                            tempXML.wOpenSMSStatus
                     FROM @sOrgCustWinLossTranData AS tempXML
-                        LEFT JOIN dbo.eRollTran AS ert
+                        LEFT JOIN dbo.eRollTran AS ert WITH
+                        (NOLOCK)
                             ON ert.wTranNo = tempXML.wRollTranNo
-                        LEFT JOIN dbo.eBPlayTran AS ebpt
+                        LEFT JOIN dbo.eBPlayTran AS ebpt WITH
+                        (NOLOCK)
                             ON ebpt.wRefNo = ert.wRefNoBPlay
-                        LEFT JOIN dbo.eBPlayTranAgent AS ebpta
+                        LEFT JOIN dbo.eBPlayTranAgent AS ebpta WITH
+                        (NOLOCK)
                             ON ebpta.wAgentCodeIn = ert.wAgentCodeIn
                                AND ebpta.wBPlayTranRID = ebpt.RowID
                     FOR XML RAW('Record'), ROOT('DataSet')
@@ -1435,23 +1768,43 @@ BEGIN
                            tempXML.wCustName,
                            tempXML.wOpenSMSStatus
                     FROM #sSetCustWinLossTranDataSet AS tempXML
-                        LEFT JOIN dbo.eRollTran AS ert
+                        LEFT JOIN dbo.eRollTran AS ert WITH
+                        (NOLOCK)
                             ON ert.wTranNo = tempXML.wRollTranNo
-                        LEFT JOIN dbo.eBPlayTran AS ebpt
+                        LEFT JOIN dbo.eBPlayTran AS ebpt WITH
+                        (NOLOCK)
                             ON ebpt.wRefNo = ert.wRefNoBPlay
-                        LEFT JOIN dbo.eBPlayTranAgent AS ebpta
+                        LEFT JOIN dbo.eBPlayTranAgent AS ebpta WITH
+                        (NOLOCK)
                             ON ebpta.wAgentCodeIn = ert.wAgentCodeIn
                                AND ebpta.wBPlayTranRID = ebpt.RowID
                     FOR XML RAW('Record'), ROOT('DataSet')
                 );
-                EXEC [spa].[ProcessCustWinLossTranLog] @pXML = @sXMLStr,             -- xml
-                                                       @pOldXML = @sOldXMLStr,
-                                                       @pActionType = 'I',           -- char(1)
-                                                       @pMainCompNo = @pMainCompNo,  -- int
-                                                       @pNonceToken = @pNonceToken,  -- varchar(64)
-                                                       @pRtnRowID = 0,
-                                                       @pErrCode = @pErrCode OUTPUT, -- int
-                                                       @pErrMsg = @pErrMsg OUTPUT;   -- nvarchar(200)
+                --EXEC [spa].[ProcessCustWinLossTranLog]
+                -- @pXML = @sXMLStr, -- xml
+                -- @pOldXML = @sOldXMLStr,
+                -- @pActionType = 'I', -- char(1)
+                -- @pMainCompNo = @pMainCompNo, -- int
+                -- @pNonceToken = @pNonceToken, -- varchar(64)
+                -- @pRtnRowID	= 0,
+                -- @pErrCode = @pErrCode OUTPUT, -- int
+                -- @pErrMsg = @pErrMsg  OUTPUT-- nvarchar(200)
+
+                SELECT @vXML =
+                (
+                    SELECT @sXMLStr AS wXML,
+                           @sOldXMLStr AS wOldXML,
+                           'I' AS wActionType,
+                           @pMainCompNo AS wMainCompNo,
+                           @pNonceToken AS wNonceToken,
+                           0 AS wRtnRowID
+                    FOR XML RAW('Record'), ROOT('DataSet')
+                );
+
+                EXEC [spa].[SetQueProcs] 'PROSSCUSTWINLOSSTRANLOG',
+                                         @vXML,
+                                         @pErrCode OUTPUT,
+                                         @pErrMsg OUTPUT;
             END;
 
         ------------Task #35630 日誌log2017年7月26日 end-----------------
@@ -1464,7 +1817,8 @@ BEGIN
             SET @pOfflineRIDMappingXML =
             (
                 SELECT sdsorm.RowID,
-                       sdsorm.wTranDtlRID,
+                       sdsorm.wHeadTranDtlRID,
+					   sdsorm.wTailTranDtlRID,
                        sdsorm.wTableName,
                        sdsorm.wOfflineRID,
                        sdsorm.wMappingStr,
@@ -1475,6 +1829,26 @@ BEGIN
             );
         END;
         -- End Offline Tran Dtl Row Mapping Output 20180424
+	
+        --Log SP Execution
+        SELECT @spLogXml =
+        (
+            SELECT @tmpGuid AS wGuid,
+                   @sRowID AS wReferRid,
+                   dbo.fnUTC8Now() AS wExecDateTime,
+                   @currSPName AS wSPName,
+                   'End of ' + @currSPName AS wRemark,
+                   @spLogUpdDt AS wUpdDt,
+                   @spLogUpdBy AS wUpdBy,
+                   'I' AS RecordState
+            FOR XML RAW('Record'), ROOT('DataSet')
+        );
+        EXEC [spa].[SetSPExecutionLog] @spLogXml,
+                                       @pMainCompNo,
+                                       'N',
+                                       @pErrCode OUTPUT,
+                                       @pErrMsg OUTPUT;
+        --End Log Sp Execution
 
         -- Return RowID affected
         --SELECT RowID = RowID
@@ -1526,16 +1900,38 @@ BEGIN
 
     EXEC sp_xml_removedocument @sDocHandle;
 
+    /* Trace Time */
+    SET @sLogTracePrevTime = @sLogStartTime;
+    SET @sLogTraceCurTime = GETDATE();
+    SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+    SET @sLogTraceTime
+        = N'Total Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15))
+          + (CASE
+                 WHEN @sLogTraceBeginTranTime IS NOT NULL THEN
+                     ' , Update Duration (s):'
+                     + CAST((DATEDIFF(ms, @sLogTraceBeginTranTime, @sLogTraceCurTime) * 0.001) AS VARCHAR(15))
+                 ELSE
+                     ''
+             END
+            ) + CHAR(13) + CHAR(10) + @sLogTraceTime + N' resultHandle : '
+          + CAST(CONVERT(VARCHAR(30), @sLogTraceCurTime, 121) AS VARCHAR(100)); -- trace time
+    BEGIN TRY
+        IF @sLogTraceDuration > 10
+        BEGIN
+            EXEC spa.RmTempDb_WriteLog 0,
+                                       0,
+                                       N'spa.SetCustWinLossTran',
+                                       @sLogTraceTime,
+                                       @sLogRtnCode OUTPUT,
+                                       @sLogErrMsg OUTPUT;
+        END;
+    END TRY
+    BEGIN CATCH
+    END CATCH;
+    
     IF OBJECT_ID('tempdb..#sDataSet_OfflineRIDMapping') IS NOT NULL
         DROP TABLE #sDataSet_OfflineRIDMapping;
 END;
-
-
-
-
-
-
-
 
 
 

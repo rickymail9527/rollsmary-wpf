@@ -77,8 +77,18 @@ AS
 		--	@dFirstRow = ( @pPageNum - 1 ) * @pPageSize + 1,
 		--	@dLastRow = @pPageNum * @pPageSize;
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchUsrChipTran VARCHAR(1);
+
+		SET @sTable = 'eUsrChipTran';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchUsrChipTran OUTPUT;	--varchar(1)
 		
 		;WITH	cteAllUsrChipTran 
 				AS (
@@ -90,7 +100,7 @@ AS
 					SELECT RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wOrgDate, wCounter, wTranType, wUsrRid, wAgentCodeIn,
 					wCashChip, wType, wSysRemark, wRemark, wStatus, wTotSetAmt_Cash, wPeriodCodeIn, wGuid, wUpdBy, wUpdDt, wGrpTotAmt_Cash,
 					wAuthBy, wCurrCode, wFxRate, wLocGrpTotAmt_Cash, wLineGrp, wActualAmount, wDepositor 
-					FROM arch.vwUsrChipTran AS vuct WITH (nolock) WHERE @sUseArch = 'Y'
+					FROM arch.vwUsrChipTran AS vuct WITH (nolock) WHERE @sUseArchUsrChipTran = 'Y'
 					),
 				cteComp
 				  AS (

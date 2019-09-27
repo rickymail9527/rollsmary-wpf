@@ -64,11 +64,38 @@ AS
 	   @sTotDailyRolling   NUMERIC(18, 4) = 0,
 	   @sTotMonthlyRolling NUMERIC(18, 4) = 0;
 
+	DECLARE @sTourLst VARCHAR(MAX)='';
+
     SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
 
     SET @pDate = ISNULL(@pDate, DATEADD(DAY, -1, GETDATE()));
     SELECT @sUpdbyID = mu.wUsrId FROM dbo.mUsr mu WHERE mu.RowID = @pUpdby;
+
+	-- Get 團名 List By Date ------------------------------
+    WITH    cteTourList
+              AS ( SELECT DISTINCT
+                            l.wCode ,
+                            l.wSeqNo
+                   FROM     dbo.eCompWinLossTran wl WITH ( NOLOCK )
+                            INNER JOIN dbo.eCompWinLossTranDtl wld WITH ( NOLOCK ) ON wld.wCompWLTranRowID = wl.RowID
+                            INNER JOIN dbo.mLookUp l WITH ( NOLOCK ) ON l.wCode = wld.wCompName
+                                                                        AND l.wType = 'ACCT_WL_COMP'
+                                                                        AND l.wActive = 'Y'
+                   WHERE    wDate = @pDate
+                            AND wCompNo = 85
+                 )
+        SELECT  @sTourLst = STUFF(( SELECT  ',' + l.wCode
+                                    FROM    cteTourList l
+                                    ORDER BY ( CASE WHEN l.wSeqNo IS NULL THEN 99999
+                                                    ELSE l.wSeqNo
+                                               END )
+                                  FOR
+                                    XML PATH('')
+                                  ), 1, 1, ''); 		 
+
+    SET @sTourLst = ISNULL(@sTourLst, 'SUNCITY');
+	-----------------------------------------------------------------------------------------------
 
     /*
 	老闆:4月17日新濠鋒各團上下數如下:
@@ -83,7 +110,7 @@ AS
 
 	   SELECT *
 	   INTO #sCompWLData
-	   FROM dbo.fnGetCompWLDataForSpecialSMS('85', 'SUNCITY,TIANYING', @pDate, 'COMPWLCOMP', 'HKD', '', 'N', 10000) AS fgcwdfss;
+	   FROM dbo.fnGetCompWLDataForSpecialSMS('85', @sTourLst, @pDate, 'COMPWLCOMP', 'HKD', '', 'N', 10000) AS fgcwdfss;
 
 	   /**************************************************************************************Message*****************************************************************************************/
 	   SET @sMessage = N'老闆:' + CAST(MONTH(@pDate) AS NVARCHAR(2)) + N'月' + CAST(DAY(@pDate) AS NVARCHAR(2)) + N'日新濠鋒各團上下數如下:' + CHAR(13);

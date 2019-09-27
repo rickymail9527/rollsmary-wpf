@@ -569,7 +569,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                         await this.LoadData(_roomRequest, RowId);
                         // 重新獲取未跟進、未完成、未取匙
-                        this.LoadDeptReqRoomSummary();
+                        // 如果SignalR連接上，由SignalR推送Update數據
+                        if (!SysInfo.SignalRConnected) {
+                            this.LoadDeptReqRoomSummary();
+                        }
 
                         // Load回覆信息，必須放在Set _roomRequest.IsExpanded後面，_roomRequest.IsExpanded = true才Load數據
                         this.LoadRoomResponseData(new[] { _roomRequest });
@@ -806,8 +809,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public void EditRoomRequest(RoomRequestModel<RoomResponseViewModel> roomRequest) {
             if (roomRequest?.IsEditabled == true) {
-                roomRequest.IsEdit = true;
-
                 var copyRoomRequest = new RoomRequestModel<RoomResponseViewModel>(roomRequest.ApplyDeptCd, roomRequest.RequestDeptCd, roomRequest.FollowedDeptCd, roomRequest.EventRid, this.__eventLst);
 
                 // Copy不Load戶口轉碼
@@ -822,6 +823,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                 // 備份到歷史記錄，方便取消時restore
                 this.__editRoomRequestHistory.Add(copyRoomRequest);
+
+                roomRequest.IsEdit = true;
             }
         }
 
@@ -886,6 +889,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode() {
             try {
                 var _rt = new SetDeptRequsetRoomTestModeRt {
+                    pRequestDept = this.__deptCd,
                     pUpdBy = this.UpdateUserRid.GetValueOrDefault(0),
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp,
@@ -1263,7 +1267,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public async void LoadData(long deptRoomReqRid, bool updateSubRecord) {
             var roomRequest = this.RoomRequestLst.FirstOrDefault(item => item.RowId == deptRoomReqRid);
 
-            await this.LoadData(roomRequest, deptRoomReqRid);
+            if (roomRequest != null)
+                await this.LoadData(roomRequest, deptRoomReqRid);
 
             if (roomRequest != null && updateSubRecord)
                 this.LoadRoomResponseData(new[] { roomRequest });

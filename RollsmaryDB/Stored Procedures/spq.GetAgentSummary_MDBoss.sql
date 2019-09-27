@@ -10,6 +10,21 @@ AS
 BEGIN
 	SET NOCOUNT ON
 	
+	;WITH cteAuthAccess AS (
+		SELECT maaa.wAgentCodeIn,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_COMM') THEN maaa.wValue END), 'N') AS wAuComm,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_IOU') THEN maaa.wValue END), 'N') AS wAuIOU,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_ROOM') THEN maaa.wValue END), 'N') AS wAuRoom,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_STORE') THEN maaa.wValue END), 'N') AS wAuStore,
+			ISNULL(MAX(CASE WHEN (mlu.wCode = 'AU_SHOPPING') THEN maaa.wValue END), 'N') AS wAuShopping
+		FROM dbo.mLookUp mlu
+		LEFT JOIN dbo.mAgentAuthAccess maaa
+			ON maaa.wAuTypeCode = mlu.wCode
+		WHERE mlu.wType = 'AG_AUTH_ACCESS'
+			AND mlu.wCode IN ('AU_COMM', 'AU_IOU', 'AU_ROOM', 'AU_STORE', 'AU_SHOPPING')
+		GROUP BY maaa.wAgentCodeIn
+	)
+
 
 	SELECT 
 		a.RowID,
@@ -30,7 +45,8 @@ BEGIN
 		a.wIDType,
 		a.wIDNo,
 		a.wNationality,
-		a.wProvince,
+	   country.wCName + (CASE WHEN (a.wNationality = 'CHN') THEN ISNULL(cd_Pro.wCName, '') + ISNULL(cd_Pro.wCSuffix, '') + ISNULL(cd_City.wCName, '') + ISNULL(cd_City.wCSuffix, '') + 
+			    				     ISNULL(cd_Coun.wCName, '') + ISNULL(cd_Coun.wCSuffix, '') + ISNULL(cd_Street.wCName, '') + ISNULL(cd_Street.wCSuffix, '') ELSE '' END) AS wProvince,
 		a.wLang1,
 		a.wLang2,
 		a.wEmail,
@@ -44,10 +60,10 @@ BEGIN
 		a.wIntroducerRemark,
 		a.wAllLevelAgentCodeIn,
 		a.wMemberCardNo,
-		a.wAuComm,
-		a.wAuStore,
-		a.wAuIOU,
-		a.wAuRoom,
+		ISNULL(caa.wAuComm, 'N') AS wAuComm,
+		ISNULL(caa.wAuStore, 'N') AS wAuStore,
+		ISNULL(caa.wAuIOU, 'N') AS wAuIOU,
+		ISNULL(caa.wAuRoom, 'N') AS wAuRoom,
 		a.wAuTicket,
 		a.wAuExp,
 		a.wAuStoreBook,
@@ -143,7 +159,7 @@ BEGIN
 		a.wOtherCage,
 		a.wOtherCageType,
 		a.wPost,
-		a.wAuShopping,
+		ISNULL(caa.wAuShopping, 'N') AS wAuShopping,
 		a.wTelSMS_Foreign,
 		a.wCounty,
 		a.wIOUContractNo,
@@ -173,10 +189,24 @@ BEGIN
 	FROM [dbo].[mAgent] a
 	INNER JOIN dbo.mAgentExt mae
 		ON mae.wAgentCodeIn = a.wUpLvlAgentCodeIn
+	left JOIN dbo.mAgentExt MDboss
+		ON MDboss.wAgentCodeIn = a.wAgentCodeIn
+	LEFT JOIN cteAuthAccess caa
+		ON caa.wAgentCodeIn = a.wAgentCodeIn
 	LEFT JOIN [dbo].[mAgentLang] al
 		ON a.wLang1 = al.wLangCode
-	WHERE wType = 'AUTH'
-		AND wStatus = 'A'
+	LEFT JOIN [dbo].[mCountry] country 
+		ON a.wNationality = country.wCountryCode
+	LEFT JOIN [dbo].[mCountryDtl] cd_Pro 
+		ON MDboss.wProvinceCode = cd_Pro.wCountryDtlCode
+	LEFT JOIN [dbo].[mCountryDtl] cd_City 
+		ON MDboss.wCityCode = cd_City.wCountryDtlCode
+	LEFT JOIN [dbo].[mCountryDtl] cd_Coun
+		 ON MDboss.wCountyCode = cd_Coun.wCountryDtlCode
+	LEFT JOIN [dbo].[mCountryDtl] cd_Street 
+		ON MDboss.wStreetCode = cd_Street.wCountryDtlCode
+	WHERE a.wType = 'AUTH'
+		AND a.wStatus = 'A'
 		AND a.wUpLvlAgentCodeIn = @pAgentCodeIn
 		AND a.wAuthIdentity = 'MDBOSS'
 		AND mae.wIsPatron = 'Y'

@@ -19,6 +19,8 @@ CREATE TABLE [dbo].[eCreditTranPreset]
 [wCreditPresetEndRID] [bigint] NULL
 ) ON [PRIMARY]
 GO
+ALTER TABLE [dbo].[eCreditTranPreset] ADD CONSTRAINT [PK_eCreditTranPreset] PRIMARY KEY NONCLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
 CREATE CLUSTERED INDEX [CI_CreditTranRefRID ] ON [dbo].[eCreditTranPreset] ([wCreditTranRefRID]) ON [PRIMARY]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'P = Pending / A = Active / C = Cancel / D = Done', 'SCHEMA', N'dbo', 'TABLE', N'eCreditTranPreset', 'COLUMN', N'wStatus'

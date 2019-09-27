@@ -125,6 +125,8 @@
     </Compile>
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
+    <Compile Include="ViewModel\InActiveAgentWhiteListDtlViewModel.cs" />
+    <Compile Include="ViewModel\InActiveAgentWhiteListLstViewModel.cs" />
     <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
     <Compile Include="ViewModel\CompanyDtlCompanyCoverageViewModel.cs" />
     <Compile Include="ViewModel\CompanyPublicIPViewModel.cs" />
@@ -177,6 +179,12 @@
     <Compile Include="ViewModel\UsrDtlViewModel.cs" />
     <Compile Include="ViewModel\UsrLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\InActiveAgentWhiteListDtlView.xaml.cs">
+      <DependentUpon>InActiveAgentWhiteListDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\InActiveAgentWhiteListLstView.xaml.cs">
+      <DependentUpon>InActiveAgentWhiteListLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\CompanyGPSView.xaml.cs">
       <DependentUpon>CompanyGPSView.xaml</DependentUpon>
     </Compile>
@@ -331,6 +339,14 @@
     <Compile Include="View\UsrLstView.xaml.cs">
       <DependentUpon>UsrLstView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\InActiveAgentWhiteListDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\InActiveAgentWhiteListLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\CompanyGPSView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

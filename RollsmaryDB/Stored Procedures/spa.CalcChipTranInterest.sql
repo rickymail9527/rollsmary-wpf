@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 CREATE PROCEDURE [spa].[CalcChipTranInterest]
-(	/* 月結->存款回贈
+(	/* 月結->回贈
 		DECLARE	@return_value int,
 				@pErrCode int,
 				@pErrMsg nvarchar(2000),
@@ -78,14 +78,14 @@ BEGIN
 --*/
 
 /*
-	當存款回贈 的LocationGrp 等於 @pLocationGrp  eChipTran 時 wCompNo 會等於 @pRowCompNo
+	當回贈 的LocationGrp 等於 @pLocationGrp  eChipTran 時 wCompNo 會等於 @pRowCompNo
 	例子
-	當 星際 Gen 存款回贈時 所有 mac01的存款回贈 於存咭 的wCompNo = 10
-	SUN City 會派哂全部 LocationGrp 的存款回贈 
+	當 星際 Gen 回贈時 所有 mac01的回贈 於存咭 的wCompNo = 10
+	SUN City 會派哂全部 LocationGrp 的回贈 
 	其他地方如果是 mCompany wMain = 1 
 	就會派去 wMain = 1 的公司度 其他的會派最細 wCompNo度
 	外線只會派 Gen息的LocationGrp
-	例子:  如果F Line 在MGM 派息 只會派 mac01 的存款回贈及 存咭的 wCompNo = 16
+	例子:  如果F Line 在MGM 派息 只會派 mac01 的回贈及 存咭的 wCompNo = 16
 
 */
 
@@ -358,7 +358,7 @@ BEGIN TRY
 								LEFT Join #sLineGrpLst g on g.wLineGrp in (a.wLineGrp)	-- 不用filter ViewGrp
 								where (a.wAgentCode = @pReCalAgentCode or a.wAgentCode_Src = @pReCalAgentCode or a.wAgentCode_Old = @pReCalAgentCode) 
 									  AND wType IN ('AGENT','STORE') 
-									  -- OP#6367  I/A 都可以有 "存款回贈"
+									  -- OP#6367  I/A 都可以有 "回贈"
 									  AND wStatus in ('A','I')
 									  AND ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null)))
 		if @sAgentCodeIn is null begin
@@ -467,7 +467,7 @@ BEGIN TRY
 								where sp.wCompNo = @sDefaltMainCompNo 
 								and sp.wCageCodeIn = @sDefaultMainCageCodeIn
 								and @sCTDate between sp.wStartDate and sp.wEndDate )
-		set @sCTRemark = @pYear + N'年' + @pMonth + N'月份存款回贈'
+		set @sCTRemark = @pYear + N'年' + @pMonth + N'月份回贈'
 		
 		--Jay Request If 派息時 不會重新 Gen 一次 record
 		IF (@pConfirmUpdate != 'Y') BEGIN
@@ -489,12 +489,13 @@ BEGIN TRY
 					inner join mAgent a on cs.wAgentCodeIn = a.wAgentCodeIn
 					Left Join #sLineGrpLst g on g.wLineGrp IN (a.wLineGrp)		-- 不用filter ViewGrp
 				where a.wType ='agent' 
-					-- OP#6367  I/A 都可以有 "存款回贈"
+					-- OP#6367  I/A 都可以有 "回贈"
 					AND a.wStatus in ('A','I')
 					and a.wStoreNoInt <> 'Y' and cs.wAmt <> 0  
 					and (@sAgentCodeIn = '' Or cs.wAgentCodeIn = @sAgentCodeIn)
 					AND ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 					AND ISNULL(A.wViewGrp,'') !='JO'
+					AND ISNULL(a.wShareGrp, '') != 'OJ'
 			-- find those Agents had deposit in this period but not before and set the BF balance to 0 and store to temp table #taAgent
 			;with 
 				ChipTran as (
@@ -512,13 +513,14 @@ BEGIN TRY
 					Left Join #sLineGrpLst g on g.wLineGrp IN (a.wLineGrp)		-- 不用filter ViewGrp
 					LEFT JOIN #taAgent ma ON ct.wLocationGrp = ma.wLocationGrp AND ct.wAgentCodeIn = ma.wAgentCodeIn AND ct.wCurrCode = ma.wCurrCode
 				where a.wType='agent'  
-					-- OP#6367  I/A 都可以有 "存款回贈"
+					-- OP#6367  I/A 都可以有 "回贈"
 					AND a.wStatus in ('A','I')
 					and a.wStoreNoInt <> 'Y'
 					And (@sAgentCodeIn = '' Or ct.wAgentCodeIn = @sAgentCodeIn)
 					And ma.wAgentCodeIn IS NULL
 					And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 					AND ISNULL(A.wViewGrp,'') !='JO'
+					AND ISNULL(a.wShareGrp, '') != 'OJ'
 			-- Remove the Agent which have OverDue IOU
 			--Delete #taAgent Where wAgentCodeIn In (Select wAgentCodeIn From #taAgentHaveOverDueIOU)
 		
@@ -1018,7 +1020,7 @@ BEGIN TRY
 					From #taInterestRate ti WHERE ti.wLocationGrp = @sLocationGrp
 				
 				IF (@pRowCompNo = 10 AND @pUserLineGrp = '') BEGIN 
-				--Jay Request 如果 LINEGRP 係無野而係星際度做存款回贈 就把個澳門存款回贈 由星際轉做中央
+				--Jay Request 如果 LINEGRP 係無野而係星際度做回贈 就把個澳門回贈 由星際轉做中央
 					Update ti SET wCompNo = 95, wCageCodeIn = '9500000001'
 					From #taInterestRate ti WHERE ti.wLocationGrp = 'mac01'
 
@@ -1105,7 +1107,7 @@ BEGIN TRY
 				---Update 回二咭  -----------------------------
 				--SELECT 'Done 1',GETDATE();
 				DECLARE @sDebAgentCodeIn varchar(14) = ''
-				SET @sCTRemark = @pYear + N'年' + @pMonth + N'月份扣除存款回贈'
+				SET @sCTRemark = @pYear + N'年' + @pMonth + N'月份扣除回贈'
 				IF @pUserLineGrp = '' BEGIN 
 					SELECT @sDebAgentCodeIn = wValue FROM mSysTable mst WHERE mst.wItemCode = @sDebitName
 				END 

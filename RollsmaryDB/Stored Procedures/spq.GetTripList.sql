@@ -27,8 +27,19 @@ AS
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
 	
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@pFromDateTime)
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDateTime)
+
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTrip VARCHAR(1);
+
+		SET @sTable = 'eTrip';
+		SET @sDateTime = @pFromDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchTrip OUTPUT;	--varchar(1)
 
         ;WITH    cteAllTrip AS (
 					SELECT RowID, wAgentCodeIn, wTripTitle, wLocationGrp, wStartDateTime, wEndDateTime, wRemark, wUpdBy, wUpdDt,
@@ -37,7 +48,7 @@ AS
 					UNION ALL
 					SELECT RowID, wAgentCodeIn, wTripTitle, wLocationGrp, wStartDateTime, wEndDateTime, wRemark, wUpdBy, wUpdDt,
 					wStatus, wType, wTripType, wCreateDateTime, wCreateBy
-					FROM arch.vwTrip AS vtd WITH (nolock) WHERE @sUseArch = 'Y'
+					FROM arch.vwTrip AS vtd WITH (nolock) WHERE @sUseArchTrip = 'Y'
 				),
 				cteData
                   AS ( SELECT   t.RowID, t.wAgentCodeIn, t.wTripTitle, t.wLocationGrp, t.wStartDateTime, t.wEndDateTime, t.wRemark, t.wType, t.wTripType, t.wStatus, t.wCreateDateTime, t.wCreateBy, 

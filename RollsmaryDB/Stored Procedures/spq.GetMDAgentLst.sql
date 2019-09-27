@@ -40,6 +40,12 @@ BEGIN
 	   LEFT JOIN cteExLine el
 	   ON il.wAgentCodeIn = el.wAgentCodeIn
 	   WHERE el.wAgentCodeIn IS NULL
+	), cteShareAgent AS (
+		SELECT mab.wAgentCodeIn, ISNULL(ma.wUpdDt,ma.wCreateDate) AS wUpdDt
+		FROM dbo.mAgentBal mab
+		INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = mab.wAgentCodeIn
+		WHERE (mab.wCapitalAmt > 0 OR mab.wForeignCapitalAmt > 0) AND ma.wStatus <> 'T'
+		GROUP BY mab.wAgentCodeIn,ma.wUpdDt,ma.wCreateDate
     ), cteInAgent AS (
 	   SELECT il.wAgentCodeIn, il.wUpdDt FROM cteLine il
 	   UNION ALL
@@ -51,9 +57,11 @@ BEGIN
 	   WHERE ma.wType = 'AGENT'
 		  AND ma.wStatus = 'A'
 		  AND md.wType = 'INCLUDE_AGENT'
+	   UNION ALL
+	   SELECT csa.wAgentCodeIn, csa.wUpdDt FROM cteShareAgent csa
     ), cteInAgent_Group AS (
 	   SELECT il.wAgentCodeIn, MAX(il.wUpdDt) AS wUpdDt FROM cteInAgent il GROUP BY il.wAgentCodeIn
-    ), cteExAgent AS (
+	), cteExAgent AS (
 	   SELECT ma.wAgentCodeIn
 	   FROM dbo.mAgent ma WITH (NOLOCK)
 	   INNER JOIN mAgentMD md WITH (NOLOCK)

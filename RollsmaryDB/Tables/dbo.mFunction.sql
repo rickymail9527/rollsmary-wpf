@@ -1,12 +1,12 @@
 CREATE TABLE [dbo].[mFunction]
 (
 [wFunctionCd] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wParentCd] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wNamespace] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wParentCd] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mFunction_wParentCd] DEFAULT (''),
+[wNamespace] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mFunction_wNamespace] DEFAULT (''),
 [wActionType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mFunction_wStatus] DEFAULT ('N'),
-[wDllName] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wSort] [int] NULL,
+[wDllName] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mFunction_wDllName] DEFAULT (''),
+[wSort] [int] NOT NULL,
 [wChkStaffCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkS__17B8652E] DEFAULT ('N'),
 [wChkActionCode] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkA__18AC8967] DEFAULT ('N'),
 [wChkAuthStaffCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkA__19A0ADA0] DEFAULT ('N'),
@@ -14,7 +14,7 @@ CREATE TABLE [dbo].[mFunction]
 [wChkIVR] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkI__1B88F612] DEFAULT ('N'),
 [wIsKeepLog] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wIsKe__1C7D1A4B] DEFAULT ('N'),
 [wReqAgentLock] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wReqA__1D713E84] DEFAULT ('N'),
-[wDesc] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+[wDesc] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mFunction_wDesc] DEFAULT ('')
 ) ON [PRIMARY]
 GO
 SET QUOTED_IDENTIFIER ON

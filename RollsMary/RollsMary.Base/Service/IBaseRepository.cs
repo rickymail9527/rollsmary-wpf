@@ -328,6 +328,14 @@ namespace RollsMary.Base.Service {
         Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);
 
         GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt);
+
+        Task<GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeSUNERPAsync(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
+
+        GetDocumentByCategoryTypeRp GetDocumentByCategoryTypeSUNERP(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
+
+        Task<SetDocumentRp> SetDocumentSUNERPAsync(SetDocumentRt pSetDocumentRt);
+
+        SetDocumentRp SetDocumentSUNERP(SetDocumentRt pSetDocumentRt);
         #endregion  "SUNERP"
     }
 }

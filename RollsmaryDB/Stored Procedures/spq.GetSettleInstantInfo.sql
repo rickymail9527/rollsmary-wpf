@@ -164,9 +164,9 @@ BEGIN
 		cast(0 as int) as wConfirm, 
 		cast('HELLO TEST' as nvarchar(30)) as wCompCName, 
 		cast('AGENTCODE' as nvarchar(18)) as wAgentCode, 
-	    cast('AGENTNAME' as nvarchar(30)) as wAgentCName,
+	    cast('AGENTNAME' as nvarchar(50)) as wAgentCName,
 		cast('DNAGENTCODE' as nvarchar(18)) as wDnAgentCode, 
-		cast('DNAGENTNAME' as nvarchar(30)) as wDnAgentCName, 
+		cast('DNAGENTNAME' as nvarchar(50)) as wDnAgentCName, 
 		cast(10 as int)			 as wCompNo, 
 		cast('00010101' as nvarchar(18)) as	wAgentCodeIn, 
 		cast('50230211' as nvarchar(18)) as wDnAgentCodeIn, 
@@ -1910,8 +1910,18 @@ VoidErrorHandle:
 
 	---
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
 
 	--------------------------------------------------------------------------------------
 	Declare @sMainCompNo_Share int, @sMainCompNo_NonShare int, @sLastCompNo_Share int, @sLastCompNo_NonShare int 
@@ -2261,7 +2271,7 @@ VoidErrorHandle:
 		cteAllSettleItemSet AS (
 		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM dbo.eSettleItemSet AS esis
 		     UNION ALL
-		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	     )
 		Insert into #sAgentSettleAtHKDList
 			Select c.wAgentCodeIn, v.wSettleCurrCode
@@ -2277,7 +2287,7 @@ VoidErrorHandle:
 		;WITH cteAllSettleItemSet AS (
 		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM dbo.eSettleItemSet AS esis
 		     UNION ALL
-		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	     )
 		Update e Set wSettleCurrCode = v.wSettleCurrCode,
 					 wExpShare = e.wExpShare,
@@ -3010,7 +3020,7 @@ VoidErrorHandle:
 	;WITH cteAllSettleItemSet AS (
 	   SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM dbo.eSettleItemSet AS esis
 	   UNION ALL
-	   SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+	   SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
      )
 	Insert into #sSettleSet
 		--Select s.wCompNo, s.wAgentCodeIn, 0 as wDrinkPeriod, s.wDrinkStatus 

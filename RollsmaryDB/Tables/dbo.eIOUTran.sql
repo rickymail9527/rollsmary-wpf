@@ -218,6 +218,8 @@ CREATE NONCLUSTERED INDEX [eIOUTran_idx] ON [dbo].[eIOUTran] ([wAgentCodeIn]) ON
 GO
 CREATE NONCLUSTERED INDEX [PI_IOUTran04] ON [dbo].[eIOUTran] ([wAgentCodeIn], [wCurDateTime], [wRefNo]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eIOUTran_14] ON [dbo].[eIOUTran] ([wAgentCodeIn], [wStatus], [wRollSource]) INCLUDE ([wTranType]) ON [OLTP_IFG]
+GO
 CREATE NONCLUSTERED INDEX [PI_IOUTran11] ON [dbo].[eIOUTran] ([wAgentCodeIn], [wStatus], [wTranType]) INCLUDE ([wAmount], [wCheckOutDateTime], [wCompNo], [wCreditDay], [wCurDateTime], [wCurrCode], [wCustomerRid], [wIOUType], [wRefNo], [wRemark], [wTotSetAmt], [wUpdBy]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_IOUTran03] ON [dbo].[eIOUTran] ([wAgentCodeIn], [wTranType]) ON [PRIMARY]
@@ -234,15 +236,17 @@ CREATE NONCLUSTERED INDEX [PI_IOUTran09] ON [dbo].[eIOUTran] ([wGuid]) ON [PRIMA
 GO
 CREATE NONCLUSTERED INDEX [PI_TranRefNo] ON [dbo].[eIOUTran] ([wRefNo], [wAgentCodeIn], [wTranType]) ON [PRIMARY]
 GO
-CREATE NONCLUSTERED INDEX [PI_IOUTran08] ON [dbo].[eIOUTran] ([wStatus], [wTranType]) INCLUDE ([RowID], [wAgentCodeIn], [wAmount], [wAmountHKD], [wBadDebt], [wCheckOutDateTime], [wCompNo], [wCreditDay], [wCurDateTime], [wCurrCode], [wFxRate], [wGuid], [wIOUType], [wIsVoid], [wLastSettleDate], [wMaxIOUHoldAmt], [wPenaltyRate], [wRefNo], [wTotSetAmt], [wTotSetAmtHKD]) ON [PRIMARY]
+CREATE NONCLUSTERED INDEX [PI_IOUTran01] ON [dbo].[eIOUTran] ([wStatus]) INCLUDE ([wAgentCodeIn], [wCompNo], [wCurrCode], [wGuid], [wIOUType], [wMaxIOUHoldAmt], [wRateType], [wRollSource], [wTranType]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_IOUTran13] ON [dbo].[eIOUTran] ([wTranType]) INCLUDE ([RowID], [wAgentCodeIn], [wAmount], [wGuid], [wMaxIOUHoldAmt], [wRefNo], [wTotSetAmt]) ON [PRIMARY]
+CREATE NONCLUSTERED INDEX [PI_IOUTran08] ON [dbo].[eIOUTran] ([wStatus], [wTranType]) INCLUDE ([RowID], [wAgentCodeIn], [wAmount], [wAmountHKD], [wBadDebt], [wCheckOutDateTime], [wCompNo], [wCreditDay], [wCurDateTime], [wCurrCode], [wFxRate], [wGuid], [wIOUType], [wIsVoid], [wLastSettleDate], [wMaxIOUHoldAmt], [wPenaltyRate], [wRefNo], [wTotSetAmt], [wTotSetAmtHKD]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_IOUTran12] ON [dbo].[eIOUTran] ([wTranType]) INCLUDE ([wAgentCodeIn], [wAmountHKD], [wCheckOutDateTime], [wCurDateTime]) ON [PRIMARY]
 GO
-CREATE NONCLUSTERED INDEX [PI_IOUTran06] ON [dbo].[eIOUTran] ([wTranType]) INCLUDE ([wAgentCodeIn], [wCurDateTime], [wIsVoid], [wRefNo]) ON [PRIMARY]
-GO
 CREATE NONCLUSTERED INDEX [PI_IOUTran07] ON [dbo].[eIOUTran] ([wTranType]) INCLUDE ([wCheckOutDateTime], [wCreditDay], [wCurDateTime], [wRefNo]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_IOUTran13] ON [dbo].[eIOUTran] ([wTranType]) INCLUDE ([RowID], [wAgentCodeIn], [wAmount], [wGuid], [wMaxIOUHoldAmt], [wRefNo], [wTotSetAmt]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_IOUTran06] ON [dbo].[eIOUTran] ([wTranType]) INCLUDE ([wAgentCodeIn], [wCurDateTime], [wIsVoid], [wRefNo]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_IOUTran05] ON [dbo].[eIOUTran] ([wTranType]) INCLUDE ([wAmount], [wRefNo], [wTotSetAmt]) ON [PRIMARY]
 GO

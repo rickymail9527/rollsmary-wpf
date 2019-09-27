@@ -28,10 +28,15 @@ CREATE TABLE [dbo].[eRemittanceTran]
 [wIsVoid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRemittanceTran_wActive] DEFAULT ('N'),
 [wExchangeStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRemittanceTran_wExchangeStatus] DEFAULT ('N'),
 [wAuthBy] [bigint] NULL,
-[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wMoneyChanger] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRemittanceTran_wMoneyChanger] DEFAULT ('')
 ) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eRemittanceTran] ADD CONSTRAINT [PK_eRemittanceTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eRemittanceTran_01] ON [dbo].[eRemittanceTran] ([wGuid]) INCLUDE ([RowID]) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_eRemittanceTran_02] ON [dbo].[eRemittanceTran] ([wIsVoid]) INCLUDE ([wAgentCodeIn], [wCageCodeIn], [wCompNo], [wExchangeStatus], [wFromCurrCode], [wInputDate], [wRefNo], [wToCurrCode], [wTranType]) ON [OLTP_IFG]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'''Y''- Active/''N''', 'SCHEMA', N'dbo', 'TABLE', N'eRemittanceTran', 'COLUMN', N'wIsVoid'
 GO

@@ -71,5 +71,24 @@ namespace RollsMary.Others.Helper {
             return "The param type is:" + test.GetType();
         }
 
+        public void EditEAgentMD(string agentCodeIn) {
+            __callbackVM.CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", "", new ModelBase { bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.MDAGENTINFODTL, bAgentCodeIn = agentCodeIn }, true, ActionType.EDIT, true, true);
+
+        }
+
+        public void CallCreditPreset(string agentCodeIn, string currCode, string refRID) {
+            __callbackVM.CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlPresetView", "CreditDtlPresetView", new ModelBase {
+                bAgentCodeIn = agentCodeIn,
+                bRowID = 0,
+                bActionType = ActionType.INSERT,
+                bCurrCode = currCode,
+                bRefNo = refRID
+            }, true, ActionType.INSERT, true, true);
+
+        }
+
+        public void CallCredit(string agentCodeIn, string currCode, string refRID) {
+            __callbackVM.CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", ViewModelCode.CREDITDTL, new ModelBase() { bAgentCodeIn = agentCodeIn, bFunctionCd = ViewModelCode.CREDITDTL, bCurrCode = currCode, bRefNo = refRID }, ActionType.EDIT);
+        }
     }
 }

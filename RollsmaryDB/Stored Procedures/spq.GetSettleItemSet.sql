@@ -4,6 +4,10 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetSettleItemSet]
 (
+/*
+  版面: 月結->佣金設定表
+  2019-08-05 20:36:29 佣金設定表加上APPS ***s***
+*/
 	/**************************************************************************************************************
 	exec spq.GetSettleItemSet 10, '10_201405_00', 'C', 'LIVE', 'I', '', '2100029568', 0, '', '' ,'' , '', null, null, -1, -1, 'N', ''
 	exec spq.GetSettleItemSet 10, '10_201405_00', 'C', 'I', '', '', 0, '', '' ,'' , '', null, null, -1, -1, 'Y', ''
@@ -115,7 +119,7 @@ BEGIN
 		[wCommRateTot] NUMERIC(18,4) NULL,
 		[wDrinkRateTot] NUMERIC(18,4) NULL,
 		[wAgentCode] [nvarchar](20)  NULL,
-		[wAgentCName] [nvarchar](30)  NULL,
+		[wAgentCName] [nvarchar](50)  NULL,
 		[wAgentCode00] [nvarchar](20)  NULL,
 		[wAgentCode01] [nvarchar](20)  NULL,
 		[wAgentCode02] [nvarchar](20)  NULL,
@@ -263,7 +267,7 @@ BEGIN
 		[wCommRateTot] NUMERIC(18,4) NULL,
 		[wDrinkRateTot] NUMERIC(18,4) NULL,
 		[wAgentCode] [nvarchar](20)  NULL,
-		[wAgentCName] [nvarchar](30)  NULL,
+		[wAgentCName] [nvarchar](50)  NULL,
 		[wAgentCode00] [nvarchar](20)  NULL,
 		[wAgentCode01] [nvarchar](20)  NULL,
 		[wAgentCode02] [nvarchar](20)  NULL,
@@ -311,14 +315,23 @@ BEGIN
     );
 	create table #sBChipList
     (
-		wPlayType VARCHAR(10),
-		wChipCode VARCHAR(10)
+		wLocationGrp	VARCHAR(15),
+		wPlayType		VARCHAR(10),
+		wChipCode		VARCHAR(10)
 	)
 
     --------------------------------------------------------------------------------------
 	Declare @sSrcAgentCName nvarchar(50), @sSrcAgentEName nvarchar(50), @sYearMth varchar(6)
 	Declare @sOpenDateFrStr varchar(8), @sOpenDateToStr varchar(8), @sYear varchar(4), @sMonth varchar(2)
 	Declare @sLocationGrp varchar(15), @sIsOverseaLocation nvarchar(1)
+	--2019-08-05 20:36:29 佣金設定表加上APPS ***s***
+	DECLARE @sIsCheckApps VARCHAR(1) = 'N', --wRollTypeCode = 'CI'/'S'/'C' &查的是下個月
+			@sNextCageYearMonth VARCHAR(6);
+	SELECT @sNextCageYearMonth = [dbo].[fnGetNextCageYearMonth]();
+	IF @pRollTypeCode IN('CI','S','C') AND @sNextCageYearMonth = @pYearMth
+	BEGIN
+		SELECT @sIsCheckApps = 'Y'
+	END
 	---
 	SET @sSrcAgentCName = (CASE WHEN @pAgentCName != '' THEN '%'+@pAgentCName+'%' ELSE '' END)
 	SET @sSrcAgentEName = (CASE WHEN @pAgentEName != '' THEN '%'+@pAgentEName+'%' ELSE '' END)
@@ -348,26 +361,51 @@ BEGIN
 	--------------------------------------------------------------------------------------
 	-- Get Rolling Agent Only
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchExpTran VARCHAR(1),
+				@sUseArchSettleItemSet VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	IF (@pType = 'I' And @pRollingOnly = 'Y')
 	BEGIN
 		-- Get Rolling Agent
 		;WITH cteAllRollTran AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wPlayType, wShowType, wChipCode, wCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wPlayType, wShowType, wChipCode, wCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wPlayType, wShowType, wChipCode, wCurrCode from dbo.eRollTran WITH (nolock)
 		), cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wTranNo, wCompNo, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
 		), cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr WITH (NOLOCK)
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 	     ), cteAgentList AS (
 			SELECT 
 				ma.wAgentCodeIn 
@@ -406,7 +444,7 @@ BEGIN
 			;WITH cteAllExpTran AS (
 				SELECT eet.wAgentCodeIn, eet.wCompNo, eet.wCageCodeIn, eet.wPeriodCodeIn, eet.wDeductType FROM dbo.eExpTran AS eet WITH (NOLOCK)
 				UNION ALL
-				SELECT vet.wAgentCodeIn, vet.wCompNo, vet.wCageCodeIn, vet.wPeriodCodeIn, vet.wDeductType FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArch = 'Y'
+				SELECT vet.wAgentCodeIn, vet.wCompNo, vet.wCageCodeIn, vet.wPeriodCodeIn, vet.wDeductType FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArchExpTran = 'Y'
 			)
 			Insert into #sAgentLstTemp
 				Select 
@@ -436,12 +474,15 @@ BEGIN
 --Select 1, * From #sAgentLstTemp
 
 	-- Get B Chip List
-	INSERT INTO #sBChipList ( wPlayType, wChipCode )
-	SELECT DISTINCT mrc.wPlayType, mrc.wChipCode FROM dbo.mRollCombo mrc
+	INSERT INTO #sBChipList ( wLocationGrp, wPlayType, wChipCode )
+	SELECT DISTINCT mrc.wLocationGrp, mrc.wPlayType, mrc.wChipCode FROM dbo.mRollCombo mrc
 		WHERE 
 			mrc.wShowType IN ('B', 'BE')
 			AND mrc.wLocationGrp IN ('philip01', 'philip02', 'viet01', 'camb01')
 			AND (mrc.wLocationGrp <> 'camb01' OR (mrc.wChipCode <> 'HKDCNYT' AND mrc.wLocationGrp = 'camb01'))
+			AND (mrc.wLocationGrp <> 'viet01' OR (mrc.wChipCode <> 'HKDCNYB' AND mrc.wLocationGrp = 'viet01'))
+			AND mrc.wChipCode NOT IN ('EB', 'TB', 'EC', 'NEB')
+			AND RIGHT(mrc.wChipCode, 1) <> 'A'
 
 
 	-----------------------------------------------------------------------------------------------------------------------
@@ -494,7 +535,7 @@ BEGIN
 						wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, 
 						wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, wIntroducerCodeIn01, wIntroducerCodeIn02, 
 						wCurrCode,wFxRate, wSettleCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp, wRewardsCodeIn01
-				    FROM arch.vwSettleItemSet AS vsis WITH (NOLOCK) WHERE @sUseArch = 'Y'
+				    FROM arch.vwSettleItemSet AS vsis WITH (NOLOCK) WHERE @sUseArchSettleItemSet = 'Y'
 				)
 				Insert into #sSettleItemSetDtlTemp
 					Select s.RowID, s.wCompNo, s.wCageCodeIn, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
@@ -504,6 +545,8 @@ BEGIN
 							'' as wAgentCode01,'','','','','','','','','','','','' as wAgentCode10, 
 							s.wCurrCode,s.wFxRate, s.wSettleCurrCode, s.wRewardsCodeIn01,'' AS wRewardsCode01
 						From cteAllSettleItemSet s
+						INNER JOIN dbo.mCompany mc
+							ON mc.wCompNo = s.wCompNo
 						Left Join dbo.mAgent m WITH (NOLOCK)
 							ON m.wAgentCodeIn = s.wAgentCodeIn
 						Left Join @sLineGrpLst g 
@@ -511,6 +554,7 @@ BEGIN
 						LEFT JOIN #sBChipList sbcl
 							ON sbcl.wPlayType = ISNULL(s.wPlayType, '')
 							AND sbcl.wChipCode = s.wChipCode
+							AND sbcl.wLocationGrp = mc.wLocationGrp
 						Where s.wCompNo = @pCompNo AND s.wCageCodeIn = @pCageCodeIn And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
 							   And (@pRollTypeCode = 'A' or s.wRollTypeCode = @pRollTypeCode)
 							   And (@pPlayTypeCode is null or @pPlayTypeCode = '' or s.wPlayType = @pPlayTypeCode)	
@@ -535,7 +579,7 @@ BEGIN
 						wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, 
 						wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, wIntroducerCodeIn01, wIntroducerCodeIn02, 
 						wCurrCode,wFxRate, wSettleCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp, wRewardsCodeIn01
-				    FROM arch.vwSettleItemSet AS vsis WITH (NOLOCK) WHERE @sUseArch = 'Y'
+				    FROM arch.vwSettleItemSet AS vsis WITH (NOLOCK) WHERE @sUseArchSettleItemSet = 'Y'
 				)
 				Insert into #sSettleItemSetDtlTemp
 					Select s.RowID, s.wCompNo, s.wCageCodeIn, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
@@ -545,9 +589,12 @@ BEGIN
 							'' as wAgentCode01,'','','','','','','','','','','', '' as wAgentCode10, 
 							s.wCurrCode,s.wFxRate, s.wSettleCurrCode, s.wRewardsCodeIn01,'' AS wRewardsCode01
 						From cteAllSettleItemSet s
+						INNER JOIN dbo.mCompany mc
+							ON mc.wCompNo = s.wCompNo
 						LEFT JOIN #sBChipList sbcl
 							ON sbcl.wPlayType = ISNULL(s.wPlayType, '')
 							AND sbcl.wChipCode = s.wChipCode
+							AND sbcl.wLocationGrp = mc.wLocationGrp
 						Where s.wCompNo = @pCompNo AND s.wCageCodeIn = @pCageCodeIn And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
 							   And (@pRollTypeCode = 'A' or s.wRollTypeCode = @pRollTypeCode)
 							   And (@pPlayTypeCode is null or @pPlayTypeCode = '' or s.wPlayType = @pPlayTypeCode)		
@@ -585,7 +632,7 @@ BEGIN
 		  wRollTypeCode, wPlayType, wChipCode, wCurrCode FROM dbo.eSettleItemSet AS esis WITH (NOLOCK)
 		  UNION ALL
 		  SELECT wAgentCodeIn, wIntroducerCodeIn01, wCompNo, wCageCodeIn, wEffectYearMth, wExpireYearMth,
-		  wRollTypeCode, wPlayType, wChipCode, wCurrCode FROM arch.vwSettleItemSet AS vsis WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  wRollTypeCode, wPlayType, wChipCode, wCurrCode FROM arch.vwSettleItemSet AS vsis WITH (NOLOCK) WHERE @sUseArchSettleItemSet = 'Y'
 	     )
 		Insert into #sAgentLstAllTemp
 			Select s.wAgentCodeIn 
@@ -616,7 +663,7 @@ BEGIN
 				wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, 
 				wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, wIntroducerCodeIn01, wIntroducerCodeIn02, 
 				wCurrCode,wFxRate, wSettleCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp, wRewardsCodeIn01
-			 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+			 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		)
 		Insert into #sSettleItemSetDtlTemp
 			Select s.RowID, s.wCompNo, s.wCageCodeIn, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
@@ -626,11 +673,14 @@ BEGIN
 					'' as wAgentCode01,'','','','','','','','','','','', '' as wAgentCode10, 
 					s.wCurrCode,s.wFxRate, s.wSettleCurrCode, s.wRewardsCodeIn01,'' AS wRewardsCode01
 				From #sAgentLstAllTemp t 
-				inner join cteAllSettleItemSet s
+				INNER JOIN cteAllSettleItemSet s
 					ON t.wAgentCodeIn = s.wAgentCodeIn
+				INNER JOIN dbo.mCompany mc
+					ON mc.wCompNo = s.wCompNo
 				LEFT JOIN #sBChipList sbcl
-						ON sbcl.wPlayType = ISNULL(s.wPlayType, '')
-						AND sbcl.wChipCode = s.wChipCode
+					ON sbcl.wPlayType = ISNULL(s.wPlayType, '')
+					AND sbcl.wChipCode = s.wChipCode
+					AND sbcl.wLocationGrp = mc.wLocationGrp
 				Where s.wCompNo = @pCompNo AND s.wCageCodeIn = @pCageCodeIn And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
 				   And (@pRollTypeCode = 'A' or s.wRollTypeCode = @pRollTypeCode)
 				   And (@pPlayTypeCode is null or @pPlayTypeCode = '' or s.wPlayType = @pPlayTypeCode)	
@@ -767,10 +817,21 @@ BEGIN
 				wCommRate = wCommRate10, wDrinkRate = wDrinkRate10
 	END;
 	----------------------------------------------------------------------------------------------------------
-	WITH cteData
+	--2019-08-05 20:36:29 佣金設定表加上APPS ***s***
+	WITH cteIsAPPS AS (
+		SELECT sisd.wAgentCodeIn,aps.EnableAppsSetting AS wEnableAppsSetting
+			FROM #sSettleItemSetDtl sisd
+			INNER JOIN  RollsMary.dbo.mAgent ma ON sisd.wAgentCodeIn = ma.wAgentCodeIn
+			INNER JOIN  SUNERP.dbo.AgentProfileSet aps ON ma.wUpLvlAgentCodeIn = aps.AgentCodeIn
+			WHERE @sIsCheckApps = 'Y'
+			GROUP BY sisd.wAgentCodeIn,aps.EnableAppsSetting
+	
+	), cteData
 	AS
 	(
-		Select RowID, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wRollTypeCode, wPlayTypeCode, wType, wAgentCodeIn, wCompCodeIn, 
+		Select RowID, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wRollTypeCode, wPlayTypeCode, wType, ssis.wAgentCodeIn,			
+			wEnableAppsSetting = ISNULL(apps.wEnableAppsSetting,'N'),
+			wCompCodeIn, 
 			wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,
 			wIntroducerCodeIn01, wIntroducerCodeIn02, wCompCommRate, wCommRate, 
 			wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
@@ -784,7 +845,8 @@ BEGIN
 			wLineGrp, wAgentCode_Display,
 			wCurrCode, wFxRate, wSettleCurrCode, wUpdCName, wRemark
 			, wItemSetCodeIn, wSettleType, wUpdBy, wUpdDt, wUpdBy_Drink, wUpdDt_Drink, wRewardsCodeIn01, wRewardsAgentCode01, wRewardsCommRate01, wRewardsDrinkRate01
-		From #sSettleItemSetDtl
+		From #sSettleItemSetDtl ssis
+		LEFT JOIN  cteIsAPPS apps ON apps.wAgentCodeIn = ssis.wAgentCodeIn
 	),cteCnt
 	AS(
 		SELECT COUNT(cteData.RowID) AS wCnt

@@ -11,7 +11,7 @@ CREATE PROCEDURE [spq].[GetRptFreezePenaltySettle]
 /*
 	版面:	凍M拆息歸還報表
 	Remark:
-	exec [spq].[GetRptFreezePenaltySettle] 'macau','mac01',0,'2014-10-28 15:51:01','2017-05-16 18:49:03','','','IOU'
+	exec [spq].[GetRptFreezePenaltySettle] 'macau','mac01',0,'2014-10-28 15:51:01','2017-05-16 18:49:03','','','IOU','N'
 */
 	@pLocation VARCHAR(50)='macau',
 	@pLocationGrp VARCHAR(15)='mac01',
@@ -20,7 +20,8 @@ CREATE PROCEDURE [spq].[GetRptFreezePenaltySettle]
 	@pToDate	DATETIME = NULL,
 	@pAgentCodeIn VARCHAR(14) = '',
 	@pLineGrp NVARCHAR(10) = '',
-	@pMType VARCHAR(10)			-- IOU =Normal IOU, F=海外, Y=營運
+	@pMType VARCHAR(10),			-- IOU =Normal IOU, F=海外, Y=營運
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
@@ -95,18 +96,28 @@ BEGIN
 	--select wAgentCodeIn From dbo.fnGetLevelListWithFilter(null, '201307', 'N', 'N', '', '', 0, 'N') GROUP by wAgentCodeIn
 	--------------------------------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFromDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchIOUPenalty VARCHAR(1);
+
+		SET @sTable = 'eIOUPenalty';
+		SET @sDateTime = @pFromDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchIOUPenalty OUTPUT;	--varchar(1)
 
 	;WITH cteAllIOUPenaltyAgentDtlTran AS (
 	   SELECT wPenaltyRID, wPenaltyDtlRID, wType, wFreezeDtlRID, wAgentCodeIn, wAmount, wPenaltySettleRID FROM dbo.eIOUPenaltyAgentDtlTran AS eipadt
 	   UNION ALL
-	   SELECT wPenaltyRID, wPenaltyDtlRID, wType, wFreezeDtlRID, wAgentCodeIn, wAmount, wPenaltySettleRID FROM arch.vwIOUPenaltyAgentDtlTran AS vipadt WHERE @sUseArch = 'Y'
+	   SELECT wPenaltyRID, wPenaltyDtlRID, wType, wFreezeDtlRID, wAgentCodeIn, wAmount, wPenaltySettleRID FROM arch.vwIOUPenaltyAgentDtlTran AS vipadt WHERE @sUseArchIOUPenalty = 'Y'
 	),
 	cteAllIOUPenaltyDtl AS (
 	   SELECT RowID, wPenaltyRID, wIOURid, wYearMth, wMType FROM dbo.eIOUPenaltyDtl AS eipd
 	   UNION ALL
-	   SELECT RowID, wPenaltyRID, wIOURid, wYearMth, wMType FROM arch.vwIOUPenaltyDtl AS vipd WHERE @sUseArch = 'Y'
+	   SELECT RowID, wPenaltyRID, wIOURid, wYearMth, wMType FROM arch.vwIOUPenaltyDtl AS vipd WHERE @sUseArchIOUPenalty = 'Y'
      ),
 	cteFreezePenaltyDtl AS (
 		SELECT eid.RowID, eid.wPenaltyRID, eid.wIOURid, eid.wYearMth, /*eid.wDate,*/ eid.wMType
@@ -120,12 +131,12 @@ BEGIN
 	), cteAllIOUPenalty AS (
 		SELECT wAgentCodeIn, wCurrCode, wYearMth, wRefNo, wRemark, wCurDateTime, RowID, wActionType, wMType FROM dbo.eIOUPenalty AS eip
 		UNION ALL
-		SELECT wAgentCodeIn, wCurrCode, wYearMth, wRefNo, wRemark, wCurDateTime, RowID, wActionType, wMType FROM arch.vwIOUPenalty AS vip WHERE @sUseArch = 'Y'
+		SELECT wAgentCodeIn, wCurrCode, wYearMth, wRefNo, wRemark, wCurDateTime, RowID, wActionType, wMType FROM arch.vwIOUPenalty AS vip WHERE @sUseArchIOUPenalty = 'Y'
      ), 
 	cteAllIOUPenaltySettle AS (
 	   SELECT wCompNo, wUpdBy, wSettleRID, wPenaltyRID FROM dbo.eIOUPenaltySettle AS eips
 	   UNION ALL
-	   SELECT wCompNo, wUpdBy, wSettleRID, wPenaltyRID FROM arch.vwIOUPenaltySettle AS vips WHERE @sUseArch = 'Y'
+	   SELECT wCompNo, wUpdBy, wSettleRID, wPenaltyRID FROM arch.vwIOUPenaltySettle AS vips WHERE @sUseArchIOUPenalty = 'Y'
      ),
 	cteFreezePenaltyRtnLst AS (
 		SELECT 
@@ -165,6 +176,8 @@ BEGIN
 		And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 		And (@pLocation='' or c.wLocation = @pLocation)
 		And (@pLocationGrp='' or c.wLocationGrp = @pLocationGrp)
+		AND (ma.wStatus='A' OR @pIncludeInactiveAccount='Y')
+		
 	--GROUP BY eiadt.wAgentCodeIn, ma.wCName, ma.wAgentCode_Display, iouma.wAgentCodeIn, iouma.wAgentCode_Display,
 	--	 iouma.wCName,p2.wRefNo,p2.wYearMth, p.wCurrCode
 	--Order by ma.wSort1, ma.wSort2, ma.wSort3, p.wCompNo, p.wCurDateTime, p.wDate, p.wShift, p.RowID, p2.wRefNo, p.wYearMth;

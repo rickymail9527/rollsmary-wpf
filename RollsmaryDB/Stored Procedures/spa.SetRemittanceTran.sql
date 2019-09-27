@@ -49,7 +49,8 @@ AS
 			  wRemark NVARCHAR(1000),
 			  wExchangeStatus CHAR(1),
 			  wAuthBy BIGINT,
-			  wGuid VARCHAR(30)
+			  wGuid VARCHAR(30),
+			  wMoneyChanger NVARCHAR(100)
 			);
 			--SELECT * FROM @Result AS r
 			--RETURN;
@@ -89,7 +90,8 @@ AS
 	                    wShift CHAR(1),wAgentCodeIn VARCHAR(14),wTranType CHAR(2),wFromCurrCode VARCHAR(3),wAmount NUMERIC(18, 4),
 	                    wFromFxRate NUMERIC(18, 6),wFromFxRateDiv NUMERIC(18, 6),wToCurrCode VARCHAR(3),wHandlingRate NUMERIC(18, 4),wHandlingAmt NUMERIC(18, 4),
 	                    wTrasferredAmt NUMERIC(18, 4),wSysRemark NVARCHAR(500),wPeriodCodeIn VARCHAR(14),wUpdBy BIGINT,wUpdDt DATETIME2(7),
-	                    wInputDate DATE,wStore VARCHAR(30),wLocation VARCHAR(30), wRemark NVARCHAR(1000), wExchangeStatus CHAR(1) , wAuthBy BIGINT, wGuid VARCHAR(30)
+	                    wInputDate DATE,wStore VARCHAR(30),wLocation VARCHAR(30), wRemark NVARCHAR(1000), wExchangeStatus CHAR(1) , wAuthBy BIGINT, wGuid VARCHAR(30),
+						wMoneyChanger NVARCHAR(100)
 	    );
 	    
 	    -- better don't put everything within try, for example
@@ -198,7 +200,8 @@ AS
 							  wRemark,
 							  wExchangeStatus,
 							  wAuthBy,
-							  wGuid )
+							  wGuid,
+							  wMoneyChanger )
 							SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eRemittanceTran','','N','N','N','') to get below string
 								wCompNo,
@@ -226,7 +229,8 @@ AS
 								wRemark,
 								ISNULL(wExchangeStatus, 'N'),
 								wAuthBy,
-								wGuid
+								wGuid,
+								wMoneyChanger
 							FROM
 								#sDataSet_SetRemittanceTran;
 
@@ -305,7 +309,8 @@ AS
 							wRemark = tmp.wRemark,
 							wExchangeStatus = tmp.wExchangeStatus,
 							wAuthBy = tmp.wAuthBy,
-							wGuid = tmp.wGuid
+							wGuid = tmp.wGuid,
+							wMoneyChanger = tmp.wMoneyChanger
 						FROM
 							[dbo].[eRemittanceTran] ert
 							INNER JOIN #sDataSet_SetRemittanceTran tmp
@@ -384,16 +389,22 @@ AS
 				sdssrt.wRemark,
 				sdssrt.wExchangeStatus,
 				sdssrt.wAuthBy,
-				sdssrt.wGuid
+				sdssrt.wGuid,
+				sdssrt.wMoneyChanger
 			FROM
 				#sDataSet_SetRemittanceTran AS sdssrt
 				
-			EXEC spa.SetDeptNotification @sDeptNotXML, -- xml
-				'I', -- char(1)
-				@pMainCompNo, -- int
-				'', -- varchar(64)
-				@pErrCode OUTPUT, -- int
-				@pErrMsg OUTPUT; -- nvarchar(200)	 
+			--EXEC spa.SetDeptNotification @sDeptNotXML, -- xml
+			--	'I', -- char(1)
+			--	@pMainCompNo, -- int
+			--	'', -- varchar(64)
+			--	@pErrCode OUTPUT, -- int
+			--	@pErrMsg OUTPUT; -- nvarchar(200)	
+				
+			--IF (@pErrCode <> 0)
+			--BEGIN
+			--    RAISERROR(@pErrMsg, 1, 16);
+			--END				 
 	
 			IF @sBeginTranCount = 0
 				AND @@trancount > 0
@@ -437,4 +448,6 @@ AS
 	
 		EXEC sp_xml_removedocument @sDocHandle;
 	END;
+
+
 GO

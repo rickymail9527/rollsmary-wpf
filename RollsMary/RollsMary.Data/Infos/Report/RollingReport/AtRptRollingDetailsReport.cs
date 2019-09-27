@@ -32,6 +32,8 @@ namespace RollsMary.Data.Infos.Report {
             string pAgentCodeIn_CompRelate = "";
             decimal? pAmtCanNull = null;
             bool pShowUsrId = true;
+            string pIsShowInterCompanyInfo = "";
+            string txtInterCompany = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pSelectedCompany = __valCollect["pCompanies"].ToString();
@@ -57,6 +59,16 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pCustType"] is string) pCustType = __valCollect["pCustType"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIsShowInterCompanyInfo"] is string) pIsShowInterCompanyInfo = __valCollect["pIsShowInterCompanyInfo"].ToString();
+
+
+            //2019-08-23 OP#32994,抬頭加入博彩中介人公司名稱及編號
+            if (pIsShowInterCompanyInfo == "Y" && pSelectedCompany != "" && pSelectedCompany != "0") {
+                var _lookupRp = _info.GetLookUpByTypeByActive("INTER_COMPANY", pSelectedCompany);
+                if (_lookupRp.Count > 0) {
+                    txtInterCompany = _lookupRp[0].wTitle;
+                }
+            }
 
             //langDict
             string _langType = "rRolling2";
@@ -96,7 +108,6 @@ namespace RollsMary.Data.Infos.Report {
             AddLangDict("txtSelectAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSelectAll", Lang.global_txtSelectAll, "rRolling1"));    //全選
             AddLangDict("txtNotAbroad", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtNotAbroad", Lang.txtNotAbroad, "rRolling1"));           //非海外團
             AddLangDict("txtAbroad", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAbroad", Lang.txtAbroad, "rRolling1"));                   //海外團
-
 
             List<GetLookUpLangResult> _lookupLangList = _info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMPANY" ||
                                                                                                           q.wType == "TT_COMPANY_GRP"
@@ -163,6 +174,7 @@ namespace RollsMary.Data.Infos.Report {
                 rptRolling2.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pDate", Value = _selectDateRange, PromptUser = false });
                 rptRolling2.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pLineGrp", Value = pLineGrp, PromptUser = false });
                 rptRolling2.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompGroupName", Value = (_lookupLangList.Where(q => q.wType == "TT_COMPANY_GRP").FirstOrDefault().wTitle ?? __compGroupName), PromptUser = false });
+                rptRolling2.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pInterCompany", Value = txtInterCompany, PromptUser = false });
 
                 rptRolling2.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtSiteCName", Value = (_lookupLangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == pCompMainNo.ToString()).FirstOrDefault().wTitle ?? __compMainShortName), PromptUser = false });
                 rptRolling2.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPrtDateTime", Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE), PromptUser = false });

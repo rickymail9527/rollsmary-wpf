@@ -3,6 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 
+
 CREATE VIEW [mdRpt].[vwAgentBalRollingDay_MD] AS 
 
 SELECT
@@ -88,5 +89,9 @@ r.wEasyBetAPlayHKD,
 r.wEasyBetBPlay,
 r.wEasyBetBPlayHKD
 FROM dbo.mAgentBalRollingDay r
+INNER JOIN dbo.mAgent ma
+	ON ma.wAgentCodeIn = r.wAgentCodeIn
+WHERE ma.wLineGrp <> 'V'
+
 
 GO

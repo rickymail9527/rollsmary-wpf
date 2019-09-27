@@ -20,18 +20,19 @@ CREATE PROCEDURE [apiGet].[UO_GetAgentMarkerRank]
 AS
 BEGIN
 	SET NOCOUNT ON
-/*
+
+	/*
 	declare @sRtnLst as TABLE
 	(
 	  wRank				INT,			--排名
 	  wAgentCodeIn		VARCHAR(14),	--下線 CodeIn
 		wAgentCode			NVARCHAR(20),	--下線
-		wAgentCName			NVARCHAR(30),	--下線名稱
+		wAgentCName			NVARCHAR(50),	--下線名稱
 	  wIOU				NUMERIC(18,4)	--借貸金額 (outstanding, 全部轉成HKD)
 	);
 	select * from @sRtnLst
 	return	
-*/
+--*/
     SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
 	--------------------------------------------------------------------------------------------------------------------------------
 	DECLARE @sFromDate DATE, @sToDate DATE, 
@@ -74,7 +75,7 @@ BEGIN
 			AND 
 				e.wDate BETWEEN @sFromDate AND @sToDate 
 			AND
-        		wTranType IN ('SO','IO','CIO')
+        		wTranType IN ('SO','IO','CIO','PO')
 			AND
         		e.wStatus = 'O'
 			UNION ALL

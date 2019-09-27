@@ -15,11 +15,18 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentListForSMS]
 AS
 BEGIN
 
-	DECLARE @sAgentLst TABLE ( [wAgentCodeIn] varchar(14), [wAgentCode_Display] nvarchar(30), [wCName] nvarchar(30), [wMDBOSS_CName] nvarchar(30) , [wIsResponsibleAgent] CHAR(1))
+	DECLARE @sAgentLst TABLE ( [wAgentCodeIn] varchar(14), [wAgentCode_Display] nvarchar(30), [wCName] nvarchar(50), [wMDBOSS_CName] nvarchar(30) , [wIsResponsibleAgent] CHAR(1))
 
 	INSERT INTO @sAgentLst
 	EXEC apiGet.SUNCRM_GetAgentCodeIn @pSearchParam = @pSearchKeyword ,@pUsrId = @pUsrId, @pIsAllowWildcardSearch = @pIsAllowWildcardSearch-- nvarchar(20)
-
+		
+	-- Exclude V line Agent by Luis 2018-07-05
+	DELETE sal
+	--SELECT * 
+	FROM @sAgentLst sal
+	INNER JOIN dbo.mAgent ma
+		ON ma.wAgentCodeIn = sal.wAgentCodeIn
+	WHERE ma.wLineGrp = 'V'
 	/*
 	
 	3. return 要comment 部份的 data 位置/解說如下 : 

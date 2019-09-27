@@ -43,6 +43,10 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CefSharp, Version=69.0.0.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\RollsMary.Core\bin\Debug\CefSharp.dll</HintPath>
+    </Reference>
     <Reference Include="GalaSoft.MvvmLight, Version=4.0.23.35518, Culture=neutral, PublicKeyToken=3e875cdb3903c512, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
@@ -96,6 +100,7 @@
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
     <Compile Include="Helper\SerializeStatic.cs" />
+    <Compile Include="Model\CreditDtlPresetModel.cs" />
     <Compile Include="Model\Extend\GetEventGift_ByEventRidResult.cs" />
     <Compile Include="Model\GiftTranRedemModel.cs" />
     <Compile Include="Model\GetIOUWarnSMSResult.cs" />
@@ -115,6 +120,7 @@
     <Compile Include="ViewModel\MDDashboardViewModel.cs" />
     <Compile Include="ViewModel\GiftTranRedemViewModel.cs" />
     <Compile Include="ViewModel\GiftTranLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\RemittanceExchangeCancelViewModel.cs" />
     <Compile Include="ViewModel\RemittanceCefViewModel.cs" />
     <Compile Include="ViewModel\RemittanceTranExchangeViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
@@ -122,6 +128,9 @@
     <Compile Include="ViewModel\TargetRollingLstViewModel.cs" />
     <Compile Include="View\ApprovalCefView.xaml.cs">
       <DependentUpon>ApprovalCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\RemittanceExchangeCancelView.xaml.cs">
+      <DependentUpon>RemittanceExchangeCancelView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\RemittanceCefView.xaml.cs">
       <DependentUpon>RemittanceCefView.xaml</DependentUpon>
@@ -198,6 +207,10 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="View\ApprovalCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\RemittanceExchangeCancelView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -304,18 +317,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\OthersService\OthersService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OthersService\OthersService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OthersService\OthersService103.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OthersService\OthersService104.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OthersService\OthersService107.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\OthersService\OthersService11.xsd">

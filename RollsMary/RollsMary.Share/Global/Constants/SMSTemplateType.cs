@@ -413,11 +413,25 @@
         public const string TABLEROLL = "TABLEROLL";
         public const string POKER_CHECKIN = "POKER_CHECKIN";
         public const string POKER_CHECKOUT = "POKER_CHECKOUT";
+        public const string POKERTRAN_CHECKIN = "POKERTRAN_CHECKIN";
+        public const string POKERTRAN_CHECKOUT = "POKERTRAN_CHECKOUT";
+
 
         //OP#30626 卡消費管理增加發送信息功能
         public const string SMS_EXPENSE = "SMS_EXPENSE";
 
         //R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
         public const string SMS_AGENTPROFILECREDITSET = "SMS_AGENTPROFILECREDITSET";
+
+        //R#61423,OP#32467，股東下線設定 - 個人設天期 SMS
+        public const string SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY = "SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY";
+
+        //OP#33678, 相關聯欠M戶口訊息
+        public const string SMS_IOU_RELATED_AGENT = "SMS_IOU_RELATED_AGENT";
+        public const string PITTRAN_RELATED_AGENT = "PITTRAN_RELATED_AGENT";
+
+
+        //匯款系統訊息
+        public const string REMITTANCETRAN = "REMITTANCETRAN";
     }
 }

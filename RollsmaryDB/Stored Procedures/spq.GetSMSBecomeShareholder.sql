@@ -70,7 +70,7 @@ BEGIN
     
     
     ;WITH cteAllCreditTran AS (
-		SELECT RowID, wAgentCodeIn, wCapitalAmt, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
+		SELECT RowID, wAgentCodeIn, wCapitalAmt, ect.wForeignCapitalAmt, wStatus FROM dbo.eCreditTran AS ect WITH (nolock)
 		-- UNION ALL
 		-- SELECT RowID, wAgentCodeIn, wCapitalAmt, wStatus FROM arch.vwCreditTran AS vct WITH (nolock)
 	)
@@ -86,7 +86,7 @@ BEGIN
     WHERE
     	ct.wAgentCodeIn = @pAgentCodeIn AND ct.wStatus = 'O'
     AND
-    	ct.wCapitalAmt > 0
+    	(ct.wCapitalAmt > 0 OR ct.wForeignCapitalAmt > 0)
    	
 
 END

@@ -480,13 +480,22 @@ BEGIN
 		   ccl.wFxRate,
 		   ert.wRolling;
 
-    DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@sLastYear)
-	
+    --DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@sLastYear)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheChipTran VARCHAR(1);
+
+	SET @sTable = 'eChipTran';
+	SET @sDateTime = @sLastYear;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheChipTran OUTPUT;	
+
 	;WITH cteAllWriteChipTran AS (
 		SELECT RowID, wAgentCodeIn, wCurDateTime, wIsInternal, wPeriodCodeIn, wDate FROM RollsMary_Offline.dbo.eChipTran AS ect WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentCodeIn, wCurDateTime, wIsInternal, wPeriodCodeIn, wDate  FROM RollsMary_Offline.arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentCodeIn, wCurDateTime, wIsInternal, wPeriodCodeIn, wDate  FROM RollsMary_Offline.arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
     ), cteAllReadChipTran AS (
 		SELECT ect.RowID, ect.wAgentCodeIn, ect.wCurDateTime, ect.wIsInternal, ect.wPeriodCodeIn, ect.wDate FROM RollsMary.dbo.eChipTran AS ect WITH (nolock)
 		LEFT JOIN cteAllWriteChipTran AS wct ON  wct.RowID = ect.RowID
@@ -495,7 +504,7 @@ BEGIN
 		SELECT vct.RowID, vct.wAgentCodeIn, vct.wCurDateTime, vct.wIsInternal, vct.wPeriodCodeIn, vct.wDate  FROM RollsMary.arch.vwChipTran AS vct WITH (nolock) 
 		LEFT JOIN cteAllWriteChipTran AS wct ON  wct.RowID = vct.RowID
 		WHERE wct.RowID IS NULL
-		AND @sUseArch = 'Y'
+		AND @sUseArcheChipTran = 'Y'
     ), cteAllChipTran AS (
 		SELECT RowID, wAgentCodeIn, wCurDateTime, wIsInternal, wPeriodCodeIn, wDate FROM cteAllWriteChipTran
 		UNION ALL
@@ -638,7 +647,7 @@ BEGIN
 	   FROM RollsMary.dbo.eCustWinLossTran ecwlt
 	   LEFT JOIN cteWriteCustCinLossTran wcwlt ON wcwlt.RowID = ecwlt.RowID
 	   WHERE wcwlt.RowID IS NULL
-    ), cteCustCinLossTran AS 
+    ), cteCustWinLossTran AS 
     (
 	   SELECT ecwlt.RowID, ecwlt.wRollTranNo,
 			ecwlt.wRelateCustWLTranRID
@@ -654,7 +663,7 @@ BEGIN
 		  COUNT(1) AS wInCnt
 	   FROM #sAllSettlePeriod AS msp
 	   INNER JOIN cteRollTran AS ert ON msp.wPeriodCodeIn = ert.wPeriodCodeIn
-	   INNER JOIN cteCustCinLossTran AS ecwlt ON ert.wTranNo = ecwlt.wRollTranNo
+	   INNER JOIN cteCustWinLossTran AS ecwlt ON ert.wTranNo = ecwlt.wRollTranNo
 	   WHERE ert.wAgentCodeIn = @pAgentCodeIn
 		    AND ISNULL(ecwlt.wRelateCustWLTranRID, 0) = 0
 	   GROUP BY msp.wYear + msp.wMonth,

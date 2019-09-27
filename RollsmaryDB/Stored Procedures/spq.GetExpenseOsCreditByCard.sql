@@ -303,13 +303,21 @@ BEGIN
 				Left Join #sEliteCardInfo ec on ec.wCardNo=a.wCardNo;
 			--- 消費
 
-			DECLARE @sUseArch VARCHAR(1)
-			SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+			--DECLARE @sUseArch VARCHAR(1)
+			--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+			DECLARE @sTable VARCHAR(50),
+					@sDateTime VARCHAR(20),
+					@sUseArcheExpTran VARCHAR(1);
 
+			SET @sTable = 'eExpTran';
+			SET @sDateTime = CONCAT(@pYearMth, '01') ;
+			EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+								@pDateTime = @sDateTime,  -- varchar(20)
+								@pUseArch =  @sUseArcheExpTran OUTPUT;
 			;With cteAllExpTran AS (
 				SELECT eet.wAmount, eet.wCompNo, eet.wCageCodeIn, eet.wEliteCodeIn, eet.wPeriodCodeIn FROM dbo.eExpTran AS eet
 				UNION ALL
-				SELECT vet.wAmount, vet.wCompNo, vet.wCageCodeIn, vet.wEliteCodeIn, vet.wPeriodCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+				SELECT vet.wAmount, vet.wCompNo, vet.wCageCodeIn, vet.wEliteCodeIn, vet.wPeriodCodeIn FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 			),
 			TmpExp as (
 				Select a.wEliteCodeIn,

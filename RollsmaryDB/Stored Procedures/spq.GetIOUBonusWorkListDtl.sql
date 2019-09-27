@@ -7,23 +7,70 @@ CREATE PROCEDURE [spq].[GetIOUBonusWorkListDtl]
 	@pRollTranNo VARCHAR(14)
 )
 AS
+
+--DECLARE
+--	@pRollTranNo VARCHAR(14) = '52000000026574'
+	
 BEGIN
     SET NOCOUNT ON;
 
-    WITH cteAllRollTranDtl AS
+	--DECLARE @sResult TABLE
+	--(
+	--	[wRollingWithoutCash] DECIMAL(18, 4),
+	--	[wRefNo] VARCHAR(15),
+	--	[wBorrower] NVARCHAR(30),
+	--	[wAmount] DECIMAL(18, 4),
+	--	[wCurDateTime] DATETIME2(7),
+	--	[wPendingAmount] DECIMAL(19, 4),
+	--	[wTranType] VARCHAR(5),
+	--	[wCreditDay] INT,
+	--	[wRemark] NVARCHAR(1500),
+	--	[wUserName] NVARCHAR(30),
+	--	[wBorrowDatetime] DATETIME2(7),
+	--	[wDataType] VARCHAR(4),
+	--	[wDaysPassed] INT
+	--);
+
+	--SELECT * FROM @sResult
+	--RETURN
+
+	DECLARE @sChipTranRef TABLE (
+		wIOURefNo VARCHAR(50)
+	)
+
+	------------------------------------------------------------------------------------------------------
+
+    ;WITH cteAllRollTranDtl AS
     (
 	   SELECT RowID, wTranNo, wIOURefNo FROM arch.vwRollTranDtl WITH (NOLOCK)
 	   UNION ALL
 	   SELECT RowID, wTranNo, wIOURefNo FROM dbo.eRollTranDtl WITH (NOLOCK)
     )
+
+	INSERT INTO @sChipTranRef
     SELECT wIOURefNo
-    INTO #sChipTranRef
 	   FROM cteAllRollTranDtl AS rtd
 	   WHERE rtd.wTranNo = @pRollTranNo
 		    AND ISNULL(rtd.wIOURefNo, '') != ''
 	   GROUP BY rtd.wIOURefNo;
-    
-    WITH cteAllChipTran AS
+
+	------------------------------------------------------------------------------------------------------
+	-- 一條龍
+
+	INSERT INTO @sChipTranRef
+	SELECT rcd.wRefNo
+	FROM dbo.eRollingCentreDtl rc 
+	INNER JOIN dbo.eRollingCentreDtl rcd
+	ON rc.wBatchGuid = rcd.wBatchGuid
+	AND rcd.wType = 'EIOU'
+	WHERE rc.wRefNo = @pRollTranNo 
+	AND rc.wType = 'ROLLING'
+	GROUP BY rcd.wRefNo
+
+	------------------------------------------------------------------------------------------------------
+	    
+
+    ;WITH cteAllChipTran AS
     (
 	   SELECT
 		  RowID, wRefNo, wCashChip, wRemark, wCurDateTime, wIOURefNo, wUpdBy, wCustomerRid, wType, wTranType, wStatus
@@ -37,7 +84,7 @@ BEGIN
 		  ISNULL(mc.wCustCName, '') AS wDepositor, ct.wRefNo, ct.wCashChip, ct.wRemark, u.wCName AS wUserName, ct.wCurDateTime, 'CHIP' AS wDataType
 		  INTO #sChipTranLst
 	   FROM cteAllChipTran ct
-	   INNER JOIN #sChipTranRef AS sctr ON sctr.wIOURefNo = ct.wIOURefNo
+	   INNER JOIN @sChipTranRef AS sctr ON sctr.wIOURefNo = ct.wIOURefNo
 	   LEFT JOIN dbo.mUsr u WITH (NOLOCK) ON ct.wUpdBy = u.RowID
 	   LEFT JOIN dbo.mCustomer mc ON ct.wCustomerRid = mc.RowID
 	   WHERE ct.wType = 'I'
@@ -49,11 +96,6 @@ BEGIN
 	   SELECT RowID, wTranNo, wShowType FROM arch.vwRollTran WITH (NOLOCK)
 	   UNION ALL
 	   SELECT RowID, wTranNo, wShowType FROM dbo.eRollTran WITH (NOLOCK)
-    ),   cteAllRollTranDtl AS
-    (
-	   SELECT RowID, wTranNo, wIOURefNo FROM arch.vwRollTranDtl WITH (NOLOCK)
-	   UNION ALL
-	   SELECT RowID, wTranNo, wIOURefNo FROM dbo.eRollTranDtl WITH (NOLOCK)
     ),   cteAllIOUTran AS
     (
 	   SELECT
@@ -68,29 +110,17 @@ BEGIN
 	   SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr WITH (NOLOCK)
 	   UNION ALL
 	   SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK)
-    ),   cteRolling AS
-    (
-	   SELECT
-		  wIOURefNo, SUM(rtdr.wRollRatio) AS wRollingWithoutCash
-	   FROM cteAllRollTranDtl AS rtd
-	   INNER JOIN cteAllRollTranDtlRatio rtdr ON rtd.RowID = rtdr.wReferRID
-	   INNER JOIN cteAllRollTran rt ON rt.wTranNo = rtd.wTranNo
-	   WHERE rtd.wTranNo = @pRollTranNo
-		    AND rtdr.wRollTypeCode != 'C'
-		    AND ISNULL(rtd.wIOURefNo, '') != ''
-		    AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E')
-	   GROUP BY rtd.wIOURefNo
     ),   cRollingLst AS
     (
 	   SELECT
-		  r.wRollingWithoutCash, iou.wRefNo, ISNULL(mc.wCustCName, '') AS wBorrower, iou.wAmount, iou.wCurDateTime,
+		  0.00 AS wRollingWithoutCash, iou.wRefNo, ISNULL(mc.wCustCName, '') AS wBorrower, iou.wAmount, iou.wCurDateTime,
 		  CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmount - iou.wTotSetAmt) ELSE (iouCS.wAmount - iouCS.wTotSetAmt) END AS wPendingAmount,
 		  iou.wTranType, iou.wCreditDay, iou.wRemark, u.wCName AS wUserName, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) AS wBorrowDatetime,
 		  DATEDIFF(dd, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), GETDATE()) + 1 AS wDaysPassed, 'IOUR' AS wDataType
-	   FROM cteRolling r
+	   FROM @sChipTranRef r
 	   INNER JOIN cteAllIOUTran AS iou ON r.wIOURefNo = iou.wRefNo
-	   LEFT OUTER JOIN cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR')
-										AND iouCS.wTranType IN ('SO', 'IO', 'CIO')
+	   LEFT OUTER JOIN cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR','PR')
+										AND iouCS.wTranType IN ('SO', 'IO', 'CIO','PO')
 										AND iou.wRefNo = iouCS.wRefNo
 	   INNER JOIN dbo.mAgent AS a WITH (NOLOCK) ON iou.wAgentCodeIn = a.wAgentCodeIn
 	   LEFT OUTER JOIN dbo.mUsr AS u WITH (NOLOCK) ON iou.wUpdBy = u.RowID
@@ -101,20 +131,22 @@ BEGIN
     FROM
     (
 	   SELECT
-		  wRollingWithoutCash, wRefNo, wBorrower, wAmount, wCurDateTime, wPendingAmount, wTranType, wCreditDay, wRemark, wUserName, wBorrowDatetime,
-		  wDataType
+		  wRollingWithoutCash, wRefNo, wBorrower, wAmount, wCurDateTime, wPendingAmount, wTranType, wCreditDay, ISNULL(wRemark,'') AS wRemark, wUserName, wBorrowDatetime,
+		  wDataType, wDaysPassed
 	   FROM cRollingLst
 	   UNION ALL
 	   SELECT
 		  0 AS wRollingWithoutCash, wRefNo, wDepositor AS wBorrower, wCashChip AS wAmount, wCurDateTime, 0 AS wPendingAmount, '' AS wTranType,
-		  0 AS wCreditDay, wRemark, wUserName, NULL AS wBorrowDatetime, wDataType
+		  0 AS wCreditDay, wRemark, wUserName, NULL AS wBorrowDatetime, wDataType, 0 AS wDaysPassed
 	   FROM #sChipTranLst
     ) AS b
     ORDER BY b.wCurDateTime DESC;
 
     DROP TABLE #sChipTranLst; 
-    DROP TABLE #sChipTranRef;
 END;
+
+
+
 
 
 

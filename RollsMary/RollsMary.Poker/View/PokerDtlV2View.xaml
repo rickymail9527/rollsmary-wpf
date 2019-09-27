@@ -75,7 +75,7 @@
                                     <ColumnDefinition Width="750" />
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
-                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="*" />
@@ -374,6 +374,8 @@
                                     Margin="0,-40,0,0"
                                     BorderThickness="0"
                                     DockPanel.Dock="Right"
+                                    MouseRightButtonUp="Button_MouseRightButtonUp"
+                                    PreviewMouseLeftButtonDown="Button_MouseLeftButtonDown"
                                     Style="{StaticResource ButtonStyle_Global}">
                                     <Button.ContentTemplate>
                                         <DataTemplate>

@@ -24,7 +24,7 @@ BEGIN
  --   SELECT
 	--	wAgentCodeIn	= CAST('' AS VARCHAR(20)), 
  --   	wAgentCode		= CAST('' AS VARCHAR(20)), 
- --       wAgentCName		= CAST('' AS VARCHAR(20)),
+ --       wAgentCName		= CAST('' AS VARCHAR(50)),
  --       wCredit			= CAST(0 AS NUMERIC(18, 4)),     -- 已包UCredit
 	--	wCapital		= CAST(0 AS NUMERIC(18, 4)),	 -- 已包海外股本
  --       wMthInterest	= CAST(0 AS NUMERIC(18, 4)),

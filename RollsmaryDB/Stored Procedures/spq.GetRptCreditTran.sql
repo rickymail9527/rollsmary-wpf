@@ -34,6 +34,7 @@ CREATE PROCEDURE [spq].[GetRptCreditTran] (
     @pNoBadDebts		    VARCHAR(1)	  --Y = 不顯示壊賬戶口
 )
 AS
+
 BEGIN
     SET NOCOUNT ON;
 
@@ -87,6 +88,7 @@ BEGIN
     DECLARE @rate DECIMAL;
 
     SET @rate = 10000;
+		
 
     -- Exclude LineGrp (HaveCounter = -2, 無counter 但當外線)
     ----------------------------------------------------------------------------
@@ -318,9 +320,9 @@ BEGIN
     END;
 
     WITH cteAllCapitalTran AS (
-			SELECT RowID, wAgentCodeIn, wCurrCode, wAmountHKD, wTranType, wType FROM dbo.eCapitalTran AS ect WITH (nolock)
+			SELECT RowID, wAgentCodeIn, wCurrCode, wAmount, wAmountHKD, wTranType, wType FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wCurrCode, wAmountHKD, wTranType, wType FROM arch.vwCapitalTran AS vct WITH (nolock) 
+			SELECT RowID, wAgentCodeIn, wCurrCode, wAmount, wAmountHKD, wTranType, wType FROM arch.vwCapitalTran AS vct WITH (nolock) 
 	) ,
 	cteAllCapitalTranFreezeDtl AS (
 		SELECT RowID, wIOUAgentCodeIn, wFreezeAmt, wSettleAmt, wCurrCode FROM dbo.eCapitalTranFreezeDtl AS ectfd WITH (nolock)
@@ -344,18 +346,18 @@ BEGIN
 	   --   	wAgentCodeIn
 	   -- Since Agent balance has no currency rate
 	   SELECT
-		  wAgentCodeIn,
-		  wCurrCode,
-		  SUM(wAmountHKD * CASE WHEN wTranType = 'CS' THEN 1 ELSE -1 END) AS wMthInterestAmt
-	   FROM cteAllCapitalTran
+		  ct.wAgentCodeIn,
+		  ct.wCurrCode,
+		  SUM(wAmount  * CASE WHEN wTranType = 'CS' THEN 1 ELSE -1 END) AS wMthInterestAmt
+	   FROM cteAllCapitalTran ct
 	   WHERE wType = 'M'
 		    AND
 		    --(ISNULL(@pAgentCodeIn, '') !='' AND wAgentCodeIn = @pAgentCodeIn)	-- 20160919, marco, 臨時checking, 必需輸入AgentCodeIn
 		    (   ISNULL(@pAgentCodeIn, '') = ''
 			   OR wAgentCodeIn = @pAgentCodeIn
 		    )
-	   GROUP BY wAgentCodeIn,
-			  wCurrCode
+	   GROUP BY ct.wAgentCodeIn,
+			  ct.wCurrCode
     ),
 	    ctePenaltySetShare AS
     (
@@ -718,7 +720,15 @@ BEGIN
 		    )
 	  ORDER BY ma.wAgentCode_Display, ec.wUpdDt desc
 			;
+
+	  IF object_id('tempdb..#sAgentGrouping') IS NOT NULL
+	  DROP TABLE #sAgentGrouping
+	  IF object_id('tempdb..#sAgentFilter') IS NOT NULL
+	  DROP TABLE #sAgentFilter
+	  IF object_id('tempdb..#sFinalAgentFilter') IS NOT NULL
+	  DROP TABLE #sFinalAgentFilter
 END;
+
 
 
 

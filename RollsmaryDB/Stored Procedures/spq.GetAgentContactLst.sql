@@ -83,8 +83,18 @@ AS
 
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
 
-        DECLARE @sUseArch VARCHAR(1)
-	    SELECT @sUseArch = dbo.fnGetUseArch(@cContactDate)
+     --   DECLARE @sUseArch VARCHAR(1)
+	    --SELECT @sUseArch = dbo.fnGetUseArch(@cContactDate)
+		
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchAgentContact VARCHAR(1);
+
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = @cContactDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchAgentContact OUTPUT;	--varchar(1)
 	
         ;WITH    cteAgentContact AS (
 		  SELECT
@@ -97,7 +107,7 @@ AS
 			 vac.RowID, vac.wAgentCodeIn, vac.wCurDateTime, vac.wDeptRid, vac.wTeamRid, vac.wContactMethod, vac.wContactCategory, vac.wContactPersonRid,
 			 vac.wContactNumber, vac.wContactLocation, vac.wContactDateTime, vac.wContactContent, vac.wCurrCode, vac.wExpenseAmt, vac.wTeamShare, vac.wDeptShare,
 			 vac.wRemark, vac.wStatus, vac.wUpdBy, vac.wUpdDt, vac.wCrtBy, vac.wContactStatus
-		  FROM arch.vwAgentContact AS vac WHERE @sUseArch = 'Y'
+		  FROM arch.vwAgentContact AS vac WHERE @sUseArchAgentContact = 'Y'
 	   ),
 	   cteData
                   AS ( SELECT   ac_t.RowID ,

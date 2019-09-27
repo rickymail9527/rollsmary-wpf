@@ -46,7 +46,7 @@ GO
 		    wOperateTopAmt,
 		    wOperateAvgAmt,
 		    wCurrCode,
-		    wRollingYearAmt,
+		    wRollingMonthAmt,
 		    wDetailRemark,
 		    wDetailValue,
 		    wCreditAmt,
@@ -79,12 +79,13 @@ GO
 				wEndDateTime datetime2(7),
 				wOtherComp NVARCHAR(50), 
 				wOtherCasino NVARCHAR(50), 
+				wCapitalAmt numeric(18, 4),
 				wAgentCode nvarchar(50),
 				wOperateTopAmt numeric(18,4),
 				wOperateAvgAmt numeric(18,4),
 				wCurrCode varchar(3),
-				wRollingYearAmt numeric(22,4),
-				wDetailRemark NVARCHAR(200),
+				wRollingMonthAmt numeric(22,4),
+				wDetailRemark NVARCHAR(1000),
 				wDetailValue nvarchar(50),
 				wCreditAmt numeric(18,4),
 				wOutstandingAmt numeric(18,4),
@@ -92,6 +93,9 @@ GO
 				wCreditDate date,
 				wCreditItem varchar(15),
 				wFollowBy bigint,
+				wUpdBy BIGINT,
+                wUpdDt datetime2(7),
+                wRemark NVARCHAR(4000),
 				RecordState VARCHAR(1)
 			)
 					    
@@ -118,11 +122,12 @@ GO
 							wEndDateTime,
 							wOtherComp,
 							wOtherCasino,
+							wCapitalAmt,
 							wAgentCode,
 							wOperateTopAmt,
 							wOperateAvgAmt,
 							wCurrCode,
-							wRollingYearAmt,
+							wRollingMonthAmt,
 							wDetailRemark,
 							wDetailValue,
 							wCreditAmt,
@@ -130,7 +135,11 @@ GO
 							wCreditDay,
 							wCreditDate,
 							wCreditItem,
-							wFollowBy)
+							wFollowBy,
+					        wUpdBy,
+                            wUpdDt,
+                            wRemark
+							)
 						SELECT
 							@sRowID,
 							wRefRID,
@@ -140,11 +149,12 @@ GO
 							wEndDateTime,
 							wOtherComp,
 							wOtherCasino,
+							wCapitalAmt,
 							wAgentCode,
 							wOperateTopAmt,
 							wOperateAvgAmt,
 							wCurrCode,
-							wRollingYearAmt,
+							wRollingMonthAmt,
 							wDetailRemark,
 							wDetailValue,
 							wCreditAmt,
@@ -152,7 +162,10 @@ GO
 							wCreditDay,
 							wCreditDate,
 							wCreditItem,
-							wFollowBy
+							wFollowBy,
+							wUpdBy,
+                            wUpdDt,
+                            wRemark
 						FROM
 							#sDataSet_SetAgentMDOtherInfo dss
 						WHERE 
@@ -172,11 +185,12 @@ GO
 							wEndDateTime = tmp.wEndDateTime,
 							wOtherComp = tmp.wOtherComp,
 							wOtherCasino = tmp.wOtherCasino,
+							wCapitalAmt = tmp.wCapitalAmt,
 							wAgentCode = tmp.wAgentCode,
 							wOperateTopAmt = tmp.wOperateTopAmt,
 							wOperateAvgAmt = tmp.wOperateAvgAmt,
 							wCurrCode = tmp.wCurrCode,
-							wRollingYearAmt = tmp.wRollingYearAmt,
+							wRollingMonthAmt = tmp.wRollingMonthAmt,
 							wDetailRemark = tmp.wDetailRemark,
 							wDetailValue = tmp.wDetailValue,
 							wCreditAmt = tmp.wCreditAmt,
@@ -184,7 +198,10 @@ GO
 							wCreditDay = tmp.wCreditDay,
 							wCreditDate = tmp.wCreditDate,
 							wCreditItem = tmp.wCreditItem,
-							wFollowBy = tmp.wFollowBy
+							wFollowBy = tmp.wFollowBy,
+							wUpdBy =  tmp.wUpdBy,
+                            wUpdDt = tmp.wUpdDt,
+                            wRemark = tmp.wRemark
 						FROM
 	            			[dbo].[eAgentMDOtherInfo] eami 
 						INNER JOIN

@@ -15,19 +15,21 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-	--Declare  @rtnTable TABLE(
-	--   wAgentCodeIn	  VARCHAR(14),
-	--   wAgentCode_Display NVARCHAR(30),
-	--   wCName			  NVARCHAR(30),
-	--   wType			  VARCHAR(20),
-	--   wLocationGrp	  VARCHAR(15),
-	--   wCurrCode		  VARCHAR(3),
-	--   wAmount_Share	  DECIMAL(18, 4),
-	--   wAmount_NonShare	  DECIMAL(18, 4)
- --   );
+	/*
+	Declare  @rtnTable TABLE(
+	   wAgentCodeIn	  VARCHAR(14),
+	   wAgentCode_Display NVARCHAR(30),
+	   wCName			  NVARCHAR(50),
+	   wType			  VARCHAR(20),
+	   wLocationGrp	  VARCHAR(15),
+	   wCurrCode		  VARCHAR(3),
+	   wAmount_Share	  DECIMAL(18, 4),
+	   wAmount_NonShare	  DECIMAL(18, 4)
+    );
 
-	--Select * from @rtnTable
-	--return;
+	Select * from @rtnTable
+	return;
+	--*/
 
     DECLARE @sYear VARCHAR(4);
     DECLARE @sMonth VARCHAR(4);
@@ -36,14 +38,74 @@ BEGIN
     SET @sYear = LEFT(@pYearMth, 4);
     SET @sMonth = RIGHT(@pYearMth, 2);
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1),
+				@sUseArchSettleItemSetLevel VARCHAR(1),
+				@sUseArchBPlayTran VARCHAR(1),
+				@sUseArchTelebetTranInfo_EasyBet VARCHAR(1),
+				@sUseArchTelebetTran VARCHAR(1),
+				@sUseArchBFTran  VARCHAR(1),
+				@sUseArchExpTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleItemSetLevel';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleItemSetLevel OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eBPlayTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchBPlayTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eTelebetTranInfo_EasyBet';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchTelebetTranInfo_EasyBet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eTelebetTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchTelebetTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eBFTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchBFTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
 
     --------------------------------------------------------------------
     CREATE TABLE #rtnTable (
 	   wAgentCodeIn	  VARCHAR(14),
 	   wAgentCode_Display NVARCHAR(30),
-	   wCName			  NVARCHAR(30),
+	   wCName			  NVARCHAR(50),
 	   wType			  VARCHAR(20),
 	   wLocationGrp	  VARCHAR(15),
 	   wCurrCode		  VARCHAR(3),
@@ -189,7 +251,7 @@ BEGIN
     (
 	   SELECT est.wYearMth, est.wSettleLineGrp FROM dbo.eSettleTran AS est
 	   UNION ALL
-	   SELECT vst.wYearMth, vst.wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+	   SELECT vst.wYearMth, vst.wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
     )
     SELECT @sMthEndCount = COUNT(*)
     FROM cteAllSettleTran s
@@ -296,7 +358,7 @@ BEGIN
 				    RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID,
 				    wIsSCGunner, wPointSettleType
 				FROM arch.vwRollTran WITH (NOLOCK)
-				WHERE @sUseArch = 'Y' AND ISNULL(wShowType, '') IN ('', 'E')
+				WHERE @sUseArchRollTran = 'Y' AND ISNULL(wShowType, '') IN ('', 'E')
 				UNION ALL
 				SELECT
 				    RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID,
@@ -339,7 +401,7 @@ BEGIN
 					   RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID,
 					   wIsSCGunner, wPointSettleType
 				    FROM arch.vwRollTran WITH (NOLOCK)
-				    WHERE @sUseArch = 'Y' AND wCompNo IS NULL
+				    WHERE @sUseArchRollTran = 'Y' AND wCompNo IS NULL
 				    UNION ALL
 				    SELECT
 					   RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID,
@@ -352,7 +414,7 @@ BEGIN
 					   rd.RowID, rd.wAgentCodeIn, rd.wTranNo, rd.wCompNo, rd.wCageCodeIn, rd.wYear, rd.wMonth, rd.wFxRateChip
 				    FROM arch.vwRollTranDtl rd WITH (NOLOCK)
 				    INNER JOIN cteAllRollTran ON cteAllRollTran.wTranNo = rd.wTranNo
-				    WHERE @sUseArch = 'Y' AND wYear = @sYear AND wMonth = @sMonth
+				    WHERE @sUseArchRollTran = 'Y' AND wYear = @sYear AND wMonth = @sMonth
 				    UNION ALL
 				    SELECT
 					   rd.RowID, rd.wAgentCodeIn, rd.wTranNo, rd.wCompNo, rd.wCageCodeIn, rd.wYear, rd.wMonth, rd.wFxRateChip
@@ -366,7 +428,7 @@ BEGIN
 				    UNION ALL
 				    SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr
 				    INNER JOIN cteAllRollTranDtl rd ON rd.RowID = vrtdr.wReferRID
-					WHERE @sUseArch = 'Y'
+					WHERE @sUseArchRollTran = 'Y'
 				)
 				INSERT INTO #sRollList_Bonus (wCompNo, wCageCodeIn, wRollTranNo, wAgentCodeIn, wTableType, wPlayType, wRollTypeCode, wCurr, wChipCode,
 										wDrinkGrp, wRolling
@@ -436,7 +498,7 @@ BEGIN
 			 UNION ALL
 			 SELECT
 				vsisl.wAgentCodeIn, vsisl.wEffectYearMth, vsisl.wExpireYearMth, vsisl.wLvlAgentCodeIn
-			 FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
+			 FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArchSettleItemSetLevel = 'Y'
 		  )
 		  INSERT INTO #sAgentSettleLevelList
 		  SELECT DISTINCT
@@ -458,7 +520,7 @@ BEGIN
 				RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID, wIsSCGunner,
 				wPointSettleType
 			 FROM arch.vwRollTran WITH (NOLOCK)
-			 WHERE @sUseArch = 'Y' AND ISNULL(wShowType, '') IN ('', 'E')
+			 WHERE @sUseArchRollTran = 'Y' AND ISNULL(wShowType, '') IN ('', 'E')
 			 UNION ALL
 			 SELECT
 				RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID, wIsSCGunner,
@@ -470,7 +532,7 @@ BEGIN
 			 SELECT
 				RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth, wFxRateChip
 			 FROM arch.vwRollTranDtl rd WITH (NOLOCK)
-			 WHERE @sUseArch = 'Y'
+			 WHERE @sUseArchRollTran = 'Y'
 			   AND rd.wYear = @sYear
 			   AND rd.wMonth = @sMonth
 			 UNION ALL
@@ -486,7 +548,7 @@ BEGIN
 			 FROM dbo.eRollTranDtlRatio AS ertdr WITH (INDEX(eRollTranDtlRatio_idx))
 			 UNION ALL
 			 SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr
-			 WHERE @sUseArch = 'Y'
+			 WHERE @sUseArchRollTran = 'Y'
 		  )
 		  INSERT INTO #sRollList (wCompNo, wCageCodeIn, wRollTypeCode, wAgentCodeIn, wPlayType, wChipCode, wTableType, wCurr, wDrinkGrp, wShowType, wRolling,
 							 wDrinkShare, wIsTelbRolling, wIsSCGunner, wPointSettleType
@@ -525,14 +587,14 @@ BEGIN
 		  (
 			 SELECT
 				RowID, wTranNo, wTableType, wPlayType, wChipCode, wShowType, wCompNo, wCageCodeIn
-			 FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			 FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			 UNION ALL
 			 SELECT
 				RowID, wTranNo, wTableType, wPlayType, wChipCode, wShowType, wCompNo, wCageCodeIn
 			 FROM dbo.eRollTran WITH (NOLOCK)
 		  ),	  cteAllRollTranDtl AS
 		  (
-			 SELECT RowID, wFxRateChip, wTranNo, wCurrCode FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			 SELECT RowID, wFxRateChip, wTranNo, wCurrCode FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			 UNION ALL
 			 SELECT RowID, wFxRateChip, wTranNo, wCurrCode FROM dbo.eRollTranDtl WITH (NOLOCK)
 		  ),	  cteBPlayTran AS
@@ -544,7 +606,7 @@ BEGIN
 		  (
 			 SELECT ebptd.RowID, ebptd.wCompNo, ebptd.wCageCodeIn, ebptd.wCapitalType, ebptd.wBPlayTranRID FROM dbo.eBPlayTranDtl AS ebptd
 			 UNION ALL
-			 SELECT vbptd.RowID, vbptd.wCompNo, vbptd.wCageCodeIn, vbptd.wCapitalType, vbptd.wBPlayTranRID FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArch = 'Y'
+			 SELECT vbptd.RowID, vbptd.wCompNo, vbptd.wCageCodeIn, vbptd.wCapitalType, vbptd.wBPlayTranRID FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArchBPlayTran = 'Y'
 		  ),	  cteAllBPlayTranSettle AS
 		  (
 			 SELECT
@@ -562,7 +624,7 @@ BEGIN
 				vbpts.RowID, vbpts.wBPlayAgentCodeIn, vbpts.wSettleCurrCode, vbpts.wSettleDrink, vbpts.wRollTranDtlRID, vbpts.wRefNo, vbpts.wRollTranYearMth, vbpts.wSettleInstantTranNo, vbpts.wType,
 				vbpts.wSettleCommission
 			 FROM arch.vwBPlayTranSettle AS vbpts
-			 WHERE @sUseArch = 'Y'
+			 WHERE @sUseArchBPlayTran = 'Y'
 			 	  AND vbpts.wRollTranYearMth = @sYear + @sMonth
 				  AND ISNULL(vbpts.wSettleInstantTranNo, '') = ''
 				  AND vbpts.wType = 'MTHCOMM'
@@ -577,7 +639,7 @@ BEGIN
 			 UNION ALL
 			 SELECT
 				vttieb.RowID, vttieb.wSessionID, vttieb.wYearMth, vttieb.wType
-			 FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			 FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (NOLOCK) WHERE @sUseArchTelebetTranInfo_EasyBet = 'Y'
 		  ),	  cteAllTelebetTranDtl AS
 		  (
 			 SELECT
@@ -586,12 +648,12 @@ BEGIN
 			 UNION ALL
 			 SELECT
 				vttd.RowID, vttd.wBPlayRefNo, vttd.wTelebetTranRid
-			 FROM arch.vwTelebetTranDtl AS vttd WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			 FROM arch.vwTelebetTranDtl AS vttd WITH (NOLOCK) WHERE @sUseArchTelebetTran = 'Y'
 		  ),	  cteAllTelebetTran AS
 		  (
 			 SELECT ett.RowID, ett.wSessionID, ett.wAgentCodeIn FROM dbo.eTelebetTran AS ett WITH (NOLOCK)
 			 UNION ALL
-			 SELECT vtt.RowID, vtt.wSessionID, vtt.wAgentCodeIn FROM arch.vwTelebetTran AS vtt WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			 SELECT vtt.RowID, vtt.wSessionID, vtt.wAgentCodeIn FROM arch.vwTelebetTran AS vtt WITH (NOLOCK) WHERE @sUseArchTelebetTran = 'Y'
 		  ),	  cteTelebetB AS
 		  (
 			 SELECT ettd.wBPlayRefNo
@@ -613,7 +675,7 @@ BEGIN
 			 UNION ALL
 			 SELECT
 				vrtdbp.wReferRID, vrtdbp.wBPlayTranRefNo, vrtdbp.wBPlayTranDtlRID
-			 FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArch = 'Y'
+			 FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArchRollTran = 'Y'
 		  ),	  cteBPlayComm AS
 		  (
 			 SELECT
@@ -737,7 +799,7 @@ BEGIN
 		  SELECT
 			 vbt.RowID, vbt.wPointType, vbt.wCurrCode, vbt.wInAmt, vbt.wTotSetAmt, vbt.wPeriodCodeIn, vbt.wPeriodCodeIn_Process, vbt.wCompNo, vbt.wCageCodeIn, vbt.wAgentCodeIn, vbt.wActionType,
 			 vbt.wItemGrp, vbt.wStatus, vbt.wExpirePeriod
-		  FROM arch.vwBFTran AS vbt WHERE @sUseArch = 'Y'
+		  FROM arch.vwBFTran AS vbt WHERE @sUseArchBFTran = 'Y'
 	   )
 	   INSERT INTO #rtnTable (wAgentCodeIn, wType, wLocationGrp, wCurrCode, wAmount_Share, wAmount_NonShare)
 	   SELECT
@@ -789,7 +851,7 @@ BEGIN
 		  UNION ALL
 		  SELECT
 			 vet.wCurCode, vet.wAmount, vet.wCompNo, vet.wDeductType, vet.wAgentCodeIn, vet.wCageCodeIn, vet.wPeriodCodeIn
-		  FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  FROM arch.vwExpTran AS vet WHERE @sUseArchExpTran = 'Y'
 	   )
 	   INSERT INTO #rtnTable (wAgentCodeIn, wType, wLocationGrp, wCurrCode, wAmount_Share, wAmount_NonShare)
 	   SELECT
@@ -872,7 +934,7 @@ BEGIN
 		  UNION ALL
 		  SELECT
 			 vbpts.RowID, vbpts.wCompNo, vbpts.wBPlayAgentCodeIn, vbpts.wSettleCurrCode, vbpts.wSettleDrink, vbpts.wType, vbpts.wRollTranYearMth, vbpts.wSettleInstantTranNo
-		  FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArch = 'Y'
+		  FROM arch.vwBPlayTranSettle AS vbpts WHERE @sUseArchBPlayTran = 'Y'
 	   ),   ctcBPointExpList AS
 	   (
 		  SELECT
@@ -918,7 +980,7 @@ BEGIN
 		  UNION ALL
 		  SELECT
 			 vstds.RowID, vstds.wProcessType, vstds.wCurrCode, vstds.wDrinkGrp, vstds.wPoint, vstds.wExpense, vstds.wGuid, vstds.wAgentCodeIn, vstds.wSettleTranNo, vstds.wTranType
-		  FROM arch.vwSettleTranDtlSum AS vstds WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  FROM arch.vwSettleTranDtlSum AS vstds WITH (NOLOCK) WHERE @sUseArchSettleTran = 'Y'
 	   )
 	   INSERT INTO #rtnTable (wAgentCodeIn, wType, wLocationGrp, wCurrCode, wAmount_Share, wAmount_NonShare)
 	   SELECT

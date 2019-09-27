@@ -54,5 +54,8 @@ namespace RollsMary.Share.Models {
 
         [Description("目標%")]
         public decimal wTarget { get; set; }
+
+        [Description("金額")]
+        public decimal wAmount { get; set; }
     }
 }

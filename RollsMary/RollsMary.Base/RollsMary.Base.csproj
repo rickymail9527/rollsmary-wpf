@@ -527,6 +527,7 @@
     <Compile Include="ViewModel\UserControls\UcMthEndFxRateViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPagerViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPhotoEnlargeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcPhotoSUNERPViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcPhotoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcQuestionnaireViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcStaffViewModel.cs" />
@@ -859,6 +860,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRM\UcDateRangeView.xaml.cs">
       <DependentUpon>UcDateRangeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcPhotoSUNERPView.xaml.cs">
+      <DependentUpon>UcPhotoSUNERPView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcPrintLayoutView.xaml.cs">
       <DependentUpon>UcPrintLayoutView.xaml</DependentUpon>
@@ -1375,6 +1379,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\UserControls\UcPhotoSUNERPView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\UcPrintLayoutView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1841,9 +1849,6 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
     <Fakes Include="Fakes\RollsMary.SMS.fakes" />
   </ItemGroup>
   <ItemGroup>
@@ -1912,6 +1917,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService231.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService232.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService233.xsd">
@@ -2491,6 +2499,9 @@
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\BaseService\" />

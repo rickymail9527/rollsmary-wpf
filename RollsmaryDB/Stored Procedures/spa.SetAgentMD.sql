@@ -79,6 +79,7 @@ BEGIN
 						FROM #sDataSet s
 						INNER JOIN mAgentMD amd
 							ON amd.wAgentCodeIn = s.wAgentCodeIn
+								AND amd.wType = s.wType
 								AND s.wRowNum = @sLoopStart
 						) > 0
 				BEGIN
@@ -195,5 +196,6 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandle
 END
+
 
 GO

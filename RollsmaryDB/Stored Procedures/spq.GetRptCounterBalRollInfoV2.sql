@@ -17,6 +17,9 @@ CREATE PROCEDURE [spq].[GetRptCounterBalRollInfoV2]
 			@pIsViewAll = 'T', -- varchar(1)
 			@pCounterChipCode = '', -- varchar(10)
 			@pShowType = '' -- varchar(3)
+
+	2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE(Save到eCounterBal.wShowType='BE')
+	2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表	
 	*/
 	@pCompanies				VARCHAR(200),
 	@pCageCodeIn			VARCHAR(2000),
@@ -25,7 +28,7 @@ CREATE PROCEDURE [spq].[GetRptCounterBalRollInfoV2]
 	@pIsAllLine				VARCHAR(1) = 'N', -- 是否睇曬所有線
 	@pIsViewAll				VARCHAR(1) = 'N', --T/N 隱藏的..因為CHECK 到是會計才會可以看到所有 包括線/場
 	@pCounterChipCode		VARCHAR(10),	
-	@pShowType				VARCHAR(3)=''		-- ''=正常, 'B'=B數
+	@pShowType				VARCHAR(3)=''		-- ''=正常, 'B'=B數 , EAB/TAB =好E投(顯示'E','BE'的數據)  
 )
 AS
 BEGIN
@@ -157,8 +160,20 @@ BEGIN
 	INSERT INTO @TmpExcludeLineGrp(rCompNo,rLineGrp)
 		SELECT rCompNo,rLineGrp FROM dbo.fnExcludeLineCompGrpByStr(@pCompanies, @sYearMth)
 	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	-- OP#17948 華克/仁川/悉尼/墨爾本AB數入同一個櫃數表
 	-- 用Setting Table去Check, 之後加係table就可以, Set CompNo, 如果有指定ChipCode就入埋, 空白就全個Comp都去晒A櫃	
@@ -182,14 +197,14 @@ BEGIN
 
 	;with cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wCurrCode, wCounter, wRolling, wAgentCodeIn, wShowType, wCardCode, wCompNo, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wCurrCode, wCounter, wRolling, wAgentCodeIn, wShowType, wCardCode, wCompNo, wChipCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCurrCode, wCounter, wRolling, wAgentCodeIn, wShowType, wCardCode, wCompNo, wChipCode  from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wRollDateTime, wCashType, wRolling, wDailyBal, 
                wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wSettleInstantTranNo, wPeriodCodeIn 
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wRollDateTime, wCashType, wRolling, wDailyBal, 
                wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wSettleInstantTranNo, wPeriodCodeIn  
@@ -197,7 +212,7 @@ BEGIN
 	), cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	),
 	cteRollTranDtl2 as (
 		SELECT        rtd.RowID, rtd.wCompNo, rtd.wCageCodeIn, rtd.wTranNo, rtd.wSeqNo, rtd.wDate, rtd.wShift, rtd.wRollDateTime, rtd.wCashType, rtd.wRolling, rtd.wDailyBal, 
@@ -225,15 +240,24 @@ BEGIN
 			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
 			AND (
 					((
-						ISNULL(rt.wShowType, '') IN ('', 'E')
+					-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+						ISNULL(CASE WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE  rt.wShowType END, '') IN ('', 'E') --A數掉去去越南E城
+						--ISNULL(rt.wShowType, '') IN ('', 'E')
 						AND @pShowType = ''
 						AND @sIsGroupCompSet = ''
 						) OR 
 						(@sIsGroupCompSet = 'Y'
 							AND @pShowType = ''))
+				  OR (
+						(@pShowType = 'EAB' OR @pShowType = 'TAB')  --好E投
+						AND (ISNULL(rt.wShowType, '') = @pShowType OR ISNULL(rt.wShowType, '') in ('BE','E'))
+						AND @sIsGroupCompSet = ''
+						)
 					OR (
 						@pShowType <> ''
-						AND (ISNULL(rt.wShowType, '') = @pShowType OR ISNULL(rt.wShowType, '') in ('BX','BG','BE'))
+						--- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+						AND (ISNULL(rt.wShowType, '') = @pShowType OR ISNULL(CASE WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE  rt.wShowType END, '') in ('BX','BG','BE'))
+						--AND (ISNULL(rt.wShowType, '') = @pShowType OR ISNULL(rt.wShowType, '') in ('BX','BG','BE'))
 						AND @sIsGroupCompSet = ''
 						)					
 					)
