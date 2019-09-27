@@ -128,7 +128,7 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["L" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPayMth", _ws.Cells["L" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["M" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPayDate", _ws.Cells["M" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["N" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtInterestPaid", _ws.Cells["N" + _headerRowStr].Value.ToString(), _langType);
-                _ws.Cells["O" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPenalty", _ws.Cells["Q" + _headerRowStr].Value.ToString(), _langType);
+                _ws.Cells["O" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPenalty", _ws.Cells["O" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["R" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPoint", _ws.Cells["R" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["S" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFinalInterest", _ws.Cells["S" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["V" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFinalPenality", _ws.Cells["V" + _headerRowStr].Value.ToString(), _langType);
