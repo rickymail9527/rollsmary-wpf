@@ -1449,7 +1449,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         }
 
         //3.3 set_poker_reserve
-        public ResponseBaseModel SetPokerReserve(SetPokerReserveRt pRt) {
+        public ResponseBaseModel SetPokerReserve(SetPokerReserveLstRt pRt) {
             ResponseBaseModel _rp = new ResponseBaseModel();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
@@ -1461,25 +1461,26 @@ namespace RollsMary.WebAPI.POKER.Info {
                     XElement pXMLPokerReserve = null;
                     SetPokerReserveRt __pokerReserve = new SetPokerReserveRt();
                     List<SetPokerReserveRt> __pokerReserveList = new List<SetPokerReserveRt>();
+                    __pokerReserveList = pRt.PokeReserveLst;
                     if (pRt != null) {
-                        __pokerReserve.PokerReserveRID = pRt.PokerReserveRID == null ? 0 : pRt.PokerReserveRID;
-                        __pokerReserve.GameType = pRt.GameType;
-                        __pokerReserve.PokerAgentRollRID = pRt.PokerAgentRollRID == null ? 0 : pRt.PokerAgentRollRID;
-                        __pokerReserve.AgentCodeIn = pRt.AgentCodeIn;
-                        __pokerReserve.CompNo = pRt.CompNo;
-                        __pokerReserve.CageCodeIn = pRt.CageCodeIn;
-                        __pokerReserve.PokaiAppRID = pRt.PokaiAppRID;
-                        __pokerReserve.PokerDate = pRt.PokerDate;
-                        __pokerReserve.ReservedDT = pRt.ReservedDT;
-                        __pokerReserve.ReservedCount = pRt.ReservedCount;
-                        __pokerReserve.RecStage = pRt.RecStage;
-                        __pokerReserve.CrtTimestamp = pRt.CrtTimestamp;
-                        __pokerReserve.CrtBy = pRt.CrtBy;
-                        __pokerReserve.UpdBy = pRt.UpdBy;
-                        __pokerReserve.UptDT = pRt.UptDT;
-                        __pokerReserve.RecordState = pRt.RecordState;
-                        __pokerReserveList.Add(__pokerReserve);
-                        string _pXMLPokerReserveStr = Transform.ToXML<SetPokerReserveRt>(__pokerReserveList).InnerXml;
+                        //__pokerReserve.PokerReserveRID = pRt.PokerReserveRID == null ? 0 : pRt.PokerReserveRID;
+                        //__pokerReserve.GameType = pRt.GameType;
+                        //__pokerReserve.PokerAgentRollRID = pRt.PokerAgentRollRID == null ? 0 : pRt.PokerAgentRollRID;
+                        //__pokerReserve.AgentCodeIn = pRt.AgentCodeIn;
+                        //__pokerReserve.CompNo = pRt.CompNo;
+                        //__pokerReserve.CageCodeIn = pRt.CageCodeIn;
+                        //__pokerReserve.PokaiAppRID = pRt.PokaiAppRID;
+                        //__pokerReserve.PokerDate = pRt.PokerDate;
+                        //__pokerReserve.ReservedDT = pRt.ReservedDT;
+                        //__pokerReserve.ReservedCount = pRt.ReservedCount;
+                        //__pokerReserve.RecStage = pRt.RecStage;
+                        //__pokerReserve.CrtTimestamp = pRt.CrtTimestamp;
+                        //__pokerReserve.CrtBy = pRt.CrtBy;
+                        //__pokerReserve.UpdBy = pRt.UpdBy;
+                        //__pokerReserve.UptDT = pRt.UptDT;
+                        //__pokerReserve.RecordState = pRt.RecordState;
+                        //__pokerReserveList.Add(__pokerReserve);
+                        string _pXMLPokerReserveStr = Transform.ToXML<SetPokerReserveRt>(pRt.PokeReserveLst).InnerXml;
                         pXMLPokerReserve = XElement.Parse(_pXMLPokerReserveStr);
                     }
                     List<SetPokerReserveResult> _lst = new List<SetPokerReserveResult>();
