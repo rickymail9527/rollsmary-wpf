@@ -576,7 +576,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     PokerTranAgentRollStatus = item.PokerTranAgentRollStatus,
                                     CustNickName = item.CustNickName,
                                     CustPhoto = item.CustPhoto,
-                                    PokerCentreRID = item.PokerCentreRID ?? 0
+                                    PokerCentreRID = item.PokerCentreRID ?? 0,
+                                    tel = item.Tel
                                 });
                             }
                         }

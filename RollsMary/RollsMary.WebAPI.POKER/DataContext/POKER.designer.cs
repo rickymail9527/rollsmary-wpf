@@ -5586,6 +5586,8 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		
 		private System.Nullable<long> _PokerCentreRID;
 		
+		private string _Tel;
+		
 		public GetPokerTranAgentLstResult()
 		{
 		}
@@ -6706,6 +6708,22 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._PokerCentreRID != value))
 				{
 					this._PokerCentreRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="NVarChar(50)")]
+		public string Tel
+		{
+			get
+			{
+				return this._Tel;
+			}
+			set
+			{
+				if ((this._Tel != value))
+				{
+					this._Tel = value;
 				}
 			}
 		}

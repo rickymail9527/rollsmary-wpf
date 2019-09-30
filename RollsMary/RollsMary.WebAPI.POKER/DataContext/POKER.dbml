@@ -629,6 +629,7 @@
       <Column Name="CustPhoto" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="CustNickName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="PokerCentreRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Tel" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

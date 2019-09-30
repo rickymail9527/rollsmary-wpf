@@ -494,6 +494,9 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "poker_centre_rid")]
         public long PokerCentreRID { get; set; }
+
+        [JsonProperty(PropertyName = "tel")]
+        public string tel { get; set; }
     }
 
 
