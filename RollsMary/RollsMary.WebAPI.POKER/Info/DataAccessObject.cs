@@ -573,7 +573,11 @@ namespace RollsMary.WebAPI.POKER.Info {
                                     CrtByCName = item.CrtByCName,
                                     isReservePlayer = item.isReservePlayer.ToString(),
                                     PokerReserveRID = item.PokerReserveRID ?? 0,
-                                    PokerTranAgentRollStatus = item.PokerTranAgentRollStatus
+                                    PokerTranAgentRollStatus = item.PokerTranAgentRollStatus,
+                                    CustNickName = item.CustNickName,
+                                    CustPhoto = item.CustPhoto,
+                                    PokerCentreRID = item.PokerCentreRID ?? 0,
+                                    tel = item.Tel
                                 });
                             }
                         }
