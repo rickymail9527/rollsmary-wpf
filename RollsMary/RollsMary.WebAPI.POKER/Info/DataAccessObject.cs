@@ -1432,7 +1432,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                             RecStage = item.RecStage,
                             CrtTimestamp = item.CrtTimestamp,
                             UpdByCName = item.UpdByCName,
-                            UptDT = item.UpdDT
+                            UptDT = item.UpdDT,
+                            CustNickName = item.CustNickName,
+                            CustPhoto = item.CustPhoto
                         });
                     }
                     _rtn.wLst = _pokerReserveLst.Count() > 0 ? _pokerReserveLst : null;

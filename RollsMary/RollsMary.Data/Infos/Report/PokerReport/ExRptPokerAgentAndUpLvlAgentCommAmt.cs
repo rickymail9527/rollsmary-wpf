@@ -29,7 +29,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
                 pShowSubLevel = __valCollect["pShowSubLevel"];
                 pYearMth = __valCollect["pYearMth"].ToString();
-                pYearMth = "201510";
+                //pYearMth = "201510";
                 if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
 
 
