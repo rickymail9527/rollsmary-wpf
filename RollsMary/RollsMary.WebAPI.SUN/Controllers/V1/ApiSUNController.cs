@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Global;
@@ -57,7 +58,139 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return "v1";
         }
 
+        [HttpPost]
+        public List<SUN_GetCreditControlNotice_ByRowIDResult> GetCreditControlNotice_ByRowID(string pData, bool pIsUnitTestMode = false) {
+            GetCreditControlNotice_ByRowIDRt _rt = new GetCreditControlNotice_ByRowIDRt();
+            List<SUN_GetCreditControlNotice_ByRowIDResult> _rtn = null;
+            bool _isValid = true;
+            try {
 
+                _rt = JsonConvert.DeserializeObject<GetCreditControlNotice_ByRowIDRt>(pData);
+
+
+                //checking parameters
+                if (_rt != null) {
+                    if (_rt.RowID == 0) {
+                        _isValid = false;
+                    }
+
+
+                    if (_isValid) {
+
+
+                        try {
+                            _rtn = _dc_api_sunerp.SUN_GetCreditControlNotice_ByRowID(_rt.RowID).ToList();
+
+
+                        } catch (Exception _ex) {
+                            WriteEvtLog("SUN_GetCreditControlNotice_ByRowID", _ex);
+                            throw new Exception(_ex.Message);
+                        }
+
+                    }
+                }
+            } catch (Exception ex) {
+                WriteEvtLog("SUN_GetCreditControlNotice_ByRowID", ex);
+                throw new Exception(ex.Message);
+            }
+            return _rtn;
+
+        }
+
+        [HttpPost]
+        public List<SUN_GetCreditControlNotice_ByNoticeGrpResult> GetCreditControlNotice_ByNoticeGrp(string pData, bool pIsUnitTestMode = false) {
+            GetCreditControlNotice_ByNoticeGrpRt _rt = new GetCreditControlNotice_ByNoticeGrpRt();
+            List<SUN_GetCreditControlNotice_ByNoticeGrpResult> _rtn = null;
+            bool _isValid = true;
+            try {
+
+                _rt = JsonConvert.DeserializeObject<GetCreditControlNotice_ByNoticeGrpRt>(pData);
+
+
+                //checking parameters
+                if (_rt != null) {
+                    if (String.IsNullOrEmpty(_rt.NoticeGrp) || _rt.UsrID == 0) {
+                        _isValid = false;
+                    }
+
+
+                    if (_isValid) {
+
+
+                        try {
+                            _rtn = _dc_api_sunerp.SUN_GetCreditControlNotice_ByNoticeGrp(_rt.NoticeGrp, _rt.UsrID).ToList();
+
+
+                        } catch (Exception _ex) {
+                            WriteEvtLog("SUN_GetCreditControlNotice_ByNoticeGrp", _ex);
+                            throw new Exception(_ex.Message);
+                        }
+
+                    }
+                }
+            } catch (Exception ex) {
+                WriteEvtLog("SUN_GetCreditControlNotice_ByNoticeGrp", ex);
+                throw new Exception(ex.Message);
+            }
+            return _rtn;
+
+        }
+        [HttpPost]
+        public string SetCreditControlNotice(string pData, bool pIsUnitTestMode = false) {
+            SetCreditControlNoticeRt _rt = new SetCreditControlNoticeRt();
+            JObject _obj = JObject.Parse(pData);
+            bool _isValid = true;
+            string pMsg = "";
+            int? ErrCode = 0;
+            try {
+
+                _rt = new SetCreditControlNoticeRt {
+                    BaseJson = JsonConvert.SerializeObject(_obj["baseJson"]),
+                    Json = JsonConvert.SerializeObject(_obj["json"]),
+                    CompNo = (int)_obj["compNo"],
+                    IsReturnRID = Char.Parse((string)_obj["isReturnRID"])
+                };
+
+
+                //checking parameters
+                if (_rt != null) {
+                    if (String.IsNullOrEmpty(_rt.BaseJson) || String.IsNullOrEmpty(_rt.Json)) {
+                        _isValid = false;
+                    }
+
+
+                    if (_isValid) {
+
+
+                        try {
+
+
+                            _dc_api_sunerp.SUN_SetCreditControlNotice(_rt.BaseJson, _rt.Json, _rt.CompNo, _rt.IsReturnRID, ref ErrCode, ref pMsg);
+
+
+                            if (ErrCode == 0) {
+
+                                pMsg = "OK";
+
+
+                            }
+
+                        } catch (Exception _ex) {
+                            pMsg = _ex.Message;
+                            WriteEvtLog("SUN_SetCreditControlNotice", _ex);
+                            throw new Exception(_ex.Message);
+                        }
+
+                    }
+                }
+            } catch (Exception ex) {
+                pMsg = ex.Message;
+                WriteEvtLog("SUN_SetCreditControlNotice", ex);
+                throw new Exception(ex.Message);
+            }
+            return pMsg;
+
+        }
 
         // 1.1   Get Agent Summary (戶口概況)
         [HttpPost]
@@ -2107,10 +2240,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 string strExtend = string.Format("pReport={0}&pCompNo={1}&pCageCodeIn={2}&pAgentCodeIn={3}&pTAgentCode={4}&pFDate={5}&pTDate={6}&pType={7}&pSearchType={8}&pLineGrp={9}&" +
                                           "pCompanies={10}&pVoucherNo={11}&pIsInternal={12}&pKioskType={13}&pLangCode={14}",
-                                   "CHIPSTORE1RPT", _rp.company_no.ToString(), "", _rp.agent_codein, "", _startDate,
+                                   "CHIPSTORE1RPT_NOLINEGRP", _rp.company_no.ToString(), "", _rp.agent_codein, "", _startDate,
                                    _endDate, "DTL", _rp.return_type, "", "", "", "N", "Y",
                                    String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language);
-
                 if (strExtend != "") {
                     __valCollect = HttpUtility.ParseQueryString(strExtend);
                 }
