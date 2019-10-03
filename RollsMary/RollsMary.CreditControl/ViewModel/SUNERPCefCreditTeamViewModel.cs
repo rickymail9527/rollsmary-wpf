@@ -33,7 +33,7 @@ namespace RollsMary.CreditControl.ViewModel {
             base.Set_ViewModel();
         }
 
-        private CefSharp.WinForms.ChromiumWebBrowser _winFormsBrowser;
+        
 
         public WindowsFormsHost MyWindowsFormsHost {
             get {
@@ -57,6 +57,8 @@ namespace RollsMary.CreditControl.ViewModel {
             }
         }
 
+        private CefSharp.WinForms.ChromiumWebBrowser _winFormsBrowser;
+
         public CefSharp.WinForms.ChromiumWebBrowser WinFormsBrowser {
             get {
                 return _winFormsBrowser;
@@ -64,8 +66,8 @@ namespace RollsMary.CreditControl.ViewModel {
         }
 
         public override void Preload() {
-            var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
-            WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
+            //var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
+            //WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             RegisterMessage();

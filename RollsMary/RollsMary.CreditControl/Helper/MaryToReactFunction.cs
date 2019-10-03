@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 
@@ -34,6 +35,25 @@ namespace RollsMary.CreditControl.Helper {
 
         public void showFailMessage(string errmsg) {
             __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, errmsg);
+        }
+
+        public void popPageCommand(string pSource, string pPath) {
+            object[] pValue = new object[] { pSource, pPath };
+            __callbackVM.Base_Pop_Page(pValue);
+        }
+
+        public void onDial(string pAgentCodeIn, string pAuthIdentity) {
+            bool rtnResult = false;
+            if (pAuthIdentity == "MDBOSS") {
+                __callbackVM.ShowMessage(DialogType.Error, Lang.msgErrFail + "\r\n" + Lang.txtMDBoss);
+            } else {
+                rtnResult = __callbackVM.CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                    IVRType = IVRType.CALL_AGENT,
+                    pAgentCodeIn = pAgentCodeIn
+                });
+                if (rtnResult)
+                    __callbackVM.Run_CloseCommand(PopupResultType.Success);
+            }
         }
 
         //public void PassObjectToMary(object test) {
