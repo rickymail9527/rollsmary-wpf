@@ -2019,6 +2019,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString()
+                && pFunctionCd != "Pop_Dialog_Message"
                 && pRtnType == PopupResultType.Success) {
                 LoadInfo(curBatchGuid);
                 LoadData(curBatchGuid);
