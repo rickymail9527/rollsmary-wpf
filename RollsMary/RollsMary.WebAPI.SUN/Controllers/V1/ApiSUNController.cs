@@ -57,7 +57,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public string GetVersion() {
             return "v1";
         }
-		//12.1   Get Credit Control Notice By RowID 
+        //12.1   Get Credit Control Notice By RowID 
         [HttpPost]
         public List<SUN_GetCreditControlNotice_ByRowIDResult> GetCreditControlNotice_ByRowID(string pData, bool pIsUnitTestMode = false) {
             GetCreditControlNotice_ByRowIDRt _rt = new GetCreditControlNotice_ByRowIDRt();
@@ -96,7 +96,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
 
         }
-		//12.2   Get CrediControl Notice By NoticeGrp 
+        //12.2   Get CrediControl Notice By NoticeGrp 
         [HttpPost]
         public List<SUN_GetCreditControlNotice_ByNoticeGrpResult> GetCreditControlNotice_ByNoticeGrp(string pData, bool pIsUnitTestMode = false) {
             GetCreditControlNotice_ByNoticeGrpRt _rt = new GetCreditControlNotice_ByNoticeGrpRt();
@@ -135,7 +135,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
 
         }
-		// 12.3 Set Credit Control Notice 
+        // 12.3 Set Credit Control Notice 
         [HttpPost]
         public string SetCreditControlNotice(string pData, bool pIsUnitTestMode = false) {
             SetCreditControlNoticeRt _rt = new SetCreditControlNoticeRt();
@@ -148,7 +148,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rt = new SetCreditControlNoticeRt {
                     BaseJson = JsonConvert.SerializeObject(_obj["baseJson"]),
                     Json = JsonConvert.SerializeObject(_obj["json"]),
-                    CompNo = (int)_obj["compNo"],
+                    MainCompNo = (int)_obj["mainCompNo"],
                     IsReturnRID = Char.Parse((string)_obj["isReturnRID"])
                 };
 
@@ -166,7 +166,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         try {
 
 
-                            _dc_api_sunerp.SUN_SetCreditControlNotice(_rt.BaseJson, _rt.Json, _rt.CompNo, _rt.IsReturnRID, ref ErrCode, ref pMsg);
+                            _dc_api_sunerp.SUN_SetCreditControlNotice(_rt.BaseJson, _rt.Json, _rt.MainCompNo, _rt.IsReturnRID, ref ErrCode, ref pMsg);
 
 
                             if (ErrCode == 0) {

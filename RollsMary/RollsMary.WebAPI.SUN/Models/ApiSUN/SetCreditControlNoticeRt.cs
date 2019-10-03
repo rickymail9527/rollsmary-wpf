@@ -6,8 +6,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUN {
         public string BaseJson { get; set; }
         [JsonProperty("json")]
         public string Json { get; set; }
-        [JsonProperty("compNo")]
-        public int CompNo { get; set; }
+        [JsonProperty("mainCompNo")]
+        public int MainCompNo { get; set; }
         [JsonProperty("isReturnRID")]
         public char IsReturnRID { get; set; }
 
