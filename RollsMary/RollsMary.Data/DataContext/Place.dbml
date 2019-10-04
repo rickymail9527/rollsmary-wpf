@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.PlaceContext" ContextNamespace="RollsMary.Data.DataContext.PlaceContext" Class="PlaceDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.PlaceContext" ContextNamespace="RollsMary.Data.DataContext.PlaceContext" Class="PlaceDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetTableTran" Method="SetTableTran">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
@@ -2678,61 +2678,6 @@
       <Column Name="wSizeType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetMDContactNotesLst" Method="GetMDContactNotesLst">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <ElementType Name="GetMDContactNotesLstResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRollTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(35)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wDescrption" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wCreateBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCreateCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wConfirmBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wConfirmDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wMDContactRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wContactRemark" Type="System.String" DbType="NVarChar(3800)" CanBeNull="true" />
-      <Column Name="wMDUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wFieldIdentity" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wOnSiteContactBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wOnSiteContactByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMDFollowBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wMDFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMDFollowTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wMDUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wMDUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wInDateTimeCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wInDateTimeMonCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wMDContactCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wMDFollowCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wMDContactRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMDFollowRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOnSiteRemark" Type="System.String" DbType="NVarChar(3800)" CanBeNull="true" />
-      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTripStartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wTripEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTripRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsValid" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wMDAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentFollowMD_ByAgentCodeIn" Method="GetAgentFollowMD_ByAgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetAgentFollowMD_ByAgentCodeInResult">
@@ -3754,6 +3699,83 @@
       <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="wCity" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDContactNotesByRefRID" Method="GetMDContactNotesByRefRID">
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRefTable" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetMDContactNotesByRefRIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wContactRemark" Type="System.String" DbType="NVarChar(3800) NOT NULL" CanBeNull="false" />
+      <Column Name="wOnSiteContactBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wOnSiteContactByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFollowBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wOnSiteRemark" Type="System.String" DbType="NVarChar(3800) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wMDAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDContactNotesLst" Method="GetMDContactNotesLst">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetMDContactNotesLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRollTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(35)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wDescrption" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCreateBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCreateCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wConfirmBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wConfirmDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wMDContactRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wContactRemark" Type="System.String" DbType="NVarChar(3800)" CanBeNull="true" />
+      <Column Name="wMDUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wFieldIdentity" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wOnSiteContactBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wOnSiteContactByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDFollowBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wMDFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDFollowTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wMDUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wMDUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wInDateTimeCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wInDateTimeMonCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wMDContactCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wMDFollowCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wMDContactRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMDFollowRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOnSiteRemark" Type="System.String" DbType="NVarChar(3800)" CanBeNull="true" />
+      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTripStartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTripEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTripRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsValid" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMDAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wRefRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRefTable" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

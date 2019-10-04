@@ -39,6 +39,7 @@
         public const string POPUPAGENTACCOUNTTYPEDTL = "POPUPAGENTACCOUNTTYPEDTL";
         public const string AGENTSMSMESSAGE = "AGENTSMSMESSAGE";
         public const string AGENTSMSMESSAGESET = "AGENTSMSMESSAGESET";
+        public const string AGENTSMSMESSAGEWITHTEL = "AGENTSMSMESSAGEWITHTEL";
 
         public const string UCMDAGENTLIST = "UCMDAGENTLIST";
         public const string UCMDNEWASSIGNLIST = "UCMDNEWASSIGNLIST";
@@ -96,6 +97,8 @@
         public const string AGENTREMARKHISLST = "AGENTREMARKHISLST";
         public const string AGENTRECENTREMARKHIS = "AGENTRECENTREMARKHIS";
         public const string GROUPMARKERSET = "GROUPMARKERSET";
+        public const string BLACKLISTLST = "BLACKLISTLST";
+        public const string BLACKLISTDTL = "BLACKLISTDTL";
         //public const string AGENTROVEDTL = "AGENTROVEDTL";
         //public const string AGENTROVELST = "AGENTROVELST";
         //public const string AGENTROVETRANLST = "AGENTROVETRANLST";
@@ -281,6 +284,9 @@
         public const string ROLLINGCENTRESPECIALSETLST = "ROLLINGCENTRESPECIALSETLST";
         public const string SYSSUPPORTTOOLS = "SYSSUPPORTTOOLS";
         public const string COMPLAINTNOTIFICATIONSETTING = "COMPLAINTNOTIFICATIONSETTING";
+        public const string INACTIVEAGENTLST = "INACTIVEAGENTWHITELISTLST";
+        public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
+
 
         //User Control
         public const string USRDTL = "USRDTL";
@@ -1267,6 +1273,11 @@
         public const string POKERNEWSCONTENTDTL = "POKERNEWSCONTENTDTL";
         public const string POKERAGENTLST = "POKERAGENTLST";
         public const string POKERAGENTDTL = "POKERAGENTDTL";
+        public const string POKEREVENT = "POKEREVENT";
+        public const string POKEREVENTDTL = "POKEREVENTDTL";
+        public const string POPUPPOKERTRAN = "POPUPPOKERTRAN";
+
+
 
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
@@ -1291,7 +1302,7 @@
         //SCMv3
         public const string SCMV3TELBAPPROVALDTL = "SCMV3TELBAPPROVALDTL";
         public const string SCMV3TELBAPPROVALINFO = "SCMV3TELBAPPROVALINFO";
-        
+
         //E城道具碼管理
         public const string SCMV3TELEBETPROPSCHIPTRANLST = "SCMV3TELEBETPROPSCHIPTRANLST";
         public const string SCMV3TELEBETPROPSCHIPTRANDTL = "SCMV3TELEBETPROPSCHIPTRANDTL";
@@ -1325,7 +1336,9 @@
         //--V4---------------------------------------------------------------------------------------------
         public const string SUNERP_REMITTANCE = "SUNERP_REMITTANCE";
         public const string SUNERP_APPROVAL = "SUNERP_APPROVAL";
-        public const string SUNERP_REMITTANCE_EXCHNAGE = "SUNERP_REMITTANCE_EXCHNAGE";
+        public const string SUNERP_REMITTANCE_EXCHANGE = "SUNERP_REMITTANCE_EXCHANGE";
+        public const string SUNERP_REMITTANCE_CANCEL = "SUNERP_REMITTANCE_CANCEL";
+        public const string SUNERP_REMITTANCE_EXCHANGE_CONFIRM = "SUNERP_REMITTANCE_EXCHANGE_CONFIRM";
 
 
     }

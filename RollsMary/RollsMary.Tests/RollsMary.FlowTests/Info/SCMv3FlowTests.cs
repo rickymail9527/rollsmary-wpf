@@ -762,6 +762,7 @@ namespace RollsMary.Data.FlowTests {
         }
 
         /* Compare Data (Dela Time (Sec) : Wait All Transaction have been written in DB) and Add Others Related Keys */
+        /*
         private static void DataCompare(string pGuid, TestFlowCaseModel pTestCaseModel, TestSetKeyModel pSetKey, bool pIsContinueDataCompare, string pTestLogConnection, string pProjectName, ref string pRtnMsg) {
             bool rtnStatus = false;
             int _rtnErrCode = 0;
@@ -790,7 +791,7 @@ namespace RollsMary.Data.FlowTests {
             }
             //return rtnStatus;
         }
-
+        */
         // 賭客按提取(離場)
         private void TelebetExit(TestFlowCaseModel pTestCase, long pAdmissionID, ref object pRtnList, ref string pRtnMsg) {
             TelebetExitRt _rt = JsonConvert.DeserializeObject<TelebetExitRt>(pTestCase.wParams);
@@ -1281,8 +1282,8 @@ namespace RollsMary.Data.FlowTests {
                             SetTelebetWalletCashout(_t, ref _chipRID_Wallet, ref _rtnList, ref _rtnMsg);
                             _setKey.wChipRID_Wallet = _chipRID_Wallet.ToString();
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {
-                            DataCompare(__sGUIDForTestBatchNo, _t, _setKey, _isContinue, __testLogConnection, __projectName, ref _rtnMsg);
+                        } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {                      
+                            Func.DataCompare(__sGUIDForTestBatchNo, _t, JsonConvert.SerializeObject(_setKey), _isContinue, __testLogConnection, __projectName, ref _rtnMsg);
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel") {
                             Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _t.RowID, _t, __testLogConnection, ref _rtnMsg);

@@ -440,6 +440,9 @@
     <Content Include="ExcelTemplate\RptOperateExternalV2Report.xlsx" />
     <Content Include="ExcelTemplate\RptAgentProfileLog.xlsx" />
     <Content Include="ExcelTemplate\RptOperateTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptRemittanceV2_Cage.xlsx" />
+    <Content Include="ExcelTemplate\RptBlackListTranLog.xlsx" />
+    <Content Include="ExcelTemplate\RptRollingCenterListTemp.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -515,8 +518,11 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
+    <Compile Include="ResponseModels\Agent\CheckAgentIsCategoryInActiveWhiteListRp.cs" />
     <Compile Include="ResponseModels\Agent\DailyAgentAccountTypeUpDownV3Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeLabelRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetBlackListListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetBlackList_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummaryProfileNotifyByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentTypeLabelEliteRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentUpLvlAccountTypeByAgentCodeInRp.cs" />
@@ -592,6 +598,7 @@
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetAgentOverdueMarkerSummaryByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetBPlayTranDtl_MarkerRp.cs" />
+    <Compile Include="ResponseModels\Marker\GetBlackListInfoByMatchKeyRp.cs" />
     <Compile Include="ResponseModels\Marker\GetTelebetWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marker\SetProcessTelebetWalletTranRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentFollowByIsCommRp.cs" />
@@ -885,10 +892,13 @@
     <Compile Include="ResponseModels\Core\GetSysTableTypeRp.cs" />
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Place\GetMDContactNotesByRefRIDRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPitTranCustList_PokerRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollManagementLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetAgentByCodeRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollSendSMSResultRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollSMSPreviewRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerCardCodeRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerCommRateByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Others\GetRemittanceTranExchangeRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerCompanyLstRp.cs" />
@@ -901,6 +911,11 @@
     <Compile Include="ResponseModels\Poker\GetPokerNewsRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerLevelRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerSettleItemSetRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerBetLimitSetByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerTranAgentLstForPlaceV2Rp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerTranAgentLstWithProvisionalbyFilterRp.cs" />
+    <Compile Include="ResponseModels\Poker\GetPokerTranLstWithProvisionalRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetPokerProvisionalAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerNewsRp.cs" />
@@ -1717,6 +1732,7 @@
     <Compile Include="ResponseModels\Store\GetAgentOverdueMarkerSummaryByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentProfileHoldChipTranListRp.cs" />
     <Compile Include="ResponseModels\Store\GetBPlayTranDtl_StoreRp.cs" />
+    <Compile Include="ResponseModels\Store\GetBlackListInfoByMatchKeyRp.cs" />
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
     <Compile Include="ResponseModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetAgentWalletTranByRowIDRp.cs" />

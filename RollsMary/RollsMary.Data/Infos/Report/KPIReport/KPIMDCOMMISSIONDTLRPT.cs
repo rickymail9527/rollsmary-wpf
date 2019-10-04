@@ -62,9 +62,12 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["G" + _rowNumStr].Value = item.wRollIOUComm;
                     //_ws.Cells["H" + _rowNumStr].Value = item.wTotalSettleMCommRate;
                     _ws.Cells["H" + _rowNumStr].Value = item.wReturnIOUCommAmt;
-                    _ws.Cells["I" + _rowNumStr].Value = item.wActiveCommRate;
+
+                    _ws.Cells["I" + _rowNumStr].Value = item.wActiveRate;
+                    _ws.Cells["J" + _rowNumStr].Value = item.wActiveCommRate;
+                    _ws.Cells["K" + _rowNumStr].Value = item.wActiveCommAmt;
                     //_ws.Cells["K" + _rowNumStr].Value = FormatAmount(item.wRollingKey);
-                    _ws.Cells["J" + _rowNumStr].Value = item.wFinalRoleCommAmt;
+                    _ws.Cells["L" + _rowNumStr].Value = item.wFinalRoleCommAmt;
 
                     if (__pType == "Y") {
                         _ws.Columns["F"].Hidden = true;

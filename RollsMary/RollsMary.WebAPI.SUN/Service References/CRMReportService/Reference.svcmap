@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="6e72080e-dc75-406a-82ea-1a781a4ec95c" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/CRM.Wcf/Services/ReportService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ReportService.xsd" MetadataType="Schema" ID="0911b62b-4a38-49d3-8510-db31b2a3938c" SourceId="1" SourceUrl="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd4" />
+    <MetadataFile FileName="ReportService1.xsd" MetadataType="Schema" ID="60fd2d07-67a1-4d0c-8b25-f37246de982f" SourceId="1" SourceUrl="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd2" />
+    <MetadataFile FileName="ReportService2.xsd" MetadataType="Schema" ID="7bd76dd8-7ea0-4909-ab4b-3aeb32c08059" SourceId="1" SourceUrl="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd0" />
+    <MetadataFile FileName="ReportService.disco" MetadataType="Disco" ID="dedda112-62af-4be3-8622-74f968913e6e" SourceId="1" SourceUrl="http://localhost/CRM.Wcf/Services/ReportService.svc?disco" />
+    <MetadataFile FileName="ReportService3.xsd" MetadataType="Schema" ID="e9905ee3-37d6-41b8-9190-3711c1be56b3" SourceId="1" SourceUrl="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd3" />
+    <MetadataFile FileName="ReportService.wsdl" MetadataType="Wsdl" ID="6d7154b0-311c-4652-a094-958224c342b2" SourceId="1" SourceUrl="http://localhost/CRM.Wcf/Services/ReportService.svc?wsdl" />
+    <MetadataFile FileName="ReportService4.xsd" MetadataType="Schema" ID="5dc8427c-ce1e-4343-ba15-2d111d6601f8" SourceId="1" SourceUrl="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd1" />
+    <MetadataFile FileName="ReportService5.xsd" MetadataType="Schema" ID="8734bdd3-ee68-4c52-93ac-c006c9896fb2" SourceId="1" SourceUrl="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd5" />
+    <MetadataFile FileName="ReportService6.xsd" MetadataType="Schema" ID="342f7cc6-d36f-4a96-a1ae-922e6dc5a685" SourceId="1" SourceUrl="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd7" />
+    <MetadataFile FileName="ReportService7.xsd" MetadataType="Schema" ID="a95a3bdd-1bdf-4028-809e-7f3e7cf16e08" SourceId="1" SourceUrl="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd6" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

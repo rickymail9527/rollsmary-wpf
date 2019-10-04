@@ -27644,6 +27644,9 @@ namespace RollsMary.Marketing.MarketingService {
         private string wGroupIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsBossCustomerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLocationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27825,6 +27828,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wGroupIDField, value) != true)) {
                     this.wGroupIDField = value;
                     this.RaisePropertyChanged("wGroupID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsBossCustomer {
+            get {
+                return this.wIsBossCustomerField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsBossCustomerField, value) != true)) {
+                    this.wIsBossCustomerField = value;
+                    this.RaisePropertyChanged("wIsBossCustomer");
                 }
             }
         }

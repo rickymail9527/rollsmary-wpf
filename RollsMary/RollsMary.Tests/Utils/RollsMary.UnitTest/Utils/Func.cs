@@ -201,7 +201,7 @@ namespace RollsMary.UnitTest {
                 // Insert to DB
                 int _sErrCode;
                 string _sErrMsg;
-               // XElement pXML = null;
+                // XElement pXML = null;
                 //string _pXMLStr = Transform.ToXML<TestResultDtlModel>(listTestResult).InnerXml;
                 string _pXMLStr = Newtonsoft.Json.JsonConvert.SerializeObject(listTestResult);
                 //pXML = _pXMLStr;
@@ -310,6 +310,49 @@ namespace RollsMary.UnitTest {
             }
             return _rtn;
         }
+
+        //public static bool GetPokerTranInfo(TestPokerAgentInfoRt pRt,  string sConnectionString, ref TestPokerAgentInfoRp pRtnJson, ref string pErrMsg) {           
+        //    bool _rtn = false;
+        //    string _rtnJson = "";
+        //    int _errCode = 0;
+        //    try {
+        //        sConnectionString = ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString; // config from xxx.Data.Tests
+
+        //        string _pStr = JsonConvert.SerializeObject(pRt);
+        //        SqlConnection _sqlConn = new SqlConnection(sConnectionString);
+        //        SqlCommand _sqlCmd = new SqlCommand("RollsmarySpq.Poker_GetAgentInfo", _sqlConn);
+        //        _sqlCmd.CommandType = CommandType.StoredProcedure;
+        //        _sqlCmd.Parameters.Clear();
+        //        _sqlCmd.Parameters.Add("@pJson", SqlDbType.NVarChar, -1).Value = _pStr;
+        //        _sqlCmd.Parameters.Add("@pRtnJson", SqlDbType.NVarChar, -1);
+        //        _sqlCmd.Parameters.Add("@pErrCode", SqlDbType.Int);
+        //        _sqlCmd.Parameters.Add("@pErrMsg", SqlDbType.NVarChar, 200);
+        //        _sqlCmd.Parameters["@pRtnJson"].Direction = ParameterDirection.Output;
+        //        _sqlCmd.Parameters["@pErrCode"].Direction = ParameterDirection.Output;
+        //        _sqlCmd.Parameters["@pErrMsg"].Direction = ParameterDirection.Output;
+
+        //        _sqlConn.Open();
+        //        _sqlCmd.ExecuteNonQuery();
+        //        _sqlConn.Close();
+
+        //        _rtnJson = _sqlCmd.Parameters["@pRtnJson"].Value.ToString();
+        //        _errCode = (int)_sqlCmd.Parameters["@pErrCode"].Value;
+        //        pErrMsg = _sqlCmd.Parameters["@pErrMsg"].Value.ToString();
+
+        //        if (_errCode == 0) { 
+        //            _rtn = true;
+        //            pErrMsg = "OK";
+        //            pRtnJson = JsonConvert.DeserializeObject<TestPokerAgentInfoRp>(_rtnJson);                  
+        //        } else {
+        //            pErrMsg = _errCode.ToString() + ":"  + pErrMsg ;
+        //        }
+
+        //    } catch (Exception) {
+        //        _rtn = false;
+        //        throw;
+        //    }
+        //    return _rtn;
+        //}
 
         /*
         public static bool SaveTestFlowTran(string pBatchID, long pFlowRID, TestFlowTranModel pTestFlowTran, string sConnectionString, ref int pErrCode, ref string pErrMsg) {
@@ -756,8 +799,8 @@ namespace RollsMary.UnitTest {
                         // check result set match with current db structure (Compare sp return column with C# result class)
                         // eg. sp have 5 column and result class have 3 column or sp have 3 column and result class have 5 column
                         if (pTestCase.wInputJson == "") {
-                            _testResult = "Skip";
-                            _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Skip Structure Checking";
+                            _testResult = "Fail";
+                            _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Input Json is Missing";
                         } else {
                             _testSPInfo = JsonConvert.DeserializeObject<TestStoreProcInfo>(pTestCase.wInputJson);
 
@@ -765,18 +808,35 @@ namespace RollsMary.UnitTest {
                                 _testResult = "Skip";
                                 _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Skip Structure Checking";
                             } else {
-                                List<string> _misMatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(pResultModel),
-                                           RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName), new List<string>());
 
-                                if (_misMatchColList.Count() > 0) {
+                                Dictionary<string, Type> typeDict = Func.GetModelTypeStringList(pResultModel);
+                                List<TestStoreProcObjectInfo> _spObjectInfo = RollsMary.UnitTest.Data.Repository.GetStoredProcedureObjectInfo(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName);
+                                if (_spObjectInfo[0].wOjectId == null) {
                                     _testResult = "Fail";
-                                    _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Stored procedure missing: " + String.Join(", ", _misMatchColList.ToArray());
+                                    _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Stored procedure not found: " + _testSPInfo.wProjectName + "." + _testSPInfo.wSchema + "." + _testSPInfo.wStoredProceName;
+                                } else {
+                                    List<ResultSetModel> resultSetDataTable = RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName);
+
+                                    if (resultSetDataTable.Count == 1 && resultSetDataTable[0].wColumnName == null && resultSetDataTable[0].wTypeStr == null) {
+                                        _testResult = "Fail";
+                                        _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Can't get SP's result column/ SP without result column: " + _testSPInfo.wProjectName + "." + _testSPInfo.wSchema + "." + _testSPInfo.wStoredProceName;
+                                    } else {
+
+                                        List<string> _misMatchColList = Func.CompareTypeToStoredProcedureResultSet(typeDict, resultSetDataTable, new List<string>());
+
+                                        if (_misMatchColList.Count() > 0) {
+                                            _testResult = "Fail";
+                                            _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Stored procedure missing: " + String.Join(", ", _misMatchColList.ToArray());
+                                        }
+                                    }
                                 }
                             }
                         }
                         // test case success
-                        if (_testResult != "Fail") {
-                            _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Structure Test case is passed";
+                        if (_testResult == "" || _testResult == "Skip") {
+                            if (_testResult != "Skip") {
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Structure Test case is passed";
+                            }
                             _testResult = "Pass";
                         }
 
@@ -1088,6 +1148,35 @@ namespace RollsMary.UnitTest {
                 _rtn = ActionType.DELETE;
             }
             return _rtn;
+        }
+
+        public static void DataCompare(string pGuid, TestFlowCaseModel pTestCaseModel, string pApplyKey, bool pIsContinueDataCompare, string pTestLogConnection, string pProjectName, ref string pRtnMsg) {
+            bool rtnStatus = false;
+            int _rtnErrCode = 0;
+            string _rtnErrMsg = "";
+            //string _applyKey = JsonConvert.SerializeObject(pSetKey);
+
+            rtnStatus = SetKeyFlowTran(pGuid, pTestCaseModel.RowID, pTestCaseModel, pApplyKey, pProjectName, pTestLogConnection, ref _rtnErrCode, ref _rtnErrMsg);
+            if (rtnStatus && pIsContinueDataCompare) {
+                TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(pTestCaseModel.wParams);
+                string _rtn = "";
+                rtnStatus = SetKeyAndCompareTran(pGuid, pTestCaseModel, "", _rt.pDelayTime, pTestLogConnection, ref _rtn, ref _rtnErrCode, ref _rtnErrMsg);
+                if (rtnStatus) {
+                    pTestCaseModel.wRtnErrCode = 0;
+                    pTestCaseModel.wRtnMsg = "OK";
+                } else {
+                    pTestCaseModel.wRtnErrCode = _rtnErrCode;
+                    pTestCaseModel.wRtnMsg = _rtnErrMsg;
+                }
+                pRtnMsg = pTestCaseModel.wRtnMsg;
+
+            } else if (!pIsContinueDataCompare) {
+                rtnStatus = false;
+                pTestCaseModel.wRtnErrCode = 990;
+                pTestCaseModel.wRtnMsg = "Not to be Continue";
+                pRtnMsg = pTestCaseModel.wRtnMsg;
+            }
+            //return rtnStatus;
         }
     }
 }

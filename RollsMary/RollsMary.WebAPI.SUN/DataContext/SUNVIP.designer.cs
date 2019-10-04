@@ -372,6 +372,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((ISingleResult<SUNVIP_ActionReqBookingResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentRollingRoomCntSMS")]
+		public ISingleResult<SUNCRM_GetAgentRollingRoomCntSMSResult> SUNCRM_GetAgentRollingRoomCntSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLFilter, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLFilter, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<SUNCRM_GetAgentRollingRoomCntSMSResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomRequestChatImage")]
+		public ISingleResult<GetDeptRoomRequestChatImageResult> GetDeptRoomRequestChatImage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4000)")] string pFileStreamID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFileStreamID);
+			return ((ISingleResult<GetDeptRoomRequestChatImageResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNVIP_GetTipsOptionLstResult
@@ -7653,6 +7669,94 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentRollingRoomCntSMSResult
+	{
+		
+		private string _wValue;
+		
+		public SUNCRM_GetAgentRollingRoomCntSMSResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="NVarChar(MAX)")]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDeptRoomRequestChatImageResult
+	{
+		
+		private string _wID;
+		
+		private string _wType;
+		
+		private System.Data.Linq.Binary _wFileData;
+		
+		public GetDeptRoomRequestChatImageResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wID", DbType="VarChar(32) NOT NULL", CanBeNull=false)]
+		public string wID
+		{
+			get
+			{
+				return this._wID;
+			}
+			set
+			{
+				if ((this._wID != value))
+				{
+					this._wID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		public System.Data.Linq.Binary wFileData
+		{
+			get
+			{
+				return this._wFileData;
+			}
+			set
+			{
+				if ((this._wFileData != value))
+				{
+					this._wFileData = value;
 				}
 			}
 		}

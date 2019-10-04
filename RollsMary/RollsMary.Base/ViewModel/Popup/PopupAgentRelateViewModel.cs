@@ -22,6 +22,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private IBaseRepository __repository;
+        private static readonly string[] RELATED_RELATION_KEYS = new string[] { "AGENT", "NORELATION" };
 
         public PopupAgentRelateViewModel(IBaseRepository pRepository) { __repository = pRepository; }
 
@@ -39,9 +40,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Load_Data((GetAgentRelationRt)ParamIn.bRt);
 
                 if (((GetAgentRelationRt)ParamIn.bRt).pOtherAgent == 'N') {
-                    RelateSource = Func.Get_ValueSource("AGENT_RELATE", false).Where(q => q.Key == "AGENT").ToList();
+                    RelateSource = Func.Get_ValueSource("AGENT_RELATE", false).Where(q => RELATED_RELATION_KEYS.Contains(q.Key)).ToList();
                 } else {
-                    RelateSource = Func.Get_ValueSource("AGENT_RELATE", false).Where(q => q.Key != "AGENT").ToList();
+                    RelateSource = Func.Get_ValueSource("AGENT_RELATE", false).Where(q => !RELATED_RELATION_KEYS.Contains(q.Key)).ToList();
                 }
             }
             base.Preload();
@@ -53,7 +54,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         public UcAgentViewModel UcAgentVM {
             get {
                 if (__UcAgentVM == null) {
-                    __UcAgentVM = new UcAgentViewModel() { isVisCName = System.Windows.Visibility.Collapsed };
+                    __UcAgentVM = new UcAgentViewModel() { isVisCName = System.Windows.Visibility.Collapsed, IncludeTerminate = "I" };
                     __UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
                 return __UcAgentVM;

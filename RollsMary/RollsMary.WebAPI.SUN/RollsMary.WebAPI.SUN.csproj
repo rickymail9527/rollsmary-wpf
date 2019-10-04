@@ -211,6 +211,64 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="Service References\CRMReportService\ReportService.wsdl" />
+    <None Include="Service References\CRMReportService\ReportService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetCompanyLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetCRMReportLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetEventLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetExcelReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetExpenseType_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetFilterParamLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetHotel_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetRoute_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetServiceCounter_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetTravelAgencyList_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -221,6 +279,13 @@
   <ItemGroup>
     <Content Include="Global.asax" />
     <Content Include="Project_Readme.html" />
+    <None Include="Service References\CRMReportService\ReportService.disco" />
+    <None Include="Service References\CRMReportService\configuration91.svcinfo" />
+    <None Include="Service References\CRMReportService\configuration.svcinfo" />
+    <None Include="Service References\CRMReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -525,6 +590,13 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+    <Compile Include="Service References\CRMReportService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\CRMReport\CRMReportRepository.cs" />
+    <Compile Include="Service\CRMReport\ICRMReportRepository.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
     <Compile Include="Validator\AgentMD\GetEAgentMDInfoRtValidator.cs" />
     <Compile Include="Validator\AgentMD\GetEAgentMDRelatedInfoRtValidator.cs" />
@@ -586,9 +658,7 @@
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Service\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <None Include="DataContext\SUNVIP.dbml.layout">
       <DependentUpon>SUNVIP.dbml</DependentUpon>
@@ -598,6 +668,9 @@
     <None Include="DataContext\SUNMDKPI.dbml.layout">
       <DependentUpon>SUNMDKPI.dbml</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CRMReportService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

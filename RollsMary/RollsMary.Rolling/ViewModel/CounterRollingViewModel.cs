@@ -2463,12 +2463,12 @@ namespace RollsMary.Rolling.ViewModel {
                 }
 
                 //2019-04-10  道具碼flow, showtype都設置為BE
-                if (ParamIn.bFlowCd == "PropsChip") {
+                if (ParamIn?.bFlowCd == "PropsChip") {
                     _saveShowType = "BE";
                     wPassShowTypeCheck = 'Y';
                 }
 
-                if (ParamIn.bFlowCd == "SCMv3_PropsChip") {
+                if (ParamIn?.bFlowCd == "SCMv3_PropsChip") {
                     _saveShowType = "BE";
                     wPassShowTypeCheck = 'Y';
                 }
@@ -2769,7 +2769,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 CallSCMTelebetPropsChipFundIn(
                                      (((Model.RollingModel)ParamIn).wPropsChipRowID ?? 0)
                                     , __Guid
-                                    ,  base.UpdateUserRid ?? 0
+                                    , base.UpdateUserRid ?? 0
                                     );
                             }
 
@@ -3348,7 +3348,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 _pRt_SCMv3_PropsChip.pCurrCode = _RollTranDtl.wCurrCode;
                                 _pRt_SCMv3_PropsChip.pChipCode = _RollTranDtl.wChipCode;
                                 _pRt_SCMv3_PropsChip.pIsEnableSCMv3 = Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "");
-                            
+
                                 CallSCMPropsChipFundIn(_pRt_SCMv3_PropsChip);
                             }
 
@@ -3575,8 +3575,8 @@ namespace RollsMary.Rolling.ViewModel {
                 };
                 GetRollTranDtlByTranNo_PrintRp _u = __repository.GetRollTranDtlByTranNo_Print(_rt);
 
-                if (_u.wRecordCount > 0 &&  _u.msg == "OK") {
-                                  
+                if (_u.wRecordCount > 0 && _u.msg == "OK") {
+
                     GetRollTranDtlByTranNo_PrintResult _printdtl = _u.wLst.FirstOrDefault();
                     string _printAmt = "";
                     if (_printdtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(_printdtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
@@ -3596,6 +3596,9 @@ namespace RollsMary.Rolling.ViewModel {
             }
             //richTextData += Lang.wDailyBal + ": " + Func.GetValueByBase(RollTranDtl.wCageDailyBal).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
             richTextData += Lang.wGame10K + ": " + Func.GetValueByBase(RollTranDtl.wRollTranRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+            string promoterRefNo = PromoterRefNoOptLst.Options.Where(opt => opt.Key.Equals(LoginInfo.wCompNo.ToString())).Select(opt => opt.Title).FirstOrDefault();
+            if (!string.IsNullOrWhiteSpace(promoterRefNo))
+                richTextData += promoterRefNo + "\r\n";
             FlowDocument myFlowDoc = new FlowDocument();
 
             rtbPrintContenttxt = richTextData;
@@ -3616,8 +3619,8 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void SetSlipMulti() {
-            if (RollingTranDtlData != null ) {
-                            
+            if (RollingTranDtlData != null) {
+
                 DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
                 List<GetRollTranDtlByTranNoResult> RollDtlLst = RollingTranDtlData.ToList();
                 string richTextData = "";
@@ -3637,6 +3640,9 @@ namespace RollsMary.Rolling.ViewModel {
                         richTextData += Lang.wRemark + ": " + rollDtlData.wRemark + "\r\n";
                     }
                 }
+                string promoterRefNo = PromoterRefNoOptLst.Options.Where(opt => opt.Key.Equals(LoginInfo.wCompNo.ToString())).Select(opt => opt.Title).FirstOrDefault();
+                if (!string.IsNullOrWhiteSpace(promoterRefNo))
+                    richTextData += promoterRefNo + "\r\n";
                 rtbPrintContenttxt = richTextData;
 
 
@@ -3653,7 +3659,7 @@ namespace RollsMary.Rolling.ViewModel {
                 //} else {
                 BasePrintSlip(rtbPrintContenttxt, LoginInfo.wPrinterRolling);
                 //}
-             }
+            }
         }
 
 

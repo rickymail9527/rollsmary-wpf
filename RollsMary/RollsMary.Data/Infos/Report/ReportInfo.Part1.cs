@@ -349,13 +349,13 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetSpecialIOUPenalty_DtlResult> GetSpecialIOUPenalty_Dtl(int pCompMainNo, int pCompNo, string pAgentCodeIn, string pRefNo, DateTime? pGenerateDate,
+        public List<GetSpecialIOUPenalty_DtlResult> GetSpecialIOUPenalty_Dtl(int pCompMainNo, int pCompNo, string pMainCageCodeIn, string pCageCodeIn, string pAgentCodeIn, string pRefNo, DateTime? pGenerateDate,
                             string pYearMth, DateTime? pStartDate, DateTime? pCutOffDate, string pLineGrp, string pShowDisable, string pShowRemainPenalty, string pShowLineGrp,
                             string pPreview, long? pUpdBy, string pPenaltyType) {
             try {
                 List<GetSpecialIOUPenalty_DtlResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _return = _spDbCtx.GetSpecialIOUPenalty_Dtl(pCompMainNo, pCompNo, pAgentCodeIn, pRefNo, pGenerateDate, pYearMth,
+                    _return = _spDbCtx.GetSpecialIOUPenalty_Dtl(pCompMainNo, pCompNo, pMainCageCodeIn, pCageCodeIn, pAgentCodeIn, pRefNo, pGenerateDate, pYearMth,
                                                         pStartDate, pCutOffDate, pLineGrp, pShowDisable, pShowRemainPenalty, pShowLineGrp, pPreview, pUpdBy, pPenaltyType).ToList();
                 }
                 return _return;
@@ -1174,7 +1174,17 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-
+        public List<GetRptChipTranDtl_WithoutLineGrpResult> GetRptChipTranDtl_NoGrp(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pLangCode = "zh-TW") {
+            try {
+                List<GetRptChipTranDtl_WithoutLineGrpResult> _rslt = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                    _rslt = _spDbCtx.GetRptChipTranDtl_WithoutLineGrp(pCompNo, pAgentCodeIn, pFromDate, pToDate, pIBType, pLineGrp, pRefNo, pIsInternal, pLocation, pCustomerRid, pLangCode, pIsSysTran, pIncludeInactiveAccount).ToList();
+                }
+                return _rslt;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
         public List<GetRptChipTranDtlResult> GetRptChipTranDtl(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pLangCode = "zh-TW") {
             try {
                 List<GetRptChipTranDtlResult> _rslt = null;

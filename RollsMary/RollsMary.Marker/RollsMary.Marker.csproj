@@ -265,10 +265,7 @@
     </None>
     <None Include="Service References\MarkerService\MarkerService10.xsd">
       <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarkerService\MarkerService103.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    </None>   
     <None Include="Service References\MarkerService\MarkerService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -362,6 +359,9 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetAgentSummary_UpLvInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetBlackListInfoByMatchKeyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetBPlayTranDtl_MarkerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -390,6 +390,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCreditTran_ByKeyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCustBlackInfoByIDNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCustWinLossTranOnBoardRp.datasource">

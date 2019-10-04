@@ -4086,6 +4086,9 @@ namespace RollsMary.Others.OthersService {
         private char pIsCancelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsReservedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pTryRunField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4149,6 +4152,19 @@ namespace RollsMary.Others.OthersService {
                 if ((this.pIsCancelField.Equals(value) != true)) {
                     this.pIsCancelField = value;
                     this.RaisePropertyChanged("pIsCancel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsReserved {
+            get {
+                return this.pIsReservedField;
+            }
+            set {
+                if ((this.pIsReservedField.Equals(value) != true)) {
+                    this.pIsReservedField = value;
+                    this.RaisePropertyChanged("pIsReserved");
                 }
             }
         }

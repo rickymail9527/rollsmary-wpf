@@ -16,6 +16,7 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
             __lst.Add(new Option() { Key = "PENDING", Title = Lang.txtPokerAgentStage_CONFIRM });
             __lst.Add(new Option() { Key = "ACTIVE", Title = Lang.txtPokerAgentStage_ACTIVE });
             __lst.Add(new Option() { Key = "TERM", Title = Lang.txtPokerAgentStage_CLOSED });
+            __lst.Add(new Option() { Key = "DEMAND", Title = Lang.txtPokerStage_DEMAND });
             __lst.Add(new Option() { Key = "REJECT", Title = Lang.txtPokerAgentStage_REJECT });
 
             __lst_all.Add(new Option() { Key = "", Title = Lang.All });
@@ -23,6 +24,7 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
             __lst_all.Add(new Option() { Key = "PENDING", Title = Lang.txtPokerAgentStage_CONFIRM });
             __lst_all.Add(new Option() { Key = "ACTIVE", Title = Lang.txtPokerAgentStage_ACTIVE });
             __lst_all.Add(new Option() { Key = "TERM", Title = Lang.txtPokerAgentStage_CLOSED });
+            __lst_all.Add(new Option() { Key = "DEMAND", Title = Lang.txtPokerStage_DEMAND });
             __lst_all.Add(new Option() { Key = "REJECT", Title = Lang.txtPokerAgentStage_REJECT });
 
 
@@ -39,6 +41,7 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
             __lst_PokerTranAgentRollStatus.Add(new Option() { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
             __lst_PokerTranAgentRollStatus.Add(new Option() { Key = "T", Title = Lang.txtPokerAgentStage_CLOSED });
             __lst_PokerTranAgentRollStatus.Add(new Option() { Key = "S", Title = Lang.txtPokerAgentStage_CLOSED });
+            __lst_PokerTranAgentRollStatus.Add(new Option() { Key = "N", Title = Lang.txtPokerAgentStage_Pending });
         }
 
         public static List<Option> Options { get { return __lst; } }

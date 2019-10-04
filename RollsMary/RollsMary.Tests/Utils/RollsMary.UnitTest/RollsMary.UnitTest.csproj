@@ -70,12 +70,14 @@
     <Compile Include="Models\TestFlowResultModel.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
+    <Compile Include="Models\TestSetPokerKeyModel.cs" />
     <Compile Include="Models\TestSetKeyModel.cs" />
     <Compile Include="Models\TestReturnModel.cs" />
     <Compile Include="Models\TestResultModel.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Models\TestStoreProcInfo.cs" />
+    <Compile Include="Models\TestStoreProcObjectInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Global\TestInfo.cs" />
     <Compile Include="Utils\Func.cs" />

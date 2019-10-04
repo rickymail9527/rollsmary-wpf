@@ -56,6 +56,33 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "chip_amt")]
         public decimal? ChipAmt { get; set; }
 
+        [JsonProperty(PropertyName = "play_type")]
+        public string PlayType { get; set; }
+
+        [JsonProperty(PropertyName = "cust_type")]
+        public string CustType { get; set; }
+
+        [JsonProperty(PropertyName = "cust_rid")]
+        public long CustRid { get; set; }
+
+        [JsonProperty(PropertyName = "cust_cname")]
+        public string CustCName { get; set; }
+
+        [JsonProperty(PropertyName = "cust_nick_name")]
+        public string CustNickName { get; set; }
+
+        [JsonProperty(PropertyName = "cust_id_type")]
+        public string CustIDType { get; set; }
+
+        [JsonProperty(PropertyName = "cust_id_no")]
+        public string CustIDNo { get; set; }
+
+        [JsonProperty(PropertyName = "cust_remark")]
+        public string CustRemark { get; set; }
+
+        [JsonProperty(PropertyName = "sms_stage")]
+        public string SMSStage { get; set; }
+
         [JsonProperty(PropertyName = "chip_amt_list")]
         public List<AmtItemV2> ChipAmtLst { get; set; }
 
@@ -93,6 +120,18 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public decimal? ReqNoCommAmt { get; set; }
         public long? UpdBy { get; set; }
         public DateTime? UpdDT { get; set; }
+        public string PlayType { get; set; }
+        public string CustType { get; set; }
+        public long CustRid { get; set; }
+        public string CustCName { get; set; }
+        public string CustNickName { get; set; }
+        public string CustIDType { get; set; }
+        public string CustIDNo { get; set; }
+        public string CustRemark { get; set; }
+        public string SMSStage { get; set; }
+
+
+
     }
 
     public class AmtItemV2 {

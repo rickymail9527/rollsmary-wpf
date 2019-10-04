@@ -64,6 +64,8 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
                 SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
                 SimpleIoc.Default.Register<SysSupportToolsViewModel>();
+                SimpleIoc.Default.Register<InActiveAgentWhiteListDtlViewModel>();
+                SimpleIoc.Default.Register<InActiveAgentWhiteListLstViewModel>();
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -119,6 +121,8 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
                 SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
                 SimpleIoc.Default.Register<SysSupportToolsViewModel>();
+                SimpleIoc.Default.Register<InActiveAgentWhiteListDtlViewModel>();
+                SimpleIoc.Default.Register<InActiveAgentWhiteListLstViewModel>();
 
             }
 
@@ -188,6 +192,7 @@ namespace RollsMary.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
 
         public static InterestRateDtlViewModel InterestRateDtl(string pKey) {
             string _key = Func.Get_RealKey<InterestRateDtlViewModel>(pKey);
@@ -475,6 +480,20 @@ namespace RollsMary.Master.ViewModel {
 
         }
 
+        public static InActiveAgentWhiteListLstViewModel InActiveAgentWhiteListLst(string pKey) {
+            string _key = Func.Get_RealKey<InActiveAgentWhiteListLstViewModel>(pKey);
+            InActiveAgentWhiteListLstViewModel _vm = ServiceLocator.Current.GetInstance<InActiveAgentWhiteListLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static InActiveAgentWhiteListDtlViewModel InActiveAgentWhiteListDtl(string pKey) {
+            string _key = Func.Get_RealKey<InActiveAgentWhiteListDtlViewModel>(pKey);
+            InActiveAgentWhiteListDtlViewModel _vm = ServiceLocator.Current.GetInstance<InActiveAgentWhiteListDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
@@ -524,6 +543,9 @@ namespace RollsMary.Master.ViewModel {
 
             SimpleIoc.Default.Unregister<SMSRecoveryLstViewModel>();
             SimpleIoc.Default.Unregister<SysSupportToolsViewModel>();
+
+            SimpleIoc.Default.Unregister<InActiveAgentWhiteListDtlViewModel>();
+            SimpleIoc.Default.Unregister<InActiveAgentWhiteListLstViewModel>();
 
         }
     }
