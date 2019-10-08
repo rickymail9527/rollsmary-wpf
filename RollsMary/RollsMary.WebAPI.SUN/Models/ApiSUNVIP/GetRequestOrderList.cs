@@ -383,5 +383,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         [XmlAttribute]
         [JsonProperty("dept")]
         public string wDept { get; set; }
+
+        [XmlAttribute]
+        [JsonProperty("dept_CRM")]
+        public string wDept_CRM { get; set; }
     }
 }
