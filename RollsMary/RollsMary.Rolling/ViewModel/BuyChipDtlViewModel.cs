@@ -200,6 +200,7 @@ namespace RollsMary.Rolling.ViewModel {
             IsBusy = true;
             IsShowTypeBPlay = false;
             try {
+                //2019-10-08 OP#33237, 櫃數表 買碼Popup  Add 週期&日期
                 UcDateVM.wYearMth = LoginInfo.wYearMth;
                 wDate = LoginInfo.wInputDate;
                 CounterBalDtlRt = new GetCounterBalDtlRt();

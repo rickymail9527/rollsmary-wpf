@@ -33,7 +33,7 @@
                     <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"/>
                     <TextBox Text="{Binding wRemark,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" x:Name="tbRemark" MinWidth="120"  MaxWidth="500"/>
                 </StackPanel>
-
+                <!--2019-10-08 OP#33237, 櫃數表 買碼Popup  Add 週期&日期-->
                 <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
                     <uc:UcDateView DataContext="{Binding DataContext.UcDateVM,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
        
@@ -50,7 +50,7 @@
                         </DatePicker.SelectedDate>
                     </DatePicker>
                 </StackPanel>
-          
+                <!--2019-10-08 OP#33237, 櫃數表 買碼Popup  Add 週期&日期 END-->
             </StackPanel>
             <AdornerDecorator Visibility="Collapsed">
                 <b:ListViewEx x:Name="lvBuyChip"  ItemsSource="{Binding CounterBalDtlResultList}" 
