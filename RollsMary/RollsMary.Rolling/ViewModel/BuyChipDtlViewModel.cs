@@ -259,7 +259,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wAmount = wAmount * Utils.AmtBase(),
                 wRemark = (wRemark != null) ? wRemark.Trim() : string.Empty,
                 wItemCode = CounterBalDtlRt.wItemCode,
-
+                wYearMth = UcDateVM.wYearMth,
+                wDate = wDate,
                 wChipCode = CounterBalDtlRt.wChipCode,
                 wUpdBy = base.UpdateUserRid ?? 0,
                 wUpdDt = DateTime.UtcNow.AddHours(8),
