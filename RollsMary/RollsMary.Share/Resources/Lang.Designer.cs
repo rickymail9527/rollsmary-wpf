@@ -49086,6 +49086,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 賭枱類型.
+        /// </summary>
+        public static string txtPokerTableType {
+            get {
+                return ResourceManager.GetString("txtPokerTableType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 奧馬哈.
+        /// </summary>
+        public static string txtPokerTableType_PLO {
+            get {
+                return ResourceManager.GetString("txtPokerTableType_PLO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 德州.
+        /// </summary>
+        public static string txtPokerTableType_Texas {
+            get {
+                return ResourceManager.GetString("txtPokerTableType_Texas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 帳房資訊.
         /// </summary>
         public static string txtPokerTranAgentRollInfo {

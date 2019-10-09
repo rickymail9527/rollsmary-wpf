@@ -10132,6 +10132,9 @@ namespace RollsMary.Poker.PokerService {
         private string GameTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string LocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int MaxPlayerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10175,6 +10178,9 @@ namespace RollsMary.Poker.PokerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long TableRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TableTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long UpdByField;
@@ -10360,6 +10366,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((object.ReferenceEquals(this.GameTypeField, value) != true)) {
                     this.GameTypeField = value;
                     this.RaisePropertyChanged("GameType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Location {
+            get {
+                return this.LocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.LocationField, value) != true)) {
+                    this.LocationField = value;
+                    this.RaisePropertyChanged("Location");
                 }
             }
         }
@@ -10555,6 +10574,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.TableRIDField.Equals(value) != true)) {
                     this.TableRIDField = value;
                     this.RaisePropertyChanged("TableRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TableType {
+            get {
+                return this.TableTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TableTypeField, value) != true)) {
+                    this.TableTypeField = value;
+                    this.RaisePropertyChanged("TableType");
                 }
             }
         }
