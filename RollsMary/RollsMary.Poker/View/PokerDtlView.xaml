@@ -216,7 +216,7 @@
                                     <ComboBox
                                         DisplayMemberPath="Title"
                                         IsEnabled="false"
-                                        ItemsSource="{x:Static opt:PokerTableTypeOptLst}"
+                                        ItemsSource="{x:Static opt:PokerTableTypeOptLst.Options}"
                                         SelectedValue="{Binding Path=PokerTranData.TableType, Mode=TwoWay}"
                                         SelectedValuePath="Key" />
 
