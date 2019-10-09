@@ -126,6 +126,16 @@
                 Command="{Binding AddEditAgentSMSMessageSetCommand}"
                 Content="{x:Static lang:Lang.txtSMSTypeSet}"
                 Visibility="{Binding VisAddEditAgentSMSMessageSet}" />
+
+            <!--  SMSMessage With Tel Set  -->
+            <Button
+                x:Name="btnAgentSMSMessageWithTelSet"
+                Height="32"
+                MinWidth="80"
+                Margin="5,0,0,0"
+                Command="{Binding AddEditAgentSMSMessageWithTelSetCommand}"
+                Content="{x:Static lang:Lang.txtAGENTSMSMESSAGEWITHTEL_Core}"
+                Visibility="{Binding VisAddEditAgentSMSMessageWithTelSet}" />
         </StackPanel>
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <AdornerDecorator>
@@ -2643,19 +2653,19 @@
                                         MinWidth="100"
                                         VerticalAlignment="Center"
                                         Style="{StaticResource LabelStyle}"
-                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}"
-                                        Text="{x:Static lang:Lang.wSunAppTransferLimit}" />
+                                        Text="{x:Static lang:Lang.wSunAppTransferLimit}"
+                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     <TextBox
                                         Margin="10,0,0,0"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
-                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}"
-                                        Text="{Binding Path=AgentExtResult.wSunAppTransferLimit, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        Text="{Binding Path=AgentExtResult.wSunAppTransferLimit, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Margin="3,0,0,0"
                                         VerticalAlignment="Center"
-                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}"
-                                        Text="{x:Static lang:Lang.global_txtTenk}" />
+                                        Text="{x:Static lang:Lang.global_txtTenk}"
+                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                             </StackPanel>
                             <!--  特別設定  -->

@@ -181,9 +181,11 @@
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
+    <Compile Include="Global\OptionLst\MDYearLst.cs" />
     <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
     <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
+    <Compile Include="Global\OptionLst\IswMITypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\LogConditionOptLst.cs" />
     <Compile Include="Global\OptionLst\LogTransferTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\LogBlackListTypeOptLst.cs" />
@@ -1023,6 +1025,8 @@
     <Compile Include="Models\NationModel.cs" />
     <Compile Include="Models\RollingCardCodeModel.cs" />
     <Compile Include="Models\RollingCentreCheckOutModel.cs" />
+    <Compile Include="Models\RollingCentreCheckOut_TransferV2Model.cs" />
+    <Compile Include="Models\RollingCentreExchangeV2Model.cs" />
     <Compile Include="Models\RollingCentrePokerModel.cs" />
     <Compile Include="Models\RollingCentreRtnCurr_TransferModel.cs" />
     <Compile Include="Models\RollingCentreCheckOut_TransferModel.cs" />

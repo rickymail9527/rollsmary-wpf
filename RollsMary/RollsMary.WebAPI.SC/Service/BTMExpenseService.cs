@@ -1,8 +1,6 @@
-﻿using Newtonsoft.Json;
-using RollsMary.Share;
+﻿using RollsMary.Share;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SC.Models.RequestModel;
-using System.Collections.Generic;
 using System.Linq;
 
 namespace RollsMary.WebAPI.SC.Service {
@@ -42,22 +40,24 @@ namespace RollsMary.WebAPI.SC.Service {
                     pRt.code = 20000011;
                     pRt.message = "RequestID Not Found";
                 }
-                Dictionary<string, string> dict = new Dictionary<string, string>();
-                dict.Add("requestId", pRt.requestId.ToString());
-                dict.Add("deviceId", pRt.deviceId ?? string.Empty);
-                dict.Add("code", pRt.code.ToString());
-                dict.Add("message", pRt.message);
-                dict.Add("agent_codein", pRt.agent_codein);
-                dict.Add("btm_card_no", pRt.btm_card_no);
-                dict.Add("currency", pRt.currency);
-                dict.Add("amount", pRt.amount.ToString());
-                dict.Add("tx_type", pRt.tx_type.ToString());
-                dict.Add("pos_position", pRt.pos_position);
-                dict.Add("exp_remarks", pRt.exp_remarks);
-                string res = Utils.PostDataToRESTSimple(sNotifyUrl, JsonConvert.SerializeObject(pRt), "JSON2");
-                string postData = Utils.CreateFormattedPostRequest(dict, false);
-
-                _webApiInfo.SetPostrUrlLog("NotifyUrl", sNotifyUrl, postData, res, pRt.requestId);
+                sNotifyUrl = sNotifyUrl.Replace("{requestId}", pRt.requestId.ToString());
+                sNotifyUrl = sNotifyUrl.Replace("{code}", pRt.code.ToString());
+                //Dictionary<string, string> dict = new Dictionary<string, string>();
+                //dict.Add("requestId", pRt.requestId.ToString());
+                //dict.Add("deviceId", pRt.deviceId ?? string.Empty);
+                //dict.Add("code", pRt.code.ToString());
+                //dict.Add("message", pRt.message);
+                //dict.Add("agent_codein", pRt.agent_codein);
+                //dict.Add("btm_card_no", pRt.btm_card_no);
+                //dict.Add("currency", pRt.currency);
+                //dict.Add("amount", pRt.amount.ToString());
+                //dict.Add("tx_type", pRt.tx_type.ToString());
+                //dict.Add("pos_position", pRt.pos_position);
+                //dict.Add("exp_remarks", pRt.exp_remarks);
+                //string res = Utils.PostDataToRESTSimple(sNotifyUrl, JsonConvert.SerializeObject(pRt), "JSON2");
+                string res = Utils.GetDataFromRESTSimple(sNotifyUrl);
+                //string postData = Utils.CreateFormattedPostRequest(dict, false);
+                _webApiInfo.SetPostrUrlLog("NotifyUrl", sNotifyUrl, string.Empty, res, pRt.requestId);
             }
         }
     }

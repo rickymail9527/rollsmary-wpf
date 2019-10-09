@@ -130,6 +130,8 @@
     <Compile Include="ViewModel\CustChipTranTBShiftViewModel.cs" />
     <Compile Include="ViewModel\ForeignItemViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRollingCenterPokerViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupRollingCentreFundProcessingDtlViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupRollingCentreFundProcessingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRollingCentreTripsViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRollingCentreExchangeCurrViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRollingCentreExchangeDtlViewModel.cs" />
@@ -186,6 +188,12 @@
     </Compile>
     <Compile Include="View\Popup\PopupRollingCenterPokerView.xaml.cs">
       <DependentUpon>PopupRollingCenterPokerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupRollingCentreFundProcessingDtlView.xaml.cs">
+      <DependentUpon>PopupRollingCentreFundProcessingDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupRollingCentreFundProcessingView.xaml.cs">
+      <DependentUpon>PopupRollingCentreFundProcessingView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupRollingCentreTipsView.xaml.cs">
       <DependentUpon>PopupRollingCentreTipsView.xaml</DependentUpon>
@@ -304,6 +312,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupRollingCenterPokerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupRollingCentreFundProcessingDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupRollingCentreFundProcessingView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -733,6 +749,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetProcessCustExternalRollRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetProcessRollingCentreFundProcessingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRp.datasource">

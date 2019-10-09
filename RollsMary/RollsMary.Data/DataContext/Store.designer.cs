@@ -29552,6 +29552,8 @@ namespace RollsMary.Data.DataContext.StoreContext
 		
 		private string _wCurrCName;
 		
+		private string _wCanWithdraw;
+		
 		public GetChipTran_RefNoResult()
 		{
 		}
@@ -30368,6 +30370,22 @@ namespace RollsMary.Data.DataContext.StoreContext
 				if ((this._wCurrCName != value))
 				{
 					this._wCurrCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCanWithdraw", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wCanWithdraw
+		{
+			get
+			{
+				return this._wCanWithdraw;
+			}
+			set
+			{
+				if ((this._wCanWithdraw != value))
+				{
+					this._wCanWithdraw = value;
 				}
 			}
 		}

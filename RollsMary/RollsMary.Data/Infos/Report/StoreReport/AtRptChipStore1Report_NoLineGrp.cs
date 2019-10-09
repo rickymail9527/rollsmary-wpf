@@ -26,15 +26,12 @@ namespace RollsMary.Data.Infos.Report {
 
             string _pIsInternal = "F";
             string pLocation = "";
-            string pIBType = "";
-            string pLang = "";
-            int pCustomerRid = 0;
             string pLocationName = "";
+            int pCustomerRid = 0;
             pCompNo = 0;
             pCompaniesStr = "";
             bool pShowUsrId = true;
             string pIsSysTran = "";
-            string pIncludeInactiveAccount = "";
             if (__valCollect["pIsInternal"] is string) _pIsInternal = __valCollect["pIsInternal"].ToString();
             if (__valCollect["bCageCodeIn"] is string) bCageCodeIn = __valCollect["bCageCodeIn"].ToString();
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
@@ -99,7 +96,7 @@ namespace RollsMary.Data.Infos.Report {
 
             List<GetRptChipTranDtl_WithoutLineGrpResult> _TranDataLstMain = new List<GetRptChipTranDtl_WithoutLineGrpResult>();
             if (!string.IsNullOrEmpty(pAgentCodeIn)) {
-                _TranDataLstMain = _info.GetRptChipTranDtl_NoGrp(pCompNo, pAgentCodeIn, pFDate, pTDate, pIBType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran, pIncludeInactiveAccount, pLang).ToList();
+                _TranDataLstMain = _info.GetRptChipTranDtl_NoGrp(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran, pLangCode).ToList();
 
                 //_TranDataLstMain = _info.GetRptChipTranDtl(0, "1000010180", Convert.ToDateTime("28/10/2014"), Convert.ToDateTime("03/06/2016"), "B", "", "", "N", "", 0, "zh-TW").ToList();
             }
@@ -109,9 +106,8 @@ namespace RollsMary.Data.Infos.Report {
 
             foreach (GetRptChipTranDtl_WithoutLineGrpResult _r in _TranDataLstMain) {
                 _r.wUpUserName = (_r.wRptType == "D" ? _r.wUpUserName : Lang.txtSystem);
-
-                //新SP沒提供wTranTypeDesc
-                // _r.wTranTypeDesc = (_r.wRptType == "B") ? Lang.txtBFAmount + ":" : (_r.wRptType == "D") ? "" : (_r.wRptType == "S") ? Lang.global_txtBalance + ":" : "";
+                                
+                _r.wTranTypeDesc = (_r.wRptType == "B") ? Lang.txtBFAmount + ":" : (_r.wRptType == "D") ? "" : (_r.wRptType == "S") ? Lang.global_txtBalance + ":" : "";
 
                 /* Disabled for OP#21374 Bug: 存卡細數報表顯示
                 if (_prevAgentCode == _r.wAgentCode)

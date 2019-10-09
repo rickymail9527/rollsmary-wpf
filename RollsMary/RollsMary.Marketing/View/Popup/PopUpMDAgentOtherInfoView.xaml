@@ -68,6 +68,11 @@
                                     Margin="0"
                                     Style="{StaticResource TitleLabel_Style}"
                                     Text="{x:Static lang:Lang.global_txtVIPRoom}" />
+                                <TextBlock
+                                    Margin="0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="*" />
                             </StackPanel>
                         </Border>
                     </Border>
@@ -397,7 +402,7 @@
                         <StackPanel>
                             <!--  備註  -->
                             <StackPanel Orientation="Horizontal">
-                                <TextBox
+                                <!--<TextBox
                                     Height="150"
                                     MinWidth="550"
                                     AcceptsReturn="True"
@@ -407,7 +412,22 @@
                                     SpellCheck.IsEnabled="True"
                                     Text="{Binding GetEAgentMDOtherInfoRst.wRemark, Mode=TwoWay}"
                                     TextWrapping="Wrap"
-                                    VerticalScrollBarVisibility="Auto" />
+                                    VerticalScrollBarVisibility="Auto" />-->
+
+                                <TextBox
+                                    Width="575"
+                                    Height="150"
+                                    Margin="0,2,0,0"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Left"
+                                    VerticalContentAlignment="Top"
+                                    AcceptsReturn="True"
+                                    BorderBrush="LightGray"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                    Style="{Binding TextContentStyle}"
+                                    Text="{Binding GetEAgentMDOtherInfoRst.wRemark, Mode=TwoWay}"
+                                    TextWrapping="Wrap" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -441,7 +461,7 @@
 
 
                     <!--  其他場館  -->
-                    <Border
+                    <!--<Border
                         Grid.Row="0"
                         Grid.Column="2"
                         Style="{StaticResource BorderStyle_Left}">
@@ -468,7 +488,7 @@
 
 
                         </Border>
-                    </Border>
+                    </Border>-->
 
                     <!--  結束時間  -->
                     <Border

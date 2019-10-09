@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
     #endregion
 		
 		public ApiSCDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString1"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}

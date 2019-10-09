@@ -9,6 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
     // Match in SP : spa.SetTransferCentre
     public class TranTypeLst {
         private static List<Option> __lst = new List<Option>();
+        private static List<Option> __lstBlackListLogTranType = new List<Option>();
 
         static TranTypeLst() {
             //Void & Update Display
@@ -71,8 +72,17 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lst.Add(new Option() { Key = "PO", Title = Lang.type_PO, Color = new SolidColorBrush(Colors.Red) });
             __lst.Add(new Option() { Key = "PR", Title = Lang.type_PR, Color = new SolidColorBrush(Colors.Green) });
+
+            //For黑名單報表  OP#33185, OP#26107 黑名單報表加上CheckIN的LogTranType
+            __lstBlackListLogTranType.AddRange(__lst);
+            __lstBlackListLogTranType.Add(new Option() { Key = "CHECKIN", Title = Lang.txtCheckIn, Color = new SolidColorBrush(Colors.Red) }); ;
         }
 
         public static List<Option> Options { get { return __lst; } }
+
+        /// <summary>
+        ///  OP#33185, OP#26107 黑名單報表加上CheckIN的LogTranType
+        /// </summary>
+        public static List<Option> Options_BlackListLogTranType { get { return __lstBlackListLogTranType; } }
     }
 }

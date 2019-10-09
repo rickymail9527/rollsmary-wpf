@@ -1872,6 +1872,18 @@ namespace RollsMary.Rolling.ViewModel {
                 return _ReturnPokerChip;
             }
         }
+
+        private ICommand _FundProcessingCommand;
+        public ICommand FundProcessingCommand {
+            get {
+                if (_FundProcessingCommand == null)
+
+                    _FundProcessingCommand = new RelayCommand<Object>((param) => OnFundProcessingCommand(param));
+
+                return _FundProcessingCommand;
+            }
+        }
+
         private ICommand _SourceProcessCommand;
         public ICommand SourceProcessCommand {
             get {
@@ -2019,6 +2031,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString()
+                && pFunctionCd != "Pop_Dialog_Message"
                 && pRtnType == PopupResultType.Success) {
                 LoadInfo(curBatchGuid);
                 LoadData(curBatchGuid);
@@ -2147,10 +2160,10 @@ namespace RollsMary.Rolling.ViewModel {
                 return false;
             }
 
-
+            decimal totalCardRolling = CardListData.Sum(x => x.wRolling);
             //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
             if (wRollSourceAmt > 0) {
-                if (CardListData.Sum(x => x.wRolling) != wRollSourceAmt) {
+                if (totalCardRolling != wRollSourceAmt) {
                     ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
                     return false;
                 }
@@ -2158,7 +2171,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
             if (wDrawNNChipAmount > 0) {
-                if (CardListData.Sum(x => x.wRolling) != wDrawNNChipAmount) {
+                if (totalCardRolling != wDrawNNChipAmount) {
                     ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
                     return false;
                 }
@@ -2166,14 +2179,14 @@ namespace RollsMary.Rolling.ViewModel {
 
             //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
             if (wDrawPokerChipAmount > 0) {
-                if (CardListData.Sum(x => x.wRolling) != GetRollingPokerAmt(wDrawPokerChipAmount)) {
+                if (totalCardRolling != GetRollingPokerAmt(wDrawPokerChipAmount)) {
                     ShowMessage(DialogType.Error, Lang.msgRollingNotEqualSource);
                     return false;
                 }
             }
 
             //資金來源 為空
-            if (wRollSourceAmt == 0 && RollingCentreRatio.Count() == 0 && wDrawPokerChipAmount == 0) {
+            if (wRollSourceAmt == 0 && wDrawPokerChipAmount == 0) {
                 ShowMessage(DialogType.Error, string.Concat(Lang.txtRollingRatio, Lang.global_txtInvalid));
                 return false;
             }
@@ -2555,24 +2568,24 @@ namespace RollsMary.Rolling.ViewModel {
             string pJson = "[";
             string _msg = string.Empty;
             try {
-                    IsBusy2 = true;
-                    foreach (var item in _PendingProcessingLst) {
-                    
-                        pJson += "{\"RowID\":\"" + item + "\",\"wUpdBy\":" + (UpdateUserRid ?? 0) + "}";
-                        if (item != _PendingProcessingLst.Last())
-                            pJson += ",";
-                   
+                IsBusy2 = true;
+                foreach (var item in _PendingProcessingLst) {
+
+                    pJson += "{\"RowID\":\"" + item + "\",\"wUpdBy\":" + (UpdateUserRid ?? 0) + "}";
+                    if (item != _PendingProcessingLst.Last())
+                        pJson += ",";
+
                 }
-                    pJson += "]";
-                
-                    SetRollingCentreSourceStatusRt _rt = new SetRollingCentreSourceStatusRt() {
-                       jsonString = pJson,
-                       BaseJsonString = "{\"TestMode\":0, \"NonceToken\": \"\"}",
-                       ReturnResultSet = 'N',
-                       bMainCompNo = LoginInfo.wCompMainNo
-                    };
-                    _msg =  await _repository.SetRollingCentreSourceStatus(_rt);
-                       
+                pJson += "]";
+
+                SetRollingCentreSourceStatusRt _rt = new SetRollingCentreSourceStatusRt() {
+                    jsonString = pJson,
+                    BaseJsonString = "{\"TestMode\":0, \"NonceToken\": \"\"}",
+                    ReturnResultSet = 'N',
+                    bMainCompNo = LoginInfo.wCompMainNo
+                };
+                _msg = await _repository.SetRollingCentreSourceStatus(_rt);
+
 
 
             } finally {
@@ -3163,9 +3176,9 @@ namespace RollsMary.Rolling.ViewModel {
 
             wCapitalAmt = IOULst.Where(x => new string[] { "CAPITAL", "CAPITAL_M", "CREDIT", "HOLD_COMM", "MTHINT_M" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
-            wIOUAmt = IOULst.Where(x => new string[] { "IOU", "POKER" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
+            wIOUAmt = IOULst.Where(x => new string[] { "IOU" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
-            wCIOUAmt = IOULst.Where(x => x.wSourceType == "CIO").Select(x => x.wAmount).Sum();
+            wCIOUAmt = IOULst.Where(x => new string[] { "CIO", "POKER" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
             wMIOUAmt = IOULst.Where(x => x.wSourceType == "MTHINT").Select(x => x.wAmount).Sum();
 
@@ -3958,6 +3971,32 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        private void OnFundProcessingCommand(object pObject) {
+            string pRtnToken = "CounterRollOutSide";
+            GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
+
+            string[] RefNoLst = GetRollingCenterLst_IOU.Select(x => x.wRefNo).ToArray();
+
+            CreatePopup(typeof(PopupRollingCentreFundProcessingView), pRtnToken, new RollingTranModel() {
+                wAgentCodeIn = pRecord.wAgentCodeIn,
+                wTranNo = pRecord.wTranNo,
+                wAgentCardCodeDisplay = pRecord.wCardCode,
+                wAgentCode_Display = pRecord.wAgentCode_Display,
+                wAgentCode = pRecord.wAgentCode,
+                wRollingKey = pRecord.wRollingKey,
+                wRolling = pRecord.wRolling,
+                wCurrCode = pRecord.wCurrCode,
+                wCName = pRecord.wAgentCName,
+                wRateType = Convert.ToChar(RateType),
+                wUsedIOU = RefNoLst,
+                wBatchGuid = curBatchGuid,
+                wExchangeType = "CHECKOUT",
+                wChipCode = wChipCode,
+                wAPlayRefNo = wRefNo
+
+            }, true);
+
+        }
 
         private void OnShowBtn(object pData) {
             var selectedItem = ((GetRollingCenterSourceHistoryModel)pData);

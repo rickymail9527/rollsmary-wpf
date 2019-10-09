@@ -29,7 +29,8 @@ namespace RollsMary.Queue {
                 if (_xml != new XmlDocument()) {
                     //這裡用status_code的原因看文檔： http://apidoc.qiji.tech
                     if (_xml.GetElementsByTagName("message").Count == 1) {
-                        if (_xml.GetElementsByTagName("message").Item(0).InnerText.Equals("success")) {
+                        string _msg = _xml.GetElementsByTagName("message").Item(0).InnerText;
+                        if (_msg.Equals("success") || _msg.Equals("duplicate ref_id")) {
                             _apiLog.wStatus = "C";
 
                             if (_smsDtl != null) {
