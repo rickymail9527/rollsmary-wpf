@@ -1,0 +1,18 @@
+﻿namespace RollsMary.Share.Global.Constants {
+    public class LookupType {
+        public const string EMPLOYSTATUS = "EMPLOY_STATUS";
+        public const string YESNO = "YES_NO";
+        public const string COMPSCALE = "COMP_SCALE";
+        public const string ENTERPRISETYPE = "ENTERPRISE_TYPE";
+        public const string JOBCATEGORY = "JOB_CATEGORY";
+        public const string JOBTYPE = "JOB_TYPE";
+        public const string TURNOVER = "TURNOVER";
+        public const string HASNOT = "HAS_NOT";
+        public const string DOC_TYPE_AGENTMD = "MD_AGENT_DOC_TYPE";
+        public const string MDCOMP = "MDCOMP";
+        public const string CREDIT_APP_CREDIT_TYPE = "CREDIT_APP_CREDIT_TYPE";
+        public const string LOYALITYRATING_SHARE = "MD_AGENT_LOYALTY_RATING_SHARE";
+        public const string LOYALITYRATING_AGENT = "MD_AGENT_LOYALTY_RATING_AGENT";
+        public const string LOYALITYRATING_ALL = "MD_AGENT_LOYALTY_RATING_ALL";
+    }
+}
