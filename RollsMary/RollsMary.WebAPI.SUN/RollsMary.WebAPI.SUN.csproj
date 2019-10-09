@@ -455,6 +455,8 @@
     <Compile Include="Models\ApiSUNVIP\getDeptRoomRequestRecordList.cs" />
     <Compile Include="Models\ApiSUNVIP\GetRequestOrderList.cs" />
     <Compile Include="Models\ApiSUN\GetAgentByAgentCode_UserControlRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetAgentInfoByQRRt.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetAgentInfoByQRRp.cs" />
     <Compile Include="Models\AutoMapper\AutoMapperBase.cs" />
     <Compile Include="Models\AutoMapper\IAutoMapper.cs" />
     <Compile Include="Models\FileDownload\FileDownloadResult.cs" />

@@ -2654,6 +2654,36 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<SetRollingCentreExchangeV2Result> SetRollingCentreExchangeV2(SetRollingCentreExchangeV2Rt pRt, ref XElement pTransferXml, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreExchangeV2Result> _rtnList = new List<SetRollingCentreExchangeV2Result>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreExchangeV2Model>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    XElement pRollingTransferXML = null;
+                    string _pXMLTransferStr = Transform.ToXML<RollingCentreCheckOut_TransferV2Model>(pRt.pTransferXML).InnerXml;
+                    pRollingTransferXML = XElement.Parse(_pXMLTransferStr);
+
+                    XElement pTransferResultXml = null;
+
+                    _rtnList = _dc.SetRollingCentreExchangeV2(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingTransferXML, ref pTransferXml, ref pTransferResultXml, pRt.bNonceToken, pRt.pTryRun, 'Y', ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreExchange", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetCardCodeV2Result> GetCardCodeV2(GetCardCodeV2Rt pRt, ref string pMsg) {
             List<GetCardCodeV2Result> _rtnList = null;
             try {
