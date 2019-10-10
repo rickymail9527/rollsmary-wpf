@@ -34106,6 +34106,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 資金處理.
+        /// </summary>
+        public static string txtFundProcessing {
+            get {
+                return ResourceManager.GetString("txtFundProcessing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 斤斤計較.
         /// </summary>
         public static string txtFuss {
@@ -82849,6 +82858,15 @@ namespace RollsMary.Share.Resources {
         public static string wCashLoanAmt {
             get {
                 return ResourceManager.GetString("wCashLoanAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to K錢(萬).
+        /// </summary>
+        public static string wCashOut_M {
+            get {
+                return ResourceManager.GetString("wCashOut_M", resourceCulture);
             }
         }
         

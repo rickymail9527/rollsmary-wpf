@@ -32809,4 +32809,10 @@
   <data name="SMS_REMITTANCETRAN" xml:space="preserve">
     <value>匯款系統訊息</value>
   </data>
+  <data name="wCashOut_M" xml:space="preserve">
+    <value>K錢(萬)</value>
+  </data>
+  <data name="txtFundProcessing" xml:space="preserve">
+    <value>資金處理</value>
+  </data> 
 </root>
