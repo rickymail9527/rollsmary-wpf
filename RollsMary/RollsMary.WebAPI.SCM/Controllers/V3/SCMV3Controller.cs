@@ -34,7 +34,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V3 {
             var _rp = _dao.IntCheckTelebetCustomer(pRt);
             return Ok(_rp);
         }
-        
+
         #region Gunner Apps Call
         //對槍手行動碼
         [ActionName("getUserInfoByActionCode")]
@@ -167,6 +167,14 @@ namespace RollsMary.WebAPI.SCM.Controllers.V3 {
         public IHttpActionResult EditCustPoint([FromBody] EditCustPointRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.EditCustPoint(pRt);
+            return Ok(_rp);
+        }
+
+        [ActionName("editCustV2RequestPoint")]
+        [HttpPost]
+        public IHttpActionResult EditCustV2RequestPoint([FromBody] EditCustV2RequestPointRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.EditCustV2RequestPoint(pRt);
             return Ok(_rp);
         }
 

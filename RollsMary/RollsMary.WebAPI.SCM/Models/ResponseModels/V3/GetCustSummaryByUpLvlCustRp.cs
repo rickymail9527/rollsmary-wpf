@@ -11,6 +11,9 @@ namespace RollsMary.WebAPI.SCM.Models.ResponseModels.V3 {
         [JsonProperty(PropertyName = "telbPointAmt")]
         public decimal AmountPoint { get; set; }
 
+        [JsonProperty(PropertyName = "telbV2RequestPointAmt")]
+        public decimal AmountV2RequestPoint { get; set; }
+
         [JsonProperty(PropertyName = "telbWinLossAmt")]
         public decimal AmountWinLoss { get; set; }
 
@@ -58,6 +61,9 @@ namespace RollsMary.WebAPI.SCM.Models.ResponseModels.V3 {
 
         [JsonProperty(PropertyName = "telbPointAmt")]
         public decimal AmountPoint { get; set; }
+
+        [JsonProperty(PropertyName = "telbV2RequestPointAmt")]
+        public decimal AmountV2RequestPoint { get; set; }
 
         [JsonProperty(PropertyName = "telbWinLossAmt")]
         public decimal AmountWinLoss { get; set; }

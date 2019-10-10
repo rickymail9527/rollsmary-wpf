@@ -765,6 +765,40 @@ namespace RollsMary.WebAPI.SCM.Info {
         }
 
         /// <summary>
+        /// 加減客人 用於好運來之額度
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public EditCustV2RequestPointRp EditCustV2RequestPoint(EditCustV2RequestPointRt pRt) {
+            EditCustV2RequestPointRp _rp = new EditCustV2RequestPointRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                if (pRt.pRefRid > 0 && !string.IsNullOrEmpty(pRt.pAgentCodeIn) && pRt.pCustomerRID != 0 && !string.IsNullOrEmpty(pRt.pCurrCode) && pRt.pCustV2RequestPointAmt != 0) {
+
+                    using (SCM_SUNERPDataContext _dc = new SCM_SUNERPDataContext(__cs)) {
+                        _dc.SCM_ActionTelebetCreditWinLossInOut(0, pRt.pRefRid, "AGENT_EDIT", pRt.pAgentCodeIn, pRt.pCustomerRID, pRt.pCurrCode, pRt.pCustV2RequestPointAmt, ref _errCode, ref _errMsg);
+
+                        if (_errCode == 0) {
+                            _rp = _dc.SCM_GetTelbCustInfoByCustomerRID(pRt.pCustomerRID).FirstOrDefault().CastWithPropertyNames<EditCustV2RequestPointRp>();
+                        }
+                    }
+                } else {
+                    _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                    _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                }
+            } catch (Exception _ex) {
+                _errCode = 999;
+                _errMsg = _ex.Message;
+            }
+
+            Logging("editCustWinLoss", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        /// <summary>
         /// 加減客人V1上下數
         /// </summary>
         /// <param name="pRt"></param>
