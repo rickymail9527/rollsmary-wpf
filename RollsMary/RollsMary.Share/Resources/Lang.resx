@@ -32818,4 +32818,10 @@
   <data name="txtPokerTableType" xml:space="preserve">
     <value>賭枱類型</value>
   </data>
+  <data name="btnPreStep" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="btnNextStep" xml:space="preserve">
+    <value>下一步</value>
+  </data>
 </root>

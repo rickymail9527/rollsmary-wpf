@@ -2005,6 +2005,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 下一步.
+        /// </summary>
+        public static string btnNextStep {
+            get {
+                return ResourceManager.GetString("btnNextStep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 全部提取.
         /// </summary>
         public static string btnPickupAll {
@@ -2028,6 +2037,15 @@ namespace RollsMary.Share.Resources {
         public static string btnPickupSelected {
             get {
                 return ResourceManager.GetString("btnPickupSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上一步.
+        /// </summary>
+        public static string btnPreStep {
+            get {
+                return ResourceManager.GetString("btnPreStep", resourceCulture);
             }
         }
         

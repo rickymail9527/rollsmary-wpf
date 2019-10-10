@@ -228,8 +228,10 @@
                                                 <TextBlock
                                                     FontSize="17"
                                                     Foreground="Black"
-                                                    Style="{StaticResource FontAwesome}"
-                                                    Text="&#xf067; 新增客人" />
+                                                    Style="{StaticResource FontAwesome}">
+                                                    <Run Text="&#xf067; " />
+                                                    <Run Foreground="Black" Text="{x:Static lang:Lang.global_btnNewWinLossTran}" />
+                                                </TextBlock>
                                             </DataTemplate>
                                         </Button.ContentTemplate>
                                     </Button>
@@ -989,7 +991,7 @@
                             <Button
                                 Width="120"
                                 Command="{Binding PreStepCommand}"
-                                Content="上一步"
+                                Content="{x:Static lang:Lang.btnPreStep}"
                                 Style="{StaticResource ButtonStyle_Global}" />
                         </StackPanel>
                         <StackPanel Margin="700,5,5,5" HorizontalAlignment="Right">
@@ -1001,10 +1003,10 @@
                                                 <Setter Property="IsEnabled" Value="False" />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding VisCustInfoPart3}" Value="true">
-                                                <Setter Property="Content" Value="確認" />
+                                                <Setter Property="Content" Value="{x:Static lang:Lang.btnApprove}" />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding VisCustInfoPart3}" Value="false">
-                                                <Setter Property="Content" Value="下一步" />
+                                                <Setter Property="Content" Value="{x:Static lang:Lang.btnNextStep}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
