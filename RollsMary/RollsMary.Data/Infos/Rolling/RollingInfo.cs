@@ -2635,7 +2635,7 @@ namespace RollsMary.Data.Infos.Rolling {
                     pRollingXML = XElement.Parse(_pXMLStr);
 
                     XElement pRollingDtlXML = null;
-                    string _pXMLDtlStr = Transform.ToXML<RollingCentreCheckOut_TransferModel>(pRt.pTransferXML).InnerXml;
+                    string _pXMLDtlStr = Transform.ToXML<RollingCentreExchange_TransferModel>(pRt.pTransferXML).InnerXml;
                     pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
 
                     XElement pTransferResultXml = null;
@@ -2661,11 +2661,11 @@ namespace RollsMary.Data.Infos.Rolling {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     XElement pRollingXML = null;
-                    string _pXMLStr = Transform.ToXML<RollingCentreExchangeV2Model>(pRt.pRollingXML).InnerXml;
+                    string _pXMLStr = Transform.ToXML<RollingCentreExchangeModel>(pRt.pRollingXML).InnerXml;
                     pRollingXML = XElement.Parse(_pXMLStr);
 
                     XElement pRollingTransferXML = null;
-                    string _pXMLTransferStr = Transform.ToXML<RollingCentreCheckOut_TransferV2Model>(pRt.pTransferXML).InnerXml;
+                    string _pXMLTransferStr = Transform.ToXML<RollingCentreExchange_TransferModel>(pRt.pTransferXML).InnerXml;
                     pRollingTransferXML = XElement.Parse(_pXMLTransferStr);
 
                     XElement pTransferResultXml = null;
