@@ -1,39 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="UEDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="WebSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
-  <Function Name="apiGet.SUN_GetAgent" Method="SUN_GetAgent">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pStartDatetime" Type="System.DateTime" DbType="DateTime2" />
-    <ElementType Name="SUN_GetAgentResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wDialCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wSunBinding" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentTiers" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wHighlyValued" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wCardNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIsActivatePoker" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetAgentSMSByPhoneNoBySequence" Method="SUN_GetAgentSMSByPhoneNoBySequence">
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
@@ -67,6 +33,43 @@
       <Column Name="wCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wLang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgent" Method="SUN_GetAgent">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pStartDatetime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="SUN_GetAgentResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wSunBinding" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentTiers" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wHighlyValued" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCardNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsActivatePoker" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMthEnd_AccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMthEnd_AccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMthEnd_AccountTypeCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -1381,7 +1381,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         company_no = _m.wCompNo ?? 0,
                         company_name = _m.wCompCName,
                         agent_tiers = _m.wAgentTiers,
-                        is_activate_poker = _m.wIsActivatePoker ?? 'N'
+                        is_activate_poker = _m.wIsActivatePoker ?? 'N',
+                        mthend_account_type_name = _m.wMthEnd_AccountTypeName,
+                        mthend_account_subtype_name = _m.wMthEnd_AccountSubTypeName,
+                        mthend_account_type_code = _m.wMthEnd_AccountTypeCode
 
                     }).ToList();
 

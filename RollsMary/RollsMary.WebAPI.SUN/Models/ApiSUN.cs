@@ -61,6 +61,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string company_name { get; set; }
         public string agent_tiers { get; set; }
         public char is_activate_poker { get; set; }
+        public string mthend_account_type_name { get; set; }
+        public string mthend_account_subtype_name { get; set; }
+        public string mthend_account_type_code { get; set; }
     }
 
 
