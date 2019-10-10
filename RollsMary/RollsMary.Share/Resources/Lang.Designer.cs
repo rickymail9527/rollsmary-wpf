@@ -47943,6 +47943,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 總戶口佣金(萬).
+        /// </summary>
+        public static string txtPokerAgentTotalCommAmt {
+            get {
+                return ResourceManager.GetString("txtPokerAgentTotalCommAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 更新於.
         /// </summary>
         public static string txtPokerAgentUDT {
@@ -48128,6 +48137,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerCompCommRate {
             get {
                 return ResourceManager.GetString("txtPokerCompCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總公司佣金(萬).
+        /// </summary>
+        public static string txtPokerCompTotalCommAmt {
+            get {
+                return ResourceManager.GetString("txtPokerCompTotalCommAmt", resourceCulture);
             }
         }
         

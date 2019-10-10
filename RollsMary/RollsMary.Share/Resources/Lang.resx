@@ -32824,4 +32824,10 @@
   <data name="btnNextStep" xml:space="preserve">
     <value>下一步</value>
   </data>
+  <data name="txtPokerAgentTotalCommAmt" xml:space="preserve">
+    <value>總戶口佣金(萬)</value>
+  </data>
+  <data name="txtPokerCompTotalCommAmt" xml:space="preserve">
+    <value>總公司佣金(萬)</value>
+  </data>
 </root>
