@@ -1,5 +1,4 @@
-﻿using RollsMary.Share.Global.Constants;
-using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
+﻿using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DomainService.Base;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using System;
@@ -8,16 +7,14 @@ using System.Linq;
 namespace RollsMary.WebAPI.SUN.DomainService.Agent {
     public class AgentRepository : BaseRepository, IAgentRepository {
 
-        public GetAgentAchievementSummaryDBResult RetrieveAgentAchievementSummary(string pAgentCodeIn, string pShowSubLevel, string pLocation, Func<string, bool> pLimitedAmtTypeRange, Func<string, bool> pCheckTranRecordsDateNotExpireMaxPreviousMonths) {
+        public GetAgentAchievementSummaryDBResult RetrieveAgentAchievementSummary(string pAgentCodeIn, string pShowSubLevel, string pLocation, string pShowTypes, DateTime pMinYearMthDate, DateTime pMaxYearMthDate, string pAmountTypes) {
             Func<SUNCRMDataContext, GetAgentAchievementSummaryDBResult> logic =
                 dc => {
                     var agentCreatedDate = dc.GetAgentByCodeIn(pAgentCodeIn).Select(r => r.wCreateDate).FirstOrDefault();
                     if (agentCreatedDate == default(DateTime))
                         throw new Exception("There is not \"active\" agent with the agent code.");
                     else {
-                        var latestMonthsTotal = dc.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation)
-                        .Where(r => pLimitedAmtTypeRange(r.wAmountType) &&
-                        AgentAchievement.SHOW_TYPE_LIST.Contains(r.wShowType) && pCheckTranRecordsDateNotExpireMaxPreviousMonths(r.wYearMth))
+                        var latestMonthsTotal = dc.GetRptMDV4WinLossMthDtlWithMoreFilters(pAgentCodeIn, pShowSubLevel, pLocation, pShowTypes, pMinYearMthDate, pMaxYearMthDate, pAmountTypes)
                         .GroupBy(r => r.wAmountType).ToDictionary(r => r.Key, r => r.Sum(col => col.wValue));
                         GetAgentAchievementSummaryDBResult result = new GetAgentAchievementSummaryDBResult(agentCreatedDate, latestMonthsTotal);
 
