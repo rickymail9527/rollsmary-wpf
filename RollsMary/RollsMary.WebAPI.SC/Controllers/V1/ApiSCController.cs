@@ -2206,15 +2206,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         if (requestSubData != null) {
                                             BTMExpenseService expenseService = new BTMExpenseService();
                                             SC_NotifyExpenseRt request = new SC_NotifyExpenseRt();
-                                            //string[] tokenParams;
-                                            //request.requestId = _rp.wRequestID;
-                                            //request.agent_codein = requestSubData.agent_codein;
-                                            //request.btm_card_no = requestSubData.btm_card_no;
-                                            //request.currency = requestSubData.currency;
-                                            //request.amount = requestSubData.amount;
-                                            //request.tx_type = requestSubData.tx_type; //The reason why the type is not EXP_TYPE is circumventing an unexpected value from the post data.
-                                            //request.pos_position = requestSubData.pos_position;
-                                            //request.exp_remarks = requestSubData.exp_remarks;
+
                                             try {
                                                 BTMSubmitExpenseRt _rt = new BTMSubmitExpenseRt() {
                                                     wAgentCodeIn = _requestData.agentcodein,
@@ -2249,10 +2241,10 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                     _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
 
                                                 }
-                                                //tokenParams = requestSubData.token != null ? Func.DecryptAgentQRCode(requestSubData.token) : null;
-                                                //request.deviceId = tokenParams?[5];
+
+                                                request.requestId = _rp.wRequestID;
                                                 request.code = _rtn.wMsgNo;
-                                                //request.message = _rtn.wMsg;
+
                                                 expenseService.NotifyExpense(request, ref __errMsg);
                                             } catch (Exception _ex) {
                                                 _rtn.wStatus = "BTM SetExpTransfer Failed";
@@ -2262,10 +2254,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 _rtn.wMsg += _ex.Message;
                                                 _isValid = false;
                                                 _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                //tokenParams = requestSubData.token != null ? Func.DecryptAgentQRCode(requestSubData.token) : null;
-                                                //request.deviceId = tokenParams?[5];
+
+                                                request.requestId = _rp.wRequestID;
                                                 request.code = _rtn.wMsgNo;
-                                                //request.message = _rtn.wMsg;
                                                 expenseService.NotifyExpense(request, ref __errMsg);
                                             }
                                         } else {

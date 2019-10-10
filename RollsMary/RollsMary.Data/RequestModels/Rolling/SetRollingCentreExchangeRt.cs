@@ -18,7 +18,7 @@ namespace RollsMary.Data.RequestModels.Rolling {
         public List<RollingCentreExchangeModel> pRollingXML { get; set; }
 
         [DataMember]
-        public List<RollingCentreCheckOut_TransferModel> pTransferXML { get; set; }
+        public List<RollingCentreExchange_TransferModel> pTransferXML { get; set; }
 
 
     }

@@ -15,10 +15,10 @@ namespace RollsMary.Data.RequestModels.Rolling {
         public string pGUID { get; set; }
 
         [DataMember]
-        public List<RollingCentreExchangeV2Model> pRollingXML { get; set; }
+        public List<RollingCentreExchangeModel> pRollingXML { get; set; }
 
         [DataMember]
-        public List<RollingCentreCheckOut_TransferV2Model> pTransferXML { get; set; }
+        public List<RollingCentreExchange_TransferModel> pTransferXML { get; set; }
 
         //[DataMember]
         //public List<RollingCentreChipIModel> pChipIXML { get; set; }
