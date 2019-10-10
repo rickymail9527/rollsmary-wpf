@@ -32,6 +32,12 @@ namespace RollsMary.Data.DataContext.ReportContext
     partial void OnCreated();
     #endregion
 		
+		public ReportDataContext() : 
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public ReportDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -201515,7 +201521,9 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private System.Nullable<decimal> _rWinLossMultiple;
 		
-		private string _YTA;
+		private string _wRefNoBPlay;
+		
+		private string _wRefNoOperate;
 		
 		private string _OperateType;
 		
@@ -201941,18 +201949,34 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YTA", DbType="VarChar(200)")]
-		public string YTA
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNoBPlay", DbType="VarChar(200)")]
+		public string wRefNoBPlay
 		{
 			get
 			{
-				return this._YTA;
+				return this._wRefNoBPlay;
 			}
 			set
 			{
-				if ((this._YTA != value))
+				if ((this._wRefNoBPlay != value))
 				{
-					this._YTA = value;
+					this._wRefNoBPlay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNoOperate", DbType="VarChar(200)")]
+		public string wRefNoOperate
+		{
+			get
+			{
+				return this._wRefNoOperate;
+			}
+			set
+			{
+				if ((this._wRefNoOperate != value))
+				{
+					this._wRefNoOperate = value;
 				}
 			}
 		}

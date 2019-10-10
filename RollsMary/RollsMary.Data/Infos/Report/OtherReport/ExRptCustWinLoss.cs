@@ -362,7 +362,7 @@ namespace RollsMary.Data.Infos.Report {
                             if (_lst.Count > 0) {
                                 int _rowNum = _startRow;
                                 string _rowNumStr = _rowNum.ToString();
-                                char[] _ALChars = "IJK".ToCharArray();
+                                char[] _ALChars = "KLM".ToCharArray();
 
                                 int _i = 0;
                                 foreach (var item in _lst) {
@@ -396,7 +396,8 @@ namespace RollsMary.Data.Infos.Report {
                                     _ws.Cells["P" + _rowNumStr].Value = item.wAgentType;
                                     _ws.Cells["Q" + _rowNumStr].Value = string.IsNullOrEmpty(item.wPlayType) ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType) == null ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType).Title;
                                     _ws.Cells["R" + _rowNumStr].Value = item.wShowType;
-                                    _ws.Cells["S" + _rowNumStr].Value = item.YTA;
+                                    _ws.Cells["S" + _rowNumStr].Value = item.wRefNoOperate;
+                                    _ws.Cells["T" + _rowNumStr].Value = item.wRefNoBPlay;
                                     _rowNum++;
                                     _rowNumStr = _rowNum.ToString();
                                 }
@@ -404,8 +405,8 @@ namespace RollsMary.Data.Infos.Report {
                                 int _endRow = _rowNum;
                                 if (_endRow > 0) {
                                     CellRange crr = _ws.Rows[_endRow - 1].Cells;
-                                    crr["H"].Value = langDict["txtSum"] + ":";
-                                    crr["H"].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                    crr["J"].Value = langDict["txtSum"] + ":";
+                                    crr["J"].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                                     foreach (char _c in _ALChars) {
                                         crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow, _endRow - 1);
                                         crr[_c.ToString()].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
@@ -477,7 +478,7 @@ namespace RollsMary.Data.Infos.Report {
 
                             int _rowNum = _startRow;
                             string _rowNumStr = _rowNum.ToString();
-                            char[] _ALChars = "KLMNOP".ToCharArray();
+                            char[] _ALChars = "MNOPQR".ToCharArray();
 
                             int _i = 0;
                             foreach (var item in _lst.OrderBy(q => q.rCompNo).ThenBy(q => q.rAgentCode_Display).ThenBy(q => q.rStartTime)) {
@@ -512,7 +513,8 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["U" + _rowNumStr].Value = item.wAgentType;
                                 _ws.Cells["V" + _rowNumStr].Value = string.IsNullOrEmpty(item.wPlayType) ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType) == null ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType).Title;
                                 _ws.Cells["W" + _rowNumStr].Value = item.wShowType;
-                                _ws.Cells["X" + _rowNumStr].Value = item.YTA;
+                                _ws.Cells["X" + _rowNumStr].Value = item.wRefNoOperate;
+                                _ws.Cells["Y" + _rowNumStr].Value = item.wRefNoBPlay;
                                 _rowNum++;
                                 _rowNumStr = _rowNum.ToString();
                             }
@@ -520,8 +522,8 @@ namespace RollsMary.Data.Infos.Report {
                             int _endRow = _rowNum;
                             if (_endRow > 0) {
                                 CellRange crr = _ws.Rows[_endRow - 1].Cells;
-                                crr["J"].Value = langDict["txtSum"] + ":";
-                                crr["J"].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                crr["L"].Value = langDict["txtSum"] + ":";
+                                crr["L"].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                                 foreach (char _c in _ALChars) {
                                     crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow, _endRow - 1);
                                     crr[_c.ToString()].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
