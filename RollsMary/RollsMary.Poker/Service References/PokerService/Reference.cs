@@ -1821,6 +1821,9 @@ namespace RollsMary.Poker.PokerService {
         private long TableRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TableTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long UpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2170,6 +2173,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.TableRIDField.Equals(value) != true)) {
                     this.TableRIDField = value;
                     this.RaisePropertyChanged("TableRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TableType {
+            get {
+                return this.TableTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TableTypeField, value) != true)) {
+                    this.TableTypeField = value;
+                    this.RaisePropertyChanged("TableType");
                 }
             }
         }
