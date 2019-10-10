@@ -57,7 +57,7 @@ namespace RollsMary.WebAPI.SC.Service {
                 //string res = Utils.PostDataToRESTSimple(sNotifyUrl, JsonConvert.SerializeObject(pRt), "JSON2");
                 string res = Utils.GetDataFromRESTSimple(sNotifyUrl);
                 //string postData = Utils.CreateFormattedPostRequest(dict, false);
-                _webApiInfo.SetPostrUrlLog("NotifyUrl", sNotifyUrl, string.Empty, res, pRt.requestId);
+                _webApiInfo.SetPostrUrlLog("BTM_NotifyUrl", sNotifyUrl, string.Empty, res, pRt.requestId);
             }
         }
     }

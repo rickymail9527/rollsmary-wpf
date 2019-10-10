@@ -13576,7 +13576,7 @@ namespace RollsMary.Rolling.RollingService {
         private RollsMary.Share.Models.RollingCentreExchangeModel[] pRollingXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Models.RollingCentreCheckOut_TransferModel[] pTransferXMLField;
+        private RollsMary.Share.Models.RollingCentreExchange_TransferModel[] pTransferXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pTryRunField;
@@ -13618,7 +13618,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Models.RollingCentreCheckOut_TransferModel[] pTransferXML {
+        public RollsMary.Share.Models.RollingCentreExchange_TransferModel[] pTransferXML {
             get {
                 return this.pTransferXMLField;
             }
@@ -13666,10 +13666,10 @@ namespace RollsMary.Rolling.RollingService {
         private string pGUIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Models.RollingCentreExchangeV2Model[] pRollingXMLField;
+        private RollsMary.Share.Models.RollingCentreExchangeModel[] pRollingXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Models.RollingCentreCheckOut_TransferV2Model[] pTransferXMLField;
+        private RollsMary.Share.Models.RollingCentreExchange_TransferModel[] pTransferXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pTryRunField;
@@ -13698,7 +13698,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Models.RollingCentreExchangeV2Model[] pRollingXML {
+        public RollsMary.Share.Models.RollingCentreExchangeModel[] pRollingXML {
             get {
                 return this.pRollingXMLField;
             }
@@ -13711,7 +13711,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Models.RollingCentreCheckOut_TransferV2Model[] pTransferXML {
+        public RollsMary.Share.Models.RollingCentreExchange_TransferModel[] pTransferXML {
             get {
                 return this.pTransferXMLField;
             }
