@@ -515,11 +515,11 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			return ((ISingleResult<GetEAgentMDByAgentCodeInResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.GetAgentAchievementSummary")]
-		public ISingleResult<GetAgentAchievementSummaryResult> GetAgentAchievementSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pShowTypes, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pMinYearMthDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pMaxYearMthDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1000)")] string pAmountTypes)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentAchievementSummary")]
+		public ISingleResult<SUN_GetAgentAchievementSummaryResult> SUN_GetAgentAchievementSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pShowTypes, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pMinYearMthDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pMaxYearMthDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1000)")] string pAmountTypes)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pShowSubLevel, pLocation, pShowTypes, pMinYearMthDate, pMaxYearMthDate, pAmountTypes);
-			return ((ISingleResult<GetAgentAchievementSummaryResult>)(result.ReturnValue));
+			return ((ISingleResult<SUN_GetAgentAchievementSummaryResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -15247,7 +15247,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 		}
 	}
 	
-	public partial class GetAgentAchievementSummaryResult
+	public partial class SUN_GetAgentAchievementSummaryResult
 	{
 		
 		private string _wShowType;
@@ -15258,7 +15258,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 		
 		private string _wAmountType;
 		
-		public GetAgentAchievementSummaryResult()
+		public SUN_GetAgentAchievementSummaryResult()
 		{
 		}
 		

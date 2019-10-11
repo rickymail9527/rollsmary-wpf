@@ -14,7 +14,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent {
                     if (agentCreatedDate == default(DateTime))
                         throw new Exception("There is not \"active\" agent with the agent code.");
                     else {
-                        var latestMonthsTotal = dc.GetAgentAchievementSummary(pAgentCodeIn, pShowSubLevel, pLocation, pShowTypes, pMinYearMthDate, pMaxYearMthDate, pAmountTypes)
+                        var latestMonthsTotal = dc.SUN_GetAgentAchievementSummary(pAgentCodeIn, pShowSubLevel, pLocation, pShowTypes, pMinYearMthDate, pMaxYearMthDate, pAmountTypes)
                         .GroupBy(r => r.wAmountType).ToDictionary(r => r.Key, r => r.Sum(col => col.wValue));
                         GetAgentAchievementSummaryDBResult result = new GetAgentAchievementSummaryDBResult(agentCreatedDate, latestMonthsTotal);
 
