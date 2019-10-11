@@ -799,8 +799,8 @@ namespace RollsMary.UnitTest {
                         // check result set match with current db structure (Compare sp return column with C# result class)
                         // eg. sp have 5 column and result class have 3 column or sp have 3 column and result class have 5 column
                         if (pTestCase.wInputJson == "") {
-                            _testResult = "Skip";
-                            _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Skip Structure Checking";
+                            _testResult = "Fail";
+                            _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Input Json is Missing";
                         } else {
                             _testSPInfo = JsonConvert.DeserializeObject<TestStoreProcInfo>(pTestCase.wInputJson);
 
@@ -810,25 +810,33 @@ namespace RollsMary.UnitTest {
                             } else {
 
                                 Dictionary<string, Type> typeDict = Func.GetModelTypeStringList(pResultModel);
-                                List<ResultSetModel> resultSetDataTable = RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName);
-
-                                if (resultSetDataTable.Count == 1 && resultSetDataTable[0].wColumnName == null && resultSetDataTable[0].wTypeStr == null) {
+                                List<TestStoreProcObjectInfo> _spObjectInfo = RollsMary.UnitTest.Data.Repository.GetStoredProcedureObjectInfo(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName);
+                                if (_spObjectInfo[0].wOjectId == null) {
                                     _testResult = "Fail";
                                     _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Stored procedure not found: " + _testSPInfo.wProjectName + "." + _testSPInfo.wSchema + "." + _testSPInfo.wStoredProceName;
                                 } else {
+                                    List<ResultSetModel> resultSetDataTable = RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName);
 
-                                    List<string> _misMatchColList = Func.CompareTypeToStoredProcedureResultSet(typeDict, resultSetDataTable, new List<string>());
-
-                                    if (_misMatchColList.Count() > 0) {
+                                    if (resultSetDataTable.Count == 1 && resultSetDataTable[0].wColumnName == null && resultSetDataTable[0].wTypeStr == null) {
                                         _testResult = "Fail";
-                                        _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Stored procedure missing: " + String.Join(", ", _misMatchColList.ToArray());
+                                        _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Can't get SP's result column/ SP without result column: " + _testSPInfo.wProjectName + "." + _testSPInfo.wSchema + "." + _testSPInfo.wStoredProceName;
+                                    } else {
+
+                                        List<string> _misMatchColList = Func.CompareTypeToStoredProcedureResultSet(typeDict, resultSetDataTable, new List<string>());
+
+                                        if (_misMatchColList.Count() > 0) {
+                                            _testResult = "Fail";
+                                            _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Stored procedure missing: " + String.Join(", ", _misMatchColList.ToArray());
+                                        }
                                     }
                                 }
                             }
                         }
                         // test case success
-                        if (_testResult != "Fail") {
-                            _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Structure Test case is passed";
+                        if (_testResult == "" || _testResult == "Skip") {
+                            if (_testResult != "Skip") {
+                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Structure Test case is passed";
+                            }
                             _testResult = "Pass";
                         }
 
@@ -859,6 +867,17 @@ namespace RollsMary.UnitTest {
                                 _sMessage = "Test case is passed";
                             }
                             */
+
+                            // for testing (capture the result for review the accurate of input)
+                            string _captureReturnList = "N";
+                            if (pRtnList != null && _captureReturnList == "Y") {
+                                if ((pRtnList is IList) && ((IList)pRtnList).Count > 0) {
+                                    _returnData = JsonConvert.SerializeObject(pRtnList);
+                                    _returnData = _returnData.Substring(0, (_returnData.Length > 50 ? 50 : _returnData.Length));
+                                } else {
+                                    _returnData = "None";
+                                }
+                            }
 
                             // method return OK or return list 有 record    
                             if ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec)) {

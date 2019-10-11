@@ -32830,4 +32830,10 @@
   <data name="txtPokerCompTotalCommAmt" xml:space="preserve">
     <value>總公司佣金(萬)</value>
   </data>
+  <data name="wCashOut_M" xml:space="preserve">
+    <value>K錢(萬)</value>
+  </data>
+  <data name="txtFundProcessing" xml:space="preserve">
+    <value>資金處理</value>
+  </data> 
 </root>
