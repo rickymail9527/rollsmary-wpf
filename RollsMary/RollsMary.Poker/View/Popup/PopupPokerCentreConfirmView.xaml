@@ -1,0 +1,207 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Poker.View.Popup.PopupPokerCentreConfirmView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d ignore">
+
+    <Grid>
+        <Border BorderThickness="2">
+            <StackPanel Orientation="Vertical">
+                <StackPanel
+                    Margin="5,5,25,5"
+                    DataContext="{Binding PokerCentreConfirmModel}"
+                    Orientation="Vertical">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+
+                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition MinWidth="500" MaxWidth="700" />
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <!--  2019-03-27去掉出碼確認->出碼卡  -->
+                        <!--<StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" HorizontalAlignment="Right" Visibility="Collapsed">
+                            <TextBlock Text="{x:Static lang:Lang.global_txtPokerCardDisplay}" Style="{StaticResource FooterStyle}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Grid.Column="1" Grid.Row="0" Margin="10,0,0,0">
+                            <TextBlock Text="{Binding wPokerCentreConfirmCard}" Style="{StaticResource TextStyle_Data}" />
+                        </StackPanel>-->
+                        <StackPanel
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontSize="40"
+                                Style="{StaticResource FooterStyle}"
+                                Text="{x:Static lang:Lang.wAgentCode_Display}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="70,0,0,0"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontSize="40"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding wAgentCodeIn_Display}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontSize="40"
+                                Style="{StaticResource FooterStyle}"
+                                Text="{x:Static lang:Lang.wCName}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Margin="70,0,0,0"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontSize="40"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding wCName}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontSize="40"
+                                Style="{StaticResource FooterStyle}"
+                                Text="{x:Static lang:Lang.txtPokerActualAmt}" />
+                        </StackPanel>
+
+                        <!--  <StackPanel
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Margin="70,0,0,0"
+                            HorizontalAlignment="left"
+                            Orientation="Horizontal">
+                            <TextBlock FontSize="80" Text="{Binding wCurrCode}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="False">
+                                                <Setter Property="Foreground" Value="Red" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
+                                                <Setter Property="Foreground" Value="Blue" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>-->
+                        <StackPanel
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Margin="70,0,0,0"
+                            HorizontalAlignment="Left"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                Width="170"
+                                FontSize="80"
+                                Text="{Binding wCurrCode}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="False">
+                                                <Setter Property="Foreground" Value="Red" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
+                                                <Setter Property="Foreground" Value="Blue" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <TextBlock
+                                MinWidth="120"
+                                FontSize="80"
+                                Text="{Binding wChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                TextAlignment="Right">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="False">
+                                                <Setter Property="Foreground" Value="Red" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
+                                                <Setter Property="Foreground" Value="Blue" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock FontSize="80" Text="{x:Static lang:Lang.tenk}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="False">
+                                                <Setter Property="Foreground" Value="Red" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
+                                                <Setter Property="Foreground" Value="Blue" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <Border
+                                Margin="10,0,0,0"
+                                Style="{StaticResource BorderStyle_Tag}"
+                                Visibility="{Binding wIsKey, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Offset="0" Color="#F09F00" />
+                                        <GradientStop Offset="0.5" Color="#E19400" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <TextBlock Text="{x:Static lang:Lang.txtAddCapital}" />
+                            </Border>
+                        </StackPanel>
+                        <!--<StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="3" HorizontalAlignment="Right">
+                            <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource FooterStyle}" TextAlignment="Right"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"  Grid.Column="1" Grid.Row="3" Margin="10,0,0,0">
+                            <TextBlock Text="{Binding wRemark}" Style="{StaticResource TextStyle_Data}" />
+                        </StackPanel>-->
+                    </Grid>
+                </StackPanel>
+                <StackPanel
+                    Margin="5,5,5,5"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <Button
+                        Command="{Binding SubmitCommand}"
+                        Content="{x:Static lang:Lang.global_btnEnter}"
+                        IsDefault="True" />
+                    <Button
+                        Margin="5,0,0,0"
+                        Command="{Binding CancelCommand}"
+                        Content="{x:Static lang:Lang.global_btnCancel}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</local:BaseCore>

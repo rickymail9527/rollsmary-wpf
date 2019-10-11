@@ -1,0 +1,25 @@
+1.[SUNERP].[spq].[GetTelebetTranPlayTypeInfoList]
+2.[SUNERP].[spa].[SetTelebetTranPlayTypeInfo] 
+3.[SUNERP].[spa].[SetProcessTelebetTranPlayTypeInfo] 
+4.[RollsMary_Operate].[apiGet].[OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo]
+5.insert data into mFunction
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'POPUPSCMV3TELEBETTRANPLAYTYPEINFO')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction ( wFunctionCd,
+							wParentCd,
+							wNamespace,
+							wActionType,
+							wStatus,
+							wDllName,
+							wSort,
+							wChkStaffCard,
+							wChkActionCode,
+							wChkAuthStaffCard,
+							wChkAuthActionCode,
+							wChkIVR,
+							wIsKeepLog,
+							wReqAgentLock,
+							wDesc )
+	VALUES 
+	( 'POPUPSCMV3TELEBETTRANPLAYTYPEINFO', 'SCMV3TELBTRANLST', 'RollsMary.TeleBet.View.Popup.PopupSCMv3TelebetTranPlayTypeInfoView', 'UPDATE', 'A', 'RollsMary.TeleBet.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', N'' )
+END

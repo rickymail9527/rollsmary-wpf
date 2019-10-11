@@ -1,0 +1,40 @@
+CREATE TABLE [dbo].[mCompany_bk]
+(
+[RowID] [bigint] NOT NULL,
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__mCompany___wComp__1F6D30AB] DEFAULT ((0)),
+[wCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany___wCNam__206154E4] DEFAULT (''),
+[wEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany___wENam__2155791D] DEFAULT (''),
+[wShortName] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany___wShor__22499D56] DEFAULT (''),
+[wSortSeq] [int] NOT NULL CONSTRAINT [DF__mCompany___wSort__233DC18F] DEFAULT ((0)),
+[wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany___wCurr__2431E5C8] DEFAULT (''),
+[wLocation] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCompany___wLoca__25260A01] DEFAULT (''),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany___wStat__261A2E3A] DEFAULT (''),
+[wTerminateDate] [date] NULL,
+[wCageCount] [int] NULL,
+[wDrinkGrp] [int] NULL CONSTRAINT [DF__mCompany___wDrin__270E5273] DEFAULT ((0)),
+[wMapCompNo] [int] NULL,
+[wMain] [smallint] NULL CONSTRAINT [DF__mCompany___wMain__280276AC] DEFAULT ((0)),
+[wUpdBy] [bigint] NULL,
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCompany___wUpdD__28F69AE5] DEFAULT ([dbo].[fnUTC8Now]()),
+[wLastUpDt] [datetime2] NULL,
+[wLastDownDt] [datetime2] NULL,
+[wLastDownRowID] [bigint] NULL,
+[wUserGrp] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCompany___wUser__29EABF1E] DEFAULT (''),
+[wSmsStaff] [varchar] (800) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wRoomId] [smallint] NULL,
+[wTel] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wHaveStaff] [smallint] NOT NULL CONSTRAINT [DF__mCompany___wHave__2ADEE357] DEFAULT ((1)),
+[wNotForRolling] [smallint] NULL,
+[wRollingSeq] [int] NULL,
+[wHavePlaceStaff] [smallint] NULL CONSTRAINT [DF__mCompany___wHave__2BD30790] DEFAULT ((1)),
+[wLocationCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wLocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wTimeZoneId] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wSmsStaffCage] [varchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wEmail] [nvarchar] (300) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wCurrCodeAvailable] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wEmailMemberDept] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+) ON [OLTP_DFG]
+GO
+ALTER TABLE [dbo].[mCompany_bk] ADD CONSTRAINT [PK_mCompany_bk] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
