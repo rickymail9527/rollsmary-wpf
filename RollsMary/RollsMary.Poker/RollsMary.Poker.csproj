@@ -165,6 +165,7 @@
     <Compile Include="ViewModel\PokerDtlViewModel.cs" />
     <Compile Include="ViewModel\PokerCommRateSetViewModel.cs" />
     <Compile Include="ViewModel\PokerLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerAddCustViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupPokerTranViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupPokerEventDtlViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupPokerNewsContentDtlViewModel.cs" />
@@ -235,6 +236,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupPokerAddPlayerView.xaml.cs">
       <DependentUpon>PopupPokerAddPlayerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerAddCustView.xaml.cs">
+      <DependentUpon>PopupPokerAddCustView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupPokerEventDtlView.xaml.cs">
       <DependentUpon>PopupPokerEventDtlView.xaml</DependentUpon>
@@ -605,6 +609,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupPokerAddPlayerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerAddCustView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

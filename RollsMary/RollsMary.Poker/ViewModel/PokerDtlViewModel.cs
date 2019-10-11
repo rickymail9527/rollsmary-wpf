@@ -1296,6 +1296,7 @@ namespace RollsMary.Poker.ViewModel {
                         CompetitionRID = PokerTranData.CompetitionRID,
                         CageCodeIn = PokerTranData.CageCodeIn,
                         TableRID = PokerTranData.TableRID,
+                        TableType = PokerTranData.TableType,
                         CurrCode = PokerTranData.CurrCode,
                         PokerDate = PokerTranData.PokerDate,
                         StartDT = PokerTranData.StartDT,

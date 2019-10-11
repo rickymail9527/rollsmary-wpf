@@ -1274,7 +1274,7 @@
         public const string POKEREVENT = "POKEREVENT";
         public const string POKEREVENTDTL = "POKEREVENTDTL";
         public const string POPUPPOKERTRAN = "POPUPPOKERTRAN";
-
+        public const string POPUPPOKERADDCUST = "POPUPPOKERADDCUST";
 
 
         // KPI
