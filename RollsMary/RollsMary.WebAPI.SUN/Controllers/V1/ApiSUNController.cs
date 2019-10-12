@@ -1384,7 +1384,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         is_activate_poker = _m.wIsActivatePoker ?? 'N',
                         mthend_account_type_name = _m.wMthEnd_AccountTypeName,
                         mthend_account_subtype_name = _m.wMthEnd_AccountSubTypeName,
-                        mthend_account_type_code = _m.wMthEnd_AccountTypeCode
+                        mthend_account_type_code = _m.wMthEnd_AccountTypeCode,
+                        arrears_100_days = _m.wArrears_100_days,
+                        membership_due_dateTime = _m.wmembership_due_dateTime,
+                        membership_level_dueDateTime = _m.wmembership_level_dueDateTime,
+                        bigPlayer_1000 = _m.wBigPlayer_1000,
+                        bigPlayer_3000 = _m.wBigPlayer_3000,
+                        bigPlayer_5000 = _m.wBigPlayer_5000
 
                     }).ToList();
 

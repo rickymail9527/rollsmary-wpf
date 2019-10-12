@@ -1699,6 +1699,12 @@
       <Column Name="wMthEnd_AccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wMthEnd_AccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wMthEnd_AccountTypeCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wArrears_100_days" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wmembership_due_dateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wmembership_level_dueDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wBigPlayer_1000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wBigPlayer_3000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wBigPlayer_5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

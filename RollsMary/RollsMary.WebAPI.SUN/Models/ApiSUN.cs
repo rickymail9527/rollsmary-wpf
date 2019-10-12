@@ -64,6 +64,14 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string mthend_account_type_name { get; set; }
         public string mthend_account_subtype_name { get; set; }
         public string mthend_account_type_code { get; set; }
+        public char? arrears_100_days { get; set; }
+        public DateTime? membership_due_dateTime { get; set; }
+        public DateTime? membership_level_dueDateTime { get; set; }
+        public char? bigPlayer_1000 { get; set; }
+        public char? bigPlayer_3000 { get; set; }
+        public char? bigPlayer_5000 { get; set; }
+
+
     }
 
 
