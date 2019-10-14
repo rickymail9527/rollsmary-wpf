@@ -32814,5 +32814,8 @@
   </data>
   <data name="txtFundProcessing" xml:space="preserve">
     <value>資金處理</value>
-  </data> 
+  </data>
+  <data name="typeRROVETRANDETAILRPT_Report" xml:space="preserve">
+    <value>巨額交易資料報表</value>
+  </data>
 </root>

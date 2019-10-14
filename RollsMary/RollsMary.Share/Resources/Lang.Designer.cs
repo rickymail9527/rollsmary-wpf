@@ -77739,6 +77739,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 巨額交易資料報表.
+        /// </summary>
+        public static string typeRROVETRANDETAILRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRROVETRANDETAILRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 巨額報表.
         /// </summary>
         public static string typeRROVETRANRPT_Report {
