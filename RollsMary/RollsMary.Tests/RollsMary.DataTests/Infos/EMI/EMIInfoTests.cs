@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Transactions;
 
 namespace RollsMary.Data.Infos.EMI.Tests {
     [TestFixture()]
@@ -394,7 +395,250 @@ namespace RollsMary.Data.Infos.EMI.Tests {
             }
         }
 
+        [Test()]
+        public void SetUsrCapitalTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetUsrCapital")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUsrCapital").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetUsrCapitalResult> _rtnList = null;
 
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetUsrCapital(JsonConvert.DeserializeObject<SetUsrCapitalRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void SetUsrChipTranTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetUsrChipTran")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUsrChipTran").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetUsrChipTranResult> _rtnList = null;
+
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetUsrChipTran(JsonConvert.DeserializeObject<SetUsrChipTranRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void SetUsrChipTranEditTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetUsrChipTranEdit")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUsrChipTranEdit").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetUsrChipTranEditResult> _rtnList = null;
+
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetUsrChipTranEdit(JsonConvert.DeserializeObject<SetUsrChipTranEditRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void SetUsrChipTranWithdrawTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetUsrChipTranWithdraw")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUsrChipTranWithdraw").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetUsrChipTranWithdrawResult> _rtnList = null;
+
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetUsrChipTranWithdraw(JsonConvert.DeserializeObject<SetUsrChipTranWithdrawRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void SetUsrDepositWithdrawRequestTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SetUsrDepositWithdrawRequest")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUsrDepositWithdrawRequest").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    int? _rtnErrCode = null;
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<SetUsrDepositWithdrawRequestResult> _rtnList = null;
+
+                    try {
+                        if (Func.IsSetUnitTestCase(_t.wType)) {
+                            using (TransactionScope scope = new TransactionScope()) {
+                                _rtnList = __info.SetUsrDepositWithdrawRequest(JsonConvert.DeserializeObject<SetUsrDepositWithdrawRequestRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+                                _t.wRtnErrCode = _rtnErrCode;
+                                _t.wRtnMsg = _rtnMsg;
+                            }
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
 
         /// <summary>
         /// This function will run after all selected test in this class is finished.

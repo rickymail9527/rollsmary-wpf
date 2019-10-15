@@ -352,6 +352,10 @@ namespace RollsMary.Poker.ViewModel.Popup {
                             PokerTranAgentRollStatus = "T",
                             StartDT = item.StartDT,
                             EndDT = item.EndDT,
+                            CustCName = item.CustCName,
+                            CustType = item.CustType,
+                            CustNickName = item.CustNickName,
+                            CustRid = item.CustRid ?? 0,
                             UpdBy = base.UpdateUserRid ?? 0,
                             UpdDT = DateTime.Now.AddHours(8)
                         });

@@ -1,4 +1,6 @@
 ﻿using RollsMary.Base.View;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace RollsMary.Poker.View {
     /// <summary>
@@ -19,6 +21,18 @@ namespace RollsMary.Poker.View {
         public override void ResetViewModel() {
             base.ResetViewModel();
             this.DataContext = ViewModel.ViewModelLocator.PokerDtlV2(null);
+        }
+
+        private void Button_MouseRightButtonUp(object sender, MouseButtonEventArgs e) {
+            e.Handled = true;
+        }
+
+        private void Button_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) {
+            var button = sender as Button;
+            if (button != null) {
+                button.ContextMenu.DataContext = button.DataContext;
+                button.ContextMenu.IsOpen = true;
+            }
         }
     }
 }

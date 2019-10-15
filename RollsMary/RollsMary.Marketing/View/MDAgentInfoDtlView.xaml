@@ -953,7 +953,7 @@
                                                 </GridViewColumn>
 
                                                 <!--  其它賭廳  -->
-                                                <GridViewColumn Width="110" Header="{x:Static lang:Lang.txtOtherCasino}">
+                                                <!--<GridViewColumn Width="110" Header="{x:Static lang:Lang.txtOtherCasino}">
                                                     <GridViewColumn.HeaderContainerStyle>
                                                         <Style TargetType="{x:Type GridViewColumnHeader}">
                                                             <Setter Property="IsHitTestVisible" Value="False" />
@@ -968,7 +968,7 @@
                                                                 Text="{Binding wOtherCasino, Mode=TwoWay}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
+                                                </GridViewColumn>-->
 
                                                 <!--  (年/月 - 年/月)  -->
                                                 <GridViewColumn>

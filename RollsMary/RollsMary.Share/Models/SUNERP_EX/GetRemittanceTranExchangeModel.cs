@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace RollsMary.Share.Models.SUNERP_EX {
@@ -59,6 +58,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public string Remark { get; set; }
         public string DtlRemark { get; set; }
+        public string ToCageRemark { get; set; }
         public string Store { get; set; }
         public string IsPriority { get; set; }
         public int RecStatus { get; set; }
@@ -77,7 +77,9 @@ namespace RollsMary.Share.Models.SUNERP_EX {
 
         public string UpdByExchangeCName { get; set; }
         public string AuthByExchangeCName { get; set; }
+        public string ReservedByCName { get; set; }
 
+        public long BatchRowID { get; set; }
         public DateTime CrtTimestampSync { get; set; }
         public string UUID { get; set; }
         public long? UpdByExchange { get; set; }
@@ -87,7 +89,10 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public string ResponseStatus { get; set; }
         public string RecStatusExchange { get; set; }
 
+        public string CancelRemark { get; set; }
+
         public int RecordCount { get; set; }
 
+        public char WithStore { get; set; }
     }
 }

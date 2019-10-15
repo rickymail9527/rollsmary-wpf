@@ -52,10 +52,13 @@ namespace RollsMary.Web.Api_For_UO {
 
 
                     string _postData = string.Empty;
+                    //2019-10-10_11:39:57 加上PostData Log到RollsMary_Sync.dbo.eAPILogDone
+                    string _postDataLogStr = string.Empty;
                     if (Request.Form.Count > 0) {
                         __valCollect = Request.Form;
                         foreach (string _key in Request.Form.AllKeys) {
                             _postData += string.Format("{0}={1}&", _key, Request.Form.GetValues(_key)[0]);
+                            _postDataLogStr += string.Format("[{0}={1}]&", _key, Request.Form.GetValues(_key)[0]);
                         }
                     } else
                         __valCollect = SysUtil.Decrpt_And_Convert(Request.RawUrl, false);
@@ -127,7 +130,8 @@ namespace RollsMary.Web.Api_For_UO {
                         _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, _xmlResponse);
                         //2019-08-21 18:01:52 加API Log
                         try {
-                            _webApiInfo.WriteApiLog(99, "AgentCard", Request.RawUrl, JsonConvert.SerializeObject(__valCollect), "O", "API_UO_Other", _xmlResponse, 0, "C");
+                            //2019-10-10_11:39:57 加上PostData Log到RollsMary_Sync.dbo.eAPILogDone
+                            _webApiInfo.WriteApiLog(99, "AgentCard", Request.RawUrl, _postDataLogStr + JsonConvert.SerializeObject(__valCollect), "O", "API_UO_Other", _xmlResponse, 0, "C");
                         } finally { }
                     } else {
                         SysUtil.XmlResponse(null, false);
@@ -135,7 +139,7 @@ namespace RollsMary.Web.Api_For_UO {
                 } catch (Exception ex) {
                     _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, "", ex);
                     try {
-                        _webApiInfo.WriteApiLog(99, "AgentCard", Request.RawUrl, JsonConvert.SerializeObject(__valCollect), "O", "API_UO_Other", ex.Message + ex.StackTrace, 0, "C");
+                        _webApiInfo.WriteApiLog(99, "AgentCard", Request.RawUrl,  JsonConvert.SerializeObject(__valCollect), "O", "API_UO_Other", ex.Message + ex.StackTrace, 0, "C");
                     } finally { }
                 }
             }

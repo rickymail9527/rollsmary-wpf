@@ -22,7 +22,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Rollsmary")]
 	public partial class SUNDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
     #endregion
 		
 		public SUNDataContext() : 
-				base(global::RollsMary.WebAPI.SUN.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -570,6 +570,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAgentCode, pStartDatetime);
 			return ((ISingleResult<SUN_GetAgentResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentInfoByQR")]
+		public ISingleResult<SUN_GetAgentInfoByQRResult> SUN_GetAgentInfoByQR([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUN_GetAgentInfoByQRResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -21840,6 +21847,68 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 				if ((this._wIsActivatePoker != value))
 				{
 					this._wIsActivatePoker = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetAgentInfoByQRResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode;
+		
+		private string _wCName;
+		
+		public SUN_GetAgentInfoByQRResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
 				}
 			}
 		}

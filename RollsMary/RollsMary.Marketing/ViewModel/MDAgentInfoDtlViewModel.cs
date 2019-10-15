@@ -113,7 +113,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         public List<Option> YearLstResult {
             get {
-                return YearLst.Options;
+                return MDYearLst.Options;
             }
         }
 
@@ -2001,11 +2001,13 @@ namespace RollsMary.Marketing.ViewModel {
         private async void Load_AgentDoc(string pAgentCodeIn) {
             try {
                 //IsAgentDocBusy = true;
-                GetDocumentByCategoryType_MarketingRp _docRp = await _repository.GetDocumentByCategoryType_MarketingAsync(new GetDocumentByCategoryType_MarketingRt() {
-                    pRefRID = Int32.Parse(pAgentCodeIn),
+                GetDocumentByCategoryType_MarketingRt _rt = new GetDocumentByCategoryType_MarketingRt() {
+                    pRefRID = Int64.Parse(pAgentCodeIn),
                     pCategory = FileCategory.AgentMD.ToString(), pSizeType = "O",
                     pType = ""
-                });
+                };
+
+                GetDocumentByCategoryType_MarketingRp _docRp = await _repository.GetDocumentByCategoryType_MarketingAsync(_rt);
 
                 //GetDocumentByRefRidRp _docRp = await _repository.GetDocumentByRefRid(new GetDocumentByRefRidRt() {
                 //    pRefRID = Int32.Parse(pAgentCodeIn),
@@ -2154,7 +2156,7 @@ namespace RollsMary.Marketing.ViewModel {
                         wFromMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
                         wToYear = DateTime.Now.Year.ToString(),
                         wToMonth = DateTime.Now.Month.ToString().Length == 1 ? "0" + DateTime.Now.Month.ToString() : DateTime.Now.Month.ToString(),
-                        wOtherComp = "SUNCITY",
+                        wOtherComp = "",
                         wCurrCode = "HKD",
                         RecordState = "I",
                         wRollingMonthAmt = 0,
@@ -2952,6 +2954,8 @@ namespace RollsMary.Marketing.ViewModel {
                             _oldData.wRemark = _data.wRemark;
                             _oldData.wUpdDt = _data.wUpdDt;
                             _oldData.wUpdCName = _data.wUpdCName;
+                            _oldData.wStartDateTime = new DateTime(Convert.ToInt32(_data.wFromYear), Convert.ToInt32(_data.wFromMonth), ((DateTime)_data.wStartDateTime).Day);
+                            _oldData.wEndDateTime = new DateTime(Convert.ToInt32(_data.wToYear), Convert.ToInt32(_data.wToMonth), ((DateTime)_data.wEndDateTime).Day);
                         }
                         RaisePropertyChanged("GetEAgentMDOtherInfoLst_OtherRolling");
                     }
@@ -3005,10 +3009,10 @@ namespace RollsMary.Marketing.ViewModel {
                             AgentTypeIdentityLstResult = new GetAgentTypeIdentityLstResult();
                             AgentTypeIdentityLstResult = _rp.wLst.FirstOrDefault();
                             if (AgentTypeIdentityLstResult.wAgentIdentity.ToLower().Contains("agent")) {
-                                LoyaltyRatingLst = Share.Global.OptionLst.LoyaltyRatingOptLst.AgentOptions;
+                                LoyaltyRatingLst = LoyaltyRatingOptLst.AgentOptions;
                                 ShowLoyaltyRating = Visibility.Visible;
                             } else if (AgentTypeIdentityLstResult.wAgentIdentity.ToLower().Contains("share")) {
-                                LoyaltyRatingLst = Share.Global.OptionLst.LoyaltyRatingOptLst.ShareOptions;
+                                LoyaltyRatingLst = LoyaltyRatingOptLst.ShareOptions;
                                 ShowLoyaltyRating = Visibility.Visible;
                             } else {
                                 ShowLoyaltyRating = Visibility.Collapsed;

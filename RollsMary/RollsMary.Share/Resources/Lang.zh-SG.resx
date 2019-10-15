@@ -30651,22 +30651,22 @@
     <value>轉場的入場/離場</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_S" xml:space="preserve">
-    <value>沒有在其他機關入股或有批額及有轉碼</value>
+    <value>在其他機關沒有入股, 批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_A" xml:space="preserve">
-    <value>有在其他機關有批額及有轉碼</value>
+    <value>在其他機關有批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_B" xml:space="preserve">
-    <value>有在其他機關入股</value>
+    <value>在其他機關有入股, 批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_C" xml:space="preserve">
     <value>在其他機關業績高於本公司</value>
   </data>
   <data name="txtLoyaltyRating_AGENT_A" xml:space="preserve">
-    <value>沒有在其他機關入股或有批額及有轉碼</value>
+    <value>在其他機關沒有入股, 批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_AGENT_B" xml:space="preserve">
-    <value>有在其他機關有批額及有轉碼</value>
+    <value>在其他機關有批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_AGENT_C" xml:space="preserve">
     <value>在其他機關業績高於本公司</value>
@@ -31889,7 +31889,7 @@
   <data name="msgBookingHotelOfSunTrip" xml:space="preserve">
     <value>請選擇酒店訂單</value>
   </data>
-  <data name="typeSUNERP_REMITTANCE_EXCHNAGE_Core" xml:space="preserve">
+  <data name="typeSUNERP_REMITTANCE_EXCHANGE_Core" xml:space="preserve">
     <value>匯款交易</value>
   </data>
   <data name="typeRPITCONTACTRPT_Report" xml:space="preserve">
@@ -31979,7 +31979,7 @@
   <data name="txtRollingCallRtnSMS" xml:space="preserve">
     <value>現金退碼</value>
   </data>
-   <data name="action_UPDATE_CI_COMM_Core" xml:space="preserve">
+  <data name="action_UPDATE_CI_COMM_Core" xml:space="preserve">
     <value>更新公司IOU額外權限</value>
   </data>
 </root>

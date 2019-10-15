@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace RollsMary.WebAPI.SUN.Models {
+namespace RollsMary.WebAPI.UE.Models {
     // 1   Get Agent(戶口信息)
     public class AgentInfoLst : WsMsg {
         public List<AgentInfo> data { get; set; }

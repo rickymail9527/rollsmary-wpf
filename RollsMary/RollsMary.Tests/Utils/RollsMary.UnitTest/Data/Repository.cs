@@ -110,6 +110,33 @@ namespace RollsMary.UnitTest.Data {
             return _rsltList;
         }
 
+        public static List<TestStoreProcObjectInfo> GetStoredProcedureObjectInfo(string schema, string storedProcedureName, string projectName = "ROLLSMARY") {
+            List<TestStoreProcObjectInfo> _rsltList = new List<TestStoreProcObjectInfo>();
+
+            using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
+                using (SqlCommand _sqlCmd = new SqlCommand()) {
+                    _sqlCmd.Connection = _sqlConn;
+
+                    if (_sqlCmd.Connection.State != ConnectionState.Open)
+                        _sqlCmd.Connection.Open();
+
+                    _sqlCmd.CommandType = CommandType.Text;
+                    _sqlCmd.CommandText = @"SELECT  OBJECT_ID('" + schema + "." + storedProcedureName + @"') AS wOjectId;";
+
+                    _sqlCmd.Notification = null;
+
+                    DataTable _tbl = new DataTable();
+
+                    using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
+                        _tbl.Load(_reader);
+                        _rsltList = _tbl.DataTableToList<TestStoreProcObjectInfo>();
+                    }
+                }
+            }
+
+            return _rsltList;
+        }
+
         public static List<ResultSetModel> GetStoredProcedureResultListStructure(string schema, string storedProcedureName, string projectName = "ROLLSMARY") {
             List<ResultSetModel> _rsltList = new List<ResultSetModel>();
 

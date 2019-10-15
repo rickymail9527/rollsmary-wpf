@@ -4,9 +4,11 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:behav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:cmd="clr-namespace:GalaSoft.MvvmLight.Command;assembly=GalaSoft.MvvmLight.Platform"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ignore="http://www.ignore.com"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
@@ -59,7 +61,7 @@
                         CanUserDeleteRows="False"
                         CanUserResizeColumns="True"
                         CanUserResizeRows="False"
-                        CanUserSortColumns="False"
+                        CanUserSortColumns="True"
                         EnableColumnVirtualization="True"
                         EnableRowVirtualization="True"
                         GridLinesVisibility="None"
@@ -71,7 +73,11 @@
                         ScrollViewer.VerticalScrollBarVisibility="Disabled"
                         SelectionMode="Single"
                         SelectionUnit="FullRow">
-
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Sorting">
+                                <cmd:EventToCommand  Command="{Binding DataGridSortingCommand}"  PassEventArgsToCommand="True" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
                         <DataGrid.ItemContainerStyle>
                             <Style TargetType="DataGridRow">
 
@@ -253,6 +259,7 @@
                                 Width="Auto"
                                 MinWidth="130"
                                 Binding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}"
+                                SortMemberPath="wCompName"
                                 Header="{x:Static lang:Lang.txtCompany}" />
                             <DataGridTextColumn
                                 Width="Auto"
@@ -272,14 +279,16 @@
                             <DataGridTextColumn
                                 Width="Auto"
                                 MinWidth="130"
+                                SortMemberPath="wCurrName"
                                 Binding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                 Header="{x:Static lang:Lang.global_txtCurrCode}" />
                             <DataGridTextColumn
                                 Width="Auto"
                                 MinWidth="130"
+                                SortMemberPath="wSettleCurrName"
                                 Binding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                 Header="{x:Static lang:Lang.txtSettleCurrCode}" />
-                            <DataGridTemplateColumn MinWidth="130" Header="{x:Static lang:Lang.wStatus}">
+                            <DataGridTemplateColumn MinWidth="130" Header="{x:Static lang:Lang.wStatus}" SortMemberPath="wStatus">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}" Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options_Roll_ATA_Hdr}}" />

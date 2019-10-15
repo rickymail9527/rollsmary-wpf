@@ -382,6 +382,11 @@ namespace RollsMary.Agent.Service {
 
         Task<GetRemittanceLabelRp> GetRemittanceLabelAsync(GetByAgentCodeIn pRt);
 
+        //BlackList
+        Task<GetBlackList_ByRowIDRp> GetBlackList_ByRowID(long RowID);
+        Task<SetBaseRp> SetBlackList(System.Collections.Generic.List<GetBlackList_ByRowIDResult> pAgentRoveData, char pActionType);
+        Task<GetBlackListListRp> GetBlackListLst(GetBlackListListRt pRt);
+
         #region SUNERP
 
         Task<GetAgentSummaryProfileNotifyByAgentCodeInRp> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt);
@@ -404,6 +409,8 @@ namespace RollsMary.Agent.Service {
     
         Task<SendTelbAgentResetWebPasswordSMSRp> SendTelbAgentResetWebPasswordSMSAsync(SendTelbAgentResetWebPasswordSMSRt pRt);
         DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt);
+
+        CheckAgentIsCategoryInActiveWhiteListRp CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt);
 
     }
 }

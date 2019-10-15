@@ -20,6 +20,9 @@ namespace RollsMary.Data.RequestModels.Others {
         public char pIsCancel;
 
         [DataMember]
+        public char pIsReserved;
+
+        [DataMember]
         public long pUpdBy;
 
         [DataMember]
