@@ -3840,7 +3840,7 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnSwitchEditCommand() {
-            if(ParamIn.bActionType == ActionType.EDIT)
+            if (ParamIn.bActionType == ActionType.EDIT)
                 __bInputBtnClicked = false;
             VisCardDtl = Visibility.Collapsed;
             VisEditForm = Visibility.Visible;
@@ -3865,7 +3865,6 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnInputSourceCommand() {
-            __bInputBtnClicked = true;
             //戶口必填
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                 ShowMessage(DialogType.Error, Lang.txtMsgInfoAgentRequired);
@@ -3886,6 +3885,8 @@ namespace RollsMary.Rolling.ViewModel {
                 ShowMessage(DialogType.Warning, Lang.msgRequireChipAndCurrCode);
                 return;
             }
+
+            __bInputBtnClicked = true;
 
             if (InputChip > 0) {
                 Call_FinancialCentre(InputChip);
