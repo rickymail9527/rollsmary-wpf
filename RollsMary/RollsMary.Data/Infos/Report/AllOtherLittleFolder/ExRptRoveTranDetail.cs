@@ -69,41 +69,41 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["B" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.TranType) ? "" : RoveTranTypeOptLst.Options.Where(w => w.Key == item.TranType).FirstOrDefault()?.Title;//交易類型
                         _tempWS.Cells["C" + _rowNumStr].Value = item.CurrCode;//交易貨幣
                         _tempWS.Cells["D" + _rowNumStr].Value = item.CompCName;//場館
-                        _tempWS.Cells["E" + _rowNumStr].Value = item.AgentCodeIn;//戶口編號
-                        _tempWS.Cells["F" + _rowNumStr].Value = item.AgentCode_Display;//戶口名稱
+                        _tempWS.Cells["E" + _rowNumStr].Value = item.AgentCode_Display;//戶口編號
+                        _tempWS.Cells["F" + _rowNumStr].Value = item.AgentCName;//戶口名稱
                         _tempWS.Cells["G" + _rowNumStr].Value = item.AgentIDNo;//證件編號
                         _tempWS.Cells["H" + _rowNumStr].Value = item.CustName;//客人
                         _tempWS.Cells["I" + _rowNumStr].Value = item.CusIDNo;//證件編號
                         _tempWS.Cells["J" + _rowNumStr].Value = item.VIPCardNo;//客人VPI考號
-                        _tempWS.Cells["K" + _rowNumStr].Value = item.CapitalAmtM;//本金（M）
+                        _tempWS.Cells["K" + _rowNumStr].Value = (item.CapitalAmtM == null || item.CapitalAmtM == 0) ? null : ((decimal)item.CapitalAmtM / 10000).ToString(ConstantString.STR_AMT_FORMAT);//本金（M）
                         _tempWS.Cells["L" + _rowNumStr].Value = item.PitIOURefNo;//借款單編號
-                        _tempWS.Cells["M" + _rowNumStr].Value = item.CapitalAmtCC;//本金（卡C）
-                        _tempWS.Cells["N" + _rowNumStr].Value = item.CapitalAmtC;//本金（C）
-                        _tempWS.Cells["O" + _rowNumStr].Value = item.CapitalAmtWC;//本金(WC)
-                        _tempWS.Cells["P" + _rowNumStr].Value = item.CapitalAmtCA;//本金（現碼）
-                        _tempWS.Cells["Q" + _rowNumStr].Value = item.CapitalAmtSM;//本金（存M）
-                        _tempWS.Cells["R" + _rowNumStr].Value = item.CapitalAmtCH;//本金（泥）
-                        _tempWS.Cells["S" + _rowNumStr].Value = item.CapitalAmtCCRD;//本金（碌卡）
-                        _tempWS.Cells["T" + _rowNumStr].Value = item.CapitalAmtWKM;//本金（工作碼M）
-                        _tempWS.Cells["U" + _rowNumStr].Value = item.CapitalAmtWKC;//本金（工作碼卡C）
-                        _tempWS.Cells["V" + _rowNumStr].Value = item.CapitalAmtPM;//本金（Poker碼M）
-                        _tempWS.Cells["W" + _rowNumStr].Value = item.CapitalAmtPC;//本金（Poker碼卡C）
-                        _tempWS.Cells["X" + _rowNumStr].Value = item.CapitalAmtSum;//總本金
-                        _tempWS.Cells["Y" + _rowNumStr].Value = item.WinLossAmt;//輸贏數
-                        _tempWS.Cells["Z" + _rowNumStr].Value = item.LeaveAmtR;//離枱(回M)
-                        _tempWS.Cells["AA" + _rowNumStr].Value = item.LeaveAmtD;//離枱(存)
-                        _tempWS.Cells["AB" + _rowNumStr].Value = item.LeaveAmtT;//離枱(袋)
-                        _tempWS.Cells["AC" + _rowNumStr].Value = item.LeaveAmtTIP;//離枱(小費)
-                        _tempWS.Cells["AD" + _rowNumStr].Value = item.LeaveAmtK;//離枱(取現)
-                        _tempWS.Cells["AE" + _rowNumStr].Value = item.LeaveAmtS;//離枱(轉)
-                        _tempWS.Cells["AF" + _rowNumStr].Value = item.IOUAmount;//借款
-                        _tempWS.Cells["AG" + _rowNumStr].Value = item.IOUSetAmount;//還款 
+                        _tempWS.Cells["M" + _rowNumStr].Value = (item.CapitalAmtCC == null || item.CapitalAmtCC == 0) ? null : ((decimal)item.CapitalAmtCC / 10000).ToString(ConstantString.STR_AMT_FORMAT);//本金（卡C）
+                        _tempWS.Cells["N" + _rowNumStr].Value = (item.CapitalAmtC == null || item.CapitalAmtC == 0) ? null : ((decimal)item.CapitalAmtC / 10000).ToString(ConstantString.STR_AMT_FORMAT); //本金（C）
+                        _tempWS.Cells["O" + _rowNumStr].Value = (item.CapitalAmtWC == null || item.CapitalAmtWC == 0) ? null : ((decimal)item.CapitalAmtWC / 10000).ToString(ConstantString.STR_AMT_FORMAT); //本金(WC)
+                        _tempWS.Cells["P" + _rowNumStr].Value = (item.CapitalAmtCA == null || item.CapitalAmtCA == 0) ? null : ((decimal)item.CapitalAmtCA / 10000).ToString(ConstantString.STR_AMT_FORMAT); //本金（現碼）
+                        _tempWS.Cells["Q" + _rowNumStr].Value = (item.CapitalAmtSM == null || item.CapitalAmtSM == 0) ? null : ((decimal)item.CapitalAmtSM / 10000).ToString(ConstantString.STR_AMT_FORMAT); //本金（存M）
+                        _tempWS.Cells["R" + _rowNumStr].Value = (item.CapitalAmtCH == null || item.CapitalAmtCH == 0) ? null : ((decimal)item.CapitalAmtCH / 10000).ToString(ConstantString.STR_AMT_FORMAT); //本金（泥）
+                        _tempWS.Cells["S" + _rowNumStr].Value = (item.CapitalAmtCCRD == null || item.CapitalAmtCCRD == 0) ? null : ((decimal)item.CapitalAmtCCRD / 10000).ToString(ConstantString.STR_AMT_FORMAT); //本金（碌卡）
+                        _tempWS.Cells["T" + _rowNumStr].Value = (item.CapitalAmtWKM == null || item.CapitalAmtWKM == 0) ? null : ((decimal)item.CapitalAmtWKM / 10000).ToString(ConstantString.STR_AMT_FORMAT); //本金（工作碼M）
+                        _tempWS.Cells["U" + _rowNumStr].Value = (item.CapitalAmtWKC == null || item.CapitalAmtWKC == 0) ? null : ((decimal)item.CapitalAmtWKC / 10000).ToString(ConstantString.STR_AMT_FORMAT); //本金（工作碼卡C）
+                        _tempWS.Cells["V" + _rowNumStr].Value = (item.CapitalAmtPM == null || item.CapitalAmtPM == 0) ? null : ((decimal)item.CapitalAmtPM / 10000).ToString(ConstantString.STR_AMT_FORMAT); //本金（Poker碼M）
+                        _tempWS.Cells["W" + _rowNumStr].Value = (item.CapitalAmtPC == null || item.CapitalAmtPC == 0) ? null : ((decimal)item.CapitalAmtPC / 10000).ToString(ConstantString.STR_AMT_FORMAT); //本金（Poker碼卡C）
+                        _tempWS.Cells["X" + _rowNumStr].Value = item.CapitalAmtSum == null ? 0.ToString(ConstantString.STR_AMT_FORMAT) : ((decimal)item.CapitalAmtSum / 10000).ToString(ConstantString.STR_AMT_FORMAT);//總本金
+                        _tempWS.Cells["Y" + _rowNumStr].Value = (item.WinLossAmt == null || item.WinLossAmt == 0) ? null : ((decimal)item.WinLossAmt / 10000).ToString(ConstantString.STR_AMT_FORMAT); //輸贏數
+                        _tempWS.Cells["Z" + _rowNumStr].Value = (item.LeaveAmtR == null || item.LeaveAmtR == 0) ? null : ((decimal)item.LeaveAmtR / 10000).ToString(ConstantString.STR_AMT_FORMAT);//離枱(回M)
+                        _tempWS.Cells["AA" + _rowNumStr].Value = (item.LeaveAmtD == null || item.LeaveAmtD == 0) ? null : ((decimal)item.LeaveAmtD / 10000).ToString(ConstantString.STR_AMT_FORMAT);//離枱(存)
+                        _tempWS.Cells["AB" + _rowNumStr].Value = (item.LeaveAmtT == null || item.LeaveAmtT == 0) ? null : ((decimal)item.LeaveAmtT / 10000).ToString(ConstantString.STR_AMT_FORMAT);//離枱(袋)
+                        _tempWS.Cells["AC" + _rowNumStr].Value = (item.LeaveAmtTIP == null || item.LeaveAmtTIP == 0) ? null : ((decimal)item.LeaveAmtTIP / 10000).ToString(ConstantString.STR_AMT_FORMAT);//離枱(小費)
+                        _tempWS.Cells["AD" + _rowNumStr].Value = (item.LeaveAmtK == null || item.LeaveAmtK == 0) ? null : ((decimal)item.LeaveAmtK / 10000).ToString(ConstantString.STR_AMT_FORMAT);//離枱(取現)
+                        _tempWS.Cells["AE" + _rowNumStr].Value = (item.LeaveAmtS == null || item.LeaveAmtS == 0) ? null : ((decimal)item.LeaveAmtS / 10000).ToString(ConstantString.STR_AMT_FORMAT);//離枱(轉)
+                        _tempWS.Cells["AF" + _rowNumStr].Value = (item.IOUAmount == null || item.IOUAmount == 0) ? null : ((decimal)item.IOUAmount / 10000).ToString(ConstantString.STR_AMT_FORMAT);//借款
+                        _tempWS.Cells["AG" + _rowNumStr].Value = (item.IOUSetAmount == null || item.IOUSetAmount == 0) ? null : ((decimal)item.IOUSetAmount / 10000).ToString(ConstantString.STR_AMT_FORMAT);//還款 
                         _tempWS.Cells["AH" + _rowNumStr].Value = item.IOURefNo;//借款單編號 
                         _tempWS.Cells["AI" + _rowNumStr].Value = item.RoveRefNo;//巨額報告書編號 
                         _tempWS.Cells["AJ" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.StoreType) ? "" : RoveStoreTypeOptLst.Options.Where(w => w.Key == item.StoreType).FirstOrDefault()?.Title;//存取類型 
                         _tempWS.Cells["AK" + _rowNumStr].Value = item.StoreCurrCode;//存取貨幣
                         _tempWS.Cells["AL" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.StoreTranType) ? "" : PropsChipTranTypeLst.Options.Where(w => w.Key == item.StoreTranType).FirstOrDefault()?.Title;//類別
-                        _tempWS.Cells["AM" + _rowNumStr].Value = item.StoreAmt;//存取金額
+                        _tempWS.Cells["AM" + _rowNumStr].Value = (item.StoreAmt == null || item.StoreAmt == 0) ? null : ((decimal)item.StoreAmt / 10000).ToString(ConstantString.STR_AMT_FORMAT); //存取金額
                         _tempWS.Cells["AN" + _rowNumStr].Value = item.Remark;//備註
 
                         _rowNum++;
