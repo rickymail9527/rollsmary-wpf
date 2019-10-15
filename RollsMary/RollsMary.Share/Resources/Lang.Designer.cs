@@ -36141,6 +36141,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請按&quot;輸入&quot;鍵。.
+        /// </summary>
+        public static string txtInputBtnNotClicked {
+            get {
+                return ResourceManager.GetString("txtInputBtnNotClicked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 金額仍未輸入.
         /// </summary>
         public static string txtInputErr_Amount {
