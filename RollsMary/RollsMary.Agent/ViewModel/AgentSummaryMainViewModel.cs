@@ -295,6 +295,8 @@ namespace RollsMary.Agent.ViewModel {
         #region public functions
         public override void Preload() {
             bool _isCorrectParam = false;
+            ShowCRMTopBar = false;
+            ShowCRMRightBar = false;
 
             //DICJ
             if (LoginInfo.wIsDICJ) {
@@ -382,6 +384,7 @@ namespace RollsMary.Agent.ViewModel {
         #region private functions
         private void OnRightBarClickCommand() {
 
+
             if (CheckCRMBar_Special_Right(__PageAgentCodeIn)) {
                 if (!ShowCRMRightBar) {
                     Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
@@ -389,7 +392,11 @@ namespace RollsMary.Agent.ViewModel {
                     ShowCRMRightBar = !ShowCRMRightBar;
                 }
             } else {
-                ShowCRMRightBar = !ShowCRMRightBar;
+                if (!ShowCRMRightBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SCHEDULE");
+                } else {
+                    ShowCRMRightBar = !ShowCRMRightBar;
+                }
             }
 
             if (__crmBarV2_OnOff && __loadCRMAfterExpandRightBar) {
@@ -408,7 +415,13 @@ namespace RollsMary.Agent.ViewModel {
                     ShowCRMTopBar = !ShowCRMTopBar;
                 }
             } else {
-                ShowCRMTopBar = !ShowCRMTopBar;
+                if (!ShowCRMTopBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SCHEDULE");
+                } else {
+                    ShowCRMTopBar = !ShowCRMTopBar;
+                }
+
+
             }
 
             if (__crmBarV2_OnOff && __loadCRMAfterExpandRightBar) {
@@ -569,6 +582,15 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
             }
+
+            if (pFunctionCd == "CRMBAR_SCHEDULE") {
+                if (pParam.bPageActionType.ToString() == "SHOWCRMRIGHTBAR") {
+                    ShowCRMRightBar = true;
+                } else if (pParam.bPageActionType.ToString() == "SHOWCRMTOPBAR") {
+                    ShowCRMTopBar = true;
+                }
+            }
+
 
             base.px_ProcessAction(pFunctionCd, pActionType, pParam);
         }
