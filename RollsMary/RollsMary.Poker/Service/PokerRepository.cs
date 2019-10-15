@@ -827,5 +827,154 @@ namespace RollsMary.Poker.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetPokerTranLstWithProvisionalRp> GetPokerTranLstWithProvisionalAsync(GetPokerTranLstWithProvisionalRt pRt) {
+            GetPokerTranLstWithProvisionalRp _rtn = new GetPokerTranLstWithProvisionalRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranLstWithProvisionalAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetPokerTranLstWithProvisionalRp GetPokerTranLstWithProvisional(GetPokerTranLstWithProvisionalRt pRt) {
+            GetPokerTranLstWithProvisionalRp _rtn = new GetPokerTranLstWithProvisionalRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerTranLstWithProvisional(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerBetLimitSetByRowIDRp> GetPokerBetLimitSetByRowIDAsync(GetPokerBetLimitSetByRowIDRt pRt) {
+            GetPokerBetLimitSetByRowIDRp _rtn = new GetPokerBetLimitSetByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerBetLimitSetByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetPokerBetLimitSetByRowIDRp GetPokerBetLimitSetByRowID(GetPokerBetLimitSetByRowIDRt pRt) {
+            GetPokerBetLimitSetByRowIDRp _rtn = new GetPokerBetLimitSetByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerBetLimitSetByRowID(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetPokerTranAgentLstWithProvisionalbyFilterRp> GetPokerTranAgentLstWithProvisionalbyFilterAsync(GetPokerTranAgentLstWithProvisionalbyFilterRt pRt) {
+            GetPokerTranAgentLstWithProvisionalbyFilterRp _rtn = new GetPokerTranAgentLstWithProvisionalbyFilterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranAgentLstWithProvisionalbyFilterAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetPokerTranAgentLstWithProvisionalbyFilterRp GetPokerTranAgentLstWithProvisionalbyFilter(GetPokerTranAgentLstWithProvisionalbyFilterRt pRt) {
+            GetPokerTranAgentLstWithProvisionalbyFilterRp _rtn = new GetPokerTranAgentLstWithProvisionalbyFilterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerTranAgentLstWithProvisionalbyFilter(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetPokerProvisionalAgentRp> SetPokerProvisionalAgentAsync(SetPokerProvisionalAgentRt pRt) {
+            SetPokerProvisionalAgentRp _rtn = new SetPokerProvisionalAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerProvisionalAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetPokerTranAgentLstForPlaceV2Rp> GetPokerTranAgentLstForPlaceV2Async(GetPokerTranAgentLstForPlaceV2Rt pRt) {
+            GetPokerTranAgentLstForPlaceV2Rp _rtn = new GetPokerTranAgentLstForPlaceV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranAgentLstForPlaceV2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPokerCardCodeRp> GetPokerCardCodeAsync(GetPokerCardCodeRt pRt) {
+            GetPokerCardCodeRp _rtn = new GetPokerCardCodeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerCardCodeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetPokerCardCodeRp GetPokerCardCode(GetPokerCardCodeRt pRt) {
+            GetPokerCardCodeRp _rtn = new GetPokerCardCodeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerCardCode(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetPitTranCustList_PokerRp> GetPitTranCustList_PokerAsync(GetPitTranCustList_PokerRt pRt) {
+            GetPitTranCustList_PokerRp _rtn = new GetPitTranCustList_PokerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPitTranCustList_PokerAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public GetPitTranCustList_PokerRp GetPitTranCustList_Poker(GetPitTranCustList_PokerRt pRt) {
+            GetPitTranCustList_PokerRp _rtn = new GetPitTranCustList_PokerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPitTranCustList_Poker(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

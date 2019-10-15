@@ -160,5 +160,7 @@
         /// SUNFACE
         /// </summary>
         public static string SUNFACE = "SUNFACE";
+
+        public static string NOTIFYURL = "NOTIFYURL";
     }
 }

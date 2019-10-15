@@ -1179,6 +1179,21 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public SetRollingCentreExchangeV2Rp SetRollingCentreExchangeV2(SetRollingCentreExchangeV2Rt pRt) {
+            SetRollingCentreExchangeV2Rp _rtn = new SetRollingCentreExchangeV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    pRt.bMainCounter = LoginInfo.wCounterMain;
+                    _rtn = _client.SetRollingCentreExchangeV2(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetIOUOutstandingByAgentRp> GetIOUOutstandingByAgentAsync(GetIOUOutstandingByAgentRt pRt) {
             GetIOUOutstandingByAgentRp _rtn = new GetIOUOutstandingByAgentRp();
             using (var _client = CreateClient()) {

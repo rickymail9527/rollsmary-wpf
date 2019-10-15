@@ -303,13 +303,14 @@ namespace RollsMary.Web.Api_For_VLine {
                                         new XElement("Count", _result.Count),
                                         new XElement("Data",
                                             new XElement("agentCodeIn", _agentCodeIn),
-                                            new XElement("totalIou", _result.Sum(q => q.wPersonalAmtHKD + q.wSubAmtHKD)),
-                                            new XElement("personalIou", _result.Sum(q => q.wPersonalAmtHKD)),
-                                            new XElement("subIou", _result.Sum(q => q.wSubAmtHKD)),
-                                            new XElement("rollingAmount", _result.Sum(q => q.wPersonalRoll)),
-                                            new XElement("dnRollingAmount", _result.Sum(q => q.wSubRoll)),
+                                            new XElement("totalIou", _result.Sum(q => q.wPersonalAmtHKD + q.wSubAmtHKD) ?? 0),
+                                            new XElement("personalIou", _result.Sum(q => q.wPersonalAmtHKD) ?? 0),
+                                            new XElement("subIou", _result.Sum(q => q.wSubAmtHKD) ?? 0),
+                                            new XElement("rollingAmount", _result.Sum(q => q.wPersonalRoll) ?? 0),
+                                            new XElement("dnRollingAmount", _result.Sum(q => q.wSubRoll) ?? 0),
                                             from p in _result
                                             select new XElement("currencyData",
+                                                    new XElement("currency", p.wCurrCode),
                                                     new XElement("totalIou", p.wPersonalAmt + p.wSubAmt),
                                                     new XElement("personalIou", p.wPersonalAmt),
                                                     new XElement("subIou", p.wSubAmt),
@@ -498,7 +499,7 @@ namespace RollsMary.Web.Api_For_VLine {
                                     select new XElement("Data",
                                             new XElement("compNo", p.wCompNo),
                                             new XElement("cageCodeIn", p.wCageCodeIn),
-                                            new XElement("rolling", _result.Where(q => q.wCageCodeIn == p.wCageCodeIn).Sum(q => q.wRolling)),
+                                            new XElement("rolling", _result.Where(q => q.wCageCodeIn == p.wCageCodeIn).Sum(q => q.wRolling) ?? 0),
                                             from r in _result.Where(q => q.wCageCodeIn == p.wCageCodeIn)
                                             select new XElement("Data",
                                                 new XElement("currency", r.wCurrCode),
@@ -1210,8 +1211,8 @@ namespace RollsMary.Web.Api_For_VLine {
                              new XElement("ExpnonShareAmt", results[1].wExpAmount),
                              new XElement("CardExpIntnonShareAmt", results[1].wCardExpAmountInt),
                              new XElement("CardExpIntnonShareExt", results[1].wCardExpAmountExt),
-                             new XElement("CommAmt", results.Sum(p => p.wCommAmount)),
-                             new XElement("BFExpAmt", results.Sum(p => p.wBFExpAmount)),
+                             new XElement("CommAmt", results.Sum(p => p.wCommAmount) ?? 0),
+                             new XElement("BFExpAmt", results.Sum(p => p.wBFExpAmount) ?? 0),
                              new XElement("SubBFExpAmt", results.Sum(p => p.wCommAmount) - results.Sum(p => p.wBFExpAmount)));
 
 

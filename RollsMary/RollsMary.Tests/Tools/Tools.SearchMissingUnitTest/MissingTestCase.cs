@@ -131,7 +131,6 @@ using WebApi_ScmInfo = RollsMary.WebAPI.SCM;
 using WebApi_ScmInfoTests = RollsMary.WebAPI.SCM.Info.Tests;
 using WebApi_SunInfo = RollsMary.WebAPI.SUN.Controllers;
 using WebApi_SunInfoTests = RollsMary.WebAPI.SUN.Info.Tests;
-
 using WebApi_SunKitchenInfo = RollsMary.WebAPI.SUNKitchen.Controllers;
 using WebApi_SunKitchenInfoTests = RollsMary.WebAPI.SUNKitchen.Info.Tests;
 using WebApi_TgInfo = RollsMary.WebAPI.TG.Controllers;
@@ -140,6 +139,8 @@ using WebApi_UoInfo = RollsMary.WebAPI.UO.Controllers;
 using WebApi_UoInfoTests = RollsMary.WebAPI.UO.Info.Tests;
 using WebApi_YealinkInfo = RollsMary.WebAPI.YEALINK.Controllers;
 using WebApi_YealinkInfoTests = RollsMary.WebAPI.YEALINK.Info.Tests;
+using WebApi_UeInfo = RollsMary.WebAPI.UE.Controllers;
+using WebApi_UeInfoTests = RollsMary.WebAPI.UE.Info.Tests;
 
 
 namespace MissingUnitTestCases {
@@ -622,7 +623,7 @@ namespace MissingUnitTestCases {
             cls_Test.Project = "RollsMary";
             cls_Test.ClassName = "WebAPI_SUN_CRM";
             cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V1.ApiSUNCRMController) });
-            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUMCRMv1Tests) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUNCRMv1Tests) });
             lstClasses.Add(cls_Test);
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
@@ -658,6 +659,46 @@ namespace MissingUnitTestCases {
             cls_Test.ClassName = "WebAPI_SUN_MD_V2";
             cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V2.ApiSUNMDController) });
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUNMDv2Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebAPI_SUN_MD_V3";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V3.ApiSUNMDController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUNMDv3Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebAPI_SUN_AGENT";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V1.ApiAgentController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.Agentv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebAPI_SUN_AGENTMD";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V1.ApiAgentMDController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.AgentMDv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebAPI_SUN_CREDITAPP";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V1.ApiCreditApplicationController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.CreditAppv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            /* no use             
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebAPI_SUN_GENERAL";            
+            */
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebAPI_SUN_TRIP";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfo.V1.ApiSUNTripController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SunInfoTests.SUNTripv1Tests) });
             lstClasses.Add(cls_Test);
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
@@ -699,6 +740,13 @@ namespace MissingUnitTestCases {
             cls_Test.ClassName = "WebAPI_YEALINK";
             cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_YealinkInfo.V1.MainController) });
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_YealinkInfoTests.YEALINKv1Tests) });
+            lstClasses.Add(cls_Test);
+
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebAPI_UE";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_UeInfo.V1.ApiUEController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_UeInfoTests.UEv1Tests) });
             lstClasses.Add(cls_Test);
 
             //--------------------------------------------------------------------------
@@ -816,7 +864,7 @@ namespace MissingUnitTestCases {
                     tag = "Other";
                 }
                 DT.Rows.Add(testClassName, tag, srcMethodsName.Replace("Test", ""),
-                    "EXEC [util].[UnitTest_AddCheckStructure] 'Rollsmary', '', '" + srcMethodsName.Replace("Test", "") + "', '', '" + testClassName.Replace("Info", "") + "', 'RPT', 'N', 'Y'"
+                    "EXEC [qaSpa].[UnitTest_AddCheckStructure] 'Rollsmary', '', '" + srcMethodsName.Replace("Test", "") + "', '', '" + testClassName.Replace("Info", "") + "', 'RPT', 'N', 'Y'"
 
                 );
             }

@@ -1,14 +1,7 @@
-﻿using System;
+﻿using RollsMary.Data.DataContext.ReportOperateDbContext;
+using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Drawing;
 using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportOperateDbContext;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Data.Helpers;
 
 namespace RollsMary.Data.Infos.ReportOperateDb {
     public class ReportOperateDbInfo {
@@ -16,14 +9,14 @@ namespace RollsMary.Data.Infos.ReportOperateDb {
         public ReportOperateDbInfo() {
             //InitSysInfo.Instance.Init();
         }
-        
+
         //GetRptOperateWinLossCustResult
         public List<GetRptOperateWinLossCustResult> GetRptOperateWinLossCust(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pShowCompWinLoss,
-                                                        string pShowType, int? pIntroduceMode, long? pOperateCompRID) {
+                                                        string pShowType, string pCurrCodeType, int? pIntroduceMode, long? pOperateCompRID) {
             try {
                 List<GetRptOperateWinLossCustResult> _return = null;
                 using (ReportOperateDbDataContext _db = new ReportOperateDbDataContext(connectionString)) {
-                    _return = _db.GetRptOperateWinLossCust(pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pOperateCompRID).ToList();
+                    _return = _db.GetRptOperateWinLossCust(pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pCurrCodeType, pIntroduceMode, pOperateCompRID).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -32,11 +25,11 @@ namespace RollsMary.Data.Infos.ReportOperateDb {
         }
 
         //GetRptOperateWinLossCompResult
-        public List<GetRptOperateWinLossCompResult> GetRptOperateWinLossComp(string pType, long pOperateCompRID, string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pShowType) {
+        public List<GetRptOperateWinLossCompResult> GetRptOperateWinLossComp(string pType, long pOperateCompRID, string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pShowType, string pCurrCodeType) {
             try {
                 List<GetRptOperateWinLossCompResult> _return = null;
                 using (ReportOperateDbDataContext _db = new ReportOperateDbDataContext(connectionString)) {
-                    _return = _db.GetRptOperateWinLossComp(pType, pOperateCompRID, pAgentCodeIn, pFDate, pTDate, pShowType).ToList();
+                    _return = _db.GetRptOperateWinLossComp(pType, pOperateCompRID, pAgentCodeIn, pFDate, pTDate, pShowType, pCurrCodeType).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -45,11 +38,11 @@ namespace RollsMary.Data.Infos.ReportOperateDb {
         }
 
 
-        public List<GetRptOperateCapitalByMonthlyResult> GetRptOperateCapitalByMonthly(string pAgentCodeIn, string pYearMth, DateTime? pFromDate, DateTime? pToDate, string pIsSummary, int? pIntroduceMode,long? pOperateCompRID) {
+        public List<GetRptOperateCapitalByMonthlyResult> GetRptOperateCapitalByMonthly(string pAgentCodeIn, string pYearMth, DateTime? pFromDate, DateTime? pToDate, string pIsSummary, int? pIntroduceMode, long? pOperateCompRID) {
             try {
                 List<GetRptOperateCapitalByMonthlyResult> _return = null;
                 using (ReportOperateDbDataContext _db = new ReportOperateDbDataContext(connectionString)) {
-                    _return = _db.GetRptOperateCapitalByMonthly(pAgentCodeIn, pYearMth,pFromDate, pToDate, pIsSummary, pIntroduceMode, pOperateCompRID).ToList();
+                    _return = _db.GetRptOperateCapitalByMonthly(pAgentCodeIn, pYearMth, pFromDate, pToDate, pIsSummary, pIntroduceMode, pOperateCompRID).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

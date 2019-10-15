@@ -686,6 +686,46 @@ namespace RollsMary.Share {
             return _response.StatusCode == HttpStatusCode.OK;
         }
 
+        public static string GetDataFromRESTSimple(string endPoint, int pTimeout = 5000) {
+            string _responseStr = string.Empty;
+            HttpWebRequest request = CreateGetWebRequest(endPoint, pTimeout);
+            DateTime _utcNow = DateTime.UtcNow;
+            try {
+                var webResponse = request.GetResponse();
+                var webStream = webResponse.GetResponseStream();
+                using (var responseReader = new StreamReader(webStream)) {
+                    return responseReader.ReadToEnd();
+                }
+            } catch (WebException ex) {
+                using (WebResponse response = ex.Response) {
+                    if (response != null) {
+                        var httpResponse = (HttpWebResponse)response;
+
+                        using (Stream data = response.GetResponseStream()) {
+                            StreamReader sr = new StreamReader(data);
+
+                            string _hostName = Dns.GetHostName();
+                            IPHostEntry _heserver = Dns.GetHostEntry(_hostName);
+                            IPAddress _curAdd = _heserver.AddressList[0];
+                            string _ip = _curAdd.ToString();
+
+                            _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + sr.ReadToEnd() + "\r\n" + _responseStr;
+                        }
+                    } else {
+                        _responseStr = "[Err]" + ex.Message + "\r\n" + "\r\n" + _responseStr + pTimeout.ToString();
+                    }
+                }
+            } catch (Exception ex) {
+                string _hostName = Dns.GetHostName();
+                IPHostEntry _heserver = Dns.GetHostEntry(_hostName);
+                IPAddress _curAdd = _heserver.AddressList[0];
+                string _ip = _curAdd.ToString();
+
+                _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + _responseStr;
+            }
+            return _responseStr;
+        }
+
         public static string PostDataToRESTSimple(string endPoint, string paramters, string pHeaderType = "BASE", int pTimeout = 5000, bool pIsNLog = false, string operationName = "PostDataToRESTSimple") {
             string _responseStr = string.Empty;
             DateTime _utcNow = DateTime.UtcNow;
@@ -954,6 +994,16 @@ namespace RollsMary.Share {
             return request;
         }
 
+        public static HttpWebRequest CreateGetWebRequest(string endPoint, int pTimeout = 5000) {
+            var request = (HttpWebRequest)WebRequest.Create(endPoint);
+
+            request.Method = "GET";
+            request.KeepAlive = true;
+            request.Timeout = pTimeout;
+
+            return request;
+        }
+
         public static HttpWebRequest CreateWebRequest_LIMO(string endPoint, Int32 contentLength) {
             var request = (HttpWebRequest)WebRequest.Create(endPoint);
 
@@ -998,11 +1048,11 @@ namespace RollsMary.Share {
             return request;
         }
 
-        public static string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values) {
+        public static string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values, bool bValueContent = true) {
             var paramterBuilder = new StringBuilder();
             var counter = 0;
             foreach (var value in values) {
-                paramterBuilder.AppendFormat("{0}={1}", value.Key, HttpUtility.UrlEncode(value.Value, Encoding.UTF8));
+                paramterBuilder.AppendFormat("{0}={1}", value.Key, bValueContent ? HttpUtility.UrlEncode(value.Value, Encoding.UTF8) : value.Value);
 
                 if (counter != values.Count - 1) {
                     paramterBuilder.Append("&");

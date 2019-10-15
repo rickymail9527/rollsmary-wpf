@@ -64,6 +64,25 @@ namespace RollsMary.Queue {
                 HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
                 _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
                 //LogUtil.Log(LogType.Debug, pExtLogMsg.Replace("DS2.SmartApi", "DS2c.SmartApi") + " PostDataToRESTSimple(ReadToEnd)" + QueueUtil.GetSmartApiPostInfo());  // marco remark at 20170202 
+            } catch (WebException ex) {
+                using (WebResponse response = ex.Response) {
+                    if (response != null) {
+                        var httpResponse = (HttpWebResponse)response;
+
+                        using (Stream data = response.GetResponseStream()) {
+                            StreamReader sr = new StreamReader(data);
+
+                            string _hostName = Dns.GetHostName();
+                            IPHostEntry _heserver = Dns.GetHostEntry(_hostName);
+                            IPAddress _curAdd = _heserver.AddressList[0];
+                            string _ip = _curAdd.ToString();
+
+                            _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + sr.ReadToEnd() + "\r\n" + _responseStr;
+                        }
+                    } else {
+                        _responseStr = "[Err]" + ex.Message + "\r\n" + "\r\n" + _responseStr;
+                    }
+                }
             } catch (Exception ex) {
                 _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + _responseStr;
                 LogUtil.Log(LogType.Debug, pExtLogMsg.Replace("DS2.SmartApi", "DS2ce.SmartApi") + " PostDataToRESTSimple(Error)" + _responseStr + QueueUtil.GetSmartApiPostInfo());
@@ -102,6 +121,25 @@ namespace RollsMary.Queue {
 
                 HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
                 _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
+            } catch (WebException ex) {
+                using (WebResponse response = ex.Response) {
+                    if (response != null) {
+                        var httpResponse = (HttpWebResponse)response;
+
+                        using (Stream data = response.GetResponseStream()) {
+                            StreamReader sr = new StreamReader(data);
+
+                            string _hostName = Dns.GetHostName();
+                            IPHostEntry _heserver = Dns.GetHostEntry(_hostName);
+                            IPAddress _curAdd = _heserver.AddressList[0];
+                            string _ip = _curAdd.ToString();
+
+                            _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + sr.ReadToEnd() + "\r\n" + _responseStr;
+                        }
+                    } else {
+                        _responseStr = "[Err]" + ex.Message + "\r\n" + "\r\n" + _responseStr;
+                    }
+                }
             } catch (Exception ex) {
                 _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + _responseStr;
             }
@@ -140,6 +178,25 @@ namespace RollsMary.Queue {
 
                 HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
                 _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
+            } catch (WebException ex) {
+                using (WebResponse response = ex.Response) {
+                    if (response != null) {
+                        var httpResponse = (HttpWebResponse)response;
+
+                        using (Stream data = response.GetResponseStream()) {
+                            StreamReader sr = new StreamReader(data);
+
+                            string _hostName = Dns.GetHostName();
+                            IPHostEntry _heserver = Dns.GetHostEntry(_hostName);
+                            IPAddress _curAdd = _heserver.AddressList[0];
+                            string _ip = _curAdd.ToString();
+
+                            _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + sr.ReadToEnd() + "\r\n" + _responseStr;
+                        }
+                    } else {
+                        _responseStr = "[Err]" + ex.Message + "\r\n" + "\r\n" + _responseStr;
+                    }
+                }
             } catch (Exception ex) {
                 _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + "ResponseStr : " + _responseStr + "paramters : " + paramters;
             }
@@ -442,7 +499,7 @@ namespace RollsMary.Queue {
                 }
                 sSource = "Rollex.Svc." + _type;
                 sLog = "Application";
-       
+
                 if (!EventLog.SourceExists(sSource))
                   EventLog.CreateEventSource(sSource, sLog);
 

@@ -1,13 +1,13 @@
 ﻿using Newtonsoft.Json;
 using NUnit.Framework;
 using RollsMary.Data.DataContext.ReportOperateDbContext;
+using RollsMary.Data.RequestModels.Report;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using RollsMary.Data.RequestModels.Report;
 
 namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
     [TestFixture()]
@@ -59,7 +59,7 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRptOperateWinLossCust(rt.pAgentCodeIn, rt.pFDate, rt.pTDate, rt.pShowCompWinLoss, rt.pShowType, rt.pIntroduceMode, rt.pOperateCompRID);
+                            _rtnList = __info.GetRptOperateWinLossCust(rt.pAgentCodeIn, rt.pFDate, rt.pTDate, rt.pShowCompWinLoss, rt.pShowType, rt.pCurrCodeType, rt.pIntroduceMode, rt.pOperateCompRID);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptOperateWinLossCustResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -103,7 +103,7 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRptOperateWinLossComp(rt.pType, rt.pOperateCompRID, rt.pAgentCodeIn, rt.pFDate, rt.pTDate, rt.pShowType);
+                            _rtnList = __info.GetRptOperateWinLossComp(rt.pType, rt.pOperateCompRID, rt.pAgentCodeIn, rt.pFDate, rt.pTDate, rt.pShowType, rt.pCurrCodeType);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptOperateWinLossCompResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
