@@ -38,7 +38,7 @@ namespace RollsMary.Data.Infos.Report {
             try {
                 //wcf start
                 var rptInfo = new ReportInfo();
-                List<GetRptBlackListTranLogResult> _allLst = rptInfo.GetRptBlackListTranLog(pFDate, pTDate, pAgentCodeIn, pCompNo, "");
+                List<GetRptRoveTranDetailResult> _allLst = rptInfo.GetRptRoveTranDetail(pAgentCodeIn, pCompNo, pCageCodeIn, pFDate, pTDate);
 
                 if (pCompNo == 0)
                     pCompaniesStr = Lang.typeCompAll;
@@ -56,7 +56,7 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["G2"].Value = pLocationName;
                 _tempWS.Cells["M2"].Value = pCompaniesStr;
                 _tempWS.Cells["U2"].Value = (pFDate == null && pTDate == null) ? Lang.global_txtAll : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE) + " " + Lang.global_txtTo + " " + pTDate.Value.ToString(ConstantString.STR_DATEMINUTE);
-                _tempWS.Cells["AM2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                _tempWS.Cells["AN2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
 
 
                 if (_allLst == null || _allLst.Count == 0) {
@@ -65,28 +65,47 @@ namespace RollsMary.Data.Infos.Report {
                     string _rowNumStr = "4";
                     int _rowNum = 4;
                     foreach (var item in _allLst) {
-                        _tempWS.Cells["A" + _rowNumStr].Value = (item.CrtTimestamp == null) ? "" : (((DateTime)item.CrtTimestamp).ToString(ConstantString.STR_DATEMINUTE));
-                        _tempWS.Cells["B" + _rowNumStr].Value = item.AgentCodeDisplay;
-                        _tempWS.Cells["C" + _rowNumStr].Value = item.AgentCName;
-                        _tempWS.Cells["D" + _rowNumStr].Value = item.AgentIDNo;
-                        _tempWS.Cells["E" + _rowNumStr].Value = item.AgentBirthDate == null ? "" : item.AgentBirthDate.Value.ToString(ConstantString.STR_DATE);
-                        _tempWS.Cells["F" + _rowNumStr].Value = item.CustCName;
-                        _tempWS.Cells["G" + _rowNumStr].Value = item.CustIDNo;
-                        _tempWS.Cells["H" + _rowNumStr].Value = item.CustBirthDate == null ? "" : item.CustBirthDate.Value.ToString(ConstantString.STR_DATE);
-                        _tempWS.Cells["I" + _rowNumStr].Value = item.CompCName;
-                        _tempWS.Cells["J" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.LogTransferType) ? "" : LogTransferTypeOptLst.Options.Where(w => w.Key == item.LogTransferType).FirstOrDefault()?.Title;
-                        _tempWS.Cells["K" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.LogTranType) ? "" : TranTypeLst.Options_BlackListLogTranType.Where(w => w.Key == item.LogTranType).FirstOrDefault()?.Title;
-                        _tempWS.Cells["L" + _rowNumStr].Value = item.TranNo;
-                        _tempWS.Cells["M" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
-                        _tempWS.Cells["N" + _rowNumStr].Value = item.BlackListName;
-                        _tempWS.Cells["O" + _rowNumStr].Value = item.BlackListTransliterate;
-                        _tempWS.Cells["P" + _rowNumStr].Value = item.BlackListIDTypeName;
-                        _tempWS.Cells["Q" + _rowNumStr].Value = item.BlackListIDNo;
-                        _tempWS.Cells["R" + _rowNumStr].Value = (item.BlackListBirthDate == null) ? "" : (((DateTime)item.BlackListBirthDate).ToString(ConstantString.STR_DATE));
-                        _tempWS.Cells["S" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.LogType) ? "" : LogTypeBlackListOptLst.Options.Where(w => w.Key == item.LogType).FirstOrDefault()?.Title;
-                        _tempWS.Cells["T" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
-                        _tempWS.Cells["U" + _rowNumStr].Value = item.UpdByCName;
-                        _tempWS.Cells["V" + _rowNumStr].Value = item.AuthByCName;
+                        _tempWS.Cells["A" + _rowNumStr].Value = (item.TranDate == null) ? "" : item.TranDate.Value.ToString(ConstantString.STR_PartYear_DATEMINUTE); //交易時間
+                        _tempWS.Cells["B" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.TranType) ? "" : RoveTranTypeOptLst.Options.Where(w => w.Key == item.TranType).FirstOrDefault()?.Title;//交易類型
+                        _tempWS.Cells["C" + _rowNumStr].Value = item.CurrCode;//交易貨幣
+                        _tempWS.Cells["D" + _rowNumStr].Value = item.CompCName;//場館
+                        _tempWS.Cells["E" + _rowNumStr].Value = item.AgentCodeIn;//戶口編號
+                        _tempWS.Cells["F" + _rowNumStr].Value = item.AgentCode_Display;//戶口名稱
+                        _tempWS.Cells["G" + _rowNumStr].Value = item.AgentIDNo;//證件編號
+                        _tempWS.Cells["H" + _rowNumStr].Value = item.CustName;//客人
+                        _tempWS.Cells["I" + _rowNumStr].Value = item.CusIDNo;//證件編號
+                        _tempWS.Cells["J" + _rowNumStr].Value = item.VIPCardNo;//客人VPI考號
+                        _tempWS.Cells["K" + _rowNumStr].Value = item.CapitalAmtM;//本金（M）
+                        _tempWS.Cells["L" + _rowNumStr].Value = item.PitIOURefNo;//借款單編號
+                        _tempWS.Cells["M" + _rowNumStr].Value = item.CapitalAmtCC;//本金（卡C）
+                        _tempWS.Cells["N" + _rowNumStr].Value = item.CapitalAmtC;//本金（C）
+                        _tempWS.Cells["O" + _rowNumStr].Value = item.CapitalAmtWC;//本金(WC)
+                        _tempWS.Cells["P" + _rowNumStr].Value = item.CapitalAmtCA;//本金（現碼）
+                        _tempWS.Cells["Q" + _rowNumStr].Value = item.CapitalAmtSM;//本金（存M）
+                        _tempWS.Cells["R" + _rowNumStr].Value = item.CapitalAmtCH;//本金（泥）
+                        _tempWS.Cells["S" + _rowNumStr].Value = item.CapitalAmtCCRD;//本金（碌卡）
+                        _tempWS.Cells["T" + _rowNumStr].Value = item.CapitalAmtWKM;//本金（工作碼M）
+                        _tempWS.Cells["U" + _rowNumStr].Value = item.CapitalAmtWKC;//本金（工作碼卡C）
+                        _tempWS.Cells["V" + _rowNumStr].Value = item.CapitalAmtPM;//本金（Poker碼M）
+                        _tempWS.Cells["W" + _rowNumStr].Value = item.CapitalAmtPC;//本金（Poker碼卡C）
+                        _tempWS.Cells["X" + _rowNumStr].Value = item.CapitalAmtSum;//總本金
+                        _tempWS.Cells["Y" + _rowNumStr].Value = item.WinLossAmt;//輸贏數
+                        _tempWS.Cells["Z" + _rowNumStr].Value = item.LeaveAmtR;//離枱(回M)
+                        _tempWS.Cells["AA" + _rowNumStr].Value = item.LeaveAmtD;//離枱(存)
+                        _tempWS.Cells["AB" + _rowNumStr].Value = item.LeaveAmtT;//離枱(袋)
+                        _tempWS.Cells["AC" + _rowNumStr].Value = item.LeaveAmtTIP;//離枱(小費)
+                        _tempWS.Cells["AD" + _rowNumStr].Value = item.LeaveAmtK;//離枱(取現)
+                        _tempWS.Cells["AE" + _rowNumStr].Value = item.LeaveAmtS;//離枱(轉)
+                        _tempWS.Cells["AF" + _rowNumStr].Value = item.IOUAmount;//借款
+                        _tempWS.Cells["AG" + _rowNumStr].Value = item.IOUSetAmount;//還款 
+                        _tempWS.Cells["AH" + _rowNumStr].Value = item.IOURefNo;//借款單編號 
+                        _tempWS.Cells["AI" + _rowNumStr].Value = item.RoveRefNo;//巨額報告書編號 
+                        _tempWS.Cells["AJ" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.StoreType) ? "" : RoveStoreTypeOptLst.Options.Where(w => w.Key == item.StoreType).FirstOrDefault()?.Title;//存取類型 
+                        _tempWS.Cells["AK" + _rowNumStr].Value = item.StoreCurrCode;//存取貨幣
+                        _tempWS.Cells["AL" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.StoreTranType) ? "" : PropsChipTranTypeLst.Options.Where(w => w.Key == item.StoreTranType).FirstOrDefault()?.Title;//類別
+                        _tempWS.Cells["AM" + _rowNumStr].Value = item.StoreAmt;//存取金額
+                        _tempWS.Cells["AN" + _rowNumStr].Value = item.Remark;//備註
+
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
                     }

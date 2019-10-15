@@ -32899,6 +32899,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 完場.
+        /// </summary>
+        public static string txtFinish {
+            get {
+                return ResourceManager.GetString("txtFinish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 完成.
         /// </summary>
         public static string txtFinished {
@@ -65801,6 +65810,15 @@ namespace RollsMary.Share.Resources {
         public static string txtWMRM {
             get {
                 return ResourceManager.GetString("txtWMRM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開工.
+        /// </summary>
+        public static string txtWorking {
+            get {
+                return ResourceManager.GetString("txtWorking", resourceCulture);
             }
         }
         
