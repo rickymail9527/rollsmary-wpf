@@ -74813,13 +74813,13 @@ namespace RollsMary.Agent.AgentService {
         private int wAgentLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wAgentNoField;
+        private string wAgentNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCageCodeInField;
+        private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCompNoField;
@@ -74828,7 +74828,7 @@ namespace RollsMary.Agent.AgentService {
         private string wENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wGroupNoField;
+        private string wGroupNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIDNoField;
@@ -74936,12 +74936,12 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wAgentNo {
+        public string wAgentNo {
             get {
                 return this.wAgentNoField;
             }
             set {
-                if ((this.wAgentNoField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.wAgentNoField, value) != true)) {
                     this.wAgentNoField = value;
                     this.RaisePropertyChanged("wAgentNo");
                 }
@@ -74962,12 +74962,12 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCageCodeIn {
+        public string wCageCodeIn {
             get {
                 return this.wCageCodeInField;
             }
             set {
-                if ((this.wCageCodeInField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
                     this.wCageCodeInField = value;
                     this.RaisePropertyChanged("wCageCodeIn");
                 }
@@ -75001,12 +75001,12 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wGroupNo {
+        public string wGroupNo {
             get {
                 return this.wGroupNoField;
             }
             set {
-                if ((this.wGroupNoField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.wGroupNoField, value) != true)) {
                     this.wGroupNoField = value;
                     this.RaisePropertyChanged("wGroupNo");
                 }
@@ -92368,6 +92368,12 @@ namespace RollsMary.Agent.AgentService {
         private decimal wMthInterestAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerCreditAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerCreditAmtDiffField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -92589,6 +92595,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wMthInterestAmtField.Equals(value) != true)) {
                     this.wMthInterestAmtField = value;
                     this.RaisePropertyChanged("wMthInterestAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerCreditAmt {
+            get {
+                return this.wPokerCreditAmtField;
+            }
+            set {
+                if ((this.wPokerCreditAmtField.Equals(value) != true)) {
+                    this.wPokerCreditAmtField = value;
+                    this.RaisePropertyChanged("wPokerCreditAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerCreditAmtDiff {
+            get {
+                return this.wPokerCreditAmtDiffField;
+            }
+            set {
+                if ((this.wPokerCreditAmtDiffField.Equals(value) != true)) {
+                    this.wPokerCreditAmtDiffField = value;
+                    this.RaisePropertyChanged("wPokerCreditAmtDiff");
                 }
             }
         }

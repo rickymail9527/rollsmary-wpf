@@ -1,7 +1,14 @@
 ﻿using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.POKER.Models.RequestModels {
+
+    public class SetPokerReserveLstRt {
+        [JsonProperty(PropertyName = "poker_reserve_list")]
+        public List<SetPokerReserveRt> PokeReserveLst { get; set; }
+    }
+
     public class SetPokerReserveRt {
 
         [JsonProperty(PropertyName = "poker_reserve_rid")]
@@ -36,6 +43,12 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "rec_stage")]
         public string RecStage { get; set; }
+
+        [JsonProperty(PropertyName = "cust_photo")]
+        public string CustPhoto { get; set; }
+
+        [JsonProperty(PropertyName = "cust_nick_name")]
+        public string CustNickName { get; set; }
 
         [JsonProperty(PropertyName = "created_at")]
         public DateTime? CrtTimestamp { get; set; }
