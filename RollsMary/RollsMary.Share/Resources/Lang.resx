@@ -32179,14 +32179,14 @@
   </data>
   <data name="txtPokerWinLoss" xml:space="preserve">
     <value>Poker輸贏數(萬)</value>
-  </data>  
-   <data name="txtPokerIOUCommRate" xml:space="preserve">
+  </data>
+  <data name="txtPokerIOUCommRate" xml:space="preserve">
     <value>IOU佣金率(%)</value>
   </data>
   <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
-  
+
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
@@ -32484,7 +32484,7 @@
   <data name="global_msgInfoBlackListType" xml:space="preserve">
     <value>必須輸入黑名單類型</value>
   </data>
- <data name="txtUpdateAccountType" xml:space="preserve">
+  <data name="txtUpdateAccountType" xml:space="preserve">
     <value>計算會籍</value>
   </data>
   <data name="action_RESETDEPTSTATUS_type" xml:space="preserve">
@@ -32701,7 +32701,7 @@
   <data name="txtRemittanceMcType_P" xml:space="preserve">
     <value>資金池</value>
   </data>
- <data name="txtPokerTranCheckIn" xml:space="preserve">
+  <data name="txtPokerTranCheckIn" xml:space="preserve">
     <value>POKER開場(管理層)</value>
   </data>
   <data name="txtPokerTranCheckOut" xml:space="preserve">
@@ -32808,6 +32808,21 @@
   </data>
   <data name="SMS_REMITTANCETRAN" xml:space="preserve">
     <value>匯款系統訊息</value>
+  </data>
+  <data name="txtPokerTableType_Texas" xml:space="preserve">
+    <value>德州</value>
+  </data>
+  <data name="txtPokerTableType_PLO" xml:space="preserve">
+    <value>奧馬哈</value>
+  </data>
+  <data name="txtPokerTableType" xml:space="preserve">
+    <value>賭枱類型</value>
+  </data>
+  <data name="btnPreStep" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="btnNextStep" xml:space="preserve">
+    <value>下一步</value>
   </data>
   <data name="wCashOut_M" xml:space="preserve">
     <value>K錢(萬)</value>

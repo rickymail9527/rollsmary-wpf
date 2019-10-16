@@ -165,6 +165,7 @@
     <Compile Include="ViewModel\PokerDtlViewModel.cs" />
     <Compile Include="ViewModel\PokerCommRateSetViewModel.cs" />
     <Compile Include="ViewModel\PokerLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPokerAddCustViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupPokerTranViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupPokerEventDtlViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupPokerNewsContentDtlViewModel.cs" />
@@ -235,6 +236,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupPokerAddPlayerView.xaml.cs">
       <DependentUpon>PopupPokerAddPlayerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPokerAddCustView.xaml.cs">
+      <DependentUpon>PopupPokerAddCustView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupPokerEventDtlView.xaml.cs">
       <DependentUpon>PopupPokerEventDtlView.xaml</DependentUpon>
@@ -383,6 +387,9 @@
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerBetLimitSetByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerCardCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerChipAmtAndLeaveAmtTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -438,6 +445,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranAgentLstbyFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranAgentLstForPlaceV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PokerService\RollsMary.Poker.PokerService.GetPokerTranAgentLstForPlaceV2Rp1.datasource">
@@ -623,6 +633,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupPokerAddPlayerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerAddCustView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

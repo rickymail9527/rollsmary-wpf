@@ -195,17 +195,47 @@
                                     <!--   <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PokerTranData.CompNo, Mode=TwoWay}" />-->
                                 </StackPanel>
 
+                                <!--  賭枱類型  -->
+                                <StackPanel
+                                    Grid.Row="2"
+                                    Grid.Column="3"
+                                    Orientation="Vertical">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerTableType}" />
+                                </StackPanel>
+
+
+
+                                <StackPanel
+                                    Grid.Row="2"
+                                    Grid.Column="4"
+                                    Width="150"
+                                    HorizontalAlignment="Left"
+                                    Orientation="Vertical">
+
+
+                                    <ComboBox
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="false"
+                                        ItemsSource="{x:Static opt:PokerTableTypeOptLst.Options}"
+                                        SelectedValue="{Binding Path=PokerTranData.TableType, Mode=TwoWay}"
+                                        SelectedValuePath="Key" />
+
+                                </StackPanel>
+
+
+
+
 
                                 <!--  地點  -->
                                 <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="3"
                                     Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wLocation}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="3"
                                     Grid.Column="4"
                                     Orientation="Vertical">
 
@@ -253,14 +283,14 @@
 
                                 <!--  結束時間  -->
                                 <StackPanel
-                                    Grid.Row="3"
+                                    Grid.Row="4"
                                     Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerEndDT}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="3"
+                                    Grid.Row="4"
                                     Grid.Column="4"
                                     Orientation="Vertical">
 
@@ -311,7 +341,7 @@
 
                                 <!--  本金下限(萬)  -->
                                 <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="5"
                                     Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMinCapital}" />
@@ -319,7 +349,7 @@
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="5"
                                     Grid.Column="4"
                                     HorizontalAlignment="Left"
                                     IsEnabled="False"
@@ -388,14 +418,14 @@
 
                                 <!--  大盲  -->
                                 <StackPanel
-                                    Grid.Row="5"
+                                    Grid.Row="6"
                                     Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerBigblind}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="5"
+                                    Grid.Row="6"
                                     Grid.Column="4"
                                     Width="150"
                                     HorizontalAlignment="Left"
@@ -454,14 +484,14 @@
 
                                 <!--  玩家上限  -->
                                 <StackPanel
-                                    Grid.Row="6"
+                                    Grid.Row="7"
                                     Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerMaxPlayer}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="6"
+                                    Grid.Row="7"
                                     Grid.Column="4"
                                     Width="150"
                                     HorizontalAlignment="Left"
@@ -510,14 +540,14 @@
 
                                 <!--  可參與人士  -->
                                 <StackPanel
-                                    Grid.Row="7"
+                                    Grid.Row="8"
                                     Grid.Column="3"
                                     Orientation="Vertical">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPrivacyJoin}" />
                                 </StackPanel>
 
                                 <StackPanel
-                                    Grid.Row="7"
+                                    Grid.Row="8"
                                     Grid.Column="4"
                                     Width="150"
                                     HorizontalAlignment="Left"

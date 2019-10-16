@@ -235,6 +235,9 @@ namespace RollsMary.WebAPI.POKER.Models {
         [JsonProperty(PropertyName = "upd_dt")]
         public DateTime? UpdDT { get; set; }
 
+        [JsonProperty(PropertyName = "table_type")]
+        public string TableType { get; set; }
+
         [JsonProperty(PropertyName = "play_list")]
         public List<PokerTranAgentItem> PlayList { get; set; }
 
@@ -408,6 +411,9 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "join_state")]
         public string AgentRecStage { get; set; }
+
+        [JsonProperty(PropertyName = "table_type")]
+        public string TableType { get; set; }
     }
 
     public class PokerTranAgentItem {
@@ -485,6 +491,18 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "poker_reserve_rid")]
         public long PokerReserveRID { get; set; }
+
+        [JsonProperty(PropertyName = "cust_photo")]
+        public string CustPhoto { get; set; }
+
+        [JsonProperty(PropertyName = "cust_nick_name")]
+        public string CustNickName { get; set; }
+
+        [JsonProperty(PropertyName = "poker_centre_rid")]
+        public long PokerCentreRID { get; set; }
+
+        [JsonProperty(PropertyName = "tel")]
+        public string tel { get; set; }
     }
 
 
