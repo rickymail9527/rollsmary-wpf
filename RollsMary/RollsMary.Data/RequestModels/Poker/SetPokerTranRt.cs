@@ -44,6 +44,9 @@ namespace RollsMary.Data.RequestModels.Poker {
         public long TableRID { get; set; }
 
         [DataMember]
+        public string TableType { get; set; }
+
+        [DataMember]
         public string CurrCode { get; set; }
 
         [DataMember]
