@@ -1,7 +1,6 @@
-﻿using RollsMary.Base.Model;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 
-namespace RollsMary.Agent.Model {
+namespace RollsMary.Base.Model {
     public class EditAgentRemarkHisMessage : ModelBase {
 
       public long RowId { get; set; }

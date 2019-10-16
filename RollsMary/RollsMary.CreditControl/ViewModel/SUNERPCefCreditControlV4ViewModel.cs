@@ -3,11 +3,15 @@ using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.CreditControl.Helper;
 using RollsMary.CreditControl.Service;
+using RollsMary.Share;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Forms.Integration;
 
@@ -23,6 +27,7 @@ namespace RollsMary.CreditControl.ViewModel {
         private CreditControlRepository _repository = new CreditControlRepository();
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
         private string __function_url = "CreditControlV4";
+        private Base.Service.IBaseRepository _baserepository = new Base.Service.BaseRepository();
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.SUNERP_CEFCREDITCONTRLV4;
@@ -122,6 +127,21 @@ namespace RollsMary.CreditControl.ViewModel {
             ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
         }
 
+        public async void PopUpAgentRemark(string pAgentCodeIn) {            
+            var _AgentRemarkResult = new List<Base.BaseService.GetAgentRemarkHisForAgentSummayResult>();
 
+            Base.BaseService.GetAgentRemarkHistoryRp _agentRemarkHistoryRp = await _baserepository.GetAgentRemarkHistoryListAsync(new Base.BaseService.GetAgentRemarkHistoryRt() {
+                pAgentCodeIn = pAgentCodeIn,
+                pCompNo = LoginInfo.wCompNo,
+                pUserRid = LoginInfo.wUserRid ?? 0,
+                pForFunc = "",
+                pLocation = ""
+            });
+
+            if (_agentRemarkHistoryRp.mLst != null)
+                _agentRemarkHistoryRp.mLst.ToList().ForEach(e => _AgentRemarkResult.Add(e.CastWithPropertyNames<Base.BaseService.GetAgentRemarkHisForAgentSummayResult>()));
+
+            new Task(() => CreatePopup_AgentRemark(pAgentCodeIn, _AgentRemarkResult.ToArray())).Start();
+        }
     }
 }

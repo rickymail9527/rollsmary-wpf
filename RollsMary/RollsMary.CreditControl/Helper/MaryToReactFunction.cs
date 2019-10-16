@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.ViewModel;
+using RollsMary.CreditControl.ViewModel;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -6,6 +7,7 @@ using RollsMary.Share.Resources;
 namespace RollsMary.CreditControl.Helper {
     public class MaryToReactFunction {
         private ViewModelBase __callbackVM;
+        private SUNERPCefCreditControlV4ViewModel _v4VM = new SUNERPCefCreditControlV4ViewModel();
 
         public MaryToReactFunction(ViewModelBase callbackVM) {
             __callbackVM = callbackVM;
@@ -16,25 +18,19 @@ namespace RollsMary.CreditControl.Helper {
         }
 
         public void showSuccessMessage() {
-            GalaSoft.MvvmLight.Threading.DispatcherHelper.UIDispatcher.Invoke(() => {
-                __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Information, Lang.global_msgSuccess);
-            });
+            __callbackVM.ShowMessage(DialogType.Information, Lang.global_msgSuccess);
         }
 
-        public void showSaveFailMessage(string errmsg) {
-            GalaSoft.MvvmLight.Threading.DispatcherHelper.UIDispatcher.Invoke(() => {
-                __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, Lang.global_msgFail + "," + errmsg);
-            });
+        public void showSaveFailMessage() {
+            __callbackVM.ShowMessage(DialogType.Error, Lang.global_msgFail);
         }
 
-        public void showErrorMessage(string errmsg) {
-            GalaSoft.MvvmLight.Threading.DispatcherHelper.UIDispatcher.Invoke(() => {
-                __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, errmsg);
-            });
+        public void showFailMessage(string errorMsg) {
+            __callbackVM.ShowMessage(DialogType.Error, errorMsg);
         }
 
-        public void showFailMessage(string errmsg) {
-            __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, errmsg);
+        public void popupAgentSummary(string agentCodeIn) {
+            __callbackVM.CreatePopup_AgentSummary(agentCodeIn);
         }
 
         public void popPageCommand(string pSource, string pPath) {
@@ -56,18 +52,14 @@ namespace RollsMary.CreditControl.Helper {
             }
         }
 
-        //public void PassObjectToMary(object test) {
-        //    var t = test;
+        public void AddNewAgentRemarkHis(string agentCodeIn) {
+            Base.Model.EditAgentRemarkHisMessage pParam = new Base.Model.EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = agentCodeIn };
+            __callbackVM.CreatePopup("RollsMary.Agent.dll", "RollsMary.Agent.View.AgentRemarkHisDtlView", "AGENTREMARKHISDTL", pParam, true, pParam.bActionType, true, false);
+        }
 
-        //}
-
-        //public string ComplexParamObject(object param) {
-        //    if (param == null) {
-        //        return "param is null";
-        //    }
-        //    param = (ModelBase)param;
-        //    return "The param type is:" + param.GetType();
-        //}
+        public void popupAgentRemark(string agentCodeIn) {
+            _v4VM.PopUpAgentRemark(agentCodeIn);
+        }
 
 
         ////Failed. Seems that the class is too complex?
