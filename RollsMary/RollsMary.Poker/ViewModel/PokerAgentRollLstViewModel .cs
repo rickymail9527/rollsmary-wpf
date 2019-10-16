@@ -1286,7 +1286,7 @@ namespace RollsMary.Poker.ViewModel {
             CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.Popup.PopupRollingCentreExchangeView", "", new RollingTranModel() {
                 wAgentCodeIn = _obj.AgentCodeIn,
                 wTranNo = "",
-                wAgentCardCodeDisplay = "",
+                wAgentCardCodeDisplay = _obj.CardCode,
                 wAgentCode_Display = _obj.AgentCode_Display,
                 wAgentCode = _obj.AgentCode,
                 wRollingKey = 0,
