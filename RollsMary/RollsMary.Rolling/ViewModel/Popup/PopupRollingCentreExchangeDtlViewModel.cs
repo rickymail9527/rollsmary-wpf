@@ -42,7 +42,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         public override void Preload() {
 
             if (ParamIn.bType == "CHECKOUT") {
-                SetRollingCentreExchangeRp _u = __repository.SetRollingCentreExchange((SetRollingCentreExchangeRt)ParamIn.bRt);
+                SetRollingCentreExchangeV2Rp _u = __repository.SetRollingCentreExchangeV2((SetRollingCentreExchangeV2Rt)ParamIn.bRt);
 
                 if (_u.ErrCode == 0) {
 
@@ -77,8 +77,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                         //取得轉碼總數
                         var _rt = __repository.GetRollingSummaryByTranNo(new GetRollingSummaryByTranNoRt {
-                            pTranNo = ((SetRollingCentreExchangeRt)ParamIn.bRt).pRollingXML[0].wRollTranNo,
-                            pBatchGuid = ((SetRollingCentreExchangeRt)ParamIn.bRt).pRollingXML[0].wBatchGuid
+                            pTranNo = ((SetRollingCentreExchangeV2Rt)ParamIn.bRt).pRollingXML[0].wRollTranNo,
+                            pBatchGuid = ((SetRollingCentreExchangeV2Rt)ParamIn.bRt).pRollingXML[0].wBatchGuid
                         });
                         if (_rt.msg == "OK") {
                             _GetRollingSummaryByTranNoResult = _rt.mRollingSummary;
@@ -87,7 +87,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         }
                     }                        
 
-                    RollingCentreCheckOutData = new ObservableCollection<SetRollingCentreExchangeResult>(_u.wLst);
+                    RollingCentreCheckOutData = new ObservableCollection<SetRollingCentreExchangeV2Result>(_u.wLst);
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
@@ -169,8 +169,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private GetRollingSummaryByTranNoResult _GetRollingSummaryByTranNoResult;
 
-        private ObservableCollection<SetRollingCentreExchangeResult> __RollingCentreCheckOutData = new ObservableCollection<SetRollingCentreExchangeResult>();
-        public ObservableCollection<SetRollingCentreExchangeResult> RollingCentreCheckOutData { get { return __RollingCentreCheckOutData; } set { Set(() => RollingCentreCheckOutData, ref __RollingCentreCheckOutData, value); } }
+        private ObservableCollection<SetRollingCentreExchangeV2Result> __RollingCentreCheckOutData = new ObservableCollection<SetRollingCentreExchangeV2Result>();
+        public ObservableCollection<SetRollingCentreExchangeV2Result> RollingCentreCheckOutData { get { return __RollingCentreCheckOutData; } set { Set(() => RollingCentreCheckOutData, ref __RollingCentreCheckOutData, value); } }
 
         private ObservableCollection<GetRollingCentreExchangeLogResult> __RollingCentreExchangeLogData = new ObservableCollection<GetRollingCentreExchangeLogResult>();
         public ObservableCollection<GetRollingCentreExchangeLogResult> RollingCentreExchangeLogData { get { return __RollingCentreExchangeLogData; } set { Set(() => RollingCentreExchangeLogData, ref __RollingCentreExchangeLogData, value); } }
@@ -263,11 +263,11 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             switch (pActionType) {
                 case "UPDATE":
 
-                    ((SetRollingCentreExchangeRt)pParam.bRt).pRollingXML.FirstOrDefault().wUpdBy = UpdateUserRid ?? 0;
-                    ((SetRollingCentreExchangeRt)pParam.bRt).pRollingXML.FirstOrDefault().wAuthBy = UpdateAuthRid ?? 0;
-                    ((SetRollingCentreExchangeRt)pParam.bRt).pTryRun = 'N';
+                    ((SetRollingCentreExchangeV2Rt)pParam.bRt).pRollingXML.FirstOrDefault().wUpdBy = UpdateUserRid ?? 0;
+                    ((SetRollingCentreExchangeV2Rt)pParam.bRt).pRollingXML.FirstOrDefault().wAuthBy = UpdateAuthRid ?? 0;
+                    ((SetRollingCentreExchangeV2Rt)pParam.bRt).pTryRun = 'N';
 
-                    SetRollingCentreExchangeRp _u = __repository.SetRollingCentreExchange((SetRollingCentreExchangeRt)pParam.bRt);
+                    SetRollingCentreExchangeV2Rp _u = __repository.SetRollingCentreExchangeV2((SetRollingCentreExchangeV2Rt)pParam.bRt);
 
                     try {
                         if (_u.wTransferCentreXML != null) {
@@ -309,7 +309,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
 
                         if (ParamIn.bIsPrint) {
-                            if (((SetRollingCentreExchangeRt)ParamIn.bRt).pRollingXML.FirstOrDefault().wChip > 0) {
+                            if (((SetRollingCentreExchangeV2Rt)ParamIn.bRt).pRollingXML.FirstOrDefault().wChip > 0) {
                                 SetSlip(ParamIn.bRefNo);
                             }
                             
