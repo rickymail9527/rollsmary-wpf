@@ -295,7 +295,7 @@ namespace RollsMary.WebAPI.POKER.Info {
 
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
-                    List<GetPokerTranLstResult> _resultList = _dc.GetPokerTranLst(pRt.pAgentCodeIn, "", 0, pRt.pFromPokerDate, pRt.pToPokerDate, "", "OPEN,PENDING", "").ToList();
+                    List<GetPokerTranLstResult> _resultList = _dc.GetPokerTranLst(pRt.pAgentCodeIn, "", pRt.pCompNo, pRt.pCageCodeIn, pRt.pFromPokerDate, pRt.pToPokerDate, "", "OPEN,PENDING", "").ToList();
                     if (_resultList.Count() > 0) {
 
 
