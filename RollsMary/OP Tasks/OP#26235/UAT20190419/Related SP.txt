@@ -1,0 +1,71 @@
+﻿1)轉碼查詢 數類
+RollsMary.spq.GetRollEnq
+RollsMary.spq.GetRollEnq_Grp
+
+2)錢包結餘點數 需要合入出入數報表內
+SUNERP.spq.GetRptTelebetWalletRemainAmount
+
+3)電投記錄管理V3 UI 加上水錢資料
+SUNERP.spq.GetTelebetTranList
+
+4)轉碼報表 5 份, 
+> A數 有沒有包E城的BE 偷食數? 
+> B數 有沒有包E城的BE 數? 
+> 能否加上一個CHECKBOX 叫 "不包括柴戶口轉碼" 意思不顯示JJ88889, JJ88888 的轉碼數
+
+[RollsMary].[spq].[GetRptRollingSum]
+[RollsMary].[spq].[GetRptRollingLstDtl]  
+[RollsMary].[spq].[GetRptRollingSumDaily]
+
+--需要merge data
+SELECT *
+FROM RollsMary.dbo.mParam WITH(NOLOCK)
+WHERE wLabelName = 'txtExcludePropsChipAcctRolling' AND wFunctionCd IN ('ROLLING1RPT','RROLLINGLISTDTLRPT','RROLLINGDAILYRPT')
+
+
+5)道具碼管理, 轉碼時麻煩查查是不是都是BE 的數類, 卡卡灣好像不是(要新增轉碼卡的才會是BE, 已經有舊的Record不會)
+
+	IF NOT EXISTS (SELECT 1 FROM mRollCombo WHERE wChipCode = 'CNYA' AND wShowType = 'BE')
+	BEGIN
+	      INSERT INTO mRollCombo(wLocationGrp,wPlayType,wChipCode,wCurrCode,wShowType,wCounterChipCode,wIOUCurrCode,wRollComboCName,wRollComboEName,wRollCombo,wCompNoAvailable,wSettleCurrCode)
+		SELECT 'philip02','TEL','CNYA','CNY','BE','CNYA','CNY',N'人民幣A碼賭人民幣',N'CNY A Chip Play RMB','CNYA|CNY','30','CNY' UNION ALL
+		SELECT 'philip02','TEL','HKDCNYA','HKD','BE','HKDCNYA','HKD',N'港/人A賭港幣',N'HKD/CNY A Chip Play Hong Kong Dollar','HKDCNYA|HKD','36,37,38,39,41,43','HKD' UNION ALL
+		SELECT 'philip02','TEL','PHPA','PHP','BE','PHPA','PHP',N'披索A碼賭披索',N'PHP A Chip Play PHP','PHPA|PHP','36,37,38,39,41,43','PHP' UNION ALL
+		SELECT 'philip02','TEL','TWDA','TWD','BE','TWDA','TWD',N'新台幣A賭新台幣',N'TWD A Chip Play TWD','TWDA|TWD','43','TWD' UNION ALL
+		SELECT 'viet01','TEL','HKDCNYA','HKD','BE','HKDCNYA','HKD',N'港/人A賭港幣',N'HKD/CNY A Chip Play Hong Kong Dollar','HKDCNYA|HKD','51','HKD' UNION ALL
+		SELECT 'camb01','TEL','HKDCNYT','HKD','BE','HKDCNYT','HKD',N'電港/人賭港幣',N'Teb HKD/CNY Chip Play Hong Kong Dollar','HKDCNYT|HKD','52','HKD' 
+	END
+
+6) E城電投出碼確認, 存卡, MARKER, 存入公司戶口, 內部備註 加上入場編號 eg. [入場編號:3123456]
+Data(mFlowSet)
+Gen舊Data:TelebetUpdateSysRemark.sql
+
+9) 轉碼報表 需要加Column 顯示到BEX 的數據
+[RollsMary].[spq].[GetRptRollingSum]
+[RollsMary].[spq].[GetRptRollRatioEnq]	
+[RollsMary].[spq].[GetRptRollingLstDtl]
+[RollsMary].[spq].[GetRptRollingSumDaily]
+
+
+10) 上下數報表 需要分得返A/B, 總佔成  數類Column 分返E, BE, BEX
+RollsMary.[spq].[GetRptCustWinLoss]
+
+11)會計理應匯差表 需要睇到客人特徵, 加數類Column 分返E, BE, BEX
+Turn速度
+[Rollex_Acct].[spq].[GetRptAccountRateDiff]
+Data( mParam): SELECT *  FROM RollsMary.dbo.mParam WHERE wFunctionCd = 'RACCOUNTRATEDIFFREPORT' AND  wLabelName = 'txtChipType'
+
+
+2019-04-18 E城報表問題
+sunerp.[spq].[GetRptTelebeWalletTran]
+sunerp.spq.GetRptTelebetTranTransferFund
+sunerp.[spq].[GetRptTelebetRolling]
+sunerp.[spq].[GetRptTelebetRollingSumByCage]
+
+2019-04-26 PitTran場面離場備註AmtType由C改為NIL需要上live
+1.[SUNERP].[apiSet].[SCM_ActionTelebetExit]
+2.[SUNERP].[spa].[SetTelebetChangeZone]
+3.update data
+UPDATE SUNERP.dbo.PitTranCapital
+SET AmtType = 'NIL'
+WHERE RecType = 'LEAVE' AND AmtType = 'C'

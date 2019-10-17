@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" />
+  <xs:import schemaLocation="http://localhost/CRM.Wcf/Services/ReportService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" />
+  <xs:element name="GetTravelAgencyList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q1:GetTravelAgencyList_ReportRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTravelAgencyListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetTravelAgencyListResult" nillable="true" type="q2:GetTravelAgencyList_ReportRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetExpenseType">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q3:GetExpenseType_ReportRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetExpenseTypeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetExpenseTypeResult" nillable="true" type="q4:GetExpenseType_ReportRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHotel">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q5:GetHotel_ReportRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHotelResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetHotelResult" nillable="true" type="q6:GetHotel_ReportRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRoute">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q7:GetRoute_ReportRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRouteResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetRouteResult" nillable="true" type="q8:GetRoute_ReportRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCRMReportLst">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q9:GetCRMReportLstRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCRMReportLstResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetCRMReportLstResult" nillable="true" type="q10:GetCRMReportLstRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFilterParamLst">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q11:GetFilterParamLstRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFilterParamLstResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetFilterParamLstResult" nillable="true" type="q12:GetFilterParamLstRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAccessToken">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q13:GetAccessTokenRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAccessTokenResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetAccessTokenResult" nillable="true" type="q14:GetAccessTokenRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetExcelReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q15:GetExcelReportRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetExcelReportResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetExcelReportResult" nillable="true" type="q16:GetExcelReportRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServiceCounter">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q17:GetServiceCounterRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServiceCounterResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetServiceCounterResult" nillable="true" type="q18:GetServiceCounter_ReportRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetEventLst">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q19:GetEventLstRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetEventLstResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetEventLstResult" nillable="true" type="q20:GetEventLstRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCompanyLst">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Report" minOccurs="0" name="pRt" nillable="true" type="q21:GetCompanyLstRt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCompanyLstResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Report" minOccurs="0" name="GetCompanyLstResult" nillable="true" type="q22:GetCompanyLstRp" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

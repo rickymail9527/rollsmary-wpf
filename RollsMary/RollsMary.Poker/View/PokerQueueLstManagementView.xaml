@@ -1,0 +1,119 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Poker.View.PokerQueueLstManagementView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
+    xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d">
+
+
+    <DockPanel Margin="0,0,0,10" HorizontalAlignment="Left">
+        <DockPanel.Resources>
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <uc:UcBusyCtrl x:Key="UcBusyCtrl" />
+        </DockPanel.Resources>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.typePOKERQUEUELSTMANAGEMENT_Core}" />
+
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+        <DockPanel DockPanel.Dock="Bottom">
+            <StackPanel HorizontalAlignment="Right" DockPanel.Dock="Right">
+                <uc:UcPagerView DataContext="{Binding UcPagerVM}" />
+            </StackPanel>
+        </DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+            <DockPanel DockPanel.Dock="Left">
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        FontWeight="Bold"
+                        Text="{x:Static lang:Lang.txtPokerReserveQueue}" />
+                </StackPanel>
+                <AdornerDecorator>
+                    <sc:ListViewEx
+                        VerticalAlignment="Stretch"
+                        base:ListViewBehavior.HideColumns="{Binding HideColumns}"
+                        sc:AdornerBehaviour.Control="{StaticResource UcBusyCtrl}"
+                        sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                        ItemsSource="{Binding EReturnPokerReserveLst}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                        SelectedItem="{Binding PokerReserveData}">
+                        <sc:ListViewEx.ItemContainerStyle>
+                            <Style TargetType="{x:Type ListViewItem}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding RecStage}" Value="WAITING">
+                                        <Setter Property="Background" Value="#CCCCCC" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </sc:ListViewEx.ItemContainerStyle>
+                        <sc:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button
+                                                Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding GameType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameTypeOptLst.Options}}" Header="{x:Static lang:Lang.txtPokerGameType}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding CompCName}" Header="{x:Static lang:Lang.global_txtComp}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding TableCName}" Header="{x:Static lang:Lang.global_txtGambleTable}" />
+                                <GridViewColumn
+                                    Width="100"
+                                    DisplayMemberBinding="{Binding PokerDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                    Header="{x:Static lang:Lang.wDate}" />
+                                <GridViewColumn
+                                    Width="150"
+                                    DisplayMemberBinding="{Binding AgentCode_Display}"
+                                    Header="{x:Static lang:Lang.wAgentCode_Display}" />
+                                <GridViewColumn
+                                    Width="150"
+                                    DisplayMemberBinding="{Binding AgentCName}"
+                                    Header="{x:Static lang:Lang.txtAgentCName}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtPokerActivityNo}" />
+
+
+                                <GridViewColumn
+                                    Width="100"
+                                    DisplayMemberBinding="{Binding ReservedDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                    Header="{x:Static lang:Lang.txtPokerReservedDT}" />
+                                <GridViewColumn
+                                    Width="100"
+                                    DisplayMemberBinding="{Binding ReservedCount}"
+                                    Header="{x:Static lang:Lang.txtPokerReservedCount}" />
+
+                                <GridViewColumn DisplayMemberBinding="{Binding UpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                                <GridViewColumn
+                                    Width="170"
+                                    DisplayMemberBinding="{Binding UptDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
+                                    Header="{x:Static lang:Lang.wUpdDt}" />
+                                <GridViewColumn
+                                    Width="100"
+                                    DisplayMemberBinding="{Binding RankingOrder}"
+                                    Header="{x:Static lang:Lang.txtPokerReserveQueueRanking}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding RecStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerReserveStageOptLst.Options}}" Header="{x:Static lang:Lang.txtPokerReserveStatus}" />
+                            </GridView>
+                        </sc:ListViewEx.View>
+                    </sc:ListViewEx>
+                </AdornerDecorator>
+            </DockPanel>
+        </DockPanel>
+    </DockPanel>
+</local:BaseCore>

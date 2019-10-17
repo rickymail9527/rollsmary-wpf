@@ -1,0 +1,1645 @@
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Poker.Model;
+using RollsMary.Poker.PokerService;
+using RollsMary.Poker.Service;
+using RollsMary.Poker.View;
+using RollsMary.Poker.View.Popup;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+
+namespace RollsMary.Poker.ViewModel {
+    /// <summary>
+    /// 戶口資料 > 戶口列表
+    /// </summary>
+    public class PokerDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+
+        //Cleanup Action
+        public override void Cleanup() {
+            //Clean all the vm which u use in this vm
+            if (_UcPagerVM != null) {
+
+                _UcPagerVM.Cleanup();
+            }
+
+            if (UcUnderPagerVM != null) {
+
+                UcUnderPagerVM.Cleanup();
+            }
+
+            if (__startUcDateVM != null)
+                __startUcDateVM.Cleanup();
+            base.Cleanup();
+
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PokerDtlViewModel>(TypeKey);
+
+        }
+
+        private IPokerRepository _repository;
+
+        public PokerDtlViewModel(IPokerRepository pRepository) {
+
+            _repository = pRepository;
+            PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
+        }
+
+        public override void Set_ViewModel() {
+            FunctionCd = ViewModelCode.POKERDTL;
+            this.TitleName = Lang.typePOKERDTL_Core;
+            base.Set_ViewModel();
+        }
+
+        public override void Preload() {
+            if (ParamIn != null) {
+                switch (ParamIn.bActionType) {
+                    case ActionType.EDIT:
+                        pPokerTranRid = ParamIn.bRowID;
+                        LoadData(true);
+                        break;
+
+                }
+                base.Preload();
+            }
+        }
+
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (pRtn == null) {
+                pRtn = new ModelBase();
+            }
+
+
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYEREND && pRtn.bFlowCd == ViewModelCode.POPUPPOKERPLAYEREND)
+                LoadData();
+
+            if (pFunctionCd == ViewModelCode.POKERDTL)
+                LoadData();
+
+            //if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCEADDCAPITAL)
+            //    LoadData();
+
+            //if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCEBETTING)
+            //    LoadData();
+
+            //if (pFunctionCd == ViewModelCode.POPUPPOKERINSURANCETRAN)
+            //    LoadData();
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYERDTL)
+                LoadData();
+
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYERADDCAPITAL)
+                LoadData();
+
+            if (pFunctionCd == ViewModelCode.POKERAMTTYPEVIEW)
+                LoadData();
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERPLAYEREND)
+                LoadData();
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERSENDSMS)
+                LoadData();
+
+
+            if (pFunctionCd == ViewModelCode.POKERREMARK) {
+
+                if (pRtn != null) {
+                    if (pRtn.bMsg != null && pRtn.bType == "CAPITAL") {
+                        CapitalRemark = pRtn.bMsg;
+                    }
+                    if (pRtn.bData != null && pRtn.bType == "CAPITAL") {
+                        List<GetPokerTranAgentCapitalLstResult> _tmpCapitalRemarkChangeList = pRtn.bData as List<GetPokerTranAgentCapitalLstResult>;
+                        //if (_tmpCapitalRemarkChangeList.Count() != 0) {
+                        //    foreach (GetPokerTranAgentCapitalLstResult item in _tmpCapitalRemarkChangeList) {
+                        //        __capitalRemarkChangeList.Add(item);
+                        //    }
+                        //}
+                        __capitalRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpCapitalRemarkChangeList);
+                        //if (CapitalRemarkChangeList != null && CapitalRemarkChangeList.Count() > 0) {
+                        //    IsPlayerInfoChanged = true;
+                        //    RaisePropertyChanged("IsPlayerInfoChanged");
+                        //}
+                    }
+
+                    if (pRtn.bMsg != null && pRtn.bType == "LEAVE") {
+                        LeaveRemark = pRtn.bMsg;
+                    }
+                    if (pRtn.bData != null && pRtn.bType == "LEAVE") {
+                        List<GetPokerTranAgentCapitalLstResult> _tmpLeaveRemarkChangeList = pRtn.bData as List<GetPokerTranAgentCapitalLstResult>;
+                        //if (_tmpLeaveRemarkChangeList.Count() != 0) {
+                        //    foreach (GetPokerTranAgentCapitalLstResult item in _tmpLeaveRemarkChangeList) {
+                        //        __leaveRemarkChangeList.Add(item);
+                        //    }
+                        //}
+                        __leaveRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpLeaveRemarkChangeList);
+                        //if (LeaveRemarkChangeList != null && LeaveRemarkChangeList.Count() > 0) {
+                        //    IsPlayerInfoChanged = true;
+                        //    RaisePropertyChanged("IsPlayerInfoChanged");
+                        //}
+                    }
+                    //if (__capitalRemarkChangeList.Count() == 0 && __leaveRemarkChangeList.Count() == 0 && wSeatID == selectedAgentRollTran.SeatID) {
+                    //    IsPlayerInfoChanged = false;
+                    //    RaisePropertyChanged("IsPlayerInfoChanged");
+                    //}
+
+                }
+            }
+
+
+
+
+
+
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+        }
+
+
+
+
+
+
+
+        #region private
+
+        private long pPokerTranRid;
+
+        private string __capitalRemark;
+        public string CapitalRemark {
+            get { return __capitalRemark; }
+            set { Set(() => CapitalRemark, ref __capitalRemark, value); }
+        }
+
+        private string __leaveRemark;
+        public string LeaveRemark {
+            get { return __leaveRemark; }
+            set { Set(() => LeaveRemark, ref __leaveRemark, value); }
+        }
+
+        private long _pPokerInsTranRid;
+        public long pPokerInsTranRid {
+
+
+            get { return _pPokerInsTranRid; }
+            set {
+                Set(() => pPokerInsTranRid, ref _pPokerInsTranRid, value);
+            }
+        }
+
+        private long _pPokerAgentRollRid;
+        public long pPokerAgentRollRid {
+
+
+            get { return _pPokerAgentRollRid; }
+            set {
+                Set(() => pPokerAgentRollRid, ref _pPokerAgentRollRid, value);
+            }
+        }
+
+
+        private DataList<GetPokerTranAgentLstResult> _PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>();
+        public DataList<GetPokerTranAgentLstResult> PokerTranAgentLst {
+            get { return _PokerTranAgentLst; }
+            set {
+                Set(() => PokerTranAgentLst, ref _PokerTranAgentLst, value);
+            }
+        }
+
+
+        //private DataList<GetPokerInsuranceTranResult> _PokerInsuranceTrantLst = new DataList<GetPokerInsuranceTranResult>();
+        //public DataList<GetPokerInsuranceTranResult> PokerInsuranceTrantLst {
+        //    get { return _PokerInsuranceTrantLst; }
+        //    set {
+        //        Set(() => PokerInsuranceTrantLst, ref _PokerInsuranceTrantLst, value);
+
+        //    }
+        //}
+
+        private DataList<GetPokerSettlementTranResult> _PokerSettlementTranLst = new DataList<GetPokerSettlementTranResult>();
+        public DataList<GetPokerSettlementTranResult> PokerSettlementTranLst {
+            get { return _PokerSettlementTranLst; }
+            set {
+                Set(() => PokerSettlementTranLst, ref _PokerSettlementTranLst, value);
+
+            }
+        }
+
+
+
+        //private async void GetInsRatio(long PokerInsRID) {
+
+        //    try {
+
+        //        PokerInsuranceRatioData = new DataList<GetPokerInsuranceRatioResult>(PokerInsuranceRatioLst.Where(w => w.PokerInsTranRID == PokerInsRID));
+
+        //    } catch (System.Exception) {
+
+        //    } finally {
+        //        IsBusy = false;
+        //    }
+        //}
+
+
+
+        private GetPokerTran_ByRowIDResult __orgPokerTranData = new GetPokerTran_ByRowIDResult();
+        public GetPokerTran_ByRowIDResult orgPokerTranData {
+            get { return __orgPokerTranData; }
+            set {
+                Set(() => orgPokerTranData, ref __orgPokerTranData, value);
+
+            }
+        }
+
+
+
+
+        private GetPokerTran_ByRowIDResult __PokerTranData = new GetPokerTran_ByRowIDResult();
+        public GetPokerTran_ByRowIDResult PokerTranData {
+            get { return __PokerTranData; }
+            set {
+                Set(() => PokerTranData, ref __PokerTranData, value);
+
+            }
+        }
+
+        //private GetPokerInsuranceTranResult __PokerInsuranceData = new GetPokerInsuranceTranResult();
+        //public GetPokerInsuranceTranResult PokerInsuranceData {
+        //    get { return __PokerInsuranceData; }
+        //    set {
+        //        Set(() => PokerInsuranceData, ref __PokerInsuranceData, value);
+
+        //        if (PokerInsuranceData != null) {
+        //            GetInsRatio(PokerInsuranceData.RowID);
+        //        }
+
+        //    }
+        //}
+
+
+
+
+        private DataList<GetPokerTranAgentLstResult> _PokerPlayerList = new DataList<GetPokerTranAgentLstResult>();
+        public DataList<GetPokerTranAgentLstResult> PokerPlayerList {
+            get { return _PokerPlayerList; }
+            set {
+                Set(() => PokerPlayerList, ref _PokerPlayerList, value);
+            }
+        }
+
+
+
+
+
+
+
+        //private DataList<GetPokerInsuranceRatioResult> _PokerInsuranceRatioLst = new DataList<GetPokerInsuranceRatioResult>();
+        //public DataList<GetPokerInsuranceRatioResult> PokerInsuranceRatioLst {
+        //    get { return _PokerInsuranceRatioLst; }
+        //    set {
+        //        Set(() => PokerInsuranceRatioLst, ref _PokerInsuranceRatioLst, value);
+        //    }
+        //}
+
+
+        //private DataList<GetPokerInsuranceRatioResult> _PokerInsuranceRatioData = new DataList<GetPokerInsuranceRatioResult>();
+        //public DataList<GetPokerInsuranceRatioResult> PokerInsuranceRatioData {
+        //    get { return _PokerInsuranceRatioData; }
+        //    set {
+        //        Set(() => PokerInsuranceRatioData, ref _PokerInsuranceRatioData, value);
+        //    }
+        //}
+
+        private decimal _txtTableChipAmt;
+        public decimal txtTableChipAmt {
+
+
+            get { return _txtTableChipAmt; }
+            set {
+                Set(() => txtTableChipAmt, ref _txtTableChipAmt, value);
+            }
+        }
+
+        private decimal? _wCapitalAmt;
+        public decimal? wCapitalAmt {
+
+
+            get { return _wCapitalAmt; }
+            set {
+                Set(() => wCapitalAmt, ref _wCapitalAmt, value);
+            }
+        }
+
+        private decimal? _wPendingAmount;
+        public decimal? wPendingAmount {
+
+
+            get { return _wPendingAmount; }
+            set {
+                Set(() => wPendingAmount, ref _wPendingAmount, value);
+            }
+        }
+
+        private decimal? _wWinLossAmt;
+        public decimal? wWinLossAmt {
+
+
+            get { return _wWinLossAmt; }
+            set {
+                Set(() => wWinLossAmt, ref _wWinLossAmt, value);
+            }
+        }
+
+        private string _wRecstatus = "T";
+        public string wRecstatus {
+
+
+            get { return _wRecstatus; }
+            set {
+                Set(() => wRecstatus, ref _wRecstatus, value);
+            }
+        }
+
+        private string _wSeatType;
+        public string wSeatType {
+
+
+            get { return _wSeatType; }
+            set {
+                Set(() => wSeatType, ref _wSeatType, value);
+            }
+        }
+
+        private int? _wSeatID = 0;
+        public int? wSeatID {
+
+
+            get { return _wSeatID; }
+            set {
+                Set(() => wSeatID, ref _wSeatID, value);
+                //if (selectedAgentRollTran != null && wSeatID != 0 && wSeatID != selectedAgentRollTran.SeatID) {
+                //    IsPlayerInfoChanged = true;
+                //    RaisePropertyChanged("IsPlayerInfoChanged");
+                //}
+            }
+        }
+
+        private string _wCardCode = string.Empty;
+        public string wCardCode {
+
+
+            get { return _wCardCode; }
+            set {
+                Set(() => wCardCode, ref _wCardCode, value);
+                //if (selectedAgentRollTran != null && wSeatID != 0 && wSeatID != selectedAgentRollTran.SeatID) {
+                //    IsPlayerInfoChanged = true;
+                //    RaisePropertyChanged("IsPlayerInfoChanged");
+                //}
+            }
+        }
+
+        private string _wCustCName = string.Empty;
+        public string wCustCName {
+
+
+            get { return _wCustCName; }
+            set {
+                Set(() => wCustCName, ref _wCustCName, value);
+                //if (selectedAgentRollTran != null && wSeatID != 0 && wSeatID != selectedAgentRollTran.SeatID) {
+                //    IsPlayerInfoChanged = true;
+                //    RaisePropertyChanged("IsPlayerInfoChanged");
+                //}
+            }
+        }
+
+        private bool _IsEnableSendSMSButton = false;
+        public bool IsEnableSendSMSButton {
+
+            get { return _IsEnableSendSMSButton; }
+            set {
+                Set(() => IsEnableSendSMSButton, ref _IsEnableSendSMSButton, value);
+            }
+        }
+
+        private bool _IsPlayerInfoChanged = false;
+        public bool IsPlayerInfoChanged {
+
+            get { return _IsPlayerInfoChanged; }
+            set {
+                Set(() => IsPlayerInfoChanged, ref _IsPlayerInfoChanged, value);
+            }
+        }
+
+        private List<Option> _AgentStageOptionLst = new List<Option>();
+        public List<Option> AgentStageOptionLst {
+
+            get { return _AgentStageOptionLst; }
+            set {
+                Set(() => AgentStageOptionLst, ref _AgentStageOptionLst, value);
+            }
+        }
+
+        private GetPokerTranAgentLstResult _selectedAgentRollTran;
+        public GetPokerTranAgentLstResult selectedAgentRollTran {
+            get { return _selectedAgentRollTran; }
+            set {
+                Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
+                if (_selectedAgentRollTran != null) {
+                    UcAgentVM.wAgentCodeIn = _selectedAgentRollTran.AgentCodeIn;
+                    if (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "S") {
+                        AgentStageOptionLst.Clear();
+                        AgentStageOptionLst.Add(new Option { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
+                        AgentStageOptionLst.Add(new Option { Key = "S", Title = Lang.txtPokerAgentStage_CLOSED });
+                    } else if (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T") {
+                        AgentStageOptionLst.Clear();
+                        AgentStageOptionLst.Add(new Option { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
+                        AgentStageOptionLst.Add(new Option { Key = "T", Title = Lang.txtPokerAgentStage_CLOSED });
+                    }
+                    wRecstatus = _selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
+                    wCapitalAmt = _selectedAgentRollTran.CapitalAmt;
+                    wPendingAmount = _selectedAgentRollTran.PendingAmount;
+                    wWinLossAmt = _selectedAgentRollTran.WinLossAmt;
+                    pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID ?? 0;
+                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID ?? 0, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
+                    CapitalRemark = (__capitalRemarkList != null && __capitalRemarkList.Count() > 0) ? RemarkListToString("CAPITAL", __capitalRemarkList) : "";
+                    LeaveRemark = (__leaveRemarkList != null && __leaveRemarkList.Count() > 0) ? RemarkListToString("LEAVE", __leaveRemarkList) : "";
+                    StartUcDateVM.wDate = _selectedAgentRollTran.StartDT;
+                    StartUcDateVM.wTime = _selectedAgentRollTran.StartDT;
+                    EndUcDateVM.wDate = _selectedAgentRollTran.EndDT;
+                    EndUcDateVM.wTime = _selectedAgentRollTran.EndDT;
+                    EndUcDateVM.wIsEnabled = false;
+                    wSeatType = _selectedAgentRollTran.SeatType;
+                    wSeatID = _selectedAgentRollTran.SeatID;
+                    wCardCode = _selectedAgentRollTran.CardCode;
+                    wCustCName = _selectedAgentRollTran.CustCName;
+                    __capitalRemarkChangeList.Clear();
+                    __leaveRemarkChangeList.Clear();
+                    //IsPlayerInfoChanged = false;
+                    IsEnableSendSMSButton = (_selectedAgentRollTran.PokerTranAgentRollStatus.ToString() == "T" && _selectedAgentRollTran.RecStage == "TERM" && _selectedAgentRollTran.HasSendSMS.ToString() == "N") ? true : false;
+
+
+
+
+                } else {
+                    wRecstatus = "T";
+                    IsEnableSendSMSButton = false;
+                }
+
+
+            }
+        }
+
+        private DataList<GetPokerTranAgentCapitalLstResult> __capitalRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>();
+        public DataList<GetPokerTranAgentCapitalLstResult> CapitalRemarkChangeList {
+            get { return __capitalRemarkChangeList; }
+            set {
+                Set(() => CapitalRemarkChangeList, ref __capitalRemarkChangeList, value);
+
+            }
+        }
+
+        private DataList<GetPokerTranAgentCapitalLstResult> __capitalRemarkList = new DataList<GetPokerTranAgentCapitalLstResult>();
+        public DataList<GetPokerTranAgentCapitalLstResult> CapitalRemarkList {
+            get { return __capitalRemarkList; }
+            set {
+                Set(() => CapitalRemarkList, ref __capitalRemarkList, value);
+            }
+        }
+
+        private DataList<GetPokerTranAgentCapitalLstResult> __leaveRemarkChangeList = new DataList<GetPokerTranAgentCapitalLstResult>();
+        public DataList<GetPokerTranAgentCapitalLstResult> LeaveRemarkChangeList {
+            get { return __leaveRemarkChangeList; }
+            set {
+                Set(() => LeaveRemarkChangeList, ref __leaveRemarkChangeList, value);
+
+
+            }
+        }
+
+        private DataList<GetPokerTranAgentCapitalLstResult> __leaveRemarkList = new DataList<GetPokerTranAgentCapitalLstResult>();
+        public DataList<GetPokerTranAgentCapitalLstResult> LeaveRemarkList {
+            get { return __leaveRemarkList; }
+            set {
+                Set(() => LeaveRemarkList, ref __leaveRemarkList, value);
+            }
+        }
+
+
+        private UcAgentViewModel __UcAgentVM;
+        public UcAgentViewModel UcAgentVM {
+            get {
+                if (__UcAgentVM == null) {
+                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed };
+                    __UcAgentVM.isUseCardCode = true;
+                    __UcAgentVM.wIsEnabled = false;
+                    __UcAgentVM.IsShowAgentRemark = false;
+                }
+
+                return __UcAgentVM;
+            }
+        }
+
+        private UcDateViewModel __startUcDateVM = null;
+
+        public UcDateViewModel StartUcDateVM {
+            get {
+                if (__startUcDateVM == null) {
+                    __startUcDateVM = new UcDateViewModel();
+                    __startUcDateVM.IsShowDate = true;
+                    __startUcDateVM.IsShowTime = true;
+                    __startUcDateVM.IsShowYear = false;
+                    __startUcDateVM.IsShowYearMth = false;
+                    __startUcDateVM.IsShowDateText = false;
+                    __startUcDateVM.wDate = LoginInfo.wPlaceDate;
+                    __startUcDateVM.wTime = LoginInfo.wPlaceDate;
+                    __startUcDateVM.wIsEnabled = false;
+                }
+
+                return __startUcDateVM;
+            }
+        }
+
+        private UcDateViewModel __endUcDateVM = null;
+
+        public UcDateViewModel EndUcDateVM {
+            get {
+                if (__endUcDateVM == null) {
+                    __endUcDateVM = new UcDateViewModel();
+                    __endUcDateVM.IsShowDate = true;
+                    __endUcDateVM.IsShowTime = true;
+                    __endUcDateVM.IsShowYear = false;
+                    __endUcDateVM.IsShowYearMth = false;
+                    __endUcDateVM.IsShowDateText = false;
+                    __endUcDateVM.wDate = LoginInfo.wPlaceDate;
+                    __endUcDateVM.wIsEnabled = false;
+                }
+
+                return __endUcDateVM;
+            }
+        }
+
+
+        #endregion
+
+
+        #region uc
+        //Search Panel Binding
+
+
+
+
+        private UcCompanyViewModel _UcCompanyVM;
+
+        public UcCompanyViewModel UcCompanyVM {
+            get {
+                if (_UcCompanyVM == null) {
+                    _UcCompanyVM = new UcCompanyViewModel();
+                    _UcCompanyVM.IsShowCurrCode = false;
+                    _UcCompanyVM.IsShowLocation = false;
+                    //_UcCompanyVM.IsShowAllCompany = true;
+
+                    _UcCompanyVM.IsShowComp = true;
+
+                    _UcCompanyVM.VisCompText = System.Windows.Visibility.Collapsed;
+                }
+                return _UcCompanyVM;
+            }
+        }
+        private UcCompanyViewModel _UcLocationVM;
+
+        public UcCompanyViewModel UcLocationVM {
+            get {
+                if (_UcLocationVM == null) {
+                    _UcLocationVM = new UcCompanyViewModel();
+                    _UcLocationVM.IsShowCage = false;
+                    _UcLocationVM.IsShowLocation = true;
+                    _UcLocationVM.IsShowComp = false;
+                    _UcLocationVM.IsShowCurrCode = false;
+                    _UcLocationVM.IsShowAllCompany = false;
+                    //      _UcLocationVM.isshow
+                    _UcLocationVM.wLocationText = "";
+
+                    _UcLocationVM.VisCompText = System.Windows.Visibility.Collapsed;
+
+                }
+                return _UcLocationVM;
+            }
+        }
+
+
+
+
+        private SearchPanelViewModel _spvm;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+
+                _spvm = new SearchPanelViewModel(this.FunctionCd);
+
+
+                return _spvm;
+
+            }
+        }
+
+        private UcPagerViewModel _UcPagerVM;
+
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (_UcPagerVM == null) {
+                    _UcPagerVM = new UcPagerViewModel();
+
+                }
+                return _UcPagerVM;
+            }
+        }
+
+        private UcPagerViewModel _UcUnderPagerVM;
+
+        public UcPagerViewModel UcUnderPagerVM {
+            get {
+                if (_UcUnderPagerVM == null) {
+                    _UcUnderPagerVM = new UcPagerViewModel();
+
+                }
+                return _UcUnderPagerVM;
+            }
+        }
+
+        #endregion
+
+
+        #region Command
+
+        private ICommand _editGrid;
+        public ICommand editGrid {
+            get {
+                if (_editGrid == null) {
+                    _editGrid = new RelayCommand<object>((param) => EditData(param));
+                }
+                return _editGrid;
+            }
+        }
+
+
+        private ICommand __Call_PokerAgentAddCapitalCommand;
+        public ICommand Call_PokerAgentAddCapitalCommand {
+            get {
+                if (__Call_PokerAgentAddCapitalCommand == null) {
+                    __Call_PokerAgentAddCapitalCommand = new RelayCommand<object>((param) => Call_PokerAgentAddCapital(param));
+                }
+                return __Call_PokerAgentAddCapitalCommand;
+            }
+        }
+
+        private ICommand __Call_PokerAgentAddCapitalCommandV2;
+        public ICommand Call_PokerAgentAddCapitalCommandV2 {
+            get {
+                if (__Call_PokerAgentAddCapitalCommandV2 == null) {
+                    __Call_PokerAgentAddCapitalCommandV2 = new RelayCommand<object>((param) => Call_PokerAgentAddCapitalV2());
+                }
+                return __Call_PokerAgentAddCapitalCommandV2;
+            }
+        }
+
+        public RelayCommand<object> PopPageCommand { get; private set; }
+
+        private void Pop_Page(object pValue) {
+            string _pPage = (pValue as object[])[0].ToString();
+            string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
+            object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = _pRecord as GetPokerTranAgentLstResult;
+            switch (_pPage) {
+                case "PopChipAmtPage":
+                    CreatePopup(typeof(View.Popup.PokerAmtTypeView), ViewModelCode.POKERAMTTYPEVIEW, new ModelBase() { bData = GetPokerTranAgentLstData, bType = "ChipAmtType" }, true);
+                    break;
+                case "PopTableChipAmtPage":
+                    CreatePopup(typeof(View.Popup.PokerAmtTypeView), ViewModelCode.POKERAMTTYPEVIEW, new ModelBase() { bData = GetPokerTranAgentLstData, bType = "TableChipAmtType" }, true);
+                    break;
+            }
+        }
+
+
+        private void Call_PokerAgentAddCapital(object pRecord) {
+
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
+            ModelBase _param = new ModelBase() {
+                bData = GetPokerTranAgentLstData,
+                bActionType = ActionType.EDIT,
+                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEADDCAPITAL,
+                bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
+                bRowID = pPokerTranRid,
+                bRowID2 = pPokerInsTranRid
+            };
+            CreatePopup(typeof(PopupPokerAgentAddCapitalView), _param.bFunctionCd, _param, true);
+
+        }
+
+        private void Call_PokerAgentAddCapitalV2() {
+
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = selectedAgentRollTran;
+            ModelBase _param = new ModelBase() {
+                bData = GetPokerTranAgentLstData,
+                bActionType = ActionType.EDIT,
+                bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEADDCAPITAL,
+                bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
+                bRowID = pPokerTranRid,
+                bRowID2 = pPokerInsTranRid
+            };
+            CreatePopup(typeof(PopupPokerAgentAddCapitalView), _param.bFunctionCd, _param, true);
+
+        }
+
+
+
+        private ICommand __Call_PokerEndCommand
+;
+        public ICommand Call_PokerEndCommand {
+            get {
+                if (__Call_PokerEndCommand == null) {
+                    __Call_PokerEndCommand = new RelayCommand<object>((param) => Call_PokerEnd(param));
+                }
+                return __Call_PokerEndCommand;
+            }
+        }
+
+        private ICommand __Call_PokerEndCommandV2
+;
+        public ICommand Call_PokerEndCommandV2 {
+            get {
+                if (__Call_PokerEndCommandV2 == null) {
+                    var __obj = (object)selectedAgentRollTran;
+                    __Call_PokerEndCommandV2 = new RelayCommand<object>((param) => Call_PokerEndV2());
+                }
+                return __Call_PokerEndCommandV2;
+            }
+        }
+
+        private ICommand __Call_PokerSendSMSMessageCommand
+;
+        public ICommand Call_PokerSendSMSMessageCommand {
+            get {
+                if (__Call_PokerSendSMSMessageCommand == null) {
+                    var __obj = (object)selectedAgentRollTran;
+                    __Call_PokerSendSMSMessageCommand = new RelayCommand<object>((param) => Call_PokerSendSMSMessage());
+                }
+                return __Call_PokerSendSMSMessageCommand;
+            }
+        }
+
+
+
+        private void Call_PokerEnd(object pRecord) {
+
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
+            ModelBase _param = new ModelBase() {
+                bData = GetPokerTranAgentLstData,
+                bActionType = ActionType.EDIT,
+                bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND,
+                bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
+                bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
+                bRowID = pPokerTranRid,
+                bRowID2 = pPokerInsTranRid
+            };
+            CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, false);
+
+        }
+
+        private void Call_PokerEndV2() {
+
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = selectedAgentRollTran;
+            ModelBase _param = new ModelBase() {
+                bData = GetPokerTranAgentLstData,
+                bActionType = ActionType.EDIT,
+                bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND,
+                bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
+                bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
+                bRowID = pPokerTranRid,
+                bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID ?? 0
+            };
+            CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, false);
+
+        }
+
+        private void Call_PokerSendSMSMessage() {
+
+            ModelBase _param = new ModelBase() {
+                bData = selectedAgentRollTran,
+                bFunctionCd = ViewModelCode.POPUPPOKERSENDSMS,
+            };
+
+            Check_ActionCodeProcess("UPDATE", _param, ViewModelCode.POPUPPOKERSENDSMS);
+
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pFunctionCd == ViewModelCode.POPUPPOKERSENDSMS) {
+                CreatePopup(typeof(PopupPokerSendSMSView), pFunctionCd, pParam, true);
+            } else if (pFunctionCd == ViewModelCode.POKERDTL) {
+                SavePokerPlayerInfo();
+            }
+
+        }
+
+
+        /*     private void Call_PokerGameEnd() {
+
+                 //   GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
+                 ModelBase _param = new ModelBase() {
+                     bData = PokerTranAgentLst,
+                     bActionType = ActionType.EDIT,
+                     bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND,
+
+                     //     bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
+                     bRowID = pPokerTranRid
+                 };
+                 CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, true);
+                 }
+             */
+
+        private ICommand __Call_PokerGameEndCommand
+;
+        public ICommand Call_PokerGameEndCommand {
+            get {
+                if (__Call_PokerGameEndCommand == null) {
+                    __Call_PokerGameEndCommand = new RelayCommand<object>((param) => Call_PokerGameEnd());
+                }
+                return __Call_PokerEndCommand;
+            }
+        }
+
+        private ICommand __BigBlindChgCommand;
+        public ICommand BigBlindChgCommand {
+            get {
+                if (__BigBlindChgCommand == null) {
+                    __BigBlindChgCommand = new RelayCommand(() => UpdateMinCapital());
+                }
+                return __BigBlindChgCommand;
+            }
+        }
+
+
+
+        private void Call_PokerGameEnd() {
+
+            ModelBase _param = new ModelBase() {
+                bActionType = ActionType.EDIT,
+                bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND,
+                bFlowCd = "POPUPPOKERGAMEEND",
+                bRowID = pPokerTranRid,
+                bRowID2 = pPokerInsTranRid
+            };
+            CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, true);
+
+        }
+
+
+        private ICommand __Call_PokerAddAgentCommand
+;
+        public ICommand Call_PokerAddAgentCommand {
+            get {
+                if (__Call_PokerAddAgentCommand == null) {
+                    __Call_PokerAddAgentCommand = new RelayCommand<object>((param) => Call_PokerAddAgent());
+                }
+                return __Call_PokerAddAgentCommand;
+            }
+        }
+
+        private void Call_PokerAddAgent() {
+
+            /*
+            ModelBase _param = new ModelBase() {
+                bActionType = ActionType.EDIT,
+                bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND, bRowID = pPokerTranRid
+            };
+
+
+            CreatePopup(typeof(), _param.bFunctionCd, _param, true);*/
+
+        }
+
+
+        //private RelayCommand<object> __Call_PokerInsuranceAddCapitalCommand;
+
+        //public RelayCommand<object> Call_PokerInsuranceAddCapitalCommand {
+        //    get {
+        //        if (__Call_PokerInsuranceAddCapitalCommand == null) {
+        //            __Call_PokerInsuranceAddCapitalCommand = new RelayCommand<object>((param) => Call_PokerInsuranceAddCapital());
+        //        }
+        //        return __Call_PokerInsuranceAddCapitalCommand;
+        //    }
+        //}
+
+
+
+        /*
+        private ICommand __Call_PokerInsuranceAddCapitalCommand
+    ;
+        public ICommand Call_PokerInsuranceAddCapitalCommand {
+            get {
+                if (__Call_PokerInsuranceAddCapitalCommand == null) {
+                    __Call_PokerInsuranceAddCapitalCommand = new RelayCommand<object>((param) => Call_PokerInsuranceAddCapital());
+                }
+                return __Call_PokerInsuranceAddCapitalCommand;
+            }
+        }*/
+
+        //private void Call_PokerInsuranceAddCapital() {
+
+        //    ModelBase _param = new ModelBase() {
+        //        bActionType = ActionType.EDIT,
+        //        bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEADDCAPITAL,
+        //        bRowID = pPokerTranRid
+        //    };
+        //    CreatePopup(typeof(PopupPokerInsuranceAddCapitalView), _param.bFunctionCd, _param, true);
+
+        //}
+
+
+
+
+        //private ICommand __Call_PokerInsuranceBettingCommand;
+        //public ICommand Call_PokerInsuranceBettingCommand {
+        //    get {
+        //        if (__Call_PokerInsuranceBettingCommand == null) {
+        //            __Call_PokerInsuranceBettingCommand = new RelayCommand<object>((param) => Call_PokerInsuranceBetting());
+        //        }
+        //        return __Call_PokerInsuranceBettingCommand;
+        //    }
+        //}
+
+        //private void Call_PokerInsuranceBetting() {
+
+
+        //    ModelBase _param = new ModelBase() {
+        //        bActionType = ActionType.INSERT,
+        //        bFunctionCd = ViewModelCode.POPUPPOKERINSURANCEBETTING,
+        //        bFlowCd = ViewModelCode.POPUPPOKERINSURANCEBETTING,
+        //        bRowID = pPokerInsTranRid,
+        //        bRowID2 = pPokerTranRid
+        //    };
+
+
+        //    CreatePopup(typeof(PopupPokerInsuranceBettingView), _param.bFunctionCd, _param, true);
+
+        //}
+
+        //private ICommand __Call_PokerInsuranceTranDtlCommand;
+        //public ICommand Call_PokerInsuranceTranDtlCommand {
+        //    get {
+        //        if (__Call_PokerInsuranceTranDtlCommand == null) {
+        //            __Call_PokerInsuranceTranDtlCommand = new RelayCommand<object>((param) => Call_PokerInsuranceTranDtl(param));
+        //        }
+        //        return __Call_PokerInsuranceTranDtlCommand;
+        //    }
+        //}
+
+        //private void Call_PokerInsuranceTranDtl(object pRecord) {
+
+        //    GetPokerInsuranceTranResult GetPokerTranData = pRecord as GetPokerInsuranceTranResult;
+        //    ModelBase _param = new ModelBase() {
+        //        bData = GetPokerTranData,
+        //        bActionType = ActionType.EDIT,
+        //        bFunctionCd = ViewModelCode.POPPOPUPPOKERINSURANCEDTL,
+        //        bRowID = pPokerTranRid,
+        //        bRowID2 = GetPokerTranData.RowID
+        //    };
+        //    CreatePopup(typeof(PopupPokerInsuranceTranDetailView), _param.bFunctionCd, _param, true);
+
+        //}
+
+
+        //private void Call_PokerEditInsurance(object pRecord) {
+
+        //    GetPokerInsuranceTranResult GetPokerTranData = pRecord as GetPokerInsuranceTranResult;
+        //    ModelBase _param = new ModelBase() {
+        //        bData = GetPokerTranData,
+        //        bActionType = ActionType.EDIT,
+        //        bFunctionCd = ViewModelCode.POPUPPOKERINSURANCETRAN,
+        //        bRowID = pPokerTranRid,
+        //        bRowID2 = GetPokerTranData.RowID
+        //    };
+        //    CreatePopup(typeof(PopupPokerInsuranceTranEditView), _param.bFunctionCd, _param, true);
+
+        //}
+
+        //private ICommand __Call_PokerInsuranceSettlementCommand;
+        //public ICommand Call_PokerInsuranceSettlementCommand {
+        //    get {
+        //        if (__Call_PokerInsuranceSettlementCommand == null) {
+        //            __Call_PokerInsuranceSettlementCommand = new RelayCommand<object>((param) => Call_PokerInsuranceSettlement());
+        //        }
+        //        return __Call_PokerInsuranceSettlementCommand;
+        //    }
+        //}
+
+        //private void Call_PokerInsuranceSettlement() {
+
+
+        //    ModelBase _param = new ModelBase() {
+        //        bActionType = ActionType.EDIT,
+        //        bFunctionCd = ViewModelCode.POPUPPOKERINSURANCETRAN,
+        //        bRowID = pPokerTranRid,
+        //        bRowID2 = pPokerInsTranRid
+
+        //    };
+
+
+        //    CreatePopup(typeof(PopupPokerInsuranceTranEditView), _param.bFunctionCd, _param, true);
+
+        //}
+
+
+
+        private ICommand __Call_AddPokerPlayerCommand;
+        public ICommand Call_AddPokerPlayerCommand {
+            get {
+                if (__Call_AddPokerPlayerCommand == null) {
+                    __Call_AddPokerPlayerCommand = new RelayCommand<object>((param) => Call_AddPokerPlayer());
+                }
+                return __Call_AddPokerPlayerCommand;
+            }
+        }
+
+        private void Call_AddPokerPlayer() {
+
+            ModelBase _param = new ModelBase() {
+                bData = PokerTranData,
+                bActionType = ActionType.EDIT,
+                bFunctionCd = ViewModelCode.POPUPPOKERPLAYERDTL,
+                bType = "NewPlayer",
+            };
+
+
+            CreatePopup(typeof(PopupPokerAddPlayerView), _param.bFunctionCd, _param, true);
+
+        }
+
+        private ICommand __Call_EditPokerPlayerCommand;
+        public ICommand Call_EditPokerPlayerCommand {
+            get {
+                if (__Call_EditPokerPlayerCommand == null) {
+                    __Call_EditPokerPlayerCommand = new RelayCommand<object>((param) => Call_EditPokerPlayer(param));
+                }
+                return __Call_EditPokerPlayerCommand;
+            }
+        }
+
+        private ICommand __SavePokerPlayerInfoCommand;
+        public ICommand SavePokerPlayerInfoCommand {
+            get {
+                if (__SavePokerPlayerInfoCommand == null) {
+                    __SavePokerPlayerInfoCommand = new RelayCommand(() => BeforeSavePokerPlayerInfo());
+                }
+                return __SavePokerPlayerInfoCommand;
+            }
+        }
+        private void BeforeSavePokerPlayerInfo() {
+            if (selectedAgentRollTran == null) {
+                ShowMessage(DialogType.Information, Lang.msg_PokerAgentPlsSelect);
+            } else {
+                ModelBase _param = new ModelBase() {
+                    bFunctionCd = ViewModelCode.POPUPPOKERSENDSMS,
+                };
+                Check_ActionCodeProcess("UPDATE", _param, ViewModelCode.POKERDTL);
+            }
+        }
+
+        private void SavePokerPlayerInfo() {
+
+            if ((selectedAgentRollTran != null) && (__capitalRemarkChangeList != null || __leaveRemarkChangeList != null || wSeatID != selectedAgentRollTran.SeatID)) {
+                if (__capitalRemarkChangeList.Count > 0 || __leaveRemarkChangeList.Count > 0 || wSeatID != selectedAgentRollTran.SeatID) {
+                    SetProcessPokerTranAgentRp __rp = new SetProcessPokerTranAgentRp();
+                    var __AgentData = selectedAgentRollTran;
+                    SetProcessPokerTranAgentRt _pRt = new SetProcessPokerTranAgentRt();
+                    List<SetProcessPokerTranAgentItem> __AgentListItem = new List<SetProcessPokerTranAgentItem>();
+                    List<AmtItem> __ChipAmtItem = new List<AmtItem>();
+                    List<AmtItem> __TableChipAmtItem = new List<AmtItem>();
+
+                    List<GetPokerTranAgentCapitalLstResult> __TempPokerTranAgentCapitalLst = new List<GetPokerTranAgentCapitalLstResult>();
+
+                    if (__AgentData != null) {
+                        __AgentListItem.Add(new SetProcessPokerTranAgentItem {
+                            PokerTranAgentRollRID = __AgentData.PokerTranAgentRollRID,
+                            PokerAgentRollRID = __AgentData.PokerAgentRollRID,
+                            AgentCodeIn = __AgentData.AgentCodeIn,
+                            AuthAgentCodeIn = __AgentData.AuthAgentCodeIn,
+                            SysRemark = __AgentData.SysRemark,
+                            SMSRemark = __AgentData.SMSRemark,
+                            StartDT = __AgentData.StartDT,
+                            EndDT = __AgentData.EndDT,
+                            RecStage = __AgentData.RecStage,
+                            UpdBy = __AgentData.UpdBy,
+                            UpdDT = __AgentData.UpdDT,
+                            SeatID = wSeatID,
+                            SeatType = "SIT",
+                            CustCName = __AgentData.CustCName,
+                            CustType = __AgentData.CustType,
+                            CustRid = __AgentData.CustRid ?? 0,
+                            CustNickName = __AgentData.CustNickName,
+                            PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus ?? 'A').ToString()
+
+                        }
+                       );
+                    }
+
+                    if (__capitalRemarkChangeList.Count() > 0) {
+                        __TempPokerTranAgentCapitalLst.AddRange(__capitalRemarkChangeList);
+                    }
+
+                    if (__leaveRemarkChangeList.Count() > 0) {
+                        __TempPokerTranAgentCapitalLst.AddRange(__leaveRemarkChangeList);
+                    }
+
+                    foreach (GetPokerTranAgentCapitalLstResult item in __TempPokerTranAgentCapitalLst) {
+                        if (item.RecType == "CAPITAL" && (item.RecordState == "I" || item.RecordState == "D")) {
+                            __ChipAmtItem.Add(new AmtItem {
+                                PokerAgentRollCapitalRID = item.PokerAgentRollCapitalRID,
+                                SeqNo = item.SeqNo,
+                                CrtDate = item.CrtDate,
+                                Amount = item.Amt,
+                                Type = item.AmtType,
+                                LeaveAction = item.LeaveAction,
+                                VoidBy = item.RecordState == "D" ? base.UpdateUserRid : 0,
+                                VoidDT = item.RecordState == "D" ? DateTime.UtcNow.AddHours(8) : (DateTime?)null,
+                                RecordState = item.RecordState
+                            });
+                        } else if (item.RecType == "LEAVE" && (item.RecordState == "I" || item.RecordState == "D")) {
+                            __TableChipAmtItem.Add(new AmtItem {
+                                PokerAgentRollCapitalRID = item.PokerAgentRollCapitalRID,
+                                SeqNo = item.SeqNo,
+                                CrtDate = item.CrtDate,
+                                Amount = item.Amt,
+                                Type = item.AmtType,
+                                LeaveAction = item.LeaveAction,
+                                VoidBy = item.RecordState == "D" ? base.UpdateUserRid : 0,
+                                VoidDT = item.RecordState == "D" ? DateTime.UtcNow.AddHours(8) : (DateTime?)null,
+                                RecordState = item.RecordState
+                            });
+                        }
+                    }
+                    _pRt.PokerTranRID = __AgentData.PokerTranRID;
+                    _pRt.PokaiAppRID = __AgentData.PokaiAppRID;
+                    _pRt.pTableRID = __AgentData.TableRID;
+                    _pRt.pRecStage = __AgentData.RecStage;
+                    _pRt.pAgentList = __AgentListItem.ToArray();
+                    _pRt.pChipAmtList = __ChipAmtItem.ToArray();
+                    _pRt.pTableChipAmtList = __TableChipAmtItem.ToArray();
+
+                    __rp = _repository.SetProcessPokerTranAgent(_pRt);
+
+
+                    if (__rp.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        //IsPlayerInfoChanged = false;
+                        LoadData();
+                        //  base.Run_CloseCommand(true);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + __rp.msg);
+                    }
+                }
+            }
+
+        }
+
+
+        private void Call_EditPokerPlayer(Object pRecord) {
+
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
+            ModelBase _param = new ModelBase() {
+                bData = GetPokerTranAgentLstData,
+                bActionType = ActionType.EDIT,
+                bFunctionCd = ViewModelCode.POPUPPOKERPLAYERDTL,
+                bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
+                bRowID = pPokerTranRid,
+                bRowID2 = pPokerInsTranRid
+            };
+            CreatePopup(typeof(PopupPokerAgentAddCapitalView), _param.bFunctionCd, _param, true);
+
+        }
+
+
+
+        public override bool Before_SaveCommand() {
+            if (PokerTranData.RecStage == "FINISHED" && orgPokerTranData.RecStage != "FINISHED") {
+
+                //  Call_PokerGameEnd();
+            }
+
+            /*   if (EReturnAgentFollowSetData.GetChange().Count == 0) {
+                   ShowMessage(DialogType.Caution, Lang.global_msgNoChange);
+                   return false;
+               }*/
+            return base.Before_SaveCommand();
+        }
+
+        public override void Run_SaveCommand() {
+
+            Save_Data();
+
+
+            base.Run_SaveCommand();
+        }
+
+        private void UpdateMinCapital() {
+            PokerTranData.SmallBlind = PokerTranData.BigBlind / 2;
+            PokerTranData.MinCapital = PokerTranData.BigBlind * 100;
+
+        }
+
+
+        private void Save_Data() {
+
+
+            try {
+                IsBusy = true;
+
+
+                if (PokerTranData.RecStage == "FINISHED" && orgPokerTranData.RecStage != "FINISHED") {
+
+                    SetProcessPokerSettlementRp _rtn = new SetProcessPokerSettlementRp();
+                    SetProcessPokerSettlementRt _rt = new SetProcessPokerSettlementRt();
+                    _rt.pPokerTranRID = ParamIn.bRowID;
+                    _rt.pActionType = 'F';
+                    _rt.pMainCompNo = LoginInfo.wCompNo;
+                    _rt.pUpdBy = base.UpdateUserRid ?? 0;
+
+
+                    _rtn = _repository.SetProcessPokerSettlement(_rt);
+                    if (_rtn.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        base.Run_CloseCommand(true);
+
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail);
+                    }
+
+
+                } else {
+                    SetPokerTranRt pRt = new SetPokerTranRt();
+
+                    List<setPokerTranItem> Item = new List<setPokerTranItem>();
+                    Item.Add(new setPokerTranItem {
+                        RowID = PokerTranData.PokerTranRID,
+                        PokaiAppRID = PokerTranData.PokaiAppRID,
+                        RefNo = PokerTranData.RefNo,
+                        GameType = PokerTranData.GameType,
+                        CompetitionRID = PokerTranData.CompetitionRID,
+                        CageCodeIn = PokerTranData.CageCodeIn,
+                        TableRID = PokerTranData.TableRID,
+                        CurrCode = PokerTranData.CurrCode,
+                        PokerDate = PokerTranData.PokerDate,
+                        StartDT = PokerTranData.StartDT,
+                        EndDT = PokerTranData.EndDT,
+                        BigBlind = PokerTranData.BigBlind,
+                        SmallBlind = PokerTranData.SmallBlind,
+                        MinCapital = PokerTranData.MinCapital,
+                        CompNo = PokerTranData.CompNo,
+                        EntryFee = PokerTranData.EntryFee,
+                        RecStatus = 'A',
+                        RecStage = PokerTranData.RecStage,
+                        MinPlayer = PokerTranData.MinPlayer,
+                        MaxPlayer = PokerTranData.MaxPlayer,
+                        PrivacyJoin = PokerTranData.PrivacyJoin,
+                        PrivacyView = PokerTranData.PrivacyView,
+                        CrtTimestamp = PokerTranData.CrtTimestamp,
+                        UpdDT = PokerTranData.UpdDT,
+                        UpdBy = base.UpdateUserRid ?? 0,
+                        Remark = PokerTranData.Remark,
+                        RecordState = 'U'
+                    });
+
+                    pRt.pCompNo = LoginInfo.wCompNo;
+                    pRt.pLst = Item.ToArray();
+
+                    _repository.SetPokerTranAsync(pRt);
+                }
+
+                Run_CloseCommand(PopupResultType.Success);
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+
+        }
+
+        private void EditData(object pRecord) {
+            //   GetPokerTranLstResult GetPokerTranLstData = pRecord as GetPokerTranLstResult;
+            //    ModelBase _param = new ModelBase() { bData = GetPokerTranLstData, bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.POKERDTL, bRowID = GetPokerTranLstData.PokerTranRID };
+
+            //   CreatePage(typeof(PokerDtlView).Module.Name, typeof(PokerDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
+        }
+
+
+
+        public override void Run_AddCommand() {
+
+            base.Run_AddCommand();
+        }
+
+        public override void Run_ResetCommand() {
+            if (_spvm != null) {
+                _spvm.Reset();
+            }
+
+            LoadData(true);
+
+            Run_Base_Command(CommandLst.SearchCommand);
+            base.Run_ResetCommand();
+        }
+
+        public override bool Before_SearchCommand() {
+            // SearchStr = _spvm.GetSearchStr();
+
+
+            return base.Before_SearchCommand();
+        }
+
+        public override void Run_SearchCommand() {
+            //  SearchStr_Org = _spvm.GetSearchStr();
+            LoadData(true);
+
+            //    _UcPagerVM.PageNum = 1;
+            base.Run_SearchCommand();
+        }
+
+
+        private async void LoadData(bool search = false) {
+            try {
+                IsBusy = true;
+                if (AgentStageOptionLst != null) {
+                    AgentStageOptionLst.Clear();
+                    AgentStageOptionLst.Add(new Option { Key = "A", Title = Lang.txtPokerAgentStage_ACTIVE });
+                    AgentStageOptionLst.Add(new Option { Key = "T", Title = Lang.txtPokerAgentStage_CLOSED });
+                }
+
+                //var _Task_GetPokerInsuranceTran = Task.Run(() => _repository.GetPokerInsuranceTran(new GetPokerInsuranceTranRt { pPokerTranRID = pPokerTranRid }));
+                var _Task_GetPokerTranAgentLst = Task.Run(() => _repository.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt { pPokerTranRID = pPokerTranRid }));
+                var _Task_GetPokerTran_ByRowID = Task.Run(() => _repository.GetPokerTran_ByRowIDAsync(new GetPokerTran_ByRowIDRt { pPokerTranRID = pPokerTranRid }));
+                var _Task_GetPokerSettlementTran = Task.Run(() => _repository.GetPokerSettlementTranAsync(new GetPokerSettlementTranRt { pPokerTranRID = pPokerTranRid }));
+
+                // var _Task_GetPokerInsuranceRatio = Task.Run(() => _repository.GetPokerInsuranceRatio(new GetPokerInsuranceRatioRt { pPokerTranRID = pPokerTranRid, pStatus = "" }));
+                // await Task.WhenAll(_Task_GetPokerInsuranceTran, _Task_GetPokerTranAgentLst, _Task_GetPokerInsuranceRatio, _Task_GetPokerTran_ByRowID, _Task_GetPokerSettlementTran, _Task_GetPokerTranorg_ByRowID);
+                await Task.WhenAll(_Task_GetPokerTranAgentLst, _Task_GetPokerTran_ByRowID, _Task_GetPokerSettlementTran);
+
+
+
+                PokerTranData = _Task_GetPokerTran_ByRowID.Result.wLst.FirstOrDefault();
+                if (search = true) {
+
+                    orgPokerTranData = (GetPokerTran_ByRowIDResult)Share.Utils.CloneObject(PokerTranData);
+
+                }
+
+                UcDateVM_In.wDate = PokerTranData.StartDT;
+                UcDateVM_In.wTime = PokerTranData.StartDT;
+
+                UcDateVM_Out.wDate = PokerTranData.EndDT;
+                UcDateVM_Out.wTime = PokerTranData.EndDT;
+                PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>(_Task_GetPokerTranAgentLst.Result.wLst);
+                //PokerInsuranceTrantLst = new DataList<GetPokerInsuranceTranResult>(_Task_GetPokerInsuranceTran.Result.wLst.OrderBy(w => w.SeqNo));
+
+
+
+
+
+
+                if (_Task_GetPokerSettlementTran.Result.wLst != null) {
+
+                    PokerSettlementTranLst = new DataList<GetPokerSettlementTranResult>(_Task_GetPokerSettlementTran.Result.wLst);
+                } else {
+
+                    PokerSettlementTranLst = new DataList<GetPokerSettlementTranResult>();
+                }
+
+
+
+                //if (_Task_GetPokerInsuranceRatio.Result.wLst.Count() > 0) {
+                //    PokerInsuranceRatioLst = new DataList<GetPokerInsuranceRatioResult>(_Task_GetPokerInsuranceRatio.Result.wLst);
+                //} else {
+
+                //    PokerInsuranceRatioLst = new DataList<GetPokerInsuranceRatioResult>();
+                //}
+
+                //if (_PokerInsuranceTrantLst.Where(x => x.RecStatus == 'A').Count() > 0) {
+                //    _pPokerInsTranRid = _PokerInsuranceTrantLst.Where(x => x.RecStatus == 'A').FirstOrDefault().RowID;
+
+                //} else {
+                //    _pPokerInsTranRid = 0;
+                //}
+
+
+
+                _UcCompanyVM.wCompNo = PokerTranData.CompNo;
+                _UcLocationVM.wCompNo = PokerTranData.CompNo;
+
+                Set_CommandEnable(CommandLst.SaveCommand, true, false);
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+
+        }
+
+        private async void SaveData() {
+            try {
+                IsBusy = true;
+
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private RelayCommand __capitalRemarkCommand;
+        public RelayCommand CapitalRemarkCommand {
+            get {
+                if (__capitalRemarkCommand == null)
+                    __capitalRemarkCommand = new RelayCommand(OnCapitalRemarkCommand);
+                return __capitalRemarkCommand;
+            }
+        }
+
+        private RelayCommand __leaveRemarkCommand;
+        public RelayCommand LeaveRemarkCommand {
+            get {
+                if (__leaveRemarkCommand == null)
+                    __leaveRemarkCommand = new RelayCommand(OnLeaveRemarkCommand);
+                return __leaveRemarkCommand;
+            }
+        }
+
+
+        private void LoadCapitalAmtTypeLst(long PokerAgentRollRid, long PokerTranAgentRollRid, string RecType) {
+            GetPokerTranAgentCapitalLstRp _rp = _repository.GetPokerTranAgentCapitalLst(new GetPokerTranAgentCapitalLstRt() {
+                pPokerTranRID = pPokerTranRid
+            });
+            if (_rp.msg == "OK") {
+                List<GetPokerTranAgentCapitalLstResult> _tmpCapitalLst = _rp.wLst.Where(q => q.PokerAgentRollRID == PokerAgentRollRid && q.PokerTranAgentRollRID == PokerTranAgentRollRid && q.RecType == "CAPITAL").ToList();
+                List<GetPokerTranAgentCapitalLstResult> _tmpLeaveLst = _rp.wLst.Where(q => q.PokerAgentRollRID == PokerAgentRollRid && q.PokerTranAgentRollRID == PokerTranAgentRollRid && q.RecType == "LEAVE").ToList();
+                __capitalRemarkList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpCapitalLst);
+                __leaveRemarkList = new DataList<GetPokerTranAgentCapitalLstResult>(_tmpLeaveLst);
+            } else {
+                __capitalRemarkList = new DataList<GetPokerTranAgentCapitalLstResult>();
+                __leaveRemarkList = new DataList<GetPokerTranAgentCapitalLstResult>();
+            }
+        }
+
+
+
+
+        private async void OnCapitalRemarkCommand() {
+            //GetPokerTranAgentCapitalLstRp _rp = await _repository.GetPokerTranAgentCapitalLstAsync(new GetPokerTranAgentCapitalLstRt() {
+            //    pPokerTranRID = pPokerTranRid
+            //});
+            //List<GetPokerTranAgentCapitalLstResult> _tmpLst = _rp.wLst.Where(q => q.PokerAgentRollRID == pPokerAgentRollRid && q.RecType == "CAPITAL").ToList();
+            List<GetPokerTranAgentCapitalLstResult> _tmpLst = new List<GetPokerTranAgentCapitalLstResult>(__capitalRemarkList);
+            if (__capitalRemarkChangeList != null && __capitalRemarkChangeList.Count() > 0) {
+                foreach (GetPokerTranAgentCapitalLstResult item in __capitalRemarkChangeList) {
+                    if (item.RecordState == "I") {
+                        item.Amt = item.Amt;
+                        _tmpLst.Add(item);
+                    } else if (item.RecordState == "D") {
+                        _tmpLst.RemoveAll(x => x.PokerAgentRollCapitalRID == item.PokerAgentRollCapitalRID);
+                    } else {
+
+                    }
+                }
+            }
+            CreatePopup(typeof(PokerRemarkView), "POKERREMARK", new RemarkDataModel() { pType = "CAPITAL", bMsg = CapitalRemark, bData = _tmpLst }, false, ActionType.UPDATE, true);
+        }
+        private async void OnLeaveRemarkCommand() {
+            //GetPokerTranAgentCapitalLstRp _rp = await _repository.GetPokerTranAgentCapitalLstAsync(new GetPokerTranAgentCapitalLstRt() {
+            //    pPokerTranRID = pPokerTranRid
+            //});
+            //List<GetPokerTranAgentCapitalLstResult> _tmpLst = _rp.wLst.Where(q => q.PokerAgentRollRID == pPokerAgentRollRid && q.RecType == "LEAVE").ToList();
+            List<GetPokerTranAgentCapitalLstResult> _tmpLst = new List<GetPokerTranAgentCapitalLstResult>(__leaveRemarkList);
+            if (__capitalRemarkChangeList != null && __leaveRemarkChangeList.Count() > 0) {
+                foreach (GetPokerTranAgentCapitalLstResult item in __leaveRemarkChangeList) {
+                    if (item.RecordState == "I") {
+                        item.Amt = item.Amt;
+                        _tmpLst.Add(item);
+                    } else if (item.RecordState == "D") {
+                        _tmpLst.RemoveAll(x => x.PokerAgentRollCapitalRID == item.PokerAgentRollCapitalRID);
+                    } else {
+
+                    }
+                }
+            }
+            CreatePopup(typeof(PokerRemarkView), "POKERREMARK", new RemarkDataModel() { pType = "LEAVE", bMsg = CapitalRemark, bData = _tmpLst }, false, ActionType.UPDATE, true);
+        }
+
+
+        private string RemarkListToString(string RemarkType, DataList<GetPokerTranAgentCapitalLstResult> RemarkDataList) {
+            List<GetPokerTranAgentCapitalLstResult> _list = RemarkDataList.OrderBy(o => o.SeqNo).ToList();
+            string _rtn = string.Empty;
+            string _amtType = string.Empty;
+            string _action = string.Empty;
+            string _seperator = "+";
+
+            if (RemarkType == "LEAVE") {
+                _seperator = ",";
+            }
+
+            foreach (GetPokerTranAgentCapitalLstResult _rec in _list) {
+                _amtType = (RemarkType == "CAPITAL")
+                    ? (Share.Global.OptionLst.Poker.PokerCapitalRemarkTypeLst.Options.Where(w => w.Key == _rec.AmtType).Select(s => s.Title).FirstOrDefault() ?? "")
+                    : (Share.Global.OptionLst.Poker.PokerLeaveRemarkTypeLst.Options.Where(w => w.Key == _rec.AmtType).Select(s => s.Title).FirstOrDefault() ?? "");
+                _amtType = _amtType == "NIL" ? "" : _amtType;
+                if (RemarkType == "LEAVE") {
+                    _action = Share.Global.OptionLst.Poker.PokerLeaveActionTypeOptLst.Options.Where(w => w.Key == _rec.LeaveAction).Select(s => s.Title).FirstOrDefault() ?? "";
+                }
+
+                _rtn += ((string.IsNullOrEmpty(_rtn)) ? string.Empty : _seperator) + _action + (_rec.Amt / 10000).ToString(ConstantString.STR_AMT_FORMAT) + _amtType;
+            }
+
+            return _rtn; ;
+        }
+
+        #endregion
+
+        #region Data Binding
+        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+                    break;
+            }
+        }
+
+        void _UcUnderPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+
+                    }
+                    break;
+            }
+        }
+
+
+
+        private UcDateViewModel __UcDateVM_In = null;
+        public UcDateViewModel UcDateVM_In {
+            get {
+                if (__UcDateVM_In == null) {
+                    __UcDateVM_In = new UcDateViewModel();
+                    __UcDateVM_In.IsShowDate = true;
+                    __UcDateVM_In.IsShowTime = true;
+                    __UcDateVM_In.IsShowYear = false;
+                    __UcDateVM_In.IsShowYearMth = false;
+                    __UcDateVM_In.IsShowDateText = false;
+                    __UcDateVM_In.wDate = LoginInfo.wPlaceDate;
+                }
+                return __UcDateVM_In;
+            }
+        }
+
+
+
+        private UcDateViewModel __UcDateVM_Out = null;
+        public UcDateViewModel UcDateVM_Out {
+            get {
+                if (__UcDateVM_Out == null) {
+                    __UcDateVM_Out = new UcDateViewModel();
+                    __UcDateVM_Out.IsShowDate = true;
+                    __UcDateVM_Out.IsShowTime = true;
+                    __UcDateVM_Out.IsShowYear = false;
+                    __UcDateVM_Out.IsShowYearMth = false;
+                    __UcDateVM_Out.IsShowDateText = false;
+                    __UcDateVM_Out.wDate = LoginInfo.wPlaceDate;
+                }
+                return __UcDateVM_Out;
+            }
+        }
+
+
+
+
+
+
+        #endregion
+
+
+    }
+
+}
