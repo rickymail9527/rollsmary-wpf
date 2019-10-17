@@ -117,6 +117,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __AccountTypeAll.AddRange(__normallst);
             __AccountTypeAll.AddRange(__gamblerslst);
             __AccountTypeAll.AddRange(__agentlst);
+            __AccountTypeAll.AddRange(__sharelst);
+
         }
 
         public static List<Option> Options { get { return __lst; } }

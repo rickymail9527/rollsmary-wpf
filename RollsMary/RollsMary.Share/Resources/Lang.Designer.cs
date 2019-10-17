@@ -18259,11 +18259,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 會籍保持身份.
+        /// </summary>
+        public static string txtAccountTypeKeep {
+            get {
+                return ResourceManager.GetString("txtAccountTypeKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 級別升降.
         /// </summary>
         public static string txtACCOUNTTYPELevel {
             get {
                 return ResourceManager.GetString("txtACCOUNTTYPELevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會籍已升級.
+        /// </summary>
+        public static string txtAccountTypeUp {
+            get {
+                return ResourceManager.GetString("txtAccountTypeUp", resourceCulture);
             }
         }
         

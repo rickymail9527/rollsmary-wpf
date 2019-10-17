@@ -164,42 +164,46 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 return false;
             }
 
-            if (AgentDtlResult.wAccountType == wAccountType_Org) {
-                ShowMessage(DialogType.Error, Lang.msgEditAgentTypeNoChange);
-                return false;
-            }
+            //2019-10-16 OP#33693 [新會籍] 手動編輯會籍功能優化 1.再沒有任何升降級的限制，任何level都可以隨時更改會籍 2.身份限制還是存在，上線是代理，下線必是尊盈，上線是玩家，下線必定是尊悅，如果上線是股東，下線只能是尊盈3.可save同層級
+            //2019-10-16 OP#33693 去掉下列判斷條件
 
-            string sNew = AgentDtlResult.wAccountType.Substring(0, 1);
-            string sOld = string.IsNullOrWhiteSpace(wAccountType_Org) ? "" : wAccountType_Org.Substring(0, 1);
-            string sUpLvl = string.IsNullOrWhiteSpace(wAccountType_UpLvl) ? "" : wAccountType_UpLvl.Substring(0, 1);
+            //if (AgentDtlResult.wAccountType == wAccountType_Org) {
+            //    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeNoChange);
+            //    return false;
+            //}
+
+            //string sNew = AgentDtlResult.wAccountType.Substring(0, 1);
+            //string sOld = string.IsNullOrWhiteSpace(wAccountType_Org) ? "" : wAccountType_Org.Substring(0, 1);
+            //string sUpLvl = string.IsNullOrWhiteSpace(wAccountType_UpLvl) ? "" : wAccountType_UpLvl.Substring(0, 1);
+
             //2019-09-10 10:18:05 OP#33491, LEVEL3的尊悅戶口可以更改到任何級別（尊悅標準，尊悅星級，尊悅王者），尊華會可以改到尊悅層級 
             //級別說明:N 尊華,G 尊悅, A 尊盈,S 尊皇
-            if (AgentDtlResult.wAgentLevel < 3) {
-                if (sOld == "A" && sNew == "N") {
-                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3ErrA);
-                    return false;
-                } else if (!(sOld == "G" && sNew == "N")) {
-                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3Err);
-                    return false;
-                }
-            } else if (AgentDtlResult.wAgentLevel == 3) {
-                if (sOld == "A" && sNew == "N") {
-                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3ErrA);
-                    return false;
-                } else if (!((sOld == "G" && sNew == "N") || (sOld == "G" && sNew == "G") || (sOld == "N" && sNew == "G"))) {
-                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3Err);
-                    return false;
-                }
-            } else {
-                if (!(sNew == "N"
-                    || (sOld == "A" && sNew == "A")
-                    || (sOld == "G" && sNew == "G")
-                    || (sOld == "N" && sNew == "A" && (sUpLvl == "A" || sUpLvl == "S"))
-                    || (sOld == "N" && AgentDtlResult.wAccountType == "G01" && sUpLvl == "G"))) {
-                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr);
-                    return false;
-                }
-            }
+            //if (AgentDtlResult.wAgentLevel < 3) {
+            //    if (sOld == "A" && sNew == "N") {
+            //        ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3ErrA);
+            //        return false;
+            //    } else if (!(sOld == "G" && sNew == "N")) {
+            //        ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3Err);
+            //        return false;
+            //    }
+            //} else if (AgentDtlResult.wAgentLevel == 3) {
+            //    if (sOld == "A" && sNew == "N") {
+            //        ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3ErrA);
+            //        return false;
+            //    } else if (!((sOld == "G" && sNew == "N") || (sOld == "G" && sNew == "G") || (sOld == "N" && sNew == "G"))) {
+            //        ShowMessage(DialogType.Error, Lang.msgEditAgentTypeLevel3Err);
+            //        return false;
+            //    }
+            //} else {
+            //    if (!(sNew == "N"
+            //        || (sOld == "A" && sNew == "A")
+            //        || (sOld == "G" && sNew == "G")
+            //        || (sOld == "N" && sNew == "A" && (sUpLvl == "A" || sUpLvl == "S"))
+            //        || (sOld == "N" && AgentDtlResult.wAccountType == "G01" && sUpLvl == "G"))) {
+            //        ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr);
+            //        return false;
+            //    }
+            //}
 
             return base.Before_SaveCommand();
         }
