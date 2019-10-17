@@ -21,7 +21,6 @@ using System.Xml.Linq;
 using static RollsMary.Share.Global.Variable;
 
 namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
-
     public class MainController : ApiController {
         IVRInfo _IVRInfo = new IVRInfo();
 

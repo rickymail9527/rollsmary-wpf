@@ -149,6 +149,35 @@ namespace RollsMary.Share.WebAPI.Helper {
             get { return DateTime.UtcNow.AddHours(8); }
         }
 
+        public static void ElasticLogging(string elasticEndSearchPoint, string appName, string indexName, 
+                                          string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, 
+                                          decimal pResponseStatus, long pUserRid, HttpContext httpContext, 
+                                          LoggingDirection loggingDirection = LoggingDirection.IN,
+                                          DateTime clientRequestTime = default(DateTime)) {
+            if (!string.IsNullOrEmpty(elasticEndSearchPoint)) {
+                //ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
+                //string _elasticEndpoint = ConfigurationManager.AppSettings["ElasticSearchEndPoint"].ToString();
+                //string _indexName = "rollsmary-webapi-poker-" + Utils.Now.ToString("yyyyMMdd");
+               
+                string _indexName= indexName + Utils.Now.ToString("yyyyMMdd");
+                Share.WebAPI.Models.APICallLoggingModel _log = new Share.WebAPI.Models.APICallLoggingModel() {
+                    RequestTimeUTC = pRequestTimeUTC,
+                    ClientIP = httpContext != null ? httpContext.Request.UserHostAddress : "",
+                    App = appName,
+                    Direction = loggingDirection,
+                    ApiName = pApiName,
+                    ClientRequestTime = clientRequestTime == null ? new DateTime(1990, 1, 1): clientRequestTime,
+                    ResponseTimeUTC = DateTime.UtcNow,
+                    RequestBody = pRequestBody,
+                    ResponseStatus = pResponseStatus,
+                    ResponseBody = pResponseBody,
+                    UserRID = pUserRid
+                };
+
+                ElasticLoggingApiCall(elasticEndSearchPoint, _indexName, _log);
+            }
+        }
+
         public static void ElasticLoggingApiCall(string pElasticEndPoint, string pIndexName, APICallLoggingModel pLog) {
             pIndexName = pIndexName.ToLower();
             //// Text log and using filebeat

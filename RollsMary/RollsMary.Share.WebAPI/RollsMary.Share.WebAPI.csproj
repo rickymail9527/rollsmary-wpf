@@ -68,6 +68,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DelegatingHandlers\LoggingMessageHandler.cs" />
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Helper\Cryptography.cs" />
     <Compile Include="Helper\Utils.cs" />
