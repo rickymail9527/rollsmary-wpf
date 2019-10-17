@@ -22,6 +22,12 @@ namespace RollsMary.WebAPI.POKER.Models {
         [JsonProperty(PropertyName = "agent_code_in")]
         public string pAgentCodeIn { get; set; }
 
+        [JsonProperty(PropertyName = "cage_code_in")]
+        public string pCageCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "comp_no")]
+        public int pCompNo { get; set; }
+
         [JsonProperty(PropertyName = "from_poker_date")]
         public DateTime? pFromPokerDate { get; set; }
 

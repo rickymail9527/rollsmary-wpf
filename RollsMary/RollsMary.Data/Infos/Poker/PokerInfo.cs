@@ -297,7 +297,7 @@ namespace RollsMary.Data.Infos.Poker {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
 
-                    _rtnList = _dc.GetPokerTranLst(pRt.pAgentCodeIn, pRt.pTranAgentRecStatus, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, pRt.pCurrCode, pRt.pRecStage, pRt.pTableCodeIn).ToList();
+                    _rtnList = _dc.GetPokerTranLst(pRt.pAgentCodeIn, pRt.pTranAgentRecStatus, pRt.pCompNo, "", pRt.pFromDate, pRt.pToDate, pRt.pCurrCode, pRt.pRecStage, pRt.pTableCodeIn).ToList();
 
                 }
                 pMsg = "OK";
