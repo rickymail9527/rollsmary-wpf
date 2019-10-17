@@ -237,6 +237,7 @@
     <Compile Include="Model\Api\RequestModels\ZoneDayCutOffRt.cs" />
     <Compile Include="Model\Api\ResponseModels\PokerSyncEventIDRp.cs" />
     <Compile Include="Model\Api\ResponseModels\ZoneDayCutOffRp.cs" />
+    <Compile Include="Model\DailyExpModelV2.cs" />
     <Compile Include="Model\DailyFollowTipModel.cs" />
     <Compile Include="Model\DailyExpModel.cs" />
     <Compile Include="Model\GetSMSOperateShareTelLstRt.cs" />

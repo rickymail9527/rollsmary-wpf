@@ -4200,4 +4200,27 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetDailyExpPointSMSDtl" Method="GetDailyExpPointSMSDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="GetDailyExpPointSMSDtlResult">
+      <Column Name="wDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wSettleYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wExpHKD_SUM" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpHKD_STAY" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpHKD_TRAVEL" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpHKD_DINE" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpHKD_ENTERTAINMENT" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpHKD_SHOPPING" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpHKD_OHTER" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wBfExpHKD" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wBfExpCardHKD" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wPointHKD_Share" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wPointHKD_NonShare" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

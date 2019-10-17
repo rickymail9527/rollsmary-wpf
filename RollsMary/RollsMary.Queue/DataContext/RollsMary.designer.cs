@@ -1073,6 +1073,13 @@ namespace RollsMary.Queue.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentAccountTypeTranV2RowID);
 			return ((ISingleResult<GetSMSAgentAccountType_GResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDailyExpPointSMSDtl")]
+		public ISingleResult<GetDailyExpPointSMSDtlResult> GetDailyExpPointSMSDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLocationGrp, pDate);
+			return ((ISingleResult<GetDailyExpPointSMSDtlResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSMSDtl_QueueResult
@@ -62276,6 +62283,302 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDailyExpPointSMSDtlResult
+	{
+		
+		private System.Nullable<System.DateTime> _wDate;
+		
+		private string _wSettleYearMth;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode;
+		
+		private string _wAccountType;
+		
+		private decimal _wExpHKD_SUM;
+		
+		private decimal _wExpHKD_STAY;
+		
+		private decimal _wExpHKD_TRAVEL;
+		
+		private decimal _wExpHKD_DINE;
+		
+		private decimal _wExpHKD_ENTERTAINMENT;
+		
+		private decimal _wExpHKD_SHOPPING;
+		
+		private decimal _wExpHKD_OHTER;
+		
+		private decimal _wBfExpHKD;
+		
+		private decimal _wBfExpCardHKD;
+		
+		private System.Nullable<decimal> _wPointHKD_Share;
+		
+		private System.Nullable<decimal> _wPointHKD_NonShare;
+		
+		public GetDailyExpPointSMSDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="DateTime")]
+		public System.Nullable<System.DateTime> wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleYearMth", DbType="VarChar(6)")]
+		public string wSettleYearMth
+		{
+			get
+			{
+				return this._wSettleYearMth;
+			}
+			set
+			{
+				if ((this._wSettleYearMth != value))
+				{
+					this._wSettleYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(40)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountType", DbType="VarChar(10)")]
+		public string wAccountType
+		{
+			get
+			{
+				return this._wAccountType;
+			}
+			set
+			{
+				if ((this._wAccountType != value))
+				{
+					this._wAccountType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpHKD_SUM", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wExpHKD_SUM
+		{
+			get
+			{
+				return this._wExpHKD_SUM;
+			}
+			set
+			{
+				if ((this._wExpHKD_SUM != value))
+				{
+					this._wExpHKD_SUM = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpHKD_STAY", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wExpHKD_STAY
+		{
+			get
+			{
+				return this._wExpHKD_STAY;
+			}
+			set
+			{
+				if ((this._wExpHKD_STAY != value))
+				{
+					this._wExpHKD_STAY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpHKD_TRAVEL", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wExpHKD_TRAVEL
+		{
+			get
+			{
+				return this._wExpHKD_TRAVEL;
+			}
+			set
+			{
+				if ((this._wExpHKD_TRAVEL != value))
+				{
+					this._wExpHKD_TRAVEL = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpHKD_DINE", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wExpHKD_DINE
+		{
+			get
+			{
+				return this._wExpHKD_DINE;
+			}
+			set
+			{
+				if ((this._wExpHKD_DINE != value))
+				{
+					this._wExpHKD_DINE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpHKD_ENTERTAINMENT", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wExpHKD_ENTERTAINMENT
+		{
+			get
+			{
+				return this._wExpHKD_ENTERTAINMENT;
+			}
+			set
+			{
+				if ((this._wExpHKD_ENTERTAINMENT != value))
+				{
+					this._wExpHKD_ENTERTAINMENT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpHKD_SHOPPING", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wExpHKD_SHOPPING
+		{
+			get
+			{
+				return this._wExpHKD_SHOPPING;
+			}
+			set
+			{
+				if ((this._wExpHKD_SHOPPING != value))
+				{
+					this._wExpHKD_SHOPPING = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpHKD_OHTER", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wExpHKD_OHTER
+		{
+			get
+			{
+				return this._wExpHKD_OHTER;
+			}
+			set
+			{
+				if ((this._wExpHKD_OHTER != value))
+				{
+					this._wExpHKD_OHTER = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBfExpHKD", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wBfExpHKD
+		{
+			get
+			{
+				return this._wBfExpHKD;
+			}
+			set
+			{
+				if ((this._wBfExpHKD != value))
+				{
+					this._wBfExpHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBfExpCardHKD", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wBfExpCardHKD
+		{
+			get
+			{
+				return this._wBfExpCardHKD;
+			}
+			set
+			{
+				if ((this._wBfExpCardHKD != value))
+				{
+					this._wBfExpCardHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPointHKD_Share", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wPointHKD_Share
+		{
+			get
+			{
+				return this._wPointHKD_Share;
+			}
+			set
+			{
+				if ((this._wPointHKD_Share != value))
+				{
+					this._wPointHKD_Share = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPointHKD_NonShare", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wPointHKD_NonShare
+		{
+			get
+			{
+				return this._wPointHKD_NonShare;
+			}
+			set
+			{
+				if ((this._wPointHKD_NonShare != value))
+				{
+					this._wPointHKD_NonShare = value;
 				}
 			}
 		}

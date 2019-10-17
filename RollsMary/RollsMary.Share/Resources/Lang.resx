@@ -4305,6 +4305,9 @@
   <data name="SMS_EXPDAILY_COMPLEX" xml:space="preserve">
     <value>(新)每日集團消費報表</value>
   </data>
+  <data name="SMS_EXPDAILY_V2" xml:space="preserve">
+    <value>(新)每日集團消費報表V2</value>
+  </data>
   <data name="SMS_FOREIGN_ADDCAPITAL" xml:space="preserve">
     <value>海外加彩</value>
   </data>

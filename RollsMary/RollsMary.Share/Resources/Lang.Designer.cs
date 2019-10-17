@@ -16594,6 +16594,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to (新)每日集團消費報表V2.
+        /// </summary>
+        public static string SMS_EXPDAILY_V2 {
+            get {
+                return ResourceManager.GetString("SMS_EXPDAILY_V2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客人購物提示.
         /// </summary>
         public static string SMS_EXPENSE {

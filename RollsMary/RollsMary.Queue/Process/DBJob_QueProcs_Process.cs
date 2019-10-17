@@ -168,6 +168,14 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessExpDailyV2(DateTime pDate, string pSettleYearMth, string pAgentCodeIn) {
+            try {
+                __info.SetDailyExpPointSMSV2(pDate, pSettleYearMth, pAgentCodeIn);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
         public void ProcessTelbAgentDailySum(string pAgentCodeIn, DateTime pDate) {
             try {
                 __info.SetTelbAgentDailySumSMS(pAgentCodeIn, pDate);

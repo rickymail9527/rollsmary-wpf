@@ -1210,6 +1210,19 @@ namespace RollsMary.Queue.Infos {
                                     _smsDataObj = pRt.pData;
                                 }
                                 break;
+                            case SMSTemplateType.SMS_EXPDAILY_V2:
+                                _smsEbolaTemplateType = TemplateType.SMS_EXPDAILY_V2;
+                                _smsTemplateType = SMSTemplateType.SMS_EXPDAILY_V2;
+                                _smsType = SMSTemplateType.SMS_EXPDAILY_V2.ToString();
+
+                                if (!string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                                    _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                    _smsEbolaKey = "DailyExp";
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsDataObj = pRt.pData;
+                                }
+                                break;
                             case SMSTemplateType.SMS_IOUWARN:
                                 _smsEbolaTemplateType = TemplateType.SMS_IOUWARN;
                                 _smsTemplateType = SMSTemplateType.SMS_IOUWARN;
@@ -2671,7 +2684,7 @@ namespace RollsMary.Queue.Infos {
                             #endregion
                             case SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY:
                                 #region SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY
-                                GetSMSAgentProfileConditionSetMarkerReturnDayResult _agentProfileConditionSetMarkerReturnDay = _dc.GetSMSAgentProfileConditionSetMarkerReturnDay(pRt.pRowID, pRt.pFromMarkerReturnDay,pRt.pToMarkerReturnDay,pRt.pYearMth).FirstOrDefault();
+                                GetSMSAgentProfileConditionSetMarkerReturnDayResult _agentProfileConditionSetMarkerReturnDay = _dc.GetSMSAgentProfileConditionSetMarkerReturnDay(pRt.pRowID, pRt.pFromMarkerReturnDay, pRt.pToMarkerReturnDay, pRt.pYearMth).FirstOrDefault();
                                 _smsEbolaTemplateType = TemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY;
                                 _smsTemplateType = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY;
                                 _smsType = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY.ToString();
@@ -2842,6 +2855,9 @@ namespace RollsMary.Queue.Infos {
                             if (_lang != "zh-TW" || _zhTW_Msg == "") {
                                 if (pRt.pSMSType == SMSTemplateType.SMS_EXPDAILY_COMPLEX) {
                                     (_smsDataObj as Model.DailyExpModel).wWrittenLang = "HKG";
+                                }
+                                if (pRt.pSMSType == SMSTemplateType.SMS_EXPDAILY) {
+                                    (_smsDataObj as Model.DailyExpModelV2).wWrittenLang = "HKG";
                                 }
                                 //R#55392, OP#19874  ExchangeData加上Queue處理發SMS
                                 if (pRt.pSMSType == SMSTemplateType.SMS_BPLAY_SETTLEPROCESS) {
@@ -3814,6 +3830,51 @@ namespace RollsMary.Queue.Infos {
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("DailyExpRollingSMS_Error", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetDailyExpPointSMSV2(DateTime pDate, string pSettleYearMth, string pAgentCodeIn) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    int _timeout = _dc.CommandTimeout;
+                    string pMsg = string.Empty;
+
+                    Model.DailyExpModelV2 _DailyExp = new Model.DailyExpModelV2();
+                    _dc.CommandTimeout = 5 * 60; // Set Time out
+                    List<GetDailyExpPointSMSDtlResult> _dailyExpDtl = _dc.GetDailyExpPointSMSDtl(pAgentCodeIn, "mac01", pDate).ToList();
+                    _dc.CommandTimeout = _timeout; // Reset Time out
+
+                    WriteEvtLog("SetDailyExpRollingSMSV2", string.Format("Total agent count: {0}", _dailyExpDtl.Count()));
+
+                    foreach (GetDailyExpPointSMSDtlResult _rtn in _dailyExpDtl) {
+                        _DailyExp = _rtn.CastWithPropertyNames<Model.DailyExpModelV2>();
+
+                        GetAgent_ByKeyResult _agent = _dc.GetAgent_ByKey(_DailyExp.wAgentCodeIn).FirstOrDefault();
+                        _DailyExp.wWrittenLang = _agent.wWrittenLang;
+
+                        pMsg = "";
+                        SetTransferSMSRt pRt = new SetTransferSMSRt();
+                        pRt.pAgentCodeIn = _rtn.wAgentCodeIn;
+                        pRt.pDate = pDate;
+                        pRt.pSMSType = SMSTemplateType.SMS_EXPDAILY_V2;
+                        pRt.bMainCompNo = 10;
+                        pRt.pCompNo = 10;
+                        pRt.pCageCodeIn = "1000000001";
+                        pRt.pUpdBy = 1000000000;
+                        pRt.pData = _DailyExp;
+
+                        try {
+                            SetTransferSMS(pRt, ref pMsg);
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex); ;
+                            throw new Exception(_ex.Message);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetDailyExpRollingSMSV2", _ex);
                 throw new Exception(_ex.Message);
             }
         }

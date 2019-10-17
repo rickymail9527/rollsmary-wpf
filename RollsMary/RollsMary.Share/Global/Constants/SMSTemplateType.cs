@@ -141,6 +141,7 @@
         public const string SMS_MONTH_END_SETTLE_CANCEL_COMPLEX = "SMS_MONTH_END_SETTLE_CANCEL_COMPLEX";
 
         public const string SMS_EXPDAILY_COMPLEX = "SMS_EXPDAILY_COMPLEX";
+        public const string SMS_EXPDAILY_V2 = "SMS_EXPDAILY_V2";
 
         public const string SMS_IOU_HOLDCARD = "SMS_IOU_HOLDCARD";
         public const string SMS_IOURTN_HOLDCARD = "SMS_IOURTN_HOLDCARD";

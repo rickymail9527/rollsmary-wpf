@@ -308,6 +308,28 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
                         break;
+                    case "DAILYEXPSMS_V2":
+                        try {
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            string pSettleYearMth = "";
+                            pAgentCodeIn = string.Empty;
+
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pDate")) {
+                                    pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                                    pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                } else if (spParam.StartsWith("@pSettleYearMth")) {
+                                    pSettleYearMth = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                }
+                            }
+
+                            ProcessExpDailyV2(pDate, pSettleYearMth, pAgentCodeIn);
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
 
                     case "ACCAPPFORM":
                         try {
