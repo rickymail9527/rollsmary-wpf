@@ -161,5 +161,40 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return Json(_rp);
         }
+
+        // 1.5 部門酒店訂房remark修改
+        [HttpPost]
+        public JsonResult<UpdateHotelRequestRp> UpdateHotelRequest([FromBody]UpdateHotelRequestRt pRt) {
+            var _rp = new UpdateHotelRequestRp() {
+                wCode = 0,
+                wMessage = string.Empty
+            };
+
+            if (pRt != null) {
+                try {
+                    var _errMsg = string.Empty;
+                    var _errCode = default(int?);
+                    SUNTrip_ActionDeptRequestRoomResult[] _lst = null;
+
+                    using (var _dc = new SUNTRIPDataContext(__cs)) {
+                        _lst = _dc.SUNTrip_ActionDeptRequestRoom(XElement.Parse(Xml.Serializer(pRt)), 'U', 'Y', 0, ref _errCode, ref _errMsg).ToArray();
+                    }
+
+                    _rp.wCode = _errCode.GetValueOrDefault();
+                    _rp.wMessage = _errMsg;
+                    if (_rp.wCode == 0 && _lst?.Length > 0) {
+                        _rp.Result = new UpdateHotelRequestResult {
+                            RowID = _lst[0].RowID,
+                            wRequestNo = _lst[0].wRequestNo
+                        };
+                    }
+                } catch (Exception e) {
+                    _rp.wCode = 999;
+                    _rp.wMessage = e.Message;
+                }
+            }
+
+            return Json(_rp);
+        }
     }
 }

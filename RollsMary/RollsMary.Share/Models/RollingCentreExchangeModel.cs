@@ -1,9 +1,7 @@
 ﻿using System;
 
 namespace RollsMary.Share.Models {
-
     public class RollingCentreExchangeModel {
-
         public string wBatchGuid { get; set; }
         public int wCompNo { get; set; }
 
@@ -51,8 +49,6 @@ namespace RollsMary.Share.Models {
         /// </summary>
         public string wRtnType { get; set; }
 
-
-
-
+        public char wSuspend { get; set; }
     }
 }

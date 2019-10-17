@@ -192,6 +192,7 @@
     <Compile Include="Global\OptionLst\LogTypeBlackListOptLst.cs" />
     <Compile Include="Global\OptionLst\NationalityOptionLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerTableTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
@@ -1024,10 +1025,10 @@
     <Compile Include="Models\PlaceOfIssueModel.cs" />
     <Compile Include="Models\NationModel.cs" />
     <Compile Include="Models\RollingCardCodeModel.cs" />
-    <Compile Include="Models\RollingCentreCheckOutModel.cs" />
+    <Compile Include="Models\RollingCentreExchangeModel.cs" />
     <Compile Include="Models\RollingCentrePokerModel.cs" />
     <Compile Include="Models\RollingCentreRtnCurr_TransferModel.cs" />
-    <Compile Include="Models\RollingCentreCheckOut_TransferModel.cs" />
+    <Compile Include="Models\RollingCentreExchange_TransferModel.cs" />
     <Compile Include="Models\RollingCentreChipIDtlModel.cs" />
     <Compile Include="Models\RollingCentreChipIModel.cs" />
     <Compile Include="Models\RollingCentreModel.cs" />

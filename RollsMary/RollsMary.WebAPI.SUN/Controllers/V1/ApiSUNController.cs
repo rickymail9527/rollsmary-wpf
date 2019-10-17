@@ -1,6 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using RollsMary.Data;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Global;
@@ -11,6 +12,8 @@ using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNDataContext;
 using RollsMary.WebAPI.SUN.Models;
 using RollsMary.WebAPI.SUN.Models.ApiSUN;
+using RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels;
+using RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
 using System;
 using System.Collections.Generic;
@@ -4083,6 +4086,58 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
+        [HttpPost]
+        public JsonResult<GetAgentInfoByQRRp> GetAgentInfoByQR([FromBody] GetAgentInfoByQRRt _pRt) {
+            //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || Request Datetime || agentCodeIn
+            string[] parameters = Func.DecryptAgentQRCode(_pRt.wQRString);
+
+            DateTime createdDateTime = DateTime.UtcNow.AddDays(-10);
+
+            if (!string.IsNullOrEmpty(parameters[3])) {
+                createdDateTime = Convert.ToDateTime(parameters[3]);
+            }
+
+
+            GetAgentInfoByQRRp _rtn = new GetAgentInfoByQRRp();
+
+            if (_pRt == null || !ModelState.IsValid) {
+                _rtn.wCode = 0;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+
+            } else {
+                try {
+                    if (createdDateTime.AddMinutes(1000) < DateTime.UtcNow.AddHours(8)) {
+                        _rtn.wCode = 20002001;
+                        _rtn.wMessage = "QR code expired";
+                    } else if (string.IsNullOrEmpty(parameters[4])) {
+                        _rtn.wCode = 20002002;
+                        _rtn.wMessage = "Missing AgentCodeIn";
+                    } else {
+                        using (SUNDataContext _dc = new SUNDataContext(__cs_api)) {
+                            var result = _dc.SUN_GetAgentInfoByQR(long.Parse(parameters[4])).FirstOrDefault();//use agent code to search agent info
+                            if (result != null) {
+                                _rtn.wAgentCodeIn = result.wAgentCodeIn;
+                                _rtn.wAgentCode = result.wAgentCode;
+                                _rtn.wAgentName = result.wCName;
+                                _rtn.wCode = 1;
+                                _rtn.wSuccess = true;
+                                _rtn.wMessage = "Success";
+                            } else {
+                                _rtn.wCode = 20002003;
+                                _rtn.wMessage = "Fail to find the agent";
+                            }
+                        }
+
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("GetAgentInfoByQR", _ex);
+                    _rtn.wCode = 999;
+                    _rtn.wMessage = _ex.Message;
+                }
+            }
+
+            return Json(_rtn);
+        }
 
         //[HttpPost]
         //public byte[] GetAgentQRCodeEncrypted(string pData) {

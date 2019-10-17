@@ -449,6 +449,7 @@
     <Compile Include="Models\ApiSUNTrip\SetBookingHotel.cs" />
     <Compile Include="Models\ApiSUNTrip\SetHotelRequest.cs" />
     <Compile Include="Models\ApiSUNTrip\SUNTripApiBase.cs" />
+    <Compile Include="Models\ApiSUNTrip\UpdateHotelRequest.cs" />
     <Compile Include="Models\ApiSUNVIP\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />
@@ -459,6 +460,8 @@
     <Compile Include="Models\ApiSUN\GetCreditControlNotice_ByRowIDRt.cs" />
     <Compile Include="Models\ApiSUN\GetGroupContact_ByAgentCodeInRt.cs" />
     <Compile Include="Models\ApiSUN\SetCreditControlNoticeRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetAgentInfoByQRRt.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetAgentInfoByQRRp.cs" />
     <Compile Include="Models\AutoMapper\AutoMapperBase.cs" />
     <Compile Include="Models\AutoMapper\IAutoMapper.cs" />
     <Compile Include="Models\FileDownload\FileDownloadResult.cs" />

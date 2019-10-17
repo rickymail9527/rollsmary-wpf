@@ -2005,6 +2005,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 下一步.
+        /// </summary>
+        public static string btnNextStep {
+            get {
+                return ResourceManager.GetString("btnNextStep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 全部提取.
         /// </summary>
         public static string btnPickupAll {
@@ -2028,6 +2037,15 @@ namespace RollsMary.Share.Resources {
         public static string btnPickupSelected {
             get {
                 return ResourceManager.GetString("btnPickupSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上一步.
+        /// </summary>
+        public static string btnPreStep {
+            get {
+                return ResourceManager.GetString("btnPreStep", resourceCulture);
             }
         }
         
@@ -34115,6 +34133,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 資金處理.
+        /// </summary>
+        public static string txtFundProcessing {
+            get {
+                return ResourceManager.GetString("txtFundProcessing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 斤斤計較.
         /// </summary>
         public static string txtFuss {
@@ -47934,6 +47961,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 總戶口佣金(萬).
+        /// </summary>
+        public static string txtPokerAgentTotalCommAmt {
+            get {
+                return ResourceManager.GetString("txtPokerAgentTotalCommAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 更新於.
         /// </summary>
         public static string txtPokerAgentUDT {
@@ -48119,6 +48155,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerCompCommRate {
             get {
                 return ResourceManager.GetString("txtPokerCompCommRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總公司佣金(萬).
+        /// </summary>
+        public static string txtPokerCompTotalCommAmt {
+            get {
+                return ResourceManager.GetString("txtPokerCompTotalCommAmt", resourceCulture);
             }
         }
         
@@ -49091,6 +49136,33 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerStartDT {
             get {
                 return ResourceManager.GetString("txtPokerStartDT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 賭枱類型.
+        /// </summary>
+        public static string txtPokerTableType {
+            get {
+                return ResourceManager.GetString("txtPokerTableType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 奧馬哈.
+        /// </summary>
+        public static string txtPokerTableType_PLO {
+            get {
+                return ResourceManager.GetString("txtPokerTableType_PLO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 德州.
+        /// </summary>
+        public static string txtPokerTableType_Texas {
+            get {
+                return ResourceManager.GetString("txtPokerTableType_Texas", resourceCulture);
             }
         }
         
@@ -68478,7 +68550,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 身份重計報表.
+        ///   Looks up a localized string similar to 戶口身份判定報表.
         /// </summary>
         public static string typeCALAGENTTYPERPT_Core {
             get {
@@ -68487,7 +68559,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 身份重計報表.
+        ///   Looks up a localized string similar to 戶口身份判定報表.
         /// </summary>
         public static string typeCALAGENTTYPERPT_Report {
             get {
@@ -82885,6 +82957,15 @@ namespace RollsMary.Share.Resources {
         public static string wCashLoanAmt {
             get {
                 return ResourceManager.GetString("wCashLoanAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to K錢(萬).
+        /// </summary>
+        public static string wCashOut_M {
+            get {
+                return ResourceManager.GetString("wCashOut_M", resourceCulture);
             }
         }
         

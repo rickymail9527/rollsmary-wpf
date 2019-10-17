@@ -601,6 +601,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pNoticeGrp, pUsrID);
 			return ((ISingleResult<SUN_GetCreditControlNotice_ByNoticeGrpResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentInfoByQR")]
+		public ISingleResult<SUN_GetAgentInfoByQRResult> SUN_GetAgentInfoByQR([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUN_GetAgentInfoByQRResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUN_GetAgentActiveRankResult
@@ -22658,6 +22665,68 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 				if ((this._IsUpdate != value))
 				{
 					this._IsUpdate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetAgentInfoByQRResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode;
+		
+		private string _wCName;
+		
+		public SUN_GetAgentInfoByQRResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
 				}
 			}
 		}

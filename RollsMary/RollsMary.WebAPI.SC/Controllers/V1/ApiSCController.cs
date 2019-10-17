@@ -324,7 +324,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                             //AcsUtils.WriteEvtLog("QR_EXPENSE", "SC_API.QR_EXPENSE", new Exception(), "The QR code is incorrect.    " + token);
                         }
-         
+
 
                     } else if (!(_rp.sys_source == "TG" && (_rp.sys_function == "SETEXPTRANSFER" || _rp.sys_function == "SETEXPTRANSFER_V2"))
                         && !(_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETIVR", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_rp.sys_function))
@@ -2206,15 +2206,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         if (requestSubData != null) {
                                             BTMExpenseService expenseService = new BTMExpenseService();
                                             SC_NotifyExpenseRt request = new SC_NotifyExpenseRt();
-                                            string[] tokenParams;
-                                            request.requestId = _rp.wRequestID;
-                                            request.agent_codein = requestSubData.agent_codein;
-                                            request.btm_card_no = requestSubData.btm_card_no;
-                                            request.currency = requestSubData.currency;
-                                            request.amount = requestSubData.amount;
-                                            request.tx_type = requestSubData.tx_type; //The reason why the type is not EXP_TYPE is circumventing an unexpected value from the post data.
-                                            request.pos_position = requestSubData.pos_position;
-                                            request.exp_remarks = requestSubData.exp_remarks;
+
                                             try {
                                                 BTMSubmitExpenseRt _rt = new BTMSubmitExpenseRt() {
                                                     wAgentCodeIn = _requestData.agentcodein,
@@ -2249,10 +2241,10 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                     _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
 
                                                 }
-                                                tokenParams = requestSubData.token != null ? Func.DecryptAgentQRCode(requestSubData.token) : null;
-                                                request.deviceId = tokenParams?[5];
+
+                                                request.requestId = _rp.wRequestID;
                                                 request.code = _rtn.wMsgNo;
-                                                request.message = _rtn.wMsg;
+
                                                 expenseService.NotifyExpense(request, ref __errMsg);
                                             } catch (Exception _ex) {
                                                 _rtn.wStatus = "BTM SetExpTransfer Failed";
@@ -2262,10 +2254,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 _rtn.wMsg += _ex.Message;
                                                 _isValid = false;
                                                 _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                tokenParams = requestSubData.token != null ? Func.DecryptAgentQRCode(requestSubData.token) : null;
-                                                request.deviceId = tokenParams?[5];
+
+                                                request.requestId = _rp.wRequestID;
                                                 request.code = _rtn.wMsgNo;
-                                                request.message = _rtn.wMsg;
                                                 expenseService.NotifyExpense(request, ref __errMsg);
                                             }
                                         } else {

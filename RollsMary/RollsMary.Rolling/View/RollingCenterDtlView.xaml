@@ -989,6 +989,29 @@
 
                                             <StackPanel Orientation="Vertical">
                                                 <StackPanel Orientation="Horizontal">
+                                                    <!--  BTN 資金處理  -->
+                                                    <Button
+                                                        Width="50"
+                                                        Margin="0,0,5,0"
+                                                        Command="{Binding DataContext.FundProcessingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}"
+                                                        Content="{x:Static lang:Lang.txtFundProcessing}"
+                                                        IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}">
+                                                        <Button.Style>
+                                                            <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+
+                                                                    <DataTrigger Binding="{Binding IsSuspend}" Value="true">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                    </Button>
 
                                                     <!--  BTN 存單  -->
                                                     <Button
@@ -1001,17 +1024,23 @@
                                                         <Button.Style>
                                                             <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                    <DataTrigger Binding="{Binding IsSuspend}" Value="false">
                                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                                     </DataTrigger>
 
-                                                                    <!--<MultiDataTrigger>
+                                                                    <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+
+
+                                                                    <MultiDataTrigger>
                                                                         <MultiDataTrigger.Conditions>
                                                                             <Condition Binding="{Binding wCardStatus}" Value="C" />
                                                                             <Condition Binding="{Binding IsSuspend}" Value="false" />
                                                                         </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                                     </MultiDataTrigger>-->
+
 
                                                                     <DataTrigger Binding="{Binding IsSuspend}" Value="true">
                                                                         <Setter Property="Content" Value="{x:Static lang:Lang.txtResume}" />
@@ -1028,7 +1057,7 @@
                                                     </Button>
 
                                                     <!--  BTN 存卡  -->
-                                                    <Button
+                                                    <!--<Button
                                                         Width="50"
                                                         Margin="0,0,5,0"
                                                         Command="{Binding DataContext.ReturnChipCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
@@ -1048,10 +1077,10 @@
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Button.Style>
-                                                    </Button>
+                                                    </Button>-->
 
                                                     <!--  BTN 回M  -->
-                                                    <Button
+                                                    <!--<Button
                                                         Width="50"
                                                         Margin="0,0,5,0"
                                                         Command="{Binding DataContext.ReturnIOUCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
@@ -1072,7 +1101,7 @@
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Button.Style>
-                                                    </Button>
+                                                    </Button>-->
 
                                                     <!--  BTN 離場  -->
                                                     <Button
@@ -1166,7 +1195,7 @@
                                                     </Button>
 
                                                     <!--  BTN 水錢  -->
-                                                    <Button
+                                                    <!--<Button
                                                         Width="50"
                                                         Margin="0,0,5,0"
                                                         Command="{Binding DataContext.TipsCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
@@ -1176,9 +1205,11 @@
                                                         <Button.Style>
                                                             <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
                                                                 <Style.Triggers>
-                                                                    <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                    -->
+                                                    <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
                                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                                     </DataTrigger>-->
+                                                    <!--
 
                                                                     <DataTrigger Binding="{Binding wCardStatus}" Value="C">
                                                                         <Setter Property="Visibility" Value="Collapsed" />
@@ -1190,7 +1221,7 @@
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Button.Style>
-                                                    </Button>
+                                                    </Button>-->
 
                                                     <!--  BTN QR Code  -->
                                                     <Button

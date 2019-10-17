@@ -417,6 +417,7 @@
         public const string POPROLLINGRTN = "POPROLLINGRTN";
         public const string POPROLLINGTIPS = "POPROLLINGTIPS";
         public const string POPROLLINGPOKER = "POPROLLINGPOKER";
+        public const string POPROLLINGFUNDPROCESSING = "POPROLLINGFUNDPROCESSING";
 
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
@@ -1276,7 +1277,7 @@
         public const string POKEREVENT = "POKEREVENT";
         public const string POKEREVENTDTL = "POKEREVENTDTL";
         public const string POPUPPOKERTRAN = "POPUPPOKERTRAN";
-
+        public const string POPUPPOKERADDCUST = "POPUPPOKERADDCUST";
 
 
         // KPI

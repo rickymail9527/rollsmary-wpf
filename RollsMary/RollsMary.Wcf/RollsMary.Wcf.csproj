@@ -940,6 +940,7 @@
     <Compile Include="ResponseModels\Rolling\GetRollingSummaryByTranNoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranDtlByTranNo_PrintRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranDtlByTranNo_CheckOutRp.cs" />
+    <Compile Include="ResponseModels\Rolling\SetRollingCentreExchangeV2Rp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentrePokerRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreResumeRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreInOutRp.cs" />
@@ -1640,7 +1641,7 @@
     <Compile Include="ResponseModels\Rolling\SetTelebetPropsChipTranByRowIdRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetTelebetRollingRequestRp.cs" />
     <Compile Include="ResponseModels\Rolling\UpdateTelbStatusRp.cs" />
-    <Compile Include="ResponseModels\Rolling\SetRollingCentreCheckOutRp.cs" />
+    <Compile Include="ResponseModels\Rolling\SetRollingCentreExchangeRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentCommByDrinkGrpRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentSummary_IOUStatusRp.cs" />

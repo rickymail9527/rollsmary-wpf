@@ -51,6 +51,12 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
             [JsonProperty(PropertyName = "updated_at")]
             public DateTime? UptDT { get; set; }
+
+            [JsonProperty(PropertyName = "cust_photo")]
+            public string CustPhoto { get; set; }
+
+            [JsonProperty(PropertyName = "cust_nick_name")]
+            public string CustNickName { get; set; }
         }
     }
 }

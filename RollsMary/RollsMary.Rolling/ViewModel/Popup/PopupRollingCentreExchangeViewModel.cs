@@ -549,7 +549,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             IsBusy = true;
             try {
                 List<Share.Models.RollingCentreExchangeModel> _RollingXML;
-                List<Share.Models.RollingCentreCheckOut_TransferModel> _TransferXML;
+                List<Share.Models.RollingCentreExchange_TransferModel> _TransferXML;
                 #region SetXML
                 _RollingXML = new List<Share.Models.RollingCentreExchangeModel>() {
                     new Share.Models.RollingCentreExchangeModel() {
@@ -580,7 +580,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
 
 
-                _TransferXML = new List<Share.Models.RollingCentreCheckOut_TransferModel>();
+                _TransferXML = new List<Share.Models.RollingCentreExchange_TransferModel>();
 
 
                 if (wExchangeType == "RTNCHIP") {
@@ -589,37 +589,40 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                 //回M 唔會存卡
                 if (wChipCardAmt > 0 && wExchangeType != "RTNIOU")
-                    _TransferXML.Add(new RollingCentreCheckOut_TransferModel {
+                    _TransferXML.Add(new RollingCentreExchange_TransferModel {
                         wAgentCodeIn = wAgentCodeIn,
                         wType = "CHIP_B",
                         wAmount = wChipCardAmt,
                         wPenalty = 0,
                         wRefNo = "",
                         wRefRID = 0,
-                        wCurrCode = wCurrCode
+                        wCurrCode = wCurrCode,
+                        wRemark = ""
                     });
 
                 if (wDrawCashAmt > 0)
-                    _TransferXML.Add(new RollingCentreCheckOut_TransferModel {
+                    _TransferXML.Add(new RollingCentreExchange_TransferModel {
                         wAgentCodeIn = wAgentCodeIn,
                         wType = "CASH",
                         wAmount = wDrawCashAmt,
                         wPenalty = 0,
                         wRefNo = "",
                         wRefRID = 0,
-                        wCurrCode = wCurrCode
+                        wCurrCode = wCurrCode,
+                        wRemark = ""
                     });
 
                 if (GetRollingCenterLst_CHIPI.Count > 0) {
                     foreach (var item in GetRollingCenterLst_CHIPI) {
-                        _TransferXML.Add(new RollingCentreCheckOut_TransferModel {
+                        _TransferXML.Add(new RollingCentreExchange_TransferModel {
                             wAgentCodeIn = wAgentCodeIn,
                             wType = "CHIP_I",
                             wAmount = item.wICRAmount,
                             wPenalty = 0,
                             wRefNo = item.wICRRefNo,
                             wRefRID = 0,
-                            wCurrCode = item.wCurrCode
+                            wCurrCode = item.wCurrCode,
+                            wRemark = ""
                         });
                     }
                 }
@@ -627,14 +630,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 if (IOULst_Using != null) {
                     if (IOULst_Using.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0).Any()) {
                         foreach (var item in IOULst_Using.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0)) {
-                            _TransferXML.Add(new RollingCentreCheckOut_TransferModel {
+                            _TransferXML.Add(new RollingCentreExchange_TransferModel {
                                 wAgentCodeIn = wAgentCodeIn,
                                 wType = "IOU",
                                 wAmount = item.wInputIOURtnAmt ?? 0,
                                 wPenalty = item.wInputPenaltyRtnAmt ?? 0,
                                 wRefNo = item.wRefNo,
                                 wRefRID = item.wIOURid,
-                                wCurrCode = item.wCurrCode
+                                wCurrCode = item.wCurrCode,
+                                wRemark = ""
                             });
                         }
                     }
@@ -643,14 +647,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 if (OtherIOULst != null) {
                     if (OtherIOULst.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0).Any()) {
                         foreach (var item in OtherIOULst.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0)) {
-                            _TransferXML.Add(new RollingCentreCheckOut_TransferModel {
+                            _TransferXML.Add(new RollingCentreExchange_TransferModel {
                                 wAgentCodeIn = wAgentCodeIn,
                                 wType = "IOU",
                                 wAmount = item.wInputIOURtnAmt ?? 0,
                                 wPenalty = item.wInputPenaltyRtnAmt ?? 0,
                                 wRefNo = item.wRefNo,
                                 wRefRID = item.wIOURid,
-                                wCurrCode = item.wCurrCode
+                                wCurrCode = item.wCurrCode,
+                                wRemark = ""
                             });
                         }
                     }
@@ -660,13 +665,12 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
 
                 char _TryRun = 'Y';
-                SetRollingCentreExchangeRt rt = new SetRollingCentreExchangeRt() {
+                SetRollingCentreExchangeV2Rt rt = new SetRollingCentreExchangeV2Rt() {
                     pRollingXML = _RollingXML.ToArray(),
                     pTransferXML = _TransferXML.ToArray(),
                     pTryRun = _TryRun
                 };
 
-                //SetRollingCentreExchangeRp _rp = await _repository.SetRollingCentreExchangeAsync(rt);
 
                 CreatePopup(typeof(View.Popup.PopupRollingCentreExchangeDtlView), "PopRollingCentreExchange", new RollingTranModel() {
                     bType = "CHECKOUT",

@@ -51,7 +51,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["E" + _rowNumStr].Value = item.wAgentCName;
                         _tempWS.Cells["F" + _rowNumStr].Value = item.wNickName;
                         _tempWS.Cells["G" + _rowNumStr].Value = item.wAgentTypeTitle;
-                        _tempWS.Cells["H" + _rowNumStr].Value = item.wMarkerLevelTypeTitle;
+                        _tempWS.Cells["H" + _rowNumStr].Value = item.wAccountTypeName;
                         _tempWS.Cells["I" + _rowNumStr].Value = item.wInDateTime == null ? null : ((DateTime)item.wInDateTime).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY + " " + ConstantString.STR_DATE_HOURMIN);
 
                         //OP#17936 [ MD戶口接觸綜合記錄 ] 報表中增加戶口的 離場日期/時間 及 時長(分鐘) 欄  20180410  [GZ-LittleTask]

@@ -54,6 +54,7 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PokerAgentDtlViewModel>();
                 SimpleIoc.Default.Register<PopupPokerEventDtlViewModel>();
                 SimpleIoc.Default.Register<PopupPokerTranViewModel>();
+                SimpleIoc.Default.Register<PopupPokerAddCustViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 //  SimpleIoc.Default.Register<Service.IVIPRepository, Service.VIPRepository>();
@@ -91,7 +92,7 @@ namespace RollsMary.Poker.ViewModel {
                 SimpleIoc.Default.Register<PokerAgentDtlViewModel>();
                 SimpleIoc.Default.Register<PopupPokerEventDtlViewModel>();
                 SimpleIoc.Default.Register<PopupPokerTranViewModel>();
-
+                SimpleIoc.Default.Register<PopupPokerAddCustViewModel>();
             }
 
         }
@@ -339,6 +340,14 @@ namespace RollsMary.Poker.ViewModel {
             return _vm;
         }
 
+        public static PopupPokerAddCustViewModel PopupPokerAddCust(string pKey) {
+            string _key = Func.Get_RealKey<PopupPokerAddCustViewModel>(pKey);
+            PopupPokerAddCustViewModel _vm = ServiceLocator.Current.GetInstance<PopupPokerAddCustViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -376,8 +385,7 @@ namespace RollsMary.Poker.ViewModel {
             SimpleIoc.Default.Unregister<PokerAgentDtlViewModel>();
             SimpleIoc.Default.Unregister<PopupPokerEventDtlViewModel>();
             SimpleIoc.Default.Unregister<PopupPokerTranViewModel>();
-
-
+            SimpleIoc.Default.Unregister<PopupPokerAddCustViewModel>();
         }
     }
 }
