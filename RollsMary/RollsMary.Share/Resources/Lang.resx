@@ -32867,6 +32867,9 @@
   <data name="txtSMSAgentAccountType_G" xml:space="preserve">
     <value>尊悅客戶升級/降級</value>
   </data>
+  <data name="txtAccountTypeKeep" xml:space="preserve">
+    <value>會籍保持身份</value>
+  </data>
   <data name="txtAccountTypeUp" xml:space="preserve">
     <value>會籍已升級</value>
   </data>

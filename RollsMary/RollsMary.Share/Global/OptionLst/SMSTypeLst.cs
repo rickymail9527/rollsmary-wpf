@@ -124,6 +124,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.POKERTRAN_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
 
             _lst.Add(new Option() { Key = SMSTemplateType.ACCOUNTTYPE_UP.ToString(), Title = Lang.txtAccountTypeUp });
+            _lst.Add(new Option() { Key = SMSTemplateType.ACCOUNTTYPE_KEEP.ToString(), Title = Lang.txtAccountTypeKeep });
 
 
 

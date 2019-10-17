@@ -416,6 +416,7 @@
         public const string POKERTRAN_CHECKIN = "POKERTRAN_CHECKIN";
         public const string POKERTRAN_CHECKOUT = "POKERTRAN_CHECKOUT";
         public const string ACCOUNTTYPE_UP = "ACCOUNTTYPE_UP";
+        public const string ACCOUNTTYPE_KEEP = "ACCOUNTTYPE_KEEP";
 
         //OP#30626 卡消費管理增加發送信息功能
         public const string SMS_EXPENSE = "SMS_EXPENSE";
