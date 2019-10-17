@@ -1721,6 +1721,19 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetGroupContact_ByAgentCodeIn" Method="GetGroupContact_ByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetGroupContact_ByAgentCodeInResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ContactType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ContactRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="RollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.SUN_GetCreditControlNotice_ByNoticeGrp" Method="SUN_GetCreditControlNotice_ByNoticeGrp">
     <Parameter Name="pNoticeGrp" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
@@ -1741,22 +1754,9 @@
       <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="CreditFollower" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="Label" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Label" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="IsUpdate" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetGroupContact_ByAgentCodeIn" Method="GetGroupContact_ByAgentCodeIn">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetGroupContact_ByAgentCodeInResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="ContactType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="ContactRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="RollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="RecStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
