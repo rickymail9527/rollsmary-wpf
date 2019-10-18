@@ -521,6 +521,7 @@
     <Compile Include="ResponseModels\Agent\CheckAgentIsCategoryInActiveWhiteListRp.cs" />
     <Compile Include="ResponseModels\Agent\DailyAgentAccountTypeUpDownV4Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeLabelRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentPointExpCreditRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackList_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummaryProfileNotifyByAgentCodeInRp.cs" />

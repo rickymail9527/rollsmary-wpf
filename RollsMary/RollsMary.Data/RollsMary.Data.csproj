@@ -1938,6 +1938,7 @@
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeLabelRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentPointExpCreditRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummaryProfileNotifyByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTypeLabelEliteRt.cs" />

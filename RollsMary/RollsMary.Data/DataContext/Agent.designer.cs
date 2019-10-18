@@ -1984,6 +1984,13 @@ namespace RollsMary.Data.DataContext.AgentContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<CheckAgentIsCategoryInActiveWhiteListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentPointExpCredit")]
+		public ISingleResult<GetAgentPointExpCreditResult> GetAgentPointExpCredit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentPointExpCreditResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetCustomerMergerResult
@@ -93523,6 +93530,32 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wValue != value))
 				{
 					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentPointExpCreditResult
+	{
+		
+		private System.Nullable<decimal> _ExpCreditTotalAmt;
+		
+		public GetAgentPointExpCreditResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExpCreditTotalAmt", DbType="Decimal(18,2)")]
+		public System.Nullable<decimal> ExpCreditTotalAmt
+		{
+			get
+			{
+				return this._ExpCreditTotalAmt;
+			}
+			set
+			{
+				if ((this._ExpCreditTotalAmt != value))
+				{
+					this._ExpCreditTotalAmt = value;
 				}
 			}
 		}

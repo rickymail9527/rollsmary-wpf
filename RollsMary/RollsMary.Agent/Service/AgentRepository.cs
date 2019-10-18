@@ -1551,6 +1551,20 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentPointExpCreditRp> GetAgentPointExpCredit(GetAgentPointExpCreditRt pRt) {
+            GetAgentPointExpCreditRp _rtn = new GetAgentPointExpCreditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentPointExpCreditAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         public async Task<GetDLAgentExpCreditRp> GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt) {
             GetDLAgentExpCreditRp _rtn = new AgentService.GetDLAgentExpCreditRp();
             using (var _client = CreateClient()) {

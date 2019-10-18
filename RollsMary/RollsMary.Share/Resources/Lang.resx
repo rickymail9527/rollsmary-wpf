@@ -32876,4 +32876,7 @@
   <data name="txtAccountTypeUp" xml:space="preserve">
     <value>會籍已升級</value>
   </data>
+  <data name="txtExpCreditTotalAmt" xml:space="preserve">
+    <value>消費總額度:</value>
+  </data>
 </root>

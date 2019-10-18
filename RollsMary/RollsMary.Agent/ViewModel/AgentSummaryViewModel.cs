@@ -640,6 +640,16 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => PlayMethod, ref __PlayMethod, value); }
         }
 
+
+        //2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額 
+        public string __ExpCreditTotalAmt;
+        public string ExpCreditTotalAmt {
+            get { return __ExpCreditTotalAmt; }
+            set {
+                Set(() => ExpCreditTotalAmt, ref __ExpCreditTotalAmt, value);
+            }
+        }
+
         private GetCreditControlAgentResult __CreditControlAgent;
         public GetCreditControlAgentResult CreditControlAgent {
             get { return __CreditControlAgent; }
@@ -726,6 +736,18 @@ namespace RollsMary.Agent.ViewModel {
                 Set(() => AgentgentExpCreditData, ref __agentgentExpCreditData, value);
             }
         }
+
+
+        private GetAgentPointExpCreditResult _AgentPointExpCreditData;
+        public GetAgentPointExpCreditResult AgentPointExpCreditData {
+            get {
+                return _AgentPointExpCreditData;
+            }
+            set {
+                Set(() => AgentPointExpCreditData, ref _AgentPointExpCreditData, value);
+            }
+        }
+
 
         public List<GetAgentFollowGroupDetailResult> MainResponseStaffLst {
             get {
@@ -3905,6 +3927,21 @@ namespace RollsMary.Agent.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
             }
         }
+        //2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額 
+        private async void LoadAgentPointExpCredit() {
+            GetAgentPointExpCreditRt _rt = new GetAgentPointExpCreditRt() {
+                pAgentCodeIn = AgentCodeIn
+            };
+            GetAgentPointExpCreditRp _u = await __repository.GetAgentPointExpCredit(_rt);
+            if (_u.msg == "OK") {
+                if (_u.wRecordCount > 0) {
+                    AgentPointExpCreditData = _u.wLst.FirstOrDefault();
+                    ExpCreditTotalAmt = (AgentPointExpCreditData.ExpCreditTotalAmt ?? 0).ToString(ConstantString.STR_AMT_FORMAT) + " HKD";
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+            }
+        }
 
         private void LoadPointsStatus() {
             UcCreditDescVM.AgentCodeIn = AgentCodeIn;
@@ -5255,6 +5292,7 @@ namespace RollsMary.Agent.ViewModel {
                     if (!IsShowPointsStatusDtl) {
                         LoadDLAgentExpCredit();
                         LoadAgentExpCredit();
+                        LoadAgentPointExpCredit();
                         LoadPointsStatus();
                     }
                     IsShowPointsStatusDtl = !IsShowPointsStatusDtl;

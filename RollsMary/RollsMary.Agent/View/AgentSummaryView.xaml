@@ -3042,6 +3042,11 @@
                                         </MultiBinding>
                                     </Button.CommandParameter>
                                 </Button>
+                                <!--2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額  -->
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtExpCreditTotalAmt}" />
+                                <TextBlock Style="{StaticResource LabelStyle}"  Text="{Binding ExpCreditTotalAmt}" TextAlignment="Left" />
+                                <!--2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額  END-->
+                                
 
                                 <!--  月結按尊華會卡  -->
                                 <!--  2019-06-05 只需要顯示尊悅尊盈，不需要顯示尊華會  -->

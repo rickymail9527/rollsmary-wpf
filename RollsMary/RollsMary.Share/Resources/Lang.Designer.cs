@@ -32242,6 +32242,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 消費總額度:.
+        /// </summary>
+        public static string txtExpCreditTotalAmt {
+            get {
+                return ResourceManager.GetString("txtExpCreditTotalAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 每日集團消費報表.
         /// </summary>
         public static string txtExpDailyRpt {

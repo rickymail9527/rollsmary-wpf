@@ -2719,6 +2719,25 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        //2019-10-18 OP#34202 Add消費總額度
+        public List<GetAgentPointExpCreditResult> GetAgentPointExpCredit(GetAgentPointExpCreditRt pRt, ref string pMsg) {
+            List<GetAgentPointExpCreditResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentPointExpCredit(pRt.pAgentCodeIn).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         public List<GetDLAgentExpCreditResult> GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt, ref string pMsg) {
             List<GetDLAgentExpCreditResult> _rtnList = null;
             try {
