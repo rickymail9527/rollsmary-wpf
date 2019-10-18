@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
     #endregion
 		
 		public WebApiDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString2, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
