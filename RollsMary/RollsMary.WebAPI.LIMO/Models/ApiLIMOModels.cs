@@ -1,4 +1,5 @@
 ﻿using RollsMary.Share.Helper;
+using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.LIMO.Models {
@@ -72,6 +73,17 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string HiddenBossName { get; set; }
             public string wAuthIdentity { get; set; }
             public string AgentType { get; set; }
+            public string wMthendName { get; set; }
+            public string wMthendSubname { get; set; }
+            public string wMthendCode { get; set; }
+            public char? wArrears100Days { get; set; }
+            public DateTime? wMembershipDueDateTime { get; set; }
+            public DateTime? wMembershipLevelDueDateTime { get; set; }
+            public char? wBigPlayer1000 { get; set; }
+            public char? wBigPlayer3000 { get; set; }
+            public char? wBigPlayer5000 { get; set; }
+            public string wAccountTypeName { get; set; }
+            public string wAccountTypeSubName { get; set; }
 
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
@@ -138,6 +150,18 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string HiddenBossName { get; set; }
             public string wAuthIdentity { get; set; }
             public string AgentType { get; set; }
+            public string wMthendName { get; set; }
+            public string wMthendSubname { get; set; }
+            public string wMthendCode { get; set; }
+            public string wArrears100Days { get; set; }
+            public DateTime? wMembershipDueDateTime { get; set; }
+            public DateTime? wMembershipLevelDueDateTime { get; set; }
+            public char? wBigPlayer1000 { get; set; }
+            public char? wBigPlayer3000 { get; set; }
+            public char? wBigPlayer5000 { get; set; }
+            public string wAccountTypeName { get; set; }
+            public string wAccountTypeSubName { get; set; }
+
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {
