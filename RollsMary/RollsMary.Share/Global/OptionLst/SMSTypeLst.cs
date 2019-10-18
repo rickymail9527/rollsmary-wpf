@@ -69,7 +69,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BONUSPOINTS_EXPIRE.ToString(), Title = Lang.txtSMSBounsPointsExpire });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BFEXPTRAN.ToString(), Title = Lang.txtBfExpTranExpire });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_EXPDAILY_COMPLEX.ToString(), Title = Lang.SMS_EXPDAILY_COMPLEX });
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_EXPDAILY_V2.ToString(), Title = Lang.SMS_EXPDAILY_V2 });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_EXPDAILY_V3.ToString(), Title = Lang.SMS_EXPDAILY_V3 });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_OUTSTORE_LIMIT.ToString(), Title = Lang.SMS_OUTSTORE_LIMIT });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_ONETIME_PW.ToString(), Title = Lang.SMS_ONETIME_PW });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_STORE_NEGATIVE.ToString(), Title = Lang.SMS_STORE_NEGATIVE });

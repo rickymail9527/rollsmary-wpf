@@ -308,7 +308,7 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
                         break;
-                    case "DAILYEXPSMS_V2":
+                    case "DAILYEXPSMS_V3":
                         try {
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
                             spParamLst = pData.wSpParam.Split(',');
@@ -325,7 +325,7 @@ namespace RollsMary.Queue {
                                 }
                             }
 
-                            ProcessExpDailyV2(pDate, pSettleYearMth, pAgentCodeIn);
+                            ProcessExpDailyV3(pDate, pSettleYearMth, pAgentCodeIn);
                         } catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }

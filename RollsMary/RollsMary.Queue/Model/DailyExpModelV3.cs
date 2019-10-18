@@ -2,7 +2,7 @@
 using System;
 
 namespace RollsMary.Queue.Model {
-    public class DailyExpModelV2 {
+    public class DailyExpModelV3 {
         public DateTime wDate { get; set; }
         public string wSettleYearMth { get; set; }
         public string wAgentCodeIn { get; set; }
