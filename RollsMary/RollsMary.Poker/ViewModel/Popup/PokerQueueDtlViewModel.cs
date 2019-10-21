@@ -527,7 +527,12 @@ namespace RollsMary.Poker.ViewModel {
                             }
                         }
                         GameLst.Clear();
-                        GameLst = new DataList<Option>(tmpGameLst.Distinct());
+                        GameLst = new DataList<Option>(tmpGameLst.GroupBy(a => new { a.Key, a.Title }).Select(
+                            g => new Option() {
+                                Key = g.Key.Key,
+                                Title = g.Key.Title,
+                            }
+                            ).ToList());
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
