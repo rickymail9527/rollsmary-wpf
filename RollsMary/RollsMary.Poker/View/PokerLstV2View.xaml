@@ -514,7 +514,7 @@
                                                         Tag="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
                                                         <Button.ContextMenu>
                                                             <ContextMenu>
-                                                                <MenuItem Header="{x:Static lang:Lang.global_btnNewWinLossTran}" Visibility="{Binding HasPokerTranAgentRollRecord, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+                                                                <MenuItem Header="{x:Static lang:Lang.global_btnNewWinLossTran}" Visibility="{Binding IsRollingCardActive, Converter={StaticResource BoolToVisibilityConverter}}">
                                                                     <i:Interaction.Triggers>
                                                                         <i:EventTrigger EventName="Click">
                                                                             <i:InvokeCommandAction Command="{Binding PlacementTarget.Tag.DataContext.AddNewPokerPlayerCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />

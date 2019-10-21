@@ -1014,7 +1014,7 @@
                                                     </Button>
 
                                                     <!--  BTN 存單  -->
-                                                    <!--<Button
+                                                    <Button
                                                         Width="50"
                                                         Margin="0,0,5,0"
                                                         Command="{Binding DataContext.OnHoldCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
@@ -1024,19 +1024,23 @@
                                                         <Button.Style>
                                                             <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                    <DataTrigger Binding="{Binding IsSuspend}" Value="false">
                                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                                     </DataTrigger>
 
-                                                    -->
-                                                    <!--<MultiDataTrigger>
+                                                                    <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+
+
+                                                                    <MultiDataTrigger>
                                                                         <MultiDataTrigger.Conditions>
                                                                             <Condition Binding="{Binding wCardStatus}" Value="C" />
                                                                             <Condition Binding="{Binding IsSuspend}" Value="false" />
                                                                         </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                                     </MultiDataTrigger>-->
-                                                    <!--
+
 
                                                                     <DataTrigger Binding="{Binding IsSuspend}" Value="true">
                                                                         <Setter Property="Content" Value="{x:Static lang:Lang.txtResume}" />
@@ -1050,7 +1054,7 @@
 
                                                             </Style>
                                                         </Button.Style>
-                                                    </Button>-->
+                                                    </Button>
 
                                                     <!--  BTN 存卡  -->
                                                     <!--<Button

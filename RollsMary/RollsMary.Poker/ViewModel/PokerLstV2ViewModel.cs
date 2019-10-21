@@ -9,6 +9,7 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Linq;
+using System.Windows.Controls;
 using System.Windows.Input;
 namespace RollsMary.Poker.ViewModel {
     /// <summary>
@@ -78,16 +79,16 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
-        private DataList<GetPokerTranAgentLstForPlaceV2Result> _allPokerTranPlayerList = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
-        public DataList<GetPokerTranAgentLstForPlaceV2Result> allPokerTranPlayerList {
+        private DataList<GetPokerTranAgentLstResult> _allPokerTranPlayerList = new DataList<GetPokerTranAgentLstResult>();
+        public DataList<GetPokerTranAgentLstResult> allPokerTranPlayerList {
             get { return _allPokerTranPlayerList; }
             set {
                 Set(() => allPokerTranPlayerList, ref _allPokerTranPlayerList, value);
             }
         }
 
-        private DataList<GetPokerTranAgentLstForPlaceV2Result> _PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
-        public DataList<GetPokerTranAgentLstForPlaceV2Result> PokerTranPlayerListByFilter {
+        private DataList<GetPokerTranAgentLstResult> _PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstResult>();
+        public DataList<GetPokerTranAgentLstResult> PokerTranPlayerListByFilter {
             get { return _PokerTranPlayerListByFilter; }
             set {
                 Set(() => PokerTranPlayerListByFilter, ref _PokerTranPlayerListByFilter, value);
@@ -96,8 +97,8 @@ namespace RollsMary.Poker.ViewModel {
 
 
 
-        private GetPokerTranAgentLstForPlaceV2Result _SelectedPokerTranPlayerList = new GetPokerTranAgentLstForPlaceV2Result();
-        public GetPokerTranAgentLstForPlaceV2Result SelectedPokerTranPlayerList {
+        private GetPokerTranAgentLstResult _SelectedPokerTranPlayerList = new GetPokerTranAgentLstResult();
+        public GetPokerTranAgentLstResult SelectedPokerTranPlayerList {
             get { return _SelectedPokerTranPlayerList; }
             set {
                 Set(() => SelectedPokerTranPlayerList, ref _SelectedPokerTranPlayerList, value);
@@ -311,11 +312,21 @@ namespace RollsMary.Poker.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
             if (pActionType == "SEARCH") {
-                PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstForPlaceV2Result>(allPokerTranPlayerList.Where(q => q.CompNo == UcCompanyVM.wCompNo).ToList());
+                PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstResult>(allPokerTranPlayerList.Where(q => q.CompNo == UcCompanyVM.wCompNo).ToList());
             } else if (pActionType == "EDIT" && pFunctionCd != ViewModelCode.PLACEV2MEETUP) {
                 CreatePage(typeof(PokerDtlV2View).Module.Name, typeof(PokerDtlV2View).FullName, pParam.bFunctionCd, pParam, pParam.bActionType);
             } else if (pActionType == "INSERT") {
-                CreatePage(typeof(PokerDtlV2View).Module.Name, typeof(PokerDtlV2View).FullName, pParam.bFunctionCd, pParam, pParam.bActionType);
+                // CreatePopup(typeof(PokerDtlV2View), typeof(PokerDtlV2View).FullName, pParam, true, pParam.bActionType);
+                pParam.bRowID = base.UpdateUserRid ?? 0;
+                CreatePopupCustom(typeof(PokerDtlV2View), "POKERDTLV2",
+                     pParam,
+                     false, ActionType.NONE, true, true, false, ScrollBarVisibility.Visible, "");
+
+
+                //rtnResult = CreatePopupCustom(typeof(PopUpCustomerTravelMeetUpView), this.FunctionCd,
+                // new ModelBase() { bData = _result },
+                // false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtCustomerTravelMeetUp);
+
             } else if (pFunctionCd == ViewModelCode.PLACEV2MEETUP || pFunctionCd == ViewModelCode.PLACEV2TRAVEL) {
                 bool rtnResult = false;
 
@@ -337,8 +348,8 @@ namespace RollsMary.Poker.ViewModel {
         }
 
         private void EditData(object pRecord) {
-            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentData = SelectedPokerTranPlayerList as GetPokerTranAgentLstForPlaceV2Result;
-            ModelBase _param = new ModelBase() { bData = GetPokerTranAgentData, bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.POKERDTLV2, bRowID = GetPokerTranAgentData.PokerTranRID };
+            GetPokerTranAgentLstResult GetPokerTranAgentData = SelectedPokerTranPlayerList as GetPokerTranAgentLstResult;
+            ModelBase _param = new ModelBase() { bData = GetPokerTranAgentData, bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.POKERDTLV2, bRowID = GetPokerTranAgentData.PokerTranRID ?? 0 };
             Check_ActionCodeProcess("EDIT", _param, ViewModelCode.POKERDTLV2);
         }
 
@@ -346,10 +357,10 @@ namespace RollsMary.Poker.ViewModel {
             string _pPage = (pValue as object[])[0].ToString();
             string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
             object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
-            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = _pRecord as GetPokerTranAgentLstForPlaceV2Result;
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = _pRecord as GetPokerTranAgentLstResult;
             switch (_pPage) {
                 case "ViewPokerTranDtl":
-                    ModelBase _param = new ModelBase() { bData = GetPokerTranAgentLstData, bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.POKERDTL, bRowID = GetPokerTranAgentLstData.PokerTranRID };
+                    ModelBase _param = new ModelBase() { bData = GetPokerTranAgentLstData, bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.POKERDTL, bRowID = GetPokerTranAgentLstData.PokerTranRID ?? 0 };
 
                     CreatePage(typeof(PokerDtlView).Module.Name, typeof(PokerDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
                     break;
@@ -371,25 +382,18 @@ namespace RollsMary.Poker.ViewModel {
         private async void LoadData(bool search = false) {
             IsBusy = true;
             try {
-                GetPokerTranAgentLstForPlaceV2Rt AgentLstRt = new GetPokerTranAgentLstForPlaceV2Rt() { };
+                GetPokerTranAgentLstRt AgentLstRt = new GetPokerTranAgentLstRt() { };
                 AgentLstRt.pPokerTranRID = 0;
-                AgentLstRt.pCompNo = UcCompanyVM.wCompNo;
-                AgentLstRt.pPokerDate = UcDateVM.wDate;
-
-
-
-
-
-
-                GetPokerTranAgentLstForPlaceV2Rp GetPokerTranAgentLst = await _repository.GetPokerTranAgentLstForPlaceV2Async(AgentLstRt);
+                //AgentLstRt.pCompNo = UcCompanyVM.wCompNo;
+                GetPokerTranAgentLstRp GetPokerTranAgentLst = await _repository.GetPokerTranAgentLstAsync(AgentLstRt);
                 if (GetPokerTranAgentLst.wRecordCount > 0) {
-                    allPokerTranPlayerList = new DataList<GetPokerTranAgentLstForPlaceV2Result>(GetPokerTranAgentLst.wLst);
+                    allPokerTranPlayerList = new DataList<GetPokerTranAgentLstResult>(GetPokerTranAgentLst.wLst);
 
                 } else {
-                    allPokerTranPlayerList = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
+                    allPokerTranPlayerList = new DataList<GetPokerTranAgentLstResult>();
                 }
                 if (search) {
-                    PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstForPlaceV2Result>(allPokerTranPlayerList);
+                    PokerTranPlayerListByFilter = new DataList<GetPokerTranAgentLstResult>(allPokerTranPlayerList.Where(q => q.CompNo == UcCompanyVM.wCompNo));
                 }
 
                 Set_CommandEnable(CommandLst.SaveCommand, true, false);

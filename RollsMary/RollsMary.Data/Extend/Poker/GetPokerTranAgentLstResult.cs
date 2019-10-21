@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Data.DataContext {
 
-    public partial class GetPokerTranAgentLstForPlaceV2Result {
+    public partial class GetPokerTranAgentLstResult {
 
         private bool __ShowMarketLevelType = false;
         private int __DaysCreated = 999;
@@ -81,7 +81,19 @@ namespace RollsMary.Data.DataContext {
         public bool HasPokerTranAgentRollRecord {
             get {
                 bool _rtn = false;
-                if (PokerTranAgentRollStatus != 'N') {
+                if (!string.IsNullOrEmpty(PokerTranAgentRollStatus.ToString())) {
+                    _rtn = true;
+                }
+                return _rtn;
+            }
+            set { }
+        }
+
+        [DataMember]
+        public bool IsRollingCardActive {
+            get {
+                bool _rtn = false;
+                if (RecStage == "ACTIVE") {
                     _rtn = true;
                 }
                 return _rtn;
@@ -122,7 +134,7 @@ namespace RollsMary.Data.DataContext {
                 string _rtn = "";
                 if (PokerTranAgentRollStatus == 'T' && RecStage == "TERM") {
                     _rtn = "#B7B7B7";
-                } else if (PokerTranAgentRollStatus == 'N') {
+                } else if (string.IsNullOrEmpty(PokerTranAgentRollStatus.ToString()) && RecStage == "ACTIVE") {
                     _rtn = "#FFEBEB";
                 } else {
                     _rtn = "#F9F9F9";
