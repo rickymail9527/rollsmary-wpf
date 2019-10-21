@@ -161,7 +161,9 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
             }
         }
 
-
+        /// <summary>
+        /// OP#33757  LIVE ISSUES API Return多了一個 
+        /// </summary>
         private void GetAgentSummary() {
             string _msg = string.Empty;
             List<Data.DataContext.WebApiContext.GetCurrList_AllResult> _currLst = new List<Data.DataContext.WebApiContext.GetCurrList_AllResult>();
@@ -204,7 +206,7 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                     decimal _fxRate = 0;
                     decimal _commission = 0;
                     decimal _rolling = 0;
-
+                    //2019-09-19 18:22:21  OP#33757 Fix BFDrinkAmount重複問題, 將積分相關的Join CompNo, 加上CageCodeIn(wExpAmount,  wExpAmoutIOU, wBFExpAmount, wBFDrinkAmout)   ***s***
                     foreach (Data.DataContext.WebApiContext.GetAgentSummary_AmountByCageResult _rtn in _result.Where(s => s.wCompNo > 0).ToList()) {
                         _drinkShareAmount = 0;
                         _drinkNonShareAmount = 0;
@@ -212,7 +214,8 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                         _bfExpAmount = 0;
                         _expAmount = 0;
                         _fxRate = 0;
-                        foreach (Data.DataContext.WebApiContext.GetAgentPointExpByCompResult _rec in _agentPointLst.Where(q => q.wCompNo == _rtn.wCompNo).ToList()) {
+                        // foreach (Data.DataContext.WebApiContext.GetAgentPointExpByCompResult _rec in _agentPointLst.Where(q => q.wCompNo == _rtn.wCompNo).ToList()) {
+                        foreach (Data.DataContext.WebApiContext.GetAgentPointExpByCompResult _rec in _agentPointLst.Where(q => q.wCageCodeIn == _rtn.wCageCodeIn ).ToList()) { 
                             _fxRate = _currLst.Where(q => q.wCurrCode == _rec.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 0;
 
                             if (_rec.wType == "SHARE_POINT_REMAIN") {
@@ -229,11 +232,11 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                         }
 
                         // updating
-                        _result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wExpAmount = Math.Round(_expAmount, 4));
-                        _result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wDrinkShareAmount = Math.Round(_drinkShareAmount, 4));
-                        _result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wDrinkNonShareAmount = Math.Round(_drinkNonShareAmount, 4));
-                        _result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wBFDrinkAmount = Math.Round(_bfdrinkAmount, 4));
-                        _result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wBFExpAmount = Math.Round(_bfExpAmount, 4));
+                        _result.Where(q => q.wCageCodeIn == _rtn.wCageCodeIn).Foreach(item => item.wExpAmount = Math.Round(_expAmount, 4));
+                        _result.Where(q => q.wCageCodeIn == _rtn.wCageCodeIn).Foreach(item => item.wDrinkShareAmount = Math.Round(_drinkShareAmount, 4));
+                        _result.Where(q => q.wCageCodeIn == _rtn.wCageCodeIn).Foreach(item => item.wDrinkNonShareAmount = Math.Round(_drinkNonShareAmount, 4));
+                        _result.Where(q => q.wCageCodeIn == _rtn.wCageCodeIn).Foreach(item => item.wBFDrinkAmount = Math.Round(_bfdrinkAmount, 4));
+                        _result.Where(q => q.wCageCodeIn == _rtn.wCageCodeIn).Foreach(item => item.wBFExpAmount = Math.Round(_bfExpAmount, 4));
                     }
 
 

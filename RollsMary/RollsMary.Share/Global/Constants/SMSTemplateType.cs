@@ -428,5 +428,10 @@
 
         //OP#33678, 相關聯欠M戶口訊息
         public const string SMS_IOU_RELATED_AGENT = "SMS_IOU_RELATED_AGENT";
+        public const string PITTRAN_RELATED_AGENT = "PITTRAN_RELATED_AGENT";
+
+
+        //匯款系統訊息
+        public const string REMITTANCETRAN = "REMITTANCETRAN";
     }
 }

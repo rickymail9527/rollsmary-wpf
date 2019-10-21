@@ -20,38 +20,34 @@ namespace RollsMary.Data.Infos.Rolling {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
-        
-        public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt, ref string pMsg) {
-            int _rtn;
 
+        public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt, ref string pMsg) {
+            int? _errorCode = 0;
+            object _obj;
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.SetRollingCentreSourceStatus(pRt.jsonString);
+                    _obj = _dc.SetRollingCentreSourceStatus(pRt.BaseJsonString, pRt.jsonString,pRt.bMainCompNo, pRt.ReturnResultSet, ref _errorCode, ref pMsg);
                 }
+                return pMsg;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetRollingCentreSourceStatus", _ex);
                 throw new Exception(_ex.Message);
             }
-            return _rtn == 0 ? "OK" : "Error";
+            
         }
-        public List<GetRollingCenterPitLstResult> GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt, ref string pMsg)
-        {
+        public List<GetRollingCenterPitLstResult> GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt, ref string pMsg) {
             List<GetRollingCenterPitLstResult> _rtnList = new List<GetRollingCenterPitLstResult>();
 
-            try
-            {
-                using (RollingDataContext _dc = new RollingDataContext(connectionString))
-                {
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetRollingCenterPitLst(pRt.pJson).ToList();
 
                     pMsg = "OK";
                 }
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetPitTran", _ex);
                 throw new Exception(_ex.Message);
@@ -2423,7 +2419,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCenterLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pStartDate, pRt.pEndDate, pRt.pRefNo, pRt.pStatus, pRt.pShowOutStanding, pRt.pPageSize, pRt.pPageNum, pRt.pCurrCode, pRt.pRefTranNo).ToList();
+                    _rtnList = _dc.GetRollingCenterLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pStartDate, pRt.pEndDate, pRt.pRefNo, pRt.pStatus, pRt.pShowOutStanding, pRt.pPageSize, pRt.pPageNum, pRt.pCurrCode, pRt.pRefTranNo, pRt.bSort).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -2639,12 +2635,42 @@ namespace RollsMary.Data.Infos.Rolling {
                     pRollingXML = XElement.Parse(_pXMLStr);
 
                     XElement pRollingDtlXML = null;
-                    string _pXMLDtlStr = Transform.ToXML<RollingCentreCheckOut_TransferModel>(pRt.pTransferXML).InnerXml;
+                    string _pXMLDtlStr = Transform.ToXML<RollingCentreExchange_TransferModel>(pRt.pTransferXML).InnerXml;
                     pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
 
                     XElement pTransferResultXml = null;
 
                     _rtnList = _dc.SetRollingCentreExchange(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, ref pTransferXml, ref pTransferResultXml, pRt.bNonceToken, pRt.pTryRun, 'Y', ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreExchange", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetRollingCentreExchangeV2Result> SetRollingCentreExchangeV2(SetRollingCentreExchangeV2Rt pRt, ref XElement pTransferXml, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreExchangeV2Result> _rtnList = new List<SetRollingCentreExchangeV2Result>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreExchangeModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    XElement pRollingTransferXML = null;
+                    string _pXMLTransferStr = Transform.ToXML<RollingCentreExchange_TransferModel>(pRt.pTransferXML).InnerXml;
+                    pRollingTransferXML = XElement.Parse(_pXMLTransferStr);
+
+                    XElement pTransferResultXml = null;
+
+                    _rtnList = _dc.SetRollingCentreExchangeV2(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingTransferXML, ref pTransferXml, ref pTransferResultXml, pRt.bNonceToken, pRt.pTryRun, 'Y', ref pGUID, ref pErrCode, ref pMsg).ToList();
                 }
 
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {

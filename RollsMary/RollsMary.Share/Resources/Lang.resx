@@ -12929,10 +12929,10 @@
     <value>櫃數表</value>
   </data>
   <data name="typeCALAGENTTYPERPT_Core" xml:space="preserve">
-    <value>身份重計報表</value>
+    <value>戶口身份判定報表</value>
   </data>
   <data name="typeCALAGENTTYPERPT_Report" xml:space="preserve">
-    <value>身份重計報表</value>
+    <value>戶口身份判定報表</value>
   </data>
   <data name="typeCAPITALDEPOSIT_Core" xml:space="preserve">
     <value>資金存入</value>
@@ -30657,22 +30657,22 @@
     <value>轉場的入場/離場</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_S" xml:space="preserve">
-    <value>沒有在其他機關入股或有批額及有轉碼</value>
+    <value>在其他機關沒有入股, 批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_A" xml:space="preserve">
-    <value>有在其他機關有批額及有轉碼</value>
+    <value>在其他機關有批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_B" xml:space="preserve">
-    <value>有在其他機關入股</value>
+    <value>在其他機關有入股, 批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_SHARE_C" xml:space="preserve">
     <value>在其他機關業績高於本公司</value>
   </data>
   <data name="txtLoyaltyRating_AGENT_A" xml:space="preserve">
-    <value>沒有在其他機關入股或有批額及有轉碼</value>
+    <value>在其他機關沒有入股, 批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_AGENT_B" xml:space="preserve">
-    <value>有在其他機關有批額及有轉碼</value>
+    <value>在其他機關有批額或轉碼</value>
   </data>
   <data name="txtLoyaltyRating_AGENT_C" xml:space="preserve">
     <value>在其他機關業績高於本公司</value>
@@ -32179,14 +32179,14 @@
   </data>
   <data name="txtPokerWinLoss" xml:space="preserve">
     <value>Poker輸贏數(萬)</value>
-  </data>  
-   <data name="txtPokerIOUCommRate" xml:space="preserve">
+  </data>
+  <data name="txtPokerIOUCommRate" xml:space="preserve">
     <value>IOU佣金率(%)</value>
   </data>
   <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
-  
+
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
@@ -32484,9 +32484,9 @@
   <data name="global_msgInfoBlackListType" xml:space="preserve">
     <value>必須輸入黑名單類型</value>
   </data>
- <data name="txtUpdateAccountType" xml:space="preserve">
+  <data name="txtUpdateAccountType" xml:space="preserve">
     <value>計算會籍</value>
-  </data>  
+  </data>
   <data name="action_RESETDEPTSTATUS_type" xml:space="preserve">
     <value>重置部門狀態</value>
   </data>
@@ -32601,7 +32601,42 @@
   <data name="txtBCounterBal" xml:space="preserve">
     <value>B數櫃</value>
   </data>
-
+  <data name="txtRollingCenterList_AgentCodeDisplay" xml:space="preserve">
+    <value>戶口號碼</value>
+  </data>
+  <data name="txtRollingCenterList_CName" xml:space="preserve">
+    <value>中文名字</value>
+  </data>
+  <data name="txtRollingCenterList_CompName" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="txtRollingCenterList_CurrName" xml:space="preserve">
+    <value>貨幣</value>
+  </data>
+  <data name="txtRollingCenterList_InTime" xml:space="preserve">
+    <value>入場時間</value>
+  </data>
+  <data name="txtRollingCenterList_RefNo" xml:space="preserve">
+    <value>單號</value>
+  </data>
+  <data name="txtRollingCenterList_Rolling" xml:space="preserve">
+    <value>轉碼數(萬)</value>
+  </data>
+  <data name="txtRollingCenterList_RollingKey" xml:space="preserve">
+    <value>本金(萬)</value>
+  </data>
+  <data name="txtRollingCenterList_SettleCurrName" xml:space="preserve">
+    <value>結算貨幣</value>
+  </data>
+  <data name="txtRollingCenterList_Status" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="txtRollingCenterList_Type" xml:space="preserve">
+    <value>本金種類</value>
+  </data>
+  <data name="txtRollingCenterList_UpdDt" xml:space="preserve">
+    <value>最後修改時間</value>
+  </data>
   <data name="txtReservedBy" xml:space="preserve">
     <value>處理中人員</value>
   </data>
@@ -32666,10 +32701,139 @@
   <data name="txtRemittanceMcType_P" xml:space="preserve">
     <value>資金池</value>
   </data>
- <data name="txtPokerTranCheckIn" xml:space="preserve">
+  <data name="txtPokerTranCheckIn" xml:space="preserve">
     <value>POKER開場(管理層)</value>
   </data>
   <data name="txtPokerTranCheckOut" xml:space="preserve">
     <value>POKER離場(管理層)</value>
   </data>
+  <data name="txtwMIType" xml:space="preserve">
+    <value>新月息</value>
+  </data>
+  <data name="typePOKEREVENT_Core" xml:space="preserve">
+    <value>Poker 活動管理</value>
+  </data>
+  <data name="txtEditPokerEvent" xml:space="preserve">
+    <value>編輯Poker 活動</value>
+  </data>
+  <data name="txtAddToExistedPokerEven" xml:space="preserve">
+    <value>加入已有活動</value>
+  </data>
+  <data name="txtAddToNewPokerEvent" xml:space="preserve">
+    <value>新增為活動</value>
+  </data>
+  <data name="txtPokerEventChangeDate" xml:space="preserve">
+    <value>修改預約日期</value>
+  </data>
+  <data name="txtPokerStage_DEMAND" xml:space="preserve">
+    <value>需求</value>
+  </data>
+  <data name="txtPokerAppGameType" xml:space="preserve">
+    <value>遊戲類型</value>
+  </data>
+  <data name="txtPokerReserveRecStage_Pending" xml:space="preserve">
+    <value>加入</value>
+  </data>
+  <data name="txtPokerReserveRecStage_Invite" xml:space="preserve">
+    <value>邀請</value>
+  </data>
+  <data name="txtPokerReserveRecStage_Reject" xml:space="preserve">
+    <value>拒絕</value>
+  </data>
+  <data name="txtPokerReserveRecStage_Waiting" xml:space="preserve">
+    <value>排隊</value>
+  </data>
+  <data name="txtPokerReserveRecStage_Confirm" xml:space="preserve">
+    <value>已入場</value>
+  </data>
+  <data name="txtPokerAgentStage_Pending" xml:space="preserve">
+    <value>未入場</value>
+  </data>
+  <data name="txtPokerContact" xml:space="preserve">
+    <value>場面接觸</value>
+  </data>
+  <data name="txtPokerErrorMsg_CannotAddPlayer" xml:space="preserve">
+    <value>賭局非進行中，不能加入</value>
+  </data>
+  <data name="txtPokerAgentNickName" xml:space="preserve">
+    <value>客人暱稱</value>
+  </data>
+  <data name="txtPokerCustNickName" xml:space="preserve">
+    <value>客人暱稱</value>
+  </data>
+  <data name="txtPokerCustType" xml:space="preserve">
+    <value>客人類型</value>
+  </data>
+  <data name="txtPokerCust" xml:space="preserve">
+    <value>實名客人</value>
+  </data>
+  <data name="txtPokerWalkIn" xml:space="preserve">
+    <value>街客</value>
+  </data>
+  <data name="txtPokerOwnerOrMDBOSSPlaySelf" xml:space="preserve">
+    <value>戶主/幕佬自賭</value>
+  </data>
+  <data name="txtOperatorInfo" xml:space="preserve">
+    <value>操作人列表</value>
+  </data>
+  <data name="txtPlsChoosePokerAgentRoll" xml:space="preserve">
+    <value>請選擇轉碼卡</value>
+  </data>
+  <data name="txtPokerAgentRollLst" xml:space="preserve">
+    <value>轉碼卡列表</value>
+  </data>
+  <data name="txtPokerCustLst" xml:space="preserve">
+    <value>客人列表</value>
+  </data>
+  <data name="txtToCageRemark" xml:space="preserve">
+    <value>給帳房備註</value>
+  </data>
+  <data name="txtAGENTSMSMESSAGEWITHTEL_Core" xml:space="preserve">
+    <value>訊息及電話設定</value>
+  </data>
+  <data name="typeINACTIVEAGENTWHITELISTDTL_Core" xml:space="preserve">
+    <value>不活躍白名單戶口記錄</value>
+  </data>
+  <data name="typeINACTIVEAGENTWHITELISTLST_Core" xml:space="preserve">
+    <value>不活躍白名單戶口管理</value>
+  </data>
+  <data name="typeAGENTSMSMESSAGEWITHTEL_Core" xml:space="preserve">
+    <value>訊息及電話設定</value>
+  </data>
+  <data name="wIsBossCustomer" xml:space="preserve">
+    <value>老闆客</value>
+  </data>
+  <data name="SMS_PITTRAN_RELATED_AGENT" xml:space="preserve">
+    <value>關聯欠M戶口訊息</value>
+  </data>
+  <data name="SMS_REMITTANCETRAN" xml:space="preserve">
+    <value>匯款系統訊息</value>
+  </data>
+  <data name="txtPokerTableType_Texas" xml:space="preserve">
+    <value>德州</value>
+  </data>
+  <data name="txtPokerTableType_PLO" xml:space="preserve">
+    <value>奧馬哈</value>
+  </data>
+  <data name="txtPokerTableType" xml:space="preserve">
+    <value>賭枱類型</value>
+  </data>
+  <data name="btnPreStep" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="btnNextStep" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="txtPokerAgentTotalCommAmt" xml:space="preserve">
+    <value>總戶口佣金(萬)</value>
+  </data>
+  <data name="txtPokerCompTotalCommAmt" xml:space="preserve">
+    <value>總公司佣金(萬)</value>
+  </data>
+  <data name="wCashOut_M" xml:space="preserve">
+    <value>K錢(萬)</value>
+  </data>
+  <data name="txtFundProcessing" xml:space="preserve">
+    <value>資金處理</value>
+  </data> 
 </root>

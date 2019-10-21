@@ -135,7 +135,9 @@
     <Reference Include="StackExchange.Redis.StrongName, Version=1.2.6.0, Culture=neutral, PublicKeyToken=c219ff1ca8c2ce46, processorArchitecture=MSIL">
       <HintPath>..\packages\StackExchange.Redis.StrongName.1.2.6\lib\net46\StackExchange.Redis.StrongName.dll</HintPath>
     </Reference>
-    <Reference Include="System" />
+    <Reference Include="System">
+      <HintPath>..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6\System.dll</HintPath>
+    </Reference>
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
@@ -614,9 +616,12 @@
     <Compile Include="Extend\Place\GetRollTranInForPlaceByCageV2Result.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentResult.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentCheckinActivitiesResult.cs" />
+    <Compile Include="Extend\Poker\GetPokerTranLstWithProvisionalResult.cs" />
     <Compile Include="Extend\Poker\GetPokerLevelResult.cs" />
     <Compile Include="Extend\Poker\GetPokerNewsContentResult.cs" />
     <Compile Include="Extend\Poker\GetPokerNewsGroupResult.cs" />
+    <Compile Include="Extend\Poker\GetPokerProvisionalAgentResult.cs" />
+    <Compile Include="Extend\Poker\GetPokerTranAgentLstWithProvisionalbyFilterResult.cs" />
     <Compile Include="Extend\Poker\GetPokerNewsResult.cs" />
     <Compile Include="Extend\Poker\GetPokerTranAgentLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerReserveLstResult.cs" />
@@ -682,6 +687,7 @@
     <Compile Include="Extend\Report\GetRptAccountingSummaryDailyAmt.cs" />
     <Compile Include="Extend\Report\GetRptAccountingSummaryMonthAmt.cs" />
     <Compile Include="Extend\Report\GetRptAccountingSummaryResult.cs" />
+    <Compile Include="Extend\Report\GetRptChipTranDtl_WithoutLineGrpResult.cs" />
     <Compile Include="Extend\Report\GetRptCustWinLossResult.cs" />
     <Compile Include="Extend\Report\GetRptMDAgentFollowMovementDtlResult.cs" />
     <Compile Include="Extend\Report\GetRptMthEndExpenseResult.cs" />
@@ -856,6 +862,7 @@
     <Compile Include="Infos\Report\PokerReport\ExRptPokerAgentAndUpLvlAgentCommAmt.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptRptPokerTotalRolling.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptPokerMthWinLoss.cs" />
+    <Compile Include="Infos\Report\RollingReport\ExRptRollingCenterListReport.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetRollingSumSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTipsSCMv3.cs" />
@@ -1923,6 +1930,7 @@
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
     <Compile Include="RequestModels\Agent\ActionGetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
+    <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Agent\DailyAgentAccountTypeUpDownV3Rt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
@@ -2083,6 +2091,7 @@
     <Compile Include="RequestModels\PitPad\SetUserEnquiryLogRt.cs" />
     <Compile Include="RequestModels\PitPad\UserLoginRt.cs" />
     <Compile Include="RequestModels\Place\CallCreateLiveGameAdmissionRt.cs" />
+    <Compile Include="RequestModels\Place\GetMDContactNotesByRefRIDRt.cs" />
     <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
     <Compile Include="RequestModels\Place\GetOpenTranRequestDtlLstRt.cs" />
     <Compile Include="RequestModels\Place\GetOpenTranRequestLstRt.cs" />
@@ -2090,6 +2099,7 @@
     <Compile Include="RequestModels\Place\GetPitGamingInfoTotalAmtRt.cs" />
     <Compile Include="RequestModels\Place\GetTelebetCompSetRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPitTranCustList_PokerRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerNewsContentByRowIDRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerNewsContentRt.cs" />
@@ -2104,10 +2114,16 @@
     <Compile Include="RequestModels\Poker\GetPokerAgentRollSMSPreviewRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollSendSMSResultRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerSettleItemSetRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerBetLimitSetByRowIDRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerTranAgentLstForPlaceV2Rt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerTranAgentLstWithProvisionalbyFilterRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerTranLstWithProvisionalRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerAgentRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerProvisionalAgentRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerNewsRt.cs" />
+    <Compile Include="RequestModels\Poker\GetPokerCardCodeRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPokerAgentRollInfoRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByRowIDRt.cs" />
@@ -2154,6 +2170,7 @@
     <Compile Include="RequestModels\Rolling\GetPitRequestListRt.cs" />
     <Compile Include="RequestModels\Rolling\GetCounterBalV3_RollingAmtRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentrePreCheckOutRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetRollingCentreExchangeV2Rt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreSourceStatusRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentrePokerRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreInOutRt.cs" />
@@ -2839,7 +2856,7 @@
     <Compile Include="RequestModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingBatchRt.cs" />
-    <Compile Include="RequestModels\Rolling\SetRollingCentreCheckOutRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetRollingCentreExchangeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreChipIRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreChipI_WithdrawRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingV2Rt.cs" />

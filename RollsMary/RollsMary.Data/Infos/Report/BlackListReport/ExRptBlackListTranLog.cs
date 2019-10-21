@@ -72,7 +72,8 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["H" + _rowNumStr].Value = item.CustBirthDate == null ? "" : item.CustBirthDate.Value.ToString(ConstantString.STR_DATE);
                         _tempWS.Cells["I" + _rowNumStr].Value = item.CompCName;
                         _tempWS.Cells["J" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.LogTransferType) ? "" : LogTransferTypeOptLst.Options.Where(w => w.Key == item.LogTransferType).FirstOrDefault()?.Title;
-                        _tempWS.Cells["K" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.LogTranType) ? "" : TranTypeLst.Options.Where(w => w.Key == item.LogTranType).FirstOrDefault()?.Title;
+                        //2019-09-25_11:00:26  OP#33185, OP#26107 黑名單報表加上CheckIN的LogTranType
+                        _tempWS.Cells["K" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.LogTranType) ? "" : TranTypeLst.Options_BlackListLogTranType.Where(w => w.Key == item.LogTranType).FirstOrDefault()?.Title;
                         _tempWS.Cells["L" + _rowNumStr].Value = item.TranNo;
                         _tempWS.Cells["M" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
                         _tempWS.Cells["N" + _rowNumStr].Value = item.BlackListName;

@@ -151,8 +151,8 @@ namespace RollsMary.Data.FlowTests {
                             GetPokerTranAgentLst(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
                             if (_rp != null) {
                                 GetPokerTranAgentLstResult _rc = _rp.Where(s => s.AgentCodeIn == _setKey.AgentCodeIn).FirstOrDefault();
-                                _setKey.PokerTranAgentRollRID = _rc.PokerTranAgentRollRID;
-                                _setKey.PokerAgentRollRID = _rc.PokerAgentRollRID;
+                                _setKey.PokerTranAgentRollRID = (long)_rc.PokerTranAgentRollRID;
+                                _setKey.PokerAgentRollRID = (long)_rc.PokerAgentRollRID;
                                 _setKey.RollingCentreBatchGuid = _rc.RollingCentreBatchGuid;
                                 _setKey.RollingCentreRefNo = _rc.RollingCentreRefNo;
                             }

@@ -1467,7 +1467,9 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     //Call Month end sp to calculate
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.CommandTimeout = 1800;
+                    //Temp use for update H_Paid Value
+                    _dc.SetMthEndInfo(10, pRt.pYearMth, pRt.pAgentCodeIn, "", "H", "Y", "Y", "1", "All", 1, 0, null, 1000000000, ref ErrCode, ref pMsg);
 
                     _dc.SetMthEndInfo(10, pRt.pYearMth, pRt.pAgentCodeIn, "", "H", "N", "N", "1", "", 0, 0, null, 1000000000, ref ErrCode, ref pMsg);
                     //_dc.SetMthEndInfo(pRt.pCompNo, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pTranType,
@@ -3359,7 +3361,7 @@ namespace RollsMary.Data.Infos.Base {
         public void SetPokerTranCentreResponse(SetPokerTranCentreResponseRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
-                    _dc.SetPokerTranCentreResponse(pRt.pRowID, pRt.pAgentCodeIn, pRt.pUUID, pRt.pRecType, pRt.pUpdBy, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
+                    _dc.SetPokerTranCentreResponse(pRt.pRowID, pRt.pAgentCodeIn, pRt.pCardCode, pRt.pUUID, pRt.pRecType, pRt.pUpdBy, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg);
 
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                         pMsg = "OK";

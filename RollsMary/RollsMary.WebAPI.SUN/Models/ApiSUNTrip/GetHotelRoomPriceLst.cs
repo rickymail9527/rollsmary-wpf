@@ -128,6 +128,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNTrip {
             [XmlAttribute]
             public string wNeedUploadID { get; set; }
 
+            [JsonProperty("deductionCounter")]
+            [XmlAttribute]
+            public string wDebitCounter { get; set; }
+
             [JsonProperty("room")]
             [XmlArray("RoomLst"), XmlArrayItem("Room")]
             public RoomModel[] RoomLst { get; set; }

@@ -1447,6 +1447,18 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
+        public async Task<GetMDContactNotesByRefRIDRp> GetMDContactNotesByRefRID(GetMDContactNotesByRefRIDRt pRt) {
+            GetMDContactNotesByRefRIDRp _rtn = new GetMDContactNotesByRefRIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDContactNotesByRefRIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
 
 
         public async Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt) {

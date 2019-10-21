@@ -11,20 +11,22 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
 
         static PokerReserveStageOptLst() {
 
-            __lst.Add(new Option() { Key = "WAITING", Title = Lang.txtPokerReserveStage_Waiting });
-            __lst.Add(new Option() { Key = "CONFIRM", Title = Lang.txtPokerReserveStage_Confirm });
-            __lst.Add(new Option() { Key = "CANCEL", Title = Lang.txtPokerReserveStage_Cancel });
-            __lst.Add(new Option() { Key = "INVITE", Title = Lang.txtPokerReserveStage_Invite });
-            __lst.Add(new Option() { Key = "PENDING", Title = Lang.txtPokerReserveStage_Pending });
+
+            __lst.Add(new Option() { Key = "INVITE", Title = Lang.txtPokerReserveRecStage_Invite });
+            __lst.Add(new Option() { Key = "CANCEL", Title = Lang.txtPokerReserveRecStage_Reject });
+            __lst.Add(new Option() { Key = "WAITING", Title = Lang.txtPokerReserveRecStage_Waiting });
+            __lst.Add(new Option() { Key = "PENDING", Title = Lang.txtPokerReserveRecStage_Pending });
+            __lst.Add(new Option() { Key = "CONFIRM", Title = Lang.txtPokerReserveRecStage_Confirm });
 
 
 
             __lstall.Add(new Option() { Key = "", Title = Lang.All });
-            __lstall.Add(new Option() { Key = "WAITING", Title = Lang.txtPokerReserveStage_Waiting });
-            __lstall.Add(new Option() { Key = "CONFIRM", Title = Lang.txtPokerReserveStage_Confirm });
-            __lstall.Add(new Option() { Key = "CANCEL", Title = Lang.txtPokerReserveStage_Cancel });
-            __lstall.Add(new Option() { Key = "INVITE", Title = Lang.txtPokerReserveStage_Invite });
-            __lstall.Add(new Option() { Key = "PENDING", Title = Lang.txtPokerReserveStage_Pending });
+            __lstall.Add(new Option() { Key = "INVITE", Title = Lang.txtPokerReserveRecStage_Invite });
+            __lstall.Add(new Option() { Key = "CANCEL", Title = Lang.txtPokerReserveRecStage_Reject });
+            __lstall.Add(new Option() { Key = "WAITING", Title = Lang.txtPokerReserveRecStage_Waiting });
+            __lstall.Add(new Option() { Key = "PENDING", Title = Lang.txtPokerReserveRecStage_Pending });
+            __lstall.Add(new Option() { Key = "CONFIRM", Title = Lang.txtPokerReserveRecStage_Confirm });
+
 
 
         }
