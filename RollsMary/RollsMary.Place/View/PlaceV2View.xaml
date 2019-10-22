@@ -750,6 +750,25 @@
                                                         <DataGridTemplateColumn>
                                                             <DataGridTemplateColumn.CellTemplate>
                                                                 <DataTemplate>
+                                                                    <Grid>
+                                                                        <Button
+                                                                            Command="{Binding Path=DataContext.PopGroupContactViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                            CommandParameter="{Binding}"
+                                                                            IsEnabled="{Binding wIsCustomerExist}">
+                                                                            <Button.Style>
+                                                                                <Style BasedOn="{StaticResource GridGroupContactButton}" TargetType="Button">
+                                                                                <Setter Property="IsEnabled" Value="False" />                                                                                
+                                                                            </Style>
+                                                                            </Button.Style>
+                                                                        </Button>
+                                                                    </Grid>
+                                                                </DataTemplate>
+                                                            </DataGridTemplateColumn.CellTemplate>
+                                                        </DataGridTemplateColumn>
+
+                                                        <DataGridTemplateColumn>
+                                                            <DataGridTemplateColumn.CellTemplate>
+                                                                <DataTemplate>
                                                                     <Button
                                                                         Command="{Binding Path=DataContext.PopCaptialRollDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                         CommandParameter="{Binding}"

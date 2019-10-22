@@ -32836,4 +32836,7 @@
   <data name="txtFundProcessing" xml:space="preserve">
     <value>資金處理</value>
   </data> 
+  <data name="global_groupContact" xml:space="preserve">
+    <value>集團接觸</value>
+  </data>
 </root>

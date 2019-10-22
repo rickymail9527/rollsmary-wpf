@@ -4120,6 +4120,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 集團接觸.
+        /// </summary>
+        public static string global_groupContact {
+            get {
+                return ResourceManager.GetString("global_groupContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存款月利息計算中, 請於5至10分鐘後回來檢察狀態.
         /// </summary>
         public static string global_InterestRateInProgress {
