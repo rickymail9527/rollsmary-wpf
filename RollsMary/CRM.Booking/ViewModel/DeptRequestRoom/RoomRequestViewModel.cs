@@ -45,7 +45,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private DateTime? __eventStartDate; // 事件開始日期（普通事件，值為null）
         private BackgroundWorker __bgWorker;
         private readonly IBookingRepository __repositoty = new BookingRepository();
-        private List<GetEventCalendarSummaryResult> __eventLst = new List<GetEventCalendarSummaryResult>();
+        private List<GetDeptRoomEventLstResult> __eventLst = new List<GetDeptRoomEventLstResult>();
         private List<RoomRequestModel<RoomResponseViewModel>> __editRoomRequestHistory = new List<RoomRequestModel<RoomResponseViewModel>>();
 
         private List<CancellationTokenSource> __wechatTokenLst;
@@ -1455,15 +1455,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private ObservableCollection<Option> LoadEventData() {
             var _lst = new ObservableCollection<Option> { new Option { Key = "0", Title = Lang.txtNormalTitle } };
 
-            var _rt = new GetEventCalendarSummaryRt {
-                pDeptCd = this.__deptCd,
-                pStartDate = null,
-                pEndDate = null,
-                pType = "MD",
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = this.__repositoty.GetEventCalendarSummary(_rt);
+            var _rp = DeptRoomEventLst.Get(true);
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 _lst.AddRange(_rp.wLst.Select(item => new Option {
                     Key = item.RowID.ToString(),
