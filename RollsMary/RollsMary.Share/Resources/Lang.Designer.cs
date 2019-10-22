@@ -57944,6 +57944,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 每日集團轉碼報表3.0.
+        /// </summary>
+        public static string txtSMS_ROLLINGDAILY_V3 {
+            get {
+                return ResourceManager.GetString("txtSMS_ROLLINGDAILY_V3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新玩家TRIP訊息.
         /// </summary>
         public static string txtSMS_TRIP {

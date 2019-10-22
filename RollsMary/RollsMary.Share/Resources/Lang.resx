@@ -10270,6 +10270,9 @@
   <data name="txtRollingDailyRpt" xml:space="preserve">
     <value>每日集團轉碼報表</value>
   </data>
+  <data name="txtSMS_ROLLINGDAILY_V3" xml:space="preserve">
+    <value>每日集團轉碼報表3.0</value>
+  </data>  
   <data name="txtRollingDailySettle" xml:space="preserve">
     <value>轉碼日結</value>
   </data>
