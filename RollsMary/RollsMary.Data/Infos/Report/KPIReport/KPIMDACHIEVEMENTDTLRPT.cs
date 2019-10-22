@@ -15,7 +15,6 @@ namespace RollsMary.Data.Infos.Report {
         }
 
         public byte[] ExportExcelReport() {
-            string pAgentCodeIn = "";
             string pYearMth = "";
 
             //if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
@@ -60,7 +59,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["J" + _rowNumStr].Value = FormatAmount(item.wRollAmtHKD);
                     _ws.Cells["K" + _rowNumStr].Value = item.wRollComm;
                     _ws.Cells["L" + _rowNumStr].Value = item.wIsMiss;
-
+                    _ws.Cells["M" + _rowNumStr].Value = item.wIsBossCustomer;
                     _rowNum++;
                     _rowNumStr = _rowNum.ToString();
                 }
