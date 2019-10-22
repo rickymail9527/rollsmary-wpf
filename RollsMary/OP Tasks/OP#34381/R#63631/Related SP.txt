@@ -1,0 +1,66 @@
+﻿RollsMary.[spa].[SetQueProcsDailyExpenseSMSV3]
+RollsMary.[spq].[GetDailyExpPointSMSDtl]
+
+
+Insert data to table:
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.[dbo].mSMSLexL2 WHERE wTemplateType='SMS_EXPDAILY_V3')
+BEGIN
+	INSERT INTO RollsMary.[dbo].mSMSLexL1(wSMSLex1Id,wTemplateType,wLang,wRecipientType,wTemplateDesc,wTemplateValue)
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,N'SMS Template - 每日集團消費報表V2 - 繁體中文',N'尊華會會員消費數據：
+<wtxtUp><wDate>，<wtxtAgent><wAgentCode>
+<wAccountTypeName>
+本月消費總額：折合港幣<wExpHKD_SUM>元
+住房：<wExpHKD_STAY>元
+交通：<wExpHKD_TRAVEL>元
+餐飲：<wExpHKD_DINE>元
+娛樂：<wExpHKD_ENTERTAINMENT>元
+購物：<wExpHKD_SHOPPING>元
+其他：<wExpHKD_OHTER>元
+前累欠費：<wBfExpHKD>元
+前累卡欠費：<wBfExpCardHKD>元
+<wTotalPoint>
+
+詳請可於手機應用程式太陽城查數易查詢
+太陽城查數易/太陽行程: http://bit.ly/2MGnh8u
+(如有錯漏，以會籍部數據為準，查詢電話+853 8891 1818)' 
+
+	INSERT INTO RollsMary.[dbo].mSMSLexL2(wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wAgentCode',NULL,NULL,NULL,NULL,N'DailyExp.wAgentCode',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wDate',NULL,NULL,NULL,NULL,N'DailyExp.wDate',N'MM月dd日',NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wAccountTypeName',NULL,NULL,NULL,NULL,N'DailyExp.wAccountTypeName',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wBfExpCardHKD',NULL,NULL,NULL,NULL,N'DailyExp.wBfExpCardHKD_Str',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wBfExpHKD',NULL,NULL,NULL,NULL,N'DailyExp.wBfExpHKD_Str',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wExpHKD_OHTER',NULL,NULL,NULL,NULL,N'DailyExp.wExpHKD_OHTER_Str',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wExpHKD_SHOPPING',NULL,NULL,NULL,NULL,N'DailyExp.wExpHKD_SHOPPING_Str',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wExpHKD_ENTERTAINMENT',NULL,NULL,NULL,NULL,N'DailyExp.wExpHKD_ENTERTAINMENT_Str',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wExpHKD_DINE',NULL,NULL,NULL,NULL,N'DailyExp.wExpHKD_DINE_Str',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wExpHKD_TRAVEL',NULL,NULL,NULL,NULL,N'DailyExp.wExpHKD_TRAVEL_Str',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wExpHKD_STAY',NULL,NULL,NULL,NULL,N'DailyExp.wExpHKD_STAY_Str',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wExpHKD_SUM',NULL,NULL,NULL,NULL,N'DailyExp.wExpHKD_SUM_Str',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',6,'wTotalPoint',NULL,NULL,NULL,NULL,N'DailyExp.wTotalSettlePointStr',NULL,NULL,NULL,NULL,NULL,NULL,NULL 
+	
+	INSERT INTO RollsMary.[dbo].mSMSLexL3(wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtUp',N'截至 - 繁體中文',N'截至' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAgent',N'閣下戶口 - 繁體中文',N'閣下戶口' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtPoint',N'分 - 繁體中文',N'分' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtShareHKD',N'共通(折合港幣) - 繁體中文',N'共通(折合港幣)' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtNoShareHKD',N'不共通(折合港幣) - 繁體中文',N'不共通(折合港幣)'  UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeN01',N'尊華會卡 - 繁體中文',N'尊華會卡' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeG01',N'尊悅卡-新星 - 繁體中文',N'尊悅紫卡-新星' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeG02',N'尊悅卡-準明星 - 繁體中文',N'尊悅金卡-明星' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeG03',N'尊悅卡-明星 - 繁體中文',N'尊悅金卡-明星Plus' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeG04',N'尊悅卡-準星級 - 繁體中文',N'尊悅鉑金卡-星級' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeG05',N'尊悅卡-星級 - 繁體中文',N'尊悅鉑金卡-星級Plus' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeG06',N'尊悅卡-王者 - 繁體中文',N'尊悅黑卡-王者' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeA01',N'尊盈卡-太陽 - 繁體中文',N'尊盈紅卡-太陽' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeA02',N'尊盈卡-金太陽 - 繁體中文',N'尊盈金卡-金太陽' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeA03',N'尊盈卡-卓越 - 繁體中文',N'尊盈鉑金卡-卓越' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeA04',N'尊盈卡-至尊 - 繁體中文',N'尊盈黑卡-至尊' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeS01',N'尊皇卡-股東 - 繁體中文',N'尊皇藍卡-股東' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtAccountTypeS02',N'尊皇卡-非凡股東 - 繁體中文',N'尊皇黑卡-非凡股東' UNION ALL
+	SELECT NULL,'SMS_EXPDAILY_V3','zh-TW',1,N'txtTotalSettlePoint',N'積分結餘總額 - 繁體中文',N'積分結餘總額' 
+
+	INSERT INTO RollsMary.[dbo].mUsrSMSGroup(wCompNo,wSMSGrp,wSMSType,wType,wDesc,wSeq)
+    SELECT 0,'SMS_GRP_EXPENSE','SMS_EXPDAILY_V3','AGENT',N'每日集團消費報表V3',6 
+END

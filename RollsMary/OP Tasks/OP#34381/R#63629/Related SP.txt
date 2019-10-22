@@ -1,0 +1,20 @@
+﻿Insert data to table:
+
+UPDATE [dbo].[mSMSLexL1] SET wTemplateValue = N'歡迎<wAgentCName><w2Title>(<wAgentCode>)成為尊華會會員，尊享獨一無二的世界級享受！禮遇覆蓋全球餐飲、酒店及機票預訂、奢華購物、博彩娛樂、影視及演唱會預訂、個人化旅遊產品；專業團隊24小時跟進服務及產品預訂，度身訂造周遊行程。打破娛樂規範，衝破時地界限！
+
+會員尊享豐厚精彩的獨家優惠，全球超過1,000間家商戶消費，以積分兌換所有訂務及產品，務求以全方位貼心服務，彰顯其卓爾不群的超凡身份。太陽城手機應用程式可方便您隨時查詢戶口資訊及行程安排。
+
+詳情歡迎致電 :
+尊華會熱線 +853-8891 1000 / +86-153 4488 6600
+太陽城查數易/太陽行程/ Sun Poker: http://bit.ly/2MGnh8u
+太陽城集團微信訂閱號: Suncity_Group_wechat' 
+WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'zh-TW' 
+UPDATE [dbo].[mSMSLexL1] SET wTemplateValue = N'欢迎<wAgentCName><w2Title>(<wAgentCode>)成为尊华会会员，尊享独一无二的世界级享受！礼遇覆盖全球餐饮、酒店及机票预订、奢华购物、博彩娱乐、影视及演唱会预订、个人化旅游产品；专业团队24小时跟进服务及产品预订，度身订造周游行程。打破娱乐规范，衝破时地界限！
+
+会员尊享丰厚精彩的独家优惠，全球超过1,000间家商户消费，以积分兑换所有订务及产品，务求以全方位贴心服务，彰显其卓尔不群的超凡身份。太阳城手机应用程式可方便您随时查询户口资讯及行程安排。
+
+详情欢迎致电 :
+尊华会热线 +853-8891 1000 / +86-153 4488 6600
+太阳城查数易/太阳行程/ Sun Poker: http://bit.ly/2MGnh8u
+太阳城集团微信订阅号: Suncity_Group_wechat' 
+WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'zh-CN' 
