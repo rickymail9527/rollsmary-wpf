@@ -1,5 +1,4 @@
 ﻿using RollsMary.Share.Helper;
-using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.LIMO.Models {
@@ -77,8 +76,8 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string MthendSubname { get; set; }
             public string MthendCode { get; set; }
             public char? Arrears100Days { get; set; }
-            public DateTime? MembershipDueDateTime { get; set; }
-            public DateTime? MembershipLevelDueDateTime { get; set; }
+            public string MembershipDueDateTime { get; set; }
+            public string MembershipLevelDueDateTime { get; set; }
             public char? BigPlayer1000 { get; set; }
             public char? BigPlayer3000 { get; set; }
             public char? BigPlayer5000 { get; set; }
@@ -154,8 +153,8 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string MthendSubname { get; set; }
             public string MthendCode { get; set; }
             public string Arrears100Days { get; set; }
-            public DateTime? MembershipDueDateTime { get; set; }
-            public DateTime? MembershipLevelDueDateTime { get; set; }
+            public string MembershipDueDateTime { get; set; }
+            public string MembershipLevelDueDateTime { get; set; }
             public char? BigPlayer1000 { get; set; }
             public char? BigPlayer3000 { get; set; }
             public char? BigPlayer5000 { get; set; }
