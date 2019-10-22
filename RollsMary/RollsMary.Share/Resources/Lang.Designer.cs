@@ -48780,7 +48780,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to IOU佣金(萬).
+        ///   Looks up a localized string similar to 公U佣金(萬).
         /// </summary>
         public static string txtPokerIOUComm {
             get {
@@ -48789,7 +48789,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to IOU佣金率(%).
+        ///   Looks up a localized string similar to 公U佣金率(%).
         /// </summary>
         public static string txtPokerIOUCommRate {
             get {
