@@ -32,7 +32,8 @@ namespace RollsMary.WebAPI.LIMO.DataContext
     partial void OnCreated();
     #endregion
 		
-		public LIMODBDataContext() : 
+		public LIMODBDataContext() :
+                //base(global::RollsMary.WebAPI.LIMO.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
