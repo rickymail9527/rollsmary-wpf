@@ -449,7 +449,12 @@ namespace CRM.Other.ViewModel {
             } else if (string.IsNullOrEmpty(SelectedReceivedDeptCd)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wReceivedDeptCd)));
                 return false;
+            } else if (string.IsNullOrWhiteSpace(UcAgentVM?.wAgentCodeIn)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wAgentCode));
+                return false;
             }
+
+
             return base.Before_SaveCommand();
         }
 
