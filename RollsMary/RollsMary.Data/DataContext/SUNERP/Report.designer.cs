@@ -4384,7 +4384,7 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VIPCardNo", DbType="VarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VIPCardNo", DbType="VarChar(200)")]
 		public string VIPCardNo
 		{
 			get
@@ -4864,7 +4864,7 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(500)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(2000)")]
 		public string Remark
 		{
 			get

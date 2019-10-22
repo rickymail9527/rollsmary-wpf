@@ -348,7 +348,7 @@
       <Column Name="CustomerID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="CustName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="CusIDNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="VIPCardNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="VIPCardNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
       <Column Name="CapitalAmtM" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="PitIOURefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="CapitalAmtCC" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
@@ -378,7 +378,7 @@
       <Column Name="StoreCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="StoreTranType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
       <Column Name="StoreAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="Remark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
