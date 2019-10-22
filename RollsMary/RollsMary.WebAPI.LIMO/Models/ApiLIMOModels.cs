@@ -73,17 +73,17 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string HiddenBossName { get; set; }
             public string wAuthIdentity { get; set; }
             public string AgentType { get; set; }
-            public string wMthendName { get; set; }
-            public string wMthendSubname { get; set; }
-            public string wMthendCode { get; set; }
-            public char? wArrears100Days { get; set; }
-            public DateTime? wMembershipDueDateTime { get; set; }
-            public DateTime? wMembershipLevelDueDateTime { get; set; }
-            public char? wBigPlayer1000 { get; set; }
-            public char? wBigPlayer3000 { get; set; }
-            public char? wBigPlayer5000 { get; set; }
-            public string wAccountTypeName { get; set; }
-            public string wAccountTypeSubName { get; set; }
+            public string MthendName { get; set; }
+            public string MthendSubname { get; set; }
+            public string MthendCode { get; set; }
+            public char? Arrears100Days { get; set; }
+            public DateTime? MembershipDueDateTime { get; set; }
+            public DateTime? MembershipLevelDueDateTime { get; set; }
+            public char? BigPlayer1000 { get; set; }
+            public char? BigPlayer3000 { get; set; }
+            public char? BigPlayer5000 { get; set; }
+            public string AccountTypeName { get; set; }
+            public string AccountTypeSubName { get; set; }
 
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
@@ -150,17 +150,17 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string HiddenBossName { get; set; }
             public string wAuthIdentity { get; set; }
             public string AgentType { get; set; }
-            public string wMthendName { get; set; }
-            public string wMthendSubname { get; set; }
-            public string wMthendCode { get; set; }
-            public string wArrears100Days { get; set; }
-            public DateTime? wMembershipDueDateTime { get; set; }
-            public DateTime? wMembershipLevelDueDateTime { get; set; }
-            public char? wBigPlayer1000 { get; set; }
-            public char? wBigPlayer3000 { get; set; }
-            public char? wBigPlayer5000 { get; set; }
-            public string wAccountTypeName { get; set; }
-            public string wAccountTypeSubName { get; set; }
+            public string MthendName { get; set; }
+            public string MthendSubname { get; set; }
+            public string MthendCode { get; set; }
+            public string Arrears100Days { get; set; }
+            public DateTime? MembershipDueDateTime { get; set; }
+            public DateTime? MembershipLevelDueDateTime { get; set; }
+            public char? BigPlayer1000 { get; set; }
+            public char? BigPlayer3000 { get; set; }
+            public char? BigPlayer5000 { get; set; }
+            public string AccountTypeName { get; set; }
+            public string AccountTypeSubName { get; set; }
 
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
