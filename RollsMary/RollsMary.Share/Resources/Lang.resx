@@ -32835,5 +32835,8 @@
   </data>
   <data name="txtFundProcessing" xml:space="preserve">
     <value>資金處理</value>
-  </data> 
+  </data>
+  <data name="global_btnPrintAll" xml:space="preserve">
+    <value>列印全部</value>
+  </data>
 </root>

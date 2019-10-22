@@ -3526,6 +3526,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 列印全部.
+        /// </summary>
+        public static string global_btnPrintAll {
+            get {
+                return ResourceManager.GetString("global_btnPrintAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 列印全部房間.
         /// </summary>
         public static string global_btnPrintAllRoom {
