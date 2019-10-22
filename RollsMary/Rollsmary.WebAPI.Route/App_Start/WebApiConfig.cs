@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNet.WebApi.Extensions.Compression.Server;
+using RollsMary.Share.WebAPI.DelegatingHandlers;
+using System.Linq;
 using System.Net.Http.Extensions.Compression.Core.Compressors;
 using System.Web.Http;
 using System.Web.Http.Dispatcher;
@@ -9,6 +11,10 @@ namespace Rollsmary.WebAPI.Route {
             config.EnableCors();
             // Web API configuration and services
             GlobalConfiguration.Configuration.MessageHandlers.Insert(0, new ServerCompressionHandler(new GZipCompressor(), new DeflateCompressor()));
+            var currentNamespace = typeof(WebApiConfig).Namespace.Split('.').Last();
+            config.MessageHandlers.Add(new LoggingMessageHandler(currentNamespace.ToUpper(),
+                                       string.Format(RollsMary.Share.WebAPI.Global.Constants.ConstantString.INDEX_NAME, currentNamespace.ToLower())));
+
             // Web API routes
             config.MapHttpAttributeRoutes();
 

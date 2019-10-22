@@ -29,11 +29,12 @@ namespace RollsMary.Share.WebAPI.DelegatingHandlers {
             var unknowObj = JsonConvert.DeserializeObject<dynamic>(requestJson);
 
             var bUsrId = 0;
-            int.TryParse(unknowObj.bUsrId, out bUsrId);
+            if (!int.TryParse(unknowObj?.bUsrId, out bUsrId) || bUsrId <= 0)
+                bUsrId = 0;
 
 
             ApiHelper.ElasticLogging(ConfigurationManager.AppSettings["ElasticSearchEndPoint"], _appName, _indexName,
-                                     actionName, requestTime, request.Method == HttpMethod.Get ? null : await request.Content.ReadAsStringAsync(),
+                                     actionName, requestTime, request.Method == HttpMethod.Get ? null : requestJson,
                                      request.Method == HttpMethod.Get ? null : await response.Content.ReadAsStringAsync(),
                                      response.IsSuccessStatusCode ? 200 : 400, bUsrId, HttpContext.Current);
 
