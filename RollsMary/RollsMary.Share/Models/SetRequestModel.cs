@@ -160,6 +160,8 @@ namespace RollsMary.Share.Models {
         public string wCurrCode { get; set; }
         public decimal wAmount { get; set; }
 
+        public string wLocation { get; set; }
+
     }
 
     public class SUN_APPIVR_Data {

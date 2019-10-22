@@ -36,7 +36,7 @@ namespace RollsMary.Data.Helpers {
                     //_syncURL += "/api/v3/remittance/GetRemittanceTranExchange";
 
 
-                    SUNERP_EX_ApiResponseObj _apiRtn = Utils.CallApi_JsonStr<SUNERP_EX_ApiResponseObj>(_syncURL, "/api/v3/remittance/GetRptRemittanceTran", JsonConvert.SerializeObject(_request));
+                    SUNERP_EX_ApiResponseObj _apiRtn = Utils.CallApi_JsonStr<SUNERP_EX_ApiResponseObj>(_syncURL, "/api/v3/remittance/GetRptRemittanceTran", JsonConvert.SerializeObject(_request), 60000);
 
 
                     if (_apiRtn.baseRp.errCode == 0) {
@@ -78,7 +78,7 @@ namespace RollsMary.Data.Helpers {
                     //_syncURL += "/api/v3/remittance/GetRemittanceTranExchange";
 
 
-                    SUNERP_EX_ApiResponseObj _apiRtn = Utils.CallApi_JsonStr<SUNERP_EX_ApiResponseObj>(_syncURL, "/api/v3/remittance/GetRptRemittanceTranCage", JsonConvert.SerializeObject(_request));
+                    SUNERP_EX_ApiResponseObj _apiRtn = Utils.CallApi_JsonStr<SUNERP_EX_ApiResponseObj>(_syncURL, "/api/v3/remittance/GetRptRemittanceTranCage", JsonConvert.SerializeObject(_request), 60000);
 
 
                     if (_apiRtn.baseRp.errCode == 0) {
@@ -121,7 +121,7 @@ namespace RollsMary.Data.Helpers {
                     //_syncURL += "/api/v3/remittance/GetRemittanceTranExchange";
 
 
-                    SUNERP_EX_ApiResponseObj _apiRtn = Utils.CallApi_JsonStr<SUNERP_EX_ApiResponseObj>(_syncURL, "/api/v3/remittance/GetRemittanceTranExchange", JsonConvert.SerializeObject(_request));
+                    SUNERP_EX_ApiResponseObj _apiRtn = Utils.CallApi_JsonStr<SUNERP_EX_ApiResponseObj>(_syncURL, "/api/v3/remittance/GetRemittanceTranExchange", JsonConvert.SerializeObject(_request), 10000);
 
 
                     if (_apiRtn.baseRp.errCode == 0) {                        
