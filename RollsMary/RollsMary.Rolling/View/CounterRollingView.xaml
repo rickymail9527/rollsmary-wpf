@@ -543,7 +543,7 @@
                                 <Button
                                     Command="{Binding PrintRollDtlLstCommand}"
                                     CommandParameter="{Binding ElementName=RollingDtlList, Mode=OneWay}"
-                                    Content="全部列印"
+                                    Content="{x:Static lang:Lang.global_btnPrintAll}"
                                     DockPanel.Dock="Right" />
                             </DockPanel>
 
