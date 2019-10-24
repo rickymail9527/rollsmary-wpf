@@ -181,6 +181,7 @@
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
+    <Compile Include="Global\OptionLst\HighLevelOptLst.cs" />
     <Compile Include="Global\OptionLst\MDYearLst.cs" />
     <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />

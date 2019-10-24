@@ -873,6 +873,7 @@
     <Compile Include="Infos\Report\SCMV3Report\ExRTelebWalletTranRemainAmountSCMv3.cs" />
     <Compile Include="Infos\Report\StoreReport\AtRptChipStore1Report_NoLineGrp.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
+    <Compile Include="Infos\Report\VIPReport\ExRptHighDepositAgent.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouchManagement.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTipsTranReport.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptExtraCommissionByIOU.cs" />

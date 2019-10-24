@@ -22300,6 +22300,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 大額.
+        /// </summary>
+        public static string txtBigAmt {
+            get {
+                return ResourceManager.GetString("txtBigAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 大床房型.
         /// </summary>
         public static string txtBigBedRoomTitle {
@@ -34494,6 +34503,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 巨額.
+        /// </summary>
+        public static string txtGiantAmt {
+            get {
+                return ResourceManager.GetString("txtGiantAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 禮品.
         /// </summary>
         public static string txtGift {
@@ -35210,6 +35228,15 @@ namespace RollsMary.Share.Resources {
         public static string txtHidden {
             get {
                 return ResourceManager.GetString("txtHidden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 高額.
+        /// </summary>
+        public static string txtHighAmt {
+            get {
+                return ResourceManager.GetString("txtHighAmt", resourceCulture);
             }
         }
         
@@ -76763,6 +76790,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRGAMINGCOMMISRPT_Report {
             get {
                 return ResourceManager.GetString("typeRGAMINGCOMMISRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 大額名單報表.
+        /// </summary>
+        public static string typeRHIGHDEPOSITAGENTLSTRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRHIGHDEPOSITAGENTLSTRPT_Report", resourceCulture);
             }
         }
         
