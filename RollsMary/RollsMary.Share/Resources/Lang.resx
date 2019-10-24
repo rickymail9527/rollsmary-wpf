@@ -2076,6 +2076,15 @@
   <data name="global_txtAgentTypeHighDeposit" xml:space="preserve">
     <value>大額</value>
   </data>
+  <data name="txtAgentTypeHighDepositLvl_Big" xml:space="preserve">
+    <value>大額</value>
+  </data>
+  <data name="txtAgentTypeHighDepositLvl_High" xml:space="preserve">
+    <value>高額</value>
+  </data>
+  <data name="txtAgentTypeHighDepositLvl_Giant" xml:space="preserve">
+    <value>巨額</value>
+  </data>
   <data name="global_txtAgentTypeNew" xml:space="preserve">
     <value>新開戶</value>
   </data>

@@ -783,7 +783,7 @@ namespace RollsMary.Agent.ViewModel {
             //AgentSummaryData.wAgentCodeIn
 
             try {
-                var _rp = __repository.DailyAgentAccountTypeUpDownV4(new DailyAgentAccountTypeUpDownV4Rt { pAgentCodeIn = AgentSummaryData.wAgentCodeIn, pDate = null, pIsUpdate = 'Y', pIsKeepLog = 'Y' });
+                var _rp = __repository.DailyAgentAccountTypeUpDownV4(new DailyAgentAccountTypeUpDownV4Rt { pAgentCodeIn = AgentSummaryData.wAgentCodeIn, pDate = null, pIsUpdate = 'Y', pIsKeepLog = 'Y', pIsManual = 'Y' });
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 } else {

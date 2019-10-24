@@ -863,6 +863,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             set { Set(() => ShowHighDeposit, ref __showHighDeposit, value); }
         }
 
+        private string __highDepositLabelText = "";
+
+        public string HighDepositLabelText {
+            get { return __highDepositLabelText; }
+            set { Set(() => HighDepositLabelText, ref __highDepositLabelText, value); }
+        }
+
         private bool __showLevelType = true;
 
         public bool ShowLevelType {
@@ -947,7 +954,19 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     ShowShare = (value.wCapitalAmt > 0);
                     ShowShareInt = (value.wMthInterestAmt > 0);
                     ShowNew = (System.DateTime.UtcNow.AddHours(8).Subtract(value.wCreateDate).Days < 15);
-                    ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
+                    //ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
+                    ShowHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvl);//2019-10-24,OP#34362,查數易添加大額，高額，巨額 label
+                    switch (value.wHighDepositLvl) {
+                        case "BIG":
+                            HighDepositLabelText = Lang.txtAgentTypeHighDepositLvl_Big;
+                            break;
+                        case "HIGH":
+                            HighDepositLabelText = Lang.txtAgentTypeHighDepositLvl_High;
+                            break;
+                        case "GIANT":
+                            HighDepositLabelText = Lang.txtAgentTypeHighDepositLvl_Giant;
+                            break;
+                    }
                     ShowMarketLevelType = (value.wMarketLevelType != "EMPTY");
                     ShowLevelType = (!string.IsNullOrEmpty(value.wLevelType));
                     ShowAgentType = (!string.IsNullOrEmpty(value.wAgentType));

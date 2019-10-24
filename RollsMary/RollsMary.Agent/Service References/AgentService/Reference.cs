@@ -22062,6 +22062,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> pIsKeepLogField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pIsManualField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> pIsUpdateField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -22091,6 +22094,16 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pIsKeepLogField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pIsManual {
+            get {
+                return this.pIsManualField;
+            }
+            set {
+                this.pIsManualField = value;
             }
         }
         
@@ -56719,37 +56732,13 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> wIsManualField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wKingCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wLevelDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wMemberDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wNewStarCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wPopStarCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wPrePopStarCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wPreStarCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRollingAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wStarCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wUpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wUpdDtField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -56827,19 +56816,6 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wKingCount {
-            get {
-                return this.wKingCountField;
-            }
-            set {
-                if ((this.wKingCountField.Equals(value) != true)) {
-                    this.wKingCountField = value;
-                    this.RaisePropertyChanged("wKingCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> wLevelDate {
             get {
                 return this.wLevelDateField;
@@ -56866,58 +56842,6 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wNewStarCount {
-            get {
-                return this.wNewStarCountField;
-            }
-            set {
-                if ((this.wNewStarCountField.Equals(value) != true)) {
-                    this.wNewStarCountField = value;
-                    this.RaisePropertyChanged("wNewStarCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wPopStarCount {
-            get {
-                return this.wPopStarCountField;
-            }
-            set {
-                if ((this.wPopStarCountField.Equals(value) != true)) {
-                    this.wPopStarCountField = value;
-                    this.RaisePropertyChanged("wPopStarCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wPrePopStarCount {
-            get {
-                return this.wPrePopStarCountField;
-            }
-            set {
-                if ((this.wPrePopStarCountField.Equals(value) != true)) {
-                    this.wPrePopStarCountField = value;
-                    this.RaisePropertyChanged("wPrePopStarCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wPreStarCount {
-            get {
-                return this.wPreStarCountField;
-            }
-            set {
-                if ((this.wPreStarCountField.Equals(value) != true)) {
-                    this.wPreStarCountField = value;
-                    this.RaisePropertyChanged("wPreStarCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wRollingAmt {
             get {
                 return this.wRollingAmtField;
@@ -56926,45 +56850,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wRollingAmtField.Equals(value) != true)) {
                     this.wRollingAmtField = value;
                     this.RaisePropertyChanged("wRollingAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wStarCount {
-            get {
-                return this.wStarCountField;
-            }
-            set {
-                if ((this.wStarCountField.Equals(value) != true)) {
-                    this.wStarCountField = value;
-                    this.RaisePropertyChanged("wStarCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wUpdBy {
-            get {
-                return this.wUpdByField;
-            }
-            set {
-                if ((this.wUpdByField.Equals(value) != true)) {
-                    this.wUpdByField = value;
-                    this.RaisePropertyChanged("wUpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wUpdDt {
-            get {
-                return this.wUpdDtField;
-            }
-            set {
-                if ((this.wUpdDtField.Equals(value) != true)) {
-                    this.wUpdDtField = value;
-                    this.RaisePropertyChanged("wUpdDt");
                 }
             }
         }
@@ -57357,6 +57242,12 @@ namespace RollsMary.Agent.AgentService {
         private string wHasIVRPwdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHighDepositLvlField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHighDepositLvlUpLvField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wHoldChipAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -57451,9 +57342,6 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wPassptExpiryField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wPokerAgentCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wProvinceField;
@@ -57559,9 +57447,6 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wUpdDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wUplvPokerAgentCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wWebPasswordField;
@@ -58032,6 +57917,32 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHighDepositLvl {
+            get {
+                return this.wHighDepositLvlField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHighDepositLvlField, value) != true)) {
+                    this.wHighDepositLvlField = value;
+                    this.RaisePropertyChanged("wHighDepositLvl");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHighDepositLvlUpLv {
+            get {
+                return this.wHighDepositLvlUpLvField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHighDepositLvlUpLvField, value) != true)) {
+                    this.wHighDepositLvlUpLvField = value;
+                    this.RaisePropertyChanged("wHighDepositLvlUpLv");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wHoldChipAmt {
             get {
                 return this.wHoldChipAmtField;
@@ -58443,19 +58354,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wPassptExpiryField.Equals(value) != true)) {
                     this.wPassptExpiryField = value;
                     this.RaisePropertyChanged("wPassptExpiry");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wPokerAgentCode {
-            get {
-                return this.wPokerAgentCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wPokerAgentCodeField, value) != true)) {
-                    this.wPokerAgentCodeField = value;
-                    this.RaisePropertyChanged("wPokerAgentCode");
                 }
             }
         }
@@ -58911,19 +58809,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wUplvPokerAgentCode {
-            get {
-                return this.wUplvPokerAgentCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wUplvPokerAgentCodeField, value) != true)) {
-                    this.wUplvPokerAgentCodeField = value;
-                    this.RaisePropertyChanged("wUplvPokerAgentCode");
                 }
             }
         }

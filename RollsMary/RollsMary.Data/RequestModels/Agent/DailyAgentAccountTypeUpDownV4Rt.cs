@@ -14,5 +14,7 @@ namespace RollsMary.Data.RequestModels.Agent {
         public char? pIsUpdate { get; set; }
         [DataMember]
         public char? pIsKeepLog { get; set; }
+        [DataMember]
+        public char? pIsManual { get; set; }
     }
 }

@@ -20329,6 +20329,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 大額.
+        /// </summary>
+        public static string txtAgentTypeHighDepositLvl_Big {
+            get {
+                return ResourceManager.GetString("txtAgentTypeHighDepositLvl_Big", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 巨額.
+        /// </summary>
+        public static string txtAgentTypeHighDepositLvl_Giant {
+            get {
+                return ResourceManager.GetString("txtAgentTypeHighDepositLvl_Giant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 高額.
+        /// </summary>
+        public static string txtAgentTypeHighDepositLvl_High {
+            get {
+                return ResourceManager.GetString("txtAgentTypeHighDepositLvl_High", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新開戶.
         /// </summary>
         public static string txtAgentTypeNew {
