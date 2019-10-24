@@ -1051,7 +1051,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                     wAgentCodeIn = Subitem.wAgentCodeIn,
                                                     wCName = Subitem.wCName,
                                                     wAmount = Subitem.wAmount,
-                                                    wCurrCode = Subitem.wCurrCode
+                                                    wCurrCode = Subitem.wCurrCode,
+                                                    wLocation = Subitem.wLocation
                                                 });
 
                                             }

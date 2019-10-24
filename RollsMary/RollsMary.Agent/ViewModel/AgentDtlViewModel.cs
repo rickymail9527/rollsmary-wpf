@@ -2593,7 +2593,7 @@ namespace RollsMary.Agent.ViewModel {
         private void OnAddNewAgentRemarkHisCommand() {
             try {
                 if (AgentDtlResult != null && ((!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) || AgentDtlResult.wAgentCodeIn != ".")) {
-                    Check_ActionCodeProcess("INSERT", new EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentDtlResult.wAgentCodeIn });
+                    Check_ActionCodeProcess("INSERT", new Base.Model.EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentDtlResult.wAgentCodeIn });
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
@@ -2603,7 +2603,7 @@ namespace RollsMary.Agent.ViewModel {
         private void OnEditAgentRemarkHisCommand(GetAgentRemarkHisForAgentSummayResult record) {
             try {
                 if (AgentDtlResult != null && ((!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) || AgentDtlResult.wAgentCodeIn != ".")) {
-                    Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() { RowId = record.RowID, pActionType = 'U', bActionType = ActionType.EDIT, AgentCodeIn = AgentDtlResult.wAgentCodeIn });
+                    Check_ActionCodeProcess("EDIT", new Base.Model.EditAgentRemarkHisMessage() { RowId = record.RowID, pActionType = 'U', bActionType = ActionType.EDIT, AgentCodeIn = AgentDtlResult.wAgentCodeIn });
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
@@ -5547,7 +5547,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pParam is EditAgentRemarkHisMessage) {
+            if (pParam is Base.Model.EditAgentRemarkHisMessage) {
                 CreatePopup(typeof(AgentRemarkHisDtlView), "AgentRemarkRtn", pParam, true, pParam.bActionType);
             } else if (pParam is EditAgentManagerMessage) {
                 CreatePopup(typeof(AgentManagerView), "", pParam, true, pParam.bActionType);

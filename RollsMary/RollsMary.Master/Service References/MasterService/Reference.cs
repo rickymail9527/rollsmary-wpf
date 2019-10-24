@@ -2803,6 +2803,9 @@ namespace RollsMary.Master.MasterService {
         private string wDeptField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeskTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDomainField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3087,6 +3090,19 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wDeptField, value) != true)) {
                     this.wDeptField = value;
                     this.RaisePropertyChanged("wDept");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeskTel {
+            get {
+                return this.wDeskTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeskTelField, value) != true)) {
+                    this.wDeskTelField = value;
+                    this.RaisePropertyChanged("wDeskTel");
                 }
             }
         }

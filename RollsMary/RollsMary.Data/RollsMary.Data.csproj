@@ -623,7 +623,7 @@
     <Compile Include="Extend\Poker\GetPokerProvisionalAgentResult.cs" />
     <Compile Include="Extend\Poker\GetPokerTranAgentLstWithProvisionalbyFilterResult.cs" />
     <Compile Include="Extend\Poker\GetPokerNewsResult.cs" />
-    <Compile Include="Extend\Poker\GetPokerTranAgentLstForPlaceV2Result.cs" />
+    <Compile Include="Extend\Poker\GetPokerTranAgentLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerReserveLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerTranAgentCapitalLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerSettleItemSetResult.cs" />

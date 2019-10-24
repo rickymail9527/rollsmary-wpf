@@ -16,9 +16,9 @@ using System.Windows.Media;
 
 namespace CRM.Booking.Model {
     public sealed class RoomRequestModel<T> : MvvmObserver where T : class, new() {
-        private readonly GetEventCalendarSummaryResult[] __eventLst;
+        private readonly GetDeptRoomEventLstResult[] __eventLst;
 
-        public RoomRequestModel(string applyDept, string reqDept, string followedDept, long eventRid, List<GetEventCalendarSummaryResult> eventLst) {
+        public RoomRequestModel(string applyDept, string reqDept, string followedDept, long eventRid, List<GetDeptRoomEventLstResult> eventLst) {
             this.ApplyDeptCd = applyDept;
             this.RequestDeptCd = reqDept;
             this.FollowedDeptCd = followedDept;
@@ -768,7 +768,7 @@ namespace CRM.Booking.Model {
 
         private void SetEvent() {
             if (this.IsEdit) {
-                var _event = default(GetEventCalendarSummaryResult);
+                var _event = default(GetDeptRoomEventLstResult);
                 if ((RequestNo == null || !RequestNo.StartsWith("T"))) {
                     _event = this.__eventLst.FirstOrDefault(@event =>
                            (@event.wStartDate <= this.CheckInDate && this.CheckInDate <= @event.wEndDate)
