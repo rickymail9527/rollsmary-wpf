@@ -1642,6 +1642,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentLevel = result.wAgentLevel;
                 roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
                 roomReq.ImportantLevel = result.wImportantLevel;
+                roomReq.ImportantColor = result.wImportantColor;
                 roomReq.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
                 roomReq.TotalBookedRoomQty = result.wTotalBookedRoomQty;
                 roomReq.IsExtRoom = result.wIsExtRoom == 'Y';
@@ -1705,6 +1706,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentLevel = result.wAgentLevel;
                 roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
                 roomReq.ImportantLevel = result.wImportantLevel;
+                roomReq.ImportantColor = result.wImportantColor;
                 roomReq.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
                 roomReq.TotalBookedRoomQty = result.wTotalBookedRoomQty;
                 roomReq.IsExtRoom = result.wIsExtRoom == 'Y';
