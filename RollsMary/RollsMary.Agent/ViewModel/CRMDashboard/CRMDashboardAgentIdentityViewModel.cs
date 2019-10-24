@@ -1958,7 +1958,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     if (_wLevelDate != null) {
                         _wLevelDateStr = ((DateTime)_wLevelDate).ToString(ConstantString.STR_DATE);
                         //2019-09-30，OP#32175 加了新級別，都需要顯示級別日期
-                        string[] showLevelDatewAccountType = { "A02", "A03", "A04", "G02", "G03", "G04", "S02" };
+                        string[] showLevelDatewAccountType = { "A02", "A03", "A04", "G02", "G03", "G04", "G05", "G06", "S02" };
                         if (showLevelDatewAccountType.Contains(AgentSummaryData.wAccountType)) {
                             if (_wLevelDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
                                 ToShowLevelDate = Lang.txtLevelDate + ":" + Lang.DatePermanent;
