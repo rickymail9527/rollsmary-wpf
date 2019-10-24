@@ -55,7 +55,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "EAB", "30,34,43"));
 
             //Poker櫃數表
-            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "POKER", "POKER", "10,90"));
+            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "POKER", "POKER", "10,21,90"));
 
             if (Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
                 //2019-01-13 SCM V3 電投碼

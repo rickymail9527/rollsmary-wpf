@@ -230,6 +230,7 @@
     <Compile Include="Model\Messages\BtnCommandMessage.cs" />
     <Compile Include="Model\Messages\ChartDisplayModelMessage.cs" />
     <Compile Include="Model\Messages\ChartPieDisplayModelMessage.cs" />
+    <Compile Include="Model\Messages\EditAgentRemarkHisMessage.cs" />
     <Compile Include="Model\Messages\MDMthSchedulerSelectionChangedMessage.cs" />
     <Compile Include="Model\Messages\MthSchedulerStartTimeChangedMessage.cs" />
     <Compile Include="Model\Messages\PopupScheduleInfoMessage.cs" />

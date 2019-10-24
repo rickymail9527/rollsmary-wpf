@@ -2635,12 +2635,42 @@ namespace RollsMary.Data.Infos.Rolling {
                     pRollingXML = XElement.Parse(_pXMLStr);
 
                     XElement pRollingDtlXML = null;
-                    string _pXMLDtlStr = Transform.ToXML<RollingCentreCheckOut_TransferModel>(pRt.pTransferXML).InnerXml;
+                    string _pXMLDtlStr = Transform.ToXML<RollingCentreExchange_TransferModel>(pRt.pTransferXML).InnerXml;
                     pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
 
                     XElement pTransferResultXml = null;
 
                     _rtnList = _dc.SetRollingCentreExchange(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, ref pTransferXml, ref pTransferResultXml, pRt.bNonceToken, pRt.pTryRun, 'Y', ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreExchange", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetRollingCentreExchangeV2Result> SetRollingCentreExchangeV2(SetRollingCentreExchangeV2Rt pRt, ref XElement pTransferXml, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreExchangeV2Result> _rtnList = new List<SetRollingCentreExchangeV2Result>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreExchangeModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    XElement pRollingTransferXML = null;
+                    string _pXMLTransferStr = Transform.ToXML<RollingCentreExchange_TransferModel>(pRt.pTransferXML).InnerXml;
+                    pRollingTransferXML = XElement.Parse(_pXMLTransferStr);
+
+                    XElement pTransferResultXml = null;
+
+                    _rtnList = _dc.SetRollingCentreExchangeV2(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingTransferXML, ref pTransferXml, ref pTransferResultXml, pRt.bNonceToken, pRt.pTryRun, 'Y', ref pGUID, ref pErrCode, ref pMsg).ToList();
                 }
 
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {

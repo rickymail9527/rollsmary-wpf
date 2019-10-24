@@ -339,7 +339,7 @@ namespace CRM.Booking.Service {
 
         GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt);
 
-        GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt);
+        GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt);
 
         GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt);
 

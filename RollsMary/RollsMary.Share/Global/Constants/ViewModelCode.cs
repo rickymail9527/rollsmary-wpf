@@ -21,6 +21,7 @@
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
         public const string TRANSFERALLTRAN = "TRANSFERALLTRAN";
         public const string SEARCHPANELCONFIG = "SEARCHPANELCONFIG";
+        public const string SUNERP_SEARCHPANELCONFIG = "SUNERP_SEARCHPANELCONFIG";
         public const string COLOR_INDICATOR = "COLOR_INDICATOR";
         public const string AGENTRELATION = "AGENTRELATION";
         public const string CLIENTREQUESTDTL = "CLIENTREQUESTDTL";
@@ -80,7 +81,8 @@
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";
         public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
         public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
-
+        public const string SUNERP_CEFCREDITCONTRLV4 = "SUNERP_CEFCREDITCONTRLV4";
+        public const string SUNERP_CEFCREDITTEAM = "SUNERP_CEFCREDITTEAM";
         public const string AGENTCONTACTLST = "AGENTCONTACTLST";
         public const string AGENTCONTACTDTL = "AGENTCONTACTDTL";
         public const string AGENTLST = "AGENTLST";
@@ -415,6 +417,7 @@
         public const string POPROLLINGRTN = "POPROLLINGRTN";
         public const string POPROLLINGTIPS = "POPROLLINGTIPS";
         public const string POPROLLINGPOKER = "POPROLLINGPOKER";
+        public const string POPROLLINGFUNDPROCESSING = "POPROLLINGFUNDPROCESSING";
 
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
@@ -1274,7 +1277,7 @@
         public const string POKEREVENT = "POKEREVENT";
         public const string POKEREVENTDTL = "POKEREVENTDTL";
         public const string POPUPPOKERTRAN = "POPUPPOKERTRAN";
-
+        public const string POPUPPOKERADDCUST = "POPUPPOKERADDCUST";
 
 
         // KPI

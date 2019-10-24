@@ -1685,11 +1685,11 @@ namespace CRM.Wcf.Services {
         }
 
 
-        public GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt) {
-            var _rp = new GetEventCalendarSummaryRp();
+        public GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt) {
+            var _rp = new GetDeptRoomEventLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetEventCalendarSummary(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetDeptRoomEventLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;

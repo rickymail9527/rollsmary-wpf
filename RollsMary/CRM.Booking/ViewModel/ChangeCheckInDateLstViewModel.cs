@@ -172,7 +172,7 @@ namespace CRM.Booking.ViewModel {
                 var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
-                    ExportToExcel.ExportFromListView<GetBookingRoomLstResult>(pListView as ListView, list);
+                    ExportToExcel.ExportFromListView<GetHotelChangeCheckInListResult>(pListView as ListView, list);
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
             } finally {
