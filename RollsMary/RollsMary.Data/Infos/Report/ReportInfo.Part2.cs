@@ -483,6 +483,20 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+
+        //spqGetGetRptHighDepositAgentLstResult
+        public List<GetRptHighDepositAgentLstResult> GetRptHighDepositAgentLst(string pAgentCodeIn) {
+            try {
+                List<GetRptHighDepositAgentLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptHighDepositAgentLst(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //spqGetMthEndInfoResult
         public List<SetMthEndInfoResult> GetMthEndInfo(int? pCompNo, string pYearMonth, string pAgentCodeIn, string pLineGrp, string pTranType, string pIsSummary, string pCreateRec,
             string pTryRunMode, string pLocationGrp, decimal? pGlobalPointFxRate, decimal? pFxRate_ForeignToHKD, Int64 pUpdBy, string pCurrFxRateLst) {

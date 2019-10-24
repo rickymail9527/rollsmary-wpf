@@ -1114,6 +1114,11 @@ namespace RollsMary.Data.Infos {
                     // _rtnArr = ExportRptAccTypeUpDn(pIsReturnStream);
                     break;
 
+                //2019-10-24 OP#34547 查詢-->大額名單報表 ->列印
+                case "RHIGHDEPOSITAGENTLSTRPT":
+                    _rpt = new ExRptHighDepositAgent(__valCollect);
+                    break;
+
                 // 有消費沒轉碼戶口列表
                 case "rAgentExpWithoutRollingList":
                     _rpt = new ExRptAgentExpWithoutRollingList(__valCollect);

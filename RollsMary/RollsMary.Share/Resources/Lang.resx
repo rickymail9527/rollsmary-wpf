@@ -32891,4 +32891,16 @@
   <data name="txtExpCreditTotalAmt" xml:space="preserve">
     <value>消費總額度:</value>
   </data>
+  <data name="txtBigAmt" xml:space="preserve">
+    <value>大額</value>
+  </data>
+  <data name="txtGiantAmt" xml:space="preserve">
+    <value>巨額</value>
+  </data>
+  <data name="txtHighAmt" xml:space="preserve">
+    <value>高額</value>
+  </data>
+  <data name="typeRHIGHDEPOSITAGENTLSTRPT_Report" xml:space="preserve">
+    <value>大額名單報表</value>
+  </data>
 </root>
