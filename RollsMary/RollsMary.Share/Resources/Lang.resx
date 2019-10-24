@@ -31634,6 +31634,9 @@
   <data name="txtDeptReqRoomAgentImportantLevel" xml:space="preserve">
     <value>戶口重視程度</value>
   </data>
+  <data name="global_ImportantLevel" xml:space="preserve">
+    <value>重視程度</value>
+  </data>
   <data name="global_SCSMS" xml:space="preserve">
     <value>SMS(SC)</value>
   </data>

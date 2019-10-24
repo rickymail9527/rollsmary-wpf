@@ -3061,7 +3061,6 @@ namespace CRM.Data.Infos.Booking {
                 pRt.pRegionCd,
                 pRt.pHotelType,
                 pRt.pDate,
-                pRt.pStatus,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 
