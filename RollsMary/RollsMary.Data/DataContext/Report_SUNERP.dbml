@@ -60,4 +60,63 @@
       <Column Name="EndDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMembership" Method="GetRptMembership">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pMembershipCard" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Company" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Oversea" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Sleep_A" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Sleep_G" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Notype" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Expense" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pNearlyUpDown" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pHighDeposit" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pCreateDateFm" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pCreateDateTo" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="GetRptMembershipResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="MemberDate" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="IsShare" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="AccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LevelDate" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpLvlAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="IsAccounTypeHigherThanUpLvl" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsDontContact" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DoNotDistrubList" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="DoNotDistrubReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="LangCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="NationalityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ProviceCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="PassptExpiry" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="IsActivated" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="HasAgentCard" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="AuthCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SubAgentCardCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CrtCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="MainCageCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ExpAutoTransfer" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="HasCardExpWithin180Days" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="HasCCRMExpWithin180Days" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="ExpCredit" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="HasMthInterest" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="HighDepositAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="IsHighDeposit_5000" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsHighDeposit_3000" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsHighDeposit_1000" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsNearlyUp" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsNearlyDown" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ReceiveSMSDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="RelateAgentStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="OtherAgentStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AgentTypeStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
