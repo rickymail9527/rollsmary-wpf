@@ -5236,7 +5236,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.DailyAgentAccountTypeUpDownV4(pRt.pAgentCodeIn, pRt.pDate, pRt.pIsUpdate, pRt.pIsKeepLog, pRt.pIsManual).ToList();
+                    _rtnList = _dc.DailyAgentAccountTypeUpDownV4(pRt.pAgentCodeIn, pRt.pDate, pRt.pIsUpdate, pRt.pIsKeepLog, pRt.pIsManual, "{\"ReturnAgentLimitParamIn\":\"N\"}").ToList();
                 }
                 pErrCode = 0;
                 pMsg = "OK";

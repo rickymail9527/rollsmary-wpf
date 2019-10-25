@@ -31520,6 +31520,21 @@
   <data name="msgEditAgentTypeNoChange" xml:space="preserve">
     <value>會員級別沒有變化</value>
   </data>
+  <data name="msgEditAgentTypeErr1" xml:space="preserve">
+    <value>身份限制，只能是尊皇</value>
+  </data>
+  <data name="msgEditAgentTypeErr2" xml:space="preserve">
+    <value>身份限制，只能是尊盈</value>
+  </data>
+  <data name="msgEditAgentTypeErr3" xml:space="preserve">
+    <value>上線身份限制，下線只能是尊盈</value>
+  </data>
+  <data name="msgEditAgentTypeErr4" xml:space="preserve">
+    <value>身份限制，只能是尊悅</value>
+  </data>
+  <data name="msgEditAgentTypeErr5" xml:space="preserve">
+    <value>上線身份限制，下線只能是尊悅</value>
+  </data>
   <data name="txtUpgradeRemark" xml:space="preserve">
     <value>升級註釋</value>
   </data>

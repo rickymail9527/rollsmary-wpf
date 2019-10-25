@@ -13327,6 +13327,51 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 身份限制，只能是尊皇.
+        /// </summary>
+        public static string msgEditAgentTypeErr1 {
+            get {
+                return ResourceManager.GetString("msgEditAgentTypeErr1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 身份限制，只能是尊盈.
+        /// </summary>
+        public static string msgEditAgentTypeErr2 {
+            get {
+                return ResourceManager.GetString("msgEditAgentTypeErr2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上線身份限制，下線只能是尊盈.
+        /// </summary>
+        public static string msgEditAgentTypeErr3 {
+            get {
+                return ResourceManager.GetString("msgEditAgentTypeErr3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 身份限制，只能是尊悅.
+        /// </summary>
+        public static string msgEditAgentTypeErr4 {
+            get {
+                return ResourceManager.GetString("msgEditAgentTypeErr4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上線身份限制，下線只能是尊悅.
+        /// </summary>
+        public static string msgEditAgentTypeErr5 {
+            get {
+                return ResourceManager.GetString("msgEditAgentTypeErr5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 上線會籍由身份來判斷，禁止更改.
         /// </summary>
         public static string msgEditAgentTypeLevel3Err {

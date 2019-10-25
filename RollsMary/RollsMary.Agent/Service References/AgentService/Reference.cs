@@ -55849,16 +55849,31 @@ namespace RollsMary.Agent.AgentService {
         private string wAccountTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAgentCodeField;
+        private string wAccountTypeLvlField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCNameField;
+        private string wAgentCodeInLvlField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wENameField;
+        private int wAgentLevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wAgentLevelLvlField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentTypeLvlField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsShareAgentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsShareAgentLvlField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -55884,14 +55899,14 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAgentCode {
+        public string wAccountTypeLvl {
             get {
-                return this.wAgentCodeField;
+                return this.wAccountTypeLvlField;
             }
             set {
-                if ((object.ReferenceEquals(this.wAgentCodeField, value) != true)) {
-                    this.wAgentCodeField = value;
-                    this.RaisePropertyChanged("wAgentCode");
+                if ((object.ReferenceEquals(this.wAccountTypeLvlField, value) != true)) {
+                    this.wAccountTypeLvlField = value;
+                    this.RaisePropertyChanged("wAccountTypeLvl");
                 }
             }
         }
@@ -55910,27 +55925,92 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCName {
+        public string wAgentCodeInLvl {
             get {
-                return this.wCNameField;
+                return this.wAgentCodeInLvlField;
             }
             set {
-                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
-                    this.wCNameField = value;
-                    this.RaisePropertyChanged("wCName");
+                if ((object.ReferenceEquals(this.wAgentCodeInLvlField, value) != true)) {
+                    this.wAgentCodeInLvlField = value;
+                    this.RaisePropertyChanged("wAgentCodeInLvl");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wEName {
+        public int wAgentLevel {
             get {
-                return this.wENameField;
+                return this.wAgentLevelField;
             }
             set {
-                if ((object.ReferenceEquals(this.wENameField, value) != true)) {
-                    this.wENameField = value;
-                    this.RaisePropertyChanged("wEName");
+                if ((this.wAgentLevelField.Equals(value) != true)) {
+                    this.wAgentLevelField = value;
+                    this.RaisePropertyChanged("wAgentLevel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wAgentLevelLvl {
+            get {
+                return this.wAgentLevelLvlField;
+            }
+            set {
+                if ((this.wAgentLevelLvlField.Equals(value) != true)) {
+                    this.wAgentLevelLvlField = value;
+                    this.RaisePropertyChanged("wAgentLevelLvl");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentType {
+            get {
+                return this.wAgentTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentTypeField, value) != true)) {
+                    this.wAgentTypeField = value;
+                    this.RaisePropertyChanged("wAgentType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentTypeLvl {
+            get {
+                return this.wAgentTypeLvlField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentTypeLvlField, value) != true)) {
+                    this.wAgentTypeLvlField = value;
+                    this.RaisePropertyChanged("wAgentTypeLvl");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsShareAgent {
+            get {
+                return this.wIsShareAgentField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsShareAgentField, value) != true)) {
+                    this.wIsShareAgentField = value;
+                    this.RaisePropertyChanged("wIsShareAgent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsShareAgentLvl {
+            get {
+                return this.wIsShareAgentLvlField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsShareAgentLvlField, value) != true)) {
+                    this.wIsShareAgentLvlField = value;
+                    this.RaisePropertyChanged("wIsShareAgentLvl");
                 }
             }
         }

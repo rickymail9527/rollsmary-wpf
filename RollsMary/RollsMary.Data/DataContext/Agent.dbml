@@ -6499,16 +6499,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentUpLvlAccountTypeByAgentCodeIn" Method="GetAgentUpLvlAccountTypeByAgentCodeIn">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetAgentUpLvlAccountTypeByAgentCodeInResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentAccountTypeLabel" Method="GetAgentAccountTypeLabel">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -7102,12 +7092,28 @@
       <Column Name="wHighDepositLvlUpLv" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentUpLvlAccountTypeByAgentCodeIn" Method="GetAgentUpLvlAccountTypeByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetAgentUpLvlAccountTypeByAgentCodeInResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wIsShareAgent" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeInLvl" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAccountTypeLvl" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentLevelLvl" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentTypeLvl" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wIsShareAgentLvl" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
   <Function Name="spa.DailyAgentAccountTypeUpDownV4" Method="DailyAgentAccountTypeUpDownV4">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
     <Parameter Name="pIsUpdate" Type="System.Char" DbType="Char(1)" />
     <Parameter Name="pIsKeepLog" Type="System.Char" DbType="Char(1)" />
     <Parameter Name="pIsManual" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
     <ElementType Name="DailyAgentAccountTypeUpDownV4Result">
       <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />

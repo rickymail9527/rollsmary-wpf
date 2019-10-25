@@ -16,6 +16,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace RollsMary.Base.ViewModel.UserControls {
 
@@ -286,6 +287,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wMarketLevelType =
                 wCardCode =
                 null;
+                wAccountTypeForeground = null;
 
                 AgentRemarkCnt = 0;
                 AgentRemarkList = new GetAgentRemarkHisForAgentSummayResult[] { };
@@ -315,6 +317,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wAgentCName = AgentData.wCName;
                 wAgentNickName = AgentData.wNickName;
                 wAccountTypeColorCode = (string)(new OptionConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_Color, null));
+                wAccountTypeForeground = (Brush)(new OptionConverter().Convert(AgentData.wAccountType, typeof(Brush), AgentAccountTypeLst.Options_Color, null));
                 wAccountType = (string)(new OptionConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
                 wLevelType = AgentData.wLevelType;
                 wAgentType = AgentData.wAgentType;
@@ -528,6 +531,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private string _wAgentCName;
         private string _wAgentNickName;
         private string _wAccountTypeColorCode;
+        private Brush _wAccountTypeForeground;
         private string _wAccountType;
         private string _wLevelType;
         private string _wAgentType;
@@ -601,15 +605,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        public string wAccountTypeColorCode
-        {
+        public string wAccountTypeColorCode {
             get { return _wAccountTypeColorCode; }
-            set
-            {
+            set {
                 Set(() => wAccountTypeColorCode, ref _wAccountTypeColorCode, value);
             }
         }
 
+        public Brush wAccountTypeForeground {
+            get { return _wAccountTypeForeground; }
+            set {
+                Set(() => wAccountTypeForeground, ref _wAccountTypeForeground, value);
+            }
+        }
         public string wLevelType {
             get { return _wLevelType; }
             set {
@@ -841,6 +849,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             _ucAgent.AgentRemarkCnt = this.AgentRemarkCnt;
             _ucAgent.isVisbrdAccountType = this.isVisbrdAccountType;
             _ucAgent.wAccountTypeColorCode = this.wAccountTypeColorCode;
+            _ucAgent.wAccountTypeForeground = this.wAccountTypeForeground;
             _ucAgent.wAccountType = this.wAccountType;
             _ucAgent.isVisbrdShareInt = isVisbrdShareInt;
             _ucAgent.isVisbrdShare = isVisbrdShare;
