@@ -48357,6 +48357,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 退碼額(萬).
+        /// </summary>
+        public static string txtPokerFundOutAmt10k {
+            get {
+                return ResourceManager.GetString("txtPokerFundOutAmt10k", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 遊戲完結.
         /// </summary>
         public static string txtPokerGame_Ended {
@@ -48785,6 +48794,42 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerPrivacy_TEAM {
             get {
                 return ResourceManager.GetString("txtPokerPrivacy_TEAM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker柴額.
+        /// </summary>
+        public static string txtPokerProsCreditAmt {
+            get {
+                return ResourceManager.GetString("txtPokerProsCreditAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 無限額.
+        /// </summary>
+        public static string txtPokerProsUnlimit_V1 {
+            get {
+                return ResourceManager.GetString("txtPokerProsUnlimit_V1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 免柴額.
+        /// </summary>
+        public static string txtPokerProsUnlimit_V2 {
+            get {
+                return ResourceManager.GetString("txtPokerProsUnlimit_V2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 無限額(柴).
+        /// </summary>
+        public static string txtPokerProsUnlimit_V3 {
+            get {
+                return ResourceManager.GetString("txtPokerProsUnlimit_V3", resourceCulture);
             }
         }
         

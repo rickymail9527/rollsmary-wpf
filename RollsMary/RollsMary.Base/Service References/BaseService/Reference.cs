@@ -40007,6 +40007,12 @@ namespace RollsMary.Base.BaseService {
         private decimal wPokerCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerPropsCreditAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wPokerPropsUnlimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealOutstanding_CAPField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -41786,6 +41792,32 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wPokerCreditAmtField.Equals(value) != true)) {
                     this.wPokerCreditAmtField = value;
                     this.RaisePropertyChanged("wPokerCreditAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerPropsCreditAmt {
+            get {
+                return this.wPokerPropsCreditAmtField;
+            }
+            set {
+                if ((this.wPokerPropsCreditAmtField.Equals(value) != true)) {
+                    this.wPokerPropsCreditAmtField = value;
+                    this.RaisePropertyChanged("wPokerPropsCreditAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wPokerPropsUnlimit {
+            get {
+                return this.wPokerPropsUnlimitField;
+            }
+            set {
+                if ((this.wPokerPropsUnlimitField.Equals(value) != true)) {
+                    this.wPokerPropsUnlimitField = value;
+                    this.RaisePropertyChanged("wPokerPropsUnlimit");
                 }
             }
         }
