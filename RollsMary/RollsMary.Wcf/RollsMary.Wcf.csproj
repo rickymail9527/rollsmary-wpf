@@ -922,6 +922,7 @@
     <Compile Include="ResponseModels\Poker\GetPokerTranAgentLstForPlaceV2Rp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTranAgentLstWithProvisionalbyFilterRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTranLstWithProvisionalRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetPokerRollingCentreResponseRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerProvisionalAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />

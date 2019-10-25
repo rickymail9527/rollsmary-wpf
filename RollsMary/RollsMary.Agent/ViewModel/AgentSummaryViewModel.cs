@@ -46,6 +46,7 @@ namespace RollsMary.Agent.ViewModel {
         const string GetAgentCredit_AgentSummary_type_Credit = "CREDIT";
         const string GetAgentCredit_AgentSummary_type_CREDITCAPITAL = "CREDITCAPITAL";
         const string GetAgentCredit_AgentSummary_type_POKER = "POKER";
+        const string GetAgentCredit_AgentSummary_type_POKERPROS = "POKERPROS";
 
         const string GetAgentCredit_AgentSummary_type_CashLoan = "CASHLOAN";
 
@@ -5811,6 +5812,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "PopCS_CI_CREDITAMT_Amount":
                 case "PopCS_CI_CREDITAMT_CapitalAmt":
                 case "PopCS_CI_POKER_Amt":
+                case "PopCS_CI_POKERPROS_Amt":
                 case "PopCS_CI_CashLoan_Amt":
                 case "Dev_PopCS_CI_Credit_Amount_Foreign":
                 case "Dev_PopCS_CI_Credit_Amount_Yellow":
@@ -6460,6 +6462,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "PopCS_CI_CREDITAMT_Amount":
                 case "PopCS_CI_CREDITAMT_CapitalAmt":
                 case "PopCS_CI_POKER_Amt":
+                case "PopCS_CI_POKERPROS_Amt":
                 case "PopCS_CI_CashLoan_Amt":
                 case "Dev_PopCS_CI_Credit_Amount_Foreign":
                 case "Dev_PopCS_CI_Credit_Amount_Yellow":
@@ -6471,6 +6474,8 @@ namespace RollsMary.Agent.ViewModel {
                         _type = GetAgentCredit_AgentSummary_type_CREDITCAPITAL; //U可簽額
                     if (_pPage == "PopCS_CI_POKER_Amt")
                         _type = GetAgentCredit_AgentSummary_type_POKER; //POKER額
+                    if (_pPage == "PopCS_CI_POKERPROS_Amt")
+                        _type = GetAgentCredit_AgentSummary_type_POKERPROS; //POKER柴額
                     if (_pPage == "PopCS_CI_CashLoan_Amt")
                         _type = GetAgentCredit_AgentSummary_type_CashLoan; //個人借貸
                     if (_pPage == "Dev_PopCS_CI_Credit_Amount_Foreign")
