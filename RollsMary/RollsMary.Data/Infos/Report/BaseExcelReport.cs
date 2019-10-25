@@ -148,16 +148,7 @@ namespace RollsMary.Data.Infos.Report {
         protected string pIncludeInactiveAccount = string.Empty;
         //2019-07-12 OP#31598 Add 報表: 股東下線設定->操作日誌報表  修改類型
         protected string pLogGroup = "";
-        //2019-10-08 新會籍 OP#28419,報表--食津累數報表->會籍部報表
-        protected string pMemberShipCardGrp = "";
-        protected string pQueryIsCompAcc = "";
-        protected string pwExtGrpProfitAcc = "";
-        protected string pTypeARestAcc = "";
-        protected string pTypeGRestAcc = "";
-        protected string pNotCategoryAcc = "";
-        protected string pExpenseAcc = "";
-        protected string pUpDownLevelGrp = "";
-        protected string pHighDepositGrp = "";
+
 
         #endregion Properties
 

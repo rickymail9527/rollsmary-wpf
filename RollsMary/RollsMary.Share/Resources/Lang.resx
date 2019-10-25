@@ -32858,22 +32858,22 @@
   <data name="txtMemberShipCard" xml:space="preserve">
     <value>會籍卡</value>
   </data>
-  <data name="txtUpDownLevel" xml:space="preserve">
+  <data name="txtNearlyUpDown" xml:space="preserve">
     <value>將升降級</value>
   </data>
   <data name="txtUpLevel" xml:space="preserve">
     <value>將升級</value>
   </data>
-  <data name="txtExpenseAcc" xml:space="preserve">
+  <data name="txtInlucdeAgentType_Expense" xml:space="preserve">
     <value>消費戶口</value>
   </data>
-  <data name="txtNotCategoryAcc" xml:space="preserve">
+  <data name="txtInlucdeAgentType_Notype" xml:space="preserve">
     <value>未分類戶口</value>
   </data>
-  <data name="txtTypeARestAcc" xml:space="preserve">
+  <data name="txtInlucdeAgentType_Sleep_A" xml:space="preserve">
     <value>尊盈卡休息戶口</value>
   </data>
-  <data name="txtTypeGRestAcc" xml:space="preserve">
+  <data name="txtInlucdeAgentType_Sleep_G" xml:space="preserve">
     <value>尊悅卡休息戶口</value>
   </data>
   <data name="typeAGENTACCTYPEGUPDOWNLEVELRPT_Report" xml:space="preserve">
