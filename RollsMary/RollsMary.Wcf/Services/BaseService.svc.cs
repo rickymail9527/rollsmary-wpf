@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Data;
+using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.Helpers;
 using RollsMary.Data.Infos.Base;
@@ -2308,6 +2309,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        //2019-10-24 OP#34366 [新會籍] 查數易介面內新增禮遇清單 call api 
+        public BenefitToListRp GetAgentBenefitToList(GetAgentCRMBarByKeyRt pRt) {
+            BenefitToListRp _rp = new BenefitToListRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.BenefitToList_Data = _info.GetAgentBenefitToList(pRt, ref _msg);
+                _rp.message = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.message = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.BenefitToList_Data = null;
+            }
+
+            return _rp;
+        }
         public SUNCRM_GetAgentScheduleByDateRp SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt) {
             SUNCRM_GetAgentScheduleByDateRp _rp = new SUNCRM_GetAgentScheduleByDateRp();
 

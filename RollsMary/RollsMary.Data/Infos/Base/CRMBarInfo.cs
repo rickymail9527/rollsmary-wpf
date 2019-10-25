@@ -1,5 +1,9 @@
-﻿using RollsMary.Data.DataContext.CRMBarContext;
+﻿using Newtonsoft.Json;
+using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
+using RollsMary.Data.DataContext.CRMBarContext;
 using RollsMary.Data.RequestModels.CRMBar;
+using RollsMary.Share;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -384,6 +388,35 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAgentShoppingRecord", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        //2019-10-24 OP#34366 [新會籍] 查數易介面內新增禮遇清單 call api 
+        public List<BenefitToList_Data> GetAgentBenefitToList(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
+            int? pErrCode = 0;
+            List<BenefitToList_Data> _rtnResult = null;
+            try {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+
+                    string _BenefitToList = _dc.GetSysTable().Where(w => w.wItemCode == "BENEFITTOLIST_URL").Select(s => s.wValue).FirstOrDefault();
+                    BenefitToListRt _rt = new BenefitToListRt();
+                    BenefitToListRp _rtn = null;
+                    _rt.agent_code_in = pRt.AgentCodeIn;
+                    try {
+                        _rtn = Utils.CallApi<BenefitToListRp>(_BenefitToList, "/benefits/withAgentCodeIn", _rt, 5000, Utils.CallApiMethod.POST);
+                        if (_rtn != null && !AcsUtils.IsOutputMessageOK(_rtn.message, _rtn.code)) {
+                            pErrCode = _rtn.code;
+                            pMsg = "Call Api operationMonitorTable Failed:" + "code:" + _rtn.code.ToString() + ((_rtn != null && !string.IsNullOrEmpty(_rtn.message)) ? ("Message:" + _rtn.message) : string.Empty);
+                        }
+                    } catch (Exception _apiEx) {
+                        pMsg = "Call Api operationMonitorTable Failed;" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                    }
+                    _rtnResult = (List<BenefitToList_Data>)JsonConvert.DeserializeObject(_rtn.BenefitToList_Data.ToString(), typeof(List<BenefitToList_Data>));
+                }
+                return _rtnResult;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentBenefitToList", _ex);
                 throw new Exception(_ex.Message);
             }
         }

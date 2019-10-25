@@ -32903,4 +32903,16 @@
   <data name="typeRHIGHDEPOSITAGENTLSTRPT_Report" xml:space="preserve">
     <value>大額名單報表</value>
   </data>
+  <data name="txtBenefitLeftCount" xml:space="preserve">
+    <value>剩餘次數</value>
+  </data>
+  <data name="txtBenefitName" xml:space="preserve">
+    <value>禮遇名稱</value>
+  </data>
+  <data name="txtBenefitToList" xml:space="preserve">
+    <value>禮遇清單</value>
+  </data>
+  <data name="txtBenefitTotalCount" xml:space="preserve">
+    <value>總次數</value>
+  </data>
 </root>

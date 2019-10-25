@@ -22102,6 +22102,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 剩餘次數.
+        /// </summary>
+        public static string txtBenefitLeftCount {
+            get {
+                return ResourceManager.GetString("txtBenefitLeftCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 禮遇名稱.
+        /// </summary>
+        public static string txtBenefitName {
+            get {
+                return ResourceManager.GetString("txtBenefitName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 禮遇清單.
+        /// </summary>
+        public static string txtBenefitToList {
+            get {
+                return ResourceManager.GetString("txtBenefitToList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總次數.
+        /// </summary>
+        public static string txtBenefitTotalCount {
+            get {
+                return ResourceManager.GetString("txtBenefitTotalCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 投注.
         /// </summary>
         public static string txtBet {

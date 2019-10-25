@@ -168,6 +168,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Api\RequestModels\BenefitToListRt.cs" />
     <Compile Include="Api\RequestModels\CreateLiveGameAdmissionRt.cs" />
     <Compile Include="Api\RequestModels\FundInBPlayInfoRt.cs" />
     <Compile Include="Api\RequestModels\FundInCompleteRt.cs" />
@@ -176,6 +177,7 @@
     <Compile Include="Api\RequestModels\LiveGameMemberRt.cs" />
     <Compile Include="Api\RequestModels\MemberMaxWinLimitRt.cs" />
     <Compile Include="Api\RequestModels\OperationMonitorTableRt.cs" />
+    <Compile Include="Api\ResponseModels\BenefitToListRp.cs" />
     <Compile Include="Api\ResponseModels\CreateLiveGameAdmissionRp.cs" />
     <Compile Include="Api\ResponseModels\GameRecordRp.cs" />
     <Compile Include="Api\ResponseModels\OperationMonitorTableRp.cs" />
