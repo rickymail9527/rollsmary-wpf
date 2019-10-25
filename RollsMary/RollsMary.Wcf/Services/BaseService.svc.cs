@@ -2311,15 +2311,16 @@ namespace RollsMary.Wcf.Services {
         //2019-10-24 OP#34366 [新會籍] 查數易介面內新增禮遇清單 call api 
         public BenefitToListRp GetAgentBenefitToList(GetAgentCRMBarByKeyRt pRt) {
             BenefitToListRp _rp = new BenefitToListRp();
+            List<BenefitToList_Data> _BenefitToList_Data = new List<BenefitToList_Data>();
             string _msg = String.Empty;
 
             try {
                 BaseInfo _info = new BaseInfo();
-                RollsMary.Data.Api.ResponseModels.BenefitToListRp _rtnResult = new RollsMary.Data.Api.ResponseModels.BenefitToListRp();
-                _rtnResult.BenefitToList_Data = _info.GetAgentBenefitToList(pRt, ref _msg);
-                if (_rtnResult.BenefitToList_Data != null) {
-                    foreach (var item in _rtnResult.BenefitToList_Data) {
-                        _rp.wData.Add(new BenefitToList_Data() {
+                List<RollsMary.Data.Api.ResponseModels.BenefitToList_Data> _rtnResult = new List<RollsMary.Data.Api.ResponseModels.BenefitToList_Data>();
+                _rtnResult = _info.GetAgentBenefitToList(pRt, ref _msg);
+                if (_rtnResult != null && _rtnResult.Count > 0) {
+                    foreach (var item in _rtnResult) {
+                        _BenefitToList_Data.Add(new BenefitToList_Data() {
                             id = item.id,
                             user_condition_name = item.user_condition_name,
                             user_condition_value = item.user_condition_value,
@@ -2340,7 +2341,9 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wData = null;
             }
-
+            if (_BenefitToList_Data != null) {
+                _rp.wData = _BenefitToList_Data;
+            }
             return _rp;
         }
         public SUNCRM_GetAgentScheduleByDateRp SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt) {

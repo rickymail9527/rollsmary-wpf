@@ -29,7 +29,7 @@
 
                 <StackPanel   HorizontalAlignment="Left" Orientation="Horizontal"  VerticalAlignment="Center">
                     <TextBlock  Text="{x:Static lang:Lang.txtBenefitName}" HorizontalAlignment="Left" Margin="10,0,0,0"  Style="{StaticResource ScTable_LeftTextBlockStyle}"  FontSize="14"/>
-                    <TextBlock  Text="{x:Static lang:Lang.txtBenefitTotalCount}" HorizontalAlignment="Left" Margin="120,0,0,0"  Style="{StaticResource ScTable_LeftTextBlockStyle}" FontSize="14"/>
+                    <TextBlock  Text="{x:Static lang:Lang.txtBenefitTotalCount}" HorizontalAlignment="Left" Margin="100,0,0,0"  Style="{StaticResource ScTable_LeftTextBlockStyle}" FontSize="14"/>
                     <TextBlock  Text="{x:Static lang:Lang.txtBenefitLeftCount}" HorizontalAlignment="Left" Margin="30,0,0,0"  Style="{StaticResource ScTable_LeftTextBlockStyle}" FontSize="14"/>
                    </StackPanel>
 
@@ -44,9 +44,9 @@
                                 <DataTemplate>
                                     <StackPanel >
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
-                                        <TextBlock Text="{Binding benefit_type_name}"   Width="190" Margin="5,0,0,0"  Style="{StaticResource ScTable_LeftTextBlockStyle}" FontSize="14"/>
+                                        <TextBlock Text="{Binding benefit_type_name}"   Width="170" Margin="5,0,0,0"  Style="{StaticResource ScTable_LeftTextBlockStyle}" FontSize="14"/>
                                         <TextBlock Text="{Binding count_total}"    Width="75"   Style="{StaticResource ScTable_LeftTextBlockStyle}" FontSize="14"/>
-                                        <TextBlock Text="{Binding count_unused}"   Width="60"    Style="{StaticResource ScTable_LeftTextBlockStyle}" FontSize="14"/>
+                                        <TextBlock Text="{Binding count_unused}"   Width="40"    Style="{StaticResource ScTable_LeftTextBlockStyle}" FontSize="14"/>
                                         </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>
