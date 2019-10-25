@@ -100,7 +100,7 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["AA" + _sRow].Value = _item.ExpAutoTransfer;                //消費自動轉帳
                         _tempWS.Cells["AB" + _sRow].Value = _item.HasCardExpWithin180Days;                //180天內有卡消費
                         _tempWS.Cells["AC" + _sRow].Value = _item.HasCCRMExpWithin180Days;                //180天內有訂務消費
-                        _tempWS.Cells["AD" + _sRow].Value = _item.wExpCredit.ToString(ConstantString.STR_AMT_FORMAT);                //消費批額
+                        _tempWS.Cells["AD" + _sRow].Value = _item.ExpCredit.ToString(ConstantString.STR_AMT_FORMAT);                //消費批額
                         _tempWS.Cells["AE" + _sRow].Value = _item.HasMthInterest;                //是否有月息
                         _tempWS.Cells["AF" + _sRow].Value = _item.HighDepositAmt.ToString(ConstantString.STR_AMT_FORMAT);           //存卡加月息總額
                         _tempWS.Cells["AG" + _sRow].Value = _item.IsHighDeposit_5000;            //大額5000	 
