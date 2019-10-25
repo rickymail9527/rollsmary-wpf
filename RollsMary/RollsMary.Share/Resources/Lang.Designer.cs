@@ -6991,7 +6991,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 尊悅-準明星.
+        ///   Looks up a localized string similar to 尊悅-明星.
         /// </summary>
         public static string global_txtAgentAccountType_G02 {
             get {
@@ -7000,7 +7000,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 尊悅-明星.
+        ///   Looks up a localized string similar to 尊悅-明星+.
         /// </summary>
         public static string global_txtAgentAccountType_G03 {
             get {
@@ -7009,7 +7009,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 尊悅-準星級.
+        ///   Looks up a localized string similar to 尊悅-星級.
         /// </summary>
         public static string global_txtAgentAccountType_G04 {
             get {
@@ -7018,7 +7018,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 尊悅-星級.
+        ///   Looks up a localized string similar to 尊悅-星級+.
         /// </summary>
         public static string global_txtAgentAccountType_G05 {
             get {

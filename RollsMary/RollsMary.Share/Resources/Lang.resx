@@ -25817,16 +25817,16 @@
     <value>尊悅-新星</value>
   </data>
   <data name="global_txtAgentAccountType_G02" xml:space="preserve">
-    <value>尊悅-準明星</value>
-  </data>
-  <data name="global_txtAgentAccountType_G03" xml:space="preserve">
     <value>尊悅-明星</value>
   </data>
+  <data name="global_txtAgentAccountType_G03" xml:space="preserve">
+    <value>尊悅-明星+</value>
+  </data>
   <data name="global_txtAgentAccountType_G04" xml:space="preserve">
-    <value>尊悅-準星級</value>
+    <value>尊悅-星級</value>
   </data>
   <data name="global_txtAgentAccountType_G05" xml:space="preserve">
-    <value>尊悅-星級</value>
+    <value>尊悅-星級+</value>
   </data>
   <data name="global_txtAgentAccountType_G06" xml:space="preserve">
     <value>尊悅-王者</value>
