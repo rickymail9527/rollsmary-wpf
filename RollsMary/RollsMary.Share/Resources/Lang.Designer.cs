@@ -32395,15 +32395,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 消費戶口.
-        /// </summary>
-        public static string txtExpenseAcc {
-            get {
-                return ResourceManager.GetString("txtExpenseAcc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 應酬費用.
         /// </summary>
         public static string txtExpenseAmt {
@@ -36380,6 +36371,42 @@ namespace RollsMary.Share.Resources {
         public static string txtInfoWaitingIVRAuth {
             get {
                 return ResourceManager.GetString("txtInfoWaitingIVRAuth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 消費戶口.
+        /// </summary>
+        public static string txtInlucdeAgentType_Expense {
+            get {
+                return ResourceManager.GetString("txtInlucdeAgentType_Expense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未分類戶口.
+        /// </summary>
+        public static string txtInlucdeAgentType_Notype {
+            get {
+                return ResourceManager.GetString("txtInlucdeAgentType_Notype", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊盈卡休息戶口.
+        /// </summary>
+        public static string txtInlucdeAgentType_Sleep_A {
+            get {
+                return ResourceManager.GetString("txtInlucdeAgentType_Sleep_A", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊悅卡休息戶口.
+        /// </summary>
+        public static string txtInlucdeAgentType_Sleep_G {
+            get {
+                return ResourceManager.GetString("txtInlucdeAgentType_Sleep_G", resourceCulture);
             }
         }
         
@@ -44152,6 +44179,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 將升降級.
+        /// </summary>
+        public static string txtNearlyUpDown {
+            get {
+                return ResourceManager.GetString("txtNearlyUpDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 需致電.
         /// </summary>
         public static string txtNeedCalling {
@@ -45084,15 +45120,6 @@ namespace RollsMary.Share.Resources {
         public static string txtNotCalled {
             get {
                 return ResourceManager.GetString("txtNotCalled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 未分類戶口.
-        /// </summary>
-        public static string txtNotCategoryAcc {
-            get {
-                return ResourceManager.GetString("txtNotCategoryAcc", resourceCulture);
             }
         }
         
@@ -64120,24 +64147,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 尊盈卡休息戶口.
-        /// </summary>
-        public static string txtTypeARestAcc {
-            get {
-                return ResourceManager.GetString("txtTypeARestAcc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 尊悅卡休息戶口.
-        /// </summary>
-        public static string txtTypeGRestAcc {
-            get {
-                return ResourceManager.GetString("txtTypeGRestAcc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 類別(團).
         /// </summary>
         public static string txtTypeGrp {
@@ -64586,15 +64595,6 @@ namespace RollsMary.Share.Resources {
         public static string txtUpdMuli {
             get {
                 return ResourceManager.GetString("txtUpdMuli", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 將升降級.
-        /// </summary>
-        public static string txtUpDownLevel {
-            get {
-                return ResourceManager.GetString("txtUpDownLevel", resourceCulture);
             }
         }
         
