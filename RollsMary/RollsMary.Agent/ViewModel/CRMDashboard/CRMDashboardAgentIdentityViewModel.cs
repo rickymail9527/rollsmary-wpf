@@ -1944,7 +1944,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     string _wMemberDateStr = string.Empty;
                     string _wLevelDateStr = string.Empty;
                     DateTime? _wMemberDate = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).Select(s => s.wMemberDate).FirstOrDefault();
-                    if (_wMemberDate != null) {
+                    if (_wMemberDate != null || AgentSummaryData.wAccountType != "G02") {
                         _wMemberDateStr = ((DateTime)_wMemberDate).ToString(ConstantString.STR_DATE);
                         if (_wMemberDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
                             ToShowMemberDate = Lang.txtMemberDate + ":" + Lang.DatePermanent;
