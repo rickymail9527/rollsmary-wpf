@@ -1565,7 +1565,7 @@
                                                     <GradientStop Offset="0.5" Color="#E19400" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
+                                            <TextBlock Text="{Binding HighDepositLabelText}" />
                                         </Border>
                                         <Border Visibility="{Binding ShowMarketLevelType, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
