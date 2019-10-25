@@ -6,8 +6,6 @@ namespace RollsMary.Data.Api.ResponseModels {
         public List<BenefitToList_Data> BenefitToList_Data { get; set; }
     }
     public class BenefitToList_Data {
-        [JsonProperty(PropertyName = "zoneCd")]
-        public string zoneCd { get; set; }
         [JsonProperty(PropertyName = "id")]
         public long id { get; set; }
         [JsonProperty(PropertyName = "user_condition_name")]

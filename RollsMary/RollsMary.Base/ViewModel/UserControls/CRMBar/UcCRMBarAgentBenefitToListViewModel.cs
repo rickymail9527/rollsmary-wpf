@@ -172,7 +172,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 try {
                     BenefitToListRp _rtn = await __repository.GetAgentBenefitToListAsync(_rt);
                     if (_rtn != null) {
-                        ObservableCollection<BenefitToList_Data> AgentBenefitToList = new ObservableCollection<BenefitToList_Data>(_rtn.BenefitToList_Data);
+                        ObservableCollection<BenefitToList_Data> AgentBenefitToList = new ObservableCollection<BenefitToList_Data>(_rtn.wData);
                     }
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);

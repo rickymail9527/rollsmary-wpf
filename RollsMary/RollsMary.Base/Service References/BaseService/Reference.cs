@@ -21178,6 +21178,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentMeetUpV2Rp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentPreferenceAndInterestRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentShoppingRecordRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BenefitToListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SUNCRM_GetAgentScheduleByDateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SUNCRM_GetAgentActivityDateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_MasterRp))]
@@ -22392,6 +22393,29 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Base.BaseService.SUNCRM_GetAgentShoppingRecordResult[] wData {
+            get {
+                return this.wDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDataField, value) != true)) {
+                    this.wDataField = value;
+                    this.RaisePropertyChanged("wData");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BenefitToListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.CRMBar")]
+    [System.SerializableAttribute()]
+    public partial class BenefitToListRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.BaseService.BenefitToList_Data[] wDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.BaseService.BenefitToList_Data[] wData {
             get {
                 return this.wDataField;
             }
@@ -32361,6 +32385,211 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wTxtReturnTypeField, value) != true)) {
                     this.wTxtReturnTypeField = value;
                     this.RaisePropertyChanged("wTxtReturnType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BenefitToList_Data", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.CRMBar")]
+    [System.SerializableAttribute()]
+    public partial class BenefitToList_Data : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string benefit_categoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string benefit_type_icon_urlField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string benefit_type_nameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int count_cancelledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int count_exchangedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int count_exchangingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int count_totalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int count_unusedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long idField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string user_condition_nameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string user_condition_valueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string benefit_category {
+            get {
+                return this.benefit_categoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.benefit_categoryField, value) != true)) {
+                    this.benefit_categoryField = value;
+                    this.RaisePropertyChanged("benefit_category");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string benefit_type_icon_url {
+            get {
+                return this.benefit_type_icon_urlField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.benefit_type_icon_urlField, value) != true)) {
+                    this.benefit_type_icon_urlField = value;
+                    this.RaisePropertyChanged("benefit_type_icon_url");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string benefit_type_name {
+            get {
+                return this.benefit_type_nameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.benefit_type_nameField, value) != true)) {
+                    this.benefit_type_nameField = value;
+                    this.RaisePropertyChanged("benefit_type_name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int count_cancelled {
+            get {
+                return this.count_cancelledField;
+            }
+            set {
+                if ((this.count_cancelledField.Equals(value) != true)) {
+                    this.count_cancelledField = value;
+                    this.RaisePropertyChanged("count_cancelled");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int count_exchanged {
+            get {
+                return this.count_exchangedField;
+            }
+            set {
+                if ((this.count_exchangedField.Equals(value) != true)) {
+                    this.count_exchangedField = value;
+                    this.RaisePropertyChanged("count_exchanged");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int count_exchanging {
+            get {
+                return this.count_exchangingField;
+            }
+            set {
+                if ((this.count_exchangingField.Equals(value) != true)) {
+                    this.count_exchangingField = value;
+                    this.RaisePropertyChanged("count_exchanging");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int count_total {
+            get {
+                return this.count_totalField;
+            }
+            set {
+                if ((this.count_totalField.Equals(value) != true)) {
+                    this.count_totalField = value;
+                    this.RaisePropertyChanged("count_total");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int count_unused {
+            get {
+                return this.count_unusedField;
+            }
+            set {
+                if ((this.count_unusedField.Equals(value) != true)) {
+                    this.count_unusedField = value;
+                    this.RaisePropertyChanged("count_unused");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long id {
+            get {
+                return this.idField;
+            }
+            set {
+                if ((this.idField.Equals(value) != true)) {
+                    this.idField = value;
+                    this.RaisePropertyChanged("id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string user_condition_name {
+            get {
+                return this.user_condition_nameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.user_condition_nameField, value) != true)) {
+                    this.user_condition_nameField = value;
+                    this.RaisePropertyChanged("user_condition_name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string user_condition_value {
+            get {
+                return this.user_condition_valueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.user_condition_valueField, value) != true)) {
+                    this.user_condition_valueField = value;
+                    this.RaisePropertyChanged("user_condition_value");
                 }
             }
         }
@@ -71319,272 +71548,6 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wVisDefaultField.Equals(value) != true)) {
                     this.wVisDefaultField = value;
                     this.RaisePropertyChanged("wVisDefault");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BenefitToListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.Api.ResponseModels")]
-    [System.SerializableAttribute()]
-    public partial class BenefitToListRp : RollsMary.Share.Helper.CallApiRpMsg, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Base.BaseService.BenefitToList_Data[] BenefitToList_DataField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Base.BaseService.BenefitToList_Data[] BenefitToList_Data {
-            get {
-                return this.BenefitToList_DataField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.BenefitToList_DataField, value) != true)) {
-                    this.BenefitToList_DataField = value;
-                    this.RaisePropertyChanged("BenefitToList_Data");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BenefitToList_Data", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.Api.ResponseModels")]
-    [System.SerializableAttribute()]
-    public partial class BenefitToList_Data : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string benefit_categoryField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string benefit_type_icon_urlField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string benefit_type_nameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int count_cancelledField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int count_exchangedField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int count_exchangingField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int count_totalField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int count_unusedField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long idField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string user_condition_nameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string user_condition_valueField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string zoneCdField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string benefit_category {
-            get {
-                return this.benefit_categoryField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.benefit_categoryField, value) != true)) {
-                    this.benefit_categoryField = value;
-                    this.RaisePropertyChanged("benefit_category");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string benefit_type_icon_url {
-            get {
-                return this.benefit_type_icon_urlField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.benefit_type_icon_urlField, value) != true)) {
-                    this.benefit_type_icon_urlField = value;
-                    this.RaisePropertyChanged("benefit_type_icon_url");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string benefit_type_name {
-            get {
-                return this.benefit_type_nameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.benefit_type_nameField, value) != true)) {
-                    this.benefit_type_nameField = value;
-                    this.RaisePropertyChanged("benefit_type_name");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int count_cancelled {
-            get {
-                return this.count_cancelledField;
-            }
-            set {
-                if ((this.count_cancelledField.Equals(value) != true)) {
-                    this.count_cancelledField = value;
-                    this.RaisePropertyChanged("count_cancelled");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int count_exchanged {
-            get {
-                return this.count_exchangedField;
-            }
-            set {
-                if ((this.count_exchangedField.Equals(value) != true)) {
-                    this.count_exchangedField = value;
-                    this.RaisePropertyChanged("count_exchanged");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int count_exchanging {
-            get {
-                return this.count_exchangingField;
-            }
-            set {
-                if ((this.count_exchangingField.Equals(value) != true)) {
-                    this.count_exchangingField = value;
-                    this.RaisePropertyChanged("count_exchanging");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int count_total {
-            get {
-                return this.count_totalField;
-            }
-            set {
-                if ((this.count_totalField.Equals(value) != true)) {
-                    this.count_totalField = value;
-                    this.RaisePropertyChanged("count_total");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int count_unused {
-            get {
-                return this.count_unusedField;
-            }
-            set {
-                if ((this.count_unusedField.Equals(value) != true)) {
-                    this.count_unusedField = value;
-                    this.RaisePropertyChanged("count_unused");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long id {
-            get {
-                return this.idField;
-            }
-            set {
-                if ((this.idField.Equals(value) != true)) {
-                    this.idField = value;
-                    this.RaisePropertyChanged("id");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string user_condition_name {
-            get {
-                return this.user_condition_nameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.user_condition_nameField, value) != true)) {
-                    this.user_condition_nameField = value;
-                    this.RaisePropertyChanged("user_condition_name");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string user_condition_value {
-            get {
-                return this.user_condition_valueField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.user_condition_valueField, value) != true)) {
-                    this.user_condition_valueField = value;
-                    this.RaisePropertyChanged("user_condition_value");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string zoneCd {
-            get {
-                return this.zoneCdField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.zoneCdField, value) != true)) {
-                    this.zoneCdField = value;
-                    this.RaisePropertyChanged("zoneCd");
                 }
             }
         }

@@ -1,6 +1,5 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Data;
-using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.Helpers;
 using RollsMary.Data.Infos.Base;
@@ -2312,16 +2311,34 @@ namespace RollsMary.Wcf.Services {
         //2019-10-24 OP#34366 [新會籍] 查數易介面內新增禮遇清單 call api 
         public BenefitToListRp GetAgentBenefitToList(GetAgentCRMBarByKeyRt pRt) {
             BenefitToListRp _rp = new BenefitToListRp();
-
             string _msg = String.Empty;
 
             try {
                 BaseInfo _info = new BaseInfo();
-                _rp.BenefitToList_Data = _info.GetAgentBenefitToList(pRt, ref _msg);
-                _rp.message = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                RollsMary.Data.Api.ResponseModels.BenefitToListRp _rtnResult = new RollsMary.Data.Api.ResponseModels.BenefitToListRp();
+                _rtnResult.BenefitToList_Data = _info.GetAgentBenefitToList(pRt, ref _msg);
+                if (_rtnResult.BenefitToList_Data != null) {
+                    foreach (var item in _rtnResult.BenefitToList_Data) {
+                        _rp.wData.Add(new BenefitToList_Data() {
+                            id = item.id,
+                            user_condition_name = item.user_condition_name,
+                            user_condition_value = item.user_condition_value,
+                            benefit_category = item.benefit_category,
+                            benefit_type_name = item.benefit_type_name,
+                            benefit_type_icon_url = item.benefit_type_icon_url,
+                            count_total = item.count_total,
+                            count_unused = item.count_unused,
+                            count_exchanging = item.count_exchanging,
+                            count_exchanged = item.count_exchanged,
+                            count_cancelled = item.count_cancelled,
+
+                        });
+                    }
+                }
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
-                _rp.message = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.BenefitToList_Data = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
             }
 
             return _rp;
