@@ -9,12 +9,21 @@ UPDATE [dbo].[mSMSLexL1] SET wTemplateValue = N'歡迎<wAgentCName><w2Title>(<wA
 太陽城查數易/太陽行程/ Sun Poker: http://bit.ly/2MGnh8u
 太陽城集團微信訂閱號: Suncity_Group_wechat' 
 WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'zh-TW' 
-UPDATE [dbo].[mSMSLexL1] SET wTemplateValue = N'欢迎<wAgentCName><w2Title>(<wAgentCode>)成为尊华会会员，尊享独一无二的世界级享受！礼遇覆盖全球餐饮、酒店及机票预订、奢华购物、博彩娱乐、影视及演唱会预订、个人化旅游产品；专业团队24小时跟进服务及产品预订，度身订造周游行程。打破娱乐规范，衝破时地界限！
+UPDATE [dbo].[mSMSLexL1] SET wTemplateValue = N'欢迎<wAgentCName><w2Title>(<wAgentCode>)成为尊华会会员，尊享独一无二的世界级享受！礼遇覆盖全球餐饮、酒店及机票预订、奢华购物、博彩娱乐、影视及演唱会预订、个人化旅游产品；专业团队24小时跟进服务及产品预订，度身订造周游行程。打破娱乐规范，冲破时地界限！
 
-会员尊享丰厚精彩的独家优惠，全球超过1,000间家商户消费，以积分兑换所有订务及产品，务求以全方位贴心服务，彰显其卓尔不群的超凡身份。太阳城手机应用程式可方便您随时查询户口资讯及行程安排。
+会员尊享丰厚精彩的独家优惠，全球超过1,000间家商户消费，以积分兑换所有订务及产品，务求以全方位贴心服务，彰显其卓尔不群的超凡身份。太阳城手机应用程序可方便您随时查询户口信息及行程安排。
 
 详情欢迎致电 :
 尊华会热线 +853-8891 1000 / +86-153 4488 6600
 太阳城查数易/太阳行程/ Sun Poker: http://bit.ly/2MGnh8u
 太阳城集团微信订阅号: Suncity_Group_wechat' 
 WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'zh-CN' 
+UPDATE [dbo].[mSMSLexL1] SET wTemplateValue = N'Welcome <w2Title> <wAgentCName> (<wAgentCode_Old>) on becoming a member of Sun Supreme Club. The world of unrivalled experience and privileges includes catering, hotel and flight tickets reservation, luxury shopping, VIP gaming, entertainment and concert reservations, personalized tourism products. Our team of professionals will handle your service requests and reservations 24/7, bringing to you customized travel plans and more.
+
+Members can also enjoy various exclusive privileges at over 1000 shops worldwide, plus redeem various products and make reservations with membership points. The heartfelt service offers you a luxuriously exclusive experience, while Suncity mobile apps allow you to check your account information and itinerary anywhere, anytime.
+
+For inquiries, please contact:
+Sun Supreme Club 24-Hour Hotline: +853-8891 1000 / +86-153 4488 6600
+Sun Finance / Sun Trip / Sun Poker: http://bit.ly/2MGnh8u
+Suncity Group WeChat Subscription Account: Suncity_Group_wechat' 
+WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'en-US' 
