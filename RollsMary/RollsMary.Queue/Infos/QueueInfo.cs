@@ -2856,7 +2856,7 @@ namespace RollsMary.Queue.Infos {
                                 if (pRt.pSMSType == SMSTemplateType.SMS_EXPDAILY_COMPLEX) {
                                     (_smsDataObj as Model.DailyExpModel).wWrittenLang = "HKG";
                                 }
-                                if (pRt.pSMSType == SMSTemplateType.SMS_EXPDAILY) {
+                                if (pRt.pSMSType == SMSTemplateType.SMS_EXPDAILY_V3) {
                                     (_smsDataObj as Model.DailyExpModelV3).wWrittenLang = "HKG";
                                 }
                                 //R#55392, OP#19874  ExchangeData加上Queue處理發SMS

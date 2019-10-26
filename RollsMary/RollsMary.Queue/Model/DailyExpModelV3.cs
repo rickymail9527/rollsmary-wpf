@@ -26,7 +26,7 @@ namespace RollsMary.Queue.Model {
             get {
                 string rtnStr = "";
                 if (!string.IsNullOrWhiteSpace(wAccountType)) {
-                    rtnStr = "<wtxtAccountType" + wAccountType + ">";
+                    rtnStr = "<wtxtAccountType_" + wAccountType + ">";
                 }
                 return rtnStr;
                 //return RollsMary.Share.Global.OptionLst.AgentAccountTypeLst.Options_All.Where(w => w.Key == wAccountType).FirstOrDefault()?.Title;
