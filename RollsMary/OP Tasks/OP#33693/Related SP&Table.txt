@@ -1,4 +1,8 @@
-﻿--1.Insert data into RollsMary.dbo.mFunction
+﻿--1.[SUNERP_SyncLog].[dbo].[AgentAccTypeSMSDone]
+--2.[SUNERP_SyncLog].[dbo].[spaUpdateApiLog]
+--3.[SUNERP].[spq].[GetRptMembership]
+
+--4.Insert data into RollsMary.dbo.mFunction
 IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'RMEMBERSHIPRPT')
 BEGIN
 	INSERT INTO RollsMary.dbo.mFunction
@@ -24,7 +28,7 @@ BEGIN
 	( 'RMEMBERSHIPRPT', 'FOODDRINKBFRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 2, 'N', 'N', 'N', 'N', 'N', 'Y', 'N', N'' )
 END
 
---2.insert data into RollsMary.dbo.mParam
+--5.insert data into RollsMary.dbo.mParam
 IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mParam WHERE wFunctionCd = 'RMEMBERSHIPRPT')
 BEGIN
 	INSERT INTO RollsMary.dbo.mParam
@@ -54,5 +58,3 @@ BEGIN
 	('RMEMBERSHIPRPT', 'pHighDeposit={0}', 'txtHighDeposit', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.HighDepositLst', NULL, 'N', N'大額', 'N', 5 ), 
 	('RMEMBERSHIPRPT', 'pFDate={0}&pTDate={1}', 'wAgentCreateDate', 'UC_DATE_PT', N'', NULL, NULL, NULL, 'N', N'開戶日期/至', 'N', NULL )
 END
-
---3.[SUNERP].[spq].[GetRptMembership]
