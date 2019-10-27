@@ -5,8 +5,6 @@
 [spa].[ProcessAgentTypeImport]
 [spa].[SetAgentUpdate]
 
-[spa].[GenAgentAccountTypeFirstTime]
-
 insert data to tabel:
 
 IF NOT EXISTS (SELECT 1 FROM RollsMary.dbo.mLookUp WHERE wType = 'AGENT_ACCT_TYPE' AND wCode = 'G06') 
