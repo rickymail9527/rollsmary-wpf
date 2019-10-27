@@ -30,7 +30,6 @@ namespace RollsMary.Data.Infos.Report {
             string pInlucdeAgentType_Sleep_G = "";
             string pInlucdeAgentType_Notype = "";
             string pInlucdeAgentType_Expense = "";
-            string pNearlyUpDown = "";
             string pHighDeposit = "";
             string pYearMth = "";
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();  //戶口
@@ -41,7 +40,6 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pInlucdeAgentType_Sleep_G"] is string) pInlucdeAgentType_Sleep_G = __valCollect["pInlucdeAgentType_Sleep_G"].ToString();//尊悅卡休息戶口
             if (__valCollect["pInlucdeAgentType_Notype"] is string) pInlucdeAgentType_Notype = __valCollect["pInlucdeAgentType_Notype"].ToString();//未分類戶口
             if (__valCollect["pInlucdeAgentType_Expense"] is string) pInlucdeAgentType_Expense = __valCollect["pInlucdeAgentType_Expense"].ToString();//消費戶口
-            if (__valCollect["pNearlyUpDown"] is string) pNearlyUpDown = __valCollect["pNearlyUpDown"].ToString();//將升降級戶口
             if (__valCollect["pHighDeposit"] is string) pHighDeposit = __valCollect["pHighDeposit"].ToString();//大額
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());//開戶時間
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());//開戶時間
@@ -54,7 +52,7 @@ namespace RollsMary.Data.Infos.Report {
                 ReportInfo _info = new ReportInfo();
                 List<GetRptMembershipResult> _allLst = new List<GetRptMembershipResult>();
                 Dictionary<string, List<GetRptMembershipResult>> _dict = new Dictionary<string, List<GetRptMembershipResult>>();
-                _allLst = _info.GetRptMembership(pAgentCodeIn, pMembershipCard, pInlucdeAgentType_Company, pInlucdeAgentType_Oversea, pInlucdeAgentType_Sleep_A, pInlucdeAgentType_Sleep_G, pInlucdeAgentType_Notype, pInlucdeAgentType_Expense, pNearlyUpDown, pHighDeposit, pFDate, pTDate, pLineGrp);
+                _allLst = _info.GetRptMembership(pAgentCodeIn, pMembershipCard, pInlucdeAgentType_Company, pInlucdeAgentType_Oversea, pInlucdeAgentType_Sleep_A, pInlucdeAgentType_Sleep_G, pInlucdeAgentType_Notype, pInlucdeAgentType_Expense, pHighDeposit, pFDate, pTDate, pLineGrp);
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
 
@@ -106,12 +104,11 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["AG" + _sRow].Value = _item.IsHighDeposit_5000;//大額5000	 
                         _tempWS.Cells["AH" + _sRow].Value = _item.IsHighDeposit_3000;//大額3000	 
                         _tempWS.Cells["AI" + _sRow].Value = _item.IsHighDeposit_1000;//大額1000	
-                        _tempWS.Cells["AJ" + _sRow].Value = _item.IsNearlyUp;//將升級
-                        _tempWS.Cells["AK" + _sRow].Value = _item.IsNearlyDown;//將降級 
-                        _tempWS.Cells["AL" + _sRow].Value = (_item.ReceiveSMSDT == null) ? "" : ((DateTime)_item.ReceiveSMSDT).ToString(ConstantString.STR_DATE);//收到SMS時間
-                        _tempWS.Cells["AM" + _sRow].Value = _item.RelateAgentStr;//相關戶口
-                        _tempWS.Cells["AN" + _sRow].Value = _item.OtherAgentStr;//其他戶口
-                        _tempWS.Cells["AO" + _sRow].Value = _item.AgentTypeStr;//基本會籍類別
+                        _tempWS.Cells["AJ" + _sRow].Value = _item.IsNearlyDown;//將降級 
+                        _tempWS.Cells["AK" + _sRow].Value = (_item.ReceiveSMSDT == null) ? "" : ((DateTime)_item.ReceiveSMSDT).ToString(ConstantString.STR_DATE);//收到SMS時間
+                        _tempWS.Cells["AL" + _sRow].Value = _item.RelateAgentStr;//相關戶口
+                        _tempWS.Cells["AM" + _sRow].Value = _item.OtherAgentStr;//其他戶口
+                        _tempWS.Cells["AN" + _sRow].Value = _item.AgentTypeStr;//基本會籍類別
                         _tempStartRow++;
                     }
                 } else {
