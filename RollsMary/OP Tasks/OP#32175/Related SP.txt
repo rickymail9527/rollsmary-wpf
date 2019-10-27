@@ -3,5 +3,45 @@
 [spa].[SetProcessAgentAccountType]
 [spa].[DailyAgentAccountTypeUpDownV4]  
 [spa].[ProcessAgentTypeImport]
+[spa].[SetAgentUpdate]
 
 [spa].[GenAgentAccountTypeFirstTime]
+
+insert data to tabel:
+
+IF NOT EXISTS (SELECT 1 FROM RollsMary.dbo.mLookUp WHERE wType = 'AGENT_ACCT_TYPE' AND wCode = 'G06') 
+BEGIN
+		DELETE FROM RollsMary.dbo.mLookUp WHERE wType = 'AGENT_ACCT_TYPE' AND wCode IN ('G01', 'G02', 'G03','G04', 'G05','G06', 'A01', 'A02', 'A03','A04')
+
+		INSERT INTO RollsMary.dbo.mLookUp(wType,wCode,wSeqNo,wTitle,wDescr,wActive,wUpdBy,wUpdDt,wUserLineGrp,wParentCode,wCanEdit,wCanSelect)
+		SELECT 'AGENT_ACCT_TYPE','A01',1,N'尊盈-太陽',N'戶口級別, 代理 - 尊盈卡-太陽','Y',0,'2019-09-30',N'','','N','Y' UNION ALL
+		SELECT 'AGENT_ACCT_TYPE','A02',2,N'尊盈-金太陽',N'戶口級別, 代理 - 尊盈卡-金太陽','Y',0,'2019-09-30',N'','','N','Y' UNION ALL
+		SELECT 'AGENT_ACCT_TYPE','A03',3,N'尊盈-卓越',N'戶口級別, 代理 - 尊盈卡-卓越','Y',0,'2019-09-30',N'','','N','Y' UNION ALL
+		SELECT 'AGENT_ACCT_TYPE','A04',4,N'尊盈-至尊',N'戶口級別, 代理 - 尊盈卡-至尊','Y',0,'2019-09-30',N'','','N','Y' UNION ALL
+		SELECT 'AGENT_ACCT_TYPE','G01',1,N'尊悅-新星',N'戶口級別, 玩家 - 尊悅卡-新星','Y',0,'2019-09-30',N'','','N','Y' UNION ALL
+		SELECT 'AGENT_ACCT_TYPE','G02',2,N'尊悅-明星',N'戶口級別, 玩家 - 尊悅卡-明星','Y',0,'2019-09-30',N'','','N','Y' UNION ALL
+		SELECT 'AGENT_ACCT_TYPE','G03',3,N'尊悅-明星+',N'戶口級別, 玩家 - 尊悅卡-明星+','Y',0,'2019-09-30',N'','','N','Y' UNION ALL
+		SELECT 'AGENT_ACCT_TYPE','G04',4,N'尊悅-星級',N'戶口級別, 玩家 - 尊悅卡-星級','Y',0,'2019-09-30',N'','','N','Y' UNION ALL
+		SELECT 'AGENT_ACCT_TYPE','G05',5,N'尊悅-星級+',N'戶口級別, 玩家 - 尊悅卡-星級+','Y',0,'2019-09-30',N'','','N','Y' UNION ALL
+		SELECT 'AGENT_ACCT_TYPE','G06',6,N'尊悅-王者',N'戶口級別, 玩家 - 尊悅卡-王者','Y',0,'2019-09-30',N'','','N','Y' 
+END
+
+IF NOT EXISTS (SELECT 1 FROM mAgentlabel WHERE wLabelCode = 'ACCTYPEG06') 
+BEGIN
+    DELETE FROM mAgentlabel WHERE wLabelCode IN ('ACCTYPEN01','ACCTYPEG01','ACCTYPEG02','ACCTYPEG03','ACCTYPEG04','ACCTYPEG05','ACCTYPEG06','ACCTYPEA01','ACCTYPEA02','ACCTYPEA03','ACCTYPEA04','ACCTYPES01','ACCTYPES02')
+    
+	INSERT INTO mAgentlabel(wLang,wDepartmentCD,wLineGrp,wLabelCode,wSeqNo,wLabelTitle,wBackGroundColorA,wBackGroundColorB,wForeGroundColor)
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEN01',20,N'尊華-尊華會','#C2DEFF','#C2DEFF','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEG01',20,N'尊悅-新星','#A84BFF','#A84BFF','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEG02',20,N'尊悅-明星','#FFE798','#FFE798','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEG03',20,N'尊悅-明星+','#FFC500','#FFC500','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEG04',20,N'尊悅-星級','#EEEEEE','#EEEEEE','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEG05',20,N'尊悅-星級+','#B2B2B2','#B2B2B2','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEG06',20,N'尊悅-王者','#000000','#000000','#FFFFFF' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEA01',20,N'尊盈-太陽','#FF0000','#FF0000','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEA02',20,N'尊盈-金太陽','#FFC500','#FFC500','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEA03',20,N'尊盈-卓越','#B2B2B2','#B2B2B2','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPEA04',20,N'尊盈-至尊','#000000','#000000','#FFFFFF' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPES01',20,N'尊皇-股東','#004BA5','#004BA5','#FFFFFF' UNION ALL
+	SELECT 'zh-TW','SYSTEM',N'','ACCTYPES02',20,N'尊皇-非凡股東','#000000','#000000','#FFFFFF' 
+END
