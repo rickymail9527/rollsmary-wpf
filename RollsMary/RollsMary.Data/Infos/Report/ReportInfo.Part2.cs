@@ -275,12 +275,12 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRptMembershipResult 會籍部報表        
-        public List<GetRptMembershipResult> GetRptMembership(string pAgentCodeIn, string pMembershipCard, string pInlucdeAgentType_Company, string pInlucdeAgentType_Oversea, string pInlucdeAgentType_Sleep_A, string pInlucdeAgentType_Sleep_G, string pInlucdeAgentType_Notype, string pInlucdeAgentType_Expense, string pNearlyUpDown, string pHighDeposit, DateTime? pCreateDateFm, DateTime? pCreateDateTo, string pLineGrp) {
+        public List<GetRptMembershipResult> GetRptMembership(string pAgentCodeIn, string pMembershipCard, string pInlucdeAgentType_Company, string pInlucdeAgentType_Oversea, string pInlucdeAgentType_Sleep_A, string pInlucdeAgentType_Sleep_G, string pInlucdeAgentType_Notype, string pInlucdeAgentType_Expense, string pHighDeposit, DateTime? pCreateDateFm, DateTime? pCreateDateTo, string pLineGrp) {
             try {
                 List<GetRptMembershipResult> _return = null;
                 using (Report_SUNERPDataContext _db = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
                     _db.CommandTimeout = 10 * 60;
-                    _return = _db.GetRptMembership(pAgentCodeIn, pMembershipCard, pInlucdeAgentType_Company, pInlucdeAgentType_Oversea, pInlucdeAgentType_Sleep_A, pInlucdeAgentType_Sleep_G, pInlucdeAgentType_Notype, pInlucdeAgentType_Expense, pNearlyUpDown, pHighDeposit, pCreateDateFm, pCreateDateTo, pLineGrp).ToList();
+                    _return = _db.GetRptMembership(pAgentCodeIn, pMembershipCard, pInlucdeAgentType_Company, pInlucdeAgentType_Oversea, pInlucdeAgentType_Sleep_A, pInlucdeAgentType_Sleep_G, pInlucdeAgentType_Notype, pInlucdeAgentType_Expense, pHighDeposit, pCreateDateFm, pCreateDateTo, pLineGrp).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
