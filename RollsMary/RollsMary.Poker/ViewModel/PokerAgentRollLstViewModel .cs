@@ -129,6 +129,30 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+        private string _PokerCommAmtType;
+        public string PokerCommAmtType {
+            get { return _PokerCommAmtType; }
+            set {
+                Set(() => PokerCommAmtType, ref _PokerCommAmtType, value);
+                if (PokerCommAmtType == "PokerCommAmt") {
+                    VisWithdrawChipBookCHIPB = true;
+                    TextBox_TextChanged();
+                } else {
+                    VisWithdrawChipBookCHIPB = false;
+                    TextBox_TextChanged();
+                }
+            }
+        }
+
+        private bool _VisWithdrawChipBookCHIPB;
+        public bool VisWithdrawChipBookCHIPB {
+            get { return _VisWithdrawChipBookCHIPB; }
+            set {
+                Set(() => VisWithdrawChipBookCHIPB, ref _VisWithdrawChipBookCHIPB, value);
+            }
+        }
+
+
         private string _FactChipAmtTitle = Lang.txtTotalPokerFundInAmt10k;
         public string FactChipAmtTitle {
             get { return _FactChipAmtTitle; }
@@ -867,8 +891,11 @@ namespace RollsMary.Poker.ViewModel {
                 pCageCodeIn = LoginInfo.wCageCodeIn
             };
             GetPokerTranCentreResponse_ByRowIDRp _rp = await _repository.GetPokerTranCentreResponse_ByRowIDAsync(_rt);
-            CommAmt = (decimal)(CapitalCashAmt * (__ExcludePokerComm ? 0 : __CashCommRate));
-
+            if (PokerCommAmtType == "PokerCommAmt") {
+                CommAmt = (decimal)(CapitalCashAmt * (__ExcludePokerComm ? 0 : __CashCommRate));
+            } else {
+                CommAmt = 0;
+            }
             if (_rp.msg == "OK" || _rp.msg == null) {
                 if (_rp.wRecordCount > 0) {
                     PokerTranCentreResponseAllResult = new ObservableCollection<GetPokerTranCentreResponse_ByRowIDResult>(_rp.wLst);
@@ -1155,6 +1182,7 @@ namespace RollsMary.Poker.ViewModel {
 
             FinancialCentreModel _param = new FinancialCentreModel() {
                 bFunctionCd = ViewModelCode.POKERAGENTROLLLST,
+                bType = PokerCommAmtType == "PokerCommAmt" ? "POKER" : "POKERPROS",
                 bActionType = ActionType.INSERT,
                 //bAgentCodeIn = selectedAgentRollTran.AgentCodeIn,
                 bAgentCodeIn = wAgentCodeIn,
@@ -1452,6 +1480,7 @@ namespace RollsMary.Poker.ViewModel {
             if (UcAgentVM != null) {
                 UcAgentVM.wAgentCodeIn = null;
             }
+            PokerCommAmtType = "PokerCommAmt";
         }
         #endregion
     }

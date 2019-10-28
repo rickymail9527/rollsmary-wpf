@@ -16,6 +16,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:op="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:optPoker="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
     xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -300,6 +301,11 @@
                         HorizontalAlignment="Left"
                         Style="{StaticResource TextBoxStyle}"
                         Text="{Binding FactChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <sc:ListBoxEx
+                        DisplayMemberPath="Title"
+                        ItemsSource="{x:Static optPoker:PokerCommAmtTypeOptLst.Options}"
+                        SelectedValue="{Binding PokerCommAmtType}"
+                        SelectedValuePath="Key" />
                 </DockPanel>
 
                 <DockPanel Grid.Row="4">
@@ -451,7 +457,10 @@
                 </DockPanel>
 
                 <DockPanel Grid.Row="9">
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <StackPanel
+                        DockPanel.Dock="Top"
+                        Orientation="Horizontal"
+                        Visibility="{Binding VisWithdrawChipBookCHIPB, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock
                             VerticalAlignment="Bottom"
                             DockPanel.Dock="Left"
@@ -465,7 +474,10 @@
                             Content="{x:Static lang:Lang.global_btnAdd}" />
                     </StackPanel>
 
-                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                    <StackPanel
+                        DockPanel.Dock="Bottom"
+                        Orientation="Horizontal"
+                        Visibility="{Binding VisWithdrawChipBookCHIPB, Converter={StaticResource BoolToVisibilityConverter}}">
                         <sc:ListViewEx
                             Width="600px"
                             ItemsSource="{Binding PokerTranCentreResponseECHIPResult}"

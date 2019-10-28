@@ -34404,6 +34404,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 抽佣.
+        /// </summary>
+        public static string txtGetPokerCommAmt {
+            get {
+                return ResourceManager.GetString("txtGetPokerCommAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 柴.
+        /// </summary>
+        public static string txtGetPokerProsCreditAmt {
+            get {
+                return ResourceManager.GetString("txtGetPokerProsCreditAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯入轉碼及上下數.
         /// </summary>
         public static string txtGetRollingAndWinLoss {
@@ -73433,6 +73451,15 @@ namespace RollsMary.Share.Resources {
         public static string typeMarkerActionType_POKER {
             get {
                 return ResourceManager.GetString("typeMarkerActionType_POKER", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POKER柴.
+        /// </summary>
+        public static string typeMarkerActionType_POKERPROS {
+            get {
+                return ResourceManager.GetString("typeMarkerActionType_POKERPROS", resourceCulture);
             }
         }
         

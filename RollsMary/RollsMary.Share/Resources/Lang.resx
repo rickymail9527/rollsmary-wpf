@@ -32851,4 +32851,13 @@
   <data name="txtPokerProsCreditAmt" xml:space="preserve">
     <value>Poker柴額</value>
   </data>
+  <data name="txtGetPokerCommAmt" xml:space="preserve">
+    <value>抽佣</value>
+  </data>
+  <data name="txtGetPokerProsCreditAmt" xml:space="preserve">
+    <value>柴</value>
+  </data>
+  <data name="typeMarkerActionType_POKERPROS" xml:space="preserve">
+    <value>POKER柴</value>
+  </data>
 </root>
