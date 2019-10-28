@@ -662,7 +662,9 @@
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CRMReportService\" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="DataContext\SUNVIP.dbml.layout">
       <DependentUpon>SUNVIP.dbml</DependentUpon>
@@ -672,9 +674,6 @@
     <None Include="DataContext\SUNMDKPI.dbml.layout">
       <DependentUpon>SUNMDKPI.dbml</DependentUpon>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\CRMReportService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
