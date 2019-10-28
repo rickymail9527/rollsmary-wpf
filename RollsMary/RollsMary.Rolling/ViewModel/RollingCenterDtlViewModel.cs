@@ -3527,6 +3527,7 @@ namespace RollsMary.Rolling.ViewModel {
                 wCurrCode = pRecord.wCurrCode,
                 wCName = pRecord.wAgentCName,
                 wRateType = Convert.ToChar(RateType),
+                wChipCode = wChipCode
             }, true);
 
         }
