@@ -68217,6 +68217,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 禮遇清單.
+        /// </summary>
+        public static string typeBENEFITTOLIST_Core {
+            get {
+                return ResourceManager.GetString("typeBENEFITTOLIST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新增積分調整.
         /// </summary>
         public static string typeBFTRANTRANSFERDTL_Core {
