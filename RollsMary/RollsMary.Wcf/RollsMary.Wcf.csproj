@@ -443,6 +443,11 @@
     <Content Include="ExcelTemplate\RptRemittanceV2_Cage.xlsx" />
     <Content Include="ExcelTemplate\RptBlackListTranLog.xlsx" />
     <Content Include="ExcelTemplate\RptRollingCenterListTemp.xlsx" />
+    <Content Include="ExcelTemplate\ExRptAgentStatusTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentAccTypeGUpDownLevel.xlsx" />
+    <Content Include="ExcelTemplate\RptHighDepositAgentLst.xlsx" />
+    <Content Include="ExcelTemplate\RptMembership.xlsx" />
+    <Content Include="ExcelTemplate\RptRoveTranDetail.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
