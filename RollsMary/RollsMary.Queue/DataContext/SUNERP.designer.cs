@@ -82,6 +82,14 @@ namespace RollsMary.Queue.DataContext {
             IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pokaiAppRID, pokerTranRid);
             return ((ISingleResult<GetPokerTran_ByRowIDResult>)(result.ReturnValue));
         }
+
+        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "spa.SetSMSQueProcsIOUForOverOutstandingHalf")]
+        public ISingleResult<SetSMSQueProcsIOUForOverOutstandingHalfResult> SetSMSQueProcsIOUForOverOutstandingHalf([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(30)")] string pGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Bit")] System.Nullable<bool> pIsSpecial, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] ref string pErrMsg) {
+            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pGuid, pIsSpecial, pErrCode, pErrMsg);
+            pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+            pErrMsg = ((string)(result.GetParameterValue(3)));
+            return ((ISingleResult<SetSMSQueProcsIOUForOverOutstandingHalfResult>)(result.ReturnValue));
+        }
     }
 
     public partial class GetFundInBPlayInfoResult {
@@ -1033,6 +1041,26 @@ namespace RollsMary.Queue.DataContext {
             set {
                 if ((this._Location != value)) {
                     this._Location = value;
+                }
+            }
+        }
+    }
+
+    public partial class SetSMSQueProcsIOUForOverOutstandingHalfResult {
+
+        private System.Nullable<bool> _IsOver;
+
+        public SetSMSQueProcsIOUForOverOutstandingHalfResult() {
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_IsOver", DbType = "Bit")]
+        public System.Nullable<bool> IsOver {
+            get {
+                return this._IsOver;
+            }
+            set {
+                if ((this._IsOver != value)) {
+                    this._IsOver = value;
                 }
             }
         }
