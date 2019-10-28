@@ -117,6 +117,9 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 decimal _rounding = SysInfo.ChipList.Where(s => s.wCompNo == LoginInfo.wCompNo && s.wChipCode == wChipCode).Select(x => x.wRollingRounding).FirstOrDefault();
 
                 decimal _NewwSourceAmt = _rounding != 0 ? Math.Floor(value / _rounding) * _rounding : value;
+                if (value != _NewwSourceAmt) {
+                    _NewwSourceAmt = _NewwSourceAmt + _rounding;
+                }
 
                 Set(() => wCheckOutChipAmt, ref _wCheckOutChipAmt, _NewwSourceAmt);
             }
