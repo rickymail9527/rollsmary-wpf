@@ -1,0 +1,98 @@
+1.[SUNERP].[dbo].[AgentProfileBPlayRatio]
+2.[SUNERP].[dbo].[AgentProfileCommSet]
+3.[SUNERP].[dbo].[AgentProfileCommSetHist]
+4.[SUNERP].[dbo].[AgentProfileConditionSet]
+5.[SUNERP].[dbo].[AgentProfileConditionSetCreditHist]
+6.[SUNERP].[dbo].[AgentProfileHoldChipTran]
+7.[SUNERP].[dbo].[AgentProfileOverdueMarkerSet]
+8.[SUNERP].[dbo].[AgentProfileSet]
+9.[SUNERP].[dbo].[treAgentProfileBPlayRatio]
+10.[SUNERP].[dbo].[treAgentProfileCommSet]
+11.[SUNERP].[dbo].[treAgentProfileCommSetLog]
+12.[SUNERP].[dbo].[treAgentProfileConditionSet]
+13.[SUNERP].[dbo].[treAgentProfileConditionSetCreditHist]
+14.[SUNERP].[dbo].[treAgentProfileHoldChipTran]
+15.[SUNERP].[dbo].[treAgentProfileOverdueMarkerSet] 
+16.[SUNERP].[dbo].[treAgentProfileSet]
+17.[SUNERP].[apiGet].[SUN_GetAgentChipTranList]
+18.[SUNERP].[apiGet].[SUN_GetAgentChipTranDtl]
+19.[SUNERP].[apiGet].[SUN_GetAgentListByUpLvlAgentCodeIn]
+20.[SUNERP].[apiGet].[SUN_GetAgentProfileBPlayRatioCompList]
+21.[SUNERP].[apiGet].[SUN_GetAgentProfileBPlayRatioList]
+22.[SUNERP].[apiGet].[SUN_GetAgentProfileCommSetCompList]
+23.[SUNERP].[apiGet].[SUN_GetAgentProfileCommSetCurrCodeList]
+24.[SUNERP].[apiGet].[SUN_GetAgentProfileCommSetList]
+25.[SUNERP].[apiGet].[SUN_GetAgentProfileCommSetLocationList]
+26.[SUNERP].[apiGet].[SUN_GetAgentProfileConditionSet]
+27.[SUNERP].[apiGet].[SUN_GetAgentProfileConditionSetList]
+28.[SUNERP].[apiGet].[SUN_GetAgentProfileDownConditionSet]
+29.[SUNERP].[apiGet].[SUN_GetAgentProfileHoldChipTranList]
+30.[SUNERP].[apiGet].[SUN_GetAgentProfileOverdueMarkerSet]
+31.[SUNERP].[apiGet].[SUN_GetAgentProfileSelfConditionSet]
+32.[SUNERP].[apiGet].[SUN_GetAgentProfileSetting]
+33.[SUNERP].[apiSet].[SUN_SetAgentProfileBPlayRatio]
+34.[SUNERP].[apiSet].[SUN_SetAgentProfileBPlayRatioComp]
+35.[SUNERP].[apiSet].[SUN_SetAgentProfileCancelHoldChipTran]
+36.[SUNERP].[apiSet].[SUN_SetAgentProfileCommSet]
+37.[SUNERP].[apiSet].[SUN_SetAgentProfileConditionSet]
+38.[SUNERP].[apiSet].[SUN_SetAgentProfileDownConditionSet]
+39.[SUNERP].[apiSet].[SUN_SetAgentProfileHoldChipTran]
+40.[SUNERP].[apiSet].[SUN_SetAgentProfileOverdueMarkerSet]
+41.[SUNERP].[apiSet].[SUN_SetAgentProfileSelfConditionSet]
+42.[SUNERP].[spa].[Action_SetAgentProfileCondSet]
+43.[SUNERP].[spa].[Action_SetAgentProfileOverdueMarkerSet]
+44.[SUNERP].[spa].[Action_SetAgentProfileSelfConditionSet]
+45.[SUNERP].[spa].[SetAgentProfileBPlayRatio]
+46.[SUNERP].[spa].[SetAgentProfileCommSet]
+47.[SUNERP].[spa].[SetAgentProfileConditionSet]
+48.[SUNERP].[spa].[SetAgentProfileConditionSetCreditHist]
+49.[SUNERP].[spa].[SetAgentProfileHoldChipTran]
+50.[SUNERP].[spa].[SetAgentProfileOverdueMarkerSet]
+51.[SUNERP].[spa].[SetProcessAgentProfileBPlayRatio]
+52.[SUNERP].[spa].[SetProcessAgentProfileCommSet]
+53.[SUNERP].[spa].[SetProcessAgentProfileConditionSet]
+54.[SUNERP].[spa].[SetProcessAgentProfileConditionSetCreditHist]
+55.[SUNERP].[spa].[SetProcessAgentProfileHoldChipTran]
+56.[SUNERP].[spa].[SetProcessAgentProfileOverdueMarkerSet]
+57.[SUNERP].[spq].[GetAgentOverdueMarkerSummaryByAgentCodeIn]
+58.[SUNERP].[spq].[GetAgentProfileActualCommSetList]
+59.[SUNERP].[spq].[GetAgentProfileBPlayRatioList]
+60.[SUNERP].[spq].[GetAgentProfileCheckInSMSSet]
+61.[SUNERP].[spq].[GetAgentProfileCommSetList]
+62.[SUNERP].[spq].[GetAgentProfileConditionSet] 
+63.[SUNERP].[spq].[GetAgentProfileConditionSetByAgentCodeIn]
+64.[SUNERP].[spq].[GetAgentProfileConditionSetList] 
+65.[SUNERP].[spq].[GetAgentProfileOverdueMarkerSet]
+66.[SUNERP].[spq].[GetAgentProfileSet]
+67.[SUNERP].[spq].[GetAgentSummaryProfileNotifyByAgentCodeIn]
+68.[SUNERP].[spq].[GetDefaultAgentProfileConditionSet]
+69.[SUNERP].[spq].[GetDownLvlAgentProfileConditionSetCreditHistList]
+70.[SUNERP].[spq].[GetDownLvlAgentProfileHoldChipTranList]
+71.[SUNERP].[spa].[GetAutoGenRefNo]
+72.[SUNERP].[apiGet].[SUN_GetAllCurrList]
+73.[SUNERP].[apiGet].[SUN_GetCurrListByCompNo]
+
+74.Insert data into RollsMary.dbo.SysTable
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.SysTable WHERE ItemCode = 'AUTOGEN_AGENTPROFILEHOLDCHIPTRAN_REFNOLEN')
+BEGIN
+	INSERT INTO RollsMary.dbo.SysTable
+	(
+		ItemCode,
+		ItemDesc,
+		ItemValue,
+		ItemType,
+		CompNo,
+		IsEditByUser,
+		LocationGrp
+	)
+	VALUES
+	(   'AUTOGEN_AGENTPROFILEHOLDCHIPTRAN_REFNOLEN',  -- ItemCode - varchar(50)
+		N'Auto Generate AgentProfileHoldChipTran Refer No Length', -- ItemDesc - nvarchar(200)
+		N'6', -- ItemValue - nvarchar(4000)
+		'COMP_CTRL',  -- ItemType - varchar(10)
+		0,   -- CompNo - int
+		1,   -- IsEditByUser - smallint
+		''   -- LocationGrp - varchar(15)
+		)
+END
