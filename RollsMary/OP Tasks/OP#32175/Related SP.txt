@@ -1,5 +1,6 @@
 ﻿[spq].[GetAgentAccountTypeTranV2Lst]  
-[spa].[SetAgentAccountTypeTranV2]     
+[spa].[SetAgentAccountTypeTranV2]   
+[spa].[SetAgentAccountTypeTranV4]   
 [spa].[SetProcessAgentAccountType]
 [spa].[DailyAgentAccountTypeUpDownV4]  
 [spa].[ProcessAgentTypeImport]

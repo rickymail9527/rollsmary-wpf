@@ -1,1 +1,22 @@
 ﻿SUNERP.spq.GetRptRoveTranDetail 
+
+
+
+--INSERT 巨額交易資料報表 功能
+IF NOT EXISTS (SELECT 1 FROM  mFunction WHERE wFunctionCd='RROVETRANDETAILRPT')
+BEGIN
+	INSERT INTO dbo.mFunction VALUES
+	( 'RROVETRANDETAILRPT', 'ROVERPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 2, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ), 
+	( 'RROVETRANDETAILRPT', 'ROVERPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 2, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' )
+END 
+
+
+--insert 巨額交易資料報表 條件(戶口\地區 場館\時間段)
+IF NOT EXISTS (SELECT  1 FROM  mParam WHERE wFunctionCd ='RROVETRANDETAILRPT')
+BEGIN
+	INSERT INTO dbo.mParam( wFunctionCd,wParamName,wLabelName,wParamType, wDesc, wSourceType,wSource,wInputValidation,
+	wIsNull,wInternalRemark,wHasAllOption,wSort)VALUES
+	('RROVETRANDETAILRPT', 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}', 'global_txtAgent', 'UC_AGENT', N'', NULL, NULL, NULL, 'Y', N'戶口', 'N', 1 ),
+	('RROVETRANDETAILRPT', 'pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCageCodeIn={9}', 'global_txtComp', 'UC_COMP_D', N'', NULL, NULL, NULL, 'N', N'地區和公司', 'N', 2 ),
+	('RROVETRANDETAILRPT', 'pFDate={0}&pTDate={1}', '', 'UC_DATE_P', N'', NULL, NULL, NULL, 'N', N'時間段', 'N', 3 )
+END 
