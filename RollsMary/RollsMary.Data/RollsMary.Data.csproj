@@ -4038,6 +4038,11 @@
     <Compile Include="RequestModels\WebApi\WriteApiLogRt.cs" />
     <Compile Include="RequestModels\WebApi\WriteCustTelebetLogRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_GetAgentRt.cs" />
+    <Compile Include="RollsMaryDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RollsMaryDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Service References\WS_CRM\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -4392,6 +4397,17 @@
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="RollsMaryDataSet.xsc">
+      <DependentUpon>RollsMaryDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="RollsMaryDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RollsMaryDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RollsMaryDataSet.xss">
+      <DependentUpon>RollsMaryDataSet.xsd</DependentUpon>
     </None>
     <None Include="Service References\WS_CRM\RollsMary.Data.WS_CRM.Result.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>

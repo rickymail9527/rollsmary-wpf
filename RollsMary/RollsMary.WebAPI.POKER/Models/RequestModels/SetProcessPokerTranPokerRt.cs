@@ -70,6 +70,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "updated_at")]
         public DateTime? UpdDT { get; set; }
 
+        [JsonProperty(PropertyName = "table_type")]
+        public string TableType { get; set; }
+
         [JsonProperty(PropertyName = "player_lst")]
         public List<SetProcessPokerTranPlayerItem> PokerTranPlayer { get; set; }
 
@@ -97,6 +100,7 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         public string PrivacyView { get; set; }
         public DateTime? CrtTimestamp { get; set; }
         public DateTime? UpdDT { get; set; }
+        public string TableType { get; set; }
     }
 
     public class SetProcessPokerTranPlayerItem {

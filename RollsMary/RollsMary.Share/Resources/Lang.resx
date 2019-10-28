@@ -32231,6 +32231,7 @@
   <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
+  
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>

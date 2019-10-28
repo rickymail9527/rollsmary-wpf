@@ -61,19 +61,32 @@ namespace RollsMary.Poker.ViewModel {
 
         public override void Preload() {
             if (ParamIn != null) {
+                if (ParamIn.bActionType == ActionType.INSERT) {
+                    VisCustInfoPart1 = true;
+                    VisCustInfoPart2 = false;
+                    VisCustInfoPart3 = false;
+                    IsEnableNextStep = true;
+                    VisPreStepButton = Visibility.Hidden;
+                    IsAgent = "N";
+                } else {
+                    VisCustInfoPart1 = false;
+                    VisCustInfoPart2 = false;
+                    VisCustInfoPart3 = true;
+                }
+
                 Set_CommandEnable(CommandLst.AddCommand, false, false);
                 switch (ParamIn.bActionType) {
                     case ActionType.EDIT:
                         wTitleName = Lang.txtPokerAgentRollInfo_Edit;
-                        selectedAgentRollTran = ParamIn.bData as GetPokerTranAgentLstForPlaceV2Result;
+                        selectedAgentRollTran = ParamIn.bData as GetPokerTranAgentLstResult;
                         if (_selectedAgentRollTran != null) {
                             UcAgentVM.wAgentCodeIn = _selectedAgentRollTran.AgentCodeIn;
                             wRecstatus = _selectedAgentRollTran.PokerTranAgentRollStatus.ToString();
                             wCapitalAmt = _selectedAgentRollTran.CapitalAmt;
                             wPendingAmount = _selectedAgentRollTran.PendingAmount ?? 0;
                             wWinLossAmt = _selectedAgentRollTran.WinLossAmt;
-                            pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID;
-                            LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
+                            pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID ?? 0;
+                            LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID ?? 0, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
                             CapitalRemark = (__capitalRemarkList != null && __capitalRemarkList.Count() > 0) ? RemarkListToString("CAPITAL", __capitalRemarkList) : "";
                             LeaveRemark = (__leaveRemarkList != null && __leaveRemarkList.Count() > 0) ? RemarkListToString("LEAVE", __leaveRemarkList) : "";
                             StartUcDateVM.wDate = _selectedAgentRollTran.StartDT;
@@ -97,19 +110,20 @@ namespace RollsMary.Poker.ViewModel {
                             wRecstatus = "T";
                             IsEnableSendSMSButton = false;
                         }
-                        GetPokerAgentRollDtlListData(selectedAgentRollTran.PokerAgentRollRID);
+                        GetPokerAgentRollDtlListData(selectedAgentRollTran.PokerAgentRollRID ?? 0);
                         LoadPokerTranLst();
                         IsEditPlayer = true;
                         VisPokerAgentRollDtl = true;
                         break;
                     case ActionType.INSERT:
                         if (ParamIn.bData != null) {
-                            selectedAgentRollTran = ParamIn.bData as GetPokerTranAgentLstForPlaceV2Result;
+                            selectedAgentRollTran = ParamIn.bData as GetPokerTranAgentLstResult;
                             UcAgentVM.wAgentCodeIn = selectedAgentRollTran.AgentCodeIn;
                         }
+                        RollingCard = UcAgentVM.wAgentCode + selectedAgentRollTran.CardCode;
                         wTitleName = Lang.txtPokerAgentRollInfo_AddNew;
                         IsEditPlayer = false;
-                        UcAgentVM.wIsEnabled = true;
+                        UcAgentVM.wIsEnabled = false;
                         LoadPokerTranLst();
                         wRecStage = "ACTIVE";
 
@@ -119,6 +133,8 @@ namespace RollsMary.Poker.ViewModel {
                         StartUcDateVM.wTime = DateTime.UtcNow.AddHours(8);
                         EndUcDateVM.wDate = null;
                         EndUcDateVM.wDate = null;
+
+                        GetPitTranCustList(UcAgentVM.wAgentCodeIn);
                         break;
                 }
                 base.Preload();
@@ -210,6 +226,14 @@ namespace RollsMary.Poker.ViewModel {
                 }
             }
 
+            if (pFunctionCd == ViewModelCode.POPUPPOKERADDCUST) {
+                if (pRtn.bData != null) {
+                    GetPitTranCustList_PokerResult _NewCustData = pRtn.bData as GetPitTranCustList_PokerResult;
+                    PitTranPlayerLst.Add(_NewCustData);
+
+                }
+            }
+
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
@@ -284,8 +308,8 @@ namespace RollsMary.Poker.ViewModel {
         }
 
 
-        private DataList<GetPokerTranAgentLstForPlaceV2Result> _PokerTranAgentLst = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
-        public DataList<GetPokerTranAgentLstForPlaceV2Result> PokerTranAgentLst {
+        private DataList<GetPokerTranAgentLstResult> _PokerTranAgentLst = new DataList<GetPokerTranAgentLstResult>();
+        public DataList<GetPokerTranAgentLstResult> PokerTranAgentLst {
             get { return _PokerTranAgentLst; }
             set {
                 Set(() => PokerTranAgentLst, ref _PokerTranAgentLst, value);
@@ -373,8 +397,8 @@ namespace RollsMary.Poker.ViewModel {
 
 
 
-        private DataList<GetPokerTranAgentLstForPlaceV2Result> _PokerPlayerList = new DataList<GetPokerTranAgentLstForPlaceV2Result>();
-        public DataList<GetPokerTranAgentLstForPlaceV2Result> PokerPlayerList {
+        private DataList<GetPokerTranAgentLstResult> _PokerPlayerList = new DataList<GetPokerTranAgentLstResult>();
+        public DataList<GetPokerTranAgentLstResult> PokerPlayerList {
             get { return _PokerPlayerList; }
             set {
                 Set(() => PokerPlayerList, ref _PokerPlayerList, value);
@@ -567,6 +591,37 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
+
+        private bool _VisCustInfoPart1 = false;
+        public bool VisCustInfoPart1 {
+
+            get { return _VisCustInfoPart1; }
+            set {
+                Set(() => VisCustInfoPart1, ref _VisCustInfoPart1, value);
+                IsEnableNextStep = true;
+            }
+        }
+
+
+        private bool _VisCustInfoPart2 = false;
+        public bool VisCustInfoPart2 {
+
+            get { return _VisCustInfoPart2; }
+            set {
+                Set(() => VisCustInfoPart2, ref _VisCustInfoPart2, value);
+            }
+        }
+
+
+        private bool _VisCustInfoPart3 = false;
+        public bool VisCustInfoPart3 {
+
+            get { return _VisCustInfoPart3; }
+            set {
+                Set(() => VisCustInfoPart3, ref _VisCustInfoPart3, value);
+            }
+        }
+
         private List<Option> _AgentStageOptionLst = new List<Option>();
         public List<Option> AgentStageOptionLst {
 
@@ -586,8 +641,8 @@ namespace RollsMary.Poker.ViewModel {
         }
 
 
-        private GetPokerTranAgentLstForPlaceV2Result _selectedAgentRollTran;
-        public GetPokerTranAgentLstForPlaceV2Result selectedAgentRollTran {
+        private GetPokerTranAgentLstResult _selectedAgentRollTran;
+        public GetPokerTranAgentLstResult selectedAgentRollTran {
             get { return _selectedAgentRollTran; }
             set {
                 Set(() => selectedAgentRollTran, ref _selectedAgentRollTran, value);
@@ -804,6 +859,318 @@ namespace RollsMary.Poker.ViewModel {
         }
 
 
+        private GetPitTranCustList_PokerResult __PitTranAgentData;
+
+        public GetPitTranCustList_PokerResult PitTranAgentData {
+            get {
+                return __PitTranAgentData;
+            }
+
+            set {
+                Set(() => PitTranAgentData, ref __PitTranAgentData, value);
+                if (PitTranAgentData != null && PlayType == "AGENT") {
+                    IsEnableNextStep = true;
+                } else if (PitTranAgentData != null && PlayType == "PLAYER" && PitTranPlayerData != null) {
+                    IsEnableNextStep = true;
+                } else if (VisCustInfoPart1) {
+                    IsEnableNextStep = true;
+                } else {
+                    IsEnableNextStep = false;
+                }
+            }
+        }
+
+
+        private DataList<GetPitTranCustList_PokerResult> __PitTranAgentLst;
+
+        public DataList<GetPitTranCustList_PokerResult> PitTranAgentLst {
+            get {
+                return __PitTranAgentLst;
+            }
+
+            set {
+                Set(() => PitTranAgentLst, ref __PitTranAgentLst, value);
+            }
+        }
+
+
+        private DataList<GetPitTranCustList_PokerResult> __PitTranAgentLstByOperatorType;
+
+        public DataList<GetPitTranCustList_PokerResult> PitTranAgentLstByOperatorType {
+            get {
+                return __PitTranAgentLstByOperatorType;
+            }
+
+            set {
+                Set(() => PitTranAgentLstByOperatorType, ref __PitTranAgentLstByOperatorType, value);
+            }
+        }
+
+
+        private DataList<GetPitTranCustList_PokerResult> __PitTranPlayerLst;
+
+        public DataList<GetPitTranCustList_PokerResult> PitTranPlayerLst {
+            get {
+                return __PitTranPlayerLst;
+            }
+            set {
+                Set(() => PitTranPlayerLst, ref __PitTranPlayerLst, value);
+            }
+        }
+
+        private GetPitTranCustList_PokerResult __PitTranPlayerData;
+        public GetPitTranCustList_PokerResult PitTranPlayerData {
+            get {
+                return __PitTranPlayerData;
+            }
+
+            set {
+                Set(() => PitTranPlayerData, ref __PitTranPlayerData, value);
+                CustType = PitTranPlayerData.CustType;
+                CustIDType = PitTranPlayerData.IDType;
+                CustIDNo = PitTranPlayerData.IDNo;
+                CustCName = PitTranPlayerData.CName;
+                CustNickName = PitTranPlayerData.NickName;
+                CustRemark = PitTranPlayerData.CustRemark;
+                CustRID = PitTranPlayerData.ReferRID ?? 0;
+
+                if (PitTranAgentData != null && PlayType == "AGENT") {
+                    IsEnableNextStep = true;
+                } else if (PitTranAgentData != null && PlayType == "PLAYER" && PitTranPlayerData != null) {
+                    IsEnableNextStep = true;
+                } else if (VisCustInfoPart1) {
+                    IsEnableNextStep = true;
+                } else {
+                    IsEnableNextStep = false;
+                }
+            }
+
+        }
+
+        private string __Operator;
+        public string Operator {
+            get {
+                return __Operator;
+            }
+            set {
+                Set(() => Operator, ref __Operator, value);
+                GetPitTranCustListLst(Operator);
+            }
+        }
+
+        private string __IsAgent;
+        public string IsAgent {
+            get {
+                return __IsAgent;
+            }
+            set {
+                Set(() => IsAgent, ref __IsAgent, value);
+                PlayType = value == "Y" ? "AGENT" : "PLAYER";
+                if (value == "Y") {
+                    CustType = "";
+                    CustIDType = "";
+                    CustIDNo = "";
+                    CustCName = "";
+                    CustNickName = "";
+                    CustRemark = "";
+                    CustRID = 0;
+                    IsVisCustInfo = false;
+                    VisPitTranPlayerLst = Visibility.Hidden;
+                } else {
+                    CustType = "CUST";
+                    IsVisCustInfo = true;
+                    VisPitTranPlayerLst = Visibility.Visible;
+                }
+            }
+        }
+
+
+        private string __PlayType;
+        public string PlayType {
+            get {
+                return __PlayType;
+            }
+            set {
+                Set(() => PlayType, ref __PlayType, value);
+                if (PitTranAgentData != null && PlayType == "AGENT") {
+                    IsEnableNextStep = true;
+                } else if (PitTranAgentData != null && PlayType == "PLAYER" && PitTranPlayerData != null) {
+                    IsEnableNextStep = true;
+                } else if (VisCustInfoPart1) {
+                    IsEnableNextStep = true;
+                } else {
+                    IsEnableNextStep = false;
+                }
+            }
+        }
+
+
+
+
+        private string __SelectedDocumentType;
+        public string SelectedDocumentType {
+            get {
+                return __SelectedDocumentType;
+            }
+            set {
+                Set(() => SelectedDocumentType, ref __SelectedDocumentType, value);
+            }
+        }
+
+        private string __CustType;
+        public string CustType {
+            get {
+                return __CustType;
+            }
+            set {
+                Set(() => CustType, ref __CustType, value);
+                IsCust = value == "CUST" ? true : false;
+                if (CustRID == 0 && CustType == "WALKIN") {
+                    CustIDNo = "";
+                    CustIDType = "";
+                }
+            }
+        }
+
+        private string __CustIDType;
+        public string CustIDType {
+            get {
+                return __CustIDType;
+            }
+            set {
+                Set(() => CustIDType, ref __CustIDType, value);
+            }
+        }
+
+        private string __CustIDNo;
+        public string CustIDNo {
+            get {
+                return __CustIDNo;
+            }
+            set {
+                Set(() => CustIDNo, ref __CustIDNo, value);
+            }
+        }
+
+
+        private string __CustCName;
+        public string CustCName {
+            get {
+                return __CustCName;
+            }
+            set {
+                Set(() => CustCName, ref __CustCName, value);
+            }
+        }
+
+        private string __CustNickName;
+        public string CustNickName {
+            get {
+                return __CustNickName;
+            }
+            set {
+                Set(() => CustNickName, ref __CustNickName, value);
+            }
+        }
+
+        private string __CustRemark;
+        public string CustRemark {
+            get {
+                return __CustRemark;
+            }
+            set {
+                Set(() => CustRemark, ref __CustRemark, value);
+            }
+        }
+
+        private bool __IsAddNewCust = false;
+        public bool IsAddNewCust {
+            get {
+                return __IsAddNewCust;
+            }
+            set {
+                Set(() => IsAddNewCust, ref __IsAddNewCust, value);
+            }
+        }
+
+        private long __CustRID;
+        public long CustRID {
+            get {
+                return __CustRID;
+            }
+            set {
+                Set(() => CustRID, ref __CustRID, value);
+                if (CustRID == 0) {
+                    IsAddNewCust = true;
+                } else {
+                    IsAddNewCust = false;
+                }
+            }
+        }
+
+        private bool __IsCust;
+        public bool IsCust {
+            get {
+                return __IsCust;
+            }
+            set {
+                Set(() => IsCust, ref __IsCust, value);
+            }
+        }
+
+        private bool __IsVisCustInfo;
+        public bool IsVisCustInfo {
+            get {
+                return __IsVisCustInfo;
+            }
+            set {
+                Set(() => IsVisCustInfo, ref __IsVisCustInfo, value);
+            }
+        }
+
+        private Visibility __VisPreStepButton = Visibility.Hidden;
+        public Visibility VisPreStepButton {
+            get {
+                return __VisPreStepButton;
+            }
+            set {
+                Set(() => VisPreStepButton, ref __VisPreStepButton, value);
+            }
+        }
+
+
+        private Visibility __VisPitTranPlayerLst = Visibility.Hidden;
+        public Visibility VisPitTranPlayerLst {
+            get {
+                return __VisPitTranPlayerLst;
+            }
+            set {
+                Set(() => VisPitTranPlayerLst, ref __VisPitTranPlayerLst, value);
+            }
+        }
+
+
+        private bool __IsEnableNextStep = false;
+        public bool IsEnableNextStep {
+            get {
+                return __IsEnableNextStep;
+            }
+            set {
+                Set(() => IsEnableNextStep, ref __IsEnableNextStep, value);
+            }
+        }
+
+
+        private string __RollingCard;
+        public string RollingCard {
+            get {
+                return __RollingCard;
+            }
+            set {
+                Set(() => RollingCard, ref __RollingCard, value);
+            }
+        }
+
 
         #endregion
 
@@ -933,7 +1300,7 @@ namespace RollsMary.Poker.ViewModel {
             string _pPage = (pValue as object[])[0].ToString();
             string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
             object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
-            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = _pRecord as GetPokerTranAgentLstForPlaceV2Result;
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = _pRecord as GetPokerTranAgentLstResult;
             switch (_pPage) {
                 case "PopChipAmtPage":
                     CreatePopup(typeof(View.Popup.PokerAmtTypeView), ViewModelCode.POKERAMTTYPEVIEW, new ModelBase() { bData = GetPokerTranAgentLstData, bType = "ChipAmtType" }, true);
@@ -947,7 +1314,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private void Call_PokerAgentAddCapital(object pRecord) {
 
-            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstForPlaceV2Result;
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
             ModelBase _param = new ModelBase() {
                 bData = GetPokerTranAgentLstData,
                 bActionType = ActionType.EDIT,
@@ -1016,7 +1383,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private void Call_PokerEnd(object pRecord) {
 
-            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstForPlaceV2Result;
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
             ModelBase _param = new ModelBase() {
                 bData = GetPokerTranAgentLstData,
                 bActionType = ActionType.EDIT,
@@ -1039,7 +1406,7 @@ namespace RollsMary.Poker.ViewModel {
                 bFunctionCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bFlowCd = ViewModelCode.POPUPPOKERPLAYEREND,
                 bAgentCodeIn = GetPokerTranAgentLstData.AgentCodeIn,
-                bRowID = selectedAgentRollTran.PokerTranRID,
+                bRowID = selectedAgentRollTran.PokerTranRID ?? 0,
                 bRowID2 = selectedAgentRollTran.PokerTranAgentRollRID ?? 0
             };
             CreatePopup(typeof(PopupPokerEndView), _param.bFunctionCd, _param, false);
@@ -1070,7 +1437,7 @@ namespace RollsMary.Poker.ViewModel {
 
         /*     private void Call_PokerGameEnd() {
 
-                 //   GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstForPlaceV2Result;
+                 //   GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
                  ModelBase _param = new ModelBase() {
                      bData = PokerTranAgentLst,
                      bActionType = ActionType.EDIT,
@@ -1346,7 +1713,7 @@ namespace RollsMary.Poker.ViewModel {
 
             List<GetPokerTranAgentCapitalLstResult> __TempPokerTranAgentCapitalLst = new List<GetPokerTranAgentCapitalLstResult>();
 
-            if (__AgentData != null && __AgentData.PokerTranAgentRollStatus != 'N') {
+            if (__AgentData != null && ParamIn.bActionType == ActionType.EDIT) {
                 __AgentListItem.Add(new SetProcessPokerTranAgentItem {
                     PokerTranAgentRollRID = __AgentData.PokerTranAgentRollRID,
                     PokerAgentRollRID = __AgentData.PokerAgentRollRID,
@@ -1361,10 +1728,20 @@ namespace RollsMary.Poker.ViewModel {
                     UpdDT = __AgentData.UpdDT,
                     SeatID = wSeatID,
                     SeatType = "SIT",
-                    PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus).ToString()
+                    PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus).ToString(),
+                    CompNo = __AgentData.CompNo,
+                    CageCodeIn = __AgentData.CageCodeIn,
+                    PlayType = IsAgent == "Y" ? "AGENT" : "PLAYER",
+                    CustType = CustType,
+                    CustRid = CustRID,
+                    CustCName = CustCName,
+                    CustNickName = CustNickName,
+                    CustIDType = CustIDType,
+                    CustIDNo = CustIDNo,
+                    CustRemark = CustRemark
                 }
                );
-            } else if (__AgentData != null && __AgentData.PokerTranAgentRollStatus == 'N') {
+            } else if (__AgentData != null && ParamIn.bActionType == ActionType.INSERT) {
                 __AgentListItem.Add(new SetProcessPokerTranAgentItem {
                     PokerTranAgentRollRID = 0,
                     PokerAgentRollRID = __AgentData.PokerAgentRollRID,
@@ -1375,13 +1752,21 @@ namespace RollsMary.Poker.ViewModel {
                     StartDT = StartUcDateVM.wDateTime,
                     EndDT = EndUcDateVM.wDateTime,
                     RecStage = __AgentData.RecStage,
-                    UpdBy = base.UpdateUserRid,
+                    UpdBy = ParamIn.bRowID,
                     UpdDT = DateTime.UtcNow.AddHours(8),
                     SeatID = wSeatID,
                     SeatType = "SIT",
                     PokerTranAgentRollStatus = "A",
                     CompNo = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CompNo,
                     CageCodeIn = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CageCodeIn,
+                    PlayType = IsAgent == "Y" ? "AGENT" : "PLAYER",
+                    CustType = CustType,
+                    CustRid = CustRID,
+                    CustCName = CustCName,
+                    CustNickName = CustNickName,
+                    CustIDType = CustIDType,
+                    CustIDNo = CustIDNo,
+                    CustRemark = CustRemark
                 }
              );
             } else {
@@ -1402,6 +1787,14 @@ namespace RollsMary.Poker.ViewModel {
                     PokerTranAgentRollStatus = "A",
                     CompNo = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CompNo,
                     CageCodeIn = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CageCodeIn,
+                    PlayType = IsAgent == "Y" ? "AGENT" : "PLAYER",
+                    CustType = CustType,
+                    CustRid = CustRID,
+                    CustCName = CustCName,
+                    CustNickName = CustNickName,
+                    CustIDType = CustIDType,
+                    CustIDNo = CustIDNo,
+                    CustRemark = CustRemark
                 }
               );
             }
@@ -1481,7 +1874,7 @@ namespace RollsMary.Poker.ViewModel {
 
         private void Call_EditPokerPlayer(Object pRecord) {
 
-            GetPokerTranAgentLstForPlaceV2Result GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstForPlaceV2Result;
+            GetPokerTranAgentLstResult GetPokerTranAgentLstData = pRecord as GetPokerTranAgentLstResult;
             ModelBase _param = new ModelBase() {
                 bData = GetPokerTranAgentLstData,
                 bActionType = ActionType.EDIT,
@@ -1645,7 +2038,7 @@ namespace RollsMary.Poker.ViewModel {
         private async void LoadData(bool search = false) {
             try {
                 IsBusy = true;
-                GetPokerTranAgentLstForPlaceV2Rp GetPokerTranAgentLst = await _repository.GetPokerTranAgentLstForPlaceV2Async(new GetPokerTranAgentLstForPlaceV2Rt { pPokerTranRID = selectedAgentRollTran.PokerTranRID });
+                GetPokerTranAgentLstRp GetPokerTranAgentLst = await _repository.GetPokerTranAgentLstAsync(new GetPokerTranAgentLstRt { pPokerTranRID = selectedAgentRollTran.PokerTranRID });
                 _selectedAgentRollTran = GetPokerTranAgentLst.wLst.Where(q => q.PokerAgentRollRID == _selectedAgentRollTran.PokerAgentRollRID).FirstOrDefault();
                 if (_selectedAgentRollTran != null) {
                     UcAgentVM.wAgentCodeIn = _selectedAgentRollTran.AgentCodeIn;
@@ -1653,8 +2046,8 @@ namespace RollsMary.Poker.ViewModel {
                     wCapitalAmt = _selectedAgentRollTran.CapitalAmt;
                     wPendingAmount = _selectedAgentRollTran.PendingAmount ?? 0;
                     wWinLossAmt = _selectedAgentRollTran.WinLossAmt;
-                    pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID;
-                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
+                    pPokerAgentRollRid = _selectedAgentRollTran.PokerAgentRollRID ?? 0;
+                    LoadCapitalAmtTypeLst(_selectedAgentRollTran.PokerAgentRollRID ?? 0, _selectedAgentRollTran.PokerTranAgentRollRID ?? 0, "CAPITAL");
                     CapitalRemark = (__capitalRemarkList != null && __capitalRemarkList.Count() > 0) ? RemarkListToString("CAPITAL", __capitalRemarkList) : "";
                     LeaveRemark = (__leaveRemarkList != null && __leaveRemarkList.Count() > 0) ? RemarkListToString("LEAVE", __leaveRemarkList) : "";
                     StartUcDateVM.wDate = _selectedAgentRollTran.StartDT;
@@ -1678,7 +2071,7 @@ namespace RollsMary.Poker.ViewModel {
                     wRecstatus = "T";
                     IsEnableSendSMSButton = false;
                 }
-                GetPokerAgentRollDtlListData(selectedAgentRollTran.PokerAgentRollRID);
+                GetPokerAgentRollDtlListData(selectedAgentRollTran.PokerAgentRollRID ?? 0);
                 //  LoadPokerTranLst();
 
 
@@ -1871,6 +2264,105 @@ namespace RollsMary.Poker.ViewModel {
             if (_rp.msg == "OK") {
                 PokerAgentRollDtlByAgentCodeInResult = new DataList<GetPokerAgentRollDtl_ByAgentCodeInResult>(_rp.wResult);
             }
+        }
+
+        protected RelayCommand __PreStepCommand;
+        public RelayCommand PreStepCommand {
+            get {
+                return __PreStepCommand ??
+                       (__PreStepCommand =
+                           new RelayCommand(() => PreStep())
+                       );
+            }
+        }
+
+        protected RelayCommand __NextStepCommand;
+        public RelayCommand NextStepCommand {
+            get {
+                return __NextStepCommand ??
+                       (__NextStepCommand =
+                           new RelayCommand(() => NextStep())
+                       );
+            }
+        }
+
+        public void PreStep() {
+            if (VisCustInfoPart2 == true) {
+                VisCustInfoPart1 = true;
+                VisCustInfoPart2 = false;
+                VisCustInfoPart3 = false;
+                VisPreStepButton = Visibility.Hidden;
+
+            } else if (VisCustInfoPart3 == true) {
+                VisCustInfoPart1 = false;
+                VisCustInfoPart2 = true;
+                VisCustInfoPart3 = false;
+                VisPreStepButton = Visibility.Visible;
+            }
+        }
+
+        public void NextStep() {
+            if (VisCustInfoPart1 == true) {
+                VisCustInfoPart1 = false;
+                VisCustInfoPart2 = true;
+                VisCustInfoPart3 = false;
+                if (PitTranPlayerData != null && PlayType == "PLAYER" && PitTranAgentData != null) {
+                    IsEnableNextStep = true;
+                } else if (PlayType == "AGENT" && PitTranAgentData != null) {
+                    IsEnableNextStep = true;
+                } else {
+                    IsEnableNextStep = false;
+                }
+
+
+                VisPreStepButton = Visibility.Visible;
+            } else if (VisCustInfoPart2 == true) {
+                VisCustInfoPart1 = false;
+                VisCustInfoPart2 = false;
+                VisCustInfoPart3 = true;
+                VisPreStepButton = Visibility.Visible;
+            } else if (VisCustInfoPart3 == true) {
+                Save_Data();
+            }
+        }
+
+        private ICommand __Call_AddPokerCustomerCommand;
+        public ICommand Call_AddPokerCustomerCommand {
+            get {
+                if (__Call_AddPokerCustomerCommand == null) {
+                    __Call_AddPokerCustomerCommand = new RelayCommand(() => Call_AddPokerCustomer());
+                }
+                return __Call_AddPokerCustomerCommand;
+            }
+        }
+
+        private void GetPitTranCustListLst(string CustType) {
+            if (PitTranAgentLst != null && PitTranAgentLst.Count() > 0) {
+                PitTranAgentLstByOperatorType = new DataList<GetPitTranCustList_PokerResult>();
+                PitTranAgentLstByOperatorType = new DataList<GetPitTranCustList_PokerResult>(PitTranAgentLst.Where(q => q.CustType == CustType).ToList());
+            }
+        }
+
+        private void GetPitTranCustList(string AgentCodeIn) {
+
+            GetPitTranCustList_PokerRp _rtn2 = _repository.GetPitTranCustList_Poker(new GetPitTranCustList_PokerRt() {
+                pAgentCodeIn = AgentCodeIn
+            });
+
+            PitTranAgentLst = new DataList<GetPitTranCustList_PokerResult>(_rtn2.wLst.ToList().Where(q => q.CustType == "BOSS" || q.CustType == "AUTH" || q.CustType == "OWNER"));
+            PitTranPlayerLst = new DataList<GetPitTranCustList_PokerResult>(_rtn2.wLst.ToList().Where(q => q.CustType == "CUST" || q.CustType == "WALKIN"));
+        }
+
+        private void Call_AddPokerCustomer() {
+            CustType = "CUST";
+            CustIDType = "";
+            CustIDNo = "";
+            CustCName = "";
+            CustNickName = "";
+            CustRemark = "";
+            CustRID = 0;
+            PitTranPlayerData = new GetPitTranCustList_PokerResult();
+            CreatePopup(typeof(View.Popup.PopupPokerAddCustView), ViewModelCode.POPUPPOKERADDCUST, new ModelBase() { bActionType = ActionType.INSERT }, false);
         }
 
         #endregion

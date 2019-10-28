@@ -295,7 +295,7 @@ namespace RollsMary.WebAPI.POKER.Info {
 
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
-                    List<GetPokerTranLstResult> _resultList = _dc.GetPokerTranLst(pRt.pAgentCodeIn, "", 0, pRt.pFromPokerDate, pRt.pToPokerDate, "", "OPEN,PENDING", "").ToList();
+                    List<GetPokerTranLstResult> _resultList = _dc.GetPokerTranLst(pRt.pAgentCodeIn, "", pRt.pCompNo, pRt.pCageCodeIn, pRt.pFromPokerDate, pRt.pToPokerDate, "", "OPEN,PENDING", "").ToList();
                     if (_resultList.Count() > 0) {
 
 
@@ -335,7 +335,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 UpdByCName = item.UpdByCName,
                                 UpdDT = item.UpdDT,
                                 AgentCodeIn = item.AgentCodeIn,
-                                AgentRecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.AgentRecStage, "PokerTranAgent"))
+                                AgentRecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.AgentRecStage, "PokerTranAgent")),
+                                TableType = item.TableType
 
                             });
                         }
@@ -542,6 +543,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                             _rtn.CrtTimestamp = _result.CrtTimestamp;
                             _rtn.UpdByCName = String.IsNullOrEmpty(_result.UpdByCName) ? "" : _result.UpdByCName;
                             _rtn.UpdDT = _result.UpdDT;
+                            _rtn.TableType = _result.TableType;
                         }
                         if (_resultLst.Count() > 0) {
                             foreach (GetPokerTranAgentLstResult item in _resultLst) {
@@ -676,6 +678,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                             __pokerTran.PrivacyView = Convert.ToString(__mapping.ReturnToSunerpOption("PrivacyView", pRt.PrivacyView, "PokerTran"));
                             __pokerTran.CrtTimestamp = pRt.CrtTimestamp;
                             __pokerTran.UpdDT = pRt.UpdDT;
+                            __pokerTran.TableType = pRt.TableType;
 
                             __pokerTranList.Add(__pokerTran);
                             string _pXMLPokerStr = Transform.ToXML<SetProcessPokerTranPokerItem>(__pokerTranList).InnerXml;

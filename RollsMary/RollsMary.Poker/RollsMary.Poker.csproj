@@ -240,6 +240,9 @@
     <Compile Include="View\Popup\PopupPokerAddPlayerView.xaml.cs">
       <DependentUpon>PopupPokerAddPlayerView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopupPokerAddCustView.xaml.cs">
+      <DependentUpon>PopupPokerAddCustView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupPokerEventDtlView.xaml.cs">
       <DependentUpon>PopupPokerEventDtlView.xaml</DependentUpon>
     </Compile>
@@ -613,6 +616,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopupPokerAddPlayerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupPokerAddCustView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
