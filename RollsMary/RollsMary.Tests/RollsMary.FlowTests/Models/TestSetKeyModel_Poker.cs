@@ -1,12 +1,11 @@
 ﻿using System;
 
-namespace RollsMary.UnitTest.Models
-{
-    public class TestSetPokerKeyModel {
-        public string AgentCodeIn { get; set; }        
+namespace RollsMary.Data.FlowTests.Models {
+    public class TestSetKeyModel_Poker {
+        public string AgentCodeIn { get; set; }
         public long PokerTranRID { get; set; }
         public string RefNo { get; set; }
-        public long CentreApprRID { get; set; }       
+        public long CentreApprRID { get; set; }
         public string PokaiAppRID { get; set; }
         public long TableRID { get; set; }
         public long PokerTranAgentRollRID { get; set; }
@@ -16,5 +15,7 @@ namespace RollsMary.UnitTest.Models
         public string RollingCentreRefNo { get; set; }
         public string RollingGuid { get; set; }
         public long RollingRID { get; set; }
+        public long RefRID { get; set; }
+        public string CentreGuid { get; set; }
     }
 }

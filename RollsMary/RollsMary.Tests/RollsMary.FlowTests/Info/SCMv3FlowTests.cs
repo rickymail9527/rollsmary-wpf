@@ -23,6 +23,7 @@ using RollsMary.Data.RequestModels.Store;
 using RollsMary.Data.DataContext.SUNERP.TelebetContext;
 using RollsMary.Data.RequestModels.Rolling;
 using RollsMary.Data.DataContext.RollingContext;
+using RollsMary.Data.FlowTests.Models;
 using System.Transactions;
 
 namespace RollsMary.Data.FlowTests {
@@ -1142,7 +1143,8 @@ namespace RollsMary.Data.FlowTests {
                 string _scm_AssignRID_str = "";
                 long _walletRID = 0;
                 string _guid_Member = "";
-                TestSetKeyModel _setKey = new TestSetKeyModel {
+
+                TestSetKeyModel_Scm _setKey = new TestSetKeyModel_Scm {
                     wAgentCodeIn = "",
                     wCustomerRID = 0,
                     wAdmissionID = 0,
@@ -1282,7 +1284,7 @@ namespace RollsMary.Data.FlowTests {
                             SetTelebetWalletCashout(_t, ref _chipRID_Wallet, ref _rtnList, ref _rtnMsg);
                             _setKey.wChipRID_Wallet = _chipRID_Wallet.ToString();
 
-                        } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {                      
+                        } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {
                             Func.DataCompare(__sGUIDForTestBatchNo, _t, JsonConvert.SerializeObject(_setKey), _isContinue, __testLogConnection, __projectName, ref _rtnMsg);
 
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel") {
