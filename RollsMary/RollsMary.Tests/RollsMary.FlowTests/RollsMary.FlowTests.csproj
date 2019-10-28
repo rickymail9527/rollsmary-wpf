@@ -65,6 +65,9 @@
     <Compile Include="Info\PokerFlowTests.cs" />
     <Compile Include="Info\SCMv3FlowTests.cs" />
     <Compile Include="Info\SMSFlowTests.cs" />
+    <Compile Include="Models\TestSetKeyModel_Poker.cs" />
+    <Compile Include="Models\TestSetKeyModel_Scm.cs" />
+    <Compile Include="Models\TestSetKeyModel_Sms.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -112,6 +115,7 @@
     </None>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
       <ItemGroup>

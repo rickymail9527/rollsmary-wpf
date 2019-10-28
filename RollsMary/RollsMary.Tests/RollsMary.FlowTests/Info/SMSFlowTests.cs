@@ -27,6 +27,7 @@ using RollsMary.Data.DataContext.SMSContext;
 using RollsMary.Queue.Infos;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.CRM;
+using RollsMary.Data.FlowTests.Models;
 
 namespace RollsMary.Data.FlowTests {
     [TestFixture()]
@@ -69,7 +70,7 @@ namespace RollsMary.Data.FlowTests {
                 throw;
             }
         }
-     
+
         [Test()]
         public void SetSmsIOUTranTest() {
             /*
@@ -103,24 +104,11 @@ namespace RollsMary.Data.FlowTests {
                 long _agentLockRID = 0;
                 string _guid = "";
 
-                TestSetPokerKeyModel _setKey = new TestSetPokerKeyModel {
-                    AgentCodeIn = "",
-                    PokerTranRID = 0,
-                    RefNo = "",
-                    CentreApprRID = 0,
-                    PokaiAppRID = "",
-                    TableRID = 0,
-                    PokerTranAgentRollRID = 0,
-                    PokerAgentRollRID = 0,
-                    RollTranNo = "",
-                    RollingCentreBatchGuid = "",
-                    RollingCentreRefNo = "",
-                    RollingGuid = "",
-                    RollingRID = 0,
+                TestSetKeyModel_Sms _setKey = new TestSetKeyModel_Sms {
                     RefRID = 0,
                     CentreGuid = ""
                 };
-              
+
                 SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
                 List<SetTransferCentreResult> _transferCentreRp = new List<SetTransferCentreResult>();
                 foreach (TestFlowCaseModel _t in _tcl) {
@@ -129,7 +117,7 @@ namespace RollsMary.Data.FlowTests {
                     object _rtnList = null;
                     //long _dummyValue = 0;
                     //string _tmpStr = "";
-                                     
+
                     try {
                         if (_t.wAction == "Set" && _t.wMethod == "SetAgentLock") {
                             SetAgentLock(_t, ref _agentLockToken, ref _agentLockRID, ref _rtnList, ref _rtnMsg);
@@ -145,7 +133,7 @@ namespace RollsMary.Data.FlowTests {
                         } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferSMS" && _isContinue) {
                             SetTransferSMSRt _rt = JsonConvert.DeserializeObject<SetTransferSMSRt>(_t.wParams);
                             List<Share.Models.SMS.SMSResultModel> _rp = new List<Share.Models.SMS.SMSResultModel>();
-                          
+
                             _rt.pRowID = _setKey.RefRID;
                             _rt.pGuid = _setKey.CentreGuid;
 
@@ -165,7 +153,7 @@ namespace RollsMary.Data.FlowTests {
                                 _t.wRtnMsg = _rtnMsg;
                                 _isContinue = false;
                             }
-                            
+
                         } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {
                             Func.DataCompare(__sGUIDForTestBatchNo, _t, JsonConvert.SerializeObject(_setKey), _isContinue, __testLogConnection, __projectName, ref _rtnMsg);
 
@@ -208,9 +196,9 @@ namespace RollsMary.Data.FlowTests {
             SetAgentLockRt _rt = JsonConvert.DeserializeObject<SetAgentLockRt>(pTestCase.wParams);
 
             if (_rt != null && pToken == "") {
-                 _token = Guid.NewGuid().ToString();
+                _token = Guid.NewGuid().ToString();
                 _rt.pAgentLockData.ForEach(fe => fe.wToken = _token);
-                pToken = _token;                
+                pToken = _token;
             } else {
                 _token = pToken;
                 _refRID = pRefRID;
@@ -221,7 +209,7 @@ namespace RollsMary.Data.FlowTests {
 
             List<SetAgentLockResult> _rp = __baseInfo.SetAgentLock(_rt, ref _rtnErrorCode, ref _rtnMsg);
 
-            if (_rtnErrorCode == 0) {                
+            if (_rtnErrorCode == 0) {
                 if (_rp != null && _rp.Count > 0) {
                     pRefRID = (long)_rp.Select(s => s.RowID).FirstOrDefault();
                     pTestCase.wRtnErrCode = 0;
@@ -242,7 +230,7 @@ namespace RollsMary.Data.FlowTests {
         private void SetTransferCentre(TestFlowCaseModel pTestCase, ref string pRefKey, ref long pRefRID, ref string pGuid, ref object pRtnList, ref string pRtnMsg) {
             int? _rtnErrorCode = 0;
             string _rtnMsg = "";
-           
+
             SetTransferCentreRt _rt = JsonConvert.DeserializeObject<SetTransferCentreRt>(pTestCase.wParams);
             pGuid = _rt.pGUID;
             List<SetTransferCentreResult> _rp = __baseInfo.SetTransferCentre(_rt, ref pGuid, ref _rtnErrorCode, ref _rtnMsg);
@@ -252,15 +240,15 @@ namespace RollsMary.Data.FlowTests {
 
                 if (_rp != null && _rp.Count > 0) {
                     SetTransferCentreResult _rc = _rp.FirstOrDefault();
-                    pRefRID = (long)_rc.RowID;                   
+                    pRefRID = (long)_rc.RowID;
                     pTestCase.wRtnErrCode = 0;
                     pTestCase.wRtnMsg = "OK";
                 } else {
                     pTestCase.wRtnErrCode = _rtnErrorCode;
-                    pTestCase.wRtnMsg = _rtnMsg;                 
+                    pTestCase.wRtnMsg = _rtnMsg;
                 }
                 pRtnList = _rp;
-                
+
             } else {
                 pTestCase.wRtnErrCode = _rtnErrorCode;
                 pTestCase.wRtnMsg = _rtnMsg;
