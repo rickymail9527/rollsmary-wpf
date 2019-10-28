@@ -319,7 +319,6 @@ namespace CRM.Booking.Service {
         }
         #endregion
 
-
         #region 簽證
         public ActionBookingVisaRp ActionBookingVisa(ActionBookingVisaRt pRt, long pBookingRid, ActionType pType) {
             return this.Invoke(_client => _client.ActionBookingVisa(pRt, pBookingRid, pType));
@@ -657,10 +656,9 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetDeptRoomCalendarSummary(pRt));
         }
 
-        public GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt) {
-            return this.Invoke(_client => _client.GetEventCalendarSummary(pRt));
+        public GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRoomEventLst(pRt));
         }
-
 
         public GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt) {
             return this.Invoke(_client => _client.GetDeptRoomWeekCalendarSummary(pRt));

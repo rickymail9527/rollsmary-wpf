@@ -6423,6 +6423,9 @@
   <data name="txtCRMPrivateTel" xml:space="preserve">
     <value>個人電話</value>
   </data>
+  <data name="txtDeskTel" xml:space="preserve">
+    <value>枱頭電話</value>
+  </data>
   <data name="txtCRMQuantity" xml:space="preserve">
     <value>數量</value>
   </data>
@@ -31631,6 +31634,9 @@
   <data name="txtDeptReqRoomAgentImportantLevel" xml:space="preserve">
     <value>戶口重視程度</value>
   </data>
+  <data name="global_ImportantLevel" xml:space="preserve">
+    <value>重視程度</value>
+  </data>
   <data name="global_SCSMS" xml:space="preserve">
     <value>SMS(SC)</value>
   </data>
@@ -32835,5 +32841,14 @@
   </data>
   <data name="txtFundProcessing" xml:space="preserve">
     <value>資金處理</value>
+  </data>
+  <data name="typeSUNERP_CEFCREDITCONTRLV4_CORE" xml:space="preserve">
+    <value>信貸管理V4</value>
+  </data>
+  <data name="typeSUNERP_CEFCREDITTEAM_CORE" xml:space="preserve">
+    <value>信貸小組</value>
+  </data>
+  <data name="typeSUNERP_SEARCHPANELCONFIG_Core" xml:space="preserve">
+    <value>SUNERP過濾器設定</value>
   </data> 
 </root>

@@ -796,8 +796,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetEventCalendarSummary")]
-        GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRoomEventLst")]
+        GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

@@ -14,6 +14,8 @@ namespace CRM.Booking.Helper.OptionLst {
                     new Option{ Key = "2", Title = "2" },
                     new Option{ Key = "3", Title = "3" },
                     new Option{ Key = "4", Title = "4" },
+                    new Option{ Key = "5", Title = "5" },
+                    new Option{ Key = "6", Title = "6" },
                 });
             }
 

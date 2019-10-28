@@ -312,7 +312,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 pRegionCd = pRegionCd,
                 pHotelType = pHotelType,
                 pDate = pDate,
-                pStatus = 'A',
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };

@@ -18,9 +18,6 @@ namespace CRM.Data.RequestModels.Booking {
         public string pHotelType { get; set; }
 
         [DataMember]
-        public char pStatus { get; set; }
-
-        [DataMember]
         public string pLangCd { get; set; }
     }
 }

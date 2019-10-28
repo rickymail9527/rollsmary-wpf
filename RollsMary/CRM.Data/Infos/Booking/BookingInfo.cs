@@ -3061,7 +3061,6 @@ namespace CRM.Data.Infos.Booking {
                 pRt.pRegionCd,
                 pRt.pHotelType,
                 pRt.pDate,
-                pRt.pStatus,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 
@@ -3187,13 +3186,8 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public List<GetEventCalendarSummaryResult> GetEventCalendarSummary(GetEventCalendarSummaryRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetEventCalendarSummary(
-                pRt.pDeptCd,
-                pRt.pStartDate,
-                pRt.pEndDate,
-                pRt.pType
-            ), pRt, ref pMsg);
+        public List<GetDeptRoomEventLstResult> GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomEventLst(), pRt, ref pMsg);
 
             return _lst;
         }
