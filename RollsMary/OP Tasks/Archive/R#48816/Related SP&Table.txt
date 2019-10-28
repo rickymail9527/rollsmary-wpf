@@ -1,0 +1,86 @@
+﻿1. RollsMary_Operate.dbo.eOperateTableHis
+2. RollsMary_Operate.spa.SetOperateTableHis
+3. RollsMary_Operate.spq.GetOperateTableHis_ByRowID
+4. RollsMary_Operate.spq.GetOperateTableHisList
+5.insert data into mFunction
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'POPUPOPERATETABLEHIS')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction (wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard,
+							wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
+	VALUES  ('POPUPOPERATETABLEHIS', -- wFunctionCd - varchar(40)
+			 'OPERATETRANDTL', -- wParentCd - varchar(40)
+			 'RollsMary.Operate.ViewModel.Popup.PopupOperateTableHisView', -- wNamespace - varchar(100)
+			 'UPDATE', -- wActionType - varchar(15)
+			 'A', -- wStatus - char(1)
+			 'RollsMary.Operate.dll', -- wDllName - varchar(30)
+			 1, -- wSort - int
+			 'Y', -- wChkStaffCard - char(1)
+			 'N', -- wChkActionCode - char(1)
+			 'N', -- wChkAuthStaffCard - char(1)
+			 'N', -- wChkAuthActionCode - char(1)
+			 'N', -- wChkIVR - char(1)
+			 'N', -- wIsKeepLog - char(1)
+			 'N', -- wReqAgentLock - char(1)
+			 NULL  -- wDesc - nvarchar(50)
+			 )
+END
+
+6.insert data into mUnitTest
+
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetOperateTableHisList')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+			 'OperateDb', -- wModule - varchar(200)
+			 '', -- wVersion - varchar(50)
+			 N'GetOperateTableHisList', -- wFunctionName - nvarchar(100)
+			 N'{"pOperateTranRID":230306,"bSort":null,"bPageNum":1,"bPageSize":20,"bLangCd":null,"bTraceID":null,"bMainCompNo":null,"bMainCageCodeIn":null,"bMainCounter":null,"bCageCodeIn":null,"bCounter":null,"bUsrId":null,"bToken":null,"bIp":"192.168.240.68","bDelayTime":0,"bActionType":null,"bNonceToken":null,"bUserLineGrp":null,"bFromIPadUserId":null,"bIsOperateNewDbFlow":false,"bClientRtDt":"2018-06-05 10:43:13.178496"}', -- wInputJson - nvarchar(max)
+			 N'', -- wResultJson - nvarchar(max)
+			 2, -- wMaxSec - int
+			 'N', -- wIsCoreCase - char(1)
+			 '0', -- wResultCode - varchar(10)
+			 'A', -- wStatus - char(1)
+			 '', -- wType - varchar(50)
+			 0, -- wSeq - int
+			 N''  -- wDesc - nvarchar(200)
+			 )
+END
+
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetOperateTableHis_ByRowID')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+			 'OperateDb', -- wModule - varchar(200)
+			 '', -- wVersion - varchar(50)
+			 N'GetOperateTableHis_ByRowID', -- wFunctionName - nvarchar(100)
+			 N'{"RowID":230306,"bPageNum":1,"bPageSize":20,"bTraceID":null,"bMainCompNo":null,"bMainCageCodeIn":null,"bMainCounter":null,"bCageCodeIn":null,"bCounter":null,"bUsrId":null,"bToken":null,"bIp":"192.168.240.68","bDelayTime":0,"bActionType":null,"bNonceToken":null,"bUserLineGrp":null,"bFromIPadUserId":null,"bIsOperateNewDbFlow":false,"bClientRtDt":"2018-06-05 10:43:16.546689"}', -- wInputJson - nvarchar(max)
+			 N'', -- wResultJson - nvarchar(max)
+			 2, -- wMaxSec - int
+			 'N', -- wIsCoreCase - char(1)
+			 '0', -- wResultCode - varchar(10)
+			 'A', -- wStatus - char(1)
+			 '', -- wType - varchar(50)
+			 0, -- wSeq - int
+			 N''  -- wDesc - nvarchar(200)
+			 )
+END
+
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'SetOperateTableHis')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+			 'OperateDb', -- wModule - varchar(200)
+			 '', -- wVersion - varchar(50)
+			 N'SetOperateTableHis', -- wFunctionName - nvarchar(100)
+			 N'{"pOperateTableHisLst":[{"RowID":0,"wOperateTranRID":230306,"wCurDateTime":"2018-06-05T10:43:16.5916921Z","wTableName":"333","wTableLimit":"333b","wTableAmt":"333洗","wWinLoss":10000.0,"wRolling":20000.0,"wStatus":"A","wUpdBy":10000000019733,"wUpdDt":"2018-06-05T10:43:36.2838185Z","wUpdByCName":null,"RecordState":"I"}],"bTraceID":null,"bMainCompNo":null,"bMainCageCodeIn":null,"bMainCounter":null,"bCageCodeIn":null,"bCounter":null,"bUsrId":null,"bToken":null,"bIp":"192.168.240.68","bDelayTime":0,"bActionType":null,"bNonceToken":null,"bUserLineGrp":null,"bFromIPadUserId":null,"bIsOperateNewDbFlow":false,"bClientRtDt":"2018-06-05 10:43:36.315820"}', -- wInputJson - nvarchar(max)
+			 N'', -- wResultJson - nvarchar(max)
+			 2, -- wMaxSec - int
+			 'N', -- wIsCoreCase - char(1)
+			 '0', -- wResultCode - varchar(10)
+			 'A', -- wStatus - char(1)
+			 '', -- wType - varchar(50)
+			 0, -- wSeq - int
+			 N''  -- wDesc - nvarchar(200)
+			 )
+END

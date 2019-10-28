@@ -1,0 +1,113 @@
+﻿<local:BaseCore x:Class="RollsMary.CreditControl.View.Popup.PopupAgentSummaryListView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        mc:Ignorable="d ignore"  
+        d:DesignWidth="660"
+        d:DesignHeight="500"
+                >
+    <local:BaseCore.Resources>
+        <Style x:Key="ListBoxItemStyle_Summary" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="Height" Value="Auto" />
+            <Setter Property="Background" Value="Transparent" />
+
+            <Style.Triggers>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="True" />
+                        <Condition Property="IsSelected" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <MultiTrigger.Setters>
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Foreground" Value="{StaticResource Brush_Foreground_ListBoxSelected}" />
+                    </MultiTrigger.Setters>
+                </MultiTrigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="False" />
+                        <Condition Property="IsSelected" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <MultiTrigger.Setters>
+                        <Setter Property="Background" Value="{StaticResource DisabledBrush}" />
+                        <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}" />
+                    </MultiTrigger.Setters>
+                </MultiTrigger>
+            </Style.Triggers>
+
+        </Style>
+    </local:BaseCore.Resources>
+    <Grid RenderTransformOrigin="0,1" HorizontalAlignment="Stretch">
+        <StackPanel>
+            <DockPanel VerticalAlignment="Top">
+                <!--<StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                    -->
+                <!--<TextBlock Text="{Binding Title}" Style="{StaticResource TextStyle_ModuleHeader}" />
+                    <TextBlock Text="{x:Static lang:Lang.txtToHKD}" Style="{StaticResource TextStyle_Header_Sub}" Visibility="{Binding VisSubHeader}" VerticalAlignment="Bottom"/>-->
+                <!--
+                    <TextBlock Text="{x:Static lang:Lang.global_txtAmountByCage}" Style="{StaticResource TextStyle_Header_Sub}" Visibility="{Binding VisSubHeader}" />
+                </StackPanel>-->
+            </DockPanel>
+            <DockPanel HorizontalAlignment="Left" VerticalAlignment="Center">
+                <DockPanel.Resources>
+                    <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                </DockPanel.Resources>
+                <StackPanel>
+                    <!--<StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Visibility="Collapsed">
+                        <TextBlock Text="{x:Static lang:Lang.txtRecordCount}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                        <TextBlock Text="{Binding RecordCount}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                    </StackPanel>-->
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.global_txtAmountByCage}" Style="{StaticResource TextStyle_Header_Sub}" Visibility="{Binding VisSubHeader}" />
+                    </StackPanel>
+                    <ScrollViewer DockPanel.Dock="Left" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="5,0,0,0">
+                        <StackPanel>
+                            <b:ListViewEx ItemsSource="{Binding DataSet}" View="{Binding DisplayView}" SelectedItem="{Binding selectedDataSet}" Height="500">
+                            </b:ListViewEx>
+                        </StackPanel>
+                    </ScrollViewer>
+                </StackPanel>
+                <StackPanel>
+                    <!--<StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Visibility="Collapsed">
+                        <TextBlock Text="{x:Static lang:Lang.txtRecordCount}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                        <TextBlock Text="{Binding DetailRecordCount}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                    </StackPanel>-->
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.txtAgentSummaryDetail}" Style="{StaticResource TextStyle_Header_Sub}" Visibility="{Binding VisSubHeader}" />
+                    </StackPanel>
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="5,0,0,0">
+                        <StackPanel>
+                            <AdornerDecorator>
+                                <b:ListViewEx ItemsSource="{Binding DataSet_Detail}" View="{Binding DisplayView_Detail}" Height="500"
+                                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                                          b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                                    <b:ListViewEx.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding wIsInternal}" Value="Y">
+                                                    <Setter Property="Background" Value="LightBlue" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </b:ListViewEx.ItemContainerStyle>
+                                </b:ListViewEx>
+                            </AdornerDecorator>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <CheckBox Content="{x:Static lang:Lang.txtShowInternalTran}" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding IsShowInternalTran}" Visibility="{Binding VisShowInternalTran}"></CheckBox>
+                        <!--VisShowInternalTran-->
+                        <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</local:BaseCore>
