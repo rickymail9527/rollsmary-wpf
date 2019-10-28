@@ -32,12 +32,6 @@ namespace RollsMary.Data.DataContext.MasterContext
     partial void OnCreated();
     #endregion
 		
-		public MasterDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
-		{
-			OnCreated();
-		}
-		
 		public MasterDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -789,6 +783,36 @@ namespace RollsMary.Data.DataContext.MasterContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetUsr_ByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetEditableLookUpItem")]
+		public ISingleResult<GetEditableLookUpItemResult> GetEditableLookUpItem([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1000)")] string pRecTypes, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pRecCodeKeywords, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pTitleKeywords, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pRecStatus)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRecTypes, pRecCodeKeywords, pTitleKeywords, pRecStatus);
+			return ((ISingleResult<GetEditableLookUpItemResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetEditableLookUpItemTypes")]
+		public ISingleResult<GetEditableLookUpItemTypesResult> GetEditableLookUpItemTypes()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetEditableLookUpItemTypesResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetLookUpItemByRowID")]
+		public ISingleResult<GetLookUpItemByRowIDResult> GetLookUpItemByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetLookUpItemByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetLookUpItem")]
+		public ISingleResult<SetLookUpItemResult> SetLookUpItem([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pActionType, pUpdBy, pMainCompNo, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SetLookUpItemResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -5027,7 +5051,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5365,7 +5389,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -18291,6 +18315,560 @@ namespace RollsMary.Data.DataContext.MasterContext
 				if ((this._wDeskTel != value))
 				{
 					this._wDeskTel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetEditableLookUpItemResult
+	{
+		
+		private long _RowID;
+		
+		private string _RecType;
+		
+		private string _RecCode;
+		
+		private short _SeqNo;
+		
+		private string _Title;
+		
+		private string _RecDesc;
+		
+		private char _RecStatus;
+		
+		private long _UpdBy;
+		
+		private System.DateTime _UpdDT;
+		
+		private string _UserLineGrp;
+		
+		private string _ParentCode;
+		
+		private char _CanEdit;
+		
+		private char _CanSelect;
+		
+		public GetEditableLookUpItemResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RecType
+		{
+			get
+			{
+				return this._RecType;
+			}
+			set
+			{
+				if ((this._RecType != value))
+				{
+					this._RecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RecCode
+		{
+			get
+			{
+				return this._RecCode;
+			}
+			set
+			{
+				if ((this._RecCode != value))
+				{
+					this._RecCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeqNo", DbType="SmallInt NOT NULL")]
+		public short SeqNo
+		{
+			get
+			{
+				return this._SeqNo;
+			}
+			set
+			{
+				if ((this._SeqNo != value))
+				{
+					this._SeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string Title
+		{
+			get
+			{
+				return this._Title;
+			}
+			set
+			{
+				if ((this._Title != value))
+				{
+					this._Title = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecDesc", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string RecDesc
+		{
+			get
+			{
+				return this._RecDesc;
+			}
+			set
+			{
+				if ((this._RecDesc != value))
+				{
+					this._RecDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserLineGrp", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
+		public string UserLineGrp
+		{
+			get
+			{
+				return this._UserLineGrp;
+			}
+			set
+			{
+				if ((this._UserLineGrp != value))
+				{
+					this._UserLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ParentCode", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string ParentCode
+		{
+			get
+			{
+				return this._ParentCode;
+			}
+			set
+			{
+				if ((this._ParentCode != value))
+				{
+					this._ParentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CanEdit", DbType="Char(1) NOT NULL")]
+		public char CanEdit
+		{
+			get
+			{
+				return this._CanEdit;
+			}
+			set
+			{
+				if ((this._CanEdit != value))
+				{
+					this._CanEdit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CanSelect", DbType="Char(1) NOT NULL")]
+		public char CanSelect
+		{
+			get
+			{
+				return this._CanSelect;
+			}
+			set
+			{
+				if ((this._CanSelect != value))
+				{
+					this._CanSelect = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetEditableLookUpItemTypesResult
+	{
+		
+		private string _RecCode;
+		
+		private string _Title;
+		
+		public GetEditableLookUpItemTypesResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RecCode
+		{
+			get
+			{
+				return this._RecCode;
+			}
+			set
+			{
+				if ((this._RecCode != value))
+				{
+					this._RecCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string Title
+		{
+			get
+			{
+				return this._Title;
+			}
+			set
+			{
+				if ((this._Title != value))
+				{
+					this._Title = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetLookUpItemByRowIDResult
+	{
+		
+		private long _RowID;
+		
+		private string _RecType;
+		
+		private string _RecCode;
+		
+		private short _SeqNo;
+		
+		private string _Title;
+		
+		private string _RecDesc;
+		
+		private char _RecStatus;
+		
+		private long _UpdBy;
+		
+		private System.DateTime _UpdDT;
+		
+		private string _UserLineGrp;
+		
+		private string _ParentCode;
+		
+		private char _CanEdit;
+		
+		private char _CanSelect;
+		
+		public GetLookUpItemByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RecType
+		{
+			get
+			{
+				return this._RecType;
+			}
+			set
+			{
+				if ((this._RecType != value))
+				{
+					this._RecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RecCode
+		{
+			get
+			{
+				return this._RecCode;
+			}
+			set
+			{
+				if ((this._RecCode != value))
+				{
+					this._RecCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeqNo", DbType="SmallInt NOT NULL")]
+		public short SeqNo
+		{
+			get
+			{
+				return this._SeqNo;
+			}
+			set
+			{
+				if ((this._SeqNo != value))
+				{
+					this._SeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string Title
+		{
+			get
+			{
+				return this._Title;
+			}
+			set
+			{
+				if ((this._Title != value))
+				{
+					this._Title = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecDesc", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string RecDesc
+		{
+			get
+			{
+				return this._RecDesc;
+			}
+			set
+			{
+				if ((this._RecDesc != value))
+				{
+					this._RecDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserLineGrp", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
+		public string UserLineGrp
+		{
+			get
+			{
+				return this._UserLineGrp;
+			}
+			set
+			{
+				if ((this._UserLineGrp != value))
+				{
+					this._UserLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ParentCode", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string ParentCode
+		{
+			get
+			{
+				return this._ParentCode;
+			}
+			set
+			{
+				if ((this._ParentCode != value))
+				{
+					this._ParentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CanEdit", DbType="Char(1) NOT NULL")]
+		public char CanEdit
+		{
+			get
+			{
+				return this._CanEdit;
+			}
+			set
+			{
+				if ((this._CanEdit != value))
+				{
+					this._CanEdit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CanSelect", DbType="Char(1) NOT NULL")]
+		public char CanSelect
+		{
+			get
+			{
+				return this._CanSelect;
+			}
+			set
+			{
+				if ((this._CanSelect != value))
+				{
+					this._CanSelect = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetLookUpItemResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetLookUpItemResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

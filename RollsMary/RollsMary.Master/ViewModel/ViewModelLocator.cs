@@ -66,6 +66,9 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<SysSupportToolsViewModel>();
                 SimpleIoc.Default.Register<InActiveAgentWhiteListDtlViewModel>();
                 SimpleIoc.Default.Register<InActiveAgentWhiteListLstViewModel>();
+
+                SimpleIoc.Default.Register<EditableLookUpItemLstViewModel>();
+                SimpleIoc.Default.Register<EditableLookUpItemDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -124,6 +127,8 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<InActiveAgentWhiteListDtlViewModel>();
                 SimpleIoc.Default.Register<InActiveAgentWhiteListLstViewModel>();
 
+                SimpleIoc.Default.Register<EditableLookUpItemLstViewModel>();
+                SimpleIoc.Default.Register<EditableLookUpItemDtlViewModel>();
             }
 
         }
@@ -494,6 +499,20 @@ namespace RollsMary.Master.ViewModel {
             return _vm;
         }
 
+        public static EditableLookUpItemDtlViewModel EditableLookUpItemDtl(string pKey) {
+            string _key = Func.Get_RealKey<EditableLookUpItemDtlViewModel>(pKey);
+            EditableLookUpItemDtlViewModel _vm = ServiceLocator.Current.GetInstance<EditableLookUpItemDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+        public static EditableLookUpItemLstViewModel EditableLookUpItemLst(string pKey) {
+            string _key = Func.Get_RealKey<EditableLookUpItemLstViewModel>(pKey);
+            EditableLookUpItemLstViewModel _vm = ServiceLocator.Current.GetInstance<EditableLookUpItemLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
@@ -547,6 +566,8 @@ namespace RollsMary.Master.ViewModel {
             SimpleIoc.Default.Unregister<InActiveAgentWhiteListDtlViewModel>();
             SimpleIoc.Default.Unregister<InActiveAgentWhiteListLstViewModel>();
 
+            SimpleIoc.Default.Unregister<EditableLookUpItemLstViewModel>();
+            SimpleIoc.Default.Unregister<EditableLookUpItemDtlViewModel>();
         }
     }
 }

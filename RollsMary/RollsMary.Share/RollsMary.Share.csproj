@@ -266,6 +266,7 @@
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\SeatNumberList.cs" />
+    <Compile Include="Global\OptionLst\SUNERPLookUpItem\LookUpItemRecStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />

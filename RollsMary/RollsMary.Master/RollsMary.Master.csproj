@@ -125,6 +125,8 @@
     </Compile>
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
+    <Compile Include="ViewModel\EditableLookUpItemDtlViewModel.cs" />
+    <Compile Include="ViewModel\EditableLookUpItemLstViewModel.cs" />
     <Compile Include="ViewModel\InActiveAgentWhiteListDtlViewModel.cs" />
     <Compile Include="ViewModel\InActiveAgentWhiteListLstViewModel.cs" />
     <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
@@ -179,6 +181,12 @@
     <Compile Include="ViewModel\UsrDtlViewModel.cs" />
     <Compile Include="ViewModel\UsrLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\EditableLookUpItemDtlView.xaml.cs">
+      <DependentUpon>EditableLookUpItemDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditableLookUpItemLstView.xaml.cs">
+      <DependentUpon>EditableLookUpItemLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\InActiveAgentWhiteListDtlView.xaml.cs">
       <DependentUpon>InActiveAgentWhiteListDtlView.xaml</DependentUpon>
     </Compile>
@@ -339,6 +347,14 @@
     <Compile Include="View\UsrLstView.xaml.cs">
       <DependentUpon>UsrLstView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\EditableLookUpItemDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\EditableLookUpItemLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\InActiveAgentWhiteListDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -584,12 +600,6 @@
     <None Include="Service References\MasterService\MasterService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService122.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -677,6 +687,12 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetDocumentLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetEditableLookUpItemRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetEditableLookUpItemTypesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetFunctionAction_RefNumByRoleRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -696,6 +712,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetInterestRate_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetLookUpItemByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetMUserRp.datasource">

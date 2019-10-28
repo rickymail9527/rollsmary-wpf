@@ -32189,7 +32189,6 @@
   <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
-  
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
@@ -32846,5 +32845,23 @@
   </data>
   <data name="txtInputBtnNotClicked" xml:space="preserve">
     <value>請按"輸入"鍵。</value>
+  </data>
+  <data name="txtEditableLookUpItemLst" xml:space="preserve">
+    <value>SUNERP系統設定</value>
+  </data>
+  <data name="txtLookUpItemRecCode" xml:space="preserve">
+    <value>編碼</value>
+  </data>
+  <data name="txtLookUpItemTitle" xml:space="preserve">
+    <value>標題</value>
+  </data>
+  <data name="txtRecCode" xml:space="preserve">
+    <value>編碼</value>
+  </data>
+  <data name="txtSUNERPLookUpItemMissingData" xml:space="preserve">
+    <value>請輸入類型、編碼及狀態。</value>
+  </data>
+  <data name="typeEDITABLELOOKUPITEMLST_Core" xml:space="preserve">
+    <value>SUNERP系統設定</value>
   </data>
 </root>

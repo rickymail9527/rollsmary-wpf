@@ -342,7 +342,7 @@
         public const string UCTRIPLIST = "UCTRIPLIST";
         public const string UCCASHTRANSFER = "UCCASHTRANSFER";
         public const string UCRELATEDCASHTRANSFER = "UCRELATEDCASHTRANSFER";
-
+        public const string UCEDITABLELOOKUPITEM = "UCEDITABLELOOKUPITEM";
         //CreditControl
         public const string CREDITCONTROLLST = "CREDITCONTROLLST";
         public const string CREDITCONTROLLSTV2 = "CREDITCONTROLLSTV2";
@@ -1341,6 +1341,8 @@
         public const string SUNERP_REMITTANCE_CANCEL = "SUNERP_REMITTANCE_CANCEL";
         public const string SUNERP_REMITTANCE_EXCHANGE_CONFIRM = "SUNERP_REMITTANCE_EXCHANGE_CONFIRM";
 
-
+        //SUNERP LookUpItem
+        public const string EDITABLELOOKUPITEMLST = "EDITABLELOOKUPITEMLST";
+        public const string EDITABLELOOKUPITEMDTL = "EDITABLELOOKUPITEMDTL";
     }
 }
