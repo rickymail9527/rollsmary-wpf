@@ -11644,6 +11644,9 @@ namespace CRM.Booking.BookingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pFilterXMLField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTimeField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -11663,6 +11666,19 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.pFilterXMLField, value) != true)) {
                     this.pFilterXMLField = value;
                     this.RaisePropertyChanged("pFilterXML");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTime {
+            get {
+                return this.pTimeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTimeField, value) != true)) {
+                    this.pTimeField = value;
+                    this.RaisePropertyChanged("pTime");
                 }
             }
         }
@@ -11691,6 +11707,9 @@ namespace CRM.Booking.BookingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTimeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -11724,6 +11743,19 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
                     this.pLangCdField = value;
                     this.RaisePropertyChanged("pLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTime {
+            get {
+                return this.pTimeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTimeField, value) != true)) {
+                    this.pTimeField = value;
+                    this.RaisePropertyChanged("pTime");
                 }
             }
         }
@@ -11782,6 +11814,9 @@ namespace CRM.Booking.BookingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLangCdField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTimeField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -11814,6 +11849,19 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
                     this.pLangCdField = value;
                     this.RaisePropertyChanged("pLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTime {
+            get {
+                return this.pTimeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTimeField, value) != true)) {
+                    this.pTimeField = value;
+                    this.RaisePropertyChanged("pTime");
                 }
             }
         }
@@ -30188,6 +30236,9 @@ namespace CRM.Booking.BookingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pFilterXMLField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTimeField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pFilterXML {
             get {
@@ -30195,6 +30246,16 @@ namespace CRM.Booking.BookingService {
             }
             set {
                 this.pFilterXMLField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTime {
+            get {
+                return this.pTimeField;
+            }
+            set {
+                this.pTimeField = value;
             }
         }
     }
