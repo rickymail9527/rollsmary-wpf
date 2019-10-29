@@ -1,6 +1,6 @@
 ﻿using Newtonsoft.Json;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiSUN {
+namespace RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels {
     public class SetCreditControlNoticeRt {
         [JsonProperty("baseJson")]
         public string BaseJson { get; set; }
