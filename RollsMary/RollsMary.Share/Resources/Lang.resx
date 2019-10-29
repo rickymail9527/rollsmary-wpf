@@ -32860,4 +32860,7 @@
   <data name="typeMarkerActionType_POKERPROS" xml:space="preserve">
     <value>POKER柴</value>
   </data>
+  <data name="txtPokerProsCreditAmt_10K" xml:space="preserve">
+    <value>Poker柴額(萬)</value>
+  </data>
 </root>

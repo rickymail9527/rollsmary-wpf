@@ -48825,6 +48825,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poker柴額(萬).
+        /// </summary>
+        public static string txtPokerProsCreditAmt_10K {
+            get {
+                return ResourceManager.GetString("txtPokerProsCreditAmt_10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 無限額.
         /// </summary>
         public static string txtPokerProsUnlimit_V1 {

@@ -831,7 +831,7 @@
                                         Grid.Column="0"
                                         VerticalAlignment="Center"
                                         Style="{StaticResource LabelStyle}"
-                                        Text="{x:Static lang:Lang.wPokerCreditAmt}"
+                                        Text="{x:Static lang:Lang.txtPokerProsCreditAmt_10K}"
                                         TextAlignment="Right"
                                         Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <TextBlock
@@ -880,7 +880,7 @@
                                         Grid.Row="17"
                                         Grid.Column="1"
                                         VerticalAlignment="Center"
-                                        Text="{Binding wURemark, Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranURemarkOpt.Options}}"
+                                        Text=""
                                         TextAlignment="Right" />
                                     <CheckBox
                                         Grid.Row="17"
