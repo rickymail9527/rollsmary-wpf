@@ -39982,7 +39982,7 @@ namespace RollsMary.Data.DataContext.RollingContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSectionStatus", DbType="NVarChar(10)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSectionStatus", DbType="VarChar(10)")]
 		public string wSectionStatus
 		{
 			get

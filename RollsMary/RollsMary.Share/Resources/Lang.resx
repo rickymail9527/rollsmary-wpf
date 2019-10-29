@@ -32839,4 +32839,13 @@
   <data name="global_btnPrintAll" xml:space="preserve">
     <value>列印全部</value>
   </data>
+  <data name="txtRollTranDtlStatus_SUSPEND" xml:space="preserve">
+    <value>暫存</value>
+  </data>
+  <data name="txtRollTranDtlStatus_FINISHED" xml:space="preserve">
+    <value>完場</value>
+  </data>
+  <data name="txtRollTranDtlStatus_ACTIVE" xml:space="preserve">
+    <value>未完場</value>
+  </data>
 </root>

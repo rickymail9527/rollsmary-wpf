@@ -2323,7 +2323,7 @@
                                                                             <TextBlock
                                                                                 MinWidth="750"
                                                                                 Foreground="Gray"
-                                                                                Text="{Binding Items[0].wSectionStatus}" />
+                                                                                Text="{Binding Items[0].wSectionStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollTranDtlStatusLst.Options}}" />
                                                                             <Button
                                                                                 Height="30"
                                                                                 Command="{Binding Path=DataContext.PrintRollDtlLstBySectionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"

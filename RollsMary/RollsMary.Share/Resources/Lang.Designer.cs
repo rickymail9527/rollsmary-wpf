@@ -54920,6 +54920,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未完場.
+        /// </summary>
+        public static string txtRollTranDtlStatus_ACTIVE {
+            get {
+                return ResourceManager.GetString("txtRollTranDtlStatus_ACTIVE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 完場.
+        /// </summary>
+        public static string txtRollTranDtlStatus_FINISHED {
+            get {
+                return ResourceManager.GetString("txtRollTranDtlStatus_FINISHED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 暫存.
+        /// </summary>
+        public static string txtRollTranDtlStatus_SUSPEND {
+            get {
+                return ResourceManager.GetString("txtRollTranDtlStatus_SUSPEND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 轉碼管理.
         /// </summary>
         public static string txtRollTranMgmLst {
