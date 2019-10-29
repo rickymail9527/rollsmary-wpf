@@ -2336,14 +2336,15 @@ namespace RollsMary.Wcf.Services {
                         });
                     }
                 }
+                if (_BenefitToList_Data != null) {
+                    _rp.wData = _BenefitToList_Data;
+                }
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wData = null;
             }
-            if (_BenefitToList_Data != null) {
-                _rp.wData = _BenefitToList_Data;
-            }
+
             return _rp;
         }
         public SUNCRM_GetAgentScheduleByDateRp SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt) {
