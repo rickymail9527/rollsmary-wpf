@@ -17,5 +17,14 @@ namespace RollsMary.Data.RequestModels.Master {
 
         [DataMember]
         public char? pRecStatus { get; set; }
+
+        [DataMember]
+        public string pSort { get; set; }
+
+        [DataMember]
+        public int pPageNum { get; set; }
+
+        [DataMember]
+        public int pPageSize { get; set; }
     }
 }

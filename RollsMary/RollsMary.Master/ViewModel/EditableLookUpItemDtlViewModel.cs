@@ -28,6 +28,7 @@ namespace RollsMary.Master.ViewModel {
                 LoadData();
             } else {
                 EditableLookUpItemResult = new GetLookUpItemByRowIDResult() {
+                    RecStatus = 'A',
                     UserLineGrp = string.Empty,
                     ParentCode = string.Empty,
                     CanEdit = 'Y',
@@ -81,7 +82,7 @@ namespace RollsMary.Master.ViewModel {
         #endregion
         #region Command
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrWhiteSpace(EditableLookUpItemResult.RecType) || string.IsNullOrWhiteSpace(EditableLookUpItemResult.RecCode) || EditableLookUpItemResult.RecStatus == 0) {
+            if (string.IsNullOrWhiteSpace(EditableLookUpItemResult.RecType) || string.IsNullOrWhiteSpace(EditableLookUpItemResult.RecCode) || string.IsNullOrWhiteSpace(EditableLookUpItemResult.Title) || EditableLookUpItemResult.RecStatus == 0) {
                 ShowMessage(DialogType.Caution, Lang.txtSUNERPLookUpItemMissingData);
                 return false;
             }

@@ -85,7 +85,7 @@ namespace RollsMary.Master.ViewModel {
             get {
                 if (_UcPagerVM == null) {
                     _UcPagerVM = new UcPagerViewModel();
-                    _UcPagerVM.PageSize = 999;
+                    _UcPagerVM.PageSize = 15;
                     _UcPagerVM.PageNum = 1;
                     _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
                 }
@@ -141,13 +141,16 @@ namespace RollsMary.Master.ViewModel {
                     pRecTypes = string.Join("|", _spvm.UcList1VM.ItemList.Where(q => q.IsSelected == true).Select(s => s.Key)),
                     pRecCodeKeywords = _spvm.wText1,
                     pTitleKeywords = _spvm.wText2,
-                    pRecStatus = _spvm.UcList2VM.Key.Length == 0 ? (char?)null : char.Parse(_spvm.UcList2VM.Key)
+                    pRecStatus = _spvm.UcList2VM.Key.Length == 0 ? (char?)null : char.Parse(_spvm.UcList2VM.Key),
+                    pSort = _UcPagerVM.SortParam,
+                    pPageNum = _UcPagerVM.PageNum,
+                    pPageSize = _UcPagerVM.PageSize
                 };
                 GetEditableLookUpItemRp _u = await _repository.GetEditableLookUpItem(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount != null && _u.wRecordCount > 0) {
                         EditableLookUpItemResult = new ObservableCollection<GetEditableLookUpItemResult>(_u.wLst);
-                        _UcPagerVM.RecordCount = _u.wRecordCount.Value;
+                        _UcPagerVM.RecordCount = _u.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                         if (_spvm != null) {
                             _spvm.ShowShortSearchPanel();
                         }
@@ -185,6 +188,7 @@ namespace RollsMary.Master.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
+                case "SortParam":
                     if (SearchStr_Org != _spvm.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
                     } else {

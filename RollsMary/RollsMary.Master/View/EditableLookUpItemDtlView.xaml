@@ -34,35 +34,35 @@
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtLookUpItemRecCode}" />
                         <TextBox
-                            Width="100"
+                            MinWidth="100"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding EditableLookUpItemResult.RecCode,Mode=TwoWay}" />
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtOrder}" />
                         <TextBox
-                            Width="100"
+                            MinWidth="100"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding EditableLookUpItemResult.SeqNo,Mode=TwoWay}" />
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTitle}" />
                         <TextBox
-                            Width="100"
+                            MinWidth="100"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding EditableLookUpItemResult.Title,Mode=TwoWay}" />
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDesc}" />
                         <TextBox
-                            Width="300"
+                            MinWidth="300"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding EditableLookUpItemResult.RecDesc,Mode=TwoWay}" />
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
                         <ComboBox
-                            Width="100"
+                            MinWidth="100"
                             DisplayMemberPath="Title"
                             ItemsSource="{x:Static opt:LookUpItemRecStatusLst.Options}"
                             SelectedValue="{Binding EditableLookUpItemResult.RecStatus,Mode=TwoWay}"

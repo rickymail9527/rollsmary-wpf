@@ -32859,7 +32859,7 @@
     <value>編碼</value>
   </data>
   <data name="txtSUNERPLookUpItemMissingData" xml:space="preserve">
-    <value>請輸入類型、編碼及狀態。</value>
+    <value>請輸入類型、編碼、標題及狀態。</value>
   </data>
   <data name="typeEDITABLELOOKUPITEMLST_Core" xml:space="preserve">
     <value>SUNERP系統設定</value>

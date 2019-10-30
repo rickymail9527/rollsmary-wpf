@@ -2055,7 +2055,7 @@ namespace RollsMary.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(sunerprptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetEditableLookUpItem(pRt.pRecTypes, pRt.pRecCodeKeywords, pRt.pTitleKeywords, pRt.pRecStatus).ToList();
+                    _rtnList = _dc.GetEditableLookUpItem(pRt.pRecTypes, pRt.pRecCodeKeywords, pRt.pTitleKeywords, pRt.pRecStatus, pRt.pSort, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

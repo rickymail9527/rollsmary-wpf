@@ -11172,6 +11172,12 @@ namespace RollsMary.Master.MasterService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pPageNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pPageSizeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRecCodeKeywordsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11179,6 +11185,9 @@ namespace RollsMary.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRecTypesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSortField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTitleKeywordsField;
@@ -11190,6 +11199,32 @@ namespace RollsMary.Master.MasterService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pPageNum {
+            get {
+                return this.pPageNumField;
+            }
+            set {
+                if ((this.pPageNumField.Equals(value) != true)) {
+                    this.pPageNumField = value;
+                    this.RaisePropertyChanged("pPageNum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pPageSize {
+            get {
+                return this.pPageSizeField;
+            }
+            set {
+                if ((this.pPageSizeField.Equals(value) != true)) {
+                    this.pPageSizeField = value;
+                    this.RaisePropertyChanged("pPageSize");
+                }
             }
         }
         
@@ -11228,6 +11263,19 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.pRecTypesField, value) != true)) {
                     this.pRecTypesField = value;
                     this.RaisePropertyChanged("pRecTypes");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSort {
+            get {
+                return this.pSortField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSortField, value) != true)) {
+                    this.pSortField = value;
+                    this.RaisePropertyChanged("pSort");
                 }
             }
         }
@@ -23862,6 +23910,9 @@ namespace RollsMary.Master.MasterService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UserLineGrpField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -24037,6 +24088,19 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.UserLineGrpField, value) != true)) {
                     this.UserLineGrpField = value;
                     this.RaisePropertyChanged("UserLineGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
                 }
             }
         }

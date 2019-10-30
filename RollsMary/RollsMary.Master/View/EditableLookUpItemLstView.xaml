@@ -19,16 +19,19 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
-        <TextBlock  DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtDepartmentLst}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <TextBlock  DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtEditableLookUpItemLst}" Style="{StaticResource TextStyle_ModuleHeader}"/>
         <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />
         <StackPanel DockPanel.Dock="Bottom">
-            <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+            <uc:UcPagerView x:Name="pvEditableLookUpItem" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
         </StackPanel>
         <AdornerDecorator>
             <b:ListViewEx x:Name="lvCompany" ItemsSource="{Binding EditableLookUpItemResult}"
                               SelectionMode="Single" 
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:GridViewSort.DataSort="True"       
+                              b:GridViewSort.DataDetails="SUNERP_EDITABLE_LOOKUP_ITEM_LST|GetEditableLookUpItem"
+                              b:GridViewSort.PagerObj = "{Binding ElementName=pvEditableLookUpItem}"
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                               VerticalAlignment="Stretch" VirtualizingPanel.IsVirtualizing="False">
