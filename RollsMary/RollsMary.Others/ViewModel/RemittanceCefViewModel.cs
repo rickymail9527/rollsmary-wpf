@@ -3,7 +3,6 @@ using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Others.Helper;
 using RollsMary.Others.Service;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -47,8 +46,9 @@ namespace RollsMary.Others.ViewModel {
                     _winFormsBrowser.MenuHandler = new MenuHandler();
                     _winFormsBrowser.DownloadHandler = new DownloadHandler();
                     _winFormsBrowser.FrameLoadEnd += (sender, args) => {
-                        _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
-
+                        if (args.Frame.IsMain) {
+                            _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
+                        }
                     };
                 }
 
@@ -63,7 +63,7 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public override void Preload() {
-          
+
             var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_ex_url_item_code && w.wType == "SYS").FirstOrDefault();
             WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "remittance");
             Set_CommandEnable(CommandLst.SaveCommand, false);
