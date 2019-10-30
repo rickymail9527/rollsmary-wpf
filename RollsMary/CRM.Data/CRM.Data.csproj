@@ -217,6 +217,7 @@
     <Compile Include="Infos\Log\LogInfo.cs" />
     <Compile Include="Infos\Marketing\MarketingInfo.cs" />
     <Compile Include="Infos\Report\ExcelReport\CorpEventReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomProgressReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomRollingReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomSummaryReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\GiftReport.cs" />

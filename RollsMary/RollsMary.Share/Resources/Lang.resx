@@ -32044,7 +32044,7 @@
   </data>
   <data name="txtPokerSaveChange" xml:space="preserve">
     <value>儲存變更</value>
-    </data>
+  </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
     <value>POKER玩家出碼及上下數報表</value>
   </data>
@@ -32192,7 +32192,6 @@
   <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
-
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
@@ -32667,7 +32666,6 @@
   <data name="typeRREMITTANCERPTV2Cage_Report" xml:space="preserve">
     <value>匯款報表V2帳房用</value>
   </data>
-
   <data name="txtRemittanceRecStatus_1" xml:space="preserve">
     <value>排隊中</value>
   </data>
@@ -32850,5 +32848,11 @@
   </data>
   <data name="typeSUNERP_SEARCHPANELCONFIG_Core" xml:space="preserve">
     <value>SUNERP過濾器設定</value>
-  </data> 
+  </data>
+  <data name="typeDEPTREQUESTROOMPROGRESSRPT_Core" xml:space="preserve">
+    <value>滿足度報表</value>
+  </data>
+  <data name="typeDEPTREQUESTROOMPROGRESSRPT_CRMReport" xml:space="preserve">
+    <value>滿足度報表</value>
+  </data>
 </root>
