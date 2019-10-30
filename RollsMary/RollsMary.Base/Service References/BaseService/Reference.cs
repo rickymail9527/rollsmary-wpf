@@ -32427,10 +32427,10 @@ namespace RollsMary.Base.BaseService {
         private int count_exchangingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int count_totalField;
+        private string count_totalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int count_unusedField;
+        private string count_unusedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long idField;
@@ -32530,12 +32530,12 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int count_total {
+        public string count_total {
             get {
                 return this.count_totalField;
             }
             set {
-                if ((this.count_totalField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.count_totalField, value) != true)) {
                     this.count_totalField = value;
                     this.RaisePropertyChanged("count_total");
                 }
@@ -32543,12 +32543,12 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int count_unused {
+        public string count_unused {
             get {
                 return this.count_unusedField;
             }
             set {
-                if ((this.count_unusedField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.count_unusedField, value) != true)) {
                     this.count_unusedField = value;
                     this.RaisePropertyChanged("count_unused");
                 }

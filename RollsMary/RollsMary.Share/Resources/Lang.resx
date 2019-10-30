@@ -32985,4 +32985,7 @@
   <data name="txtPokerProsCreditAmt" xml:space="preserve">
     <value>Poker柴額</value>
   </data>
+  <data name="txtUnlimited" xml:space="preserve">
+    <value>無限量</value>
+  </data>
 </root>

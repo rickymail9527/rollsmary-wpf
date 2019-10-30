@@ -64462,6 +64462,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 無限量.
+        /// </summary>
+        public static string txtUnlimited {
+            get {
+                return ResourceManager.GetString("txtUnlimited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 無限公司.
         /// </summary>
         public static string txtUnlimitedCompany {
