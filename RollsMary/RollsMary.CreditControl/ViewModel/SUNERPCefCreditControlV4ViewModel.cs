@@ -37,7 +37,7 @@ namespace RollsMary.CreditControl.ViewModel {
             base.Set_ViewModel();
         }
 
-        
+
 
         public WindowsFormsHost MyWindowsFormsHost {
             get {
@@ -52,8 +52,9 @@ namespace RollsMary.CreditControl.ViewModel {
                     _winFormsBrowser.MenuHandler = new MenuHandler();
                     _winFormsBrowser.DownloadHandler = new DownloadHandler();
                     _winFormsBrowser.FrameLoadEnd += (sender, args) => {
-                        _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
-                        
+                        if (args.Frame.IsMain) {
+                            _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
+                        }
                     };
                 }
 
@@ -127,7 +128,7 @@ namespace RollsMary.CreditControl.ViewModel {
             ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
         }
 
-        public async void PopUpAgentRemark(string pAgentCodeIn) {            
+        public async void PopUpAgentRemark(string pAgentCodeIn) {
             var _AgentRemarkResult = new List<Base.BaseService.GetAgentRemarkHisForAgentSummayResult>();
 
             Base.BaseService.GetAgentRemarkHistoryRp _agentRemarkHistoryRp = await _baserepository.GetAgentRemarkHistoryListAsync(new Base.BaseService.GetAgentRemarkHistoryRt() {

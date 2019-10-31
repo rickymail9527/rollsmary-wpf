@@ -8,10 +8,10 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Resources;
+using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNDataContext;
 using RollsMary.WebAPI.SUN.Models;
-using RollsMary.WebAPI.SUN.Models.ApiSUN;
 using RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels;
 using RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
@@ -50,6 +50,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public SUNDataContext _dc_api = new SUNDataContext(__cs_api);
         public SUNDataContext _dc_api_sunerp = new SUNDataContext(__cs_api_sunerp);
         public SUNDataContext _dc_rpt_sunerp = new SUNDataContext(__cs_rpt_sunerp);
+
+        public SUN_SUNERPDataContext _dc_api_sun_sunerp = new SUN_SUNERPDataContext(__cs_api_sunerp);
+        public SUN_SUNERPDataContext _dc_rpt_sun_sunerp = new SUN_SUNERPDataContext(__cs_rpt_sunerp);
+
+
 
         public static NLog.Logger _Log = NLog.LogManager.GetCurrentClassLogger();
 
@@ -4218,15 +4223,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+
+        //----------------------------------------------------------------------------------------------------------------------------------------
+
         //12.1   Get Credit Control Notice By RowID 
-        [HttpPost]
-        public List<SUN_GetCreditControlNotice_ByRowIDResult> GetCreditControlNotice_ByRowID(string pData) {
-            GetCreditControlNotice_ByRowIDRt _rt = new GetCreditControlNotice_ByRowIDRt();
-            List<SUN_GetCreditControlNotice_ByRowIDResult> _rtn = null;
+        [HttpPost]        
+        public GetCreditControlNotice_ByRowIDRp GetCreditControlNotice_ByRowID(GetCreditControlNotice_ByRowIDRt _rt) {
+            GetCreditControlNotice_ByRowIDRp _rtn = new GetCreditControlNotice_ByRowIDRp();
             bool _isValid = true;
             try {
-
-                _rt = JsonConvert.DeserializeObject<GetCreditControlNotice_ByRowIDRt>(pData);
 
 
                 //checking parameters
@@ -4240,32 +4245,39 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                         try {
-                            _rtn = _dc_api_sunerp.SUN_GetCreditControlNotice_ByRowID(_rt.RowID).ToList();
-
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlNotice_ByRowID(_rt.RowID).ToList();
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
 
                         } catch (Exception _ex) {
                             WriteEvtLog("SUN_GetCreditControlNotice_ByRowID", _ex);
-                            throw new Exception(_ex.Message);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message;
                         }
 
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "User not find";
                     }
                 }
             } catch (Exception ex) {
                 WriteEvtLog("SUN_GetCreditControlNotice_ByRowID", ex);
-                throw new Exception(ex.Message);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
             }
             return _rtn;
 
         }
+
         //12.2   Get CrediControl Notice By NoticeGrp 
         [HttpPost]
-        public List<SUN_GetCreditControlNotice_ByNoticeGrpResult> GetCreditControlNotice_ByNoticeGrp(string pData) {
-            GetCreditControlNotice_ByNoticeGrpRt _rt = new GetCreditControlNotice_ByNoticeGrpRt();
-            List<SUN_GetCreditControlNotice_ByNoticeGrpResult> _rtn = null;
+        public GetCreditControlNotice_ByNoticeGrpRp GetCreditControlNotice_ByNoticeGrp(GetCreditControlNotice_ByNoticeGrpRt _rt) {
+            GetCreditControlNotice_ByNoticeGrpRp _rtn = new GetCreditControlNotice_ByNoticeGrpRp();
             bool _isValid = true;
             try {
-
-                _rt = JsonConvert.DeserializeObject<GetCreditControlNotice_ByNoticeGrpRt>(pData);
 
 
                 //checking parameters
@@ -4274,43 +4286,50 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
 
-
                     if (_isValid) {
 
 
                         try {
-                            _rtn = _dc_api_sunerp.SUN_GetCreditControlNotice_ByNoticeGrp(_rt.NoticeGrp, _rt.UsrID).ToList();
-
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlNotice_ByNoticeGrp(_rt.NoticeGrp, _rt.UsrID, _rt.ApproveStatusKeys, _rt.Keywords, _rt.Page, _rt.PageSize).ToList();
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
 
                         } catch (Exception _ex) {
                             WriteEvtLog("SUN_GetCreditControlNotice_ByNoticeGrp", _ex);
-                            throw new Exception(_ex.Message);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message;
                         }
-
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "User not find";
                     }
                 }
             } catch (Exception ex) {
                 WriteEvtLog("SUN_GetCreditControlNotice_ByNoticeGrp", ex);
-                throw new Exception(ex.Message);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
             }
             return _rtn;
 
         }
+
         // 12.3 Set Credit Control Notice 
         [HttpPost]
-        public string SetCreditControlNotice(string pData) {
-            SetCreditControlNoticeRt _rt = new SetCreditControlNoticeRt();
-            JObject _obj = JObject.Parse(pData);
+        public SetCreditControlNoticeRp SetCreditControlNotice(SetCreditControlNoticeRt _rt) {
+            SetCreditControlNoticeRp _rtn = new SetCreditControlNoticeRp();
             bool _isValid = true;
             string pMsg = "";
             int? ErrCode = 0;
             try {
 
                 _rt = new SetCreditControlNoticeRt {
-                    BaseJson = JsonConvert.SerializeObject(_obj["baseJson"]),
-                    Json = JsonConvert.SerializeObject(_obj["json"]),
-                    MainCompNo = (int)_obj["mainCompNo"],
-                    IsReturnRID = Char.Parse((string)_obj["isReturnRID"])
+                    BaseJson = _rt.BaseJson,
+                    Json = _rt.Json,
+                    MainCompNo = 10,
+                    IsReturnRID = 'N'
                 };
 
 
@@ -4323,51 +4342,60 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     if (_isValid) {
 
-
                         try {
 
-
-                            _dc_api_sunerp.SUN_SetCreditControlNotice(_rt.BaseJson, _rt.Json, _rt.MainCompNo, _rt.IsReturnRID, ref ErrCode, ref pMsg);
+                            _dc_api_sun_sunerp.SUN_SetCreditControlNotice(_rt.BaseJson, _rt.Json, _rt.MainCompNo, _rt.IsReturnRID, ref ErrCode, ref pMsg);
 
 
                             if (ErrCode == 0) {
 
-                                pMsg = "OK";
+                                _rtn.wCode = 1;
+                                _rtn.wSuccess = true;
+                                _rtn.wMessage = "Success";
 
 
+                            } else {
+                                _rtn.wCode = ErrCode ?? 0;
+                                _rtn.wSuccess = false;
+                                _rtn.wMessage = pMsg;
                             }
 
                         } catch (Exception _ex) {
                             pMsg = _ex.Message;
                             WriteEvtLog("SUN_SetCreditControlNotice", _ex);
-                            throw new Exception(_ex.Message);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = pMsg;
                         }
 
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "Param not valid";
                     }
                 }
             } catch (Exception ex) {
                 pMsg = ex.Message;
                 WriteEvtLog("SUN_SetCreditControlNotice", ex);
-                throw new Exception(ex.Message);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = pMsg;
             }
-            return pMsg;
+            return _rtn;
 
         }
 
-        //13.1   GetGroupContact_ByAgentCodeIn 集團接觸
+        //12.4   SUN_GetTotalCreditApplicationsResult
         [HttpPost]
-        public List<GetGroupContact_ByAgentCodeInResult> GetGroupContact_ByAgentCodeIn(string pData) {
-            GetGroupContact_ByAgentCodeInRt _rt = new GetGroupContact_ByAgentCodeInRt();
-            List<GetGroupContact_ByAgentCodeInResult> _rtn = null;
+        public GetTotalCreditApplicationsRp SUN_GetTotalCreditApplications(GetTotalCreditApplicationsRt _rt) {
+            GetTotalCreditApplicationsRp _rtn = new GetTotalCreditApplicationsRp();
             bool _isValid = true;
             try {
 
-                _rt = JsonConvert.DeserializeObject<GetGroupContact_ByAgentCodeInRt>(pData);
 
 
                 //checking parameters
                 if (_rt != null) {
-                    if (String.IsNullOrEmpty(_rt.AgentCodeIn)) {
+                    if (_rt.UsrID == 0) {
                         _isValid = false;
                     }
 
@@ -4376,19 +4404,114 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                         try {
-                            _rtn = _dc_api_sunerp.GetGroupContact_ByAgentCodeIn(_rt.AgentCodeIn, _rt.CompNo).ToList();
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetTotalCreditApplications(_rt.UsrID, _rt.keywords).ToList();
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
 
+                        } catch (Exception _ex) {
+                            WriteEvtLog("SUN_GetTotalCreditApplications", _ex);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message;
+                        }
+
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "User not find";
+                    }
+                }
+            } catch (Exception ex) {
+                WriteEvtLog("SUN_GetTotalCreditApplications", ex);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
+            }
+            return _rtn;
+
+        }
+
+
+        //12.5   SUN_GetCreditNoticeGroupListResult
+        [HttpPost]
+        public GetCreditNoticeGroupListRp SUN_GetCreditNoticeGroupList() {
+            GetCreditNoticeGroupListRp _rtn = new GetCreditNoticeGroupListRp();
+            try {
+
+                try {
+                    _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditNoticeGroupList().ToList();
+                    _rtn.wCode = 1;
+                    _rtn.wSuccess = true;
+                    _rtn.wMessage = "Success";
+
+                } catch (Exception _ex) {
+                    WriteEvtLog("SUN_GetCreditNoticeGroupList", _ex);
+                    //throw new Exception(_ex.Message);
+
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = "Exception " + _ex.Message;
+                }
+
+            } catch (Exception ex) {
+                WriteEvtLog("SUN_GetCreditNoticeGroupList", ex);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
+            }
+            return _rtn;
+
+        }
+
+
+
+        //----------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+        //13.1   GetGroupContact_ByAgentCodeIn 集團接觸
+        [HttpPost]
+        public GetGroupContact_ByAgentCodeInRp GetGroupContact_ByAgentCodeIn([FromBody] GetGroupContact_ByAgentCodeInRt pRt) {
+            //GetGroupContact_ByAgentCodeInRt _rt = new GetGroupContact_ByAgentCodeInRt();
+            GetGroupContact_ByAgentCodeInRp _rtn = new GetGroupContact_ByAgentCodeInRp();
+            bool _isValid = true;
+            try {
+
+
+
+                //checking parameters
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.AgentCodeIn)) {
+                        _isValid = false;
+                    }
+
+                    if (_isValid) {
+
+                        try {
+                            _rtn.result = _dc_api_sunerp.GetGroupContact_ByAgentCodeIn(pRt.AgentCodeIn, pRt.CompNo).ToList();
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
 
                         } catch (Exception _ex) {
                             WriteEvtLog("GetGroupContact_ByAgentCodeIn", _ex);
-                            throw new Exception(_ex.Message);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message;
                         }
 
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "Agent not find";
                     }
                 }
             } catch (Exception ex) {
                 WriteEvtLog("GetGroupContact_ByAgentCodeIn", ex);
-                throw new Exception(ex.Message);
+
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
             }
             return _rtn;
 

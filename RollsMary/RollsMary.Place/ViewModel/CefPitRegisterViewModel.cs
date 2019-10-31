@@ -44,8 +44,9 @@ namespace RollsMary.Place.ViewModel {
                     _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                     _winFormsBrowser.MenuHandler = new MenuHandler();
                     _winFormsBrowser.FrameLoadEnd += (sender, args) => {
-                        _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
-
+                        if (args.Frame.IsMain) {
+                            _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
+                        }
                     };
                 }
 

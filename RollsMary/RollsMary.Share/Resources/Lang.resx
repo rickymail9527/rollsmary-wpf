@@ -32850,5 +32850,8 @@
   </data>
   <data name="typeSUNERP_SEARCHPANELCONFIG_Core" xml:space="preserve">
     <value>SUNERP過濾器設定</value>
-  </data> 
+  </data>
+  <data name="typeSUNERP_APPROVAL_SETTING_Core" xml:space="preserve">
+    <value>設定</value>
+  </data>
 </root>
