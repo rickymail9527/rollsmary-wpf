@@ -898,8 +898,13 @@ namespace RollsMary.UnitTest {
                                 _testResult = "Pass";
                             }
                         } else {
-                            _testResult = "Fail";
-                            _sMessage = pRtnMsg;
+                            if (pRtnMsg != "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
+                                _sMessage = "Expected Case [Fail]: " + "Basic Test case is passed";
+                                _testResult = "Pass";
+                            } else {
+                                _testResult = "Fail";
+                                _sMessage = pRtnMsg;
+                            }
                         }
                     } else if (IsCompareUnitTestCase(pTestCase.wType)) {
                         // Result Compare Check Case

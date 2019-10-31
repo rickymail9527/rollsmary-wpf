@@ -1517,6 +1517,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             try {
                 string pFilterXML = $"<Filter {string.Join(" ", filters?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />";
                 var _rt = new GetDeptReqRoomSummaryRt {
+                    pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
                     pFilterXML = pFilterXML,
                     bIp = LoginInfo.wCurrentIp
                 };
@@ -1642,6 +1643,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentLevel = result.wAgentLevel;
                 roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
                 roomReq.ImportantLevel = result.wImportantLevel;
+                roomReq.ImportantColor = result.wImportantColor;
                 roomReq.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
                 roomReq.TotalBookedRoomQty = result.wTotalBookedRoomQty;
                 roomReq.IsExtRoom = result.wIsExtRoom == 'Y';
@@ -1705,6 +1707,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentLevel = result.wAgentLevel;
                 roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
                 roomReq.ImportantLevel = result.wImportantLevel;
+                roomReq.ImportantColor = result.wImportantColor;
                 roomReq.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
                 roomReq.TotalBookedRoomQty = result.wTotalBookedRoomQty;
                 roomReq.IsExtRoom = result.wIsExtRoom == 'Y';

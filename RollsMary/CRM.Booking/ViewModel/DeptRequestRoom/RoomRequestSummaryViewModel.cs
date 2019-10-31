@@ -312,7 +312,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 pRegionCd = pRegionCd,
                 pHotelType = pHotelType,
                 pDate = pDate,
-                pStatus = 'A',
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -338,6 +337,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             pPageSize = pPageSize > 0 ? pPageSize : 20;
 
             var _rt = new GetDeptRoomRequestSummaryLstRt {
+                pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
                 pFilterXML = $"<Filter pPageNum=\"{pPageNum}\" pPageSize=\"{pPageSize}\" {string.Join(" ", filterLst.Where(item => !string.IsNullOrWhiteSpace(item.Value)).Select(item => $"{item.Key}=\"{item.Value}\""))} />",
                 bPageNum = pPageNum,
                 bPageSize = pPageSize,

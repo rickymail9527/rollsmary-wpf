@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext" Class="SUNCRMDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.SUN.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetUserEnquiryLog" Method="SetUserEnquiryLog">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
@@ -72,37 +72,6 @@
       <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wIsMDTranFollow" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wDeptCode_CRM" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUNCRM_GetAgentProfile" Method="SUNCRM_GetAgentProfile">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="SUNCRM_GetAgentProfileResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAgent_identity" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAgent_identity_dtl" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentTypeAP" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wIsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wLang1" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wNationality" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wBirthDiffDate" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wIOUContractNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCreateDateDiff" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wIsNewRegistered" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wRelationAc" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wLastHLDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wUpAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wMDBossCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wMDBossName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.SUNCRM_GetAgentImage" Method="SUNCRM_GetAgentImage">
@@ -859,6 +828,17 @@
       <Column Name="wAgentIdentity" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMDV4WinLossMthDtl" Method="GetRptMDV4WinLossMthDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetRptMDV4WinLossMthDtlResult">
+      <Column Name="wShowType" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetRptMDV4CreditSummary" Method="GetRptMDV4CreditSummary">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetRptMDV4CreditSummaryResult">
@@ -1179,19 +1159,36 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetAgentAchievementSummary" Method="SUN_GetAgentAchievementSummary">
+  <Function Name="apiGet.SUNCRM_GetAgentProfile" Method="SUNCRM_GetAgentProfile">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pShowTypes" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pMinYearMthDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pMaxYearMthDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pAmountTypes" Type="System.String" DbType="VarChar(1000)" />
-    <ElementType Name="SUN_GetAgentAchievementSummaryResult">
-      <Column Name="wShowType" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
-      <Column Name="wYearMth" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
-      <Column Name="wValue" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmountType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    <ElementType Name="SUNCRM_GetAgentProfileResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgent_identity" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAgent_identity_dtl" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentTypeAP" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wIsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wLang1" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wBirthDiffDate" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wIOUContractNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCreateDateDiff" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIsNewRegistered" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wRelationAc" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wLastHLDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wUpAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wMDBossCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wMDBossName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

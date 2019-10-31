@@ -2,16 +2,23 @@
 using CRM.Data.DataContext.BookingDataContext;
 using CRM.Data.Helpers;
 using CRM.Data.RequestModels.Booking;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data.Linq;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
@@ -21,6 +28,7 @@ namespace CRM.Data.Infos.Booking {
         private readonly string crmConnectionString = CRM.Data.Properties.Settings.Default.CRMConnectionString;
         private readonly string crmrptConnectionString = CRM.Data.Properties.Settings.Default.CRMRptConnectionString;
         private readonly string crmdocConnectionString = CRM.Data.Properties.Settings.Default.CRM_DocConnectionString;
+        private readonly string redisConnectionString = ConfigurationManager.AppSettings["RedisConn"];
 
         #region Health Checking
         public string HealthCheck() {
@@ -41,7 +49,7 @@ namespace CRM.Data.Infos.Booking {
         #endregion
 
         #region Invoker
-        private TResult Invoke<TResult>(string pConnectionString, Func<BookingDataContext, TResult> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
+        private TResult DB_Invoke<TResult>(string pConnectionString, Func<BookingDataContext, TResult> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
             var _result = default(TResult);
             try {
                 using (var _dc = new BookingDataContext(pConnectionString)) {
@@ -61,19 +69,118 @@ namespace CRM.Data.Infos.Booking {
         }
 
         private List<TResult> CRM_Set<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
-            return this.Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+            return this.DB_Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
         }
 
         private List<TResult> CRM_Get<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
-            return this.Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+            return this.DB_Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
         }
 
         private List<TResult> CRMDoc_Set<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
-            return this.Invoke(crmdocConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+            return this.DB_Invoke(crmdocConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
         }
 
         private List<TResult> CRMDoc_Get<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
-            return this.Invoke(crmdocConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+            return this.DB_Invoke(crmdocConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+        }
+        #endregion
+
+        #region Redis
+        private class TokenModel {
+            public DateTime Time { get; set; }
+
+            public string Value { get; set; }
+        }
+
+        private class CacheModel<T> {
+            public DateTime Time { get; set; }
+
+            public T Value { get; set; }
+        }
+
+        private string MD5Encrypt(string value) {
+            var _md5 = new MD5CryptoServiceProvider();
+            var _buffer = _md5.ComputeHash(Encoding.UTF8.GetBytes(value));
+
+            return string.Join("", _buffer.Select(x => x.ToString("x2")));
+        }
+
+        private TResult Redis_Invoke<TResult>(string pConnectionString, int pDBIndex, Func<IDatabase, TResult> pMethod) {
+            using (var _redis = ConnectionMultiplexer.Connect(pConnectionString)) {
+                var _db = _redis.GetDatabase(pDBIndex);
+                return pMethod.Invoke(_db);
+            }
+        }
+
+        private List<TResult> Redis_Get<TResult>(TokenModel pToken, int pTimeoutSeconds, Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
+            var _msg = default(string);
+
+            var result = this.Redis_Invoke(this.redisConnectionString, 5, _db => {
+                _db.StringGet("rer");
+
+                var _success = false; // 是否成功獲取Redis緩存
+                var _result = default(List<TResult>);
+                var _beginTime = DateTime.UtcNow;
+                var _key = $"{MD5Encrypt(pCallerMemberName)}_{MD5Encrypt(pToken.Value)}";
+                var _lockKey = $"{_key}_lock";
+                var _valueKey = $"{_key}_value";
+                int _lockExpirySeconds = 10;
+                int _valueExpiryMinutes = 60;
+
+                while (true) {
+                    // 循環獲取鎖
+                    if (_db.LockTake(_lockKey, 1, TimeSpan.FromSeconds(_lockExpirySeconds))) {
+                        // 緩存Value
+                        var _cacheValue = _db.StringGet(_valueKey);
+
+                        if (_cacheValue.HasValue) {
+                            var _jsonValue = _cacheValue.ToString();
+
+                            if (!string.IsNullOrWhiteSpace(_jsonValue)) {
+                                var _value = JsonConvert.DeserializeObject<CacheModel<List<TResult>>>(_jsonValue);
+                                // 如果緩存時間大於獲取時間，直接返回緩存，否則Call SP重新獲取
+                                if (_value.Time >= pToken.Time || _value.Time >= _beginTime) {
+                                    _success = true;
+                                    _result = _value.Value;
+                                }
+                            }
+                        }
+
+                        // 緩存沒有值或者太舊，重新獲取
+                        if (!_success) {
+                            _result = this.CRM_Get(pMethod, pRt, ref _msg, pCallerMemberName);
+
+                            _msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+
+                            if (string.Compare(_msg, "OK", true) == 0) {
+                                var _jsonValue = JsonConvert.SerializeObject(new CacheModel<List<TResult>> { Time = DateTime.UtcNow, Value = _result }, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd HH:mm:ss.fffffff" });
+
+                                _db.StringSet(_valueKey, _jsonValue, TimeSpan.FromMinutes(_valueExpiryMinutes));
+                            }
+                        }
+
+                        _db.LockRelease(_lockKey, 1);
+
+                        break;
+                    } else {
+                        // 不等待鎖，直接返回
+                        if (pTimeoutSeconds <= 0)
+                            break;
+
+                        // 等待超時返回
+                        if (DateTime.UtcNow.Subtract(_beginTime).TotalSeconds >= pTimeoutSeconds)
+                            break;
+
+                        Thread.Sleep(50);
+                    }
+                }
+
+                return _result;
+            });
+
+            pMsg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+
+            return result;
         }
         #endregion
 
@@ -2663,7 +2770,7 @@ namespace CRM.Data.Infos.Booking {
             var _pKeyPasscode = string.Empty;
             var _msg = string.Empty;
 
-            this.Invoke(crmConnectionString, _dc => _dc.GetRoomKeyPasscode(
+            this.DB_Invoke(crmConnectionString, _dc => _dc.GetRoomKeyPasscode(
                 ref _pKeyPasscode
             ), null, ref _msg);
 
@@ -3061,29 +3168,22 @@ namespace CRM.Data.Infos.Booking {
                 pRt.pRegionCd,
                 pRt.pHotelType,
                 pRt.pDate,
-                pRt.pStatus,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
         }
 
-        // 同一filter，同一時間，只能有一個線程Get數據
-        private static Dictionary<string, object> __getDeptRoomRequestSummaryLstToken = new Dictionary<string, object>();
         public List<GetDeptRoomRequestSummaryLstResult> GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt, ref string pMsg) {
-            if (!__getDeptRoomRequestSummaryLstToken.ContainsKey(pRt.pFilterXML ?? string.Empty))
-                __getDeptRoomRequestSummaryLstToken.Add(pRt.pFilterXML ?? string.Empty, new Object());
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomRequestSummaryLst(
+                XElement.Parse(pRt.pFilterXML),
+                pRt.bPageSize,
+                pRt.bPageNum,
+                pRt.bLangCd
+            ), pRt, ref pMsg);
 
-            lock (__getDeptRoomRequestSummaryLstToken[pRt.pFilterXML ?? string.Empty]) {
-                var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomRequestSummaryLst(
-                    XElement.Parse(pRt.pFilterXML),
-                    pRt.bPageSize,
-                    pRt.bPageNum,
-                    pRt.bLangCd
-                ), pRt, ref pMsg);
-
-                return _lst;
-            }
+            return _lst;
         }
 
         public List<SetDeptRequsetRoomResult> SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt, ref int? pErrCode, ref string pMsg) {
@@ -3156,35 +3256,23 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        // 同一filter，同一時間，只能有一個線程Get數據
-        private static Dictionary<string, object> __getDeptReqRoomSummaryToken = new Dictionary<string, object>();
         public List<GetDeptReqRoomSummaryResult> GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt, ref string pMsg) {
-            if (!__getDeptReqRoomSummaryToken.ContainsKey(pRt.pFilterXML ?? string.Empty))
-                __getDeptReqRoomSummaryToken.Add(pRt.pFilterXML ?? string.Empty, new Object());
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptReqRoomSummary(
+                XElement.Parse(pRt.pFilterXML)
+            ), pRt, ref pMsg);
 
-            lock (__getDeptReqRoomSummaryToken[pRt.pFilterXML ?? string.Empty]) {
-                var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomSummary(
-                    XElement.Parse(pRt.pFilterXML)
-                ), pRt, ref pMsg);
-
-                return _lst;
-            }
+            return _lst;
         }
 
-        // 同一filter，同一時間，只能有一個線程Get數據
-        private static Dictionary<string, object> __getDeptRoomCalendarSummaryToken = new Dictionary<string, object>();
         public List<GetDeptRoomCalendarSummaryResult> GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt, ref string pMsg) {
-            if (!__getDeptRoomCalendarSummaryToken.ContainsKey(pRt.pFilterXML ?? string.Empty))
-                __getDeptRoomCalendarSummaryToken.Add(pRt.pFilterXML ?? string.Empty, new Object());
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomCalendarSummary(
+                 XElement.Parse(pRt.pFilterXML),
+                 pRt.pLangCd
+             ), pRt, ref pMsg);
 
-            lock (__getDeptRoomCalendarSummaryToken[pRt.pFilterXML ?? string.Empty]) {
-                var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomCalendarSummary(
-                    XElement.Parse(pRt.pFilterXML),
-                    pRt.pLangCd
-                ), pRt, ref pMsg);
-
-                return _lst;
-            }
+            return _lst;
         }
 
         public List<GetDeptRoomEventLstResult> GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt, ref string pMsg) {
@@ -3193,20 +3281,14 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        // 同一filter，同一時間，只能有一個線程Get數據
-        private static Dictionary<string, object> __getDeptRoomWeekCalendarSummaryToken = new Dictionary<string, object>();
         public List<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt, ref string pMsg) {
-            if (!__getDeptRoomWeekCalendarSummaryToken.ContainsKey(pRt.pFilterXML ?? string.Empty))
-                __getDeptRoomWeekCalendarSummaryToken.Add(pRt.pFilterXML ?? string.Empty, new Object());
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomWeekCalendarSummary(
+                XElement.Parse(pRt.pFilterXML),
+                pRt.pLangCd
+            ), pRt, ref pMsg);
 
-            lock (__getDeptRoomWeekCalendarSummaryToken[pRt.pFilterXML ?? string.Empty]) {
-                var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomWeekCalendarSummary(
-                    XElement.Parse(pRt.pFilterXML),
-                    pRt.pLangCd
-               ), pRt, ref pMsg);
-
-                return _lst;
-            }
+            return _lst;
         }
 
         public List<GetRollingWinLossForDeptRoomResult> GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt, ref string pMsg) {
@@ -3577,7 +3659,7 @@ namespace CRM.Data.Infos.Booking {
             var _pRefNo = string.Empty;
             var _msg = string.Empty;
 
-            this.Invoke(crmConnectionString, _dc => _dc.GetCashTransferRefNo(
+            this.DB_Invoke(crmConnectionString, _dc => _dc.GetCashTransferRefNo(
                 ref _pRefNo
             ), null, ref _msg);
 

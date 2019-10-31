@@ -354,6 +354,43 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pUserID, pIsOnlyLimitExamination);
 			return ((ISingleResult<SUN_GetCreditApplicationResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetTotalCreditApplications")]
+		public ISingleResult<SUN_GetTotalCreditApplicationsResult> SUN_GetTotalCreditApplications([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pKeywords)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserID, pKeywords);
+			return ((ISingleResult<SUN_GetTotalCreditApplicationsResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditNoticeGroupList")]
+		public ISingleResult<SUN_GetCreditNoticeGroupListResult> SUN_GetCreditNoticeGroupList()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<SUN_GetCreditNoticeGroupListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditControlNotice_ByNoticeGrp")]
+		public ISingleResult<SUN_GetCreditControlNotice_ByNoticeGrpResult> SUN_GetCreditControlNotice_ByNoticeGrp([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pNoticeGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pApproveStatusKeys, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pKeywords, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPage, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pNoticeGrp, pUsrID, pApproveStatusKeys, pKeywords, pPage, pPageSize);
+			return ((ISingleResult<SUN_GetCreditControlNotice_ByNoticeGrpResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditControlNotice_ByRowID")]
+		public ISingleResult<SUN_GetCreditControlNotice_ByRowIDResult> SUN_GetCreditControlNotice_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<SUN_GetCreditControlNotice_ByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUN_SetCreditControlNotice")]
+		public ISingleResult<SUN_SetCreditControlNoticeResult> SUN_SetCreditControlNotice([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsReturnRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pMainCompNo, pIsReturnRID, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SUN_SetCreditControlNoticeResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUN_GetAuthAgentTelListResult
@@ -9261,6 +9298,982 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._UpdByName != value))
 				{
 					this._UpdByName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetTotalCreditApplicationsResult
+	{
+		
+		private string _KeyValue;
+		
+		private System.Nullable<int> _Total;
+		
+		public SUN_GetTotalCreditApplicationsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_KeyValue", DbType="VarChar(10)")]
+		public string KeyValue
+		{
+			get
+			{
+				return this._KeyValue;
+			}
+			set
+			{
+				if ((this._KeyValue != value))
+				{
+					this._KeyValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Total", DbType="Int")]
+		public System.Nullable<int> Total
+		{
+			get
+			{
+				return this._Total;
+			}
+			set
+			{
+				if ((this._Total != value))
+				{
+					this._Total = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetCreditNoticeGroupListResult
+	{
+		
+		private string _NoticeGrp;
+		
+		private string _NoticeGrpCName;
+		
+		private int _wMsgNo;
+		
+		private string _wSuccess;
+		
+		private string _wMsg;
+		
+		public SUN_GetCreditNoticeGroupListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoticeGrp", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string NoticeGrp
+		{
+			get
+			{
+				return this._NoticeGrp;
+			}
+			set
+			{
+				if ((this._NoticeGrp != value))
+				{
+					this._NoticeGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoticeGrpCName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string NoticeGrpCName
+		{
+			get
+			{
+				return this._NoticeGrpCName;
+			}
+			set
+			{
+				if ((this._NoticeGrpCName != value))
+				{
+					this._NoticeGrpCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMsgNo", DbType="Int NOT NULL")]
+		public int wMsgNo
+		{
+			get
+			{
+				return this._wMsgNo;
+			}
+			set
+			{
+				if ((this._wMsgNo != value))
+				{
+					this._wMsgNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSuccess", DbType="VarChar(4) NOT NULL", CanBeNull=false)]
+		public string wSuccess
+		{
+			get
+			{
+				return this._wSuccess;
+			}
+			set
+			{
+				if ((this._wSuccess != value))
+				{
+					this._wSuccess = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMsg", DbType="NVarChar(1) NOT NULL", CanBeNull=false)]
+		public string wMsg
+		{
+			get
+			{
+				return this._wMsg;
+			}
+			set
+			{
+				if ((this._wMsg != value))
+				{
+					this._wMsg = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetCreditControlNotice_ByNoticeGrpResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private System.Nullable<int> _CompNo;
+		
+		private string _CageCodeIn;
+		
+		private System.Nullable<System.DateTime> _CrtTimestamp;
+		
+		private string _AgentCodeIn;
+		
+		private string _NoticeGrp;
+		
+		private string _NoticeGrpCName;
+		
+		private string _Notice;
+		
+		private System.Nullable<System.DateTime> _NoticeDate;
+		
+		private string _ApprovalRemark;
+		
+		private System.Nullable<char> _ApprovalStatus;
+		
+		private System.Nullable<long> _ApprovedBy;
+		
+		private string _ApproByCName;
+		
+		private System.Nullable<long> _UpdBy;
+		
+		private string _UpdByCName;
+		
+		private string _CreditFollower;
+		
+		private string _Label;
+		
+		private System.Nullable<System.DateTime> _UpdDT;
+		
+		private System.Nullable<char> _IsUpdate;
+		
+		private string _AgentCode_Display;
+		
+		private string _AgentCName;
+		
+		private string _AgentEName;
+		
+		private System.Nullable<int> _wMsgNo;
+		
+		private string _wSuccess;
+		
+		private string _wMsg;
+		
+		private System.Nullable<int> _RecordCount;
+		
+		public SUN_GetCreditControlNotice_ByNoticeGrpResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int")]
+		public System.Nullable<int> CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCodeIn", DbType="VarChar(14)")]
+		public string CageCodeIn
+		{
+			get
+			{
+				return this._CageCodeIn;
+			}
+			set
+			{
+				if ((this._CageCodeIn != value))
+				{
+					this._CageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> CrtTimestamp
+		{
+			get
+			{
+				return this._CrtTimestamp;
+			}
+			set
+			{
+				if ((this._CrtTimestamp != value))
+				{
+					this._CrtTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoticeGrp", DbType="VarChar(10)")]
+		public string NoticeGrp
+		{
+			get
+			{
+				return this._NoticeGrp;
+			}
+			set
+			{
+				if ((this._NoticeGrp != value))
+				{
+					this._NoticeGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoticeGrpCName", DbType="NVarChar(50)")]
+		public string NoticeGrpCName
+		{
+			get
+			{
+				return this._NoticeGrpCName;
+			}
+			set
+			{
+				if ((this._NoticeGrpCName != value))
+				{
+					this._NoticeGrpCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Notice", DbType="NVarChar(MAX)")]
+		public string Notice
+		{
+			get
+			{
+				return this._Notice;
+			}
+			set
+			{
+				if ((this._Notice != value))
+				{
+					this._Notice = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoticeDate", DbType="Date")]
+		public System.Nullable<System.DateTime> NoticeDate
+		{
+			get
+			{
+				return this._NoticeDate;
+			}
+			set
+			{
+				if ((this._NoticeDate != value))
+				{
+					this._NoticeDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovalRemark", DbType="NVarChar(1000)")]
+		public string ApprovalRemark
+		{
+			get
+			{
+				return this._ApprovalRemark;
+			}
+			set
+			{
+				if ((this._ApprovalRemark != value))
+				{
+					this._ApprovalRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovalStatus", DbType="Char(1)")]
+		public System.Nullable<char> ApprovalStatus
+		{
+			get
+			{
+				return this._ApprovalStatus;
+			}
+			set
+			{
+				if ((this._ApprovalStatus != value))
+				{
+					this._ApprovalStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovedBy", DbType="BigInt")]
+		public System.Nullable<long> ApprovedBy
+		{
+			get
+			{
+				return this._ApprovedBy;
+			}
+			set
+			{
+				if ((this._ApprovedBy != value))
+				{
+					this._ApprovedBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApproByCName", DbType="NVarChar(30)")]
+		public string ApproByCName
+		{
+			get
+			{
+				return this._ApproByCName;
+			}
+			set
+			{
+				if ((this._ApproByCName != value))
+				{
+					this._ApproByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt")]
+		public System.Nullable<long> UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByCName", DbType="NVarChar(30)")]
+		public string UpdByCName
+		{
+			get
+			{
+				return this._UpdByCName;
+			}
+			set
+			{
+				if ((this._UpdByCName != value))
+				{
+					this._UpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditFollower", DbType="NVarChar(100)")]
+		public string CreditFollower
+		{
+			get
+			{
+				return this._CreditFollower;
+			}
+			set
+			{
+				if ((this._CreditFollower != value))
+				{
+					this._CreditFollower = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Label", DbType="NVarChar(MAX)")]
+		public string Label
+		{
+			get
+			{
+				return this._Label;
+			}
+			set
+			{
+				if ((this._Label != value))
+				{
+					this._Label = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsUpdate", DbType="Char(1)")]
+		public System.Nullable<char> IsUpdate
+		{
+			get
+			{
+				return this._IsUpdate;
+			}
+			set
+			{
+				if ((this._IsUpdate != value))
+				{
+					this._IsUpdate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentEName", DbType="NVarChar(40)")]
+		public string AgentEName
+		{
+			get
+			{
+				return this._AgentEName;
+			}
+			set
+			{
+				if ((this._AgentEName != value))
+				{
+					this._AgentEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMsgNo", DbType="Int")]
+		public System.Nullable<int> wMsgNo
+		{
+			get
+			{
+				return this._wMsgNo;
+			}
+			set
+			{
+				if ((this._wMsgNo != value))
+				{
+					this._wMsgNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSuccess", DbType="VarChar(10)")]
+		public string wSuccess
+		{
+			get
+			{
+				return this._wSuccess;
+			}
+			set
+			{
+				if ((this._wSuccess != value))
+				{
+					this._wSuccess = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMsg", DbType="NVarChar(50)")]
+		public string wMsg
+		{
+			get
+			{
+				return this._wMsg;
+			}
+			set
+			{
+				if ((this._wMsg != value))
+				{
+					this._wMsg = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordCount", DbType="Int")]
+		public System.Nullable<int> RecordCount
+		{
+			get
+			{
+				return this._RecordCount;
+			}
+			set
+			{
+				if ((this._RecordCount != value))
+				{
+					this._RecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetCreditControlNotice_ByRowIDResult
+	{
+		
+		private long _RowID;
+		
+		private int _CompNo;
+		
+		private string _CageCodeIn;
+		
+		private System.DateTime _CrtTimestamp;
+		
+		private string _AgentCodeIn;
+		
+		private string _NoticeGrp;
+		
+		private string _Notice;
+		
+		private System.DateTime _NoticeDate;
+		
+		private string _ApprovalRemark;
+		
+		private char _ApprovalStatus;
+		
+		private long _ApprovedBy;
+		
+		private string _ApprovedByCName;
+		
+		private long _UpdBy;
+		
+		private string _UpdByCName;
+		
+		private string _AgentCode_Display;
+		
+		private string _AgentCName;
+		
+		private string _AgentEName;
+		
+		private System.DateTime _UpdDT;
+		
+		public SUN_GetCreditControlNotice_ByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int NOT NULL")]
+		public int CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string CageCodeIn
+		{
+			get
+			{
+				return this._CageCodeIn;
+			}
+			set
+			{
+				if ((this._CageCodeIn != value))
+				{
+					this._CageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CrtTimestamp
+		{
+			get
+			{
+				return this._CrtTimestamp;
+			}
+			set
+			{
+				if ((this._CrtTimestamp != value))
+				{
+					this._CrtTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoticeGrp", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string NoticeGrp
+		{
+			get
+			{
+				return this._NoticeGrp;
+			}
+			set
+			{
+				if ((this._NoticeGrp != value))
+				{
+					this._NoticeGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Notice", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string Notice
+		{
+			get
+			{
+				return this._Notice;
+			}
+			set
+			{
+				if ((this._Notice != value))
+				{
+					this._Notice = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoticeDate", DbType="Date NOT NULL")]
+		public System.DateTime NoticeDate
+		{
+			get
+			{
+				return this._NoticeDate;
+			}
+			set
+			{
+				if ((this._NoticeDate != value))
+				{
+					this._NoticeDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovalRemark", DbType="NVarChar(1000) NOT NULL", CanBeNull=false)]
+		public string ApprovalRemark
+		{
+			get
+			{
+				return this._ApprovalRemark;
+			}
+			set
+			{
+				if ((this._ApprovalRemark != value))
+				{
+					this._ApprovalRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovalStatus", DbType="Char(1) NOT NULL")]
+		public char ApprovalStatus
+		{
+			get
+			{
+				return this._ApprovalStatus;
+			}
+			set
+			{
+				if ((this._ApprovalStatus != value))
+				{
+					this._ApprovalStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovedBy", DbType="BigInt NOT NULL")]
+		public long ApprovedBy
+		{
+			get
+			{
+				return this._ApprovedBy;
+			}
+			set
+			{
+				if ((this._ApprovedBy != value))
+				{
+					this._ApprovedBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovedByCName", DbType="NVarChar(30)")]
+		public string ApprovedByCName
+		{
+			get
+			{
+				return this._ApprovedByCName;
+			}
+			set
+			{
+				if ((this._ApprovedByCName != value))
+				{
+					this._ApprovedByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByCName", DbType="NVarChar(30)")]
+		public string UpdByCName
+		{
+			get
+			{
+				return this._UpdByCName;
+			}
+			set
+			{
+				if ((this._UpdByCName != value))
+				{
+					this._UpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentEName", DbType="NVarChar(40)")]
+		public string AgentEName
+		{
+			get
+			{
+				return this._AgentEName;
+			}
+			set
+			{
+				if ((this._AgentEName != value))
+				{
+					this._AgentEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_SetCreditControlNoticeResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SUN_SetCreditControlNoticeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

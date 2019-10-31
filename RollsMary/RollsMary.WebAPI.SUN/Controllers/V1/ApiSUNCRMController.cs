@@ -210,8 +210,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wRelationAc = _m.wRelationAc;
                         _rtn.wLastHLDate = _m.wLastHLDate;
                         _rtn.wagent_representative_list = Getagent_representative_list(agent_codein);
+                        _rtn.wUpAgentCodeIn = _m.wUpAgentCodeIn;
                         _rtn.wUpAgentCode_Display = _m.wUpAgentCode_Display;
-                        _rtn.wUpCName = string.IsNullOrEmpty(_m.wUpNickName) ? _m.wUpCName : _m.wUpNickName;
+                        _rtn.wUpCName = _m.wUpCName;
+                        _rtn.wUpNickName = _m.wUpNickName;
                         _rtn.wHiddenBoss = _m.wMDBossName;
                         _rtn.wIOUContractNo = _m.wIOUContractNo;
                         _rtn.wHiddenBossPhoto = wBossPhoto;

@@ -31634,6 +31634,9 @@
   <data name="txtDeptReqRoomAgentImportantLevel" xml:space="preserve">
     <value>戶口重視程度</value>
   </data>
+  <data name="global_ImportantLevel" xml:space="preserve">
+    <value>重視程度</value>
+  </data>
   <data name="global_SCSMS" xml:space="preserve">
     <value>SMS(SC)</value>
   </data>
@@ -32860,6 +32863,9 @@
   </data>
   <data name="txtSUNERPLookUpItemMissingData" xml:space="preserve">
     <value>請輸入類型、編碼、標題及狀態。</value>
+  </data>
+  <data name="typeSUNERP_APPROVAL_SETTING_Core" xml:space="preserve">
+    <value>設定</value>
   </data>
   <data name="typeEDITABLELOOKUPITEMLST_Core" xml:space="preserve">
     <value>SUNERP系統設定</value>

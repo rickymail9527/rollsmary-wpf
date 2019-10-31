@@ -4120,6 +4120,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 重視程度.
+        /// </summary>
+        public static string global_ImportantLevel {
+            get {
+                return ResourceManager.GetString("global_ImportantLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存款月利息計算中, 請於5至10分鐘後回來檢察狀態.
         /// </summary>
         public static string global_InterestRateInProgress {
@@ -79409,6 +79418,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_APPROVAL_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_APPROVAL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 設定.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_SETTING_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_SETTING_Core", resourceCulture);
             }
         }
         

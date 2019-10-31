@@ -261,6 +261,13 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __importantLevel, value); }
         }
 
+        private string __importantColor;
+        [JsonIgnore]
+        public string ImportantColor {
+            get { return __importantColor; }
+            set { this.SetValue(ref __importantColor, value); }
+        }
+
         // 轉碼數
         private decimal __totalRollingAmt;
         [JsonIgnore]
