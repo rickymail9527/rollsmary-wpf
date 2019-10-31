@@ -151,7 +151,7 @@
                             <GradientStop Offset="0.5" Color="{Binding wAccountTypeColorCode}" />
                         </LinearGradientBrush>
                     </Border.Background>
-                    <TextBlock Foreground="{Binding wAccountTypeForeground}" Text="{Binding wAccountType}" />
+                    <TextBlock Foreground="{Binding wAgentAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" Text="{Binding wAccountType}" />
                 </Border>
                 <Border x:Name="brdShareInt" Visibility="{Binding isVisbrdShareInt}">
                     <Border.Background>
