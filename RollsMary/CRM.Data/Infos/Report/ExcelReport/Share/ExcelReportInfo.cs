@@ -678,6 +678,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 using (var dc = this.ReportDataContext) {
                     list = dc.GetRptDeptRequestRoomProgress(XElement.Parse(pFilterXML), pLangCd, ref _errCode, ref _errMsg).ToArray();
                 }
+
                 pErrMsg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
             } catch (Exception e) {
                 pErrMsg = e.Message;

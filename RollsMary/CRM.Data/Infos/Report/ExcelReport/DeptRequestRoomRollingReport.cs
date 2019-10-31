@@ -23,10 +23,9 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             _filter.Add("wCompNo", @params["pCompNo"]);
 
             var _filterXML = $"<Filter {string.Join(" ", _filter.Select(item => $"{item.Key}=\"{item.Value}\""))} />";
-            var _lang = @params["pLangCode"];
 
             var _msg = "OK";
-            var _buffer = this.Export(_filterXML, @params["pFDate"], @params["pTDate"], _lang, ref _msg);
+            var _buffer = this.Export(_filterXML, @params["pFDate"], @params["pTDate"], @params["pLangCode"], ref _msg);
 
             return new Tuple<string, byte[]>(_msg, _buffer);
         }

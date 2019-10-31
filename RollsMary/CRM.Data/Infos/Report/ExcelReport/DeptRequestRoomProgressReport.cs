@@ -1,6 +1,5 @@
 ﻿using CRM.Data.DataContext.ReportDataContext;
 using GemBox.Spreadsheet;
-using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -19,28 +18,28 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             var _filter = new Dictionary<string, string>();
             _filter.Add("wStartDate", @params["pFDate"]);
             _filter.Add("wEndDate", @params["pTDate"]);
+
             var _filterXML = $"<Filter {string.Join(" ", _filter.Select(item => $"{item.Key}=\"{item.Value}\""))} />";
-            var _lang = @params["pLangCode"];
 
             var _msg = "OK";
-            var _buffer = this.Export(_filterXML, @params["pFDate"], @params["pTDate"], _lang, ref _msg);
+            var _buffer = this.Export(_filterXML, @params["pLangCode"], @params["pCompCName"], ref _msg);
 
             return new Tuple<string, byte[]>(_msg, _buffer);
 
         }
 
-        private byte[] Export(string pFilterXML, string pFromDate, string pToDate, string pLangCd, ref string pMsg) {
+        private byte[] Export(string pFilterXML, string pLangCd, string pCompName, ref string pMsg) {
             var _info = new ExcelReportInfo();
             var _lst = _info.GetRptDeptRequestRoomProgress(pFilterXML, pLangCd, ref pMsg);
 
             if (pMsg == "OK" && _lst?.Length > 0) {
-                return this.Export(_lst, pFromDate, pToDate, ref pMsg);
+                return this.Export(_lst, pCompName, ref pMsg);
             }
 
             return null;
         }
 
-        private byte[] Export(GetRptDeptRequestRoomProgressResult[] lst, string pFromDate, string pToDate, ref string msg) {
+        private byte[] Export(GetRptDeptRequestRoomProgressResult[] lst, string pCompName, ref string msg) {
             string templateXlsx = "DeptRequestRoomProgressRpt.xlsx";
             string tempPath = Path.Combine(currDirectory, "ExcelTemplate", templateXlsx);
             var excel = ExcelFile.Load(tempPath);
@@ -48,47 +47,52 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 msg = $"The template file {{{templateXlsx}}} doesn't find.";
             } else {
                 var ws = excel.Worksheets[0];
-                ws.Cells["B2"].Value = LoginInfo.wCompCName;
-                ws.Cells["D2"].Value = DateTime.Now.ToString("yyyy/MM/dd HH:mm tt"); ;
 
-                for (int i = 0; i < lst.Length; i++) {
-                    var item = lst[i];
-                    var row = i + 3;
+                ws.Cells["B2"].Value = pCompName;
+                ws.Cells["D2"].Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"); ;
+
+                var _row = 2;
+
+                foreach (var item in lst) {
+                    _row++;
 
                     //戶口號碼
-                    ws.Cells[row, 0].Value = item.wAgentCodeIn;
+                    ws.Cells[_row, 0].Value = item.wAgentCode_Display;
                     //戶口姓名
-                    ws.Cells[row, 1].Value = item.wAgentCode_Display;
+                    ws.Cells[_row, 1].Value = item.wAgentCodeName;
                     //身份
-                    ws.Cells[row, 2].Value = item.wAgentAccountType;
+                    ws.Cells[_row, 2].Value = item.wAgentAccountType;
                     //訂單號
-                    ws.Cells[row, 3].Value = item.wRequestNo;
+                    ws.Cells[_row, 3].Value = item.wRequestNo;
                     //原需求酒店名稱
-                    ws.Cells[row, 4].Value = item.wReqHotelName;
+                    ws.Cells[_row, 4].Value = item.wReqHotelName;
                     //原需求房型
-                    ws.Cells[row, 5].Value = item.wReqRoom;
+                    ws.Cells[_row, 5].Value = item.wReqRoom;
                     //原需求數量
-                    ws.Cells[row, 6].Value = item.wReqRoomQty;
+                    ws.Cells[_row, 6].Value = item.wReqRoomQty;
                     //落實酒店
-                    ws.Cells[row, 7].Value = item.wRespHotelName;
+                    ws.Cells[_row, 7].Value = item.wRespHotelName;
                     //落實床型數量
-                    ws.Cells[row, 8].Value = item.wRespRoom;
+                    ws.Cells[_row, 8].Value = item.wRespRoom;
                     //落實需求數量
-                    ws.Cells[row, 9].Value = item.wRespRoomQty;
+                    ws.Cells[_row, 9].Value = item.wRespRoomQty;
                     //訂單建立日期
-                    ws.Cells[row, 10].Value = item.wCrtDT;
+                    ws.Cells[_row, 10].Value = item.wCrtDT;
                     //訂單回覆日期
-                    ws.Cells[row, 11].Value = item.wConfirmDT;
+                    ws.Cells[_row, 11].Value = item.wConfirmDT;
                     //訂單完成日期
-                    ws.Cells[row, 12].Value = item.wCompleteDT;
+                    ws.Cells[_row, 12].Value = item.wCompleteDT;
                     //回覆需時
-                    ws.Cells[row, 13].Value = item.wConfirmInterval;
+                    ws.Cells[_row, 13].Value = item.wConfirmInterval;
                     //完成需時
-                    ws.Cells[row, 14].Value = item.wCompleteInterval;
+                    ws.Cells[_row, 14].Value = item.wCompleteInterval;
                     //五粒數
-                    ws.Cells[row, 15].Value = item.wReqRoomStatusQty;
+                    ws.Cells[_row, 15].Value = item.wReqRoomStatusQty;
 
+                    if (!item.wReqRoom.Contains("\n") && !item.wReqRoom.Contains("\n"))
+                        ws.Rows[_row].SetHeight(8, LengthUnit.Millimeter);
                 }
+
                 return ExportExcelStream(excel);
             }
 
