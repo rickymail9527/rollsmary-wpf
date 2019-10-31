@@ -23893,6 +23893,9 @@ namespace RollsMary.Master.MasterService {
         private string RecTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecTypeTitleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -23903,6 +23906,9 @@ namespace RollsMary.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UpdByNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime UpdDTField;
@@ -24015,6 +24021,19 @@ namespace RollsMary.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecTypeTitle {
+            get {
+                return this.RecTypeTitleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecTypeTitleField, value) != true)) {
+                    this.RecTypeTitleField = value;
+                    this.RaisePropertyChanged("RecTypeTitle");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long RowID {
             get {
                 return this.RowIDField;
@@ -24062,6 +24081,19 @@ namespace RollsMary.Master.MasterService {
                 if ((this.UpdByField.Equals(value) != true)) {
                     this.UpdByField = value;
                     this.RaisePropertyChanged("UpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UpdByName {
+            get {
+                return this.UpdByNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UpdByNameField, value) != true)) {
+                    this.UpdByNameField = value;
+                    this.RaisePropertyChanged("UpdByName");
                 }
             }
         }

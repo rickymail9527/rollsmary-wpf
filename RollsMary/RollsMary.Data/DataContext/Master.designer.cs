@@ -5051,7 +5051,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5389,7 +5389,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -18639,6 +18639,8 @@ namespace RollsMary.Data.DataContext.MasterContext
 		
 		private string _RecType;
 		
+		private string _RecTypeTitle;
+		
 		private string _RecCode;
 		
 		private short _SeqNo;
@@ -18650,6 +18652,8 @@ namespace RollsMary.Data.DataContext.MasterContext
 		private char _RecStatus;
 		
 		private long _UpdBy;
+		
+		private string _UpdByName;
 		
 		private System.DateTime _UpdDT;
 		
@@ -18695,6 +18699,22 @@ namespace RollsMary.Data.DataContext.MasterContext
 				if ((this._RecType != value))
 				{
 					this._RecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecTypeTitle", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string RecTypeTitle
+		{
+			get
+			{
+				return this._RecTypeTitle;
+			}
+			set
+			{
+				if ((this._RecTypeTitle != value))
+				{
+					this._RecTypeTitle = value;
 				}
 			}
 		}
@@ -18791,6 +18811,22 @@ namespace RollsMary.Data.DataContext.MasterContext
 				if ((this._UpdBy != value))
 				{
 					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string UpdByName
+		{
+			get
+			{
+				return this._UpdByName;
+			}
+			set
+			{
+				if ((this._UpdByName != value))
+				{
+					this._UpdByName = value;
 				}
 			}
 		}

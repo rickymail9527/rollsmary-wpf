@@ -53,7 +53,7 @@
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding RowID}" 
                                                     Header="{x:Static lang:Lang.wRowID}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding RecType}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding RecTypeTitle}" 
                                                     Header="{x:Static lang:Lang.txtType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding RecCode}" 
                                                     Header="{x:Static lang:Lang.txtLookUpItemRecCode}" />
@@ -65,6 +65,8 @@
                                                     Header="{x:Static lang:Lang.txtDesc}" />
                         <GridViewColumn DisplayMemberBinding="{Binding RecStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:LookUpItemRecStatusLst.OptionsAll}}" 
                                                     Header="{x:Static lang:Lang.wStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding UpdByName}" 
+                                                    Header="{x:Static lang:Lang.wUpdBy}" />
                         <GridViewColumn DisplayMemberBinding="{Binding UpdDT,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.wUpdDate}" />
                     </GridView>

@@ -29,6 +29,7 @@ namespace RollsMary.Master.ViewModel {
             } else {
                 EditableLookUpItemResult = new GetLookUpItemByRowIDResult() {
                     RecStatus = 'A',
+                    RecDesc = string.Empty,
                     UserLineGrp = string.Empty,
                     ParentCode = string.Empty,
                     CanEdit = 'Y',
