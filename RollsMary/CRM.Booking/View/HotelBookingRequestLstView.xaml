@@ -121,9 +121,9 @@
                             <!--  使用戶口名稱  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wReqAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryReqAgentCodeByName}" />
                             <!--  集團轉碼  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wGroupRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryGroupRollingHKD}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wGroupRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat='{}{0:#,##0}'}" Header="{x:Static lang:Lang.txtQueryGroupRollingHKD}" />
                             <!--  本館轉碼  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wCompRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryCompRollingHKD}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCompRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat='{}{0:#,##0}'}" Header="{x:Static lang:Lang.txtQueryCompRollingHKD}" />
                             <!--  外館  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsAgentHotel}">
                                 <GridViewColumn.CellTemplate>

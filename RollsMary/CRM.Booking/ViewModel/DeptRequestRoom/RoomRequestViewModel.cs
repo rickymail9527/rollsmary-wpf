@@ -1517,6 +1517,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             try {
                 string pFilterXML = $"<Filter {string.Join(" ", filters?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />";
                 var _rt = new GetDeptReqRoomSummaryRt {
+                    pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
                     pFilterXML = pFilterXML,
                     bIp = LoginInfo.wCurrentIp
                 };

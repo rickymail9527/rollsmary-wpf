@@ -64,6 +64,10 @@
   <ItemGroup>
     <Compile Include="Info\PokerFlowTests.cs" />
     <Compile Include="Info\SCMv3FlowTests.cs" />
+    <Compile Include="Info\SMSFlowTests.cs" />
+    <Compile Include="Models\TestSetKeyModel_Poker.cs" />
+    <Compile Include="Models\TestSetKeyModel_Scm.cs" />
+    <Compile Include="Models\TestSetKeyModel_Sms.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -74,6 +78,10 @@
     <ProjectReference Include="..\..\RollsMary.Data\RollsMary.Data.csproj">
       <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
       <Name>RollsMary.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.Queue\RollsMary.Queue.csproj">
+      <Project>{c039cbc0-d65b-492a-97fd-78013a2158c1}</Project>
+      <Name>RollsMary.Queue</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\RollsMary.Share.WebAPI\RollsMary.Share.WebAPI.csproj">
       <Project>{8E18055F-4020-433C-897A-B6CADB8D7702}</Project>
@@ -107,6 +115,7 @@
     </None>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
       <ItemGroup>
