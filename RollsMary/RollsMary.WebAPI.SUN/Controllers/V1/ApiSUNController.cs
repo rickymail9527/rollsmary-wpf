@@ -8,11 +8,10 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Resources;
+using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNDataContext;
-using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.Models;
-using RollsMary.WebAPI.SUN.Models.ApiSUN;
 using RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels;
 using RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
@@ -4272,7 +4271,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
 
         }
-        
+
         //12.2   Get CrediControl Notice By NoticeGrp 
         [HttpPost]
         public GetCreditControlNotice_ByNoticeGrpRp GetCreditControlNotice_ByNoticeGrp(GetCreditControlNotice_ByNoticeGrpRt _rt) {
@@ -4316,7 +4315,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
 
         }
-        
+
         // 12.3 Set Credit Control Notice 
         [HttpPost]
         public SetCreditControlNoticeRp SetCreditControlNotice(SetCreditControlNoticeRt _rt) {
@@ -4405,7 +4404,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                         try {
-                            _rtn.result = _dc_api_sun_sunerp.SUN_GetTotalCreditApplications( _rt.UsrID,_rt.keywords).ToList();
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetTotalCreditApplications(_rt.UsrID, _rt.keywords).ToList();
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";
@@ -4473,24 +4472,24 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //13.1   GetGroupContact_ByAgentCodeIn 集團接觸
         [HttpPost]
-        public GetGroupContact_ByAgentCodeInRp GetGroupContact_ByAgentCodeIn(string pData) {
-            GetGroupContact_ByAgentCodeInRt _rt = new GetGroupContact_ByAgentCodeInRt();
+        public GetGroupContact_ByAgentCodeInRp GetGroupContact_ByAgentCodeIn([FromBody] GetGroupContact_ByAgentCodeInRt pRt) {
+            //GetGroupContact_ByAgentCodeInRt _rt = new GetGroupContact_ByAgentCodeInRt();
             GetGroupContact_ByAgentCodeInRp _rtn = new GetGroupContact_ByAgentCodeInRp();
             bool _isValid = true;
             try {
 
-                _rt = JsonConvert.DeserializeObject<GetGroupContact_ByAgentCodeInRt>(pData);
+
 
                 //checking parameters
-                if (_rt != null) {
-                    if (String.IsNullOrEmpty(_rt.AgentCodeIn)) {
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.AgentCodeIn)) {
                         _isValid = false;
                     }
 
                     if (_isValid) {
 
                         try {
-                            _rtn.result = _dc_api_sunerp.GetGroupContact_ByAgentCodeIn(_rt.AgentCodeIn, _rt.CompNo).ToList();
+                            _rtn.result = _dc_api_sunerp.GetGroupContact_ByAgentCodeIn(pRt.AgentCodeIn, pRt.CompNo).ToList();
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";
