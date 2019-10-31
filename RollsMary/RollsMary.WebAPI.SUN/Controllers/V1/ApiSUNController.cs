@@ -4228,14 +4228,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //----------------------------------------------------------------------------------------------------------------------------------------
 
         //12.1   Get Credit Control Notice By RowID 
-        [HttpPost]
-        public GetCreditControlNotice_ByRowIDRp GetCreditControlNotice_ByRowID(string pData) {
-            GetCreditControlNotice_ByRowIDRt _rt = new GetCreditControlNotice_ByRowIDRt();
+        [HttpPost]        
+        public GetCreditControlNotice_ByRowIDRp GetCreditControlNotice_ByRowID(GetCreditControlNotice_ByRowIDRt _rt) {
             GetCreditControlNotice_ByRowIDRp _rtn = new GetCreditControlNotice_ByRowIDRp();
             bool _isValid = true;
             try {
-
-                _rt = JsonConvert.DeserializeObject<GetCreditControlNotice_ByRowIDRt>(pData);
 
 
                 //checking parameters
@@ -4278,13 +4275,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         
         //12.2   Get CrediControl Notice By NoticeGrp 
         [HttpPost]
-        public GetCreditControlNotice_ByNoticeGrpRp GetCreditControlNotice_ByNoticeGrp(string pData) {
-            GetCreditControlNotice_ByNoticeGrpRt _rt = new GetCreditControlNotice_ByNoticeGrpRt();
+        public GetCreditControlNotice_ByNoticeGrpRp GetCreditControlNotice_ByNoticeGrp(GetCreditControlNotice_ByNoticeGrpRt _rt) {
             GetCreditControlNotice_ByNoticeGrpRp _rtn = new GetCreditControlNotice_ByNoticeGrpRp();
             bool _isValid = true;
             try {
-
-                _rt = JsonConvert.DeserializeObject<GetCreditControlNotice_ByNoticeGrpRt>(pData);
 
 
                 //checking parameters
@@ -4325,20 +4319,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         
         // 12.3 Set Credit Control Notice 
         [HttpPost]
-        public SetCreditControlNoticeRp SetCreditControlNotice(string pData) {
-            SetCreditControlNoticeRt _rt = new SetCreditControlNoticeRt();
+        public SetCreditControlNoticeRp SetCreditControlNotice(SetCreditControlNoticeRt _rt) {
             SetCreditControlNoticeRp _rtn = new SetCreditControlNoticeRp();
-            JObject _obj = JObject.Parse(pData);
             bool _isValid = true;
             string pMsg = "";
             int? ErrCode = 0;
             try {
 
                 _rt = new SetCreditControlNoticeRt {
-                    BaseJson = JsonConvert.SerializeObject(_obj["baseJson"]),
-                    Json = JsonConvert.SerializeObject(_obj["json"]),
-                    MainCompNo = (int)_obj["mainCompNo"],
-                    IsReturnRID = Char.Parse((string)_obj["isReturnRID"])
+                    BaseJson = _rt.BaseJson,
+                    Json = _rt.Json,
+                    MainCompNo = 10,
+                    IsReturnRID = 'N'
                 };
 
 
@@ -4395,13 +4387,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //12.4   SUN_GetTotalCreditApplicationsResult
         [HttpPost]
-        public GetTotalCreditApplicationsRp SUN_GetTotalCreditApplications(string pData) {
-            GetTotalCreditApplicationsRt _rt = new GetTotalCreditApplicationsRt();
+        public GetTotalCreditApplicationsRp SUN_GetTotalCreditApplications(GetTotalCreditApplicationsRt _rt) {
             GetTotalCreditApplicationsRp _rtn = new GetTotalCreditApplicationsRp();
             bool _isValid = true;
             try {
 
-                _rt = JsonConvert.DeserializeObject<GetTotalCreditApplicationsRt>(pData);
 
 
                 //checking parameters
