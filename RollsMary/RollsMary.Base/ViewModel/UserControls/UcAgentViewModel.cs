@@ -317,8 +317,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wAgentCName = AgentData.wCName;
                 wAgentNickName = AgentData.wNickName;
                 wAccountTypeColorCode = (string)(new OptionConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_Color, null));
-                var _foreground = (new OptionConverter().Convert(AgentData.wAccountType, typeof(Brush), AgentAccountTypeLst.Options_Color, null) as SolidColorBrush)?.Color.ToString();
-                wAccountTypeForeground = _foreground;
+                wAccountTypeForeground = (Brush)(new OptionConverter().Convert(AgentData.wAccountType, typeof(Brush), AgentAccountTypeLst.Options_Color, null));
                 wAccountType = (string)(new OptionConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
                 wLevelType = AgentData.wLevelType;
                 wAgentType = AgentData.wAgentType;
@@ -532,7 +531,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private string _wAgentCName;
         private string _wAgentNickName;
         private string _wAccountTypeColorCode;
-        private string _wAccountTypeForeground;
+        private Brush _wAccountTypeForeground;
         private string _wAccountType;
         private string _wLevelType;
         private string _wAgentType;
@@ -613,7 +612,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        public string wAccountTypeForeground {
+        public Brush wAccountTypeForeground {
             get { return _wAccountTypeForeground; }
             set {
                 Set(() => wAccountTypeForeground, ref _wAccountTypeForeground, value);
