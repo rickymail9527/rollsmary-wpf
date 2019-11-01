@@ -521,6 +521,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUNCRM_GetAgentProfileResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentAchievementSummary")]
+		public ISingleResult<SUN_GetAgentAchievementSummaryResult> SUN_GetAgentAchievementSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pShowTypes, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pMinYearMthDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pMaxYearMthDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1000)")] string pAmountTypes)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pShowSubLevel, pLocation, pShowTypes, pMinYearMthDate, pMaxYearMthDate, pAmountTypes);
+			return ((ISingleResult<SUN_GetAgentAchievementSummaryResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetUserEnquiryLogResult
@@ -15340,6 +15347,86 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._wMDBossName != value))
 				{
 					this._wMDBossName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetAgentAchievementSummaryResult
+	{
+		
+		private string _wShowType;
+		
+		private string _wYearMth;
+		
+		private System.Nullable<decimal> _wValue;
+		
+		private string _wAmountType;
+		
+		public SUN_GetAgentAchievementSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShowType", DbType="NVarChar(1)")]
+		public string wShowType
+		{
+			get
+			{
+				return this._wShowType;
+			}
+			set
+			{
+				if ((this._wShowType != value))
+				{
+					this._wShowType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="NVarChar(6)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountType", DbType="NVarChar(30)")]
+		public string wAmountType
+		{
+			get
+			{
+				return this._wAmountType;
+			}
+			set
+			{
+				if ((this._wAmountType != value))
+				{
+					this._wAmountType = value;
 				}
 			}
 		}

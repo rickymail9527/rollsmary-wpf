@@ -219,6 +219,12 @@ namespace RollsMary.Share.Models {
         public string remark { get; set; }
 
         public string expCategory { get; set; }
+
+        public string shopName { get; set; }
+
+        public string productDetail { get; set; }
+
+        public string currCode { get; set; }
     }
 
     public class BTM_SubmitExpense_Data {

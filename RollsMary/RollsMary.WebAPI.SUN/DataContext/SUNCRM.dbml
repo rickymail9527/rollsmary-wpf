@@ -1191,4 +1191,19 @@
       <Column Name="wMDBossName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUN_GetAgentAchievementSummary" Method="SUN_GetAgentAchievementSummary">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pShowTypes" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pMinYearMthDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pMaxYearMthDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pAmountTypes" Type="System.String" DbType="VarChar(1000)" />
+    <ElementType Name="SUN_GetAgentAchievementSummaryResult">
+      <Column Name="wShowType" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
