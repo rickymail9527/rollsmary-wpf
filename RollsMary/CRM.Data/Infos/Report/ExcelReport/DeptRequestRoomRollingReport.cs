@@ -69,11 +69,13 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 var _currCodeTitle = ws.Cells["G3"].StringValue;
                 var _rollingAmtTitle = ws.Cells["H3"].StringValue;
                 var _rollingAmtWidth = ws.Cells["H3"].Column.Width;
-                var _totalRollingAmtTitle = ws.Cells["I3"].StringValue;
-                var _totalRollingAmtWidth = ws.Cells["I3"].Column.Width;
-                var _winlossTitle = ws.Cells["J3"].StringValue;
+                var _totalCompRollingAmtTitle = ws.Cells["I3"].StringValue;
+                var _totalCompRollingAmtWidth = ws.Cells["I3"].Column.Width;
+                var _compWinlossTitle = ws.Cells["J3"].StringValue;
+                var _totalAgentRollingAmtTitle = ws.Cells["K3"].StringValue;
+                var _totalAgentRollingAmtWidth = ws.Cells["K3"].Column.Width;
                 var _rangeRollingTitle = ws.Cells["I2"].StringValue;
-                var _rangeRoomQtyTitle = ws.Cells["K2"].StringValue;
+                var _rangeRoomQtyTitle = ws.Cells["L2"].StringValue;
 
                 excel.Worksheets.Remove(1);
 
@@ -181,7 +183,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 }
 
                 // 期間轉碼
-                ws.Cells.GetSubrangeAbsolute(1, _columnIndex, 1, _columnIndex + 1).Merged = true;
+                ws.Cells.GetSubrangeAbsolute(1, _columnIndex, 1, _columnIndex + 2).Merged = true;
                 ws.Cells[1, _columnIndex].Value = _rangeRollingTitle;
                 ws.Cells[1, _columnIndex].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                 ws.Cells[1, _columnIndex].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _defaultBgColor, _fontColor);
@@ -191,16 +193,16 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 ws.Cells[1, _columnIndex].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
 
                 // 期間房數
-                ws.Cells[1, _columnIndex + 2].Value = _rangeRoomQtyTitle;
-                ws.Cells[1, _columnIndex + 2].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _defaultBgColor, _fontColor);
-                ws.Cells[1, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
-                ws.Cells[1, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Top, _borderColor, LineStyle.Medium);
-                ws.Cells[1, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
-                ws.Cells[1, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
+                ws.Cells[1, _columnIndex + 3].Value = _rangeRoomQtyTitle;
+                ws.Cells[1, _columnIndex + 3].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _defaultBgColor, _fontColor);
+                ws.Cells[1, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
+                ws.Cells[1, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Top, _borderColor, LineStyle.Medium);
+                ws.Cells[1, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
+                ws.Cells[1, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
 
                 // 期間轉碼
-                ws.Cells[2, _columnIndex].Value = _totalRollingAmtTitle;
-                ws.Cells[2, _columnIndex].Column.Width = _totalRollingAmtWidth;
+                ws.Cells[2, _columnIndex].Value = _totalCompRollingAmtTitle;
+                ws.Cells[2, _columnIndex].Column.Width = _totalCompRollingAmtWidth;
                 ws.Cells[2, _columnIndex].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _defaultBgColor, _fontColor);
                 ws.Cells[2, _columnIndex].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
                 ws.Cells[2, _columnIndex].Style.Borders.SetBorders(MultipleBorders.Top, _borderColor, LineStyle.Medium);
@@ -208,18 +210,27 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 ws.Cells[2, _columnIndex].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
 
                 // 期間殺數
-                ws.Cells[2, _columnIndex + 1].Value = _winlossTitle;
+                ws.Cells[2, _columnIndex + 1].Value = _compWinlossTitle;
                 ws.Cells[2, _columnIndex + 1].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _defaultBgColor, _fontColor);
                 ws.Cells[2, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
                 ws.Cells[2, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Top, _borderColor, LineStyle.Medium);
                 ws.Cells[2, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
                 ws.Cells[2, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
 
-                // 期間房數
+                // 期間總轉碼
+                ws.Cells[2, _columnIndex + 2].Value = _totalAgentRollingAmtTitle;
+                ws.Cells[2, _columnIndex + 2].Column.Width = _totalAgentRollingAmtWidth;
+                ws.Cells[2, _columnIndex + 2].Style.FillPattern.SetPattern(FillPatternStyle.Solid, _defaultBgColor, _fontColor);
                 ws.Cells[2, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
                 ws.Cells[2, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Top, _borderColor, LineStyle.Medium);
                 ws.Cells[2, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
                 ws.Cells[2, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
+
+                // 期間房數
+                ws.Cells[2, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
+                ws.Cells[2, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Top, _borderColor, LineStyle.Medium);
+                ws.Cells[2, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
+                ws.Cells[2, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
 
                 var _rowIndex = 3;
                 foreach (var group in lst.GroupBy(item => new { item.wAgentCodeIn, item.wAgentCode_Display, item.wAgentCodeName, item.wAgentType, item.wAgentLevel }).OrderBy(item => item.Key.wAgentCode_Display)) {
@@ -265,7 +276,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                                 // 貨幣
                                 ws.Cells[_rowIndex + i, _columnIndex + 3].Value = _lst.Length == 0 || i >= _lst.Length ? string.Empty : _lst[i].wCurrCode;
                                 // 轉碼數量
-                                ws.Cells[_rowIndex + i, _columnIndex + 4].Value = _lst.Length == 0 || i >= _lst.Length ? string.Empty : _lst[i].wRollingAmt?.ToString("#,##0.##");
+                                ws.Cells[_rowIndex + i, _columnIndex + 4].Value = _lst.Length == 0 || i >= _lst.Length ? string.Empty : _lst[i].wCompRollingAmt?.ToString("#,##0.##");
                             }
 
                             // 轉碼場館
@@ -292,12 +303,13 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                         _day++;
                     }
 
-                    var _totalRollingAmt = group.Sum(item => item.wRollingAmt.GetValueOrDefault());
-                    var _totalWinLossAmt = group.Sum(item => item.wWinLossAmt.GetValueOrDefault());
+                    var _totalCompRollingAmt = group.Sum(item => item.wCompRollingAmt.GetValueOrDefault());
+                    var _totalCompWinLossAmt = group.Sum(item => item.wCompWinLossAmt.GetValueOrDefault());
+                    var _totalAgentRollingAmt = group.Sum(item => item.wAgentRollingAmt.GetValueOrDefault());
                     var _totalRoomQty = group.Sum(item => item.wBookedRoomQty);
 
                     // 期間轉碼
-                    ws.Cells[_rowIndex, _columnIndex].Value = _totalRollingAmt.ToString("#,##0.##");
+                    ws.Cells[_rowIndex, _columnIndex].Value = _totalCompRollingAmt.ToString("#,##0.##");
                     ws.Cells[_rowIndex, _columnIndex].Style.FillPattern.SetPattern(FillPatternStyle.Solid, SpreadsheetColor.FromArgb(189, 215, 238), _fontColor);
                     ws.Cells[_rowIndex, _columnIndex].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
                     ws.Cells[_rowIndex, _columnIndex].Style.Borders.SetBorders(MultipleBorders.Top, _borderColor, LineStyle.Medium);
@@ -305,19 +317,27 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[_rowIndex, _columnIndex].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
 
                     // 期間殺數
-                    ws.Cells[_rowIndex, _columnIndex + 1].Value = $"{(_totalRollingAmt == 0 ? "0" : (_totalWinLossAmt / _totalRollingAmt * 100).ToString("#,##0.##"))}%";
+                    ws.Cells[_rowIndex, _columnIndex + 1].Value = $"{(_totalCompRollingAmt == 0 ? "0" : (_totalCompWinLossAmt / _totalCompRollingAmt * 100).ToString("#,##0.##"))}%";
                     ws.Cells[_rowIndex, _columnIndex + 1].Style.FillPattern.SetPattern(FillPatternStyle.Solid, SpreadsheetColor.FromArgb(189, 215, 238), _fontColor);
                     ws.Cells[_rowIndex, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
                     ws.Cells[_rowIndex, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Top, _borderColor, LineStyle.Medium);
                     ws.Cells[_rowIndex, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
                     ws.Cells[_rowIndex, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
 
-                    // 期間房數
-                    ws.Cells[_rowIndex, _columnIndex + 2].Value = _totalRoomQty;
+                    // 期間殺數
+                    ws.Cells[_rowIndex, _columnIndex + 2].Value = _totalAgentRollingAmt.ToString("#,##0.##");
+                    ws.Cells[_rowIndex, _columnIndex + 2].Style.FillPattern.SetPattern(FillPatternStyle.Solid, SpreadsheetColor.FromArgb(189, 215, 238), _fontColor);
                     ws.Cells[_rowIndex, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
                     ws.Cells[_rowIndex, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Top, _borderColor, LineStyle.Medium);
                     ws.Cells[_rowIndex, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
                     ws.Cells[_rowIndex, _columnIndex + 2].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
+
+                    // 期間房數
+                    ws.Cells[_rowIndex, _columnIndex + 3].Value = _totalRoomQty;
+                    ws.Cells[_rowIndex, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Left, _borderColor, LineStyle.Medium);
+                    ws.Cells[_rowIndex, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Top, _borderColor, LineStyle.Medium);
+                    ws.Cells[_rowIndex, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
+                    ws.Cells[_rowIndex, _columnIndex + 3].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Medium);
 
                     _rowIndex += _maxRow;
                 }
