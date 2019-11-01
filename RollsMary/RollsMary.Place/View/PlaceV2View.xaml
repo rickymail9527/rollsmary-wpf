@@ -753,12 +753,10 @@
                                                                     <Grid>
                                                                         <Button
                                                                             Command="{Binding Path=DataContext.PopGroupContactViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                                            CommandParameter="{Binding}"
-                                                                            IsEnabled="{Binding wIsCustomerExist}">
+                                                                            CommandParameter="{Binding}">
                                                                             <Button.Style>
                                                                                 <Style BasedOn="{StaticResource GridGroupContactButton}" TargetType="Button">
-                                                                                <Setter Property="IsEnabled" Value="False" />                                                                                
-                                                                            </Style>
+                                                                                </Style>
                                                                             </Button.Style>
                                                                         </Button>
                                                                     </Grid>
