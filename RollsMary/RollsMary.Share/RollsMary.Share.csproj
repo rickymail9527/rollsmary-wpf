@@ -1851,6 +1851,9 @@
   <ItemGroup>
     <Resource Include="Resources\Images\IOU_Return_Mac.jpg" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\groupContact.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>

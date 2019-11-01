@@ -147,6 +147,7 @@
     <Compile Include="Model\FloorPlanDragDropModel.cs" />
     <Compile Include="Model\CompWinLossTranDtlModel.cs" />
     <Compile Include="Model\NewCustomerTravelModel.cs" />
+    <Compile Include="Model\GroupContactModel.cs" />
     <Compile Include="Model\ShiftUserModel.cs" />
     <Compile Include="Model\TableStatusModel.cs" />
     <Compile Include="Model\RemarkDataModel.cs" />
@@ -171,6 +172,7 @@
     <Compile Include="ViewModel\PlaceManagementViewModel.cs" />
     <Compile Include="ViewModel\PlaceCustDtlViewModelV2.cs" />
     <Compile Include="ViewModel\PlaceV2ViewModel.cs" />
+    <Compile Include="ViewModel\PopUp\PopUpGroupContactCefViewModel.cs" />
     <Compile Include="ViewModel\PopUp\PopUpCustomerAddTravelModel.cs" />
     <Compile Include="ViewModel\PopUp\PopUpCustomerTravelMeetUpViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
@@ -227,6 +229,9 @@
     </Compile>
     <Compile Include="View\PlaceV2View.xaml.cs">
       <DependentUpon>PlaceV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PopUp\PopUpGroupContactCefView.xaml.cs">
+      <DependentUpon>PopUpGroupContactCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PopUp\PopUpCustomerAddTravelView.xaml.cs">
       <DependentUpon>PopUpCustomerAddTravelView.xaml</DependentUpon>
@@ -802,6 +807,10 @@
     <Page Include="View\PlaceV2View.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PopUp\PopUpGroupContactCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\PopUp\PopUpCustomerAddTravelView.xaml">
       <SubType>Designer</SubType>

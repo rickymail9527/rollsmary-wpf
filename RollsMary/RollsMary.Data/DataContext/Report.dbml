@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.ReportContext" ContextNamespace="RollsMary.Data.DataContext.ReportContext" Class="ReportDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.ReportContext" ContextNamespace="RollsMary.Data.DataContext.ReportContext" Class="ReportDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetRptAgentRoveTran" Method="GetRptAgentRoveTran">
     <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
@@ -14011,48 +14011,6 @@
       <Column Name="wDnSort3" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptCustWinLoss" Method="GetRptCustWinLoss">
-    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pFDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pTDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pIncludeOthLineGrp" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetRptCustWinLossResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="rCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="rCompName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="rCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="rCageCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="rDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="rCustName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="rCapitalRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="rLeaveRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="rLikeRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="rStartTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="rEndTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="rAgentCode" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="rAgentCode_Display" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="rAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="rAgentCode_Old" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="rName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="rWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="rWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="rStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="rCustRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="rWinLossMultiple" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="rOwnerCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetLookUpByTypeByActive" Method="GetLookUpByTypeByActive">
     <Parameter Name="pType" Type="System.String" DbType="VarChar(1000)" />
     <Parameter Name="pCode" Type="System.String" DbType="VarChar(30)" />
@@ -15016,6 +14974,51 @@
       <Column Name="wContactRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
       <Column Name="wOnSiteRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
       <Column Name="wIsValidGPS" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptCustWinLoss" Method="GetRptCustWinLoss">
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pFDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pTDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pIncludeOthLineGrp" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetRptCustWinLossResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="rCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="rCompName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="rCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="rCageCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="rDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="rCustName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="rCapitalRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="rLeaveRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="rLikeRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="rStartTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="rEndTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="rAgentCode" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="rAgentCode_Display" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="rAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="rAgentCode_Old" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="rName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="rWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="rWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="rStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="rCustRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="rWinLossMultiple" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRefNoBPlay" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wRefNoOperate" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="OperateType" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="rOwnerCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
