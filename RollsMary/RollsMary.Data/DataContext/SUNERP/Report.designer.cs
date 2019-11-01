@@ -160,6 +160,13 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCrtTimestampFrom, pCrtTimestampTo, pAgentCodeIn, pCompNo, pLogTransferType);
 			return ((ISingleResult<GetRptBlackListTranLogResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptCreditControlExtSummary")]
+		public ISingleResult<GetRptCreditControlExtSummaryResult> GetRptCreditControlExtSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRptCreditControlExtSummaryResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptTelebeWalletTranResult
@@ -4033,6 +4040,122 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._AuthByCName != value))
 				{
 					this._AuthByCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptCreditControlExtSummaryResult
+	{
+		
+		private System.Nullable<int> _Cnt;
+		
+		private System.Nullable<System.DateTime> _InputDate;
+		
+		private decimal _TotalAmt;
+		
+		private string _lvAgent;
+		
+		private string _RecType;
+		
+		private decimal _LatestAmt;
+		
+		public GetRptCreditControlExtSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Cnt", DbType="Int")]
+		public System.Nullable<int> Cnt
+		{
+			get
+			{
+				return this._Cnt;
+			}
+			set
+			{
+				if ((this._Cnt != value))
+				{
+					this._Cnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_InputDate", DbType="Date")]
+		public System.Nullable<System.DateTime> InputDate
+		{
+			get
+			{
+				return this._InputDate;
+			}
+			set
+			{
+				if ((this._InputDate != value))
+				{
+					this._InputDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalAmt", DbType="Decimal(38,10) NOT NULL")]
+		public decimal TotalAmt
+		{
+			get
+			{
+				return this._TotalAmt;
+			}
+			set
+			{
+				if ((this._TotalAmt != value))
+				{
+					this._TotalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_lvAgent", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string lvAgent
+		{
+			get
+			{
+				return this._lvAgent;
+			}
+			set
+			{
+				if ((this._lvAgent != value))
+				{
+					this._lvAgent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="VarChar(8) NOT NULL", CanBeNull=false)]
+		public string RecType
+		{
+			get
+			{
+				return this._RecType;
+			}
+			set
+			{
+				if ((this._RecType != value))
+				{
+					this._RecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LatestAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal LatestAmt
+		{
+			get
+			{
+				return this._LatestAmt;
+			}
+			set
+			{
+				if ((this._LatestAmt != value))
+				{
+					this._LatestAmt = value;
 				}
 			}
 		}

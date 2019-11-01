@@ -32848,4 +32848,22 @@
   <data name="txtRollTranDtlStatus_ACTIVE" xml:space="preserve">
     <value>未完場</value>
   </data>
+  <data name="txtCreditControlExt_ApplyRecord" xml:space="preserve">
+    <value>申請紀錄</value>
+  </data>
+  <data name="txtCreditControlExt_SPECCOMM" xml:space="preserve">
+    <value>補回特批佣金差紀錄</value>
+  </data>
+  <data name="txtCreditControlExt_LatestDate" xml:space="preserve">
+    <value>對上申請日期</value>
+  </data>
+  <data name="txtCreditControlExt_LatestAmt" xml:space="preserve">
+    <value>對上申請金額</value>
+  </data>
+  <data name="txtCreditControlExt_IncludeLvl" xml:space="preserve">
+    <value>總(本戶 + 下線)</value>
+  </data>
+  <data name="txtCreditControlExt_PENALTY" xml:space="preserve">
+    <value>免息紀錄</value>
+  </data>
 </root>
