@@ -21,6 +21,7 @@
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
         public const string TRANSFERALLTRAN = "TRANSFERALLTRAN";
         public const string SEARCHPANELCONFIG = "SEARCHPANELCONFIG";
+        public const string SUNERP_SEARCHPANELCONFIG = "SUNERP_SEARCHPANELCONFIG";
         public const string COLOR_INDICATOR = "COLOR_INDICATOR";
         public const string AGENTRELATION = "AGENTRELATION";
         public const string CLIENTREQUESTDTL = "CLIENTREQUESTDTL";
@@ -81,7 +82,8 @@
         public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
         public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
         public const string POPUPGROUPCONTACT = "POPUPGROUPCONTACT";
-
+        public const string SUNERP_CEFCREDITCONTRLV4 = "SUNERP_CEFCREDITCONTRLV4";
+        public const string SUNERP_CEFCREDITTEAM = "SUNERP_CEFCREDITTEAM";
         public const string AGENTCONTACTLST = "AGENTCONTACTLST";
         public const string AGENTCONTACTDTL = "AGENTCONTACTDTL";
         public const string AGENTLST = "AGENTLST";

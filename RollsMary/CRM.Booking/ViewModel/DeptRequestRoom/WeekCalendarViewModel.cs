@@ -350,6 +350,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private GetDeptRoomWeekCalendarSummaryRp LoadDeptRoomWeekCalendarSummaryData(IEnumerable<string> filterLst) {
             var _xmlFilter = $"<Filter {(filterLst?.Any() == true ? string.Join(" ", filterLst.Where(filter => !string.IsNullOrWhiteSpace(filter))) : string.Empty)} />";
             var _rt = new GetDeptRoomWeekCalendarSummaryRt {
+                pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
                 pFilterXML = _xmlFilter,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp

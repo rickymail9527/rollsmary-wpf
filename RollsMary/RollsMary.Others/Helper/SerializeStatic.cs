@@ -14,8 +14,8 @@ namespace RollsMary.Others.Helper {
                 dynamic DynamicObj = new System.Dynamic.ExpandoObject();
                 int i = 0;
                 foreach (PropertyInfo field in filteredFields) {
-                    if (field.Name == "wExternalIPSite1" || 
-                        field.Name == "wExternalIPSite2" || 
+                    if (field.Name == "wExternalIPSite1" ||
+                        field.Name == "wExternalIPSite2" ||
                         field.Name == "wPrinterExp" ||
                         field.Name == "wCompEName" ||
                         field.Name == "wLineGrpCompEName" ||
@@ -28,6 +28,14 @@ namespace RollsMary.Others.Helper {
                 };
                 string _str = JsonConvert.SerializeObject(DynamicObj);
                 return _str;
+            } catch {
+                return string.Empty;
+            }
+        }
+
+        public static string SerializeRoleFunctionList() {
+            try {
+                return JsonConvert.SerializeObject(LoginInfo.RoleFunctionList);
             } catch {
                 return string.Empty;
             }

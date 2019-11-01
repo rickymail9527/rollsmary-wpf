@@ -7,6 +7,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -44,6 +45,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             wAgentCName = (((RollingTranModel)ParamIn).wCName);
             wBatchGuid = (((RollingTranModel)ParamIn).wBatchGuid);
             wAgentCardCodeDisplay = (((RollingTranModel)ParamIn).wAgentCardCodeDisplay);
+            wChipCode = (((RollingTranModel)ParamIn).wChipCode);
             base.Preload();
         }
 
@@ -93,6 +95,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
+        private string _wChipCode;
+        public string wChipCode {
+            get { return _wChipCode; }
+            set {
+                Set(() => wChipCode, ref _wChipCode, value);
+            }
+        }
+
         private decimal _wCheckOutCashAmt = 0;
         public decimal wCheckOutCashAmt {
             get { return _wCheckOutCashAmt; }
@@ -102,7 +112,17 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         private decimal _wCheckOutChipAmt = 0;
         public decimal wCheckOutChipAmt {
             get { return _wCheckOutChipAmt; }
-            set { Set(() => wCheckOutChipAmt, ref _wCheckOutChipAmt, value); }
+            set {
+
+                decimal _rounding = SysInfo.ChipList.Where(s => s.wCompNo == LoginInfo.wCompNo && s.wChipCode == wChipCode).Select(x => x.wRollingRounding).FirstOrDefault();
+
+                decimal _NewwSourceAmt = _rounding != 0 ? Math.Floor(value / _rounding) * _rounding : value;
+                if (value != _NewwSourceAmt) {
+                    _NewwSourceAmt = _NewwSourceAmt + _rounding;
+                }
+
+                Set(() => wCheckOutChipAmt, ref _wCheckOutChipAmt, _NewwSourceAmt);
+            }
         }
 
 

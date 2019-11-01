@@ -63,6 +63,9 @@
     <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
+    <Reference Include="StackExchange.Redis.StrongName, Version=1.2.6.0, Culture=neutral, PublicKeyToken=c219ff1ca8c2ce46, processorArchitecture=MSIL">
+      <HintPath>..\packages\StackExchange.Redis.StrongName.1.2.6\lib\net46\StackExchange.Redis.StrongName.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
@@ -344,7 +347,7 @@
     <Compile Include="RequestModels\Booking\GetDeptRoomOptionsRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomRequestHotelLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomWeekCalendarSummaryRt.cs" />
-    <Compile Include="RequestModels\Booking\GetEventCalendarSummaryRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomEventLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseSubtypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseTypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelCheckInLstByHotelChangeRidRt.cs" />

@@ -22,7 +22,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Rollsmary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
 	public partial class SUNDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
     #endregion
 		
 		public SUNDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
+				base(global::RollsMary.WebAPI.SUN.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -570,6 +570,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAgentCode, pStartDatetime);
 			return ((ISingleResult<SUN_GetAgentResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetGroupContact_ByAgentCodeIn")]
+		public ISingleResult<GetGroupContact_ByAgentCodeInResult> GetGroupContact_ByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCompNo);
+			return ((ISingleResult<GetGroupContact_ByAgentCodeInResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentInfoByQR")]
@@ -21847,6 +21854,140 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 				if ((this._wIsActivatePoker != value))
 				{
 					this._wIsActivatePoker = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetGroupContact_ByAgentCodeInResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private System.Nullable<int> _CompNo;
+		
+		private string _ContactType;
+		
+		private string _ContactRemark;
+		
+		private string _RollTranNo;
+		
+		private string _RecStatus;
+		
+		private System.Nullable<System.DateTime> _UpdDT;
+		
+		public GetGroupContact_ByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int")]
+		public System.Nullable<int> CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ContactType", DbType="VarChar(20)")]
+		public string ContactType
+		{
+			get
+			{
+				return this._ContactType;
+			}
+			set
+			{
+				if ((this._ContactType != value))
+				{
+					this._ContactType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ContactRemark", DbType="NVarChar(MAX)")]
+		public string ContactRemark
+		{
+			get
+			{
+				return this._ContactRemark;
+			}
+			set
+			{
+				if ((this._ContactRemark != value))
+				{
+					this._ContactRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollTranNo", DbType="VarChar(14)")]
+		public string RollTranNo
+		{
+			get
+			{
+				return this._RollTranNo;
+			}
+			set
+			{
+				if ((this._RollTranNo != value))
+				{
+					this._RollTranNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="VarChar(1)")]
+		public string RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
 				}
 			}
 		}

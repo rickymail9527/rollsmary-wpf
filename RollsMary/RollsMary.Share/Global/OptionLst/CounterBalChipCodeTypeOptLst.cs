@@ -10,6 +10,7 @@ namespace RollsMary.Share.Global.OptionLst {
     /// </summary>
     public class CounterBalChipCodeTypeOptLst {
         private static List<Tuple<string, string, string, string>> __lst_org = new List<Tuple<string, string, string, string>>();
+        private static List<Tuple<string, string, string>> __ExcludeCageLst = new List<Tuple<string, string, string>>();
 
         static CounterBalChipCodeTypeOptLst() {
             __lst_org.Add(new Tuple<string, string, string, string>("aust01", "AUD", "A", ""));
@@ -47,14 +48,14 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "B", ""));
 
-     
+
 
 
             //2018-08-13 OP#20985 好E投櫃數表
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "EAB", "30,34,43"));
 
             //Poker櫃數表
-            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "POKER", "POKER", "10,90"));
+            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "POKER", "POKER", "10,21,90"));
 
             if (Share.Global.SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
                 //2019-01-13 SCM V3 電投碼
@@ -71,6 +72,9 @@ namespace RollsMary.Share.Global.OptionLst {
                 __lst_org.Add(new Tuple<string, string, string, string>("camb01", "EC", "EAB", "54"));
 
             }
+
+            //Exclude List
+            __ExcludeCageLst.Add(new Tuple<string, string, string>("POKER", "POKER", "1000000002"));
         }
 
         public static List<Option> Options {
@@ -142,11 +146,17 @@ namespace RollsMary.Share.Global.OptionLst {
                 List<Option> __lst = new List<Option>();
 
                 foreach (var item in __lst_org.Where(q => q.Item3 == "POKER" && q.Item1 == LoginInfo.wCompLocationGrp && (q.Item4.Contains(LoginInfo.wCompNo.ToString()) || string.IsNullOrEmpty(q.Item4)))) {
+                    if (IsExculdedCage(item.Item2, item.Item3, LoginInfo.wCageCodeIn))
+                        continue;
                     __lst.Add(new Option() { Key = item.Item2, Title = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", item.Item2)) });
                 }
 
                 return __lst;
             }
+        }
+
+        private static bool IsExculdedCage(string pChipCode, string pShowType, string pCageCodeIn) {
+            return __ExcludeCageLst.Any(a => a.Item1 == pChipCode && a.Item2 == pShowType && a.Item3 == pCageCodeIn);
         }
     }
 }

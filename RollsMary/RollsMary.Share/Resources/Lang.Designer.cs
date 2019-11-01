@@ -4129,6 +4129,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 重視程度.
+        /// </summary>
+        public static string global_ImportantLevel {
+            get {
+                return ResourceManager.GetString("global_ImportantLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存款月利息計算中, 請於5至10分鐘後回來檢察狀態.
         /// </summary>
         public static string global_InterestRateInProgress {
@@ -30510,6 +30519,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDesc {
             get {
                 return ResourceManager.GetString("txtDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 枱頭電話.
+        /// </summary>
+        public static string txtDeskTel {
+            get {
+                return ResourceManager.GetString("txtDeskTel", resourceCulture);
             }
         }
         
@@ -79350,6 +79368,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 設定.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_SETTING_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_SETTING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 信貸管理V4.
+        /// </summary>
+        public static string typeSUNERP_CEFCREDITCONTRLV4_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CEFCREDITCONTRLV4_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 信貸小組.
+        /// </summary>
+        public static string typeSUNERP_CEFCREDITTEAM_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CEFCREDITTEAM_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款交易-取消.
         /// </summary>
         public static string typeSUNERP_REMITTANCE_CANCEL_Core {
@@ -79400,6 +79445,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_REMITTANCE_MAP_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_REMITTANCE_MAP_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SUNERP過濾器設定.
+        /// </summary>
+        public static string typeSUNERP_SEARCHPANELCONFIG_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_SEARCHPANELCONFIG_Core", resourceCulture);
             }
         }
         

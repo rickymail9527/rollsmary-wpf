@@ -50,6 +50,8 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<CreditControlPenaltyProblemViewModel>();
                 SimpleIoc.Default.Register<CreditControlNoticeViewModel>();
                 SimpleIoc.Default.Register<CreditControlTmpCreditViewModel>();
+                SimpleIoc.Default.Register<SUNERPCefCreditControlV4ViewModel>();
+                SimpleIoc.Default.Register<SUNERPCefCreditTeamViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupCreditControlStoreListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupByCageItemViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
@@ -74,6 +76,8 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<CreditControlLstViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstV2ViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstV3ViewModel>();
+                SimpleIoc.Default.Register<SUNERPCefCreditControlV4ViewModel>();
+                SimpleIoc.Default.Register<SUNERPCefCreditTeamViewModel>();
                 SimpleIoc.Default.Register<CCAgentFreezeViewModel>();
                 SimpleIoc.Default.Register<CreditControlAssessViewModel>();
                 SimpleIoc.Default.Register<CCAgentAccessHistoryViewModel>();
@@ -114,6 +118,18 @@ namespace RollsMary.CreditControl.ViewModel {
         public static CCAgentCreditViewModel CCAgentCredit(string pKey) {
             string _key = Func.Get_RealKey<CCAgentCreditViewModel>(pKey);
             CCAgentCreditViewModel _vm = ServiceLocator.Current.GetInstance<CCAgentCreditViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static SUNERPCefCreditTeamViewModel SUNERPCefCreditTeam(string pKey) {
+            string _key = Func.Get_RealKey<CCAgentCreditViewModel>(pKey);
+            SUNERPCefCreditTeamViewModel _vm = ServiceLocator.Current.GetInstance<SUNERPCefCreditTeamViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static SUNERPCefCreditControlV4ViewModel SUNERPCefCreditControlV4(string pKey) {
+            string _key = Func.Get_RealKey<CCAgentCreditViewModel>(pKey);
+            SUNERPCefCreditControlV4ViewModel _vm = ServiceLocator.Current.GetInstance<SUNERPCefCreditControlV4ViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }

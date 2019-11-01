@@ -768,13 +768,6 @@ namespace RollsMary.Data.DataContext.MasterContext
 			return ((ISingleResult<SetUsrResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsr_ByRowID")]
-		public ISingleResult<GetUsr_ByRowIDResult> GetUsr_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<GetUsr_ByRowIDResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetUsrSMSTel")]
 		public ISingleResult<SetUsrSMSTelResult1> SetUsrSMSTel1([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pRtnTable)
 		{
@@ -789,6 +782,13 @@ namespace RollsMary.Data.DataContext.MasterContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTeamRid);
 			return ((ISingleResult<GetTeamTelByRidResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsr_ByRowID")]
+		public ISingleResult<GetUsr_ByRowIDResult> GetUsr_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetUsr_ByRowIDResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -5027,7 +5027,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5365,7 +5365,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -17174,6 +17174,364 @@ namespace RollsMary.Data.DataContext.MasterContext
 		}
 	}
 	
+	public partial class SetUsrSMSTelResult1
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetUsrSMSTelResult1()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTeamTelByRidResult
+	{
+		
+		private long _RowID;
+		
+		private string _AgentCodeIn;
+		
+		private System.Nullable<long> _CustomerRID;
+		
+		private string _FlowType;
+		
+		private string _UserLineGrp;
+		
+		private string _DialCode;
+		
+		private string _Tel;
+		
+		private string _SMSGrp;
+		
+		private string _ManageLvlAgentCodeIn;
+		
+		private int _Seq;
+		
+		private string _CountryCode;
+		
+		private char _SunBinding;
+		
+		private string _Lang;
+		
+		private string _RefTable;
+		
+		private System.Nullable<long> _RefRID;
+		
+		private System.Nullable<int> _RecipientType;
+		
+		private char _IsHoldable;
+		
+		private string _RecordState;
+		
+		public GetTeamTelByRidResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustomerRID", DbType="BigInt")]
+		public System.Nullable<long> CustomerRID
+		{
+			get
+			{
+				return this._CustomerRID;
+			}
+			set
+			{
+				if ((this._CustomerRID != value))
+				{
+					this._CustomerRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FlowType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string FlowType
+		{
+			get
+			{
+				return this._FlowType;
+			}
+			set
+			{
+				if ((this._FlowType != value))
+				{
+					this._FlowType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserLineGrp", DbType="NVarChar(10)")]
+		public string UserLineGrp
+		{
+			get
+			{
+				return this._UserLineGrp;
+			}
+			set
+			{
+				if ((this._UserLineGrp != value))
+				{
+					this._UserLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DialCode", DbType="VarChar(5)")]
+		public string DialCode
+		{
+			get
+			{
+				return this._DialCode;
+			}
+			set
+			{
+				if ((this._DialCode != value))
+				{
+					this._DialCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string Tel
+		{
+			get
+			{
+				return this._Tel;
+			}
+			set
+			{
+				if ((this._Tel != value))
+				{
+					this._Tel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SMSGrp", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string SMSGrp
+		{
+			get
+			{
+				return this._SMSGrp;
+			}
+			set
+			{
+				if ((this._SMSGrp != value))
+				{
+					this._SMSGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ManageLvlAgentCodeIn", DbType="VarChar(14)")]
+		public string ManageLvlAgentCodeIn
+		{
+			get
+			{
+				return this._ManageLvlAgentCodeIn;
+			}
+			set
+			{
+				if ((this._ManageLvlAgentCodeIn != value))
+				{
+					this._ManageLvlAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Seq", DbType="Int NOT NULL")]
+		public int Seq
+		{
+			get
+			{
+				return this._Seq;
+			}
+			set
+			{
+				if ((this._Seq != value))
+				{
+					this._Seq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountryCode", DbType="Char(3)")]
+		public string CountryCode
+		{
+			get
+			{
+				return this._CountryCode;
+			}
+			set
+			{
+				if ((this._CountryCode != value))
+				{
+					this._CountryCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SunBinding", DbType="Char(1) NOT NULL")]
+		public char SunBinding
+		{
+			get
+			{
+				return this._SunBinding;
+			}
+			set
+			{
+				if ((this._SunBinding != value))
+				{
+					this._SunBinding = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Lang", DbType="VarChar(10)")]
+		public string Lang
+		{
+			get
+			{
+				return this._Lang;
+			}
+			set
+			{
+				if ((this._Lang != value))
+				{
+					this._Lang = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefTable", DbType="VarChar(50)")]
+		public string RefTable
+		{
+			get
+			{
+				return this._RefTable;
+			}
+			set
+			{
+				if ((this._RefTable != value))
+				{
+					this._RefTable = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefRID", DbType="BigInt")]
+		public System.Nullable<long> RefRID
+		{
+			get
+			{
+				return this._RefRID;
+			}
+			set
+			{
+				if ((this._RefRID != value))
+				{
+					this._RefRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecipientType", DbType="Int")]
+		public System.Nullable<int> RecipientType
+		{
+			get
+			{
+				return this._RecipientType;
+			}
+			set
+			{
+				if ((this._RecipientType != value))
+				{
+					this._RecipientType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsHoldable", DbType="Char(1) NOT NULL")]
+		public char IsHoldable
+		{
+			get
+			{
+				return this._IsHoldable;
+			}
+			set
+			{
+				if ((this._IsHoldable != value))
+				{
+					this._IsHoldable = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string RecordState
+		{
+			get
+			{
+				return this._RecordState;
+			}
+			set
+			{
+				if ((this._RecordState != value))
+				{
+					this._RecordState = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetUsr_ByRowIDResult
 	{
 		
@@ -17258,6 +17616,8 @@ namespace RollsMary.Data.DataContext.MasterContext
 		private string _wADAccount;
 		
 		private string _wNickName;
+		
+		private string _wDeskTel;
 		
 		public GetUsr_ByRowIDResult()
 		{
@@ -17918,361 +18278,19 @@ namespace RollsMary.Data.DataContext.MasterContext
 				}
 			}
 		}
-	}
-	
-	public partial class SetUsrSMSTelResult1
-	{
 		
-		private System.Nullable<long> _RowID;
-		
-		public SetUsrSMSTelResult1()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeskTel", DbType="VarChar(20)")]
+		public string wDeskTel
 		{
 			get
 			{
-				return this._RowID;
+				return this._wDeskTel;
 			}
 			set
 			{
-				if ((this._RowID != value))
+				if ((this._wDeskTel != value))
 				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetTeamTelByRidResult
-	{
-		
-		private long _RowID;
-		
-		private string _AgentCodeIn;
-		
-		private System.Nullable<long> _CustomerRID;
-		
-		private string _FlowType;
-		
-		private string _UserLineGrp;
-		
-		private string _DialCode;
-		
-		private string _Tel;
-		
-		private string _SMSGrp;
-		
-		private string _ManageLvlAgentCodeIn;
-		
-		private int _Seq;
-		
-		private string _CountryCode;
-		
-		private char _SunBinding;
-		
-		private string _Lang;
-		
-		private string _RefTable;
-		
-		private System.Nullable<long> _RefRID;
-		
-		private System.Nullable<int> _RecipientType;
-		
-		private char _IsHoldable;
-		
-		private string _RecordState;
-		
-		public GetTeamTelByRidResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustomerRID", DbType="BigInt")]
-		public System.Nullable<long> CustomerRID
-		{
-			get
-			{
-				return this._CustomerRID;
-			}
-			set
-			{
-				if ((this._CustomerRID != value))
-				{
-					this._CustomerRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FlowType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string FlowType
-		{
-			get
-			{
-				return this._FlowType;
-			}
-			set
-			{
-				if ((this._FlowType != value))
-				{
-					this._FlowType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserLineGrp", DbType="NVarChar(10)")]
-		public string UserLineGrp
-		{
-			get
-			{
-				return this._UserLineGrp;
-			}
-			set
-			{
-				if ((this._UserLineGrp != value))
-				{
-					this._UserLineGrp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DialCode", DbType="VarChar(5)")]
-		public string DialCode
-		{
-			get
-			{
-				return this._DialCode;
-			}
-			set
-			{
-				if ((this._DialCode != value))
-				{
-					this._DialCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string Tel
-		{
-			get
-			{
-				return this._Tel;
-			}
-			set
-			{
-				if ((this._Tel != value))
-				{
-					this._Tel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SMSGrp", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string SMSGrp
-		{
-			get
-			{
-				return this._SMSGrp;
-			}
-			set
-			{
-				if ((this._SMSGrp != value))
-				{
-					this._SMSGrp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ManageLvlAgentCodeIn", DbType="VarChar(14)")]
-		public string ManageLvlAgentCodeIn
-		{
-			get
-			{
-				return this._ManageLvlAgentCodeIn;
-			}
-			set
-			{
-				if ((this._ManageLvlAgentCodeIn != value))
-				{
-					this._ManageLvlAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Seq", DbType="Int NOT NULL")]
-		public int Seq
-		{
-			get
-			{
-				return this._Seq;
-			}
-			set
-			{
-				if ((this._Seq != value))
-				{
-					this._Seq = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountryCode", DbType="Char(3)")]
-		public string CountryCode
-		{
-			get
-			{
-				return this._CountryCode;
-			}
-			set
-			{
-				if ((this._CountryCode != value))
-				{
-					this._CountryCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SunBinding", DbType="Char(1) NOT NULL")]
-		public char SunBinding
-		{
-			get
-			{
-				return this._SunBinding;
-			}
-			set
-			{
-				if ((this._SunBinding != value))
-				{
-					this._SunBinding = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Lang", DbType="VarChar(10)")]
-		public string Lang
-		{
-			get
-			{
-				return this._Lang;
-			}
-			set
-			{
-				if ((this._Lang != value))
-				{
-					this._Lang = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefTable", DbType="VarChar(50)")]
-		public string RefTable
-		{
-			get
-			{
-				return this._RefTable;
-			}
-			set
-			{
-				if ((this._RefTable != value))
-				{
-					this._RefTable = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefRID", DbType="BigInt")]
-		public System.Nullable<long> RefRID
-		{
-			get
-			{
-				return this._RefRID;
-			}
-			set
-			{
-				if ((this._RefRID != value))
-				{
-					this._RefRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecipientType", DbType="Int")]
-		public System.Nullable<int> RecipientType
-		{
-			get
-			{
-				return this._RecipientType;
-			}
-			set
-			{
-				if ((this._RecipientType != value))
-				{
-					this._RecipientType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsHoldable", DbType="Char(1) NOT NULL")]
-		public char IsHoldable
-		{
-			get
-			{
-				return this._IsHoldable;
-			}
-			set
-			{
-				if ((this._IsHoldable != value))
-				{
-					this._IsHoldable = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string RecordState
-		{
-			get
-			{
-				return this._RecordState;
-			}
-			set
-			{
-				if ((this._RecordState != value))
-				{
-					this._RecordState = value;
+					this._wDeskTel = value;
 				}
 			}
 		}

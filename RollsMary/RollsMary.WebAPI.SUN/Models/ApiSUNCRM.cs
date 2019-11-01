@@ -114,11 +114,18 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "agent_representative_list")]
         public List<agent_representative_list> wagent_representative_list { get; set; }
 
+        [JsonProperty(PropertyName = "uplevel_agent_code_in")]
+        public string wUpAgentCodeIn { get; set; }
+
         [JsonProperty(PropertyName = "uplevel_agent_code")]
         public string wUpAgentCode_Display { get; set; }
 
         [JsonProperty(PropertyName = "uplevel_agent_name")]
         public string wUpCName { get; set; }
+
+        [JsonProperty(PropertyName = "uplevel_agent_nickname")]
+        public string wUpNickName { get; set; }
+
         //
         [JsonProperty(PropertyName = "agent_hidden_boss")]
         public string wHiddenBoss { get; set; }

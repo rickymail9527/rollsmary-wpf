@@ -45,7 +45,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private DateTime? __eventStartDate; // 事件開始日期（普通事件，值為null）
         private BackgroundWorker __bgWorker;
         private readonly IBookingRepository __repositoty = new BookingRepository();
-        private List<GetEventCalendarSummaryResult> __eventLst = new List<GetEventCalendarSummaryResult>();
+        private List<GetDeptRoomEventLstResult> __eventLst = new List<GetDeptRoomEventLstResult>();
         private List<RoomRequestModel<RoomResponseViewModel>> __editRoomRequestHistory = new List<RoomRequestModel<RoomResponseViewModel>>();
 
         private List<CancellationTokenSource> __wechatTokenLst;
@@ -1455,15 +1455,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private ObservableCollection<Option> LoadEventData() {
             var _lst = new ObservableCollection<Option> { new Option { Key = "0", Title = Lang.txtNormalTitle } };
 
-            var _rt = new GetEventCalendarSummaryRt {
-                pDeptCd = this.__deptCd,
-                pStartDate = null,
-                pEndDate = null,
-                pType = "MD",
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = this.__repositoty.GetEventCalendarSummary(_rt);
+            var _rp = DeptRoomEventLst.Get(true);
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 _lst.AddRange(_rp.wLst.Select(item => new Option {
                     Key = item.RowID.ToString(),
@@ -1525,6 +1517,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             try {
                 string pFilterXML = $"<Filter {string.Join(" ", filters?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />";
                 var _rt = new GetDeptReqRoomSummaryRt {
+                    pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
                     pFilterXML = pFilterXML,
                     bIp = LoginInfo.wCurrentIp
                 };
@@ -1650,6 +1643,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentLevel = result.wAgentLevel;
                 roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
                 roomReq.ImportantLevel = result.wImportantLevel;
+                roomReq.ImportantColor = result.wImportantColor;
                 roomReq.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
                 roomReq.TotalBookedRoomQty = result.wTotalBookedRoomQty;
                 roomReq.IsExtRoom = result.wIsExtRoom == 'Y';
@@ -1713,6 +1707,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.AgentLevel = result.wAgentLevel;
                 roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
                 roomReq.ImportantLevel = result.wImportantLevel;
+                roomReq.ImportantColor = result.wImportantColor;
                 roomReq.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
                 roomReq.TotalBookedRoomQty = result.wTotalBookedRoomQty;
                 roomReq.IsExtRoom = result.wIsExtRoom == 'Y';
