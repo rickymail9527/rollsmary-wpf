@@ -25810,6 +25810,45 @@
   <data name="txtNumOfMonth" xml:space="preserve">
     <value>結算週期前(月)</value>
   </data>
+  <data name="txtAgentAccountType_N01" xml:space="preserve">
+    <value>尊華-尊華會</value>
+  </data>
+  <data name="txtAgentAccountType_G01" xml:space="preserve">
+    <value>尊悅-新星</value>
+  </data>
+  <data name="txtAgentAccountType_G02" xml:space="preserve">
+    <value>尊悅-明星</value>
+  </data>
+  <data name="txtAgentAccountType_G03" xml:space="preserve">
+    <value>尊悅-明星+</value>
+  </data>
+  <data name="txtAgentAccountType_G04" xml:space="preserve">
+    <value>尊悅-星級</value>
+  </data>
+  <data name="txtAgentAccountType_G05" xml:space="preserve">
+    <value>尊悅-星級+</value>
+  </data>
+  <data name="txtAgentAccountType_G06" xml:space="preserve">
+    <value>尊悅-王者</value>
+  </data>
+  <data name="txtAgentAccountType_A01" xml:space="preserve">
+    <value>尊盈-太陽</value>
+  </data>
+  <data name="txtAgentAccountType_A02" xml:space="preserve">
+    <value>尊盈-金太陽</value>
+  </data>
+  <data name="txtAgentAccountType_A03" xml:space="preserve">
+    <value>尊盈-卓越</value>
+  </data>
+  <data name="txtAgentAccountType_A04" xml:space="preserve">
+    <value>尊盈-至尊</value>
+  </data>
+  <data name="txtAgentAccountType_S01" xml:space="preserve">
+    <value>尊皇-股東</value>
+  </data>
+  <data name="txtAgentAccountType_S02" xml:space="preserve">
+    <value>尊皇-非凡股東</value>
+  </data>
   <data name="global_txtAgentAccountType_N01" xml:space="preserve">
     <value>尊華-尊華會</value>
   </data>

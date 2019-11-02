@@ -19024,6 +19024,123 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 尊盈-太陽.
+        /// </summary>
+        public static string txtAgentAccountType_A01 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_A01", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊盈-金太陽.
+        /// </summary>
+        public static string txtAgentAccountType_A02 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_A02", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊盈-卓越.
+        /// </summary>
+        public static string txtAgentAccountType_A03 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_A03", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊盈-至尊.
+        /// </summary>
+        public static string txtAgentAccountType_A04 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_A04", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊悅-新星.
+        /// </summary>
+        public static string txtAgentAccountType_G01 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_G01", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊悅-明星.
+        /// </summary>
+        public static string txtAgentAccountType_G02 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_G02", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊悅-明星+.
+        /// </summary>
+        public static string txtAgentAccountType_G03 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_G03", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊悅-星級.
+        /// </summary>
+        public static string txtAgentAccountType_G04 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_G04", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊悅-星級+.
+        /// </summary>
+        public static string txtAgentAccountType_G05 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_G05", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊悅-王者.
+        /// </summary>
+        public static string txtAgentAccountType_G06 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_G06", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊華-尊華會.
+        /// </summary>
+        public static string txtAgentAccountType_N01 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_N01", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊皇-股東.
+        /// </summary>
+        public static string txtAgentAccountType_S01 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_S01", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 尊皇-非凡股東.
+        /// </summary>
+        public static string txtAgentAccountType_S02 {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType_S02", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 太陽客戶.
         /// </summary>
         public static string txtAgentAccountType1 {
