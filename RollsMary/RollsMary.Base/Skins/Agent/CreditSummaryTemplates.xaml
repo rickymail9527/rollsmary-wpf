@@ -707,7 +707,55 @@
                     </Border>
                     <Border
                         Grid.Row="6"
-                        Grid.RowSpan="2"
+                        Grid.Column="2"
+                        VerticalAlignment="Stretch"
+                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_2_Text}"
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding Row.wTTLOutstanding_POKER_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_POKER_IOUNotExpired" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_2_Text}"
+                                    Text="( "
+                                    Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_2_Text}"
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding Row.wOutstanding_POKER_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_POKER_IOUNotExpired_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_2_Text}"
+                                    Text=" )"
+                                    Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="7"
                         Grid.Column="2"
                         VerticalAlignment="Stretch"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -1067,7 +1115,55 @@
                     </Border>
                     <Border
                         Grid.Row="6"
-                        Grid.RowSpan="2"
+                        Grid.Column="3"
+                        VerticalAlignment="Stretch"
+                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_3_Text}"
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding Row.wTTLOutstanding_POKER_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_POKER_IOUExpired" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_3_Text}"
+                                    Text="( "
+                                    Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_3_Text}"
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding Row.wOutstanding_POKER_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_POKER_IOUExpired_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_3_Text}"
+                                    Text=" )"
+                                    Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="7"
                         Grid.Column="3"
                         VerticalAlignment="Stretch"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -1435,7 +1531,55 @@
                     </Border>
                     <Border
                         Grid.Row="6"
-                        Grid.RowSpan="2"
+                        Grid.Column="4"
+                        VerticalAlignment="Stretch"
+                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}"
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding Row.wTTLOutstanding_POKER, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_POKER_IOU" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}"
+                                    Text="( "
+                                    Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}"
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding Row.wOutstanding_POKER, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_POKER_IOU_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock
+                                    Foreground="{StaticResource Brush_AgentSummary_4_Text}"
+                                    Text=" )"
+                                    Visibility="{Binding CI_CREDITAMTPOKER.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="7"
                         Grid.Column="4"
                         VerticalAlignment="Stretch"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
@@ -2044,7 +2188,17 @@
                     </Border>
                     <Border
                         Grid.Row="6"
-                        Grid.RowSpan="2"
+                        Grid.Column="6"
+                        VerticalAlignment="Stretch"
+                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                <TextBlock Foreground="{StaticResource Brush_AgentSummary_5_Text}" Text="{Binding Row.wOutstanding_POKER_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="7"
                         Grid.Column="6"
                         VerticalAlignment="Stretch"
                         Style="{StaticResource BorderStyle_CreditLeftTop}">
