@@ -13555,9 +13555,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
             CurrRow++;
             _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtCreditControlExt_SPECCOMM;
+            _ws.Cells["P" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM + "     ";
 
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor_CommAmt, _GridHeaderColor_CommAmt, _SubMainTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-            FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor_CommAmt, _GridHeaderColor_CommAmt, _SubMainTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 2, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor_CommAmt, _GridHeaderColor_CommAmt, _SubMainTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 2, 14, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            FormatFreeStyle(_ws, "P", CurrRow, _GridHeaderColor_CommAmt, _GridHeaderColor_CommAmt, _SubMainTextColor, 450, HorizontalAlignmentStyle.Center, false, "", true, 15, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "S", CurrRow, _GridHeaderColor_CommAmt, _GridHeaderColor_CommAmt, _SubMainTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 18, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
 
@@ -13667,14 +13669,17 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
             }
-            CurrRow++;
 
+            CurrRow++;
+            CurrRow++;
 
             //免息記錄
             _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtCreditControlExt_PENALTY;
+            _ws.Cells["P" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM + "     ";
 
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor_CommAmt, _GridHeaderColor_CommAmt, _SubMainTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-            FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor_CommAmt, _GridHeaderColor_CommAmt, _SubMainTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 2, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor_CommAmt, _GridHeaderColor_CommAmt, _SubMainTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 2, 14, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            FormatFreeStyle(_ws, "P", CurrRow, _GridHeaderColor_CommAmt, _GridHeaderColor_CommAmt, _SubMainTextColor, 450, HorizontalAlignmentStyle.Center, false, "", true, 15, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "S", CurrRow, _GridHeaderColor_CommAmt, _GridHeaderColor_CommAmt, _SubMainTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 18, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
 
