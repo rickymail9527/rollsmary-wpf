@@ -975,6 +975,19 @@ namespace RollsMary.Poker.Service {
             return _rtn;
         }
 
+        public async Task<SetPokerRollingCentreResponseRp> SetPokerRollingCentreResponseAsync(SetPokerRollingCentreResponseRt pRt) {
+            SetPokerRollingCentreResponseRp _rtn = new SetPokerRollingCentreResponseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetPokerRollingCentreResponseAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
 
     }
 }

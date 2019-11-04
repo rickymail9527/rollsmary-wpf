@@ -91,6 +91,23 @@ namespace RollsMary.Data.DataContext.MarkerContext {
             set { _wPokerCreditAmtOrg = value; }
         }
 
+
+        private decimal _wPokerPropsCreditAmtOrg;
+        [DataMember]
+        public decimal wPokerPropsCreditAmtOrg {
+            get { return _wPokerPropsCreditAmtOrg; }
+            set { _wPokerPropsCreditAmtOrg = value; }
+        }
+
+        private bool _wIsPokerPropsUnlimit;
+        [DataMember]
+        public bool wIsPokerPropsUnlimit {
+            get { return wPokerPropsUnlimit == 'Y' ? true : false; }
+            set { _wIsPokerPropsUnlimit = value; }
+        }
+
+
+
         private decimal? _wTotalAmt;
 
         [DataMember]
@@ -102,8 +119,7 @@ namespace RollsMary.Data.DataContext.MarkerContext {
         private long _wCreditAppRid = 0;
 
         [DataMember]
-        public long wCreditAppRid
-        {
+        public long wCreditAppRid {
             get { return _wCreditAppRid; }
             set { _wCreditAppRid = value; }
         }

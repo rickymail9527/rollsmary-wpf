@@ -2120,6 +2120,7 @@
     <Compile Include="RequestModels\Poker\GetPokerTranLstWithProvisionalRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerAgentRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerProvisionalAgentRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerRollingCentreResponseRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerNewsRt.cs" />

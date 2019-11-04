@@ -34404,6 +34404,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 抽佣.
+        /// </summary>
+        public static string txtGetPokerCommAmt {
+            get {
+                return ResourceManager.GetString("txtGetPokerCommAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 柴.
+        /// </summary>
+        public static string txtGetPokerProsCreditAmt {
+            get {
+                return ResourceManager.GetString("txtGetPokerProsCreditAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯入轉碼及上下數.
         /// </summary>
         public static string txtGetRollingAndWinLoss {
@@ -48357,6 +48375,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 退碼額(萬).
+        /// </summary>
+        public static string txtPokerFundOutAmt10k {
+            get {
+                return ResourceManager.GetString("txtPokerFundOutAmt10k", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 遊戲完結.
         /// </summary>
         public static string txtPokerGame_Ended {
@@ -48447,7 +48474,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to IOU佣金(萬).
+        ///   Looks up a localized string similar to 公U佣金(萬).
         /// </summary>
         public static string txtPokerIOUComm {
             get {
@@ -48456,7 +48483,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to IOU佣金率(%).
+        ///   Looks up a localized string similar to 公U佣金率(%).
         /// </summary>
         public static string txtPokerIOUCommRate {
             get {
@@ -48785,6 +48812,51 @@ namespace RollsMary.Share.Resources {
         public static string txtPokerPrivacy_TEAM {
             get {
                 return ResourceManager.GetString("txtPokerPrivacy_TEAM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker柴額.
+        /// </summary>
+        public static string txtPokerProsCreditAmt {
+            get {
+                return ResourceManager.GetString("txtPokerProsCreditAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poker柴額(萬).
+        /// </summary>
+        public static string txtPokerProsCreditAmt_10K {
+            get {
+                return ResourceManager.GetString("txtPokerProsCreditAmt_10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 無限額.
+        /// </summary>
+        public static string txtPokerProsUnlimit_V1 {
+            get {
+                return ResourceManager.GetString("txtPokerProsUnlimit_V1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 免柴額.
+        /// </summary>
+        public static string txtPokerProsUnlimit_V2 {
+            get {
+                return ResourceManager.GetString("txtPokerProsUnlimit_V2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 無限額(柴).
+        /// </summary>
+        public static string txtPokerProsUnlimit_V3 {
+            get {
+                return ResourceManager.GetString("txtPokerProsUnlimit_V3", resourceCulture);
             }
         }
         
@@ -73388,6 +73460,15 @@ namespace RollsMary.Share.Resources {
         public static string typeMarkerActionType_POKER {
             get {
                 return ResourceManager.GetString("typeMarkerActionType_POKER", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POKER柴.
+        /// </summary>
+        public static string typeMarkerActionType_POKERPROS {
+            get {
+                return ResourceManager.GetString("typeMarkerActionType_POKERPROS", resourceCulture);
             }
         }
         

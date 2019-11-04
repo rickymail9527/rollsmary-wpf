@@ -7914,6 +7914,91 @@ namespace RollsMary.Poker.PokerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerRollingCentreResponseRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerRollingCentreResponseRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BatchGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IsCheckOutField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UUIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long UpdByField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Amount {
+            get {
+                return this.AmountField;
+            }
+            set {
+                this.AmountField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BatchGuid {
+            get {
+                return this.BatchGuidField;
+            }
+            set {
+                this.BatchGuidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IsCheckOut {
+            get {
+                return this.IsCheckOutField;
+            }
+            set {
+                this.IsCheckOutField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecType {
+            get {
+                return this.RecTypeField;
+            }
+            set {
+                this.RecTypeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UUID {
+            get {
+                return this.UUIDField;
+            }
+            set {
+                this.UUIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                this.UpdByField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPokerTranLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
     [System.SerializableAttribute()]
     public partial class GetPokerTranLstRp : RollsMary.Base.BaseService.BaseListRp {
@@ -8036,6 +8121,9 @@ namespace RollsMary.Poker.PokerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long TableRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TableTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int TimeZoneField;
@@ -8476,6 +8564,19 @@ namespace RollsMary.Poker.PokerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TableType {
+            get {
+                return this.TableTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TableTypeField, value) != true)) {
+                    this.TableTypeField = value;
+                    this.RaisePropertyChanged("TableType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int TimeZone {
             get {
                 return this.TimeZoneField;
@@ -8724,6 +8825,13 @@ namespace RollsMary.Poker.PokerService {
     [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerProvisionalAgentRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
     [System.SerializableAttribute()]
     public partial class SetPokerProvisionalAgentRp : RollsMary.Base.BaseService.BaseRp {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPokerRollingCentreResponseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Poker")]
+    [System.SerializableAttribute()]
+    public partial class SetPokerRollingCentreResponseRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -13568,6 +13676,9 @@ namespace RollsMary.Poker.PokerService {
         private long PokerAgentRollRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char PokerPropsUnlimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char RecStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -13767,6 +13878,19 @@ namespace RollsMary.Poker.PokerService {
                 if ((this.PokerAgentRollRIDField.Equals(value) != true)) {
                     this.PokerAgentRollRIDField = value;
                     this.RaisePropertyChanged("PokerAgentRollRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char PokerPropsUnlimit {
+            get {
+                return this.PokerPropsUnlimitField;
+            }
+            set {
+                if ((this.PokerPropsUnlimitField.Equals(value) != true)) {
+                    this.PokerPropsUnlimitField = value;
+                    this.RaisePropertyChanged("PokerPropsUnlimit");
                 }
             }
         }
@@ -21580,6 +21704,12 @@ namespace RollsMary.Poker.PokerService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/GetPitTranCustList_Poker", ReplyAction="http://tempuri.org/IPokerService/GetPitTranCustList_PokerResponse")]
         System.Threading.Tasks.Task<RollsMary.Poker.PokerService.GetPitTranCustList_PokerRp> GetPitTranCustList_PokerAsync(RollsMary.Poker.PokerService.GetPitTranCustList_PokerRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/SetPokerRollingCentreResponse", ReplyAction="http://tempuri.org/IPokerService/SetPokerRollingCentreResponseResponse")]
+        RollsMary.Poker.PokerService.SetPokerRollingCentreResponseRp SetPokerRollingCentreResponse(RollsMary.Poker.PokerService.SetPokerRollingCentreResponseRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPokerService/SetPokerRollingCentreResponse", ReplyAction="http://tempuri.org/IPokerService/SetPokerRollingCentreResponseResponse")]
+        System.Threading.Tasks.Task<RollsMary.Poker.PokerService.SetPokerRollingCentreResponseRp> SetPokerRollingCentreResponseAsync(RollsMary.Poker.PokerService.SetPokerRollingCentreResponseRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -22015,6 +22145,14 @@ namespace RollsMary.Poker.PokerService {
         
         public System.Threading.Tasks.Task<RollsMary.Poker.PokerService.GetPitTranCustList_PokerRp> GetPitTranCustList_PokerAsync(RollsMary.Poker.PokerService.GetPitTranCustList_PokerRt pRt) {
             return base.Channel.GetPitTranCustList_PokerAsync(pRt);
+        }
+        
+        public RollsMary.Poker.PokerService.SetPokerRollingCentreResponseRp SetPokerRollingCentreResponse(RollsMary.Poker.PokerService.SetPokerRollingCentreResponseRt pRt) {
+            return base.Channel.SetPokerRollingCentreResponse(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Poker.PokerService.SetPokerRollingCentreResponseRp> SetPokerRollingCentreResponseAsync(RollsMary.Poker.PokerService.SetPokerRollingCentreResponseRt pRt) {
+            return base.Channel.SetPokerRollingCentreResponseAsync(pRt);
         }
     }
 }

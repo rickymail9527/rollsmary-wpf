@@ -81,6 +81,7 @@ namespace RollsMary.Poker.Service {
         GetPokerCardCodeRp GetPokerCardCode(GetPokerCardCodeRt pRt);
         Task<GetPitTranCustList_PokerRp> GetPitTranCustList_PokerAsync(GetPitTranCustList_PokerRt pRt);
         GetPitTranCustList_PokerRp GetPitTranCustList_Poker(GetPitTranCustList_PokerRt pRt);
+        Task<SetPokerRollingCentreResponseRp> SetPokerRollingCentreResponseAsync(SetPokerRollingCentreResponseRt pRt);
 
     }
 }
