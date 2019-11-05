@@ -231,7 +231,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo = _Task_CreditControlInfo.Result;
                 List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel = _Task_CreditControlLabel.Result;
-                List<DataContext.SUNERP.ReportContext.GetRptCreditControlExtSummaryResult> LstCreditControlExtSummary = _Task_CreditControlExtSummary.Result;
+                List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> LstCreditControlExtSummary = _Task_CreditControlExtSummary.Result;
 
                 List<GetMDAssetByCurrCodeV2Result> LstMDAsset = _Task_MDAsset.Result;
                 GetMDLastCheckInInfoResult LstMDLastCheckIn = _Task_MDLastCheckIn.Result.FirstOrDefault();
@@ -13453,7 +13453,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
         }
-        private void CreditControlInfo(string pPrintDate, string pYear, ExcelWorksheet _ws, List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo, List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel, List<DataContext.SUNERP.ReportContext.GetRptCreditControlExtSummaryResult> LstCreditControlExtSummary) {
+        private void CreditControlInfo(string pPrintDate, string pYear, ExcelWorksheet _ws, List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo, List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel, List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> LstCreditControlExtSummary) {
             int CurrRow = 0;
             int _MainTitle_RowHeight = 1425;
             var CreditControlExtSummary__SPECCOMM = LstCreditControlExtSummary.Where(q => q.lvAgent == "N" && q.RecType == "SPECCOMM").FirstOrDefault();

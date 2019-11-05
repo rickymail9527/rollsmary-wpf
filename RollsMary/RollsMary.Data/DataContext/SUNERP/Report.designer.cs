@@ -161,11 +161,11 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			return ((ISingleResult<GetRptBlackListTranLogResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptCreditControlExtSummary")]
-		public ISingleResult<GetRptCreditControlExtSummaryResult> GetRptCreditControlExtSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV4CreditControlExtSummary")]
+		public ISingleResult<GetRptMDV4CreditControlExtSummaryResult> GetRptMDV4CreditControlExtSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<GetRptCreditControlExtSummaryResult>)(result.ReturnValue));
+			return ((ISingleResult<GetRptMDV4CreditControlExtSummaryResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -4045,7 +4045,7 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 		}
 	}
 	
-	public partial class GetRptCreditControlExtSummaryResult
+	public partial class GetRptMDV4CreditControlExtSummaryResult
 	{
 		
 		private System.Nullable<int> _Cnt;
@@ -4060,7 +4060,7 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 		
 		private decimal _LatestAmt;
 		
-		public GetRptCreditControlExtSummaryResult()
+		public GetRptMDV4CreditControlExtSummaryResult()
 		{
 		}
 		
