@@ -52423,6 +52423,9 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<int> wCreditDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHighDepositLvlField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMthInterestAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -52489,6 +52492,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wCreditDayField.Equals(value) != true)) {
                     this.wCreditDayField = value;
                     this.RaisePropertyChanged("wCreditDay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHighDepositLvl {
+            get {
+                return this.wHighDepositLvlField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHighDepositLvlField, value) != true)) {
+                    this.wHighDepositLvlField = value;
+                    this.RaisePropertyChanged("wHighDepositLvl");
                 }
             }
         }

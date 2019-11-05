@@ -286,6 +286,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wMarketLevelType =
                 wCardCode =
                 wAgentAccountType =
+                wAgentHighDepositLvl =
                 null;
 
                 AgentRemarkCnt = 0;
@@ -383,15 +384,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (rp != null && SysInfo.IsOK(rp.msg)) {
                     AgentFurtherData = rp.mAgentFurtherData;
                     Console.WriteLine("LoadedAgentFurtherInfo");
-                    isVisbrdHighDeposit = (((AgentFurtherData.wStoreCashChip ?? 0) + (AgentFurtherData.wMthInterestAmt ?? 0)) >= 10000000) ? Visibility.Visible : Visibility.Collapsed;
+                    isVisbrdHighDeposit = string.IsNullOrWhiteSpace(AgentFurtherData.wHighDepositLvl) ? Visibility.Collapsed : Visibility.Visible; //(((AgentFurtherData.wStoreCashChip ?? 0) + (AgentFurtherData.wMthInterestAmt ?? 0)) >= 10000000) ? Visibility.Visible : Visibility.Collapsed;
                     isVisbrdShare = (AgentFurtherData.wCapitalAmt > 0) ? Visibility.Visible : Visibility.Collapsed;
                     isVisbrdShareInt = (AgentFurtherData.wMthInterestAmt > 0) ? Visibility.Visible : Visibility.Collapsed;
+                    wAgentHighDepositLvl = AgentFurtherData.wHighDepositLvl;   //2019-11-05,OP#35030, 大額，高額，巨額 Label
 
                 } else {
                     AgentFurtherData = null;
                     isVisbrdHighDeposit = Visibility.Collapsed;
                     isVisbrdShare = Visibility.Collapsed;
                     isVisbrdShareInt = Visibility.Collapsed;
+                    wAgentHighDepositLvl = "";
                 }
 
             } catch (Exception _ex) {
@@ -703,6 +706,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private Visibility _isVisbrdShare = Visibility.Collapsed;
         private Visibility _isVisbrdNew = Visibility.Collapsed;
         private Visibility _isVisbrdHighDeposit = Visibility.Collapsed;
+        private string _wAgentHighDepositLvl = "";
         private Visibility _isVisbrdStoreLock = Visibility.Collapsed;
         private Visibility _isVisbrdLevelType = Visibility.Collapsed;
         private Visibility _isVisbrdAgentType = Visibility.Collapsed;
@@ -748,6 +752,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public Visibility isVisbrdHighDeposit {
             get { return _isVisbrdHighDeposit; }
             set { Set(() => isVisbrdHighDeposit, ref _isVisbrdHighDeposit, value); }
+        }
+
+        public string wAgentHighDepositLvl {
+            get { return _wAgentHighDepositLvl; }
+            set { Set(() => wAgentHighDepositLvl, ref _wAgentHighDepositLvl, value); }
         }
 
         public Visibility isVisbrdStoreLock {
@@ -861,6 +870,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             _ucAgent.wAgentType = wAgentType;
             _ucAgent.wMarketLevelType = wMarketLevelType;
             _ucAgent.wLevelType = wLevelType;
+            _ucAgent.wAgentHighDepositLvl = wAgentHighDepositLvl;
             _item.UcAgentCdVM = _ucAgent;
 
             return _item;
