@@ -32187,7 +32187,7 @@
     <value>Poker輸贏數(萬)</value>
   </data>
   <data name="txtPokerIOUCommRate" xml:space="preserve">
-    <value>IOU佣金率(%)</value>
+    <value>公U佣金率(%)</value>
   </data>
   <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
@@ -32232,7 +32232,7 @@
     <value>Poker 排行榜</value>
   </data>
   <data name="txtPokerIOUComm" xml:space="preserve">
-    <value>IOU佣金(萬)</value>
+    <value>公U佣金(萬)</value>
   </data>
   <data name="txtPokerCashComm" xml:space="preserve">
     <value>現金佣金(萬)</value>
@@ -32872,5 +32872,32 @@
   </data>
   <data name="global_groupContact" xml:space="preserve">
     <value>集團接觸</value>
+  </data>
+  <data name="txtPokerFundOutAmt10k" xml:space="preserve">
+    <value>退碼額(萬)</value>
+  </data>
+  <data name="txtPokerProsUnlimit_V1" xml:space="preserve">
+    <value>無限額</value>
+  </data>
+  <data name="txtPokerProsUnlimit_V2" xml:space="preserve">
+    <value>免柴額</value>
+  </data>
+  <data name="txtPokerProsUnlimit_V3" xml:space="preserve">
+    <value>無限額(柴)</value>
+  </data>
+  <data name="txtPokerProsCreditAmt" xml:space="preserve">
+    <value>Poker柴額</value>
+  </data>
+  <data name="txtGetPokerCommAmt" xml:space="preserve">
+    <value>抽佣</value>
+  </data>
+  <data name="txtGetPokerProsCreditAmt" xml:space="preserve">
+    <value>柴</value>
+  </data>
+  <data name="typeMarkerActionType_POKERPROS" xml:space="preserve">
+    <value>POKER柴</value>
+  </data>
+  <data name="txtPokerProsCreditAmt_10K" xml:space="preserve">
+    <value>Poker柴額(萬)</value>
   </data>
 </root>

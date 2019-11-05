@@ -337,7 +337,6 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 AgentCodeIn = item.AgentCodeIn,
                                 AgentRecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.AgentRecStage, "PokerTranAgent")),
                                 TableType = item.TableType
-
                             });
                         }
                     }
@@ -523,10 +522,12 @@ namespace RollsMary.WebAPI.POKER.Info {
                             _rtn.CompCName = String.IsNullOrEmpty(_result.CompCName) ? "" : _result.CompCName;
                             _rtn.CompEName = String.IsNullOrEmpty(_result.CompEName) ? "" : _result.CompEName;
                             _rtn.CageCodeIn = String.IsNullOrEmpty(_result.CageCodeIn) ? "" : _result.CageCodeIn;
+                            _rtn.TableID = _result.TableRID;
                             _rtn.TableCName = String.IsNullOrEmpty(_result.TableCName) ? "" : _result.TableCName;
                             _rtn.CurrCode = String.IsNullOrEmpty(_result.CurrCode) ? "" : _result.CurrCode;
                             _rtn.PokerDate = _result.PokerDate;
-                            _rtn.StartDT = _result.StartDT == null ? DateTime.MinValue : _result.StartDT;
+                            _rtn.StartDT = _result.GameType == "open_area" ? DateTime.MinValue : _result.StartDT;
+                            //     _result.StartDT == null ? DateTime.MinValue : _result.StartDT;
                             _rtn.EndDT = _result.EndDT ?? DateTime.MaxValue;
                             _rtn.BigBlind = _result.BigBlind;
                             _rtn.SmallBlind = _result.SmallBlind;
