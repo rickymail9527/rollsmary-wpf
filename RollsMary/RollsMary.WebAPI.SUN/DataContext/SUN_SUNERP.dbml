@@ -487,14 +487,6 @@
       <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetTotalCreditApplications" Method="SUN_GetTotalCreditApplications">
-    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pKeywords" Type="System.String" DbType="NVarChar(100)" />
-    <ElementType Name="SUN_GetTotalCreditApplicationsResult">
-      <Column Name="KeyValue" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetCreditNoticeGroupList" Method="SUN_GetCreditNoticeGroupList">
     <ElementType Name="SUN_GetCreditNoticeGroupListResult">
       <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
@@ -502,42 +494,6 @@
       <Column Name="wMsgNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wSuccess" Type="System.String" DbType="VarChar(4) NOT NULL" CanBeNull="false" />
       <Column Name="wMsg" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUN_GetCreditControlNotice_ByNoticeGrp" Method="SUN_GetCreditControlNotice_ByNoticeGrp">
-    <Parameter Name="pNoticeGrp" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pApproveStatusKeys" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pKeywords" Type="System.String" DbType="NVarChar(100)" />
-    <Parameter Name="pPage" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="SUN_GetCreditControlNotice_ByNoticeGrpResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="NoticeGrpCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="Notice" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="NoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="ApprovalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="ApprovalStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="ApprovedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="ApproByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CreditFollower" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="Label" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="IsUpdate" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wMsgNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wSuccess" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wMsg" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="RecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.SUN_GetCreditControlNotice_ByRowID" Method="SUN_GetCreditControlNotice_ByRowID">
@@ -572,6 +528,46 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SUN_SetCreditControlNoticeResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetTotalCreditApplications" Method="SUN_GetTotalCreditApplications">
+    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetTotalCreditApplicationsResult">
+      <Column Name="KeyValue" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetCreditControlNotice_ByNoticeGrp" Method="SUN_GetCreditControlNotice_ByNoticeGrp">
+    <Parameter Name="pNoticeGrp" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pApproveStatusKeys" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pKeywords" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pPage" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SUN_GetCreditControlNotice_ByNoticeGrpResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="NoticeGrpCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Notice" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ApprovalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ApprovalStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="ApprovedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ApproByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreditFollower" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Label" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="IsUpdate" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="RecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -4282,8 +4282,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 //checking parameters
                 if (_rt != null) {
-                    if (String.IsNullOrEmpty(_rt.NoticeGrp) || _rt.UsrID == 0) {
+                    if (String.IsNullOrEmpty(_rt.ApproveStatusKeys) || !Enum.IsDefined(typeof(CreditApplicationStatus), _rt.ApproveStatusKeys)) {
                         _isValid = false;
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "Status not find";
+                    }
+                        
+                    if (_rt.UsrID == 0) {
+                        _isValid = false;
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "User not find";
                     }
 
                     if (_isValid) {
@@ -4291,6 +4299,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         try {
                             _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlNotice_ByNoticeGrp(_rt.NoticeGrp, _rt.UsrID, _rt.ApproveStatusKeys, _rt.Keywords, _rt.Page, _rt.PageSize).ToList();
+                            _rtn.RecordCount = _rtn.result.Select(s => s.RecordCount).FirstOrDefault() ?? 0;
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";
@@ -4301,10 +4310,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rtn.wSuccess = false;
                             _rtn.wMessage = "Exception " + _ex.Message;
                         }
-                    } else {
-                        _rtn.wSuccess = false;
-                        _rtn.wMessage = "User not find";
-                    }
+                    } 
                 }
             } catch (Exception ex) {
                 WriteEvtLog("SUN_GetCreditControlNotice_ByNoticeGrp", ex);
@@ -4325,26 +4331,28 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             int? ErrCode = 0;
             try {
 
-                _rt = new SetCreditControlNoticeRt {
-                    BaseJson = _rt.BaseJson,
-                    Json = _rt.Json,
-                    MainCompNo = 10,
-                    IsReturnRID = 'N'
-                };
-
-
+      
                 //checking parameters
                 if (_rt != null) {
-                    if (String.IsNullOrEmpty(_rt.BaseJson) || String.IsNullOrEmpty(_rt.Json)) {
+                    if (!Enum.IsDefined(typeof(CreditApplicationStatus), _rt.ApprovalStatusKey)) {
                         _isValid = false;
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "Param not valid";
                     }
 
 
                     if (_isValid) {
 
+                        _rt.CompNo = 10;
+                        _rt.CageCodeIn = "1000000001";
+                        _rt.RecordState = _rt.RowID <= 0 ? "I" : "U";
+                        _rt.ApprovalStatus = (char)(CreditApplicationStatus)Enum.Parse(typeof(CreditApplicationStatus), _rt.ApprovalStatusKey);
+
+                        string json = JsonConvert.SerializeObject(_rt);
+
                         try {
 
-                            _dc_api_sun_sunerp.SUN_SetCreditControlNotice(_rt.BaseJson, _rt.Json, _rt.MainCompNo, _rt.IsReturnRID, ref ErrCode, ref pMsg);
+                            _rtn.result = _dc_api_sun_sunerp.SUN_SetCreditControlNotice("{}", json, 10, 'Y', ref ErrCode, ref pMsg).ToList();
 
 
                             if (ErrCode == 0) {
@@ -4368,10 +4376,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rtn.wMessage = pMsg;
                         }
 
-                    } else {
-                        _rtn.wSuccess = false;
-                        _rtn.wMessage = "Param not valid";
-                    }
+                    } 
                 }
             } catch (Exception ex) {
                 pMsg = ex.Message;
@@ -4386,7 +4391,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //12.4   SUN_GetTotalCreditApplicationsResult
         [HttpPost]
-        public GetTotalCreditApplicationsRp SUN_GetTotalCreditApplications(GetTotalCreditApplicationsRt _rt) {
+        public GetTotalCreditApplicationsRp GetTotalCreditApplications(GetTotalCreditApplicationsRt _rt) {
             GetTotalCreditApplicationsRp _rtn = new GetTotalCreditApplicationsRp();
             bool _isValid = true;
             try {
@@ -4404,7 +4409,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                         try {
-                            _rtn.result = _dc_api_sun_sunerp.SUN_GetTotalCreditApplications(_rt.UsrID, _rt.keywords).ToList();
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetTotalCreditApplications(_rt.UsrID).ToList();
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";
@@ -4434,7 +4439,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //12.5   SUN_GetCreditNoticeGroupListResult
         [HttpPost]
-        public GetCreditNoticeGroupListRp SUN_GetCreditNoticeGroupList() {
+        public GetCreditNoticeGroupListRp GetCreditNoticeGroupList() {
             GetCreditNoticeGroupListRp _rtn = new GetCreditNoticeGroupListRp();
             try {
 

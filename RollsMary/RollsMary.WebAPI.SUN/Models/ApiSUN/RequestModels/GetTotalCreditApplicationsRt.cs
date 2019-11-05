@@ -5,8 +5,6 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels {
         [JsonProperty("userID")]
         public long UsrID { get; set; }
 
-        [JsonProperty("keywords")]
-        public string keywords { get; set; }
 
     }
 }
