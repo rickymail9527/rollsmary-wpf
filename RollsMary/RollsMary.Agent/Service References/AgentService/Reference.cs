@@ -22059,6 +22059,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<System.DateTime> pDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pFilterJsonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> pIsKeepLogField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -22066,6 +22069,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> pIsUpdateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
@@ -22084,6 +22090,16 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pFilterJson {
+            get {
+                return this.pFilterJsonField;
+            }
+            set {
+                this.pFilterJsonField = value;
             }
         }
         
@@ -22114,6 +22130,16 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pIsUpdateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                this.pUpdByField = value;
             }
         }
     }

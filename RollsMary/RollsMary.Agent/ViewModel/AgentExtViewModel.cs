@@ -780,20 +780,25 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private void UpdateAgentAccountType() {
-            //AgentSummaryData.wAgentCodeIn
-
-            try {
-                var _rp = __repository.DailyAgentAccountTypeUpDownV4(new DailyAgentAccountTypeUpDownV4Rt { pAgentCodeIn = AgentSummaryData.wAgentCodeIn, pDate = null, pIsUpdate = 'Y', pIsKeepLog = 'Y', pIsManual = 'Y' });
-                if (_rp.msg == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                } else {
-                    ShowMessage(DialogType.Error, _rp.msg);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
-            }
+            Check_ActionCodeProcess("UPDATE", new ModelBase(), ViewModelCode.AGENTEXT);
         }
         #endregion
 
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pFunctionCd == ViewModelCode.AGENTEXT) {
+                try {
+                    var _rp = __repository.DailyAgentAccountTypeUpDownV4(new DailyAgentAccountTypeUpDownV4Rt { pAgentCodeIn = AgentSummaryData.wAgentCodeIn, pDate = null, pIsUpdate = 'Y', pIsKeepLog = 'Y', pIsManual = 'Y', pFilterJson = "", pUpdBy = base.UpdateUserRid ?? 0 });
+                    if (_rp.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    } else {
+                        ShowMessage(DialogType.Error, _rp.msg);
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                }
+            }
+
+        }
     }
 }

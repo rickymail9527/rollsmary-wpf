@@ -7114,6 +7114,7 @@
     <Parameter Name="pIsKeepLog" Type="System.Char" DbType="Char(1)" />
     <Parameter Name="pIsManual" Type="System.Char" DbType="Char(1)" />
     <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="DailyAgentAccountTypeUpDownV4Result">
       <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />

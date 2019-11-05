@@ -16,5 +16,9 @@ namespace RollsMary.Data.RequestModels.Agent {
         public char? pIsKeepLog { get; set; }
         [DataMember]
         public char? pIsManual { get; set; }
+        [DataMember]
+        public string pFilterJson { get; set; }
+        [DataMember]
+        public long pUpdBy { get; set; }
     }
 }
