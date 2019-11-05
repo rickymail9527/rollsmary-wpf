@@ -564,7 +564,7 @@ namespace RollsMary.Data.Infos.Base {
 
                     string[] _fileExt = { "JPG", "JPEG", "PNG" };
                     if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
-                        _rtnLst2 = _dc.SetDocumentWithThumbnail(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pByteFile, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 75), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                        _rtnLst2 = _dc.SetDocumentWithThumbnail(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pByteFile, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 30), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
                         if (_rtnLst2 != null && _rtnLst2.Count > 0)
                             _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();

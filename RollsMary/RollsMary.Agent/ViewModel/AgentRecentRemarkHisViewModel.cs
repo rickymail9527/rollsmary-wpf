@@ -234,33 +234,33 @@ namespace RollsMary.Agent.ViewModel {
 
                 GetImagesWithoutThumbRp _rp = await _repository.GetImagesWithoutThumbAsync();
                 GetDocumentByIdRp rp = new GetDocumentByIdRp();
-                if (_rp.msg == "OK") {
-                    if (_rp.wLst.Any()) {
-                        await Task.Run(async () => {
-                            foreach (var _img in _rp.wLst) {
-                                rp = await _repository.GetDocumentByIdAsync(_img.RowID ?? 0);
-                                GenThumbnails(rp.wRtn);
-                                rp = null;
-                            }
-                        });
+                if (_rp.msg != "OK") {
+                    //if (_rp.wLst.Any()) {
+                    //    await Task.Run(async () => {
+                    //        foreach (var _img in _rp.wLst) {
+                    //            rp = await _repository.GetDocumentByIdAsync(_img.RowID ?? 0);
+                    //            GenThumbnails(rp.wRtn);
+                    //            rp = null;
+                    //        }
+                    //    });
 
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                    }
-                } else {
+                    //} else {
+                    //    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    //}
+                    //} else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
             } catch (Exception _ex) {
 
             } finally {
-                var _filename = @"\ResizeImageLog_" + DateTime.Now.AddHours(8).Ticks + ".txt";
+                //    var _filename = @"\ResizeImageLog_" + DateTime.Now.AddHours(8).Ticks + ".txt";
 
-                using (StreamWriter outputFile = new StreamWriter(__mydocpath + _filename, true)) {
-                    foreach (var _rowId in _finishedImgID) {
-                        outputFile.WriteLine("'" + _rowId + "', ");
-                    }
-                }
-                _finishedImgID = new List<string>();
+                //    using (StreamWriter outputFile = new StreamWriter(__mydocpath + _filename, true)) {
+                //        foreach (var _rowId in _finishedImgID) {
+                //            outputFile.WriteLine("'" + _rowId + "', ");
+                //        }
+                //    }
+                //    _finishedImgID = new List<string>();
                 IsBusy = false;
             }
         }
