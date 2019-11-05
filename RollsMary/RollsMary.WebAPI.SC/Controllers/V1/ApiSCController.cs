@@ -521,9 +521,23 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                             Dictionary<string, string> _dict = new Dictionary<string, string>();
 
-                            _dict.Add("requestID", _rec.wRequestID.ToString());
+                            string sctokenstr = "{\"requestId\":\"" + _rtn.RequestID + "\" , "
+                                + "\"ss\":\"" + _rtn.sys_source + "\" , "
+                                + "\"sst\":\"" + _rtn.sys_source_theme + "\" , "
+                                + "\"sf\":\"" + _rtn.sys_function + "\" , "
+                                + "\"agent\":\"" + _rtn.agentcodein + "\" , "
+                                + "\"vd\":\"" + _rtn.verify_digits + "\" , "
+                                + "\"dc\":\"" + _rtn.dial_code + "\" , "
+                                + "\"phn\":\"" + _rtn.phone_no + "\" , "
+                                + "\"curr\":\"" + _rtn.curr_code + "\" , "
+                                + "\"amt\":\"" + _rtn.amount + "\""
+                                + "}";
+                            string sctoken = _rtn.wSuccess ? Share.Helper.API_Cryptography.Encrypt(__publickey_SCService, sctokenstr) : "";
+
+                            _dict.Add("agent_codein", _rtn.agentcodein);
+                            _dict.Add("request_id", _rec.wRequestID.ToString());
                             _dict.Add("device_id", pDeviceId);
-                            _dict.Add("token", pToken);
+                            _dict.Add("token", sctoken);
 
                             string _res = Utils.PostDataToRESTSimple(_RequestAppsExpense_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
                             string _postData = Utils.CreateFormattedPostRequest(_dict);
