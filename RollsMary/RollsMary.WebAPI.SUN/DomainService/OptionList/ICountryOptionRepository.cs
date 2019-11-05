@@ -1,11 +1,8 @@
-﻿using System;
+﻿using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using System.Collections.Generic;
-using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 
-namespace RollsMary.WebAPI.SUN.DomainService.OptionList
-{
-    public interface ICountryOptionRepository
-    {
+namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
+    public interface ICountryOptionRepository {
         List<GetCountryCodeResult> RetrieveCountryList();
     }
 }

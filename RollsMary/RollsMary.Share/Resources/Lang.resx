@@ -32044,7 +32044,7 @@
   </data>
   <data name="txtPokerSaveChange" xml:space="preserve">
     <value>儲存變更</value>
-    </data>
+  </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
     <value>POKER玩家出碼及上下數報表</value>
   </data>
@@ -32192,7 +32192,6 @@
   <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
-
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
@@ -32529,9 +32528,6 @@
   <data name="wTelExt_Incoming" xml:space="preserve">
     <value>來電內線</value>
   </data>
-  <data name="txtShowInterCompanyInfo" xml:space="preserve">
-    <value>顯示中介人牌照公司名稱及編號</value>
-  </data>
   <data name="txtPart5_Doc" xml:space="preserve">
     <value>第五部分: 文件</value>
   </data>
@@ -32667,7 +32663,6 @@
   <data name="typeRREMITTANCERPTV2Cage_Report" xml:space="preserve">
     <value>匯款報表V2帳房用</value>
   </data>
-
   <data name="txtRemittanceRecStatus_1" xml:space="preserve">
     <value>排隊中</value>
   </data>
@@ -32851,8 +32846,29 @@
   <data name="typeSUNERP_SEARCHPANELCONFIG_Core" xml:space="preserve">
     <value>SUNERP過濾器設定</value>
   </data>
+  <data name="txtInputBtnNotClicked" xml:space="preserve">
+    <value>請按"輸入"鍵。</value>
+  </data>
+  <data name="txtEditableLookUpItemLst" xml:space="preserve">
+    <value>SUNERP系統設定</value>
+  </data>
+  <data name="txtLookUpItemRecCode" xml:space="preserve">
+    <value>編碼</value>
+  </data>
+  <data name="txtLookUpItemTitle" xml:space="preserve">
+    <value>標題</value>
+  </data>
+  <data name="txtRecCode" xml:space="preserve">
+    <value>編碼</value>
+  </data>
+  <data name="txtSUNERPLookUpItemMissingData" xml:space="preserve">
+    <value>請輸入類型、編碼、標題及狀態。</value>
+  </data>
   <data name="typeSUNERP_APPROVAL_SETTING_Core" xml:space="preserve">
     <value>設定</value>
+  </data>
+  <data name="typeEDITABLELOOKUPITEMLST_Core" xml:space="preserve">
+    <value>SUNERP系統設定</value>
   </data>
   <data name="global_groupContact" xml:space="preserve">
     <value>集團接觸</value>

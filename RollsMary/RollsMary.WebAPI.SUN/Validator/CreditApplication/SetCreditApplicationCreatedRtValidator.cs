@@ -5,13 +5,10 @@ using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using System.Linq;
 
-namespace RollsMary.WebAPI.SUN.Validator.CreditApplication
-{
-    public class SetCreditApplicationCreatedRtValidator : AbstractValidator<SetCreditApplicationCreatedRt>
-    {
+namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
+    public class SetCreditApplicationCreatedRtValidator : AbstractValidator<SetCreditApplicationCreatedRt> {
         private IOptionListService _optionListService;
-        public SetCreditApplicationCreatedRtValidator(IOptionListService pOptionListService)
-        {
+        public SetCreditApplicationCreatedRtValidator(IOptionListService pOptionListService) {
             _optionListService = pOptionListService;
             RuleFor(r => r.AgentCodeIn).NotEmpty();
             RuleFor(r => r.AppliedAmt).NotNull().GreaterThan(0);
@@ -24,23 +21,19 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication
             RuleFor(r => r).Must(CheckEffectiveDateNotGreaterThanExpiryDate).WithMessage("Effective Date cannot be greater than Expiry Date.");
         }
 
-        private bool CheckCreditExpiryDate(SetCreditApplicationCreatedRt r)
-        {
+        private bool CheckCreditExpiryDate(SetCreditApplicationCreatedRt r) {
             return !(r.CreditType != CreditApplicationCreditType.LONG_TERM && r.CreditExpiryDate == null);
         }
-        private bool CheckEffectiveDateNotGreaterThanExpiryDate(SetCreditApplicationCreatedRt r)
-        {
+        private bool CheckEffectiveDateNotGreaterThanExpiryDate(SetCreditApplicationCreatedRt r) {
             return r.CreditExpiryDate == null || r.EffectiveDate.CompareTo(r.CreditExpiryDate) <= 0;
         }
 
-        private bool CheckCreditTypeValid(string pCreditType)
-        {
+        private bool CheckCreditTypeValid(string pCreditType) {
             return _optionListService.GetOptionListBy<string>(OptionListKey.CREDITTYPE).Any(opt => opt.Key.Equals(pCreditType));
         }
 
-        private bool CheckCurrCodeValid(string pCurrCode)
-        {
-            
+        private bool CheckCurrCodeValid(string pCurrCode) {
+
             return _optionListService.GetOptionListBy<string>(OptionListKey.CURRCODE).Any(opt => opt.Key.Equals(pCurrCode));
         }
     }

@@ -31459,6 +31459,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SUNERP系統設定.
+        /// </summary>
+        public static string txtEditableLookUpItemLst {
+            get {
+                return ResourceManager.GetString("txtEditableLookUpItemLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 編輯歷史次數.
         /// </summary>
         public static string txtEditHistoryTime {
@@ -36186,6 +36195,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請按&quot;輸入&quot;鍵。.
+        /// </summary>
+        public static string txtInputBtnNotClicked {
+            get {
+                return ResourceManager.GetString("txtInputBtnNotClicked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 金額仍未輸入.
         /// </summary>
         public static string txtInputErr_Amount {
@@ -39179,6 +39197,24 @@ namespace RollsMary.Share.Resources {
         public static string txtLongtermAndPresetCreditRecord {
             get {
                 return ResourceManager.GetString("txtLongtermAndPresetCreditRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 編碼.
+        /// </summary>
+        public static string txtLookUpItemRecCode {
+            get {
+                return ResourceManager.GetString("txtLookUpItemRecCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 標題.
+        /// </summary>
+        public static string txtLookUpItemTitle {
+            get {
+                return ResourceManager.GetString("txtLookUpItemTitle", resourceCulture);
             }
         }
         
@@ -52444,6 +52480,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 編碼.
+        /// </summary>
+        public static string txtRecCode {
+            get {
+                return ResourceManager.GetString("txtRecCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 收貨日期.
         /// </summary>
         public static string txtReceiptDt {
@@ -59938,6 +59983,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSundayBreakfast {
             get {
                 return ResourceManager.GetString("txtSundayBreakfast", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請輸入類型、編碼、標題及狀態。.
+        /// </summary>
+        public static string txtSUNERPLookUpItemMissingData {
+            get {
+                return ResourceManager.GetString("txtSUNERPLookUpItemMissingData", resourceCulture);
             }
         }
         
@@ -71471,6 +71525,15 @@ namespace RollsMary.Share.Resources {
         public static string typeEAGENTPOINTDTL_ReportGrp {
             get {
                 return ResourceManager.GetString("typeEAGENTPOINTDTL_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SUNERP系統設定.
+        /// </summary>
+        public static string typeEDITABLELOOKUPITEMLST_Core {
+            get {
+                return ResourceManager.GetString("typeEDITABLELOOKUPITEMLST_Core", resourceCulture);
             }
         }
         

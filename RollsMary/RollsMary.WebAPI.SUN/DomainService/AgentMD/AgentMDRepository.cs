@@ -1,4 +1,4 @@
-﻿using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
+﻿using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DomainService.Base;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
@@ -15,90 +15,87 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
             _autoMapper = pAutoMapper;
         }
         public GetEAgentMDResult RetrieveEAgentMD(string pRefNo, string pAgentCodeIn, string pAgentCName, long pTeamRid, long pUserRid, string pIDNo, string pIsAgent) {
-            Func<SUNCRMDataContext, GetEAgentMDResult> logic =
-                dc => _autoMapper.Mapper.Map<GetEAgentMDLstResult, GetEAgentMDResult>(dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, pAgentCName, pTeamRid, pUserRid, pIDNo, pIsAgent).FirstOrDefault());
-            return RetrieveDataFromRollsMary(logic);
+            Func<SUN_SUNERPDataContext, GetEAgentMDResult> logic =
+                dc => _autoMapper.Mapper.Map<GetAgentMDLstResult, GetEAgentMDResult>(dc.GetAgentMDLst(pRefNo, pAgentCodeIn, pAgentCName, pTeamRid, pUserRid, pIDNo, pIsAgent).FirstOrDefault());
+            return RetrieveDataFromSUNERP(logic);
         }
 
-        public GetEAgentMDCompInfoListRp RetrieveEAgentMDCompInfo(string pAgentCodeIn, long pUserID) {
-            Func<SUNCRMDataContext, GetEAgentMDCompInfoListRp> logic =
+        public GetEAgentMDCompInfoListRp RetrieveEAgentMDCompInfo(string pAgentCodeIn) {
+            Func<SUN_SUNERPDataContext, GetEAgentMDCompInfoListRp> logic =
                 dc => {
                     GetEAgentMDCompInfoListRp rp = new GetEAgentMDCompInfoListRp();
                     long? refRID = GetEAgentMDRowIDBy(dc, rp, pAgentCodeIn);
                     if (refRID != null) {
-                        rp.Result = _autoMapper.Mapper.Map<IEnumerable<GetEAgentMDCompInfoResult>, IEnumerable<GetEAgentMDCompInfoRp>>(dc.GetEAgentMDCompInfo(refRID)).ToList();
+                        rp.Result = _autoMapper.Mapper.Map<IEnumerable<GetAgentMDCompInfoResult>, IEnumerable<GetEAgentMDCompInfoRp>>(dc.GetAgentMDCompInfo(refRID)).ToList();
                         rp.RecordCount = rp.Result.Count();
                     }
                     return rp;
                 };
-            return RetrieveDataFromRollsMary(logic);
+            return RetrieveDataFromSUNERP(logic);
         }
 
-        public GetEAgentMDOtherInfoListRp RetrieveEAgentMDOtherInfo(string pAgentCodeIn, long pUserID) {
-            Func<SUNCRMDataContext, GetEAgentMDOtherInfoListRp> logic =
+        public GetEAgentMDOtherInfoListRp RetrieveEAgentMDOtherInfo(string pAgentCodeIn) {
+            Func<SUN_SUNERPDataContext, GetEAgentMDOtherInfoListRp> logic =
                 dc => {
                     GetEAgentMDOtherInfoListRp rp = new GetEAgentMDOtherInfoListRp();
                     long? refRID = GetEAgentMDRowIDBy(dc, rp, pAgentCodeIn);
                     if (refRID != null) {
-                        rp.Result = _autoMapper.Mapper.Map<IEnumerable<GetEAgentMDOtherInfoResult>, IEnumerable<GetEAgentMDOtherInfoRp>>(dc.GetEAgentMDOtherInfo(refRID)).ToList();
+                        rp.Result = _autoMapper.Mapper.Map<IEnumerable<GetAgentMDOtherInfoResult>, IEnumerable<GetEAgentMDOtherInfoRp>>(dc.GetAgentMDOtherInfo(refRID)).ToList();
                         rp.RecordCount = rp.Result.Count();
                     }
                     return rp;
                 };
-            return RetrieveDataFromRollsMary(logic);
+            return RetrieveDataFromSUNERP(logic);
         }
 
-        public GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIDNo, string pIsNew, long pUserID) {
-            Func<SUNCRMDataContext, GetEAgentMDInfoListRp> logic =
+        public GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIDNo, string pIsNew) {
+            Func<SUN_SUNERPDataContext, GetEAgentMDInfoListRp> logic =
                 dc => {
                     GetEAgentMDInfoListRp rp = new GetEAgentMDInfoListRp();
-                    long? refRID = GetEAgentMDRowIDBy(dc, rp, pAgentCodeIn);
-                    if (refRID != null) {
-                        rp.Result = dc.GetEAgentMDInfo(refRID, pAgentCodeIn, pIDNo, pIsNew)
-                            .Select(r => new GetEAgentMDInfoRp() { RowID = r.RowID, wLoyaltyRating = r.wLoyaltyRating }).FirstOrDefault();
-                    }
+                    rp.Result = dc.GetAgentMDInfo(null, pAgentCodeIn, pIDNo, pIsNew)
+                        .Select(r => new GetEAgentMDInfoRp() { RowID = r.RowID, LoyaltyRating = r.LoyaltyRating }).FirstOrDefault();
                     return rp;
                 };
-            return RetrieveDataFromRollsMary(logic);
+            return RetrieveDataFromSUNERP(logic);
         }
 
         public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, XElement pAgentMDInfoXML, XElement pAgentMDCompInfoXML, XElement pAgentMDOtherInfoXML, XElement pAgentMDTelXML, char? pActionType, long? pUpdBy, int pMainCompNo, string pNonceToken) {
 
-            Func<SUNCRMDataContext, SetEAgentMDRp> logic =
+            Func<SUN_SUNERPDataContext, SetEAgentMDRp> logic =
                 dc => {
                     int? errCode = null;
                     string errMsg = null;
                     SetEAgentMDRp rp = new SetEAgentMDRp();
-                    var result = dc.SetProcessEAgentMD(null, pAgentMDInfoXML, pAgentMDCompInfoXML, pAgentMDOtherInfoXML, pAgentMDTelXML, pActionType, pUpdBy, pMainCompNo, pNonceToken, pAgentCodeIn, ref errCode, ref errMsg).FirstOrDefault();
+                    var result = dc.SetProcessAgentMD(null, pAgentMDInfoXML, pAgentMDCompInfoXML, pAgentMDOtherInfoXML, pAgentMDTelXML, pActionType, pUpdBy, pMainCompNo, pNonceToken, pAgentCodeIn, ref errCode, ref errMsg).FirstOrDefault();
                     rp.wCode = errCode.GetValueOrDefault();
                     rp.wSuccess = !(errCode > 0);
                     rp.wMessage = errMsg;
                     rp.AgentMDResult = !rp.wSuccess ? null : new ResultDataModel { RowID = result?.RowID ?? 0 };
                     return rp;
                 };
-            return WriteDataToRollsMary(logic);
+            return WriteDataToSUNERP(logic);
         }
 
         public SetEAgentMDRp SetEAgentMDInfoByRefRID(string pAgentCodeIn, int pMainCompNo, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy) {
 
-            Func<SUNCRMDataContext, SetEAgentMDRp> logic =
+            Func<SUN_SUNERPDataContext, SetEAgentMDRp> logic =
                 dc => {
                     SetEAgentMDRp rp = new SetEAgentMDRp();
                     long? refRID = GetEAgentMDRowIDBy(dc, rp, pAgentCodeIn);
                     int? errCode = null;
                     string errMsg = null;
-                    var result = dc.SetEAgentMDInfoByRefRID(refRID ?? 0, pAgentCodeIn, pMainCompNo, pLoyaltyRating, pFundSourceRemark, pUpdBy, ref errCode, ref errMsg).FirstOrDefault();
+                    var result = dc.SetAgentMDInfoByRefRID(refRID ?? 0, pAgentCodeIn, pMainCompNo, pLoyaltyRating, pFundSourceRemark, pUpdBy, ref errCode, ref errMsg).FirstOrDefault();
                     rp.wCode = errCode.GetValueOrDefault();
                     rp.wSuccess = !(errCode > 0);
                     rp.wMessage = errMsg;
                     rp.AgentMDResult = !rp.wSuccess ? null : new ResultDataModel { RowID = result?.RowID ?? 0 };
                     return rp;
                 };
-            return WriteDataToRollsMary(logic);
+            return WriteDataToSUNERP(logic);
         }
 
-        private long? GetEAgentMDRowIDBy(SUNCRMDataContext dc, SUNCRMApiResponseBase rp, string pAgentCodeIn) {
-            long? refRID = dc.GetEAgentMDByAgentCodeIn(pAgentCodeIn).Select(r => r.RowID).FirstOrDefault();
+        private long? GetEAgentMDRowIDBy(SUN_SUNERPDataContext dc, SUNCRMApiResponseBase rp, string pAgentCodeIn) {
+            long? refRID = dc.GetAgentMDByAgentCodeIn(pAgentCodeIn).Select(r => r.RowID).FirstOrDefault();
             rp.wSuccess = true;
             return refRID;
         }

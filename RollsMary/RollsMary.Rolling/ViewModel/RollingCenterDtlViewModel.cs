@@ -55,6 +55,7 @@ namespace RollsMary.Rolling.ViewModel {
         private string _CountyCode_Org = "";
         private string _CityCode_Org = "";
         private int CardSeq = 0;
+        private bool __bInputBtnClicked = true;
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -2186,7 +2187,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
             //資金來源 為空
-            if (wRollSourceAmt == 0 && wDrawPokerChipAmount == 0) {
+            if (wRollSourceAmt == 0 && RollingCentreRatio.Count() == 0 && wDrawPokerChipAmount == 0) {
                 ShowMessage(DialogType.Error, string.Concat(Lang.txtRollingRatio, Lang.global_txtInvalid));
                 return false;
             }
@@ -2212,6 +2213,11 @@ namespace RollsMary.Rolling.ViewModel {
 
             if (CardListData.Where(q => !string.IsNullOrEmpty(q.wTranType) && string.IsNullOrEmpty(q.wRefTranNo)).Count() > 0) {
                 ShowMessage(DialogType.Error, Lang.msgInfoInputMissing + " (" + Lang.txtOperateRefNo + ")");
+                return false;
+            }
+
+            if (!__bInputBtnClicked) {
+                ShowMessage(DialogType.Error, Lang.txtInputBtnNotClicked);
                 return false;
             }
 
@@ -3835,6 +3841,8 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnSwitchEditCommand() {
+            if (ParamIn.bActionType == ActionType.EDIT)
+                __bInputBtnClicked = false;
             VisCardDtl = Visibility.Collapsed;
             VisEditForm = Visibility.Visible;
             VisHistoryDtl = Visibility.Collapsed;
@@ -3858,7 +3866,6 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnInputSourceCommand() {
-
             //戶口必填
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                 ShowMessage(DialogType.Error, Lang.txtMsgInfoAgentRequired);
@@ -3879,6 +3886,8 @@ namespace RollsMary.Rolling.ViewModel {
                 ShowMessage(DialogType.Warning, Lang.msgRequireChipAndCurrCode);
                 return;
             }
+
+            __bInputBtnClicked = true;
 
             if (InputChip > 0) {
                 Call_FinancialCentre(InputChip);

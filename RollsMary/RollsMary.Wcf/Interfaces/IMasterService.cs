@@ -522,7 +522,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessRollingCentreSpecialSet")]
         SetProcessRollingCentreSpecialSetRp SetProcessRollingCentreSpecialSet(SetProcessRollingCentreSpecialSetRt pRt);
-		
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTeamTelByRid")]
@@ -533,5 +533,25 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetUsrSMSTel1")]
         string SetUsrSMSTel1(SetUsrSMSTel1Rt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEditableLookUpItemTypes")]
+        GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes();
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEditableLookUpItem")]
+        GetEditableLookUpItemRp GetEditableLookUpItem(GetEditableLookUpItemRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLookUpItemByRowID")]
+        GetLookUpItemByRowIDRp GetLookUpItemByRowID(RollsMary.Data.RequestModels.GetByRowIdRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetLookUpItem")]
+        string SetLookUpItem(SetLookUpItemRt pRt);
     }
 }

@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
-{
-    public class GetCreditApplicationResultRp : GetCreditApplicationBaseRp
-    {
+﻿namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication {
+    public class GetCreditApplicationResultRp : GetCreditApplicationBaseRp {
         public System.Nullable<bool> CanBeApproved { get; set; }
+        public System.Nullable<bool> CanBeResubmitted { get; set; }
 
         public System.Nullable<System.DateTime> EffectiveDate { get; set; }
 
