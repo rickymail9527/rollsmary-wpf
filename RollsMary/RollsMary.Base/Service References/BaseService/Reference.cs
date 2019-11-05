@@ -19121,6 +19121,9 @@ namespace RollsMary.Base.BaseService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -19209,6 +19212,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
                 }
             }
         }
@@ -21131,6 +21147,68 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEditableLookUpItemTypesResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.BaseCon" +
+        "text")]
+    [System.SerializableAttribute()]
+    public partial class GetEditableLookUpItemTypesResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TitleField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecCode {
+            get {
+                return this.RecCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecCodeField, value) != true)) {
+                    this.RecCodeField = value;
+                    this.RaisePropertyChanged("RecCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Title {
+            get {
+                return this.TitleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TitleField, value) != true)) {
+                    this.TitleField = value;
+                    this.RaisePropertyChanged("Title");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetApiGoogleTranslateRp))]
@@ -21219,6 +21297,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetDocumentRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetEditableLookUpItemTypesRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckActionAuthorityRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetExpTranCard_ByRowIDRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
@@ -22536,6 +22615,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetDocumentRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetEditableLookUpItemTypesRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckActionAuthorityRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetExpTranCard_ByRowIDRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
@@ -23480,6 +23560,29 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Base.BaseService.SetDocumentResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEditableLookUpItemTypesRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetEditableLookUpItemTypesRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.BaseService.GetEditableLookUpItemTypesResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.BaseService.GetEditableLookUpItemTypesResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -40007,6 +40110,12 @@ namespace RollsMary.Base.BaseService {
         private decimal wPokerCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerPropsCreditAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wPokerPropsUnlimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRealOutstanding_CAPField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -41786,6 +41895,32 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wPokerCreditAmtField.Equals(value) != true)) {
                     this.wPokerCreditAmtField = value;
                     this.RaisePropertyChanged("wPokerCreditAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerPropsCreditAmt {
+            get {
+                return this.wPokerPropsCreditAmtField;
+            }
+            set {
+                if ((this.wPokerPropsCreditAmtField.Equals(value) != true)) {
+                    this.wPokerPropsCreditAmtField = value;
+                    this.RaisePropertyChanged("wPokerPropsCreditAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wPokerPropsUnlimit {
+            get {
+                return this.wPokerPropsUnlimitField;
+            }
+            set {
+                if ((this.wPokerPropsUnlimitField.Equals(value) != true)) {
+                    this.wPokerPropsUnlimitField = value;
+                    this.RaisePropertyChanged("wPokerPropsUnlimit");
                 }
             }
         }
@@ -71573,6 +71708,12 @@ namespace RollsMary.Base.BaseService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/SetDocumentSUNERP", ReplyAction="http://tempuri.org/IBaseService/SetDocumentSUNERPResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.SetDocumentRp> SetDocumentSUNERPAsync(RollsMary.Base.BaseService.SetDocumentRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetEditableLookUpItemTypes", ReplyAction="http://tempuri.org/IBaseService/GetEditableLookUpItemTypesResponse")]
+        RollsMary.Base.BaseService.GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetEditableLookUpItemTypes", ReplyAction="http://tempuri.org/IBaseService/GetEditableLookUpItemTypesResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetEditableLookUpItemTypesRp> GetEditableLookUpItemTypesAsync();
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCheckActionAuthority", ReplyAction="http://tempuri.org/IBaseService/GetCheckActionAuthorityResponse")]
         RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt);
         
@@ -72679,6 +72820,14 @@ namespace RollsMary.Base.BaseService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.BaseService.SetDocumentRp> SetDocumentSUNERPAsync(RollsMary.Base.BaseService.SetDocumentRt pRt) {
             return base.Channel.SetDocumentSUNERPAsync(pRt);
+        }
+        
+        public RollsMary.Base.BaseService.GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes() {
+            return base.Channel.GetEditableLookUpItemTypes();
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetEditableLookUpItemTypesRp> GetEditableLookUpItemTypesAsync() {
+            return base.Channel.GetEditableLookUpItemTypesAsync();
         }
         
         public RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt) {

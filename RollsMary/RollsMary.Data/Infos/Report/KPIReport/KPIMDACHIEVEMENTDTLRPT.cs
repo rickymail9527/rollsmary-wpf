@@ -1,6 +1,7 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -15,7 +16,6 @@ namespace RollsMary.Data.Infos.Report {
         }
 
         public byte[] ExportExcelReport() {
-            string pAgentCodeIn = "";
             string pYearMth = "";
 
             //if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
@@ -27,6 +27,10 @@ namespace RollsMary.Data.Infos.Report {
             ReportInfo _info = new ReportInfo();
 
             try {
+                List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "GLOBAL");
+                var txtStatusYes = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStatusYes", Lang.txtStatusYes);
+                var txtStatusNo = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStatusNo", Lang.txtStatusNo);
+                var statusYesVal = "Y";
                 List<GetRptMDKPIRollCommResult> _Data = new List<GetRptMDKPIRollCommResult>();
                 _Data = _info.GetRptMDKPIRollComm(0, pYearMth);
 
@@ -60,7 +64,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["J" + _rowNumStr].Value = FormatAmount(item.wRollAmtHKD);
                     _ws.Cells["K" + _rowNumStr].Value = item.wRollComm;
                     _ws.Cells["L" + _rowNumStr].Value = item.wIsMiss;
-
+                    _ws.Cells["M" + _rowNumStr].Value = item.wIsBossCustomer.Equals(statusYesVal, StringComparison.OrdinalIgnoreCase) ? txtStatusYes : txtStatusNo;
                     _rowNum++;
                     _rowNumStr = _rowNum.ToString();
                 }

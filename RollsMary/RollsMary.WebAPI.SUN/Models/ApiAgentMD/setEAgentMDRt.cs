@@ -1,62 +1,57 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Xml.Serialization;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
-{
+namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
     [Serializable]
     [XmlRoot("Record")]
     [JsonObject]
-    public class SetEAgentMDRt
-    {
+    public class SetEAgentMDRt {
         [XmlAttribute]
         [JsonProperty("rowID")]
         public long RowID { get; set; }
         [XmlAttribute]
         [JsonProperty("agentCodeIn")]
-        public string wAgentCodeIn { get; set; }
+        public string AgentCodeIn { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public long wDeptRid = 0;
+        public long DeptRid = 0;
         [XmlAttribute]
         [JsonIgnore]
-        public long wTeamRid = 0;
+        public long TeamRid = 0;
         [XmlAttribute]
         [JsonIgnore]
-        public long wFollowBy = 0;
+        public long FollowBy = 0;
         [XmlAttribute]
         [JsonIgnore]
-        public DateTime wCurDateTime = DateTime.Now;
+        public DateTime CurDateTime = DateTime.Now;
         [XmlAttribute]
         [JsonIgnore]
-        public long wAuthBy = 0;
+        public long AuthBy = 0;
         [XmlAttribute]
         [JsonIgnore]
-        public DateTime wAuthDt = DateTime.Now;
+        public DateTime AuthDt = DateTime.Now;
         //[XmlAttribute]
         //[JsonProperty("editCount")]
-        //public long wEditCount { get; set; }
+        //public long EditCount { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public DateTime wFollowDt = DateTime.Now;
+        public DateTime FollowDt = DateTime.Now;
         [XmlAttribute]
         [JsonIgnore]
-        public string wStatus = "C";
+        public string RecStatus = "C";
         [XmlAttribute]
         [JsonProperty("updBy")]
-        public long wUpdBy { get; set; }
+        public long UpdBy { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public DateTime wUpdDt = DateTime.Now;
+        public DateTime UpdDt = DateTime.Now;
         [XmlAttribute]
         [JsonProperty("idNo")]
-        public string wIDNo { get; set; }
+        public string IDNo { get; set; }
         [XmlAttribute]
         [JsonProperty("recordStatus")]
-        public RecordStatus wRecordstatus { get; set; }
+        public RecordStatus Recordstatus { get; set; }
     }
 }

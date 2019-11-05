@@ -28,6 +28,8 @@
             <uc:UcBusyCtrl x:Key="UcBusy3" />
             <uc:UcBusyCtrl x:Key="UcBusy4" />
             <uc:UcBusyCtrl x:Key="UcBusy5" />
+
+
             <Style
                 x:Key="ListboxItemStyle"
                 BasedOn="{StaticResource {x:Type ListBoxItem}}"
@@ -92,7 +94,7 @@
                         Style="{StaticResource TextStyle_Data}"
                         Text="{x:Static lang:Lang.txtBeforeMarkerNotify}"
                         Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" />
-                    <!--OP#30229 R#59372 20190617 帪房出碼電話通知 界面加红色文字提示-->
+                    <!--  OP#30229 R#59372 20190617 帪房出碼電話通知 界面加红色文字提示  -->
                     <TextBlock
                         Margin="110,10,0,0"
                         Foreground="Red"
@@ -522,6 +524,7 @@
                             Grid.Row="2"
                             Margin="0,5,0,0"
                             Visibility="{Binding VisCounterDtl, Converter={StaticResource BoolToVisibilityConverter}}">
+
                             <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                                 <TextBlock
                                     DockPanel.Dock="Left"
@@ -540,58 +543,107 @@
                                 <Button
                                     Command="{Binding PrintRollDtlLstCommand}"
                                     CommandParameter="{Binding ElementName=RollingDtlList, Mode=OneWay}"
-                                    Content="{x:Static lang:Lang.global_btnPrint}"
+                                    Content="{x:Static lang:Lang.global_btnPrintAll}"
                                     DockPanel.Dock="Right" />
                             </DockPanel>
-                            <AdornerDecorator>
-                                <sc:ListViewEx
-                                    x:Name="RollingDtlList"
-                                    VerticalAlignment="Stretch"
-                                    sc:AdornerBehaviour.Control="{StaticResource UcBusy3}"
-                                    sc:AdornerBehaviour.ShowAdorner="{Binding IsDtlBusy}"
-                                    ItemsSource="{Binding RollingTranDtlData}"
-                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                    Tag="GetRollTranDtlByTranNoResult">
-                                    <sc:ListViewEx.View>
-                                        <GridView>
-                                            <GridViewColumn Header="{}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <Button
-                                                                Command="{Binding Path=DataContext.printDtlGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                CommandParameter="{Binding}"
-                                                                Style="{StaticResource GridPrintButton}" />
 
-                                                            <Border
-                                                                Margin="10,0,0,0"
-                                                                Style="{StaticResource BorderStyle_Tag}"
-                                                                Visibility="{Binding wSetType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='KEY'}">
-                                                                <Border.Background>
-                                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                        <GradientStop Offset="0" Color="#F09F00" />
-                                                                        <GradientStop Offset="0.5" Color="#E19400" />
-                                                                    </LinearGradientBrush>
-                                                                </Border.Background>
-                                                                <TextBlock Text="{x:Static lang:Lang.txtAddCapital}" />
-                                                            </Border>
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wCompNo}" />
-                                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.mAgentCode}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrency}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtRolling}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCageDailyBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCageDailyBal}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCageMthBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCageMthBal}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wRollDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wRollDateTime}" />
-                                            <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
-                                        </GridView>
-                                    </sc:ListViewEx.View>
-                                </sc:ListViewEx>
+                            <AdornerDecorator>
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <StackPanel.Resources>
+                                            <CollectionViewSource x:Key="RollingTranDtlDataSource" Source="{Binding RollingTranDtlData}">
+                                                <CollectionViewSource.GroupDescriptions>
+                                                    <PropertyGroupDescription PropertyName="wSection" />
+                                                </CollectionViewSource.GroupDescriptions>
+                                            </CollectionViewSource>
+                                        </StackPanel.Resources>
+                                        <sc:ListViewEx
+                                            x:Name="RollingDtlList"
+                                            VerticalAlignment="Stretch"
+                                            sc:AdornerBehaviour.Control="{StaticResource UcBusy3}"
+                                            sc:AdornerBehaviour.ShowAdorner="{Binding IsDtlBusy}"
+                                            ItemsSource="{Binding Source={StaticResource RollingTranDtlDataSource}}"
+                                            Tag="GetRollTranDtlByTranNoResult">
+                                            <sc:ListViewEx.GroupStyle>
+                                                <GroupStyle>
+                                                    <GroupStyle.ContainerStyle>
+                                                        <Style TargetType="{x:Type GroupItem}">
+                                                            <Setter Property="Template">
+                                                                <Setter.Value>
+                                                                    <ControlTemplate TargetType="{x:Type GroupItem}">
+                                                                        <StackPanel>
+                                                                            <ItemsPresenter Margin="0,0,0,0" />
+                                                                            <StackPanel
+                                                                                x:Name="gridTemplate"
+                                                                                HorizontalAlignment="Right"
+                                                                                Background="White"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    MinWidth="700"
+                                                                                    Foreground="Gray"
+                                                                                    Text="{Binding Items[0].wSectionStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollTranDtlStatusLst.Options}}" />
+                                                                                <Button
+                                                                                    Height="30"
+                                                                                    Command="{Binding Path=DataContext.PrintRollDtlLstBySectionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                                    CommandParameter="{Binding}"
+                                                                                    Content="{x:Static lang:Lang.global_btnPrint}" />
+
+                                                                            </StackPanel>
+                                                                        </StackPanel>
+                                                                    </ControlTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Style>
+                                                    </GroupStyle.ContainerStyle>
+                                                </GroupStyle>
+                                            </sc:ListViewEx.GroupStyle>
+
+
+
+
+                                            <sc:ListViewEx.View>
+                                                <GridView>
+                                                    <GridViewColumn Header="{}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button
+                                                                        Command="{Binding Path=DataContext.printDtlGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Style="{StaticResource GridPrintButton}" />
+
+                                                                    <Border
+                                                                        Margin="10,0,0,0"
+                                                                        Style="{StaticResource BorderStyle_Tag}"
+                                                                        Visibility="{Binding wSetType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='KEY'}">
+                                                                        <Border.Background>
+                                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                <GradientStop Offset="0" Color="#F09F00" />
+                                                                                <GradientStop Offset="0.5" Color="#E19400" />
+                                                                            </LinearGradientBrush>
+                                                                        </Border.Background>
+                                                                        <TextBlock Text="{x:Static lang:Lang.txtAddCapital}" />
+                                                                    </Border>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wCompNo}" />
+                                                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.mAgentCode}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrency}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtRolling}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCageDailyBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCageDailyBal}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCageMthBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCageMthBal}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wRollDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wRollDateTime}" />
+                                                    <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
+                                                </GridView>
+                                            </sc:ListViewEx.View>
+                                        </sc:ListViewEx>
+                                        <!--</ScrollViewer>-->
+                                    </StackPanel>
+                                </ScrollViewer>
                             </AdornerDecorator>
+
                         </DockPanel>
                     </Grid>
                 </TabItem>

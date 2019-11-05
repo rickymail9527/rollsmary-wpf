@@ -87,7 +87,7 @@
                             <TextBlock
                                 FontSize="40"
                                 Style="{StaticResource FooterStyle}"
-                                Text="{x:Static lang:Lang.txtPokerActualAmt}" />
+                                Text="{Binding wFundActionType_Display}" />
                         </StackPanel>
 
                         <!--  <StackPanel

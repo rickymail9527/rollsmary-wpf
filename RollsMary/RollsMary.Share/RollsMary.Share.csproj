@@ -180,6 +180,7 @@
     <Compile Include="Global\Constants\RecordStatus.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
     <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
     <Compile Include="Global\OptionLst\MDYearLst.cs" />
     <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
@@ -192,6 +193,7 @@
     <Compile Include="Global\OptionLst\LogTypeBlackListOptLst.cs" />
     <Compile Include="Global\OptionLst\NationalityOptionLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerCommAmtTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTableTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
@@ -266,6 +268,7 @@
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\SeatNumberList.cs" />
+    <Compile Include="Global\OptionLst\SUNERPLookUpItem\LookUpItemRecStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />

@@ -2000,6 +2000,7 @@
     <Compile Include="RequestModels\Marketing\GetDocumentByCategoryType_MarketingRt.cs" />
     <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
+    <Compile Include="RequestModels\Master\GetEditableLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
     <Compile Include="RequestModels\Marker\GetIVRActionVerifyRequestDtlByRidRt.cs" />
@@ -2023,6 +2024,7 @@
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetRollingCentreSpecialSetLstRt.cs" />
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
+    <Compile Include="RequestModels\Master\SetLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\SetProcessRollingCentreSpecialSetRt.cs" />
     <Compile Include="RequestModels\Master\SetUsrSMSTel1Rt.cs" />
     <Compile Include="RequestModels\Others\GetRptRemittanceTranCageRt.cs" />
@@ -2120,6 +2122,7 @@
     <Compile Include="RequestModels\Poker\GetPokerTranLstWithProvisionalRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerAgentRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerProvisionalAgentRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerRollingCentreResponseRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerNewsRt.cs" />

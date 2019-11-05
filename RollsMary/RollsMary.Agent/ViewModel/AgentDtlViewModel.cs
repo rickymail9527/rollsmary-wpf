@@ -2992,13 +2992,13 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnAddEditAgentSMSMessageSetCommand() {
             GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
-            ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.AGENTSMSMESSAGE, bRowID = _oldAgent.RowID, bType = AgentDtlResult.wType == "AUTH" ? "EditAuthSMSTypeSet" : "", bMsg = UpLvAgent.wCName };
+            ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.AGENTSMSMESSAGE, bRowID = _oldAgent.RowID, bType = AgentDtlResult.wType == "AUTH" ? "EditAuthSMSTypeSet" : "", bMsg = UpLvAgent.wCName, bAgentCodeIn = AgentDtlResult.wAgentCodeIn };
             CreatePopup(typeof(AgentSMSMessageView), "", _param, true, ActionType.UPDATE);
         }
 
         private void OnAddEditAgentSMSMessageWithTelSetCommand() {
             GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
-            ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.AGENTSMSMESSAGEWITHTEL, bRowID = _oldAgent.RowID };
+            ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.AGENTSMSMESSAGEWITHTEL, bRowID = _oldAgent.RowID, bAgentCodeIn = AgentDtlResult.wAgentCodeIn };
             CreatePopup(typeof(AgentSMSMessageWithTelView), "", _param, true, ActionType.UPDATE);
         }
 

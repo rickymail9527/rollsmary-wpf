@@ -2589,6 +2589,18 @@ namespace RollsMary.Base.Service {
 
             return _rtn;
         }
+
+        public GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes() {
+            GetEditableLookUpItemTypesRp _rtn = new GetEditableLookUpItemTypesRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetEditableLookUpItemTypes();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
     }
 

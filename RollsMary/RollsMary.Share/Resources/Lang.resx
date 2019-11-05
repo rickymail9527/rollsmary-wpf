@@ -32044,7 +32044,7 @@
   </data>
   <data name="txtPokerSaveChange" xml:space="preserve">
     <value>儲存變更</value>
-    </data>
+  </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
     <value>POKER玩家出碼及上下數報表</value>
   </data>
@@ -32187,12 +32187,11 @@
     <value>Poker輸贏數(萬)</value>
   </data>
   <data name="txtPokerIOUCommRate" xml:space="preserve">
-    <value>IOU佣金率(%)</value>
+    <value>公U佣金率(%)</value>
   </data>
   <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
-
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
@@ -32233,7 +32232,7 @@
     <value>Poker 排行榜</value>
   </data>
   <data name="txtPokerIOUComm" xml:space="preserve">
-    <value>IOU佣金(萬)</value>
+    <value>公U佣金(萬)</value>
   </data>
   <data name="txtPokerCashComm" xml:space="preserve">
     <value>現金佣金(萬)</value>
@@ -32529,9 +32528,6 @@
   <data name="wTelExt_Incoming" xml:space="preserve">
     <value>來電內線</value>
   </data>
-  <data name="txtShowInterCompanyInfo" xml:space="preserve">
-    <value>顯示中介人牌照公司名稱及編號</value>
-  </data>
   <data name="txtPart5_Doc" xml:space="preserve">
     <value>第五部分: 文件</value>
   </data>
@@ -32667,7 +32663,6 @@
   <data name="typeRREMITTANCERPTV2Cage_Report" xml:space="preserve">
     <value>匯款報表V2帳房用</value>
   </data>
-
   <data name="txtRemittanceRecStatus_1" xml:space="preserve">
     <value>排隊中</value>
   </data>
@@ -32851,10 +32846,88 @@
   <data name="typeSUNERP_SEARCHPANELCONFIG_Core" xml:space="preserve">
     <value>SUNERP過濾器設定</value>
   </data>
+  <data name="txtInputBtnNotClicked" xml:space="preserve">
+    <value>請按"輸入"鍵。</value>
+  </data>
+  <data name="txtEditableLookUpItemLst" xml:space="preserve">
+    <value>SUNERP系統設定</value>
+  </data>
+  <data name="txtLookUpItemRecCode" xml:space="preserve">
+    <value>編碼</value>
+  </data>
+  <data name="txtLookUpItemTitle" xml:space="preserve">
+    <value>標題</value>
+  </data>
+  <data name="txtRecCode" xml:space="preserve">
+    <value>編碼</value>
+  </data>
+  <data name="txtSUNERPLookUpItemMissingData" xml:space="preserve">
+    <value>請輸入類型、編碼、標題及狀態。</value>
+  </data>
   <data name="typeSUNERP_APPROVAL_SETTING_Core" xml:space="preserve">
     <value>設定</value>
   </data>
+  <data name="typeEDITABLELOOKUPITEMLST_Core" xml:space="preserve">
+    <value>SUNERP系統設定</value>
+  </data>
   <data name="global_groupContact" xml:space="preserve">
     <value>集團接觸</value>
+  </data>
+  <data name="txtPokerFundOutAmt10k" xml:space="preserve">
+    <value>退碼額(萬)</value>
+  </data>
+  <data name="txtPokerProsUnlimit_V1" xml:space="preserve">
+    <value>無限額</value>
+  </data>
+  <data name="txtPokerProsUnlimit_V2" xml:space="preserve">
+    <value>免柴額</value>
+  </data>
+  <data name="txtPokerProsUnlimit_V3" xml:space="preserve">
+    <value>無限額(柴)</value>
+  </data>
+  <data name="txtPokerProsCreditAmt" xml:space="preserve">
+    <value>Poker柴額</value>
+  </data>
+  <data name="txtGetPokerCommAmt" xml:space="preserve">
+    <value>抽佣</value>
+  </data>
+  <data name="txtGetPokerProsCreditAmt" xml:space="preserve">
+    <value>柴</value>
+  </data>
+  <data name="typeMarkerActionType_POKERPROS" xml:space="preserve">
+    <value>POKER柴</value>
+  </data>
+  <data name="txtPokerProsCreditAmt_10K" xml:space="preserve">
+    <value>Poker柴額(萬)</value>
+  </data>
+  <data name="global_btnPrintAll" xml:space="preserve">
+    <value>列印全部</value>
+  </data>
+  <data name="txtRollTranDtlStatus_SUSPEND" xml:space="preserve">
+    <value>暫存</value>
+  </data>
+  <data name="txtRollTranDtlStatus_FINISHED" xml:space="preserve">
+    <value>完場</value>
+  </data>
+  <data name="txtRollTranDtlStatus_ACTIVE" xml:space="preserve">
+    <value>未完場</value>
+  </data>
+  <data name="txtCreditControlExt_ApplyRecord" xml:space="preserve">
+    <value>申請紀錄</value>
+  </data>
+  <data name="txtCreditControlExt_SPECCOMM" xml:space="preserve">
+    <value>補回特批佣金差紀錄</value>
+  </data>
+  <data name="txtCreditControlExt_LatestDate" xml:space="preserve">
+    <value>對上申請日期</value>
+  </data>
+  <data name="txtCreditControlExt_LatestAmt" xml:space="preserve">
+    <value>對上申請金額</value>
+  </data>
+  <data name="txtCreditControlExt_IncludeLvl" xml:space="preserve">
+    <value>總(本戶 + 下線)</value>
+  </data>
+  <data name="txtCreditControlExt_PENALTY" xml:space="preserve">
+    <value>免息紀錄</value>
   </data>
 </root>

@@ -2670,7 +2670,7 @@ namespace RollsMary.Queue.Infos {
                             #endregion
                             case SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY:
                                 #region SMS_AGENTPROFILECONDITIONSET_CREDIT
-                                GetSMSAgentProfileConditionSetMarkerReturnDayResult _agentProfileConditionSetMarkerReturnDay = _dc.GetSMSAgentProfileConditionSetMarkerReturnDay(pRt.pRowID, pRt.pFromMarkerReturnDay,pRt.pToMarkerReturnDay,pRt.pYearMth).FirstOrDefault();
+                                GetSMSAgentProfileConditionSetMarkerReturnDayResult _agentProfileConditionSetMarkerReturnDay = _dc.GetSMSAgentProfileConditionSetMarkerReturnDay(pRt.pRowID, pRt.pFromMarkerReturnDay, pRt.pToMarkerReturnDay, pRt.pYearMth).FirstOrDefault();
                                 _smsEbolaTemplateType = TemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY;
                                 _smsTemplateType = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY;
                                 _smsType = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY.ToString();
@@ -6515,5 +6515,22 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
+        public void SetSMSQueProcsIOUForOverOutstandingHalf(string pGuid, bool? pIsSpecial, ref int? pErrCode, ref string ErrMsg) {
+            try {
+
+                try {
+                    using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                        dc.SetSMSQueProcsIOUForOverOutstandingHalf(pGuid, pIsSpecial, ref pErrCode, ref ErrMsg);
+                    }
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex); ;
+                    throw new Exception(_ex.Message);
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

@@ -43,8 +43,22 @@
                                 Style="{StaticResource TextStyle_ModuleHeader}"
                                 Text="{x:Static lang:Lang.txtAGENTSMSMESSAGEWITHTEL_Core}" />
 
+
+                            <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="50"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.global_txtAgent}"
+                                    TextAlignment="Right" />
+                                <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
+                            </StackPanel>
+
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                 <StackPanel>
+
+
+
+
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtTel}" />
                                     <Button
                                         MinWidth="24"

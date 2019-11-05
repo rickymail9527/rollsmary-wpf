@@ -2589,8 +2589,8 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
-		
-		
+
+
         public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
                                                                 char? pShowOutStanding, int pPageSize, int pPageNum, string pCurrCode, string pRefTranNo, string pSort) {
             try {
@@ -2618,6 +2618,19 @@ namespace RollsMary.Data.Infos {
             } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<DataContext.SUNERP.ReportContext.GetRptCreditControlExtSummaryResult> GetRptCreditControlExtSummary(string pAgentCodeIn) {
+            List<DataContext.SUNERP.ReportContext.GetRptCreditControlExtSummaryResult> _rtnList = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _rtnList = _dc.GetRptCreditControlExtSummary(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAgentProfileLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
         }
     }
 }

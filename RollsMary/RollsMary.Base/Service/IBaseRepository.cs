@@ -336,6 +336,8 @@ namespace RollsMary.Base.Service {
         Task<SetDocumentRp> SetDocumentSUNERPAsync(SetDocumentRt pSetDocumentRt);
 
         SetDocumentRp SetDocumentSUNERP(SetDocumentRt pSetDocumentRt);
+
+        GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes();
         #endregion  "SUNERP"
     }
 }
