@@ -3526,6 +3526,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 列印全部.
+        /// </summary>
+        public static string global_btnPrintAll {
+            get {
+                return ResourceManager.GetString("global_btnPrintAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 列印全部房間.
         /// </summary>
         public static string global_btnPrintAllRoom {
@@ -27134,6 +27143,60 @@ namespace RollsMary.Share.Resources {
         public static string txtCreditControlContact {
             get {
                 return ResourceManager.GetString("txtCreditControlContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 申請紀錄.
+        /// </summary>
+        public static string txtCreditControlExt_ApplyRecord {
+            get {
+                return ResourceManager.GetString("txtCreditControlExt_ApplyRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總(本戶 + 下線).
+        /// </summary>
+        public static string txtCreditControlExt_IncludeLvl {
+            get {
+                return ResourceManager.GetString("txtCreditControlExt_IncludeLvl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 對上申請金額.
+        /// </summary>
+        public static string txtCreditControlExt_LatestAmt {
+            get {
+                return ResourceManager.GetString("txtCreditControlExt_LatestAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 對上申請日期.
+        /// </summary>
+        public static string txtCreditControlExt_LatestDate {
+            get {
+                return ResourceManager.GetString("txtCreditControlExt_LatestDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 免息紀錄.
+        /// </summary>
+        public static string txtCreditControlExt_PENALTY {
+            get {
+                return ResourceManager.GetString("txtCreditControlExt_PENALTY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 補回特批佣金差紀錄.
+        /// </summary>
+        public static string txtCreditControlExt_SPECCOMM {
+            get {
+                return ResourceManager.GetString("txtCreditControlExt_SPECCOMM", resourceCulture);
             }
         }
         
@@ -55051,6 +55114,33 @@ namespace RollsMary.Share.Resources {
         public static string txtRolltranDtl {
             get {
                 return ResourceManager.GetString("txtRolltranDtl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未完場.
+        /// </summary>
+        public static string txtRollTranDtlStatus_ACTIVE {
+            get {
+                return ResourceManager.GetString("txtRollTranDtlStatus_ACTIVE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 完場.
+        /// </summary>
+        public static string txtRollTranDtlStatus_FINISHED {
+            get {
+                return ResourceManager.GetString("txtRollTranDtlStatus_FINISHED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 暫存.
+        /// </summary>
+        public static string txtRollTranDtlStatus_SUSPEND {
+            get {
+                return ResourceManager.GetString("txtRollTranDtlStatus_SUSPEND", resourceCulture);
             }
         }
         

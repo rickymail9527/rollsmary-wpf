@@ -24,6 +24,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -1651,6 +1652,16 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _PrintRollDtlLstBySectionCommand;
+        public ICommand PrintRollDtlLstBySectionCommand {
+            get {
+                if (_PrintRollDtlLstBySectionCommand == null) {
+                    _PrintRollDtlLstBySectionCommand = new RelayCommand<object>((param) => PrintRollDtlLstBySection(param));
+                }
+                return _PrintRollDtlLstBySectionCommand;
+            }
+        }
+
         #endregion
 
         #region Set Visibility
@@ -1683,8 +1694,8 @@ namespace RollsMary.Rolling.ViewModel {
 
         //private Visibility _VisRollCombo = Visibility.Collapsed;
         //public Visibility VisRollCombo {
-        //	get { return _VisRollCombo; }
-        //	set { Set(() => VisRollCombo, ref _VisRollCombo, value); }
+        //  get { return _VisRollCombo; }
+        //  set { Set(() => VisRollCombo, ref _VisRollCombo, value); }
         //}
 
         private Visibility _VisPlayType = Visibility.Collapsed;
@@ -3618,19 +3629,19 @@ namespace RollsMary.Rolling.ViewModel {
             //Print(LoginInfo.wPrinterRolling, _printDoc_PrintPage, _printDoc_EndPrint);
         }
 
-        private void SetSlipMulti() {
-            if (RollingTranDtlData != null) {
+        private void SetSlipMulti(ObservableCollection<GetRollTranDtlByTranNoResult> AllRollingTranDtlData) {
+            if (AllRollingTranDtlData != null) {
 
                 DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
-                List<GetRollTranDtlByTranNoResult> RollDtlLst = RollingTranDtlData.ToList();
+                List<GetRollTranDtlByTranNoResult> RollDtlLst = AllRollingTranDtlData.ToList();
                 string richTextData = "";
                 richTextData += LoginInfo.wLineGrpCompCName + "\r\n";
-                richTextData += Lang.wAgent + ": " + RollingTranDtlData.FirstOrDefault().wAgentCode + RollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
+                richTextData += Lang.wAgent + ": " + AllRollingTranDtlData.FirstOrDefault().wAgentCode + AllRollingTranDtlData.FirstOrDefault().wCardCode + "\r\n";
                 richTextData += Lang.txtPrintTime + ": " + DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE) + "\r\n";
-                richTextData += RollingTranDtlData.FirstOrDefault().wChipCode + "/" + RollingTranDtlData.FirstOrDefault().wCurrCode + "\r\n";
+                richTextData += AllRollingTranDtlData.FirstOrDefault().wChipCode + "/" + AllRollingTranDtlData.FirstOrDefault().wCurrCode + "\r\n";
                 richTextData += Lang.txtRollingSummaryPrintTableHeader + "\r\n";
 
-                foreach (GetRollTranDtlByTranNoResult rollDtlData in RollingTranDtlData) {
+                foreach (GetRollTranDtlByTranNoResult rollDtlData in AllRollingTranDtlData) {
                     richTextData += rollDtlData.wSeqNo.ToString("000") + "     " +
                         ((DateTime)_localDatetimeConverter.Convert(rollDtlData.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATE_HOURMIN) + " " +
                         ShowNumberInString(rollDtlData.wRolling) +
@@ -3655,13 +3666,12 @@ namespace RollsMary.Rolling.ViewModel {
                 //    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
                 //    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
 
-                //    BasePrintSlipWithQRCode(rtbPrintContenttxt, _qrCode, RollingTranDtlData.FirstOrDefault().wAgentCode + " " + RollingTranDtlData.FirstOrDefault().wCardCode, LoginInfo.wPrinterRolling);
+                //    BasePrintSlipWithQRCode(rtbPrintContenttxt, _qrCode, AllRollingTranDtlData.FirstOrDefault().wAgentCode + " " + AllRollingTranDtlData.FirstOrDefault().wCardCode, LoginInfo.wPrinterRolling);
                 //} else {
                 BasePrintSlip(rtbPrintContenttxt, LoginInfo.wPrinterRolling);
                 //}
             }
         }
-
 
         private string ShowNumberInString(decimal num) {
             return (num % 10000 == 0) ? Convert.ToInt32(Func.GetValueByBase((decimal)num)).ToString().PadLeft(8) + Lang.global_txtTenk :
@@ -3692,7 +3702,7 @@ namespace RollsMary.Rolling.ViewModel {
         public ICommand PrintRollDtlLstCommand {
             get {
                 if (_PrintRollDtlLstCommand == null) {
-                    _PrintRollDtlLstCommand = new RelayCommand(SetSlipMulti);
+                    _PrintRollDtlLstCommand = new RelayCommand(() => SetSlipMulti(RollingTranDtlData));
                 }
                 return _PrintRollDtlLstCommand;
             }
@@ -4091,6 +4101,17 @@ namespace RollsMary.Rolling.ViewModel {
                 }
             }
         }
+
+        private void PrintRollDtlLstBySection(object pRecord) {
+            CollectionViewGroup _rtn = pRecord as CollectionViewGroup;
+            ObservableCollection<GetRollTranDtlByTranNoResult> RollDtlLstBySection = new ObservableCollection<GetRollTranDtlByTranNoResult>();
+            foreach (var item in _rtn.Items) {
+                RollDtlLstBySection.Add(item as GetRollTranDtlByTranNoResult);
+            }
+            SetSlipMulti(RollDtlLstBySection);
+        }
+
+
 
         #endregion
     }
