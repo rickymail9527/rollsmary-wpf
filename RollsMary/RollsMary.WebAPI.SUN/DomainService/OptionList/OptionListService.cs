@@ -9,11 +9,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
             { OptionListKey.EMPLOYSTATUS, LookupType.EMPLOYSTATUS}, {OptionListKey.ISLISTED, LookupType.YESNO }, {OptionListKey.COMPSCALE, LookupType.COMPSCALE },
             { OptionListKey.ENTERPRISETYPE, LookupType.ENTERPRISETYPE }, {OptionListKey.JOBCATEGORY, LookupType.JOBCATEGORY }, {OptionListKey.JOBTYPE, LookupType.JOBTYPE },
             { OptionListKey.TURNOVER, LookupType.TURNOVER }, {OptionListKey.HASPROOFASSETS, LookupType.HASNOT }, {OptionListKey.DOC_TYPE_AGENTMD, LookupType.DOC_TYPE_AGENTMD },
-            { OptionListKey.CREDITTYPE, LookupType.CREDIT_APP_CREDIT_TYPE }
+            { OptionListKey.CREDITTYPE, LookupType.CREDIT_APP_CREDIT_TYPE }, { OptionListKey.MDCOMP, LookupType.MDCOMP },
+            { OptionListKey.MD_GAMBLING_TYPE, LookupType.MD_GAMBLING_TYPE }
         };
-        private static readonly Dictionary<OptionListKey, string> LOOKUP_RM_KEYS_MAP = new Dictionary<OptionListKey, string>() {
-            { OptionListKey.MDCOMP, LookupType.MDCOMP }
-        };
+
         private static readonly Dictionary<OptionListKey, OptionListRepository> FactoryKeyMap = new Dictionary<OptionListKey, OptionListRepository>()
         {
             {OptionListKey.CURRCODE, new CurrencyOptionRepository() },
@@ -31,12 +30,9 @@ namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
         public Dictionary<OptionListKey, List<OptionView>> GetOptionListBy<T>(List<OptionListKey> pKeys, params T[] param) {
             Dictionary<OptionListKey, List<OptionView>> result = new Dictionary<OptionListKey, List<OptionView>>();
             List<OptionListKey> lookUpKeyList = new List<OptionListKey>();
-            List<OptionListKey> lookUpRMKeyList = new List<OptionListKey>();
             foreach (OptionListKey key in pKeys) {
                 if (LOOKUP_KEYS_MAP.Keys.Any(k => k == key)) {
                     lookUpKeyList.Add(key);
-                } else if (LOOKUP_RM_KEYS_MAP.Keys.Any(k => k == key)) {
-                    lookUpRMKeyList.Add(key);
                 } else if (!result.ContainsKey(key)) {
                     result.Add(key, FactoryKeyMap[key]?.GenerateOptions<T>(param));
                 }
@@ -44,9 +40,6 @@ namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
             var repo = new LookupOptionRepository();
             if (lookUpKeyList.Any()) {
                 AddLookUpResult(result, LOOKUP_KEYS_MAP, lookUpKeyList, repo.GenerateOptions($"|{string.Join("|", lookUpKeyList.Distinct().Select(key => LOOKUP_KEYS_MAP[key]))}|"));
-            }
-            if (lookUpRMKeyList.Any()) {
-                AddLookUpResult(result, LOOKUP_RM_KEYS_MAP, lookUpRMKeyList, repo.GenerateRMOptions($"|{string.Join("|", lookUpRMKeyList.Distinct().Select(key => LOOKUP_RM_KEYS_MAP[key]))}|"));
             }
             return result;
         }
@@ -64,9 +57,6 @@ namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
             if (LOOKUP_KEYS_MAP.Keys.Any(k => k == pKey)) {
                 var repo = new LookupOptionRepository();
                 return repo.GenerateOptions($"|{LOOKUP_KEYS_MAP[pKey]}|");
-            } else if (LOOKUP_RM_KEYS_MAP.Keys.Any(k => k == pKey)) {
-                var repo = new LookupOptionRepository();
-                return repo.GenerateRMOptions($"|{LOOKUP_RM_KEYS_MAP[pKey]}|");
             } else {
                 return FactoryKeyMap[pKey]?.GenerateOptions<T>(param);
             }

@@ -14,5 +14,6 @@
         public const string LOYALITYRATING_SHARE = "MD_AGENT_LOYALTY_RATING_SHARE";
         public const string LOYALITYRATING_AGENT = "MD_AGENT_LOYALTY_RATING_AGENT";
         public const string LOYALITYRATING_ALL = "MD_AGENT_LOYALTY_RATING_ALL";
+        public const string MD_GAMBLING_TYPE = "MD_GAMBLING_TYPE";
     }
 }

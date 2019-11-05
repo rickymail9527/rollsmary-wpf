@@ -46,6 +46,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
         public System.DateTime UpdDt { get; set; }
         [JsonProperty("remark")]
         public string Remark { get; set; }
+        [JsonProperty("gamblingType")]
+        public string GamblingType { get; set; }
         [JsonProperty("updByCName")]
         public string UpdCName { get; set; }
         [JsonProperty("updByNickName")]

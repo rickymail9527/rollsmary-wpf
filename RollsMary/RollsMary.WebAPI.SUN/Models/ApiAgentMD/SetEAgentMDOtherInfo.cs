@@ -90,6 +90,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
         [JsonProperty("remark")]
         public string Remark { get; set; }
         [XmlAttribute]
+        [JsonProperty("gamblingType")]
+        public string GamblingType { get; set; }
+        [XmlAttribute]
         [JsonProperty("recordStatus")]
         public RecordStatus RecordState { get; set; }
     }

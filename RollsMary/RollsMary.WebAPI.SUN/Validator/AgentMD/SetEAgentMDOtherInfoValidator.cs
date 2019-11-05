@@ -9,7 +9,7 @@ using System.Linq;
 
 namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
     public class SetEAgentMDOtherInfoValidator : AbstractValidator<SetEAgentMDOtherInfo> {
-        private List<OptionView> _otherComp, _currCode;
+        private List<OptionView> _otherComp, _currCode, _gamblingType;
         private readonly int FROM_YEAR, TO_YEAR;
 
         public SetEAgentMDOtherInfoValidator(IOptionListService pOptionListService) {
@@ -18,6 +18,7 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             TO_YEAR = currentYear + 3;
             _otherComp = pOptionListService.GetOptionListBy<string>(OptionListKey.MDCOMP);
             _currCode = pOptionListService.GetOptionListBy<string>(OptionListKey.CURRCODE);
+            _gamblingType = pOptionListService.GetOptionListBy<string>(OptionListKey.MD_GAMBLING_TYPE);
             RuleFor(r => r).Must(CheckRowIDValidForUpdate).WithMessage("For recordStatus: UPDATE/DELETE, the row id must be inputted with a valid id.");
             RuleFor(r => r).Must(CheckFromDate).WithMessage($"The from month must be between 1 and 12 and from year must be between {FROM_YEAR} and {TO_YEAR}.");
             RuleFor(r => r).Must(CheckToDate).WithMessage($"The to month must be between 1 and 12 and to year must be between {FROM_YEAR} and {TO_YEAR}.");
@@ -25,7 +26,8 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             RuleFor(r => r.OtherComp).Must(CheckMDCompValid).WithMessage("The other comp is not supported.");
             RuleFor(r => r).Must(ChecOtherCasinoNotInputForIncludedMDComps).WithMessage("The other casino can only by inputted for \"OTHER\" in the other comp.");
             RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
-            RuleFor(r => r.RecordState).Must(CheckRecordStatusKeyValid).WithMessage("The record status is not supported.");
+            RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
+            RuleFor(r => r.GamblingType).Must(CheckGamblingTypeValid).WithMessage("The gambling type is not supported.");
         }
 
         private bool CheckRowIDValidForUpdate(SetEAgentMDOtherInfo r) {
@@ -67,6 +69,11 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
 
         private bool CheckRecordStatusKeyValid(RecordStatus pRecordStatus) {
             return pRecordStatus != RecordStatus.UNKNOWN;
+        }
+
+        private bool CheckGamblingTypeValid(string pGamblingType) {
+
+            return string.IsNullOrEmpty(pGamblingType) || _gamblingType.Any(opt => opt.Key.Equals(pGamblingType));
         }
     }
 }
