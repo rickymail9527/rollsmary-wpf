@@ -13498,8 +13498,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[7].Width = 686 + 104;           //H
             _ws.Columns[8].Width = 686 + 104;           //I
             _ws.Columns[9].Width = 1801 + 104;          //J
-            _ws.Columns[10].Width = 686 + 104;         //K
-            _ws.Columns[11].Width = 4974 + 104;          //L
+            _ws.Columns[10].Width = 4974 + 104;         //K
+            _ws.Columns[11].Width = 686 + 104;          //L
             _ws.Columns[12].Width = 2229 + 104;         //M
             _ws.Columns[13].Width = 2731 + 104;         //N
             _ws.Columns[14].Width = 3186 + 104;          //O
