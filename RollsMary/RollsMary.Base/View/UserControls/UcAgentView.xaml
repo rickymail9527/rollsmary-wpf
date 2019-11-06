@@ -187,7 +187,7 @@
                             <GradientStop Offset="0.5" Color="#E19400" />
                         </LinearGradientBrush>
                     </Border.Background>
-                    <TextBlock Text="{Binding AgentHighDepositLvl, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:HighDepositLvlOptLst.Options}}" />
+                    <TextBlock Text="{Binding wAgentHighDepositLvl, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:HighDepositLvlOptLst.Options}}" />
                 </Border>
                 <Border x:Name="brdStoreLock" Visibility="{Binding isVisbrdStoreLock}">
                     <Border.Background>
