@@ -61,11 +61,8 @@
                                                                 HorizontalAlignment="Left"
                                                                 Text="{Binding wContent}"
                                                                 TextWrapping="Wrap" />
-                                                            <TextBlock
-                                                                MaxWidth="300"
-                                                                Margin="2,0,0,0"
-                                                                HorizontalAlignment="Left"
-                                                                Text="  " />
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
                                                             <TextBlock
                                                                 Margin="2,0,0,0"
                                                                 HorizontalAlignment="Left"
@@ -85,7 +82,13 @@
                                                                     </MouseBinding>
                                                                 </TextBlock.InputBindings>
                                                             </TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
 
+                                                            <TextBlock
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Text="{Binding wUpdDt}" />
 
                                                         </StackPanel>
 
@@ -165,19 +168,14 @@
 
 
                                                             <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
-
-
                                                             <TextBlock
                                                                 MaxWidth="300"
                                                                 Margin="2,0,0,0"
                                                                 HorizontalAlignment="Left"
                                                                 Text="{Binding wContent}"
                                                                 TextWrapping="Wrap" />
-                                                            <TextBlock
-                                                                MaxWidth="300"
-                                                                Margin="2,0,0,0"
-                                                                HorizontalAlignment="Left"
-                                                                Text="  " />
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
                                                             <TextBlock
                                                                 Margin="2,0,0,0"
                                                                 HorizontalAlignment="Left"
