@@ -15883,6 +15883,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SunPeople跟進戶口通報.
+        /// </summary>
+        public static string SMS_CREDIT_CONTROL_CONTACT_RESPONSE {
+            get {
+                return ResourceManager.GetString("SMS_CREDIT_CONTROL_CONTACT_RESPONSE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SunPeople通報審批功能.
+        /// </summary>
+        public static string SMS_CREDIT_CONTROL_NOTICE {
+            get {
+                return ResourceManager.GetString("SMS_CREDIT_CONTROL_NOTICE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SunPeople組別績效信息.
+        /// </summary>
+        public static string SMS_CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL {
+            get {
+                return ResourceManager.GetString("SMS_CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 臨時批額.
         /// </summary>
         public static string SMS_CREDIT_PRESET {
@@ -16662,6 +16689,15 @@ namespace RollsMary.Share.Resources {
         public static string SMS_INTRODUCE_FOLLOWSTAFF {
             get {
                 return ResourceManager.GetString("SMS_INTRODUCE_FOLLOWSTAFF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出M超批額一半通知.
+        /// </summary>
+        public static string SMS_IOU_OVER_OUTSTANDING_HALF {
+            get {
+                return ResourceManager.GetString("SMS_IOU_OVER_OUTSTANDING_HALF", resourceCulture);
             }
         }
         

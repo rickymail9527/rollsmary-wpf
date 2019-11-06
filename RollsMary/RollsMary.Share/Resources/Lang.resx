@@ -32870,4 +32870,16 @@
   <data name="typeEDITABLELOOKUPITEMLST_Core" xml:space="preserve">
     <value>SUNERP系統設定</value>
   </data>
+  <data name="SMS_CREDIT_CONTROL_CONTACT_RESPONSE" xml:space="preserve">
+    <value>SunPeople跟進戶口通報</value>
+  </data>
+  <data name="SMS_CREDIT_CONTROL_NOTICE" xml:space="preserve">
+    <value>SunPeople通報審批功能</value>
+  </data>
+  <data name="SMS_CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL" xml:space="preserve">
+    <value>SunPeople組別績效信息</value>
+  </data>
+  <data name="SMS_IOU_OVER_OUTSTANDING_HALF" xml:space="preserve">
+    <value>出M超批額一半通知</value>
+  </data>
 </root>

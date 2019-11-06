@@ -433,5 +433,11 @@
 
         //匯款系統訊息
         public const string REMITTANCETRAN = "REMITTANCETRAN";
+
+        public const string IOU_OVER_OUTSTANDING_HALF = "IOU_OVER_OUTSTANDING_HALF";
+
+        public const string CREDIT_CONTROL_CONTACT_RESPONSE = "CREDIT_CONTROL_CONTACT_RESPONSE";
+        public const string CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL = "CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL";
+        public const string CREDIT_CONTROL_NOTICE = "CREDIT_CONTROL_NOTICE";
     }
 }

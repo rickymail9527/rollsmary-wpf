@@ -121,6 +121,11 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.POKERTRAN_CHECKIN.ToString(), Title = Lang.txtPokerCheckIn });
             _lst.Add(new Option() { Key = SMSTemplateType.POKERTRAN_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
 
+            _lst.Add(new Option() { Key = SMSTemplateType.IOU_OVER_OUTSTANDING_HALF.ToString(), Title = Lang.SMS_IOU_OVER_OUTSTANDING_HALF });
+            _lst.Add(new Option() { Key = SMSTemplateType.CREDIT_CONTROL_CONTACT_RESPONSE.ToString(), Title = Lang.SMS_CREDIT_CONTROL_CONTACT_RESPONSE });
+            _lst.Add(new Option() { Key = SMSTemplateType.CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL.ToString(), Title = Lang.SMS_CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL });
+            _lst.Add(new Option() { Key = SMSTemplateType.CREDIT_CONTROL_NOTICE.ToString(), Title = Lang.SMS_CREDIT_CONTROL_NOTICE });
+
 
 
 
