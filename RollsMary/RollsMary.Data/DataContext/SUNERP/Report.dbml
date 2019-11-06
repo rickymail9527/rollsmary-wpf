@@ -1,4 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.SUNERP.ReportContext" ContextNamespace="RollsMary.Data.DataContext.SUNERP.ReportContext" Class="ReportDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetRptTelebeWalletTran" Method="GetRptTelebeWalletTran">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
@@ -326,9 +327,9 @@
       <Column Name="AuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptCreditControlExtSummary" Method="GetRptCreditControlExtSummary">
+  <Function Name="spq.GetRptMDV4CreditControlExtSummary" Method="GetRptMDV4CreditControlExtSummary">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetRptCreditControlExtSummaryResult">
+    <ElementType Name="GetRptMDV4CreditControlExtSummaryResult">
       <Column Name="Cnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="InputDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="TotalAmt" Type="System.Decimal" DbType="Decimal(38,10) NOT NULL" CanBeNull="false" />
