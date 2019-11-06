@@ -837,7 +837,6 @@
     <Compile Include="Infos\Poker\PokerInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptPokerAgentRollAndWinLoss.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptRemittanceTranListReport.cs" />
-    <Compile Include="Infos\Report\AgentReport\ExRptAgentRemarkHis.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptOperateExternalV2.cs" />
@@ -4120,8 +4119,8 @@
     </None>
     <None Include="DataContext\CRMBar.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>CRMBar.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>CRMBar.designer.cs</LastGenOutput>
     </None>
     <None Include="DataContext\CRMSMS.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
