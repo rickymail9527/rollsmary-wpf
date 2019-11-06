@@ -71916,6 +71916,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 滿足度報表.
+        /// </summary>
+        public static string typeDEPTREQUESTROOMPROGRESSRPT_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOMPROGRESSRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 滿足度報表.
+        /// </summary>
+        public static string typeDEPTREQUESTROOMPROGRESSRPT_CRMReport {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOMPROGRESSRPT_CRMReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 部門酒店訂房轉碼報表.
         /// </summary>
         public static string typeDEPTREQUESTROOMROLLINGRPT_Core {
