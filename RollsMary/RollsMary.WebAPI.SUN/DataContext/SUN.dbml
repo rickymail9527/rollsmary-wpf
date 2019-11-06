@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNDataContext" Class="SUNDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.SUN.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.WebAPI.SUN.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SUN_GetAgentActiveRank" Method="SUN_GetAgentActiveRank">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -1654,14 +1654,6 @@
       <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUN_GetAgentInfoByQR" Method="SUN_GetAgentInfoByQR">
-    <Parameter Name="pAgentCodeIn" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SUN_GetAgentInfoByQRResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.SUN_GetAgent" Method="SUN_GetAgent">

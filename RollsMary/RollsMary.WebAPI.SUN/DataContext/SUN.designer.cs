@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
     #endregion
 		
 		public SUNDataContext() : 
-				base(global::RollsMary.WebAPI.SUN.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.WebAPI.SUN.Properties.Settings.Default.RollsMaryConnectionString1, mappingSource)
 		{
 			OnCreated();
 		}
@@ -21422,6 +21422,24 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 		
 		private System.Nullable<char> _wIsActivatePoker;
 		
+		private string _wMthEnd_AccountTypeName;
+		
+		private string _wMthEnd_AccountSubTypeName;
+		
+		private string _wMthEnd_AccountTypeCode;
+		
+		private System.Nullable<char> _wArrears_100_days;
+		
+		private System.Nullable<System.DateTime> _wmembership_due_dateTime;
+		
+		private System.Nullable<System.DateTime> _wmembership_level_dueDateTime;
+		
+		private System.Nullable<char> _wBigPlayer_1000;
+		
+		private System.Nullable<char> _wBigPlayer_3000;
+		
+		private System.Nullable<char> _wBigPlayer_5000;
+		
 		public SUN_GetAgentResult()
 		{
 		}
@@ -21854,6 +21872,150 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 				if ((this._wIsActivatePoker != value))
 				{
 					this._wIsActivatePoker = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMthEnd_AccountTypeName", DbType="NVarChar(50)")]
+		public string wMthEnd_AccountTypeName
+		{
+			get
+			{
+				return this._wMthEnd_AccountTypeName;
+			}
+			set
+			{
+				if ((this._wMthEnd_AccountTypeName != value))
+				{
+					this._wMthEnd_AccountTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMthEnd_AccountSubTypeName", DbType="NVarChar(50)")]
+		public string wMthEnd_AccountSubTypeName
+		{
+			get
+			{
+				return this._wMthEnd_AccountSubTypeName;
+			}
+			set
+			{
+				if ((this._wMthEnd_AccountSubTypeName != value))
+				{
+					this._wMthEnd_AccountSubTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMthEnd_AccountTypeCode", DbType="VarChar(10)")]
+		public string wMthEnd_AccountTypeCode
+		{
+			get
+			{
+				return this._wMthEnd_AccountTypeCode;
+			}
+			set
+			{
+				if ((this._wMthEnd_AccountTypeCode != value))
+				{
+					this._wMthEnd_AccountTypeCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wArrears_100_days", DbType="Char(1)")]
+		public System.Nullable<char> wArrears_100_days
+		{
+			get
+			{
+				return this._wArrears_100_days;
+			}
+			set
+			{
+				if ((this._wArrears_100_days != value))
+				{
+					this._wArrears_100_days = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wmembership_due_dateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wmembership_due_dateTime
+		{
+			get
+			{
+				return this._wmembership_due_dateTime;
+			}
+			set
+			{
+				if ((this._wmembership_due_dateTime != value))
+				{
+					this._wmembership_due_dateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wmembership_level_dueDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wmembership_level_dueDateTime
+		{
+			get
+			{
+				return this._wmembership_level_dueDateTime;
+			}
+			set
+			{
+				if ((this._wmembership_level_dueDateTime != value))
+				{
+					this._wmembership_level_dueDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBigPlayer_1000", DbType="Char(1)")]
+		public System.Nullable<char> wBigPlayer_1000
+		{
+			get
+			{
+				return this._wBigPlayer_1000;
+			}
+			set
+			{
+				if ((this._wBigPlayer_1000 != value))
+				{
+					this._wBigPlayer_1000 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBigPlayer_3000", DbType="Char(1)")]
+		public System.Nullable<char> wBigPlayer_3000
+		{
+			get
+			{
+				return this._wBigPlayer_3000;
+			}
+			set
+			{
+				if ((this._wBigPlayer_3000 != value))
+				{
+					this._wBigPlayer_3000 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBigPlayer_5000", DbType="Char(1)")]
+		public System.Nullable<char> wBigPlayer_5000
+		{
+			get
+			{
+				return this._wBigPlayer_5000;
+			}
+			set
+			{
+				if ((this._wBigPlayer_5000 != value))
+				{
+					this._wBigPlayer_5000 = value;
 				}
 			}
 		}
