@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.RollingContext" ContextNamespace="RollsMary.Data.DataContext.RollingContext" Class="RollingDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetCounterBal" Method="GetCounterBal">
     <Parameter Name="pType" Type="System.String" DbType="NVarChar(3)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -2423,85 +2423,6 @@
       <Column Name="wAmount_Org" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRollTranDtlByTranNo" Method="GetRollTranDtlByTranNo">
-    <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetRollTranDtlByTranNoResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wShift" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wRollDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wCashType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wDailyBal" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wMthBal" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wSetType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wPrtPage" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPrtRow" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wIOURefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCardCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
-      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wCounter" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentStaffName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wRollTranRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wSort1" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSort2" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSort3" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCashAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCIOUAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMIOUAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wCashRatioAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCapitalRatioAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOURatioAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCIOURatioAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMIOURatioAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wCashRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCapitalRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOURatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCIOURatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMIOURatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsMthInterestRoll" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsLocalCapital" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wRefNoOperate" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wRefNoForeign" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wRefNoBPlay" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wSettleInstantTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCageDailyBal" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCustType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wTelbSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCageMthBal" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wAuthBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-      <Column Name="wGuid" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wPlaceUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetRollingCentreRtnCurr" Method="SetRollingCentreRtnCurr">
     <Parameter Name="pBatchGuid" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
@@ -3298,6 +3219,87 @@
       <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wGUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRollTranDtlByTranNo" Method="GetRollTranDtlByTranNo">
+    <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRollTranDtlByTranNoResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCashType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wDailyBal" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wMthBal" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wSetType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wPrtPage" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPrtRow" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wIOURefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCardCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wCounter" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentStaffName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRollTranRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wSort1" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSort2" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSort3" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCashAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCIOUAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMIOUAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCashRatioAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalRatioAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOURatioAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCIOURatioAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMIOURatioAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCashRatio" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCapitalRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOURatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCIOURatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMIOURatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wIsMthInterestRoll" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsLocalCapital" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNoOperate" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wRefNoForeign" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wRefNoBPlay" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wSettleInstantTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCageDailyBal" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCustType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTelbSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCageMthBal" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wAuthBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wPlaceUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wSection" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSectionStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -1,79 +1,77 @@
 ﻿using Newtonsoft.Json;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
-{
-    public class GetEAgentMDCompInfoRp
-    {
+namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
+    public class GetEAgentMDCompInfoRp {
         [JsonProperty("rowID")]
         public long RowID { get; set; }
         [JsonProperty("workInfo")]
-        public string wWorkInfo { get; set; }
+        public string WorkInfo { get; set; }
         [JsonProperty("position")]
-        public string wPosition { get; set; }
+        public string Position { get; set; }
         [JsonProperty("compName")]
-        public string wCompName { get; set; }
+        public string CompName { get; set; }
         [JsonProperty("isListed")]
-        public char wIsListed { get; set; }
+        public char IsListed { get; set; }
         [JsonProperty("listedNo")]
-        public string wListedNo { get; set; }
+        public string ListedNo { get; set; }
         [JsonProperty("compNationality")]
-        public string wCompNationality { get; set; }
+        public string CompNationality { get; set; }
         [JsonProperty("compScale")]
-        public string wCompScale { get; set; }
+        public string CompScale { get; set; }
         [JsonProperty("establishment")]
-        public string wEstablishment { get; set; }
+        public string Establishment { get; set; }
         [JsonProperty("compType")]
-        public string wCompType { get; set; }
+        public string CompType { get; set; }
         [JsonProperty("compAsset")]
-        public string wCompAsset { get; set; }
+        public string CompAsset { get; set; }
         [JsonProperty("hasAssetCert")]
-        public char wHasAssetCert { get; set; }
+        public char HasAssetCert { get; set; }
         [JsonProperty("nationality")]
-        public string wNationality { get; set; }
+        public string Nationality { get; set; }
         [JsonProperty("provinceCode")]
-        public string wProvinceCode { get; set; }
+        public string ProvinceCode { get; set; }
         [JsonProperty("cityCode")]
-        public string wCityCode { get; set; }
+        public string CityCode { get; set; }
         [JsonProperty("county")]
-        public string wCountyCode { get; set; }
+        public string CountyCode { get; set; }
         [JsonProperty("streetCode")]
-        public string wStreetCode { get; set; }
+        public string StreetAddre { get; set; }
         [JsonProperty("house")]
-        public string wHouse { get; set; }
+        public string HouseAddr { get; set; }
         [JsonProperty("building")]
-        public string wBuilding { get; set; }
+        public string BuildingAddr { get; set; }
         [JsonProperty("floor")]
-        public string wFloor { get; set; }
+        public string FloorAddr { get; set; }
         [JsonProperty("block")]
-        public string wBlock { get; set; }
+        public string BlockAddr { get; set; }
         [JsonProperty("postCode")]
-        public string wPostCode { get; set; }
+        public string PostCode { get; set; }
         [JsonProperty("nationalityName")]
-        public string wNationalityName { get; set; }
+        public string NationalityName { get; set; }
         [JsonProperty("provinceCName")]
-        public string wProvinceCName { get; set; }
+        public string ProvinceCName { get; set; }
         [JsonProperty("cityCName")]
-        public string wCityCName { get; set; }
+        public string CityCName { get; set; }
         [JsonProperty("countyCName")]
-        public string wCountyCName { get; set; }
+        public string CountyCName { get; set; }
         [JsonProperty("businessType")]
-        public string wBusinessType { get; set; }
+        public string BusinessType { get; set; }
         [JsonProperty("businessCategory")]
-        public string wBusinessCategory { get; set; }
+        public string BusinessCategory { get; set; }
         [JsonProperty("updBy")]
-        public System.Nullable<long> wUpdBy { get; set; }
+        public System.Nullable<long> UpdBy { get; set; }
         [JsonProperty("updDt")]
-        public System.Nullable<System.DateTime> wUpdDt { get; set; }
+        public System.Nullable<System.DateTime> UpdDt { get; set; }
         [JsonProperty("countryDialCode")]
         public string CountryDialCode { get; set; }
         [JsonProperty("tel")]
-        public string wTel { get; set; }
+        public string Tel { get; set; }
         [JsonProperty("status")]
-        public System.Nullable<char> wStatus { get; set; }
+        public System.Nullable<char> RecStatus { get; set; }
         [JsonProperty("remark")]
-        public string wRemark { get; set; }
+        public string Remark { get; set; }
         [JsonProperty("registeredFund")]
-        public decimal wRegisteredFund { get; set; }
+        public decimal RegisteredFund { get; set; }
         [JsonProperty("updByCName")]
         public string UpdCName { get; set; }
         [JsonProperty("updByNickName")]

@@ -448,6 +448,7 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCreditViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentExpensesViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentFollowViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentBenefitToListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentInfoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentLastActivityViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentLastCheckInViewModel.cs" />
@@ -786,6 +787,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentFollowView.xaml.cs">
       <DependentUpon>UcCRMBarAgentFollowView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentBenefitToListView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentBenefitToListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentInfoView.xaml.cs">
       <DependentUpon>UcCRMBarAgentInfoView.xaml</DependentUpon>
@@ -1360,6 +1364,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentBenefitToListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\CRMBar\UcCRMBarAgentScheduleV2View.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1917,12 +1925,6 @@
     <None Include="Service References\BaseService\BaseService23.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService231.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService232.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BaseService\BaseService233.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1946,6 +1948,9 @@
     </None>
     <None Include="Service References\BaseService\BaseService9.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.BenefitToListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GenBaseAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -2212,6 +2217,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentLstByRefRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetEditableLookUpItemTypesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetExpTranCard_ByRowIDRp.datasource">
@@ -2527,6 +2535,9 @@
     <None Include="Service References\BaseService\BaseService.disco" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Resources\group-10.png" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="Service References\BaseService\configuration91.svcinfo" />
   </ItemGroup>
   <ItemGroup>
@@ -2537,10 +2548,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup />
-  <ItemGroup>
-    <Resource Include="Resources\group-10.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

@@ -3021,38 +3021,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
         #endregion
-        #region 1.29 GetAgentMDInfo
-        [HttpGet]
-        public List<GetEAgentMDLstResult> GetEAgentMDLst(string pAgentCodeIn)
-        {
-            List<GetEAgentMDLstResult> result = null;
-            using (SUNCRMDataContext dc = new SUNCRMDataContext(__cs_api))
-            {
-                result = dc.GetEAgentMDLst(string.Empty, pAgentCodeIn, null, 0, 0, null, string.Empty).ToList();
-            }
-            return result;
-        }
-        [HttpGet]
-        public List<GetEAgentMDCompInfoResult> GetEAgentMDCompInfo(long pRefRID)
-        {
-            List<GetEAgentMDCompInfoResult> result = null;
-            using (SUNCRMDataContext dc = new SUNCRMDataContext(__cs_api))
-            {
-                result = dc.GetEAgentMDCompInfo(pRefRID).ToList();
-            }
-            return result;
-        }
-        [HttpGet]
-        public List<GetEAgentMDOtherInfoResult> GetEAgentMDOtherInfo(long pRefRID)
-        {
-            List<GetEAgentMDOtherInfoResult> result = null;
-            using (SUNCRMDataContext dc = new SUNCRMDataContext(__cs_api))
-            {
-                result = dc.GetEAgentMDOtherInfo(pRefRID).ToList();
-            }
-            return result;
-        }
-        #endregion
         #region 資金流匯總數據
         [HttpPost]
         public AgentFundFlowSummaryModel GetAgentFundFlowSummary(string token, string user_id, string agent_codein, string month) {

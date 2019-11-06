@@ -1811,6 +1811,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<BenefitToListRp> GetAgentBenefitToListAsync(GetAgentCRMBarByKeyRt pRt) {
+            BenefitToListRp _rtn = new BenefitToListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentBenefitToListAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentPreferenceAndInterestV2_MasterRp> GetAgentPreferenceAndInterestV2_MasterAsync() {
             GetAgentPreferenceAndInterestV2_MasterRp _rtn = new GetAgentPreferenceAndInterestV2_MasterRp();
             using (var _client = CreateClient()) {

@@ -38,5 +38,9 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
         public SetCreditApplicationRp CancelCreditApplication(long? rowID, long executedBy) {
             return _creditApplicationRepository.SetCreditApplication(rowID, executedBy, null, null, null, null, null, null, null, null, null, 'C', false, ConstantString.MOBILE_MAIN_COMPNO);
         }
+
+        public SetCreditApplicationRp ResubmitCreditApplication(long? rowID, long executedBy, decimal? pAppliedAmt, string pAppliedReason) {
+            return _creditApplicationRepository.SetCreditApplication(rowID, executedBy, null, 'P', null, null, null, pAppliedAmt, null, pAppliedReason, null, 'U', false, ConstantString.MOBILE_MAIN_COMPNO);
+        }
     }
 }

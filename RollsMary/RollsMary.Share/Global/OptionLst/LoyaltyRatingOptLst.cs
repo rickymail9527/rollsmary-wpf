@@ -14,6 +14,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _listShare.Add(new Option() { Key = "SHARE_A", Title = Lang.txtLoyaltyRating_SHARE_A, wDescr = "A" });
             _listShare.Add(new Option() { Key = "SHARE_B", Title = Lang.txtLoyaltyRating_SHARE_B, wDescr = "B" });
             _listShare.Add(new Option() { Key = "SHARE_C", Title = Lang.txtLoyaltyRating_SHARE_C, wDescr = "C" });
+
             _listAgent.Add(new Option() { Key = "AGENT_A", Title = Lang.txtLoyaltyRating_AGENT_A, wDescr = "A" });
             _listAgent.Add(new Option() { Key = "AGENT_B", Title = Lang.txtLoyaltyRating_AGENT_B, wDescr = "B" });
             _listAgent.Add(new Option() { Key = "AGENT_C", Title = Lang.txtLoyaltyRating_AGENT_C, wDescr = "C" });

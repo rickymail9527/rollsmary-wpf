@@ -264,7 +264,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
         }
 
 
-        //1.7 SetAuthAccess
+        //1.7 SetAuthAccess(應該已經沒用了,可能搬到了SC,看OP#24119)
         [HttpPost]
         public JsonResult<SetAuthAccessRp> SetAuthAccess([FromBody] SetAuthAccessRt pRt) {
 
@@ -384,7 +384,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
         }
 
 
-        //1.8 SetAgentAuth
+        //1.8 SetAgentAuth(應該已經沒用了,可能搬到了SC,看OP#24119)
         [HttpPost]
         public JsonResult<SetAgentAuthRp> SetAgentAuth([FromBody] SetAgentAuthRt pRt) {
 
@@ -633,6 +633,40 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             }
             return Json(_rtn);
 
+        }
+
+        //1.7 GetAgentCardCreditAmt 
+        [HttpPost]
+        public JsonResult<GetAgentCardCreditAmtRp> GetAgentCardCreditAmt([FromBody] GetAgentCardCreditAmtRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            GetAgentCardCreditAmtRp _rtn = new GetAgentCardCreditAmtRp();
+
+            if (string.IsNullOrEmpty(pRt.pCardCodeIn)) {
+                _rtn.wCode = 1000;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (TGDataContext _dc = new TGDataContext(__cs_API)) {
+                        _rtn.wCreditAmt = _dc.SUNTrip_GetAgentCardCreditAmt(pRt.pCardCodeIn).Select(s => s.wCreditAmt).FirstOrDefault() ?? 0;
+                    }
+
+                    _rtn.wCode = _errCode ?? 0;
+                    _rtn.wSuccess = _errCode == 0 ? true : false;
+                    _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                    _rtn.wDatetime = DateTime.UtcNow;
+
+                } catch (Exception _ex) {
+                    _rtn.wCode = 999;
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = _ex.Message;
+                    _rtn.wDatetime = DateTime.UtcNow;
+                }
+            }
+
+            return Json(_rtn);
         }
 
     }

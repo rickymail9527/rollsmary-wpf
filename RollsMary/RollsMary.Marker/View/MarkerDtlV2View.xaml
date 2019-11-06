@@ -142,6 +142,22 @@
                                     SelectedValuePath="Key" />
                             </Border>
                         </Border>
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Grid.ColumnSpan="3"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_PokerProsActionTypeLst, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                <sc:ListBoxEx
+                                    HorizontalAlignment="Left"
+                                    DisplayMemberPath="Title"
+                                    IsEnabled="{Binding IsPageActionNew}"
+                                    ItemsSource="{x:Static optMarker:MarkerActionTypeLst.PokerProsOptions}"
+                                    SelectedValue="POKERPROS"
+                                    SelectedValuePath="Key" />
+                            </Border>
+                        </Border>
 
                         <!--  Row 1 營運/海外/B數  -->
                         <Border

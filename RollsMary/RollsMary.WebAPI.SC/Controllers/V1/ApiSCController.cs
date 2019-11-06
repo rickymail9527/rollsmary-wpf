@@ -372,6 +372,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             _rtn.wMsg += "Sex cannot be null.";
                             _isValid = false;
                         }
+                    } else if (_rp.sys_function == "SYNC_EXPENSE_V2") {
+                        if (_rp.SunTrip_SyncExpense_Data.Any(d => !string.IsNullOrEmpty(d.currCode) && !Enum.GetNames(typeof(EXP_CURRCODE)).Contains(d.currCode))) {
+                            _rtn.wMsgNo = 20000021;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += string.Format("Invalid currCode. The supported currCode(s): {0}.", string.Join(", ", Enum.GetNames(typeof(EXP_CURRCODE))));
+                            _isValid = false;
+                        }
                     }
                 }
 
@@ -521,9 +528,23 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                             Dictionary<string, string> _dict = new Dictionary<string, string>();
 
-                            _dict.Add("requestID", _rec.wRequestID.ToString());
+                            string sctokenstr = "{\"requestId\":\"" + _rtn.RequestID + "\" , "
+                                + "\"ss\":\"" + _rtn.sys_source + "\" , "
+                                + "\"sst\":\"" + _rtn.sys_source_theme + "\" , "
+                                + "\"sf\":\"" + _rtn.sys_function + "\" , "
+                                + "\"agent\":\"" + _rtn.agentcodein + "\" , "
+                                + "\"vd\":\"" + _rtn.verify_digits + "\" , "
+                                + "\"dc\":\"" + _rtn.dial_code + "\" , "
+                                + "\"phn\":\"" + _rtn.phone_no + "\" , "
+                                + "\"curr\":\"" + _rtn.curr_code + "\" , "
+                                + "\"amt\":\"" + _rtn.amount + "\""
+                                + "}";
+                            string sctoken = _rtn.wSuccess ? Share.Helper.API_Cryptography.Encrypt(__publickey_SCService, sctokenstr) : "";
+
+                            _dict.Add("agent_codein", _rtn.agentcodein);
+                            _dict.Add("request_id", _rec.wRequestID.ToString());
                             _dict.Add("device_id", pDeviceId);
-                            _dict.Add("token", pToken);
+                            _dict.Add("token", sctoken);
 
                             string _res = Utils.PostDataToRESTSimple(_RequestAppsExpense_url, Utils.CreateFormattedPostRequest2(_dict), "JSON2");
                             string _postData = Utils.CreateFormattedPostRequest(_dict);
@@ -711,6 +732,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Missing parameter: wIVRPassword ";
                             _isValid = false;
+                        } else if (_rp.sys_function == "SYNC_EXPENSE_V2") {
+                            if (_requestQueryData.SunTrip_SyncExpense_Data.Any(d => !string.IsNullOrEmpty(d.currCode) && !Enum.GetNames(typeof(EXP_CURRCODE)).Contains(d.currCode))) {
+                                _rtn.wMsgNo = 20000021;
+                                _rtn.wSuccess = false;
+                                _rtn.wMsg += string.Format("Invalid currCode. The supported currCode(s): {0}.", string.Join(", ", Enum.GetNames(typeof(EXP_CURRCODE))));
+                                _isValid = false;
+                            }
                         }
 
 
@@ -2146,6 +2174,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         List<string> _rtnExpenseRid = new List<string>();
                                         SyncExpenseRtn _syncExpRtn = new SyncExpenseRtn();
                                         _rtn.wSuccess = false;
+                                        var sShoppingStr = EXP_CATEGORY.SHOPPING.ToString();
                                         _rtLst = (from q in _requestData.SunTrip_SyncExpense_Data
                                                   select new SyncExpenseRt() {
                                                       acsRowId = q.acsRowId,
@@ -2155,7 +2184,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                       customerName = q.customerName,
                                                       debitDate = q.debitDate,
                                                       expenseDatetime = q.expenseDatetime,
-                                                      type = (EXP_TYPE)Enum.Parse(typeof(EXP_TYPE), q.type, true),
+                                                      type = (EXP_TYPE_CODE)Enum.Parse(typeof(EXP_TYPE_CODE), q.type, true),
                                                       unit = q.unit,
                                                       unitPrice = q.unitPrice,
                                                       voucherNo = q.voucherNo,
@@ -2165,7 +2194,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                       remark = q.remark,
                                                       expCategory = (EXP_CATEGORY)Enum.Parse(typeof(EXP_CATEGORY), q.expCategory, true),
                                                       operation = OPERATION.INSERT,
-                                                      acsRefundRid = 0
+                                                      acsRefundRid = 0,
+                                                      shopName = q.shopName,
+                                                      productDetail = q.productDetail,
+                                                      currCode = string.IsNullOrEmpty(q.currCode) ? (EXP_CURRCODE?)null : (EXP_CURRCODE)Enum.Parse(typeof(EXP_CURRCODE), q.currCode, true),
+                                                      expType = q.expCategory.Equals(sShoppingStr) ? EXP_TYPE.E : EXP_TYPE.I,
                                                   }).ToList();
 
                                         foreach (SyncExpenseRt _rt in _rtLst) {
@@ -2212,7 +2245,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 BTMSubmitExpenseRt _rt = new BTMSubmitExpenseRt() {
                                                     wAgentCodeIn = _requestData.agentcodein,
                                                     wRequestAgentCodeIn = requestSubData.agent_codein,
-                                                    wType = (EXP_TYPE)Enum.Parse(typeof(EXP_TYPE), requestSubData.tx_type, true),
+                                                    wType = (EXP_TYPE_CODE)Enum.Parse(typeof(EXP_TYPE_CODE), requestSubData.tx_type, true),
                                                     wCurrCode = requestSubData.currency,
                                                     wExpenseAmount = requestSubData.amount,
                                                     wRemark = requestSubData.exp_remarks,
@@ -3507,7 +3540,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             } else {
                 try {
                     using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
-                        _dc.SC_SetExpTran(pRt.acsRowId, pRt.referenceNo, pRt.voucherNo, pRt.compNo, pRt.agentCodeIn, pRt.customerName, pRt.debitDate, pRt.expenseDatetime, pRt.type.ToString(), pRt.unit, pRt.unitPrice, pRt.debitAmount, pRt.expenseAmount, pRt.remark, pRt.expCategory.ToString(), pRt.dataSource, pRt.operation.ToString(), pRt.acsRefundRid, ref _rtnRowId, ref _rtnErrCd, ref _rtnMsg);
+                        _dc.SC_SetExpTran(pRt.acsRowId, pRt.referenceNo, pRt.voucherNo, pRt.compNo, pRt.agentCodeIn, pRt.customerName, pRt.debitDate, pRt.expenseDatetime, pRt.type.ToString(), pRt.unit, pRt.unitPrice, pRt.debitAmount, pRt.expenseAmount, pRt.remark, pRt.expCategory.ToString(), pRt.dataSource, pRt.operation.ToString(), pRt.acsRefundRid, pRt.shopName, pRt.productDetail, pRt.currCode?.ToString(), (char)pRt.expType, ref _rtnRowId, ref _rtnErrCd, ref _rtnMsg);
                     }
 
                     if (_rtnErrCd == 0) {

@@ -72,6 +72,17 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string HiddenBossName { get; set; }
             public string wAuthIdentity { get; set; }
             public string AgentType { get; set; }
+            public string MthendName { get; set; }
+            public string MthendSubname { get; set; }
+            public string MthendCode { get; set; }
+            public char? Arrears100Days { get; set; }
+            public string MembershipDueDateTime { get; set; }
+            public string MembershipLevelDueDateTime { get; set; }
+            public char? BigPlayer1000 { get; set; }
+            public char? BigPlayer3000 { get; set; }
+            public char? BigPlayer5000 { get; set; }
+            public string AccountTypeName { get; set; }
+            public string AccountTypeSubName { get; set; }
 
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
@@ -138,6 +149,18 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string HiddenBossName { get; set; }
             public string wAuthIdentity { get; set; }
             public string AgentType { get; set; }
+            public string MthendName { get; set; }
+            public string MthendSubname { get; set; }
+            public string MthendCode { get; set; }
+            public string Arrears100Days { get; set; }
+            public string MembershipDueDateTime { get; set; }
+            public string MembershipLevelDueDateTime { get; set; }
+            public char? BigPlayer1000 { get; set; }
+            public char? BigPlayer3000 { get; set; }
+            public char? BigPlayer5000 { get; set; }
+            public string AccountTypeName { get; set; }
+            public string AccountTypeSubName { get; set; }
+
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {

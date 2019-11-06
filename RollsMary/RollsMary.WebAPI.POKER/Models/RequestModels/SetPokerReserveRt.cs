@@ -53,6 +53,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "created_at")]
         public DateTime? CrtTimestamp { get; set; }
 
+        [JsonProperty(PropertyName = "is_insert_invite")]
+        public string IsInsertInvite { get; set; }
+
         [JsonProperty(PropertyName = "created_by")]
         public long? CrtBy { get; set; }
 

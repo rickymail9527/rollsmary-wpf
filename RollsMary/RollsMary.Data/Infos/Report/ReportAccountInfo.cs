@@ -173,6 +173,7 @@ namespace RollsMary.Data.Infos.Report {
             try {
                 List<GetRptAccountRateDiffResult> _return = null;
                 using (ReportAccountDataContext _dc = new ReportAccountDataContext(connectionString)) {
+                    _dc.CommandTimeout = 20 * 60;
                     _return = _dc.GetRptAccountRateDiff(pLocationGrp, pCompNo, pAgentCodeIn, pFDate, pTDate, pLineGrp, pChipType).ToList();
                     //_return = _dc.GetRptAccountRateDiff("philip02", 0, "", pFDate, pTDate, "").ToList();
                 }

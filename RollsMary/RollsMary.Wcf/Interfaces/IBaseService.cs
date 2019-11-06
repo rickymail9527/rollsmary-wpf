@@ -1,4 +1,5 @@
-﻿using RollsMary.Data.DataContext.BaseContext;
+﻿
+using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.RequestModels.Base;
 using RollsMary.Data.RequestModels.CRMBar;
 using RollsMary.Wcf.Behaviors;
@@ -609,6 +610,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentShoppingRecord")]
         GetAgentShoppingRecordRp GetAgentShoppingRecord(GetAgentCRMBarByKeyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentBenefitToList")]
+        BenefitToListRp GetAgentBenefitToList(GetAgentCRMBarByKeyRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

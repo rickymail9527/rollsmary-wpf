@@ -75,8 +75,12 @@
                 <!--意見/需求 CRMBarAgentComment-->
                 <uc:UcCRMBarAgentCommentView DataContext="{Binding UcCRMBarAgentCommentRequestViewModel}"  />
             </StackPanel>
-
-
+            <!--2019-10-23 OP#34366 查數易介面新增禮遇清單-->
+            <StackPanel Margin="0,0,0,2">
+                <!--禮遇清單 CRMBarAgentBenefitToList-->
+                <uc:UcCRMBarAgentBenefitToListView DataContext="{Binding UcCRMBarAgentBenefitToListViewModel}"  />
+            </StackPanel>
+            <!--2019-10-23 OP#34366 查數易介面新增禮遇清單 END-->
 
 
 

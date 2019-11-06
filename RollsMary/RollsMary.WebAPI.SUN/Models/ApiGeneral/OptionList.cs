@@ -1,13 +1,8 @@
 ﻿using RollsMary.Share.Models;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiGeneral
-{
-    public enum OptionListKey
-    {
+namespace RollsMary.WebAPI.SUN.Models.ApiGeneral {
+    public enum OptionListKey {
         UNKNOWN,
         EMPLOYSTATUS,
         ISLISTED,
@@ -29,10 +24,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiGeneral
         COUNTRYDIALCODE,
         MDCOMP,
         LOYALITYRATING,
-        DOC_TYPE_AGENTMD
+        DOC_TYPE_AGENTMD,
+        MD_GAMBLING_TYPE
     }
-    public static class StaticOptions
-    {
+    public static class StaticOptions {
         public static readonly Dictionary<OptionListKey, List<Option>> OptionListDict = new Dictionary<OptionListKey, List<Option>>()
         {
             {OptionListKey.EMPLOYSTATUS, Share.Global.OptionLst.EmployStatusOptLst.Options },

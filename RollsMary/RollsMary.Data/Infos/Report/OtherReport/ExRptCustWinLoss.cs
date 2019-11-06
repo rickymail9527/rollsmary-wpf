@@ -145,36 +145,38 @@ namespace RollsMary.Data.Infos.Report {
                     AddLangDict("txtAgentCode", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAgentCode", _ws.Cells["B" + _headerRowStr].Value.ToString(), _langType));                        // 戶口號碼
                     AddLangDict("txtOwnerName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtOwnerName", _ws.Cells["C" + _headerRowStr].Value.ToString(), _langType));                        // 戶主姓名
                     AddLangDict("txtName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtName", _ws.Cells["D" + _headerRowStr].Value.ToString(), _langType));                                  // 名稱
-                    AddLangDict("txtCapitalRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCapitalRemark", _ws.Cells["E" + _headerRowStr].Value.ToString(), _langType));                // 本金備註
-                    AddLangDict("txtLeaveRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLeaveRemark", _ws.Cells["F" + _headerRowStr].Value.ToString(), _langType));                    // 離開備註
-                    AddLangDict("txtSysRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSysRemark", _ws.Cells["G" + _headerRowStr].Value.ToString(), _langType));                        // 內部備註
-                    AddLangDict("txtStart", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStart", _ws.Cells["H" + _headerRowStr].Value.ToString(), _langType));                                // 開始
-                    AddLangDict("txtLeave", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLeave", _ws.Cells["I" + _headerRowStr].Value.ToString(), _langType));                                // 離枱
-                    AddLangDict("txtWin", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWin", _ws.Cells["J" + _headerRowStr].Value.ToString(), _langType));                                    // 上數(萬)
-                    AddLangDict("txtLoss", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLoss", _ws.Cells["K" + _headerRowStr].Value.ToString(), _langType));                                  // 下數(萬)
-                    AddLangDict("txtWinLoss", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinLoss", _ws.Cells["L" + _headerRowStr].Value.ToString(), _langType));                            // 輸羸數(萬)
-                    AddLangDict("txtWinlossMultiple", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinlossMultiple", _ws.Cells["M" + _headerRowStr].Value.ToString(), _langType));            // 羸錢倍數                
-                    AddLangDict("txtStatus", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStatus", _ws.Cells["N" + _headerRowStr].Value.ToString(), _langType));                              // 狀態
-                    AddLangDict("txtType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtType", _ws.Cells["O" + _headerRowStr].Value.ToString(), _langType));                                  // 類型
-                    AddLangDict("txtPlayType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPlayType", _ws.Cells["P" + _headerRowStr].Value.ToString(), _langType));
+                    AddLangDict("txtOperateType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtOperateType", _ws.Cells["E" + _headerRowStr].Value.ToString(), _langType));                    //營運類型
+                    AddLangDict("txtCapitalRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCapitalRemark", _ws.Cells["F" + _headerRowStr].Value.ToString(), _langType));                // 本金備註
+                    AddLangDict("txtLeaveRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLeaveRemark", _ws.Cells["G" + _headerRowStr].Value.ToString(), _langType));                    // 離開備註
+                    AddLangDict("txtSysRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSysRemark", _ws.Cells["H" + _headerRowStr].Value.ToString(), _langType));                        // 內部備註
+                    AddLangDict("txtStart", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStart", _ws.Cells["I" + _headerRowStr].Value.ToString(), _langType));                                // 開始
+                    AddLangDict("txtLeave", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLeave", _ws.Cells["J" + _headerRowStr].Value.ToString(), _langType));                                // 離枱
+                    AddLangDict("txtWin", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWin", _ws.Cells["K" + _headerRowStr].Value.ToString(), _langType));                                    // 上數(萬)
+                    AddLangDict("txtLoss", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLoss", _ws.Cells["L" + _headerRowStr].Value.ToString(), _langType));                                  // 下數(萬)
+                    AddLangDict("txtWinLoss", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinLoss", _ws.Cells["M" + _headerRowStr].Value.ToString(), _langType));                            // 輸羸數(萬)
+                    AddLangDict("txtWinlossMultiple", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinlossMultiple", _ws.Cells["N" + _headerRowStr].Value.ToString(), _langType));            // 羸錢倍數                
+                    AddLangDict("txtStatus", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStatus", _ws.Cells["O" + _headerRowStr].Value.ToString(), _langType));                              // 狀態
+                    AddLangDict("txtType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtType", _ws.Cells["P" + _headerRowStr].Value.ToString(), _langType));                                  // 類型
+                    AddLangDict("txtPlayType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPlayType", _ws.Cells["Q" + _headerRowStr].Value.ToString(), _langType));
 
                     _ws.Cells["A" + _headerRowStr].Value = langDict["txtCompName"];
                     _ws.Cells["B" + _headerRowStr].Value = langDict["txtAgentCode"];
                     _ws.Cells["C" + _headerRowStr].Value = langDict["txtOwnerName"];
                     _ws.Cells["D" + _headerRowStr].Value = langDict["txtName"];
-                    _ws.Cells["E" + _headerRowStr].Value = langDict["txtCapitalRemark"];
-                    _ws.Cells["F" + _headerRowStr].Value = langDict["txtLeaveRemark"];
-                    _ws.Cells["G" + _headerRowStr].Value = langDict["txtSysRemark"];
-                    _ws.Cells["H" + _headerRowStr].Value = langDict["txtStart"];
-                    _ws.Cells["I" + _headerRowStr].Value = langDict["txtLeave"];
-                    _ws.Cells["J" + _headerRowStr].Value = langDict["txtWin"];
-                    _ws.Cells["K" + _headerRowStr].Value = langDict["txtLoss"];
-                    _ws.Cells["L" + _headerRowStr].Value = langDict["txtWinLoss"];
-                    _ws.Cells["M" + _headerRowStr].Value = langDict["txtWinlossMultiple"];
-                    _ws.Cells["N" + _headerRowStr].Value = langDict["txtStatus"];
-                    _ws.Cells["O" + _headerRowStr].Value = langDict["txtType"];
-                    _ws.Cells["P" + _headerRowStr].Value = langDict["txtPlayType"];
-                    _ws.Cells["Q" + _headerRowStr].Value = langDict["txtChipType"];
+                    _ws.Cells["E" + _headerRowStr].Value = langDict["txtOperateType"];
+                    _ws.Cells["F" + _headerRowStr].Value = langDict["txtCapitalRemark"];
+                    _ws.Cells["G" + _headerRowStr].Value = langDict["txtLeaveRemark"];
+                    _ws.Cells["H" + _headerRowStr].Value = langDict["txtSysRemark"];
+                    _ws.Cells["I" + _headerRowStr].Value = langDict["txtStart"];
+                    _ws.Cells["J" + _headerRowStr].Value = langDict["txtLeave"];
+                    _ws.Cells["K" + _headerRowStr].Value = langDict["txtWin"];
+                    _ws.Cells["L" + _headerRowStr].Value = langDict["txtLoss"];
+                    _ws.Cells["M" + _headerRowStr].Value = langDict["txtWinLoss"];
+                    _ws.Cells["N" + _headerRowStr].Value = langDict["txtWinlossMultiple"];
+                    _ws.Cells["O" + _headerRowStr].Value = langDict["txtStatus"];
+                    _ws.Cells["P" + _headerRowStr].Value = langDict["txtType"];
+                    _ws.Cells["Q" + _headerRowStr].Value = langDict["txtPlayType"];
+                    _ws.Cells["R" + _headerRowStr].Value = langDict["txtChipType"];
 
                     //上下數報表
                     _ws.Cells["A1"].Value = lookUplangDict["COMPANY_GRPNAME"] + langDict["txtTitle"];
@@ -211,22 +213,24 @@ namespace RollsMary.Data.Infos.Report {
                     langDict.Add("txtAgentCode", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAgentCode", _ws.Cells["C" + _headerRowStr].Value.ToString(), _langType));                        // 戶口號碼
                     AddLangDict("txtOwnerName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtOwnerName", _ws.Cells["D" + _headerRowStr].Value.ToString(), _langType));                        // 戶主姓名
                     langDict.Add("txtName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtName", _ws.Cells["E" + _headerRowStr].Value.ToString(), _langType));                                  // 名稱
-                    langDict.Add("txtCapitalRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCapitalRemark", _ws.Cells["F" + _headerRowStr].Value.ToString(), _langType));                // 本金備註
-                    langDict.Add("txtLeaveRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLeaveRemark", _ws.Cells["G" + _headerRowStr].Value.ToString(), _langType));                    // 離開備註
-                    langDict.Add("txtSysRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSysRemark", _ws.Cells["H" + _headerRowStr].Value.ToString(), _langType));                        // 內部備註
-                    langDict.Add("txtStart", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStart", _ws.Cells["I" + _headerRowStr].Value.ToString(), _langType));                                // 開始
-                    langDict.Add("txtLeave", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLeave", _ws.Cells["J" + _headerRowStr].Value.ToString(), _langType));                                // 離枱
-                    langDict.Add("txtBetCurr", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBetCurr", _ws.Cells["K" + _headerRowStr].Value.ToString(), _langType));                            // 投注貨幣
-                    langDict.Add("txtWin", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWin", _ws.Cells["L" + _headerRowStr].Value.ToString(), _langType));                                    // 上數(萬)
-                    langDict.Add("txtLoss", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLoss", _ws.Cells["M" + _headerRowStr].Value.ToString(), _langType));                                  // 下數(萬)
-                    langDict.Add("txtWinLoss", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinLoss", _ws.Cells["N" + _headerRowStr].Value.ToString(), _langType));                            // 輸羸數(萬)
-                    langDict.Add("txtWinHKD", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinHKD", _ws.Cells["O" + _headerRowStr].Value.ToString(), _langType));                              // 上數(萬)[港幣結算]
-                    langDict.Add("txtLossHKD", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLossHKD", _ws.Cells["P" + _headerRowStr].Value.ToString(), _langType));                            // 下數(萬)[港幣結算]
-                    langDict.Add("txtWinLossHKD", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinLossHKD", _ws.Cells["Q" + _headerRowStr].Value.ToString(), _langType));                      // 輸羸數(萬)[港幣結算]
-                    AddLangDict("txtWinlossMultiple", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinlossMultiple", _ws.Cells["R" + _headerRowStr].Value.ToString(), _langType));            // 羸錢倍數  
-                    langDict.Add("txtStatus", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStatus", _ws.Cells["S" + _headerRowStr].Value.ToString(), _langType));
-                    langDict.Add("txtType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtType", _ws.Cells["T" + _headerRowStr].Value.ToString(), _langType));                                  // 類型
-                    langDict.Add("txtPlayType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPlayType", _ws.Cells["U" + _headerRowStr].Value.ToString(), _langType));
+                    AddLangDict("txtOperateType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtOperateType", _ws.Cells["F" + _headerRowStr].Value.ToString(), _langType));                    //營運類型
+
+                    langDict.Add("txtCapitalRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCapitalRemark", _ws.Cells["G" + _headerRowStr].Value.ToString(), _langType));                // 本金備註
+                    langDict.Add("txtLeaveRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLeaveRemark", _ws.Cells["H" + _headerRowStr].Value.ToString(), _langType));                    // 離開備註
+                    langDict.Add("txtSysRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSysRemark", _ws.Cells["I" + _headerRowStr].Value.ToString(), _langType));                        // 內部備註
+                    langDict.Add("txtStart", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStart", _ws.Cells["J" + _headerRowStr].Value.ToString(), _langType));                                // 開始
+                    langDict.Add("txtLeave", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLeave", _ws.Cells["K" + _headerRowStr].Value.ToString(), _langType));                                // 離枱
+                    langDict.Add("txtBetCurr", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBetCurr", _ws.Cells["L" + _headerRowStr].Value.ToString(), _langType));                            // 投注貨幣
+                    langDict.Add("txtWin", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWin", _ws.Cells["M" + _headerRowStr].Value.ToString(), _langType));                                    // 上數(萬)
+                    langDict.Add("txtLoss", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLoss", _ws.Cells["N" + _headerRowStr].Value.ToString(), _langType));                                  // 下數(萬)
+                    langDict.Add("txtWinLoss", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinLoss", _ws.Cells["O" + _headerRowStr].Value.ToString(), _langType));                            // 輸羸數(萬)
+                    langDict.Add("txtWinHKD", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinHKD", _ws.Cells["P" + _headerRowStr].Value.ToString(), _langType));                              // 上數(萬)[港幣結算]
+                    langDict.Add("txtLossHKD", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLossHKD", _ws.Cells["Q" + _headerRowStr].Value.ToString(), _langType));                            // 下數(萬)[港幣結算]
+                    langDict.Add("txtWinLossHKD", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinLossHKD", _ws.Cells["R" + _headerRowStr].Value.ToString(), _langType));                      // 輸羸數(萬)[港幣結算]
+                    AddLangDict("txtWinlossMultiple", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtWinlossMultiple", _ws.Cells["S" + _headerRowStr].Value.ToString(), _langType));            // 羸錢倍數  
+                    langDict.Add("txtStatus", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStatus", _ws.Cells["T" + _headerRowStr].Value.ToString(), _langType));
+                    langDict.Add("txtType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtType", _ws.Cells["U" + _headerRowStr].Value.ToString(), _langType));                                  // 類型
+                    langDict.Add("txtPlayType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPlayType", _ws.Cells["V" + _headerRowStr].Value.ToString(), _langType));
 
                     // 狀態
                     _ws.Cells["A" + _headerRowStr].Value = langDict["txtCompName"];
@@ -234,23 +238,24 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["C" + _headerRowStr].Value = langDict["txtAgentCode"];
                     _ws.Cells["D" + _headerRowStr].Value = langDict["txtOwnerName"];
                     _ws.Cells["E" + _headerRowStr].Value = langDict["txtName"];
-                    _ws.Cells["F" + _headerRowStr].Value = langDict["txtCapitalRemark"];
-                    _ws.Cells["G" + _headerRowStr].Value = langDict["txtLeaveRemark"];
-                    _ws.Cells["H" + _headerRowStr].Value = langDict["txtSysRemark"];
-                    _ws.Cells["I" + _headerRowStr].Value = langDict["txtStart"];
-                    _ws.Cells["J" + _headerRowStr].Value = langDict["txtLeave"];
-                    _ws.Cells["K" + _headerRowStr].Value = langDict["txtBetCurr"];
-                    _ws.Cells["L" + _headerRowStr].Value = langDict["txtWin"];
-                    _ws.Cells["M" + _headerRowStr].Value = langDict["txtLoss"];
-                    _ws.Cells["N" + _headerRowStr].Value = langDict["txtWinLoss"];
-                    _ws.Cells["O" + _headerRowStr].Value = langDict["txtWinHKD"];
-                    _ws.Cells["P" + _headerRowStr].Value = langDict["txtLossHKD"];
-                    _ws.Cells["Q" + _headerRowStr].Value = langDict["txtWinLossHKD"];
-                    _ws.Cells["R" + _headerRowStr].Value = langDict["txtWinlossMultiple"];
-                    _ws.Cells["S" + _headerRowStr].Value = langDict["txtStatus"];
-                    _ws.Cells["T" + _headerRowStr].Value = langDict["txtType"];
-                    _ws.Cells["U" + _headerRowStr].Value = langDict["txtPlayType"];
-                    _ws.Cells["V" + _headerRowStr].Value = langDict["txtChipType"];
+                    _ws.Cells["F" + _headerRowStr].Value = langDict["txtOperateType"];
+                    _ws.Cells["G" + _headerRowStr].Value = langDict["txtCapitalRemark"];
+                    _ws.Cells["H" + _headerRowStr].Value = langDict["txtLeaveRemark"];
+                    _ws.Cells["I" + _headerRowStr].Value = langDict["txtSysRemark"];
+                    _ws.Cells["J" + _headerRowStr].Value = langDict["txtStart"];
+                    _ws.Cells["K" + _headerRowStr].Value = langDict["txtLeave"];
+                    _ws.Cells["L" + _headerRowStr].Value = langDict["txtBetCurr"];
+                    _ws.Cells["M" + _headerRowStr].Value = langDict["txtWin"];
+                    _ws.Cells["N" + _headerRowStr].Value = langDict["txtLoss"];
+                    _ws.Cells["O" + _headerRowStr].Value = langDict["txtWinLoss"];
+                    _ws.Cells["P" + _headerRowStr].Value = langDict["txtWinHKD"];
+                    _ws.Cells["Q" + _headerRowStr].Value = langDict["txtLossHKD"];
+                    _ws.Cells["R" + _headerRowStr].Value = langDict["txtWinLossHKD"];
+                    _ws.Cells["S" + _headerRowStr].Value = langDict["txtWinlossMultiple"];
+                    _ws.Cells["T" + _headerRowStr].Value = langDict["txtStatus"];
+                    _ws.Cells["U" + _headerRowStr].Value = langDict["txtType"];
+                    _ws.Cells["V" + _headerRowStr].Value = langDict["txtPlayType"];
+                    _ws.Cells["W" + _headerRowStr].Value = langDict["txtChipType"];
 
                     _ws.Cells["A1"].Value = lookUplangDict["TT_LINEGRP" + __compLineGrp.ToString()] + langDict["txtTitle"] + "(" + Lang.txtSummaryLst + ")";
                     _ws.Cells["A2"].Value = langDict["txtLocation"] + ":";
@@ -357,7 +362,7 @@ namespace RollsMary.Data.Infos.Report {
                             if (_lst.Count > 0) {
                                 int _rowNum = _startRow;
                                 string _rowNumStr = _rowNum.ToString();
-                                char[] _ALChars = "IJK".ToCharArray();
+                                char[] _ALChars = "KLM".ToCharArray();
 
                                 int _i = 0;
                                 foreach (var item in _lst) {
@@ -372,25 +377,27 @@ namespace RollsMary.Data.Infos.Report {
                                     _ws.Cells["B" + _rowNumStr].Value = item.rAgentCode_Display;
                                     _ws.Cells["C" + _rowNumStr].Value = item.rOwnerCName;
                                     _ws.Cells["D" + _rowNumStr].Value = item.rCustName;
-                                    _ws.Cells["E" + _rowNumStr].Value = item.rCapitalRemark;
-                                    _ws.Cells["F" + _rowNumStr].Value = item.rLeaveRemark;
-                                    _ws.Cells["G" + _rowNumStr].Value = item.rCustRemark;
-                                    _ws.Cells["H" + _rowNumStr].Value = (item.rStartTime == null) ? "" : ((DateTime)item.rStartTime).ToString("yy-MM-dd HH:mm");
-                                    _ws.Cells["I" + _rowNumStr].Value = (item.rEndTime == null) ? "" : ((DateTime)item.rEndTime).ToString("yy-MM-dd HH:mm");
+                                    _ws.Cells["E" + _rowNumStr].Value = item.OperateType;
+                                    _ws.Cells["F" + _rowNumStr].Value = item.rCapitalRemark;
+                                    _ws.Cells["G" + _rowNumStr].Value = item.rLeaveRemark;
+                                    _ws.Cells["H" + _rowNumStr].Value = item.rCustRemark;
+                                    _ws.Cells["I" + _rowNumStr].Value = (item.rStartTime == null) ? "" : ((DateTime)item.rStartTime).ToString("yy-MM-dd HH:mm");
+                                    _ws.Cells["J" + _rowNumStr].Value = (item.rEndTime == null) ? "" : ((DateTime)item.rEndTime).ToString("yy-MM-dd HH:mm");
                                     //temp remark, 等待sp更新
                                     //_ws.Cells["I" + _rowNumStr].Value = item.rWin;
-                                    _ws.Cells["J" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+                                    _ws.Cells["K" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                                     //temp remark, 等待sp更新
                                     //_ws.Cells["J" + _rowNumStr].Value = item.rLoss;
-                                    _ws.Cells["K" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                    _ws.Cells["L" + _rowNumStr].Value = item.rWinLoss;
                                     _ws.Cells["L" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                    _ws.Cells["M" + _rowNumStr].Value = item.rWinLossMultiple;
-                                    _ws.Cells["N" + _rowNumStr].Value = item.rStatus;
-                                    _ws.Cells["O" + _rowNumStr].Value = item.wAgentType;
-                                    _ws.Cells["P" + _rowNumStr].Value = string.IsNullOrEmpty(item.wPlayType) ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType) == null ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType).Title;
-                                    _ws.Cells["Q" + _rowNumStr].Value = item.wShowType;
-
+                                    _ws.Cells["M" + _rowNumStr].Value = item.rWinLoss;
+                                    _ws.Cells["M" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+                                    _ws.Cells["N" + _rowNumStr].Value = item.rWinLossMultiple;
+                                    _ws.Cells["O" + _rowNumStr].Value = item.rStatus;
+                                    _ws.Cells["P" + _rowNumStr].Value = item.wAgentType;
+                                    _ws.Cells["Q" + _rowNumStr].Value = string.IsNullOrEmpty(item.wPlayType) ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType) == null ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType).Title;
+                                    _ws.Cells["R" + _rowNumStr].Value = item.wShowType;
+                                    _ws.Cells["S" + _rowNumStr].Value = item.wRefNoOperate;
+                                    _ws.Cells["T" + _rowNumStr].Value = item.wRefNoBPlay;
                                     _rowNum++;
                                     _rowNumStr = _rowNum.ToString();
                                 }
@@ -398,8 +405,8 @@ namespace RollsMary.Data.Infos.Report {
                                 int _endRow = _rowNum;
                                 if (_endRow > 0) {
                                     CellRange crr = _ws.Rows[_endRow - 1].Cells;
-                                    crr["H"].Value = langDict["txtSum"] + ":";
-                                    crr["H"].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                    crr["J"].Value = langDict["txtSum"] + ":";
+                                    crr["J"].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                                     foreach (char _c in _ALChars) {
                                         crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow, _endRow - 1);
                                         crr[_c.ToString()].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
@@ -471,7 +478,7 @@ namespace RollsMary.Data.Infos.Report {
 
                             int _rowNum = _startRow;
                             string _rowNumStr = _rowNum.ToString();
-                            char[] _ALChars = "KLMNOP".ToCharArray();
+                            char[] _ALChars = "MNOPQR".ToCharArray();
 
                             int _i = 0;
                             foreach (var item in _lst.OrderBy(q => q.rCompNo).ThenBy(q => q.rAgentCode_Display).ThenBy(q => q.rStartTime)) {
@@ -482,30 +489,32 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["C" + _rowNumStr].Value = item.rAgentCode_Display;
                                 _ws.Cells["D" + _rowNumStr].Value = item.rOwnerCName;
                                 _ws.Cells["E" + _rowNumStr].Value = item.rCustName;
-                                _ws.Cells["F" + _rowNumStr].Value = item.rCapitalRemark;
-                                _ws.Cells["G" + _rowNumStr].Value = item.rLeaveRemark;
-                                _ws.Cells["H" + _rowNumStr].Value = item.rCustRemark;
-                                _ws.Cells["I" + _rowNumStr].Value = (item.rStartTime == null) ? "" : ((DateTime)item.rStartTime).ToString("yy-MM-dd HH:mm");
-                                _ws.Cells["J" + _rowNumStr].Value = (item.rEndTime == null) ? "" : ((DateTime)item.rEndTime).ToString("yy-MM-dd HH:mm");
-                                _ws.Cells["K" + _rowNumStr].Value = item.wCurrCode;
-                                _ws.Cells["L" + _rowNumStr].Value = item.rWin;
-                                _ws.Cells["L" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                _ws.Cells["M" + _rowNumStr].Value = item.rLoss;
+                                _ws.Cells["F" + _rowNumStr].Value = item.OperateType;
+                                _ws.Cells["G" + _rowNumStr].Value = item.rCapitalRemark;
+                                _ws.Cells["H" + _rowNumStr].Value = item.rLeaveRemark;
+                                _ws.Cells["I" + _rowNumStr].Value = item.rCustRemark;
+                                _ws.Cells["J" + _rowNumStr].Value = (item.rStartTime == null) ? "" : ((DateTime)item.rStartTime).ToString("yy-MM-dd HH:mm");
+                                _ws.Cells["K" + _rowNumStr].Value = (item.rEndTime == null) ? "" : ((DateTime)item.rEndTime).ToString("yy-MM-dd HH:mm");
+                                _ws.Cells["L" + _rowNumStr].Value = item.wCurrCode;
+                                _ws.Cells["M" + _rowNumStr].Value = item.rWin;
                                 _ws.Cells["M" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                _ws.Cells["N" + _rowNumStr].Value = item.rWinLoss;
+                                _ws.Cells["N" + _rowNumStr].Value = item.rLoss;
                                 _ws.Cells["N" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                _ws.Cells["O" + _rowNumStr].Value = item.rWinHKD;
+                                _ws.Cells["O" + _rowNumStr].Value = item.rWinLoss;
                                 _ws.Cells["O" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                _ws.Cells["P" + _rowNumStr].Value = item.rLossHKD;
+                                _ws.Cells["P" + _rowNumStr].Value = item.rWinHKD;
                                 _ws.Cells["P" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                _ws.Cells["Q" + _rowNumStr].Value = item.rWinLossHKD;
+                                _ws.Cells["Q" + _rowNumStr].Value = item.rLossHKD;
                                 _ws.Cells["Q" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                                _ws.Cells["R" + _rowNumStr].Value = item.rWinLossMultiple;
-                                _ws.Cells["S" + _rowNumStr].Value = item.rStatus;
-                                _ws.Cells["T" + _rowNumStr].Value = item.wAgentType;
-                                _ws.Cells["U" + _rowNumStr].Value = string.IsNullOrEmpty(item.wPlayType) ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType) == null ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType).Title;
+                                _ws.Cells["R" + _rowNumStr].Value = item.rWinLossHKD;
+                                _ws.Cells["R" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+                                _ws.Cells["S" + _rowNumStr].Value = item.rWinLossMultiple;
+                                _ws.Cells["T" + _rowNumStr].Value = item.rStatus;
+                                _ws.Cells["U" + _rowNumStr].Value = item.wAgentType;
+                                _ws.Cells["V" + _rowNumStr].Value = string.IsNullOrEmpty(item.wPlayType) ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType) == null ? "" : PlayTypeLst.Options.FirstOrDefault(m => m.Key == item.wPlayType).Title;
                                 _ws.Cells["W" + _rowNumStr].Value = item.wShowType;
-
+                                _ws.Cells["X" + _rowNumStr].Value = item.wRefNoOperate;
+                                _ws.Cells["Y" + _rowNumStr].Value = item.wRefNoBPlay;
                                 _rowNum++;
                                 _rowNumStr = _rowNum.ToString();
                             }
@@ -513,8 +522,8 @@ namespace RollsMary.Data.Infos.Report {
                             int _endRow = _rowNum;
                             if (_endRow > 0) {
                                 CellRange crr = _ws.Rows[_endRow - 1].Cells;
-                                crr["J"].Value = langDict["txtSum"] + ":";
-                                crr["J"].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                crr["L"].Value = langDict["txtSum"] + ":";
+                                crr["L"].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                                 foreach (char _c in _ALChars) {
                                     crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow, _endRow - 1);
                                     crr[_c.ToString()].Style.NumberFormat = "#,##0.0###;-#,##0.0###";

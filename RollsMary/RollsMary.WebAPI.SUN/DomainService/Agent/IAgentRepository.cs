@@ -1,16 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Xml.Linq;
-using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
-using RollsMary.WebAPI.SUN.Models.ApiAgent;
-using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
+﻿using RollsMary.WebAPI.SUN.Models.ApiAgent;
+using System;
 
-namespace RollsMary.WebAPI.SUN.DomainService.Agent
-{
-    public interface IAgentRepository
-    {
-        GetAgentAchievementSummaryDBResult RetrieveAgentAchievementSummary(string pAgentCodeIn, string pShowSubLevel, string pLocation, Func<string, bool> pLimitedAmtTypeRange, Func<string, bool> pCheckTranRecordsDateNotExpireMaxPreviousMonths);
+namespace RollsMary.WebAPI.SUN.DomainService.Agent {
+    public interface IAgentRepository {
+        GetAgentAchievementSummaryDBResult RetrieveAgentAchievementSummary(string pAgentCodeIn, string pShowSubLevel, string pLocation, string pShowTypes, DateTime pMinYearMthDate, DateTime pMaxYearMthDate, string pAmountTypes);
         GetAgentCreditSummary RetrieveAgentCreditSummary(string pAgentCodeIn);
         string GetCageCodeInBy(int pCageCompNo);
     }

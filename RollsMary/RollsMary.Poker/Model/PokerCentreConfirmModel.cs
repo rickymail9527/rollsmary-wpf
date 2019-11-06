@@ -16,5 +16,9 @@
 
         public string wAgentCodeIn_Display { get; set; }
 
+        public string wFundActionType { get; set; }
+
+        public string wFundActionType_Display { get; set; }
+
     }
 }
