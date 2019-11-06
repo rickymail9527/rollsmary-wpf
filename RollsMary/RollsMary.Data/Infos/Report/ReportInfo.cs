@@ -2633,14 +2633,14 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<DataContext.SUNERP.ReportContext.GetRptCreditControlExtSummaryResult> GetRptCreditControlExtSummary(string pAgentCodeIn) {
-            List<DataContext.SUNERP.ReportContext.GetRptCreditControlExtSummaryResult> _rtnList = null;
+        public List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> GetRptCreditControlExtSummary(string pAgentCodeIn) {
+            List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> _rtnList = null;
             try {
                 using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
-                    _rtnList = _dc.GetRptCreditControlExtSummary(pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList();
                 }
             } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("GetRptAgentProfileLog", _ex);
+                AcsUtils.WriteEvtLog("GetRptMDV4CreditControlExtSummary", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;

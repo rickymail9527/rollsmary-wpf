@@ -572,7 +572,6 @@
                                                                 <Setter.Value>
                                                                     <ControlTemplate TargetType="{x:Type GroupItem}">
                                                                         <StackPanel>
-                                                                            <ItemsPresenter Margin="0,0,0,0" />
                                                                             <StackPanel
                                                                                 x:Name="gridTemplate"
                                                                                 HorizontalAlignment="Right"
@@ -587,8 +586,8 @@
                                                                                     Command="{Binding Path=DataContext.PrintRollDtlLstBySectionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                                     CommandParameter="{Binding}"
                                                                                     Content="{x:Static lang:Lang.global_btnPrint}" />
-
                                                                             </StackPanel>
+                                                                            <ItemsPresenter Margin="0,0,0,0" />
                                                                         </StackPanel>
                                                                     </ControlTemplate>
                                                                 </Setter.Value>
