@@ -32930,4 +32930,13 @@
   <data name="txtCreditControlExt_PENALTY" xml:space="preserve">
     <value>免息紀錄</value>
   </data>
+  <data name="typeRROVETRANDETAILRPT_Report" xml:space="preserve">
+    <value>巨額交易資料報表</value>
+  </data>
+  <data name="txtFinish" xml:space="preserve">
+    <value>完場</value>
+  </data>
+  <data name="txtWorking" xml:space="preserve">
+    <value>開工</value>
+  </data>
 </root>

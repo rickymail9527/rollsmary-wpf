@@ -731,6 +731,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //GetRptRoveTranDetailResult
+        public List<DataContext.SUNERP.ReportContext.GetRptRoveTranDetailResult> GetRptRoveTranDetail(string pAgentCodeIn, int pCompNo, string pCageCodeIn, DateTime? pFDate, DateTime? pTDate) {
+            List<DataContext.SUNERP.ReportContext.GetRptRoveTranDetailResult> _lst = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _lst = _dc.GetRptRoveTranDetail(pAgentCodeIn, pCompNo, pCageCodeIn, pFDate, pTDate).ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptRoveTranDetail", e);
+                throw new Exception(e.Message);
+            }
+        }
 
         //spqGetRptSettleInstantLstResult
         public List<GetRptSettleInstantLstResult> GetRptSettleInstantLst(int pCompNo, string pCompanies, string pAgentCodeIn, string pLineGrp,
