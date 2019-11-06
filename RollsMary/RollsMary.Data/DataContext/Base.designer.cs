@@ -55352,8 +55352,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		
 		private string _wURemark;
 		
-		private System.Nullable<char> _wPokerPropsUnlimit;
-		
 		private decimal _wCreditAmt;
 		
 		private decimal _wCapitalAmt;
@@ -55375,8 +55373,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		private decimal _wCreditAmtForeign;
 		
 		private decimal _wPokerCreditAmt;
-		
-		private decimal _wPokerPropsCreditAmt;
 		
 		private decimal _wFreezeAmt;
 		
@@ -55788,22 +55784,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPokerPropsUnlimit", DbType="Char(1)")]
-		public System.Nullable<char> wPokerPropsUnlimit
-		{
-			get
-			{
-				return this._wPokerPropsUnlimit;
-			}
-			set
-			{
-				if ((this._wPokerPropsUnlimit != value))
-				{
-					this._wPokerPropsUnlimit = value;
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmt", DbType="Decimal(18,4) NOT NULL")]
 		public decimal wCreditAmt
 		{
@@ -55976,22 +55956,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wPokerCreditAmt != value))
 				{
 					this._wPokerCreditAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPokerPropsCreditAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wPokerPropsCreditAmt
-		{
-			get
-			{
-				return this._wPokerPropsCreditAmt;
-			}
-			set
-			{
-				if ((this._wPokerPropsCreditAmt != value))
-				{
-					this._wPokerPropsCreditAmt = value;
 				}
 			}
 		}
