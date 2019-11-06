@@ -629,6 +629,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentPointExpCredit")]
+        GetAgentPointExpCreditRp GetAgentPointExpCredit(GetAgentPointExpCreditRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetDLAgentExpCredit")]
         GetDLAgentExpCreditRp GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt);
 
@@ -1275,8 +1280,8 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/DailyAgentAccountTypeUpDownV3")]
-        DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/DailyAgentAccountTypeUpDownV4")]
+        DailyAgentAccountTypeUpDownV4Rp DailyAgentAccountTypeUpDownV4(DailyAgentAccountTypeUpDownV4Rt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

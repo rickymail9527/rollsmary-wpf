@@ -149,6 +149,7 @@ namespace RollsMary.Data.Infos.Report {
         //2019-07-12 OP#31598 Add 報表: 股東下線設定->操作日誌報表  修改類型
         protected string pLogGroup = "";
 
+
         #endregion Properties
 
         public BaseExcelReport() {

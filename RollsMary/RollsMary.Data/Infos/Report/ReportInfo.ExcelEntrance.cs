@@ -206,6 +206,13 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 會籍部報表(RMEMBERSHIPRPT)
+                // 2019-10-08 OP#28419 Add 報表: 食津累數報表->會籍部報表  
+                case "RMEMBERSHIPRPT":
+                    _rpt = new ExRptMembership(__valCollect);
+                    break;
+                #endregion
+
                 #region 轉碼報表
                 // 轉碼總數表 (rpt link)          --ok
                 case "ROLLING1RPT":
@@ -1115,6 +1122,11 @@ namespace RollsMary.Data.Infos {
                     // _rtnArr = ExportRptAccTypeUpDn(pIsReturnStream);
                     break;
 
+                //2019-10-24 OP#34547 查詢-->大額名單報表 ->列印
+                case "RHIGHDEPOSITAGENTLSTRPT":
+                    _rpt = new ExRptHighDepositAgent(__valCollect);
+                    break;
+
                 // 有消費沒轉碼戶口列表
                 case "rAgentExpWithoutRollingList":
                     _rpt = new ExRptAgentExpWithoutRollingList(__valCollect);
@@ -1536,6 +1548,13 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAgentYearMthReturnLostRpt(__valCollect);
                     break;
 
+                #endregion
+
+                #region 尊悅會升降級報表(AGENTACCTYPEGUPDOWNLEVELRPT)
+                // 2019-10-10 OP#31166 Add 報表: MD報表->尊悅會升降級報表  
+                case "AGENTACCTYPEGUPDOWNLEVELRPT":
+                    _rpt = new ExRptAgentAccTypeGUpDownLevel(__valCollect);
+                    break;
                 #endregion
 
                 #region 特批開戶報表

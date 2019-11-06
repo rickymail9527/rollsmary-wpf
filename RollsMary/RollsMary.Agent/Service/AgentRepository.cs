@@ -1551,6 +1551,20 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentPointExpCreditRp> GetAgentPointExpCredit(GetAgentPointExpCreditRt pRt) {
+            GetAgentPointExpCreditRp _rtn = new GetAgentPointExpCreditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentPointExpCreditAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         public async Task<GetDLAgentExpCreditRp> GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt) {
             GetDLAgentExpCreditRp _rtn = new AgentService.GetDLAgentExpCreditRp();
             using (var _client = CreateClient()) {
@@ -3360,11 +3374,11 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt) {
-            DailyAgentAccountTypeUpDownV3Rp _rtn = new DailyAgentAccountTypeUpDownV3Rp();
+        public DailyAgentAccountTypeUpDownV4Rp DailyAgentAccountTypeUpDownV4(DailyAgentAccountTypeUpDownV4Rt pRt) {
+            DailyAgentAccountTypeUpDownV4Rp _rtn = new DailyAgentAccountTypeUpDownV4Rp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.DailyAgentAccountTypeUpDownV3(pRt);
+                    _rtn = _client.DailyAgentAccountTypeUpDownV4(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

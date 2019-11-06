@@ -2577,6 +2577,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //2019-10-10 OP#31166 Add 報表: MD報表->尊悅會升降級報表    
+        public List<GetRptAgentAccTypeGUpDownLevelResult> GetRptAgentAccTypeGUpDownLevel(string pYearMth) {
+            try {
+                List<GetRptAgentAccTypeGUpDownLevelResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptAgentAccTypeGUpDownLevel(pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         public List<GetLookUpByTypeByActiveResult> GetLookUpByTypeByActive(string pType, string pCode) {
             try {
                 List<GetLookUpByTypeByActiveResult> _return = null;
@@ -2646,4 +2659,5 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
     }
+
 }

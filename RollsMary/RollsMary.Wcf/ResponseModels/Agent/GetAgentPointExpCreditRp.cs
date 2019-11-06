@@ -4,9 +4,9 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.Agent {
     [DataContract]
-    public class DailyAgentAccountTypeUpDownV3Rp : BaseListRp {
+    public class GetAgentPointExpCreditRp : BaseListRp {
 
         [DataMember]
-        public List<DailyAgentAccountTypeUpDownV3Result> wLst { get; set; }
+        public List<GetAgentPointExpCreditResult> wLst { get; set; }
     }
 }

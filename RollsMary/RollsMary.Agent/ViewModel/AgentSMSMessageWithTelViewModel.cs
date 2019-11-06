@@ -584,7 +584,8 @@ namespace RollsMary.Agent.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wUpdDt = DateTime.UtcNow.AddHours(8),
                         wStatus = '-',
-                        wNormalCount = 0,
+                        //2019-09-27,OP#32175,新增字段wNewStarCount，wPopStarCount，刪除字段 wNormalCount 
+                        //wNormalCount = 0,
                         wStarCount = 0,
                         wKingCount = 0,
                         wRollingAmt = 0,

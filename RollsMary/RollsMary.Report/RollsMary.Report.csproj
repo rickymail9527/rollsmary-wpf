@@ -130,7 +130,9 @@
     <Compile Include="Helpers\RptOptionLst\ContactTranDeptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranStatusLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranSubCategoryLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\HighDepositLst.cs" />
     <Compile Include="Helpers\RptOptionLst\LogGroupTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\MemberShipCardLst.cs" />
     <Compile Include="Helpers\RptOptionLst\LogTransferTypeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\OperateGameSiteOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\PokerChipCodeLst.cs" />
@@ -147,6 +149,7 @@
     <Compile Include="Helpers\RptOptionLst\RollTypeCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ShareGrpLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TeamRoleLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\UpDownLevelLst.cs" />
     <Compile Include="Helpers\RptOptionLst\YesNoOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\WinLossPlayTypeLst.cs" />
     <Compile Include="Model\GetCRMReportLstResult.cs" />

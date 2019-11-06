@@ -448,6 +448,7 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCreditViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentExpensesViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentFollowViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentBenefitToListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentInfoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentLastActivityViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentLastCheckInViewModel.cs" />
@@ -786,6 +787,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentFollowView.xaml.cs">
       <DependentUpon>UcCRMBarAgentFollowView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentBenefitToListView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentBenefitToListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentInfoView.xaml.cs">
       <DependentUpon>UcCRMBarAgentInfoView.xaml</DependentUpon>
@@ -1359,6 +1363,10 @@
     <Page Include="View\UserControls\CRMBar\UcCRMBarAgentCreditCommisionView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentBenefitToListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\CRMBar\UcCRMBarAgentScheduleV2View.xaml">
       <SubType>Designer</SubType>
@@ -1937,6 +1945,9 @@
     </None>
     <None Include="Service References\BaseService\BaseService9.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.BenefitToListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GenBaseAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>

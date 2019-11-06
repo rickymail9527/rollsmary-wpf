@@ -2136,6 +2136,22 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        //2019-10-18 OP#34202 Add消費總額度
+        public GetAgentPointExpCreditRp GetAgentPointExpCredit(GetAgentPointExpCreditRt pRt) {
+            GetAgentPointExpCreditRp _rp = new GetAgentPointExpCreditRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentPointExpCredit(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
 
         public GetDLAgentExpCreditRp GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt) {
             GetDLAgentExpCreditRp _rp = new GetDLAgentExpCreditRp();
@@ -4382,13 +4398,13 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt) {
-            DailyAgentAccountTypeUpDownV3Rp _rp = new DailyAgentAccountTypeUpDownV3Rp();
+        public DailyAgentAccountTypeUpDownV4Rp DailyAgentAccountTypeUpDownV4(DailyAgentAccountTypeUpDownV4Rt pRt) {
+            DailyAgentAccountTypeUpDownV4Rp _rp = new DailyAgentAccountTypeUpDownV4Rp();
             string _msg = String.Empty;
             int? _ErrCode = 0;
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.DailyAgentAccountTypeUpDownV3(pRt, ref _ErrCode, ref _msg);
+                _rp.wLst = _info.DailyAgentAccountTypeUpDownV4(pRt, ref _ErrCode, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
