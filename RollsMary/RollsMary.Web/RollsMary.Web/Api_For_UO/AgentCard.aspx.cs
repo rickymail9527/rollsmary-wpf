@@ -17,6 +17,11 @@ namespace RollsMary.Web.Api_For_UO {
 
 
         protected void Page_Load(object sender, EventArgs e) {
+            //Ensure SessionID in order to prevent the folloing exception
+            //when the Application Pool Recycles
+            //[HttpException]: Session state has created a session id, but cannot
+            //    save it because the response was already flushed by 
+            string sessionId = Session.SessionID;
             //Data.Infos.Base.BaseInfo _baseInfo = new Data.Infos.Base.BaseInfo();
 
             if (!IsPostBack) {
@@ -139,7 +144,7 @@ namespace RollsMary.Web.Api_For_UO {
                 } catch (Exception ex) {
                     _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, "", ex);
                     try {
-                        _webApiInfo.WriteApiLog(99, "AgentCard", Request.RawUrl,  JsonConvert.SerializeObject(__valCollect), "O", "API_UO_Other", ex.Message + ex.StackTrace, 0, "C");
+                        _webApiInfo.WriteApiLog(99, "AgentCard", Request.RawUrl, JsonConvert.SerializeObject(__valCollect), "O", "API_UO_Other", ex.Message + ex.StackTrace, 0, "C");
                     } finally { }
                 }
             }

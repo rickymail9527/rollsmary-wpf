@@ -330,6 +330,9 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetPitTranCustList_Poker")]
         GetPitTranCustList_PokerRp GetPitTranCustList_Poker(GetPitTranCustList_PokerRt pRt);
 
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPokerRollingCentreResponse")]
+        SetPokerRollingCentreResponseRp SetPokerRollingCentreResponse(SetPokerRollingCentreResponseRt pRt);
     }
 }

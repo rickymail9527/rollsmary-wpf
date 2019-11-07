@@ -250,7 +250,7 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         //3.3 set_poker_reserve --apps 排隊
         [ActionName("set_poker_reserve")]
         [HttpPost]
-        public ResponseBaseModel SetPokerReserve([FromBody] SetPokerReserveRt pRt) {
+        public ResponseBaseModel SetPokerReserve([FromBody] SetPokerReserveLstRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.SetPokerReserve(pRt);
 

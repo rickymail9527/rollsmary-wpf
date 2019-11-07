@@ -1,6 +1,7 @@
 ﻿using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
+using System.Windows.Media;
 
 namespace RollsMary.Share.Global.OptionLst {
 
@@ -37,61 +38,76 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstImage.Add(new Option() { Key = "7", Title = "/RollsMary.Share;Component/Resources/images/Card_7-gradient_s.png" });
 
             // OP#25342 尊華會
-            __lstImage.Add(new Option() { Key = "N01", Title = "/RollsMary.Share;Component/Resources/images/Card_N.png" });
-            __lstImage.Add(new Option() { Key = "G01", Title = "/RollsMary.Share;Component/Resources/images/Card_G.png" });
-            __lstImage.Add(new Option() { Key = "G02", Title = "/RollsMary.Share;Component/Resources/images/Card_G.png" });
-            __lstImage.Add(new Option() { Key = "G03", Title = "/RollsMary.Share;Component/Resources/images/Card_G.png" });
-            __lstImage.Add(new Option() { Key = "A01", Title = "/RollsMary.Share;Component/Resources/images/Card_A.png" });
-            __lstImage.Add(new Option() { Key = "A02", Title = "/RollsMary.Share;Component/Resources/images/Card_A.png" });
-            __lstImage.Add(new Option() { Key = "A03", Title = "/RollsMary.Share;Component/Resources/images/Card_A.png" });
-            __lstImage.Add(new Option() { Key = "S01", Title = "/RollsMary.Share;Component/Resources/images/Card_S.png" });
-            __lstImage.Add(new Option() { Key = "S02", Title = "/RollsMary.Share;Component/Resources/images/Card_S.png" });
+            __lstImage.Add(new Option() { Key = "N01", Title = "/RollsMary.Share;Component/Resources/images/Card_N01.jpg" });
+            __lstImage.Add(new Option() { Key = "G01", Title = "/RollsMary.Share;Component/Resources/images/Card_G01.jpg" });
+            __lstImage.Add(new Option() { Key = "G02", Title = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
+            __lstImage.Add(new Option() { Key = "G03", Title = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
+            __lstImage.Add(new Option() { Key = "G04", Title = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
+            __lstImage.Add(new Option() { Key = "G05", Title = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
+            __lstImage.Add(new Option() { Key = "G06", Title = "/RollsMary.Share;Component/Resources/images/Card_G06.jpg" });
+            __lstImage.Add(new Option() { Key = "A01", Title = "/RollsMary.Share;Component/Resources/images/Card_A01.jpg" });
+            __lstImage.Add(new Option() { Key = "A02", Title = "/RollsMary.Share;Component/Resources/images/Card_A02.jpg" });
+            __lstImage.Add(new Option() { Key = "A03", Title = "/RollsMary.Share;Component/Resources/images/Card_A03.jpg" });
+            __lstImage.Add(new Option() { Key = "A04", Title = "/RollsMary.Share;Component/Resources/images/Card_A04.jpg" });
+            __lstImage.Add(new Option() { Key = "S01", Title = "/RollsMary.Share;Component/Resources/images/Card_S01.jpg" });
+            __lstImage.Add(new Option() { Key = "S02", Title = "/RollsMary.Share;Component/Resources/images/Card_S02.jpg" });
 
 
-            __normallst.Add(new Option() { Key = "N01", Title = Lang.global_txtAgentAccountType_N01, Icon = "/RollsMary.Share;Component/Resources/images/Card_N.png" });
+            __normallst.Add(new Option() { Key = "N01", Title = Lang.global_txtAgentAccountType_N01, Icon = "/RollsMary.Share;Component/Resources/images/Card_N01.jpg" });
 
-            __gamblerslst.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G01, Icon = "/RollsMary.Share;Component/Resources/images/Card_G.png" });
-            __gamblerslst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02, Icon = "/RollsMary.Share;Component/Resources/images/Card_G.png" });
-            __gamblerslst.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G03, Icon = "/RollsMary.Share;Component/Resources/images/Card_G.png" });
+            __gamblerslst.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G01, Icon = "/RollsMary.Share;Component/Resources/images/Card_G01.jpg" });
+            __gamblerslst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02, Icon = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
+            __gamblerslst.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G03, Icon = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
+            __gamblerslst.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G04, Icon = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
+            __gamblerslst.Add(new Option() { Key = "G05", Title = Lang.global_txtAgentAccountType_G05, Icon = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
+            __gamblerslst.Add(new Option() { Key = "G06", Title = Lang.global_txtAgentAccountType_G06, Icon = "/RollsMary.Share;Component/Resources/images/Card_G06.jpg" });
 
-            __agentlst.Add(new Option() { Key = "A01", Title = Lang.global_txtAgentAccountType_A01, Icon = "/RollsMary.Share;Component/Resources/images/Card_A.png" });
-            __agentlst.Add(new Option() { Key = "A02", Title = Lang.global_txtAgentAccountType_A02, Icon = "/RollsMary.Share;Component/Resources/images/Card_A.png" });
-            __agentlst.Add(new Option() { Key = "A03", Title = Lang.global_txtAgentAccountType_A03, Icon = "/RollsMary.Share;Component/Resources/images/Card_A.png" });
+            __agentlst.Add(new Option() { Key = "A01", Title = Lang.global_txtAgentAccountType_A01, Icon = "/RollsMary.Share;Component/Resources/images/Card_A01.jpg" });
+            __agentlst.Add(new Option() { Key = "A02", Title = Lang.global_txtAgentAccountType_A02, Icon = "/RollsMary.Share;Component/Resources/images/Card_A02.jpg" });
+            __agentlst.Add(new Option() { Key = "A03", Title = Lang.global_txtAgentAccountType_A03, Icon = "/RollsMary.Share;Component/Resources/images/Card_A03.jpg" });
+            __agentlst.Add(new Option() { Key = "A04", Title = Lang.global_txtAgentAccountType_A04, Icon = "/RollsMary.Share;Component/Resources/images/Card_A04.jpg" });
 
-            __sharelst.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S01, Icon = "/RollsMary.Share;Component/Resources/images/Card_S.png" });
-            __sharelst.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S02, Icon = "/RollsMary.Share;Component/Resources/images/Card_S.png" });
+            __sharelst.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S01, Icon = "/RollsMary.Share;Component/Resources/images/Card_S01.jpg" });
+            __sharelst.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S02, Icon = "/RollsMary.Share;Component/Resources/images/Card_S02.jpg" });
 
-            __Colorlst.Add(new Option() { Key = "1", Title = "#8D8E90" });
-            __Colorlst.Add(new Option() { Key = "2", Title = "#B69D46" });
-            __Colorlst.Add(new Option() { Key = "3", Title = "#815691" });
-            __Colorlst.Add(new Option() { Key = "4", Title = "#83524C" });
-            __Colorlst.Add(new Option() { Key = "5", Title = "#745B3B" });
-            __Colorlst.Add(new Option() { Key = "6", Title = "#D8A758" });
-            __Colorlst.Add(new Option() { Key = "7", Title = "#E0D6BE" });
+            __Colorlst.Add(new Option() { Key = "1", Title = "#8D8E90", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
+            __Colorlst.Add(new Option() { Key = "2", Title = "#B69D46", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
+            __Colorlst.Add(new Option() { Key = "3", Title = "#815691", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
+            __Colorlst.Add(new Option() { Key = "4", Title = "#83524C", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
+            __Colorlst.Add(new Option() { Key = "5", Title = "#745B3B", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
+            __Colorlst.Add(new Option() { Key = "6", Title = "#D8A758", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
+            __Colorlst.Add(new Option() { Key = "7", Title = "#E0D6BE", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
 
-            __Colorlst.Add(new Option() { Key = "S01", Title = "#9D492E" });
-            __Colorlst.Add(new Option() { Key = "S02", Title = "#A99563" });
+            __Colorlst.Add(new Option() { Key = "S01", Title = "#004BA5", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
+            __Colorlst.Add(new Option() { Key = "S02", Title = "#000000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
 
-            __Colorlst.Add(new Option() { Key = "A01", Title = "#E5B857" });
-            __Colorlst.Add(new Option() { Key = "A02", Title = "#39D1DB" });
-            __Colorlst.Add(new Option() { Key = "A03", Title = "#D55C5C" });
+            __Colorlst.Add(new Option() { Key = "A01", Title = "#FF0000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __Colorlst.Add(new Option() { Key = "A02", Title = "#FFC500", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __Colorlst.Add(new Option() { Key = "A03", Title = "#B2B2B2", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __Colorlst.Add(new Option() { Key = "A04", Title = "#000000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
 
-            __Colorlst.Add(new Option() { Key = "N01", Title = "#C3CCD4" });
+            __Colorlst.Add(new Option() { Key = "N01", Title = "#C2DEFF", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
 
-            __Colorlst.Add(new Option() { Key = "G01", Title = "#8D2CE3" });
-            __Colorlst.Add(new Option() { Key = "G02", Title = "#F460B5" });
-            __Colorlst.Add(new Option() { Key = "G03", Title = "#55B85D" });
+            __Colorlst.Add(new Option() { Key = "G01", Title = "#A84BFF", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __Colorlst.Add(new Option() { Key = "G02", Title = "#FFE798", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __Colorlst.Add(new Option() { Key = "G03", Title = "#FFC500", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __Colorlst.Add(new Option() { Key = "G04", Title = "#EEEEEE", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __Colorlst.Add(new Option() { Key = "G05", Title = "#B2B2B2", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __Colorlst.Add(new Option() { Key = "G06", Title = "#000000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FFFFFF")) });
 
             __CardTypeLst.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S });
             __CardTypeLst.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S });
             __CardTypeLst.Add(new Option() { Key = "A01", Title = Lang.global_txtAgentAccountType_A });
             __CardTypeLst.Add(new Option() { Key = "A02", Title = Lang.global_txtAgentAccountType_A });
             __CardTypeLst.Add(new Option() { Key = "A03", Title = Lang.global_txtAgentAccountType_A });
+            __CardTypeLst.Add(new Option() { Key = "A04", Title = Lang.global_txtAgentAccountType_A });
             __CardTypeLst.Add(new Option() { Key = "N01", Title = Lang.global_txtAgentAccountType_N });
             __CardTypeLst.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G });
             __CardTypeLst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G });
             __CardTypeLst.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G });
-
+            __CardTypeLst.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G });
+            __CardTypeLst.Add(new Option() { Key = "G05", Title = Lang.global_txtAgentAccountType_G });
+            __CardTypeLst.Add(new Option() { Key = "G06", Title = Lang.global_txtAgentAccountType_G });
 
             _lstAll.AddRange(__lst);
             _lstAll.AddRange(__normallst);
@@ -102,6 +118,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __AccountTypeAll.AddRange(__normallst);
             __AccountTypeAll.AddRange(__gamblerslst);
             __AccountTypeAll.AddRange(__agentlst);
+            __AccountTypeAll.AddRange(__sharelst);
+
         }
 
         public static List<Option> Options { get { return __lst; } }

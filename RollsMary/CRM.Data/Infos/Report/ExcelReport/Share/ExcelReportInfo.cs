@@ -661,5 +661,34 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             return list;
         }
+
+        /// <summary>
+        /// 滿足度報表
+        /// </summary>
+        /// <param name="pFilterXML"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pErrMsg"></param>
+        /// <returns></returns>
+        public GetRptDeptRequestRoomProgressResult[] GetRptDeptRequestRoomProgress(string pFilterXML, string pLangCd, ref string pErrMsg) {
+            GetRptDeptRequestRoomProgressResult[] list = null;
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptDeptRequestRoomProgress(XElement.Parse(pFilterXML), pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pErrMsg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+            } catch (Exception e) {
+                pErrMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptRequestRoomProgress", e);
+            }
+
+            return list;
+        }
+
     }
+
+
 }

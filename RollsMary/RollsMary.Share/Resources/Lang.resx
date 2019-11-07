@@ -2076,6 +2076,15 @@
   <data name="global_txtAgentTypeHighDeposit" xml:space="preserve">
     <value>大額</value>
   </data>
+  <data name="txtAgentTypeHighDepositLvl_Big" xml:space="preserve">
+    <value>大額</value>
+  </data>
+  <data name="txtAgentTypeHighDepositLvl_High" xml:space="preserve">
+    <value>高額</value>
+  </data>
+  <data name="txtAgentTypeHighDepositLvl_Giant" xml:space="preserve">
+    <value>巨額</value>
+  </data>
   <data name="global_txtAgentTypeNew" xml:space="preserve">
     <value>新開戶</value>
   </data>
@@ -4305,6 +4314,9 @@
   <data name="SMS_EXPDAILY_COMPLEX" xml:space="preserve">
     <value>(新)每日集團消費報表</value>
   </data>
+  <data name="SMS_EXPDAILY_V3" xml:space="preserve">
+    <value>每日集團消費報表3.0</value>
+  </data>
   <data name="SMS_FOREIGN_ADDCAPITAL" xml:space="preserve">
     <value>海外加彩</value>
   </data>
@@ -6422,6 +6434,9 @@
   </data>
   <data name="txtCRMPrivateTel" xml:space="preserve">
     <value>個人電話</value>
+  </data>
+  <data name="txtDeskTel" xml:space="preserve">
+    <value>枱頭電話</value>
   </data>
   <data name="txtCRMQuantity" xml:space="preserve">
     <value>數量</value>
@@ -10267,6 +10282,9 @@
   <data name="txtRollingDailyRpt" xml:space="preserve">
     <value>每日集團轉碼報表</value>
   </data>
+  <data name="txtSMS_ROLLINGDAILY_V3" xml:space="preserve">
+    <value>每日集團轉碼報表3.0</value>
+  </data>  
   <data name="txtRollingDailySettle" xml:space="preserve">
     <value>轉碼日結</value>
   </data>
@@ -12929,10 +12947,10 @@
     <value>櫃數表</value>
   </data>
   <data name="typeCALAGENTTYPERPT_Core" xml:space="preserve">
-    <value>身份重計報表</value>
+    <value>戶口身份判定報表</value>
   </data>
   <data name="typeCALAGENTTYPERPT_Report" xml:space="preserve">
-    <value>身份重計報表</value>
+    <value>戶口身份判定報表</value>
   </data>
   <data name="typeCAPITALDEPOSIT_Core" xml:space="preserve">
     <value>資金存入</value>
@@ -25799,21 +25817,33 @@
     <value>尊華-尊華會</value>
   </data>
   <data name="global_txtAgentAccountType_G01" xml:space="preserve">
-    <value>尊悅-標準</value>
+    <value>尊悅-新星</value>
   </data>
   <data name="global_txtAgentAccountType_G02" xml:space="preserve">
-    <value>尊悅-星級</value>
+    <value>尊悅-明星</value>
   </data>
   <data name="global_txtAgentAccountType_G03" xml:space="preserve">
+    <value>尊悅-明星+</value>
+  </data>
+  <data name="global_txtAgentAccountType_G04" xml:space="preserve">
+    <value>尊悅-星級</value>
+  </data>
+  <data name="global_txtAgentAccountType_G05" xml:space="preserve">
+    <value>尊悅-星級+</value>
+  </data>
+  <data name="global_txtAgentAccountType_G06" xml:space="preserve">
     <value>尊悅-王者</value>
   </data>
   <data name="global_txtAgentAccountType_A01" xml:space="preserve">
     <value>尊盈-太陽</value>
   </data>
   <data name="global_txtAgentAccountType_A02" xml:space="preserve">
-    <value>尊盈-卓越</value>
+    <value>尊盈-金太陽</value>
   </data>
   <data name="global_txtAgentAccountType_A03" xml:space="preserve">
+    <value>尊盈-卓越</value>
+  </data>
+  <data name="global_txtAgentAccountType_A04" xml:space="preserve">
     <value>尊盈-至尊</value>
   </data>
   <data name="global_txtAgentAccountType_S01" xml:space="preserve">
@@ -31493,6 +31523,21 @@
   <data name="msgEditAgentTypeNoChange" xml:space="preserve">
     <value>會員級別沒有變化</value>
   </data>
+  <data name="msgEditAgentTypeErr1" xml:space="preserve">
+    <value>身份限制，只能是尊皇</value>
+  </data>
+  <data name="msgEditAgentTypeErr2" xml:space="preserve">
+    <value>身份限制，只能是尊盈</value>
+  </data>
+  <data name="msgEditAgentTypeErr3" xml:space="preserve">
+    <value>上線身份限制，下線只能是尊盈</value>
+  </data>
+  <data name="msgEditAgentTypeErr4" xml:space="preserve">
+    <value>身份限制，只能是尊悅</value>
+  </data>
+  <data name="msgEditAgentTypeErr5" xml:space="preserve">
+    <value>上線身份限制，下線只能是尊悅</value>
+  </data>
   <data name="txtUpgradeRemark" xml:space="preserve">
     <value>升級註釋</value>
   </data>
@@ -31630,6 +31675,9 @@
   </data>
   <data name="txtDeptReqRoomAgentImportantLevel" xml:space="preserve">
     <value>戶口重視程度</value>
+  </data>
+  <data name="global_ImportantLevel" xml:space="preserve">
+    <value>重視程度</value>
   </data>
   <data name="global_SCSMS" xml:space="preserve">
     <value>SMS(SC)</value>
@@ -32038,7 +32086,7 @@
   </data>
   <data name="txtPokerSaveChange" xml:space="preserve">
     <value>儲存變更</value>
-    </data>
+  </data>
   <data name="typePOKERAGENTROLLANDWINLOSSRPT_Core" xml:space="preserve">
     <value>POKER玩家出碼及上下數報表</value>
   </data>
@@ -32179,14 +32227,13 @@
   </data>
   <data name="txtPokerWinLoss" xml:space="preserve">
     <value>Poker輸贏數(萬)</value>
-  </data>  
-   <data name="txtPokerIOUCommRate" xml:space="preserve">
-    <value>IOU佣金率(%)</value>
+  </data>
+  <data name="txtPokerIOUCommRate" xml:space="preserve">
+    <value>公U佣金率(%)</value>
   </data>
   <data name="txtPokerCashCommRate" xml:space="preserve">
     <value>現金佣金率(%)</value>
   </data>
-  
   <data name="wEnableAppsSetting" xml:space="preserve">
     <value>APPS</value>
   </data>
@@ -32227,7 +32274,7 @@
     <value>Poker 排行榜</value>
   </data>
   <data name="txtPokerIOUComm" xml:space="preserve">
-    <value>IOU佣金(萬)</value>
+    <value>公U佣金(萬)</value>
   </data>
   <data name="txtPokerCashComm" xml:space="preserve">
     <value>現金佣金(萬)</value>
@@ -32484,7 +32531,7 @@
   <data name="global_msgInfoBlackListType" xml:space="preserve">
     <value>必須輸入黑名單類型</value>
   </data>
- <data name="txtUpdateAccountType" xml:space="preserve">
+  <data name="txtUpdateAccountType" xml:space="preserve">
     <value>計算會籍</value>
   </data>
   <data name="action_RESETDEPTSTATUS_type" xml:space="preserve">
@@ -32522,9 +32569,6 @@
   </data>
   <data name="wTelExt_Incoming" xml:space="preserve">
     <value>來電內線</value>
-  </data>
-  <data name="txtShowInterCompanyInfo" xml:space="preserve">
-    <value>顯示中介人牌照公司名稱及編號</value>
   </data>
   <data name="txtPart5_Doc" xml:space="preserve">
     <value>第五部分: 文件</value>
@@ -32661,7 +32705,6 @@
   <data name="typeRREMITTANCERPTV2Cage_Report" xml:space="preserve">
     <value>匯款報表V2帳房用</value>
   </data>
-
   <data name="txtRemittanceRecStatus_1" xml:space="preserve">
     <value>排隊中</value>
   </data>
@@ -32701,7 +32744,7 @@
   <data name="txtRemittanceMcType_P" xml:space="preserve">
     <value>資金池</value>
   </data>
- <data name="txtPokerTranCheckIn" xml:space="preserve">
+  <data name="txtPokerTranCheckIn" xml:space="preserve">
     <value>POKER開場(管理層)</value>
   </data>
   <data name="txtPokerTranCheckOut" xml:space="preserve">
@@ -32809,10 +32852,235 @@
   <data name="SMS_REMITTANCETRAN" xml:space="preserve">
     <value>匯款系統訊息</value>
   </data>
+  <data name="txtPokerTableType_Texas" xml:space="preserve">
+    <value>德州</value>
+  </data>
+  <data name="txtPokerTableType_PLO" xml:space="preserve">
+    <value>奧馬哈</value>
+  </data>
+  <data name="txtPokerTableType" xml:space="preserve">
+    <value>賭枱類型</value>
+  </data>
+  <data name="btnPreStep" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="btnNextStep" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="txtPokerAgentTotalCommAmt" xml:space="preserve">
+    <value>總戶口佣金(萬)</value>
+  </data>
+  <data name="txtPokerCompTotalCommAmt" xml:space="preserve">
+    <value>總公司佣金(萬)</value>
+  </data>
   <data name="wCashOut_M" xml:space="preserve">
     <value>K錢(萬)</value>
   </data>
   <data name="txtFundProcessing" xml:space="preserve">
     <value>資金處理</value>
-  </data> 
+  </data>
+  <data name="typeSUNERP_CEFCREDITCONTRLV4_CORE" xml:space="preserve">
+    <value>信貸管理V4</value>
+  </data>
+  <data name="typeSUNERP_CEFCREDITTEAM_CORE" xml:space="preserve">
+    <value>信貸小組</value>
+  </data>
+  <data name="typeSUNERP_SEARCHPANELCONFIG_Core" xml:space="preserve">
+    <value>SUNERP過濾器設定</value>
+  </data>
+  <data name="typeDEPTREQUESTROOMPROGRESSRPT_Core" xml:space="preserve">
+    <value>滿足度報表</value>
+  </data>
+  <data name="typeDEPTREQUESTROOMPROGRESSRPT_CRMReport" xml:space="preserve">
+    <value>滿足度報表</value>
+  </data>
+  <data name="txtInputBtnNotClicked" xml:space="preserve">
+    <value>請按"輸入"鍵。</value>
+  </data>
+  <data name="txtEditableLookUpItemLst" xml:space="preserve">
+    <value>SUNERP系統設定</value>
+  </data>
+  <data name="txtLookUpItemRecCode" xml:space="preserve">
+    <value>編碼</value>
+  </data>
+  <data name="txtLookUpItemTitle" xml:space="preserve">
+    <value>標題</value>
+  </data>
+  <data name="txtRecCode" xml:space="preserve">
+    <value>編碼</value>
+  </data>
+  <data name="txtSUNERPLookUpItemMissingData" xml:space="preserve">
+    <value>請輸入類型、編碼、標題及狀態。</value>
+  </data>
+  <data name="typeSUNERP_APPROVAL_SETTING_Core" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="typeEDITABLELOOKUPITEMLST_Core" xml:space="preserve">
+    <value>SUNERP系統設定</value>
+  </data>
+  <data name="global_groupContact" xml:space="preserve">
+    <value>集團接觸</value>
+  </data>
+  <data name="txtPokerFundOutAmt10k" xml:space="preserve">
+    <value>退碼額(萬)</value>
+  </data>
+  <data name="txtPokerProsUnlimit_V1" xml:space="preserve">
+    <value>無限額</value>
+  </data>
+  <data name="txtPokerProsUnlimit_V2" xml:space="preserve">
+    <value>免柴額</value>
+  </data>
+  <data name="txtPokerProsUnlimit_V3" xml:space="preserve">
+    <value>無限額(柴)</value>
+  </data>
+  <data name="txtPokerProsCreditAmt" xml:space="preserve">
+    <value>Poker柴額</value>
+  </data>
+  <data name="txtGetPokerCommAmt" xml:space="preserve">
+    <value>抽佣</value>
+  </data>
+  <data name="txtGetPokerProsCreditAmt" xml:space="preserve">
+    <value>柴</value>
+  </data>
+  <data name="typeMarkerActionType_POKERPROS" xml:space="preserve">
+    <value>POKER柴</value>
+  </data>
+  <data name="txtPokerProsCreditAmt_10K" xml:space="preserve">
+    <value>Poker柴額(萬)</value>
+  </data>
+  <data name="global_btnPrintAll" xml:space="preserve">
+    <value>列印全部</value>
+  </data>
+  <data name="txtRollTranDtlStatus_SUSPEND" xml:space="preserve">
+    <value>暫存</value>
+  </data>
+  <data name="txtRollTranDtlStatus_FINISHED" xml:space="preserve">
+    <value>完場</value>
+  </data>
+  <data name="txtRollTranDtlStatus_ACTIVE" xml:space="preserve">
+    <value>未完場</value>
+  </data>
+  <data name="txtCreditControlExt_ApplyRecord" xml:space="preserve">
+    <value>申請紀錄</value>
+  </data>
+  <data name="txtCreditControlExt_SPECCOMM" xml:space="preserve">
+    <value>補回特批佣金差紀錄</value>
+  </data>
+  <data name="txtCreditControlExt_LatestDate" xml:space="preserve">
+    <value>對上申請日期</value>
+  </data>
+  <data name="txtCreditControlExt_LatestAmt" xml:space="preserve">
+    <value>對上申請金額</value>
+  </data>
+  <data name="txtCreditControlExt_IncludeLvl" xml:space="preserve">
+    <value>總(本戶 + 下線)</value>
+  </data>
+  <data name="txtCreditControlExt_PENALTY" xml:space="preserve">
+    <value>免息紀錄</value>
+  </data>
+  <data name="typeRROVETRANDETAILRPT_Report" xml:space="preserve">
+    <value>巨額交易資料報表</value>
+  </data>
+  <data name="txtFinish" xml:space="preserve">
+    <value>完場</value>
+  </data>
+  <data name="txtWorking" xml:space="preserve">
+    <value>開工</value>
+  </data>
+  <data name="typeRMEMBERSHIPRPT_Report" xml:space="preserve">
+    <value>會籍部報表</value>
+  </data>
+  <data name="txtDownLevel" xml:space="preserve">
+    <value>將降級</value>
+  </data>
+  <data name="txtHighDeposit" xml:space="preserve">
+    <value>大額</value>
+  </data>
+  <data name="txtHighDeposit1000" xml:space="preserve">
+    <value>大額1000</value>
+  </data>
+  <data name="txtHighDeposit3000" xml:space="preserve">
+    <value>大額3000</value>
+  </data>
+  <data name="txtHighDeposit5000" xml:space="preserve">
+    <value>大額5000</value>
+  </data>
+  <data name="txtMemberShipCard" xml:space="preserve">
+    <value>會籍卡</value>
+  </data>
+  <data name="txtNearlyUpDown" xml:space="preserve">
+    <value>將升降級</value>
+  </data>
+  <data name="txtUpLevel" xml:space="preserve">
+    <value>將升級</value>
+  </data>
+  <data name="txtInlucdeAgentType_Expense" xml:space="preserve">
+    <value>消費戶口</value>
+  </data>
+  <data name="txtInlucdeAgentType_Notype" xml:space="preserve">
+    <value>未分類戶口</value>
+  </data>
+  <data name="txtInlucdeAgentType_Sleep_A" xml:space="preserve">
+    <value>尊盈卡休息戶口</value>
+  </data>
+  <data name="txtInlucdeAgentType_Sleep_G" xml:space="preserve">
+    <value>尊悅卡休息戶口</value>
+  </data>
+  <data name="typeAGENTACCTYPEGUPDOWNLEVELRPT_Report" xml:space="preserve">
+    <value>尊悅會升降級報表</value>
+  </data>
+  <data name="txtSMSAgentAccountType_G" xml:space="preserve">
+    <value>尊悅客戶升級/降級</value>
+  </data>
+  <data name="txtAccountTypeKeep" xml:space="preserve">
+    <value>會籍保持身份</value>
+  </data>
+  <data name="txtAccountTypeUp" xml:space="preserve">
+    <value>會籍已升級</value>
+  </data>
+  <data name="txtExpCreditTotalAmt" xml:space="preserve">
+    <value>消費總額度:</value>
+  </data>
+  <data name="txtBigAmt" xml:space="preserve">
+    <value>大額</value>
+  </data>
+  <data name="txtGiantAmt" xml:space="preserve">
+    <value>巨額</value>
+  </data>
+  <data name="txtHighAmt" xml:space="preserve">
+    <value>高額</value>
+  </data>
+  <data name="typeRHIGHDEPOSITAGENTLSTRPT_Report" xml:space="preserve">
+    <value>大額名單報表</value>
+  </data>
+  <data name="txtBenefitLeftCount" xml:space="preserve">
+    <value>剩餘次數</value>
+  </data>
+  <data name="txtBenefitName" xml:space="preserve">
+    <value>禮遇名稱</value>
+  </data>
+  <data name="txtBenefitToList" xml:space="preserve">
+    <value>禮遇清單</value>
+  </data>
+  <data name="txtBenefitTotalCount" xml:space="preserve">
+    <value>總次數</value>
+  </data>
+  <data name="typeBENEFITTOLIST_Core" xml:space="preserve">
+    <value>禮遇清單</value>
+  </data>
+  <data name="txtUnlimited" xml:space="preserve">
+    <value>無限量</value>
+  </data>
+  <data name="SMS_CREDIT_CONTROL_CONTACT_RESPONSE" xml:space="preserve">
+    <value>SunPeople跟進戶口通報</value>
+  </data>
+  <data name="SMS_CREDIT_CONTROL_NOTICE" xml:space="preserve">
+    <value>SunPeople通報審批功能</value>
+  </data>
+  <data name="SMS_CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL" xml:space="preserve">
+    <value>SunPeople組別績效信息</value>
+  </data>
+  <data name="SMS_IOU_OVER_OUTSTANDING_HALF" xml:space="preserve">
+    <value>出M超批額一半通知</value>
+  </data>
 </root>

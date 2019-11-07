@@ -147,7 +147,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         var hotelFilter = this.RoomFilterVM.FilterLst.FirstOrDefault(item => item.Name == "Hotel") as AutoCompleteTextBoxFilterItem;
                         if (hotelFilter != null) {
                             var _regionCd = filter.SelectedItem?.Key;
-                            hotelFilter.ItemsSource = await Task.Run(() => HotelLst.Get(_regionCd, false));
+                            hotelFilter.ItemsSource = await Task.Run(() => HotelLst.Get(_regionCd, false, true));
                             hotelFilter.SelectedItem = null;
                         }
                         break;
@@ -350,6 +350,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private GetDeptRoomWeekCalendarSummaryRp LoadDeptRoomWeekCalendarSummaryData(IEnumerable<string> filterLst) {
             var _xmlFilter = $"<Filter {(filterLst?.Any() == true ? string.Join(" ", filterLst.Where(filter => !string.IsNullOrWhiteSpace(filter))) : string.Empty)} />";
             var _rt = new GetDeptRoomWeekCalendarSummaryRt {
+                pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
                 pFilterXML = _xmlFilter,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp

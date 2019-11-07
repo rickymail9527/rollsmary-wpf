@@ -141,6 +141,7 @@
         public const string SMS_MONTH_END_SETTLE_CANCEL_COMPLEX = "SMS_MONTH_END_SETTLE_CANCEL_COMPLEX";
 
         public const string SMS_EXPDAILY_COMPLEX = "SMS_EXPDAILY_COMPLEX";
+        public const string SMS_EXPDAILY_V3 = "SMS_EXPDAILY_V3";
 
         public const string SMS_IOU_HOLDCARD = "SMS_IOU_HOLDCARD";
         public const string SMS_IOURTN_HOLDCARD = "SMS_IOURTN_HOLDCARD";
@@ -415,7 +416,9 @@
         public const string POKER_CHECKOUT = "POKER_CHECKOUT";
         public const string POKERTRAN_CHECKIN = "POKERTRAN_CHECKIN";
         public const string POKERTRAN_CHECKOUT = "POKERTRAN_CHECKOUT";
-
+        public const string ACCOUNTTYPE_UP = "ACCOUNTTYPE_UP";
+        public const string ACCOUNTTYPE_KEEP = "ACCOUNTTYPE_KEEP";
+        public const string ROLLINGDAILY_V3 = "ROLLINGDAILY_V3";
 
         //OP#30626 卡消費管理增加發送信息功能
         public const string SMS_EXPENSE = "SMS_EXPENSE";
@@ -433,5 +436,14 @@
 
         //匯款系統訊息
         public const string REMITTANCETRAN = "REMITTANCETRAN";
+
+        //R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS
+        public const string SMS_AGENTACCOUNTTYPE_G = "SMS_AGENTACCOUNTTYPE_G";
+
+        public const string IOU_OVER_OUTSTANDING_HALF = "IOU_OVER_OUTSTANDING_HALF";
+
+        public const string CREDIT_CONTROL_CONTACT_RESPONSE = "CREDIT_CONTROL_CONTACT_RESPONSE";
+        public const string CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL = "CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL";
+        public const string CREDIT_CONTROL_NOTICE = "CREDIT_CONTROL_NOTICE";
     }
 }

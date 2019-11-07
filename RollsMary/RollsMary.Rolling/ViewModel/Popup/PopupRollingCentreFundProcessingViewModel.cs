@@ -588,7 +588,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                 _TransferXML = new List<Share.Models.RollingCentreExchange_TransferModel>();
 
-                if (wCashChipAmt > 0)
+                if (wCashChipAmt > 0 || wSuspend == 'Y')
                     _TransferXML.Add(new RollingCentreExchange_TransferModel {
                         wAgentCodeIn = wAgentCodeIn,
                         wType = "CHIP_I_DEPOSIT",

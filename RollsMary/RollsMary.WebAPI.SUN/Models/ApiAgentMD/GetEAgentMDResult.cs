@@ -1,19 +1,16 @@
 ﻿
 
 using Newtonsoft.Json;
-using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
-{
-    public class GetEAgentMDResult
-    {
+namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
+    public class GetEAgentMDResult {
         [JsonProperty("rowID")]
-        public long RowID{ get; set; }
+        public long RowID { get; set; }
         [JsonProperty("agentCodeIn")]
-        public string wAgentCodeIn{ get; set; }
+        public string AgentCodeIn { get; set; }
         [JsonProperty("updBy")]
-        public long wUpdBy{ get; set; }
+        public long UpdBy { get; set; }
         [JsonProperty("idNo")]
-        public string wIDNo{ get; set; }
+        public string IDNo { get; set; }
     }
 }

@@ -442,9 +442,9 @@
                                 x:Name="PART_TextBox"
                                 crm_util:TextBoxProxy.BindEnterKey="True"
                                 FocusVisualStyle="{x:Null}"
+                                Foreground="{TemplateBinding Foreground}"
                                 Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:DateTimeFormat StringFormat='yyyy-MM-dd'}, Mode=TwoWay}"
-                                Validation.ErrorTemplate="{x:Null}"
-                                Foreground="{TemplateBinding Foreground}">
+                                Validation.ErrorTemplate="{x:Null}">
                                 <DatePickerTextBox.Template>
                                     <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
                                         <Grid>
@@ -459,13 +459,13 @@
                             </DatePickerTextBox>
                             <TextBox
                                 x:Name="PART_SolarTextBox"
-                                IsReadOnly="True"
                                 Foreground="{TemplateBinding Foreground}"
+                                IsReadOnly="True"
                                 Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:yyyy-MM-dd}}" />
                             <TextBox
                                 x:Name="PART_LunarTextBox"
-                                IsReadOnly="True"
                                 Foreground="{TemplateBinding Foreground}"
+                                IsReadOnly="True"
                                 Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:ChineseCalendarFormat FormatType=YearMonthDay}}" />
                             <ToggleButton
                                 x:Name="PART_Button"

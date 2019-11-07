@@ -22,6 +22,12 @@ namespace RollsMary.WebAPI.POKER.Models {
         [JsonProperty(PropertyName = "agent_code_in")]
         public string pAgentCodeIn { get; set; }
 
+        [JsonProperty(PropertyName = "cage_code_in")]
+        public string pCageCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "comp_no")]
+        public int pCompNo { get; set; }
+
         [JsonProperty(PropertyName = "from_poker_date")]
         public DateTime? pFromPokerDate { get; set; }
 
@@ -176,6 +182,11 @@ namespace RollsMary.WebAPI.POKER.Models {
         [JsonProperty(PropertyName = "cage_code_in")]
         public string CageCodeIn { get; set; }
 
+
+        [JsonProperty(PropertyName = "rx_table_id")]
+        public long TableID { get; set; }
+
+
         [JsonProperty(PropertyName = "table_name")]
         public string TableCName { get; set; }
 
@@ -234,6 +245,9 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "upd_dt")]
         public DateTime? UpdDT { get; set; }
+
+        [JsonProperty(PropertyName = "table_type")]
+        public string TableType { get; set; }
 
         [JsonProperty(PropertyName = "play_list")]
         public List<PokerTranAgentItem> PlayList { get; set; }
@@ -408,6 +422,9 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "join_state")]
         public string AgentRecStage { get; set; }
+
+        [JsonProperty(PropertyName = "table_type")]
+        public string TableType { get; set; }
     }
 
     public class PokerTranAgentItem {
@@ -485,6 +502,18 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "poker_reserve_rid")]
         public long PokerReserveRID { get; set; }
+
+        [JsonProperty(PropertyName = "cust_photo")]
+        public string CustPhoto { get; set; }
+
+        [JsonProperty(PropertyName = "cust_nick_name")]
+        public string CustNickName { get; set; }
+
+        [JsonProperty(PropertyName = "poker_centre_rid")]
+        public long PokerCentreRID { get; set; }
+
+        [JsonProperty(PropertyName = "tel")]
+        public string tel { get; set; }
     }
 
 

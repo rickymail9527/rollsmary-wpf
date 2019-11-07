@@ -1014,7 +1014,7 @@
                                                     </Button>
 
                                                     <!--  BTN 存單  -->
-                                                    <!--<Button
+                                                    <Button
                                                         Width="50"
                                                         Margin="0,0,5,0"
                                                         Command="{Binding DataContext.OnHoldCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
@@ -1024,19 +1024,23 @@
                                                         <Button.Style>
                                                             <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                    <DataTrigger Binding="{Binding IsSuspend}" Value="false">
                                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                                     </DataTrigger>
 
-                                                    -->
-                                                    <!--<MultiDataTrigger>
+                                                                    <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+
+
+                                                                    <MultiDataTrigger>
                                                                         <MultiDataTrigger.Conditions>
                                                                             <Condition Binding="{Binding wCardStatus}" Value="C" />
                                                                             <Condition Binding="{Binding IsSuspend}" Value="false" />
                                                                         </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                                     </MultiDataTrigger>-->
-                                                    <!--
+
 
                                                                     <DataTrigger Binding="{Binding IsSuspend}" Value="true">
                                                                         <Setter Property="Content" Value="{x:Static lang:Lang.txtResume}" />
@@ -1050,7 +1054,7 @@
 
                                                             </Style>
                                                         </Button.Style>
-                                                    </Button>-->
+                                                    </Button>
 
                                                     <!--  BTN 存卡  -->
                                                     <!--<Button
@@ -2259,6 +2263,13 @@
                             <StackPanel>
                                 <!--  轉碼明細  -->
                                 <StackPanel Margin="0,0,0,10">
+                                    <StackPanel.Resources>
+                                        <CollectionViewSource x:Key="RollingTranDtlDataSource" Source="{Binding RollingTranDtlData}">
+                                            <CollectionViewSource.GroupDescriptions>
+                                                <PropertyGroupDescription PropertyName="wSection" />
+                                            </CollectionViewSource.GroupDescriptions>
+                                        </CollectionViewSource>
+                                    </StackPanel.Resources>
 
                                     <Border Style="{StaticResource BorderStyle_Header}">
                                         <StackPanel Orientation="Horizontal">
@@ -2291,10 +2302,43 @@
                                         VerticalAlignment="Stretch"
                                         b:AdornerBehaviour.Control="{StaticResource UcBusy2}"
                                         b:AdornerBehaviour.ShowAdorner="{Binding IsDtlBusy}"
-                                        ItemsSource="{Binding RollingTranDtlData}"
+                                        ItemsSource="{Binding Source={StaticResource RollingTranDtlDataSource}}"
                                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                         ScrollViewer.VerticalScrollBarVisibility="Auto"
                                         Tag="GetRollTranDtlByTranNoResult">
+                                        <b:ListViewEx.GroupStyle>
+                                            <GroupStyle>
+                                                <GroupStyle.ContainerStyle>
+                                                    <Style TargetType="{x:Type GroupItem}">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="{x:Type GroupItem}">
+                                                                    <StackPanel>
+                                                                        <StackPanel
+                                                                            x:Name="gridTemplate"
+                                                                            HorizontalAlignment="Right"
+                                                                            Background="White"
+                                                                            Orientation="Horizontal">
+                                                                            <TextBlock
+                                                                                MinWidth="750"
+                                                                                Foreground="Gray"
+                                                                                Text="{Binding Items[0].wSectionStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollTranDtlStatusLst.Options}}" />
+                                                                            <Button
+                                                                                Height="30"
+                                                                                Command="{Binding Path=DataContext.PrintRollDtlLstBySectionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                                CommandParameter="{Binding}"
+                                                                                Content="{x:Static lang:Lang.global_btnPrint}" />
+
+                                                                        </StackPanel>
+                                                                        <ItemsPresenter Margin="0,0,0,0" />
+                                                                    </StackPanel>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                </GroupStyle.ContainerStyle>
+                                            </GroupStyle>
+                                        </b:ListViewEx.GroupStyle>
                                         <b:ListViewEx.View>
                                             <GridView>
                                                 <GridViewColumn Header="{StaticResource PrintButton}">
@@ -2390,4 +2434,3 @@
         </DockPanel>
     </AdornerDecorator>
 </local:BaseCore>
-

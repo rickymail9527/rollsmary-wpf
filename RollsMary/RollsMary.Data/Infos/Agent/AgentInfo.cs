@@ -11,6 +11,7 @@ using RollsMary.Share.Resources;
 using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
+using System.Data.Linq;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -2210,6 +2211,56 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        public List<SetDocumentResult> SetDocumentWithThumbnail_Resize(GetDocumentByIdResult DocResult, ref int? pErrCode, ref string pMsg) {
+            List<SetDocumentResult> _rtnLst = null;
+            List<SetDocumentWithThumbnail_ResizeResult> _rtnLst2 = null;
+            var _orgImg = DocResult.CastWithPropertyNames<GetDocumentResult>();
+            List<GetDocumentResult> photoLst = new List<GetDocumentResult>();
+            photoLst.Add(_orgImg);
+            SetDocument_AgentRt pRt = new SetDocument_AgentRt() {
+                //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
+                bActionType = 'U',
+                pDocumentModel = photoLst,
+                pByteFile = DocResult.wFileData.ToArray(),
+                bMainCompNo = 99
+            };
+
+            var _guid = string.IsNullOrEmpty(pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?
+                Share.Global.Func.GenGuid("DOC") :
+                pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
+
+            pRt.pDocumentModel.ForEach(m => m.wGuid = _guid);
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    if (pRt.pDocumentModel.FirstOrDefault().wSizeType == '\0') { pRt.pDocumentModel.FirstOrDefault().wSizeType = 'O'; }
+                    string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    //if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
+                    if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper())) {
+                        _rtnLst2 = _dc.SetDocumentWithThumbnail_Resize(pXML, pRt.bActionType, pRt.bMainCompNo, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 30), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                        if (_rtnLst2 != null && _rtnLst2.Count > 0)
+                            _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();
+                    }
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<SetDocumentResult> SetDocumentWithAgentContract(SetDocumentWithAgentContractRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetDocumentResult> _rtnLst = null;
             try {
@@ -2718,6 +2769,25 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        //2019-10-18 OP#34202 Add消費總額度
+        public List<GetAgentPointExpCreditResult> GetAgentPointExpCredit(GetAgentPointExpCreditRt pRt, ref string pMsg) {
+            List<GetAgentPointExpCreditResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentPointExpCredit(pRt.pAgentCodeIn).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         public List<GetDLAgentExpCreditResult> GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt, ref string pMsg) {
             List<GetDLAgentExpCreditResult> _rtnList = null;
@@ -5212,19 +5282,19 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
-        public List<DailyAgentAccountTypeUpDownV3Result> DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt, ref int? pErrCode, ref string pMsg) {
-            List<DailyAgentAccountTypeUpDownV3Result> _rtnList = null;
+        public List<DailyAgentAccountTypeUpDownV4Result> DailyAgentAccountTypeUpDownV4(DailyAgentAccountTypeUpDownV4Rt pRt, ref int? pErrCode, ref string pMsg) {
+            List<DailyAgentAccountTypeUpDownV4Result> _rtnList = null;
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.DailyAgentAccountTypeUpDownV3(pRt.pAgentCodeIn, pRt.pDate, pRt.pIsUpdate, pRt.pIsKeepLog).ToList();
+                    _rtnList = _dc.DailyAgentAccountTypeUpDownV4(pRt.pAgentCodeIn, pRt.pDate, pRt.pIsUpdate, pRt.pIsKeepLog, pRt.pIsManual, pRt.pFilterJson, pRt.pUpdBy).ToList();
                 }
                 pErrCode = 0;
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("DailyAgentAccountTypeUpDownV3", _ex);
+                AcsUtils.WriteEvtLog("DailyAgentAccountTypeUpDownV4", _ex);
                 throw new Exception(_ex.Message);
             }
         }

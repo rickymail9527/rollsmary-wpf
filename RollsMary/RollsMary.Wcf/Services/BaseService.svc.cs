@@ -2308,6 +2308,45 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        //2019-10-24 OP#34366 [新會籍] 查數易介面內新增禮遇清單 call api 
+        public BenefitToListRp GetAgentBenefitToList(GetAgentCRMBarByKeyRt pRt) {
+            BenefitToListRp _rp = new BenefitToListRp();
+            List<BenefitToList_Data> _BenefitToList_Data = new List<BenefitToList_Data>();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                List<RollsMary.Data.Api.ResponseModels.BenefitToList_Data> _rtnResult = new List<RollsMary.Data.Api.ResponseModels.BenefitToList_Data>();
+                _rtnResult = _info.GetAgentBenefitToList(pRt, ref _msg);
+                if (_rtnResult != null && _rtnResult.Count > 0) {
+                    foreach (var item in _rtnResult) {
+                        _BenefitToList_Data.Add(new BenefitToList_Data() {
+                            id = item.id,
+                            user_condition_name = item.user_condition_name,
+                            user_condition_value = item.user_condition_value,
+                            benefit_category = item.benefit_category,
+                            benefit_type_name = item.benefit_type_name,
+                            benefit_type_icon_url = item.benefit_type_icon_url,
+                            count_total = (item.count_total == -1) ? Share.Resources.Lang.txtUnlimited : item.count_total.ToString(),
+                            count_unused = (item.count_unused == -1) ? Share.Resources.Lang.txtUnlimited : item.count_unused.ToString(),
+                            count_exchanging = item.count_exchanging,
+                            count_exchanged = item.count_exchanged,
+                            count_cancelled = item.count_cancelled,
+
+                        });
+                    }
+                }
+                if (_BenefitToList_Data != null) {
+                    _rp.wData = _BenefitToList_Data;
+                }
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
         public SUNCRM_GetAgentScheduleByDateRp SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt) {
             SUNCRM_GetAgentScheduleByDateRp _rp = new SUNCRM_GetAgentScheduleByDateRp();
 

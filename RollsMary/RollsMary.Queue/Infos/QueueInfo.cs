@@ -1083,7 +1083,8 @@ namespace RollsMary.Queue.Infos {
                                                            SMSTemplateType.SMS_SCMV3_EASYBET_AGENT_DAILY,
                                                            SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT,
                                                            SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT,
-                                                           SMSTemplateType.SMS_AGENTPROFILECREDITSET
+                                                           SMSTemplateType.SMS_AGENTPROFILECREDITSET,
+                                                           SMSTemplateType.SMS_AGENTACCOUNTTYPE_G,
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT, SMSTemplateType.SMS_CUSTWINLOSS_OPEN,
                                                           SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
@@ -1200,6 +1201,19 @@ namespace RollsMary.Queue.Infos {
                                 _smsEbolaTemplateType = TemplateType.SMS_EXPDAILY_COMPLEX;
                                 _smsTemplateType = SMSTemplateType.SMS_EXPDAILY_COMPLEX;
                                 _smsType = SMSTemplateType.SMS_EXPDAILY_COMPLEX.ToString();
+
+                                if (!string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                                    _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                    _smsEbolaKey = "DailyExp";
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsDataObj = pRt.pData;
+                                }
+                                break;
+                            case SMSTemplateType.SMS_EXPDAILY_V3:
+                                _smsEbolaTemplateType = TemplateType.SMS_EXPDAILY_V3;
+                                _smsTemplateType = SMSTemplateType.SMS_EXPDAILY_V3;
+                                _smsType = SMSTemplateType.SMS_EXPDAILY_V3.ToString();
 
                                 if (!string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
                                     _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
@@ -2669,8 +2683,8 @@ namespace RollsMary.Queue.Infos {
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY:
-                                #region SMS_AGENTPROFILECONDITIONSET_CREDIT
-                                GetSMSAgentProfileConditionSetMarkerReturnDayResult _agentProfileConditionSetMarkerReturnDay = _dc.GetSMSAgentProfileConditionSetMarkerReturnDay(pRt.pRowID, pRt.pFromMarkerReturnDay,pRt.pToMarkerReturnDay,pRt.pYearMth).FirstOrDefault();
+                                #region SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY
+                                GetSMSAgentProfileConditionSetMarkerReturnDayResult _agentProfileConditionSetMarkerReturnDay = _dc.GetSMSAgentProfileConditionSetMarkerReturnDay(pRt.pRowID, pRt.pFromMarkerReturnDay, pRt.pToMarkerReturnDay, pRt.pYearMth).FirstOrDefault();
                                 _smsEbolaTemplateType = TemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY;
                                 _smsTemplateType = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY;
                                 _smsType = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY.ToString();
@@ -2679,6 +2693,19 @@ namespace RollsMary.Queue.Infos {
                                 _smsEbolaKey = "AgentProfile";
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsDataObj = _agentProfileConditionSetMarkerReturnDay;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_AGENTACCOUNTTYPE_G:
+                                #region SMS_AGENTACCOUNTTYPE_G
+                                GetSMSAgentAccountType_GResult _agentAccountType_G = _dc.GetSMSAgentAccountType_G(pRt.pRowID).FirstOrDefault();
+                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "DEVELOP", "Y").ToList();//發給股東的MD和VIP主跟進人
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENTACCOUNTTYPE_G;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENTACCOUNTTYPE_G;
+                                _smsType = SMSTemplateType.SMS_AGENTACCOUNTTYPE_G.ToString();
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsEbolaKey = "AgentAccountType";
+                                _smsDataObj = _agentAccountType_G;
                                 break;
                                 #endregion
 
@@ -2829,6 +2856,9 @@ namespace RollsMary.Queue.Infos {
                                 if (pRt.pSMSType == SMSTemplateType.SMS_EXPDAILY_COMPLEX) {
                                     (_smsDataObj as Model.DailyExpModel).wWrittenLang = "HKG";
                                 }
+                                if (pRt.pSMSType == SMSTemplateType.SMS_EXPDAILY_V3) {
+                                    (_smsDataObj as Model.DailyExpModelV3).wWrittenLang = "HKG";
+                                }
                                 //R#55392, OP#19874  ExchangeData加上Queue處理發SMS
                                 if (pRt.pSMSType == SMSTemplateType.SMS_BPLAY_SETTLEPROCESS) {
                                     (_smsDataObj as ChipTranStoreModel).wWrittenLang = __Lang.HKG;
@@ -2875,7 +2905,8 @@ namespace RollsMary.Queue.Infos {
                                 pRt.pSMSType != SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW && _smsTemplateType != SMSTemplateType.SMS_CRM_DEPTRESPROOM_CL2 &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELEBET_CHANGE_ZONE &&
-                                pRt.pSMSType != SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY && pRt.pSMSType != SMSTemplateType.SMS_AGENTPROFILECREDITSET) {
+                                pRt.pSMSType != SMSTemplateType.SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY && pRt.pSMSType != SMSTemplateType.SMS_AGENTPROFILECREDITSET &&
+                                pRt.pSMSType != SMSTemplateType.SMS_AGENTACCOUNTTYPE_G) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_SCMV3_TELB_NEWCUSTOMER)) {
 
@@ -3799,6 +3830,51 @@ namespace RollsMary.Queue.Infos {
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("DailyExpRollingSMS_Error", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetDailyExpPointSMSV3(DateTime pDate, string pSettleYearMth, string pAgentCodeIn) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    int _timeout = _dc.CommandTimeout;
+                    string pMsg = string.Empty;
+
+                    Model.DailyExpModelV3 _DailyExp = new Model.DailyExpModelV3();
+                    _dc.CommandTimeout = 5 * 60; // Set Time out
+                    List<GetDailyExpPointSMSDtlResult> _dailyExpDtl = _dc.GetDailyExpPointSMSDtl(pAgentCodeIn, "mac01", pDate).ToList();
+                    _dc.CommandTimeout = _timeout; // Reset Time out
+
+                    WriteEvtLog("SetDailyExpPointSMSV3", string.Format("Total agent count: {0}", _dailyExpDtl.Count()));
+
+                    foreach (GetDailyExpPointSMSDtlResult _rtn in _dailyExpDtl) {
+                        _DailyExp = _rtn.CastWithPropertyNames<Model.DailyExpModelV3>();
+
+                        GetAgent_ByKeyResult _agent = _dc.GetAgent_ByKey(_DailyExp.wAgentCodeIn).FirstOrDefault();
+                        _DailyExp.wWrittenLang = _agent.wWrittenLang;
+
+                        pMsg = "";
+                        SetTransferSMSRt pRt = new SetTransferSMSRt();
+                        pRt.pAgentCodeIn = _rtn.wAgentCodeIn;
+                        pRt.pDate = pDate;
+                        pRt.pSMSType = SMSTemplateType.SMS_EXPDAILY_V3;
+                        pRt.bMainCompNo = 10;
+                        pRt.pCompNo = 10;
+                        pRt.pCageCodeIn = "1000000001";
+                        pRt.pUpdBy = 1000000000;
+                        pRt.pData = _DailyExp;
+
+                        try {
+                            SetTransferSMS(pRt, ref pMsg);
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex); ;
+                            throw new Exception(_ex.Message);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetDailyExpPointSMSV3", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -4804,6 +4880,27 @@ namespace RollsMary.Queue.Infos {
                 pRt.pToMarkerReturnDay = pToMarkerReturnDay;
                 pRt.pYearMth = pYearMth;
                 pRt.pSMSType = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY;
+                pRt.bMainCompNo = 95;
+                try {
+                    SetTransferSMS(pRt, ref pMsg);
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex);
+                    throw new Exception(_ex.Message);
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetAgentAccountType_GSMS(long pRowID) {
+            try {
+                string pMsg = string.Empty;
+
+                // Send SMS	
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pRowID = pRowID;
+                pRt.pSMSType = SMSTemplateType.SMS_AGENTACCOUNTTYPE_G;
                 pRt.bMainCompNo = 95;
                 try {
                     SetTransferSMS(pRt, ref pMsg);
@@ -6515,5 +6612,22 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
+        public void SetSMSQueProcsIOUForOverOutstandingHalf(string pGuid, bool? pIsSpecial, ref int? pErrCode, ref string ErrMsg) {
+            try {
+
+                try {
+                    using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                        dc.SetSMSQueProcsIOUForOverOutstandingHalf(pGuid, pIsSpecial, ref pErrCode, ref ErrMsg);
+                    }
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex); ;
+                    throw new Exception(_ex.Message);
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

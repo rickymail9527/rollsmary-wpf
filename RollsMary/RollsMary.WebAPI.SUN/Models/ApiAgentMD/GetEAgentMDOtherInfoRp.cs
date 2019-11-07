@@ -1,56 +1,56 @@
 ﻿using Newtonsoft.Json;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
-{
-    public class GetEAgentMDOtherInfoRp
-    {
+namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
+    public class GetEAgentMDOtherInfoRp {
         [JsonProperty("rowID")]
-        public long RowID{ get; set; }
+        public long RowID { get; set; }
         [JsonProperty("category")]
-        public string wCategory{ get; set; }
+        public string Category { get; set; }
         [JsonProperty("seq")]
-        public int wSeq{ get; set; }
+        public int Seq { get; set; }
         [JsonProperty("fromYear")]
-        public int wFromYear { get; set; }
+        public int FromYear { get; set; }
         [JsonProperty("fromMonth")]
-        public int wFromMonth { get; set; }
+        public int FromMonth { get; set; }
         [JsonProperty("toYear")]
-        public int wToYear { get; set; }
+        public int ToYear { get; set; }
         [JsonProperty("toMonth")]
-        public int wToMonth { get; set; }
+        public int ToMonth { get; set; }
         [JsonProperty("otherComp")]
-        public string wOtherComp{ get; set; }
+        public string OtherComp { get; set; }
         [JsonProperty("operateTopAmt")]
-        public decimal wOperateTopAmt{ get; set; }
+        public decimal OperateTopAmt { get; set; }
         [JsonProperty("operateAvgAmt")]
-        public decimal wOperateAvgAmt{ get; set; }
+        public decimal OperateAvgAmt { get; set; }
         [JsonProperty("currCode")]
-        public string wCurrCode{ get; set; }
+        public string CurrCode { get; set; }
         [JsonProperty("rollingMonthAmt")]
-        public decimal wRollingMonthAmt{ get; set; }
+        public decimal RollingMonthAmt { get; set; }
         [JsonProperty("detailRemark")]
-        public string wDetailRemark{ get; set; }
+        public string DetailRemark { get; set; }
         [JsonProperty("detailValue")]
-        public string wDetailValue{ get; set; }
+        public string DetailValue { get; set; }
         [JsonProperty("creditAmt")]
-        public decimal wCreditAmt{ get; set; }
+        public decimal CreditAmt { get; set; }
         [JsonProperty("outstandingAmt")]
-        public decimal wOutstandingAmt{ get; set; }
+        public decimal OutstandingAmt { get; set; }
         [JsonProperty("creditDate")]
-        public System.Nullable<System.DateTime> wCreditDate{ get; set; }
+        public System.Nullable<System.DateTime> CreditDate { get; set; }
         [JsonProperty("otherCasino")]
-        public string wOtherCasino{ get; set; }
+        public string OtherCasino { get; set; }
         [JsonProperty("capitalAmt")]
-        public decimal wCapitalAmt{ get; set; }
+        public decimal CapitalAmt { get; set; }
         [JsonProperty("updBy")]
-        public long wUpdBy { get; set; }
+        public long UpdBy { get; set; }
         [JsonProperty("updDt")]
-        public System.DateTime wUpdDt { get; set; }
+        public System.DateTime UpdDt { get; set; }
         [JsonProperty("remark")]
-        public string wRemark { get; set; }
+        public string Remark { get; set; }
+        [JsonProperty("gamblingType")]
+        public string GamblingType { get; set; }
         [JsonProperty("updByCName")]
-        public string wUpdCName { get; set; }
+        public string UpdCName { get; set; }
         [JsonProperty("updByNickName")]
-        public string wUpdNickName { get; set; }
+        public string UpdNickName { get; set; }
     }
 }

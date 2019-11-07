@@ -3,6 +3,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Poker.Model;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Poker.ViewModel.Popup {
     public class PopupPokerCentreConfirmViewModel : ViewModelBase {
@@ -22,6 +23,11 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
         public override void Preload() {
             PokerCentreConfirmModel = (PokerCentreConfirmModel)ParamIn;
+            if (PokerCentreConfirmModel.wFundActionType == "FUNDIN") {
+                PokerCentreConfirmModel.wFundActionType_Display = Lang.txtPokerActualAmt;
+            } else {
+                PokerCentreConfirmModel.wFundActionType_Display = Lang.txtPokerRecType_FundOut;
+            }
             base.Preload();
         }
 
@@ -53,7 +59,5 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
 
         #endregion RelayCommand
-
-
     }
 }
