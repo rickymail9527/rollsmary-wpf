@@ -5,6 +5,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Drawing;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -38,13 +39,10 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["D2"].Value = __compMainName;
                 _tempWS.Cells["F2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
 
-                int _tempStartRow = 4;
+                int _sRow = 4;
 
                 if (_allLst != null && _allLst.Count > 0) {
-                    string _sRow = "";
-
                     foreach (var _item in _allLst) {
-                        _sRow = _tempStartRow.ToString();
                         _tempWS.Cells["A" + _sRow].Value = _item.YearMonth;//月份
                         _tempWS.Cells["B" + _sRow].Value = _item.wDrinkGrp;//積分類別
                         _tempWS.Cells["C" + _sRow].Value = _item.WynnCommon;//通/永
@@ -52,10 +50,11 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["E" + _sRow].Value = (_item.TotalAmt == null || _item.TotalAmt == 0) ? null : ((decimal)_item.TotalAmt / 10000).ToString(ConstantString.STR_AMT_FORMAT); //總額   
                         _tempWS.Cells["F" + _sRow].Value = _item.LocationGrp;//地區
 
-                        _tempStartRow++;
+                        FormatCell(_tempWS, _sRow - 1);
+                        _sRow++;
                     }
                 } else {
-                    _tempWS.Cells["A" + _tempStartRow.ToString()].Value = Lang.txtMsgNoRecord;
+                    _tempWS.Cells["A" + _sRow.ToString()].Value = Lang.txtMsgNoRecord;
                 }
                 return ExportExcelStream(__excel);
             } catch (Exception ex) {
@@ -64,6 +63,11 @@ namespace RollsMary.Data.Infos.Report {
             }
 
             return __streamArr;
+        }
+        private void FormatCell(ExcelWorksheet ws, int currRow) {
+            for (int i = 0; i < 6; i++) {
+                ws.Rows[currRow].Cells[i].Style.Borders.SetBorders(MultipleBorders.All, Color.Black, LineStyle.Thin);
+            }
         }
     }
 }
