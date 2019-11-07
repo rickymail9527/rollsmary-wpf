@@ -13457,9 +13457,21 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             int CurrRow = 0;
             int _MainTitle_RowHeight = 1425;
             var CreditControlExtSummary__SPECCOMM = LstCreditControlExtSummary.Where(q => q.lvAgent == "N" && q.RecType == "SPECCOMM").FirstOrDefault();
+            if (CreditControlExtSummary__SPECCOMM == null) {
+                CreditControlExtSummary__SPECCOMM = new DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult { Cnt = 0, InputDate = null, TotalAmt = 0, LatestAmt = 0 };
+            }
             var CreditControlExtSummary__SPECCOMM_Lvl = LstCreditControlExtSummary.Where(q => q.lvAgent == "Y" && q.RecType == "SPECCOMM").FirstOrDefault();
+            if (CreditControlExtSummary__SPECCOMM_Lvl == null) {
+                CreditControlExtSummary__SPECCOMM_Lvl = new DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult { Cnt = 0, InputDate = null, TotalAmt = 0, LatestAmt = 0 };
+            }
             var CreditControlExtSummary__PENALTY = LstCreditControlExtSummary.Where(q => q.lvAgent == "N" && q.RecType == "PENALTY").FirstOrDefault();
+            if (CreditControlExtSummary__PENALTY == null) {
+                CreditControlExtSummary__PENALTY = new DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult { Cnt = 0, InputDate = null, TotalAmt = 0, LatestAmt = 0 };
+            }
             var CreditControlExtSummary__PENALTY_lvl = LstCreditControlExtSummary.Where(q => q.lvAgent == "Y" && q.RecType == "PENALTY").FirstOrDefault();
+            if (CreditControlExtSummary__PENALTY_lvl == null) {
+                CreditControlExtSummary__PENALTY_lvl = new DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult { Cnt = 0, InputDate = null, TotalAmt = 0, LatestAmt = 0 };
+            }
 
 
 
