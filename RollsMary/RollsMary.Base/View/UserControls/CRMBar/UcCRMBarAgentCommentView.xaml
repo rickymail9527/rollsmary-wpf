@@ -49,20 +49,6 @@
                                                 <DataTemplate>
                                                     <StackPanel Background="#ecf5fe">
                                                         <StackPanel Orientation="Horizontal">
-
-                                                            <!--<TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap" FontWeight="Bold"/>
-
-                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
-
-
-                                                            <TextBlock
-                                                                MaxWidth="300"
-                                                                Margin="2,0,0,0"
-                                                                HorizontalAlignment="Left"
-                                                                Text="{Binding wContent}"
-                                                                TextWrapping="Wrap" />
-                                                        </StackPanel>
-                                                        <StackPanel Orientation="Horizontal">
                                                             <TextBlock
                                                                 Margin="2,0,0,0"
                                                                 HorizontalAlignment="Left"
@@ -83,6 +69,21 @@
                                                                 </TextBlock.InputBindings>
                                                             </TextBlock>
                                                         </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <!--<TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap" FontWeight="Bold"/>
+
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
+
+
+                                                            <TextBlock
+                                                                MaxWidth="300"
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Text="{Binding wContent}"
+                                                                TextWrapping="Wrap" />
+                                                        </StackPanel>
+
                                                         <StackPanel Orientation="Horizontal">
 
                                                             <TextBlock
@@ -163,19 +164,6 @@
                                                 <DataTemplate>
                                                     <StackPanel>
                                                         <StackPanel Orientation="Horizontal">
-
-                                                            <!--<TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap" FontWeight="Bold"/>
-
-
-                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
-                                                            <TextBlock
-                                                                MaxWidth="300"
-                                                                Margin="2,0,0,0"
-                                                                HorizontalAlignment="Left"
-                                                                Text="{Binding wContent}"
-                                                                TextWrapping="Wrap" />
-                                                        </StackPanel>
-                                                        <StackPanel Orientation="Horizontal">
                                                             <TextBlock
                                                                 Margin="2,0,0,0"
                                                                 HorizontalAlignment="Left"
@@ -196,6 +184,20 @@
                                                                 </TextBlock.InputBindings>
                                                             </TextBlock>
                                                         </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <!--<TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap" FontWeight="Bold"/>
+
+
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
+                                                            <TextBlock
+                                                                MaxWidth="300"
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Text="{Binding wContent}"
+                                                                TextWrapping="Wrap" />
+                                                        </StackPanel>
+
 
                                                         <StackPanel Orientation="Horizontal">
 

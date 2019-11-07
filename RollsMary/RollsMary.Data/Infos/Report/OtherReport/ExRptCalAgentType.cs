@@ -122,8 +122,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["L" + _rowNum].Style.NumberFormat = "0.####%";
                         _ws.Cells["M" + _rowNum].Value = _totalCap == 0 ? 0 : _rec.wPlace_GamblersCapital / _totalCap;
                         _ws.Cells["M" + _rowNum].Style.NumberFormat = "0.####%";
-                        _ws.Cells["N" + _rowNum].Value = _rec.wPlace_AgentCapital;
-                        _ws.Cells["O" + _rowNum].Value = _rec.wPlace_GamblersCapital;
+                        _ws.Cells["N" + _rowNum].Value = (_rec.wPlace_AgentCapital ?? 0) / 10000;
+                        _ws.Cells["O" + _rowNum].Value = (_rec.wPlace_GamblersCapital ?? 0) / 10000;
                         _ws.Cells["P" + _rowNum].Value = _totalTimes == 0 ? 0 : _rec.wPlace_AgentCount / _totalTimes;
                         _ws.Cells["P" + _rowNum].Style.NumberFormat = "0.####%";
                         _ws.Cells["Q" + _rowNum].Value = _totalTimes == 0 ? 0 : _rec.wPlace_GamblersCount / _totalTimes;
@@ -134,8 +134,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["T" + _rowNum].Style.NumberFormat = "0.####%";
                         _ws.Cells["U" + _rowNum].Value = _downLineTotalCap == 0 ? 0 : _rec.wPlace_DownGamblersCapital / _downLineTotalCap;
                         _ws.Cells["U" + _rowNum].Style.NumberFormat = "0.####%";
-                        _ws.Cells["V" + _rowNum].Value = _rec.wPlace_DownAgentCapital;
-                        _ws.Cells["W" + _rowNum].Value = _rec.wPlace_DownGamblersCapital;
+                        _ws.Cells["V" + _rowNum].Value = (_rec.wPlace_DownAgentCapital ?? 0) / 10000;
+                        _ws.Cells["W" + _rowNum].Value = (_rec.wPlace_DownGamblersCapital ?? 0) / 10000;
                         _ws.Cells["X" + _rowNum].Value = _downLineTotalTimes == 0 ? 0 : _rec.wPlace_DownAgentCount / _downLineTotalTimes;
                         _ws.Cells["X" + _rowNum].Style.NumberFormat = "0.####%";
                         _ws.Cells["Y" + _rowNum].Value = _downLineTotalTimes == 0 ? 0 : _rec.wPlace_DownGamblersCount / _downLineTotalTimes;
