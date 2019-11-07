@@ -5738,6 +5738,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                     _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtRemark;
                     _ws.Cells["J" + (CurrRow + 1)].Value = _rc.wRemark.Trim();
+                    _ws.Cells["J" + (CurrRow + 1)].Style.WrapText = true;
 
                     FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -9362,7 +9363,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtRemark;       //備註
                     _ws.Cells["J" + (CurrRow + 1)].Value = LstProfleAcctCompInfo[i].wRemark;
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                    FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 51);
+                    FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 51, true);
                     _ws.Cells["A" + (CurrRow + 1)].Row.Height += RowHeight;
                     currentRowHeight += _ws.Cells["A" + (CurrRow + 1)].Row.Height;
 
