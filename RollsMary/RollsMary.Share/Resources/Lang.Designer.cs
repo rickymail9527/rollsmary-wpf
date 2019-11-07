@@ -77208,6 +77208,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 月結總積分報表.
+        /// </summary>
+        public static string typeRMONTHTOTALPOINTRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRMONTHTOTALPOINTRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會計部用.
         /// </summary>
         public static string typeRMTEADJREPFORACRPT_Report {

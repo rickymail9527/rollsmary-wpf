@@ -32936,4 +32936,7 @@
   <data name="txtUnlimited" xml:space="preserve">
     <value>無限量</value>
   </data>
+  <data name="typeRMONTHTOTALPOINTRPT_Report" xml:space="preserve">
+    <value>月結總積分報表</value>
+  </data>
 </root>

@@ -15052,4 +15052,15 @@
       <Column Name="wHighDepositAmtHKD" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMonthTotalPoint" Method="GetRptMonthTotalPoint">
+    <Parameter Name="pYearMonth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetRptMonthTotalPointResult">
+      <Column Name="YearMonth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wDrinkGrp" Type="System.String" DbType="NVarChar(4) NOT NULL" CanBeNull="false" />
+      <Column Name="WynnCommon" Type="System.String" DbType="NVarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="TotalAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="LocationGrp" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

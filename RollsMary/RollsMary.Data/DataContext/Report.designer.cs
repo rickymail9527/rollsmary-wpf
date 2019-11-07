@@ -3714,6 +3714,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetRptHighDepositAgentLstResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMonthTotalPoint")]
+		public ISingleResult<GetRptMonthTotalPointResult> GetRptMonthTotalPoint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMonth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMonth);
+			return ((ISingleResult<GetRptMonthTotalPointResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -203779,6 +203786,122 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wHighDepositAmtHKD != value))
 				{
 					this._wHighDepositAmtHKD = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMonthTotalPointResult
+	{
+		
+		private string _YearMonth;
+		
+		private string _wDrinkGrp;
+		
+		private string _WynnCommon;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<decimal> _TotalAmt;
+		
+		private string _LocationGrp;
+		
+		public GetRptMonthTotalPointResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YearMonth", DbType="VarChar(6)")]
+		public string YearMonth
+		{
+			get
+			{
+				return this._YearMonth;
+			}
+			set
+			{
+				if ((this._YearMonth != value))
+				{
+					this._YearMonth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkGrp", DbType="NVarChar(4) NOT NULL", CanBeNull=false)]
+		public string wDrinkGrp
+		{
+			get
+			{
+				return this._wDrinkGrp;
+			}
+			set
+			{
+				if ((this._wDrinkGrp != value))
+				{
+					this._wDrinkGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WynnCommon", DbType="NVarChar(2) NOT NULL", CanBeNull=false)]
+		public string WynnCommon
+		{
+			get
+			{
+				return this._WynnCommon;
+			}
+			set
+			{
+				if ((this._WynnCommon != value))
+				{
+					this._WynnCommon = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalAmt", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> TotalAmt
+		{
+			get
+			{
+				return this._TotalAmt;
+			}
+			set
+			{
+				if ((this._TotalAmt != value))
+				{
+					this._TotalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LocationGrp", DbType="NVarChar(15)")]
+		public string LocationGrp
+		{
+			get
+			{
+				return this._LocationGrp;
+			}
+			set
+			{
+				if ((this._LocationGrp != value))
+				{
+					this._LocationGrp = value;
 				}
 			}
 		}
