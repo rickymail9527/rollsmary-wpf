@@ -3721,7 +3721,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void EditRemarkHisData(object pRecord) {
-            Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() {
+            Check_ActionCodeProcess("EDIT", new Base.Model.EditAgentRemarkHisMessage() {
                 RowId = ((GetAgentRemarkHisForAgentSummayResult)pRecord).RowID,
                 pActionType = 'U',
                 bActionType = ActionType.EDIT
@@ -3782,7 +3782,7 @@ namespace RollsMary.Agent.ViewModel {
         private void OnAddNewAgentRemarkHisCommand() {
             try {
                 if ((!string.IsNullOrEmpty(AgentSummaryData.wAgentCodeIn)) || AgentSummaryData.wAgentCodeIn != ".") {
-                    Check_ActionCodeProcess("INSERT", new EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentSummaryData.wAgentCodeIn }, ViewModelCode.AGENTREMARKHISLST);
+                    Check_ActionCodeProcess("INSERT", new Base.Model.EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentSummaryData.wAgentCodeIn }, ViewModelCode.AGENTREMARKHISLST);
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);

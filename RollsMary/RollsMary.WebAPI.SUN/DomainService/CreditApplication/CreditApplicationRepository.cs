@@ -6,52 +6,43 @@ using RollsMary.WebAPI.SUN.Models.AutoMapper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 
-namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication
-{
-    public class CreditApplicationRepository : BaseRepository, ICreditApplicationRepository
-    {
+namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
+    public class CreditApplicationRepository : BaseRepository, ICreditApplicationRepository {
         private IAutoMapper _autoMapper;
-        public CreditApplicationRepository(IAutoMapper pAutoMapper)
-        {
+        public CreditApplicationRepository(IAutoMapper pAutoMapper) {
             _autoMapper = pAutoMapper;
         }
-        public List<GetCreditApplicationTotalItemRp> RetrieveCreditApplicationTotalByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords)
-        {
+        public List<GetCreditApplicationTotalItemRp> RetrieveCreditApplicationTotalByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords) {
             Func<SUN_SUNERPDataContext, List<GetCreditApplicationTotalItemRp>> logic =
                 dc => _autoMapper.Mapper.Map<IEnumerable<SUN_GetCreditApplicationTotalByStatusResult>, IEnumerable<GetCreditApplicationTotalItemRp>>(dc.SUN_GetCreditApplicationTotalByStatus(pUserID, pCreditType, pRecStatusKeys, pKeywords)).ToList();
             return RetrieveDataFromSUNERP(logic);
         }
 
-        public Tuple<int, List<GetCreditApplicationListItemRp>> RetrieveCreditApplicationListByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords, int pPage, int pPageSize)
-        {
+        public Tuple<int, List<GetCreditApplicationListItemRp>> RetrieveCreditApplicationListByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords, int pPage, int pPageSize) {
             Func<SUN_SUNERPDataContext, Tuple<int, List<GetCreditApplicationListItemRp>>> logic =
-                dc =>
-                {
+                dc => {
                     var recordCount = dc.SUN_GetCreditApplicationTotalByStatus(pUserID, pCreditType, pRecStatusKeys, pKeywords).Select(r => r.Total).Sum() ?? 0;
-                    var result = dc.SUN_GetCreditApplicationListByStatus(pUserID, pCreditType, pRecStatusKeys, pKeywords, pPage, pPageSize).GroupBy(record => new
-                        {
-                            record.RowID,
-                            record.CreditTranRID,
-                            record.RefNo,
-                            record.CreatedBy,
-                            record.CreatedByName,
-                            record.RecStatus,
-                            record.CreditType,
-                            record.CurDateTime,
-                            record.AgentCodeIn,
-                            record.AgentCode_Display,
-                            record.AgentCName,
-                            record.AgentEName,
-                            record.AgentNickName,
-                            record.AgentAccountType,
-                            record.AgentType,
-                            record.CurrCode,
-                            record.AppliedAmt
-                        })
-                    .Select(record => new GetCreditApplicationListItemRp()
-                    {
+                    var result = dc.SUN_GetCreditApplicationListByStatus(pUserID, pCreditType, pRecStatusKeys, pKeywords, pPage, pPageSize).GroupBy(record => new {
+                        record.RowID,
+                        record.CreditTranRID,
+                        record.RefNo,
+                        record.CreatedBy,
+                        record.CreatedByName,
+                        record.RecStatus,
+                        record.CreditType,
+                        record.CurDateTime,
+                        record.AgentCodeIn,
+                        record.AgentCode_Display,
+                        record.AgentCName,
+                        record.AgentEName,
+                        record.AgentNickName,
+                        record.AgentAccountType,
+                        record.AgentType,
+                        record.CurrCode,
+                        record.AppliedAmt
+                    })
+                    .Select(record => new GetCreditApplicationListItemRp() {
                         RowID = record.Key.RowID.Value,
                         CreditTranRID = record.Key.CreditTranRID,
                         RefNo = record.Key.RefNo,
@@ -77,19 +68,16 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication
             return RetrieveDataFromSUNERP(logic);
         }
 
-        public GetCreditApplicationResultRp RetrieveCreditApplicationBy(long pRowID, long pUserID)
-        {
+        public GetCreditApplicationResultRp RetrieveCreditApplicationBy(long pRowID, long pUserID) {
             Func<SUN_SUNERPDataContext, GetCreditApplicationResultRp> logic =
-                dc => _autoMapper.Mapper.Map<SUN_GetCreditApplicationResult, GetCreditApplicationResultRp>(dc.SUN_GetCreditApplication(pRowID, pUserID).FirstOrDefault());
+                dc => _autoMapper.Mapper.Map<SUN_GetCreditApplicationResult, GetCreditApplicationResultRp>(dc.SUN_GetCreditApplication(pRowID, pUserID, false).FirstOrDefault());
             return RetrieveDataFromSUNERP(logic);
         }
 
-        public SetCreditApplicationRp SetCreditApplication(long? rowID, long executedBy, string pAgentCodeIn, char? pRecStatus, string pCreditType, DateTime? pEffectiveDate, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, string pAppliedReason, string pExaminedReason, char pActionType, bool pIsExamined, int pMainCompNo)
-        {
+        public SetCreditApplicationRp SetCreditApplication(long? rowID, long executedBy, string pAgentCodeIn, char? pRecStatus, string pCreditType, DateTime? pEffectiveDate, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, string pAppliedReason, string pExaminedReason, char pActionType, bool pIsExamined, int pMainCompNo) {
 
             Func<SUN_SUNERPDataContext, SetCreditApplicationRp> logic =
-                dc =>
-                {
+                dc => {
                     int? errCode = null;
                     string errMsg = null;
                     SetCreditApplicationRp rp = new SetCreditApplicationRp();

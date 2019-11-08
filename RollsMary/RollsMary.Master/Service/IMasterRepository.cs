@@ -164,5 +164,13 @@ namespace RollsMary.Master.Service {
         GetTeamTelByRidRp GetTeamTelByRid(GetTeamTelByRidRt pRt);
         Task<GetTeamTelByRidRp> GetTeamTelByRidAsync(GetTeamTelByRidRt pRt);
         String SetUsrSMSTel1(SetUsrSMSTel1Rt pRt);
+
+        GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes();
+
+        Task<GetEditableLookUpItemRp> GetEditableLookUpItem(GetEditableLookUpItemRt pRt);
+
+        Task<GetLookUpItemByRowIDRp> GetLookUpItemByRowID(long RowID);
+
+        Task<String> SetLookUpItem(List<GetLookUpItemByRowIDResult> pLookUpItemData, ActionType pActionType);
     }
 }

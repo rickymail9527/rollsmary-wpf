@@ -77,7 +77,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -383,6 +383,7 @@
     <Compile Include="Info\DataAccessObject.cs" />
     <Compile Include="Models\ApiAgent\FileInfoRt.cs" />
     <Compile Include="Models\ApiAgent\GetCageAndAgentMDInfo.cs" />
+    <Compile Include="Models\ApiCreditApplication\SetCreditApplicationResubmittedRt.cs" />
     <Compile Include="Models\ApiGeneral\GetDocumentByCategoryTypeRp.cs" />
     <Compile Include="Models\ApiGeneral\GetDocumentByRowIDRp.cs" />
     <Compile Include="Models\ApiGeneral\DownloadDocumentRt.cs" />
@@ -449,13 +450,25 @@
     <Compile Include="Models\ApiSUNTrip\SetBookingHotel.cs" />
     <Compile Include="Models\ApiSUNTrip\SetHotelRequest.cs" />
     <Compile Include="Models\ApiSUNTrip\SUNTripApiBase.cs" />
+    <Compile Include="Models\ApiSUNTrip\UpdateHotelRequest.cs" />
     <Compile Include="Models\ApiSUNVIP\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />
     <Compile Include="Models\ApiSUNVIP\getDeptRoomRequestRecordList.cs" />
     <Compile Include="Models\ApiSUNVIP\GetRequestOrderList.cs" />
-    <Compile Include="Models\ApiSUN\GetAgentByAgentCode_UserControlRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetAgentByAgentCode_UserControlRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByNoticeGrpRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetTotalCreditApplicationsRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByRowIDRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetGroupContact_ByAgentCodeInRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\SetCreditControlNoticeRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetAgentInfoByQRRt.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByNoticeGrpRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByRowIDRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetGroupContact_ByAgentCodeInRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditNoticeGroupListRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\SetCreditControlNoticeRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetTotalCreditApplicationsRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetAgentInfoByQRRp.cs" />
     <Compile Include="Models\AutoMapper\AutoMapperBase.cs" />
     <Compile Include="Models\AutoMapper\IAutoMapper.cs" />
@@ -605,6 +618,7 @@
     <Compile Include="Validator\AgentMD\SetEAgentMDCompInfoValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDInfoBaseValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDRtValidator.cs" />
+    <Compile Include="Validator\CreditApplication\SetCreditApplicationResubmittedRtValidator.cs" />
     <Compile Include="Validator\General\DownloadDocumentRtValidator.cs" />
     <Compile Include="Validator\Agent\GetAgentDocumentListRtValidator.cs" />
     <Compile Include="Validator\Agent\SetDocumentsRtValidator.cs" />
@@ -657,7 +671,9 @@
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CRMReportService\" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="DataContext\SUNVIP.dbml.layout">
       <DependentUpon>SUNVIP.dbml</DependentUpon>
@@ -667,9 +683,6 @@
     <None Include="DataContext\SUNMDKPI.dbml.layout">
       <DependentUpon>SUNMDKPI.dbml</DependentUpon>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\CRMReportService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -118,7 +118,7 @@ namespace RollsMary.Agent.ViewModel {
 
         //Command Function
         public override void Run_AddCommand() {
-            ModelBase _param = new EditAgentRemarkHisMessage() { RowId = -1, bActionType = ActionType.INSERT, pActionType = 'I' };
+            ModelBase _param = new Base.Model.EditAgentRemarkHisMessage() { RowId = -1, bActionType = ActionType.INSERT, pActionType = 'I' };
             CreatePageAgentRemarkHisDtl(_param);
             base.Run_AddCommand();
         }
@@ -330,7 +330,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void EditData(object pRecord) {
-            Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() { RowId = ((GetAgentRemarkHisResult)pRecord).RowID, pActionType = 'U', bActionType = ActionType.EDIT });
+            Check_ActionCodeProcess("EDIT", new Base.Model.EditAgentRemarkHisMessage() { RowId = ((GetAgentRemarkHisResult)pRecord).RowID, pActionType = 'U', bActionType = ActionType.EDIT });
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -351,7 +351,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private void PreloadData() {
             SearchStr_Org = _spvm.GetSearchStr();
-            Check_ActionCodeProcess("SEARCH", new EditAgentRemarkHisMessage() { bActionType = ActionType.SEARCH });
+            Check_ActionCodeProcess("SEARCH", new Base.Model.EditAgentRemarkHisMessage() { bActionType = ActionType.SEARCH });
         }
 
         void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {

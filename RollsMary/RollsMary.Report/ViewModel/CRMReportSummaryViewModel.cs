@@ -1263,8 +1263,8 @@ namespace RollsMary.Report.ViewModel {
                     }
                 }
 
-                _strExtend = string.Format("pReport={0}&pShift={1}&pCompMainNo={2}&pLineGrp={3}&pLoginLocation={4}&pLoginLocName={5}&pLangCode={6}",
-                    __crtFunCd, LoginInfo.wInputShift, LoginInfo.wCompMainNo, LoginInfo.wLineGrp, LoginInfo.wLocation, LoginInfo.wLocationName, LoginInfo.wPrintoutLang);
+                _strExtend = string.Format("pReport={0}&pShift={1}&pCompMainNo={2}&pCompCName={3}&pLineGrp={4}&pLoginLocation={5}&pLoginLocName={6}&pLangCode={7}",
+                    __crtFunCd, LoginInfo.wInputShift, LoginInfo.wCompMainNo, LoginInfo.wCompCName, LoginInfo.wLineGrp, LoginInfo.wLocation, LoginInfo.wLocationName, LoginInfo.wPrintoutLang);
                 string _value = String.Empty;
                 foreach (var item in this.paramList) {
                     ParamType _tmpType = Utils.ParseEnum<ParamType>(item.wParamType);

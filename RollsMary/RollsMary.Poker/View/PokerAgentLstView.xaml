@@ -25,7 +25,7 @@
         <TextBlock
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typePOKERNEWSDTL_Core}" />
+            Text="{x:Static lang:Lang.typePOKERAGENTLST_Core}" />
 
         <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
 

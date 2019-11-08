@@ -93,7 +93,7 @@ namespace RollsMary.Agent.ViewModel {
                     if (base.BaseIsTelB) {
                         _IsVisableAutoOp = false;
                     } else {
-                        _IsVisableAutoOp = ((EditAgentRemarkHisMessage)ParamIn).pActionType == 'I' ? true : false;
+                        _IsVisableAutoOp = ((Base.Model.EditAgentRemarkHisMessage)ParamIn).pActionType == 'I' ? true : false;
                     }
                 }
                 return _IsVisableAutoOp;
@@ -307,7 +307,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private async void LoadData() {
-            var param = ((EditAgentRemarkHisMessage)ParamIn);
+            var param = ((Base.Model.EditAgentRemarkHisMessage)ParamIn);
             if (base.BaseIsTelB) {
                 OnSelectAllCommand("P");
             }
@@ -368,7 +368,7 @@ namespace RollsMary.Agent.ViewModel {
         }
         private async void SaveData() {
             //AgentRemarkResult.wAgentCodeIn = UcAgentCdVM.wAgentCodeIn;
-            var param = (EditAgentRemarkHisMessage)ParamIn;
+            var param = (Base.Model.EditAgentRemarkHisMessage)ParamIn;
             AgentRemarkResult.wUpdBy = base.UpdateUserRid ?? 0;
             AgentRemarkResult.wUpdDt = Utils.Now;
             if (param.pActionType == 'I') {

@@ -894,6 +894,9 @@
     <Compile Include="ResponseModels\Core\GetSysTableTypeRp.cs" />
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Master\GetLookUpItemByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Master\GetEditableLookUpItemTypesRp.cs" />
+    <Compile Include="ResponseModels\Master\GetEditableLookUpItemRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDContactNotesByRefRIDRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPitTranCustList_PokerRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollManagementLstRp.cs" />
@@ -917,6 +920,7 @@
     <Compile Include="ResponseModels\Poker\GetPokerTranAgentLstForPlaceV2Rp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTranAgentLstWithProvisionalbyFilterRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTranLstWithProvisionalRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetPokerRollingCentreResponseRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerProvisionalAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />

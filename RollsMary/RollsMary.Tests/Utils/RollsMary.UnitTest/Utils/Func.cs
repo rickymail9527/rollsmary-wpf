@@ -868,6 +868,17 @@ namespace RollsMary.UnitTest {
                             }
                             */
 
+                            // for testing (capture the result for review the accurate of input)
+                            string _captureReturnList = "N";
+                            if (pRtnList != null && _captureReturnList == "Y") {
+                                if ((pRtnList is IList) && ((IList)pRtnList).Count > 0) {
+                                    _returnData = JsonConvert.SerializeObject(pRtnList);
+                                    _returnData = _returnData.Substring(0, (_returnData.Length > 50 ? 50 : _returnData.Length));
+                                } else {
+                                    _returnData = "None";
+                                }
+                            }
+
                             // method return OK or return list 有 record    
                             if ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec)) {
                                 // check time limit exceed (timeout)
@@ -887,8 +898,13 @@ namespace RollsMary.UnitTest {
                                 _testResult = "Pass";
                             }
                         } else {
-                            _testResult = "Fail";
-                            _sMessage = pRtnMsg;
+                            if (pRtnMsg != "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
+                                _sMessage = "Expected Case [Fail]: " + "Basic Test case is passed";
+                                _testResult = "Pass";
+                            } else {
+                                _testResult = "Fail";
+                                _sMessage = pRtnMsg;
+                            }
                         }
                     } else if (IsCompareUnitTestCase(pTestCase.wType)) {
                         // Result Compare Check Case

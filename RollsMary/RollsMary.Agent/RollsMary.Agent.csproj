@@ -180,7 +180,6 @@
     <Compile Include="Model\Messages\EditAgentManagerMessage.cs" />
     <Compile Include="Model\Messages\CalendarSelectedMessage.cs" />
     <Compile Include="Model\Messages\EditAgentMessage.cs" />
-    <Compile Include="Model\Messages\EditAgentRemarkHisMessage.cs" />
     <Compile Include="Model\Messages\EditAgentRevoTranMessage.cs" />
     <Compile Include="Model\Messages\EditCustomerMessage.cs" />
     <Compile Include="Model\Messages\ExpTranModel.cs" />

@@ -1,22 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Web;
-using RollsMary.Share.Global.Constants;
-using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
-using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
+﻿using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 
-namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
-{
-    public interface IAgentMDService
-    {
+namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
+    public interface IAgentMDService {
         GetEAgentMDResult RetrieveEAgentMD(string pAgentCodeIn);
 
-        GetEAgentMDCompInfoListRp RetrieveEAgentMDCompInfo(string pAgentCodeIn, long pUserID);
+        GetEAgentMDCompInfoListRp RetrieveEAgentMDCompInfo(string pAgentCodeIn);
 
-        GetEAgentMDOtherInfoListRp RetrieveEAgentMDOtherInfo(string pAgentCodeIn, long pUserID);
+        GetEAgentMDOtherInfoListRp RetrieveEAgentMDOtherInfo(string pAgentCodeIn);
 
-        GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIsNew, long pUserID);
+        GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIsNew);
 
         SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, long pUpdBy);
 

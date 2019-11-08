@@ -9392,7 +9392,7 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<decimal> wCashAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wCashRatioField;
+        private decimal wCashRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wCashRatioAmtField;
@@ -9413,7 +9413,7 @@ namespace RollsMary.Rolling.RollingService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wCustTypeField;
+        private System.Nullable<char> wCustTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wDailyBalField;
@@ -9449,7 +9449,7 @@ namespace RollsMary.Rolling.RollingService {
         private char wIsLocalCapitalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsMthInterestRollField;
+        private System.Nullable<char> wIsMthInterestRollField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsSkipNationField;
@@ -9464,7 +9464,7 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<decimal> wMIOURatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wMIOURatioAmtField;
+        private System.Nullable<decimal> wMIOURatioAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMonthField;
@@ -9519,6 +9519,12 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wSectionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSectionStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
@@ -9852,7 +9858,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wCashRatio {
+        public decimal wCashRatio {
             get {
                 return this.wCashRatioField;
             }
@@ -9943,7 +9949,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wCustType {
+        public System.Nullable<char> wCustType {
             get {
                 return this.wCustTypeField;
             }
@@ -10099,7 +10105,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsMthInterestRoll {
+        public System.Nullable<char> wIsMthInterestRoll {
             get {
                 return this.wIsMthInterestRollField;
             }
@@ -10164,7 +10170,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wMIOURatioAmt {
+        public System.Nullable<decimal> wMIOURatioAmt {
             get {
                 return this.wMIOURatioAmtField;
             }
@@ -10406,6 +10412,32 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wRollingField.Equals(value) != true)) {
                     this.wRollingField = value;
                     this.RaisePropertyChanged("wRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wSection {
+            get {
+                return this.wSectionField;
+            }
+            set {
+                if ((this.wSectionField.Equals(value) != true)) {
+                    this.wSectionField = value;
+                    this.RaisePropertyChanged("wSection");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSectionStatus {
+            get {
+                return this.wSectionStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSectionStatusField, value) != true)) {
+                    this.wSectionStatusField = value;
+                    this.RaisePropertyChanged("wSectionStatus");
                 }
             }
         }
@@ -13576,7 +13608,7 @@ namespace RollsMary.Rolling.RollingService {
         private RollsMary.Share.Models.RollingCentreExchangeModel[] pRollingXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Models.RollingCentreCheckOut_TransferModel[] pTransferXMLField;
+        private RollsMary.Share.Models.RollingCentreExchange_TransferModel[] pTransferXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pTryRunField;
@@ -13618,7 +13650,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Models.RollingCentreCheckOut_TransferModel[] pTransferXML {
+        public RollsMary.Share.Models.RollingCentreExchange_TransferModel[] pTransferXML {
             get {
                 return this.pTransferXMLField;
             }
@@ -13666,10 +13698,10 @@ namespace RollsMary.Rolling.RollingService {
         private string pGUIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Models.RollingCentreExchangeV2Model[] pRollingXMLField;
+        private RollsMary.Share.Models.RollingCentreExchangeModel[] pRollingXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Models.RollingCentreCheckOut_TransferV2Model[] pTransferXMLField;
+        private RollsMary.Share.Models.RollingCentreExchange_TransferModel[] pTransferXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pTryRunField;
@@ -13698,7 +13730,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Models.RollingCentreExchangeV2Model[] pRollingXML {
+        public RollsMary.Share.Models.RollingCentreExchangeModel[] pRollingXML {
             get {
                 return this.pRollingXMLField;
             }
@@ -13711,7 +13743,7 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Models.RollingCentreCheckOut_TransferV2Model[] pTransferXML {
+        public RollsMary.Share.Models.RollingCentreExchange_TransferModel[] pTransferXML {
             get {
                 return this.pTransferXMLField;
             }

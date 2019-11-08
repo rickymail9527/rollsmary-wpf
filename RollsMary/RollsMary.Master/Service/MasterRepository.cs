@@ -418,8 +418,7 @@ namespace RollsMary.Master.Service {
                 try {
                     _rtn = await _client.SetShiftAuthAsync(pRt);
 
-                }
-                catch (Exception ex) {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -990,8 +989,7 @@ namespace RollsMary.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTeamLst_ByUsrAsync(pRt);
-                }
-                catch (Exception ex) {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1127,8 +1125,7 @@ namespace RollsMary.Master.Service {
                     _rtn = await _client.GetRollingCentreSpecialSetLstAsync(pRt);
                 }
 
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 throw ex;
             }
             return _rtn;
@@ -1141,12 +1138,62 @@ namespace RollsMary.Master.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.SetProcessRollingCentreSpecialSetAsync(pRt);
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 throw ex;
             }
             return _rtn;
         }
+
+        #region SUNERP LookUpItem
+        public GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes() {
+            GetEditableLookUpItemTypesRp _rtn = new GetEditableLookUpItemTypesRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetEditableLookUpItemTypes();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetEditableLookUpItemRp> GetEditableLookUpItem(GetEditableLookUpItemRt pRt) {
+            GetEditableLookUpItemRp _rtn = new GetEditableLookUpItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetEditableLookUpItemAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetLookUpItemByRowIDRp> GetLookUpItemByRowID(long RowID) {
+            GetLookUpItemByRowIDRp _rtn = new GetLookUpItemByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetLookUpItemByRowIDAsync(new GetByRowIdRt() { RowID = RowID, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<String> SetLookUpItem(List<GetLookUpItemByRowIDResult> pLookUpItemData, ActionType pActionType) {
+            string _rtn = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    char _actionType = Func.ActionBitwiseToActionString(pActionType);
+                    _rtn = await _client.SetLookUpItemAsync(new SetLookUpItemRt() { pData = pLookUpItemData.ToArray(), pUpdBy = LoginInfo.wUserRid ?? 0, bMainCompNo = LoginInfo.wCompMainNo, bActionType = _actionType });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
         #region sunerp UsrSMSTel
         public GetTeamTelByRidRp GetTeamTelByRid(GetTeamTelByRidRt pRt) {
             GetTeamTelByRidRp _rtn = new GetTeamTelByRidRp();

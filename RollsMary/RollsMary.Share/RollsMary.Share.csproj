@@ -180,6 +180,7 @@
     <Compile Include="Global\Constants\RecordStatus.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
     <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
     <Compile Include="Global\OptionLst\HighDepositLvlOptLst.cs" />
     <Compile Include="Global\OptionLst\HighLevelOptLst.cs" />
@@ -194,6 +195,8 @@
     <Compile Include="Global\OptionLst\LogTypeBlackListOptLst.cs" />
     <Compile Include="Global\OptionLst\NationalityOptionLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerCommAmtTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerTableTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
@@ -264,9 +267,12 @@
     <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
+    <Compile Include="Global\OptionLst\RoveStoreTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoveTranTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\SeatNumberList.cs" />
+    <Compile Include="Global\OptionLst\SUNERPLookUpItem\LookUpItemRecStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />
@@ -1026,12 +1032,10 @@
     <Compile Include="Models\PlaceOfIssueModel.cs" />
     <Compile Include="Models\NationModel.cs" />
     <Compile Include="Models\RollingCardCodeModel.cs" />
-    <Compile Include="Models\RollingCentreCheckOutModel.cs" />
-    <Compile Include="Models\RollingCentreCheckOut_TransferV2Model.cs" />
-    <Compile Include="Models\RollingCentreExchangeV2Model.cs" />
+    <Compile Include="Models\RollingCentreExchangeModel.cs" />
     <Compile Include="Models\RollingCentrePokerModel.cs" />
     <Compile Include="Models\RollingCentreRtnCurr_TransferModel.cs" />
-    <Compile Include="Models\RollingCentreCheckOut_TransferModel.cs" />
+    <Compile Include="Models\RollingCentreExchange_TransferModel.cs" />
     <Compile Include="Models\RollingCentreChipIDtlModel.cs" />
     <Compile Include="Models\RollingCentreChipIModel.cs" />
     <Compile Include="Models\RollingCentreModel.cs" />
@@ -1853,6 +1857,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\IOU_Return_Mac.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\groupContact.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\Card_A01.jpg" />

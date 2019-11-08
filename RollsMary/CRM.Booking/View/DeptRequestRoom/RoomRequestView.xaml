@@ -2596,7 +2596,8 @@
                                             <TextBlock.Background>
                                                 <VisualBrush Stretch="Uniform">
                                                     <VisualBrush.Visual>
-                                                        <Ellipse Width="22" Height="22">
+                                                        <Ellipse Width="22" Height="22" Fill="{Binding ImportantColor}"/>
+                                                        <!--<Ellipse Width="22" Height="22">
                                                             <Ellipse.Style>
                                                                 <Style TargetType="{x:Type Ellipse}">
                                                                     <Style.Triggers>
@@ -2615,7 +2616,7 @@
                                                                     </Style.Triggers>
                                                                 </Style>
                                                             </Ellipse.Style>
-                                                        </Ellipse>
+                                                        </Ellipse>-->
                                                     </VisualBrush.Visual>
                                                 </VisualBrush>
                                             </TextBlock.Background>

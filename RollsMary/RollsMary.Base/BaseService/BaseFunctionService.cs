@@ -25,7 +25,7 @@ namespace RollsMary.Base.ViewModel {
 
     public partial class ViewModelBase : GalaSoft.MvvmLight.ViewModelBase, IDisposable {
 
-        private void Base_Pop_Page(object pValue) {
+        public void Base_Pop_Page(object pValue) {
             if (pValue == null) return;
             string _pPage = (pValue as object[])[0].ToString();
             string _pValue = (pValue as object[])[1].ToString();

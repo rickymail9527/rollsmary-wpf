@@ -625,7 +625,7 @@
     <Compile Include="Extend\Poker\GetPokerProvisionalAgentResult.cs" />
     <Compile Include="Extend\Poker\GetPokerTranAgentLstWithProvisionalbyFilterResult.cs" />
     <Compile Include="Extend\Poker\GetPokerNewsResult.cs" />
-    <Compile Include="Extend\Poker\GetPokerTranAgentLstForPlaceV2Result.cs" />
+    <Compile Include="Extend\Poker\GetPokerTranAgentLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerReserveLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerTranAgentCapitalLstResult.cs" />
     <Compile Include="Extend\Poker\GetPokerSettleItemSetResult.cs" />
@@ -837,13 +837,14 @@
     <Compile Include="Infos\Poker\PokerInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptPokerAgentRollAndWinLoss.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptRemittanceTranListReport.cs" />
-    <Compile Include="Infos\Report\AgentReport\ExRptAgentRemarkHis.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptOperateExternalV2.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReport.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptMembership.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptMonthTotalPoint.cs" />
+    <Compile Include="Infos\Report\AgentReport\ExRptAgentRemarkHis.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRoveTranDetail.cs" />
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListTranLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReportV2_Cage.cs" />
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
@@ -2007,6 +2008,7 @@
     <Compile Include="RequestModels\Marketing\GetDocumentByCategoryType_MarketingRt.cs" />
     <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
+    <Compile Include="RequestModels\Master\GetEditableLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
     <Compile Include="RequestModels\Marker\GetIVRActionVerifyRequestDtlByRidRt.cs" />
@@ -2030,6 +2032,7 @@
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetRollingCentreSpecialSetLstRt.cs" />
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
+    <Compile Include="RequestModels\Master\SetLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\SetProcessRollingCentreSpecialSetRt.cs" />
     <Compile Include="RequestModels\Master\SetUsrSMSTel1Rt.cs" />
     <Compile Include="RequestModels\Others\GetRptRemittanceTranCageRt.cs" />
@@ -2127,6 +2130,7 @@
     <Compile Include="RequestModels\Poker\GetPokerTranLstWithProvisionalRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerAgentRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerProvisionalAgentRt.cs" />
+    <Compile Include="RequestModels\Poker\SetPokerRollingCentreResponseRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerNewsRt.cs" />
@@ -4116,8 +4120,8 @@
     </None>
     <None Include="DataContext\CRMBar.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>CRMBar.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>CRMBar.designer.cs</LastGenOutput>
     </None>
     <None Include="DataContext\CRMSMS.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

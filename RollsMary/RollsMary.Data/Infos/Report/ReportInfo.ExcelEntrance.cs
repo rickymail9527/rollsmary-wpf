@@ -549,6 +549,14 @@ namespace RollsMary.Data.Infos {
 
                 #endregion GrpReport_RoveTranReprt
 
+                //2019-10-14 Add OP#34160, FEATURE 巨額交易報告書()
+                #region 巨額交易資料報表Rove(RROVETRANDETAILRPT)
+                //巨額交易資料報表Rove                 
+                case "RROVETRANDETAILRPT":
+                    _rpt = new ExRptRoveTranDetail(__valCollect);
+                    break;
+                #endregion 
+
                 #region 私營報表(ROPERATEEXTERNALRPT)
 
                 //私營報表                  --ok
