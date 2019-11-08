@@ -221,6 +221,7 @@
     <Compile Include="Model\IOUCallingListModel.cs" />
     <Compile Include="Model\IVRActionVerifyRequestModel.cs" />
     <Compile Include="Model\IVRDirectCallingModel.cs" />
+    <Compile Include="Model\MDAgentInfoModel.cs" />
     <Compile Include="Model\MDAgentTripSubTtlModel.cs" />
     <Compile Include="Model\MDAgentTripDataList_Month_MDDModel.cs" />
     <Compile Include="Model\MDAgentTripSubDtlList_Month_MDDModel.cs" />

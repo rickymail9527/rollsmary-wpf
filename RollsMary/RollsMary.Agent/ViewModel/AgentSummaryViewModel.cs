@@ -4875,7 +4875,15 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.MDAGENTINFODTL:
-                    CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn });
+                    //CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn });
+
+                    MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
+                        AgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                        AgentCode_Display = AgentSummaryData.wAgentCode_Display,
+                        AgentCName = AgentSummaryData.wCName
+                    };
+
+                    CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView", "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.UPDATE, true, false);
                     break;
 
                 case ViewModelCode.AGENTSMSMESSAGE:
