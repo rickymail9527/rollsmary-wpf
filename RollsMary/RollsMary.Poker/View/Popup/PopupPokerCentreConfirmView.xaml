@@ -84,10 +84,20 @@
                             Grid.Column="0"
                             HorizontalAlignment="Right"
                             Orientation="Horizontal">
-                            <TextBlock
-                                FontSize="40"
-                                Style="{StaticResource FooterStyle}"
-                                Text="{Binding wFundActionType_Display}" />
+                            <TextBlock FontSize="40" Text="{Binding wFundActionType_Display}">
+                                <TextBlock.Style>
+                                    <Style BasedOn="{StaticResource FooterStyle}" TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="False">
+                                                <Setter Property="Foreground" Value="Red" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding wChipAmt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
+                                                <Setter Property="Foreground" Value="Blue" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </StackPanel>
 
                         <!--  <StackPanel

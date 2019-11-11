@@ -1307,7 +1307,7 @@ namespace RollsMary.Poker.ViewModel {
                     new Model.PokerCentreConfirmModel() {
                         wCName = wAgentCName,
                         wCurrCode = wCurrCode,
-                        wChipAmt = FundOutAmtTal,
+                        wChipAmt = FundOutAmtTal * (-1),
                         wAgentCodeIn_Display = wAgentCodeIn_Display,
                         wFundActionType = "FUNDOUT"
                     });
