@@ -33083,4 +33083,7 @@
   <data name="SMS_IOU_OVER_OUTSTANDING_HALF" xml:space="preserve">
     <value>出M超批額一半通知</value>
   </data>
+  <data name="typeEDITABLELOOKUPITEMDTL_Core" xml:space="preserve">
+    <value>SUNERP系統設定</value>
+  </data>
 </root>

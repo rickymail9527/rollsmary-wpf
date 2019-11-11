@@ -72125,6 +72125,15 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to SUNERP系統設定.
         /// </summary>
+        public static string typeEDITABLELOOKUPITEMDTL_Core {
+            get {
+                return ResourceManager.GetString("typeEDITABLELOOKUPITEMDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SUNERP系統設定.
+        /// </summary>
         public static string typeEDITABLELOOKUPITEMLST_Core {
             get {
                 return ResourceManager.GetString("typeEDITABLELOOKUPITEMLST_Core", resourceCulture);
