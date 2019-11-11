@@ -1,0 +1,1 @@
+﻿<%@ Application CodeBehind="Global.asax.cs" Inherits="FaceProcess.WebAPI.WebApiApplication" Language="C#" %>

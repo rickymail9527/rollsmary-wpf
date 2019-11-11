@@ -1,0 +1,823 @@
+﻿1.[RollsMary].[telb].[SCMv3_GetSMSTelebetChangeZone]
+2.[RollsMary].[spa].[SetQueProcs]
+3.[SUNERP].[spa].[SetTelebetChangeZone]
+4.insert data into mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mUsrSMSGroup WHERE wSMSType = 'SMS_SCMV3_TELEBET_CHANGE_ZONE')
+BEGIN
+ INSERT INTO RollsMary.dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (28 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_28' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (50 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_50' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (85 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_85' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (40 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_40' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (61 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_61' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (70 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_70' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (18 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_18' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (16 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_16' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (86 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_86' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (26 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_26' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (25 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_25' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (80 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_80' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (21 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_21' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (27 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_27' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (29 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_29' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (23 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_23' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (90 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_90' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (10 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_10' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (31 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_31' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (35 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_35' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (30 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_30' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (33 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_33' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (34 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_34' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (36 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_36' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (62 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_62' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (51 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_51' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (41 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_41' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (42 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_42' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (43 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_43' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (53 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_53' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (38 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_38' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1),
+		 (52 ,'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_52' , 'SMS_SCMV3_TELEBET_CHANGE_ZONE' ,'MANAGE' ,N'好E投錢包至電投賬戶(E城)' ,1)
+END
+
+DECLARE @sUsrSMSGroup TABLE(
+	wRowNum BIGINT IDENTITY(1,1),
+	wSMSGrp VARCHAR(50)
+)
+
+DECLARE @sThisTableName VARCHAR(50),
+  @sRowID BIGINT,
+  @sCnt INT = 0,
+  @sIndex INT = 1
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.eUsrSMSGroupSet WHERE wSMSGrp LIKE 'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE%')
+BEGIN
+	INSERT INTO @sUsrSMSGroup
+	(
+	    wSMSGrp
+	)
+	SELECT wSMSGrp
+	FROM RollsMary.dbo.mUsrSMSGroup WITH(NOLOCK)
+	WHERE wSMSType = 'SMS_SCMV3_TELEBET_CHANGE_ZONE'
+	GROUP BY wSMSGrp
+
+	SELECT @sCnt = COUNT(1)
+	FROM @sUsrSMSGroup
+
+	IF @sCnt > 0
+	BEGIN
+		SET @sThisTableName = 'eUsrSMSGroupSet'
+		EXEC RollsMary.spa.GetRowID_Mut @pCompNo = 10,                    -- int
+										@pTableName = @sThisTableName,                -- varchar(50)
+										@pRecNum = @sCnt,                    -- bigint
+										@pReturnRID = @sRowID OUTPUT -- bigint
+
+
+		SET @sRowID = @sRowID - @sCnt
+
+		INSERT INTO RollsMary.dbo.eUsrSMSGroupSet(RowID,wSMSGrp,wAgentCodeIn,wCustomerRid,wOutputType,wStatus)
+		SELECT @sRowID + wRowNum,wSMSGrp,NULL,NULL,'SUNPEOPLE','A'
+		FROM @sUsrSMSGroup
+	END
+
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.eUsrSMSTel WHERE wSMSGrp LIKE 'SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE%')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSTel'
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_28',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_50',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_85',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_40',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_61',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_70',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_18',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_16',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_86',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_26',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_25',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_80',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_21',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_27',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_29',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_23',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_90',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_10',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_31',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_35',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_30',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jy','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_33',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jy','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_34',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jx','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_36',NULL,0,NULL)
+ 
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_62',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_51',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_41',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_42',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jw','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_43',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_53',NULL,0,NULL)
+ 
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jy','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_38',NULL,0,NULL)
+
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw5Jz','SMS_GRP_SCMV3_TELEBET_CHANGE_ZONE_52',NULL,0,NULL)
+END
+
+
+5.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_SCMV3_TELEBET_CHANGE_ZONE')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL1
+	(
+	    wSMSLex1Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateDesc,
+	    wTemplateValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'SMS Template - SCMv3 轉場的入場/離場 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'<w2CheckInfo>
+<wtxtLineGrpCompCName>(<wLineGrpCompCName>)
+<wtxtAgentCode_Old>(<wAgentCode_Old>)
+<wtxtAgentCName>(<wAgentCName>)
+<wtxtCustName>(<wCustName>)
+<wtxtThisDateCageCount>(<wThisDateCageCount> <wtxtCount>)
+<wtxtCapitalRemarkStr>(<wCapitalRemarkStr>)<w2LastCageCapitalRemarkStr><w2LeaveRemarkStr><w2WinLoss><w2Rolling>
+<wtxtStartTimeStr>(<wStartTimeStr>)<w2EndTimeStr>
+<wtxtTelbCustomerNumID>(<wTelbCustomerNumID>)'
+	    )
+END
+
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_SCMV3_TELEBET_CHANGE_ZONE')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL2
+	(
+	    wSMSLex2Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wPreCondition,
+	    wIfCondition,
+	    wIfTrueTemplateValue,
+	    wIfFalseTemplateValue,
+	    wL2FunctionCall,
+	    wL3FormatCode,
+	    wPostPrependText,
+	    wPostAppendText,
+	    wRemarks,
+	    wIfTrueTemplateFunctionCall,
+	    wIfFalseTemplateFunctionCall,
+	    wFinalTemplateFunctionCall
+	)
+	VALUES
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2CheckInfo',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'ChangeZone.wStatus == ''C''', -- wIfCondition - nvarchar(1000)
+	    N'<wtxtCheckOutInfo>', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'<wtxtCheckInInfo>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wLineGrpCompCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wLineGrpCompCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentCode_Old',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wAgentCode_Old', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wCustName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wCustName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wThisDateCageCount',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wThisDateCageCount', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wCapitalRemarkStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wCapitalRemarkStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2LastCageCapitalRemarkStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'ChangeZone.wStatus == ''C''', -- wIfCondition - nvarchar(1000)
+	    N'', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N' / <wtxtLastCageCapitalRemarkStr>(<wLastCageCapitalRemarkStr>)', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wLastCageCapitalRemarkStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wLastCageCapitalRemarkStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wStartTimeStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wStartTimeStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2EndTimeStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'ChangeZone.wStatus == ''C''', -- wIfCondition - nvarchar(1000)
+	    N'\r\n<wtxtEndTimeStr>(<wEndTimeStr>)', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wEndTimeStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wEndTimeStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wTelbCustomerNumID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wTelbCustomerNumID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2LeaveRemarkStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'ChangeZone.wStatus == ''C''', -- wIfCondition - nvarchar(1000)
+	    N'\r\n<wtxtLeaveRemarkStr>(<wtxtChangeZoneCont> <wLeaveRemarkStr>)', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wLeaveRemarkStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wLeaveRemarkStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2WinLoss',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'ChangeZone.wStatus == ''C''', -- wIfCondition - nvarchar(1000)
+	    N'\r\n<wtxtWinLoss>(<wWinLossStr>)', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wWinLossStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wWinLossStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2Rolling',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'ChangeZone.wStatus == ''C''', -- wIfCondition - nvarchar(1000)
+	    N'\r\n<wtxtRolling>(<wRollingStr>)', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wRollingStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ChangeZone.wRollingStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    )
+END
+
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_SCMV3_TELEBET_CHANGE_ZONE')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL3
+	(
+	    wSMSLex3Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wTemplateDesc,
+	    wValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCheckInInfo', -- wTemplateName - nvarchar(40)
+	    N'入場信息 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'入場信息'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCheckOutInfo', -- wTemplateName - nvarchar(40)
+	    N'離場信息 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'離場信息'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtLineGrpCompCName', -- wTemplateName - nvarchar(40)
+	    N'場館名 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'場館名'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAgentCode_Old', -- wTemplateName - nvarchar(40)
+	    N'戶口號 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'戶口號'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAgentCName', -- wTemplateName - nvarchar(40)
+	    N'戶主名 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'戶主名'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCustName', -- wTemplateName - nvarchar(40)
+	    N'客人名稱 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'客人名稱'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtThisDateCageCount', -- wTemplateName - nvarchar(40)
+	    N'本日本館場次 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'本日本館場次'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCount', -- wTemplateName - nvarchar(40)
+	    N'次 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'次'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCapitalRemarkStr', -- wTemplateName - nvarchar(40)
+	    N'本金 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'本金'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtLastCageCapitalRemarkStr', -- wTemplateName - nvarchar(40)
+	    N'上館帶來本金 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'上館帶來本金'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtLeaveRemarkStr', -- wTemplateName - nvarchar(40)
+	    N'離檯 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'離檯'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtChangeZoneCont', -- wTemplateName - nvarchar(40)
+	    N'轉館繼續 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'轉館繼續'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtWinLoss', -- wTemplateName - nvarchar(40)
+	    N'上下數 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'上下數'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtRolling', -- wTemplateName - nvarchar(40)
+	    N'轉碼數 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'轉碼數'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtStartTimeStr', -- wTemplateName - nvarchar(40)
+	    N'開始時間 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'開始時間'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtEndTimeStr', -- wTemplateName - nvarchar(40)
+	    N'離場時間 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'離場時間'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtTelbCustomerNumID', -- wTemplateName - nvarchar(40)
+	    N'電投員編號 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'電投員編號'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtWin', -- wTemplateName - nvarchar(40)
+	    N'上 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'上'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtLoss', -- wTemplateName - nvarchar(40)
+	    N'下 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'下'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_TELEBET_CHANGE_ZONE',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtDraw', -- wTemplateName - nvarchar(40)
+	    N'和 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'和'  -- wValue - nvarchar(3000)
+	    )
+		
+END

@@ -1,0 +1,17 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [test].[SP3] AS
+BEGIN
+    DECLARE @sRtn TABLE (
+	   wField VARCHAR(50)
+    );
+
+    INSERT INTO @sRtn
+    	   ( wField )
+    EXEC test.SP2;
+
+    SELECT * FROM @sRtn AS sr;
+END
+GO
