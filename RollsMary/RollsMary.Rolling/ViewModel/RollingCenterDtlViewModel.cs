@@ -3198,7 +3198,6 @@ namespace RollsMary.Rolling.ViewModel {
             wCIOUAmt = IOULst.Where(x => new string[] { "CIO", "POKER" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
             wMIOUAmt = IOULst.Where(x => x.wSourceType == "MTHINT").Select(x => x.wAmount).Sum();
-
             wSourceAmt = wCashAmt + wCapitalAmt + wIOUAmt + wCIOUAmt + wMIOUAmt;
 
             //Rolling Source
@@ -3209,6 +3208,7 @@ namespace RollsMary.Rolling.ViewModel {
             wRollCIOUAmt = wCIOUAmt;
             wRollMIOUAmt = wMIOUAmt;
             wRollSourceAmt = wSourceAmt;
+
 
             if (IOULst.Count() > 0 && string.IsNullOrEmpty(agentStaffName)) {
                 agentStaffName = IOULst.Select(x => x.wBorrower).FirstOrDefault();
@@ -3228,15 +3228,25 @@ namespace RollsMary.Rolling.ViewModel {
             decimal _NewwSourceAmt = _rounding != 0 ? Math.Floor(wRollSourceAmt / _rounding) * _rounding : wRollSourceAmt;
             decimal _SourceDiff = wRollSourceAmt - _NewwSourceAmt;
 
+            decimal _SumReminder = wRollCashAmt % _rounding + wRollCapitalAmt % _rounding + wRollIOUAmt % _rounding + wRollCIOUAmt % _rounding + wRollMIOUAmt % _rounding;
+
             //如果有DIFF 轉碼要調整
             if (_SourceDiff > 0) {
                 wRollSourceAmt = _NewwSourceAmt;
-
-                wRollMIOUAmt = TrimRollAmt(wRollMIOUAmt, ref _SourceDiff);
-                wRollCapitalAmt = TrimRollAmt(wRollCapitalAmt, ref _SourceDiff);
-                wRollCashAmt = TrimRollAmt(wRollCashAmt, ref _SourceDiff);
-                wRollCIOUAmt = TrimRollAmt(wRollCIOUAmt, ref _SourceDiff);
-                wRollIOUAmt = TrimRollAmt(wRollIOUAmt, ref _SourceDiff);
+                if (_SumReminder < _rounding && wSourceAmt > _rounding) {
+                    wRollMIOUAmt = Math.Floor(wRollMIOUAmt / _rounding) * _rounding;
+                    wRollCapitalAmt = Math.Floor(wRollCapitalAmt / _rounding) * _rounding;
+                    wRollCashAmt = Math.Floor(wRollCashAmt / _rounding) * _rounding;
+                    wRollCIOUAmt = Math.Floor(wRollCIOUAmt / _rounding) * _rounding;
+                    wRollIOUAmt = Math.Floor(wRollIOUAmt / _rounding) * _rounding;
+                } else {
+                    _SumReminder = Math.Floor(_SumReminder / _rounding) * _rounding;
+                    wRollIOUAmt = TrimRollAmtV2(wRollIOUAmt % _rounding, ref _SumReminder) + Math.Floor(wRollIOUAmt / _rounding) * _rounding;
+                    wRollCIOUAmt = TrimRollAmtV2(wRollCIOUAmt % _rounding, ref _SumReminder) + Math.Floor(wRollCIOUAmt / _rounding) * _rounding;
+                    wRollCashAmt = TrimRollAmtV2(wRollCashAmt % _rounding, ref _SumReminder) + Math.Floor(wRollCashAmt / _rounding) * _rounding;
+                    wRollCapitalAmt = TrimRollAmtV2(wRollCapitalAmt % _rounding, ref _SumReminder) + Math.Floor(wRollCapitalAmt / _rounding) * _rounding;
+                    wRollMIOUAmt = TrimRollAmtV2(wRollMIOUAmt % _rounding, ref _SumReminder) + Math.Floor(wRollMIOUAmt / _rounding) * _rounding;
+                }
             }
 
             //--------------------------------------------------//--------------------------------------------------//--------------------------------------------------//
@@ -3305,6 +3315,20 @@ namespace RollsMary.Rolling.ViewModel {
                 }
             }
 
+            return pRollAmt;
+        }
+
+        private decimal TrimRollAmtV2(decimal pRollAmt, ref decimal pSumReminder) {
+            if (pRollAmt > 0 && pSumReminder > 0) {
+                if (pSumReminder > pRollAmt) {
+                    pSumReminder = pSumReminder - pRollAmt;
+                } else {
+                    pRollAmt = pSumReminder;
+                    pSumReminder = 0;
+                }
+            } else {
+                pRollAmt = 0;
+            }
             return pRollAmt;
         }
 
