@@ -76,6 +76,8 @@
       <Column Name="wBigPlayer_1000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wBigPlayer_3000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wBigPlayer_5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMainFollowerGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wMainFollower" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

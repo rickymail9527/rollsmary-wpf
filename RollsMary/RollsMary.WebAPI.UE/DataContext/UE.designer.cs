@@ -463,6 +463,10 @@ namespace RollsMary.WebAPI.UE.DataContext
 		
 		private System.Nullable<char> _wBigPlayer_5000;
 		
+		private string _wMainFollowerGroup;
+		
+		private string _wMainFollower;
+		
 		public SUN_GetAgentResult()
 		{
 		}
@@ -1039,6 +1043,38 @@ namespace RollsMary.WebAPI.UE.DataContext
 				if ((this._wBigPlayer_5000 != value))
 				{
 					this._wBigPlayer_5000 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMainFollowerGroup", DbType="VarChar(10)")]
+		public string wMainFollowerGroup
+		{
+			get
+			{
+				return this._wMainFollowerGroup;
+			}
+			set
+			{
+				if ((this._wMainFollowerGroup != value))
+				{
+					this._wMainFollowerGroup = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMainFollower", DbType="NVarChar(50)")]
+		public string wMainFollower
+		{
+			get
+			{
+				return this._wMainFollower;
+			}
+			set
+			{
+				if ((this._wMainFollower != value))
+				{
+					this._wMainFollower = value;
 				}
 			}
 		}
