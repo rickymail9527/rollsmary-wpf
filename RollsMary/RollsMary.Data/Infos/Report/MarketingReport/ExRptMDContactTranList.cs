@@ -52,7 +52,7 @@ namespace RollsMary.Data.Infos.Report {
 
                         _ws.Cells["A" + _rowNumStr].Value = item.wRefNo;
                         _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
-                        _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode;
+                        _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Old;
 
                         _ws.Cells["D" + _rowNumStr].Value = item.wAgentCName;
                         _ws.Cells["E" + _rowNumStr].Value = item.wAgentType;

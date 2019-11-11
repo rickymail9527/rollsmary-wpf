@@ -13818,7 +13818,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     //總過期欠款
                     CurrRow++;
                     _ws.Cells["C" + (CurrRow + 1)].Value = Lang.wTotalOverdue;
-                    _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wOverdueHKD ?? 0 - _rc.wFreezeAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                    _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)((_rc.wOverdueHKD ?? 0) - (_rc.wFreezeAmtHKD ?? 0)), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                     _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtMarker;
                     _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wAmountHKD, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                     FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);

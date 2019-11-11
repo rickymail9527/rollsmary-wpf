@@ -574,11 +574,17 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 return false;
             }
 
-
-            if (CustRID == 0 && (CustIDType == "" || CustIDNo == "" || CustCName == "") && IsAgent == "N") {
+            if (CustRID == 0 && (CustIDType == "" || CustIDNo == "" || CustCName == "") && IsAgent == "Y") {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
+
+            if (CustRID == 0 && CustCName == "" && IsAgent == "N") {
+                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+                return false;
+            }
+
+
 
             if (ParamIn.bData != null && ParamIn.bType == "NewPlayer") {
                 GetPokerTran_ByRowIDResult __PokerTranData = ParamIn.bData as GetPokerTran_ByRowIDResult;
