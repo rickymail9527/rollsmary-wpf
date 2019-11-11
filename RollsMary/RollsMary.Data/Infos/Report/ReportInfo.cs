@@ -2620,7 +2620,7 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> GetRptCreditControlExtSummary(string pAgentCodeIn) {
+        public List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> GetRptMDV4CreditControlExtSummary(string pAgentCodeIn) {
             List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> _rtnList = null;
             try {
                 using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
