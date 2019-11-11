@@ -12,7 +12,7 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
         static PokerCommAmtTypeOptLst() {
 
             __lst.Add(new Option() { Key = "PokerCommAmt", Title = Lang.txtGetPokerCommAmt });
-            __lst.Add(new Option() { Key = "PokerProsCreditAmt", Title = Lang.txtGetPokerProsCreditAmt });
+            //__lst.Add(new Option() { Key = "PokerProsCreditAmt", Title = Lang.txtGetPokerProsCreditAmt });
         }
 
         public static List<Option> Options { get { return __lst; } }
