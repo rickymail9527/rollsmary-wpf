@@ -1,0 +1,136 @@
+﻿@using RollexSupportTools.Models
+@using RollexSupportTools.Controllers
+@using RollexSupportTools.Resources
+@model IEnumerable<RollexSupportTools.Models.RollingCheckInModel>
+
+@{
+    ViewBag.Title = RollexSupportTools.Resources.Lang.txtFnAgentRollCheckIn;
+}
+
+<h2>@ViewBag.Title.</h2>
+<div class="row">
+    <div class="col-md-8">
+        <section id="ReCalAgentBalForm">
+            @using (Html.BeginForm()) {
+                <fieldset>
+                    <label class="col-md-2 control-label">@Lang.txtDatabase </label> <select id="dbConnect" name="dbConnect">
+                        <option @ViewData["SelectSuncity"] @ViewData["HiddenSuncity"] value="1">Rollex Suncity</option>
+                        <option @ViewData["SelectCali"] @ViewData["HiddenCali"] value="2">Rollex Cali</option>
+                        @*<option @ViewData["SelectJiuDing"] @ViewData["HiddenJiuDing"] value="3">Rollex JiuDing</option>*@
+                    </select>
+                </fieldset>
+                <br />
+
+                <label class="col-md-2 control-label" for="PrefixOld">@Lang.txtCompNo</label>
+                <input name="CompNo" class="form-control" id="CompNo" type="number" value="@ViewData["CompNo"]"></input>
+                @*<span class="field-validation-valid text-danger" data-valmsg-replace="true" data-valmsg-for="PrefixOld"></span>*@
+                <br />
+                <label class="col-md-2 control-label" for="AgentCode">@Lang.txtAgentCode</label>
+                <input name="AgentCode" class="form-control  id=" agentcode" type="text" value="@ViewData["AgentCode"]"></input>
+                @*<span class="field-validation-valid text-danger" data-valmsg-replace="true" data-valmsg-for="AgentCode"></span>*@
+                <br />
+                <label class="col-md-2 control-label" for="PrefixOld">@Lang.txtStartDateTime</label>
+                <input name="StartDateTime" class="form-control" id="StartDateTime" type="datetime" data-val-required="The Start Date Time field is required." data-val="true" value="@ViewData["StartDateTime"]"></input>
+                @*<span class="field-validation-valid text-danger" data-valmsg-replace="true" data-valmsg-for="PrefixOld"></span>*@
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Preview" name="button" />  @*<input type="submit" value="Submit" name="button" @ViewData["ReCalSubmitCrl"] />*@
+                    </div>
+                </div>
+                <br />
+
+                <table border="1">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wCompNo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wAgentCodeIn)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wAgentCode)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wCName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wCageCodeIn)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wTranNo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wInDateTime)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wOutDateTime)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wRolling)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wStatus)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wStatus_Place)
+                        </th>
+                        <th>
+                            @Lang.txtCounterCheckIn
+                        </th>
+                        <th>
+                            @Lang.txtPlaceCheckIn
+                        </th>
+                    </tr>
+
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wCompNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wAgentCodeIn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wAgentCode)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wCName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wCageCodeIn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wTranNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wInDateTime)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wOutDateTime)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wRolling)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wStatus)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wStatus_Place)
+                            </td>
+                            <td>
+                                <button type="submit" value=@item.wTranNo name="rollingCheckIn">@Lang.txtCounter</button>
+                            </td>
+                            <td>
+                                <button type="submit" value=@item.wTranNo name="placeCheckIn">@Lang.txtPlace</button>
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+        </section>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

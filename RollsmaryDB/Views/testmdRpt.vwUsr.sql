@@ -1,0 +1,14 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+
+
+
+
+CREATE VIEW [testmdRpt].[vwUsr] AS 
+
+SELECT RowID,wCName FROM dbo.mUsr
+
+
+GO
