@@ -35718,6 +35718,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 凍結禮遇服務.
+        /// </summary>
+        public static string txtHoldBenefitService {
+            get {
+                return ResourceManager.GetString("txtHoldBenefitService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to HKD凍結存款(萬).
         /// </summary>
         public static string txtHoldChipAmt10K_HKD {
