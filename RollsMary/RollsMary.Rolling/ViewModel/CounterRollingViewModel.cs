@@ -3632,7 +3632,7 @@ namespace RollsMary.Rolling.ViewModel {
         private void SetSlipMulti(ObservableCollection<GetRollTranDtlByTranNoResult> AllRollingTranDtlData, bool IsBySection) {
             if (AllRollingTranDtlData != null) {
 
-                int _tmpSeqNo = 1;
+                int _tmpSeqNo = AllRollingTranDtlData.Count();
                 DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
                 List<GetRollTranDtlByTranNoResult> RollDtlLst = AllRollingTranDtlData.ToList();
                 string richTextData = "";
@@ -3655,7 +3655,7 @@ namespace RollsMary.Rolling.ViewModel {
                             ShowNumberInString(rollDtlData.wRolling) +
                             ShowNumberInString(_tmpSeqNo == 1 ? 0 : (rollDtlData.wRollTranRolling ?? 0)) +
                             ShowNumberInString(rollDtlData.wDailyBal) + "\r\n";
-                        _tmpSeqNo++;
+                        _tmpSeqNo--;
                     }
                     if (!string.IsNullOrEmpty(rollDtlData.wRemark)) {
                         richTextData += Lang.wRemark + ": " + rollDtlData.wRemark + "\r\n";
