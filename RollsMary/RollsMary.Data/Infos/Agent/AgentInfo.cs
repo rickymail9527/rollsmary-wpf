@@ -11,6 +11,7 @@ using RollsMary.Share.Resources;
 using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
+using System.Data.Linq;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -2196,6 +2197,56 @@ namespace RollsMary.Data.Infos.Agent {
 
                     } else {
                         _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                    }
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetDocumentResult> SetDocumentWithThumbnail_Resize(GetDocumentByIdResult DocResult, ref int? pErrCode, ref string pMsg) {
+            List<SetDocumentResult> _rtnLst = null;
+            List<SetDocumentWithThumbnail_ResizeResult> _rtnLst2 = null;
+            var _orgImg = DocResult.CastWithPropertyNames<GetDocumentResult>();
+            List<GetDocumentResult> photoLst = new List<GetDocumentResult>();
+            photoLst.Add(_orgImg);
+            SetDocument_AgentRt pRt = new SetDocument_AgentRt() {
+                //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
+                bActionType = 'U',
+                pDocumentModel = photoLst,
+                pByteFile = DocResult.wFileData.ToArray(),
+                bMainCompNo = 99
+            };
+
+            var _guid = string.IsNullOrEmpty(pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?
+                Share.Global.Func.GenGuid("DOC") :
+                pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
+
+            pRt.pDocumentModel.ForEach(m => m.wGuid = _guid);
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    if (pRt.pDocumentModel.FirstOrDefault().wSizeType == '\0') { pRt.pDocumentModel.FirstOrDefault().wSizeType = 'O'; }
+                    string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    //if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
+                    if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper())) {
+                        _rtnLst2 = _dc.SetDocumentWithThumbnail_Resize(pXML, pRt.bActionType, pRt.bMainCompNo, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 30), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                        if (_rtnLst2 != null && _rtnLst2.Count > 0)
+                            _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();
                     }
 
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -5236,7 +5287,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.DailyAgentAccountTypeUpDownV4(pRt.pAgentCodeIn, pRt.pDate, pRt.pIsUpdate, pRt.pIsKeepLog, pRt.pIsManual, "{\"ReturnAgentLimitParamIn\":\"N\"}").ToList();
+                    _rtnList = _dc.DailyAgentAccountTypeUpDownV4(pRt.pAgentCodeIn, pRt.pDate, pRt.pIsUpdate, pRt.pIsKeepLog, pRt.pIsManual, pRt.pFilterJson, pRt.pUpdBy).ToList();
                 }
                 pErrCode = 0;
                 pMsg = "OK";

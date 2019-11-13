@@ -19121,6 +19121,9 @@ namespace RollsMary.Base.BaseService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -19209,6 +19212,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
                 }
             }
         }
@@ -32427,10 +32443,10 @@ namespace RollsMary.Base.BaseService {
         private int count_exchangingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int count_totalField;
+        private string count_totalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int count_unusedField;
+        private string count_unusedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long idField;
@@ -32530,12 +32546,12 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int count_total {
+        public string count_total {
             get {
                 return this.count_totalField;
             }
             set {
-                if ((this.count_totalField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.count_totalField, value) != true)) {
                     this.count_totalField = value;
                     this.RaisePropertyChanged("count_total");
                 }
@@ -32543,12 +32559,12 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int count_unused {
+        public string count_unused {
             get {
                 return this.count_unusedField;
             }
             set {
-                if ((this.count_unusedField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.count_unusedField, value) != true)) {
                     this.count_unusedField = value;
                     this.RaisePropertyChanged("count_unused");
                 }
@@ -52423,6 +52439,9 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<int> wCreditDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHighDepositLvlField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMthInterestAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -52489,6 +52508,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wCreditDayField.Equals(value) != true)) {
                     this.wCreditDayField = value;
                     this.RaisePropertyChanged("wCreditDay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHighDepositLvl {
+            get {
+                return this.wHighDepositLvlField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHighDepositLvlField, value) != true)) {
+                    this.wHighDepositLvlField = value;
+                    this.RaisePropertyChanged("wHighDepositLvl");
                 }
             }
         }

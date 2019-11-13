@@ -2593,7 +2593,7 @@ namespace RollsMary.Agent.ViewModel {
         private void OnAddNewAgentRemarkHisCommand() {
             try {
                 if (AgentDtlResult != null && ((!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) || AgentDtlResult.wAgentCodeIn != ".")) {
-                    Check_ActionCodeProcess("INSERT", new EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentDtlResult.wAgentCodeIn });
+                    Check_ActionCodeProcess("INSERT", new Base.Model.EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentDtlResult.wAgentCodeIn });
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
@@ -2603,7 +2603,7 @@ namespace RollsMary.Agent.ViewModel {
         private void OnEditAgentRemarkHisCommand(GetAgentRemarkHisForAgentSummayResult record) {
             try {
                 if (AgentDtlResult != null && ((!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) || AgentDtlResult.wAgentCodeIn != ".")) {
-                    Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() { RowId = record.RowID, pActionType = 'U', bActionType = ActionType.EDIT, AgentCodeIn = AgentDtlResult.wAgentCodeIn });
+                    Check_ActionCodeProcess("EDIT", new Base.Model.EditAgentRemarkHisMessage() { RowId = record.RowID, pActionType = 'U', bActionType = ActionType.EDIT, AgentCodeIn = AgentDtlResult.wAgentCodeIn });
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
@@ -2992,13 +2992,13 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnAddEditAgentSMSMessageSetCommand() {
             GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
-            ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.AGENTSMSMESSAGE, bRowID = _oldAgent.RowID, bType = AgentDtlResult.wType == "AUTH" ? "EditAuthSMSTypeSet" : "", bMsg = UpLvAgent.wCName };
+            ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.AGENTSMSMESSAGE, bRowID = _oldAgent.RowID, bType = AgentDtlResult.wType == "AUTH" ? "EditAuthSMSTypeSet" : "", bMsg = UpLvAgent.wCName, bAgentCodeIn = AgentDtlResult.wAgentCodeIn };
             CreatePopup(typeof(AgentSMSMessageView), "", _param, true, ActionType.UPDATE);
         }
 
         private void OnAddEditAgentSMSMessageWithTelSetCommand() {
             GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
-            ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.AGENTSMSMESSAGEWITHTEL, bRowID = _oldAgent.RowID };
+            ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.AGENTSMSMESSAGEWITHTEL, bRowID = _oldAgent.RowID, bAgentCodeIn = AgentDtlResult.wAgentCodeIn };
             CreatePopup(typeof(AgentSMSMessageWithTelView), "", _param, true, ActionType.UPDATE);
         }
 
@@ -5548,7 +5548,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pParam is EditAgentRemarkHisMessage) {
+            if (pParam is Base.Model.EditAgentRemarkHisMessage) {
                 CreatePopup(typeof(AgentRemarkHisDtlView), "AgentRemarkRtn", pParam, true, pParam.bActionType);
             } else if (pParam is EditAgentManagerMessage) {
                 CreatePopup(typeof(AgentManagerView), "", pParam, true, pParam.bActionType);

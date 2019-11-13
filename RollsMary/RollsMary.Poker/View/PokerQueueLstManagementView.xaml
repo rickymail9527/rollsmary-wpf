@@ -87,6 +87,11 @@
                                     Width="150"
                                     DisplayMemberBinding="{Binding AgentCName}"
                                     Header="{x:Static lang:Lang.txtAgentCName}" />
+
+                                <GridViewColumn
+                                    Width="150"
+                                    DisplayMemberBinding="{Binding CustNickName}"
+                                    Header="{x:Static lang:Lang.txtPokerCustNickName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtPokerActivityNo}" />
 
 

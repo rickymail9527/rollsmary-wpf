@@ -35,7 +35,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.Base
 
         protected T RetrieveDataFromSUNERP<T>(Func<SUN_SUNERPDataContext, T> logic)
         {
-            using (SUN_SUNERPDataContext dc = new SUN_SUNERPDataContext(DBConnections.SUNERP_WRITE_CONNECTION))
+            using (SUN_SUNERPDataContext dc = new SUN_SUNERPDataContext(DBConnections.SUNERP_API_READONLY_CONNECTION))
             {
                 return logic(dc);
             }

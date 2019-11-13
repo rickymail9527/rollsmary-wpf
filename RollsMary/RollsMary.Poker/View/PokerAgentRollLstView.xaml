@@ -16,6 +16,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:op="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:optPoker="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
     xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -226,6 +227,7 @@
                     <RowDefinition Height="70" />
                     <RowDefinition Height="50" />
                     <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
                     <RowDefinition Height="68" />
                     <RowDefinition Height="70" />
                     <RowDefinition Height="30" />
@@ -299,9 +301,24 @@
                         HorizontalAlignment="Left"
                         Style="{StaticResource TextBoxStyle}"
                         Text="{Binding FactChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <sc:ListBoxEx
+                        DisplayMemberPath="Title"
+                        ItemsSource="{x:Static optPoker:PokerCommAmtTypeOptLst.Options}"
+                        SelectedValue="{Binding PokerCommAmtType}"
+                        SelectedValuePath="Key" />
                 </DockPanel>
 
                 <DockPanel Grid.Row="4">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPokerFundOutAmt10k}" />
+                    <TextBox
+                        Width="120"
+                        Margin="0,0,0,20"
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding FundOutAmtTal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                </DockPanel>
+
+                <DockPanel Grid.Row="5">
 
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <!--  已出本金  -->
@@ -343,6 +360,8 @@
                                     Text="{x:Static lang:Lang.txtPokerAmtFact}" />
                             </Border>
                         </Border>
+
+
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
@@ -386,17 +405,39 @@
                                     Text="{Binding ChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
+
+                        <Border
+                            Width="120"
+                            Height="70"
+                            Margin="0,-35,0,0"
+                            Background="Yellow                            "
+                            Visibility="{Binding wIsPokerPropsUnlimit, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border>
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="20"
+                                    FontWeight="Bold"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtPokerProsUnlimit_V3}" />
+                            </Border>
+                        </Border>
+
+
                     </StackPanel>
+
+
                 </DockPanel>
 
-                <DockPanel Grid.Row="5">
+                <DockPanel Grid.Row="6">
                     <Separator
                         Name="Separator1"
                         Width="Auto"
                         Height="5" />
                 </DockPanel>
 
-                <DockPanel Grid.Row="6">
+                <DockPanel Grid.Row="7">
                     <TextBlock
                         Style="{StaticResource LabelStyle}"
                         Text="{x:Static lang:Lang.txtCashAmtFoundIn}"
@@ -415,8 +456,11 @@
                     </TextBox>
                 </DockPanel>
 
-                <DockPanel Grid.Row="8">
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                <DockPanel Grid.Row="9">
+                    <StackPanel
+                        DockPanel.Dock="Top"
+                        Orientation="Horizontal"
+                        Visibility="{Binding VisWithdrawChipBookCHIPB, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock
                             VerticalAlignment="Bottom"
                             DockPanel.Dock="Left"
@@ -430,7 +474,10 @@
                             Content="{x:Static lang:Lang.global_btnAdd}" />
                     </StackPanel>
 
-                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                    <StackPanel
+                        DockPanel.Dock="Bottom"
+                        Orientation="Horizontal"
+                        Visibility="{Binding VisWithdrawChipBookCHIPB, Converter={StaticResource BoolToVisibilityConverter}}">
                         <sc:ListViewEx
                             Width="600px"
                             ItemsSource="{Binding PokerTranCentreResponseECHIPResult}"
@@ -489,7 +536,7 @@
                     </StackPanel>
                 </DockPanel>
 
-                <DockPanel Grid.Row="9">
+                <DockPanel Grid.Row="10">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <TextBlock
                             VerticalAlignment="Bottom"

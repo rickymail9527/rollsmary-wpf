@@ -21,9 +21,9 @@ namespace RollsMary.Wcf.ResponseModels.CRMBar {
         [DataMember]
         public string benefit_type_icon_url { get; set; }
         [DataMember]
-        public int count_total { get; set; }
+        public string count_total { get; set; }
         [DataMember]
-        public int count_unused { get; set; }
+        public string count_unused { get; set; }
         [DataMember]
         public int count_exchanging { get; set; }
         [DataMember]

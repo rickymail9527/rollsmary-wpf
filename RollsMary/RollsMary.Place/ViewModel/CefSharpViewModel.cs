@@ -49,8 +49,9 @@ namespace RollsMary.Place.ViewModel {
                     _winFormsBrowser.MenuHandler = new MenuHandler();
                     _winFormsBrowser.DownloadHandler = new DownloadHandler();
                     _winFormsBrowser.FrameLoadEnd += (sender, args) => {
-                        _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
-
+                        if (args.Frame.IsMain) {
+                            _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
+                        }
                     };
                 }
 

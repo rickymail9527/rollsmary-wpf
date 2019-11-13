@@ -6612,5 +6612,22 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
+        public void SetSMSQueProcsIOUForOverOutstandingHalf(string pGuid, bool? pIsSpecial, ref int? pErrCode, ref string ErrMsg) {
+            try {
+
+                try {
+                    using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                        dc.SetSMSQueProcsIOUForOverOutstandingHalf(pGuid, pIsSpecial, ref pErrCode, ref ErrMsg);
+                    }
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex); ;
+                    throw new Exception(_ex.Message);
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

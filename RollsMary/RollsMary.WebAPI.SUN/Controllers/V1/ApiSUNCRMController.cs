@@ -210,8 +210,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wRelationAc = _m.wRelationAc;
                         _rtn.wLastHLDate = _m.wLastHLDate;
                         _rtn.wagent_representative_list = Getagent_representative_list(agent_codein);
+                        _rtn.wUpAgentCodeIn = _m.wUpAgentCodeIn;
                         _rtn.wUpAgentCode_Display = _m.wUpAgentCode_Display;
-                        _rtn.wUpCName = string.IsNullOrEmpty(_m.wUpNickName) ? _m.wUpCName : _m.wUpNickName;
+                        _rtn.wUpCName = _m.wUpCName;
+                        _rtn.wUpNickName = _m.wUpNickName;
                         _rtn.wHiddenBoss = _m.wMDBossName;
                         _rtn.wIOUContractNo = _m.wIOUContractNo;
                         _rtn.wHiddenBossPhoto = wBossPhoto;
@@ -3017,38 +3019,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                                 _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein, string.IsNullOrEmpty(daterange) ? "--" : daterange));
 
             return _rtn;
-        }
-        #endregion
-        #region 1.29 GetAgentMDInfo
-        [HttpGet]
-        public List<GetEAgentMDLstResult> GetEAgentMDLst(string pAgentCodeIn)
-        {
-            List<GetEAgentMDLstResult> result = null;
-            using (SUNCRMDataContext dc = new SUNCRMDataContext(__cs_api))
-            {
-                result = dc.GetEAgentMDLst(string.Empty, pAgentCodeIn, null, 0, 0, null, string.Empty).ToList();
-            }
-            return result;
-        }
-        [HttpGet]
-        public List<GetEAgentMDCompInfoResult> GetEAgentMDCompInfo(long pRefRID)
-        {
-            List<GetEAgentMDCompInfoResult> result = null;
-            using (SUNCRMDataContext dc = new SUNCRMDataContext(__cs_api))
-            {
-                result = dc.GetEAgentMDCompInfo(pRefRID).ToList();
-            }
-            return result;
-        }
-        [HttpGet]
-        public List<GetEAgentMDOtherInfoResult> GetEAgentMDOtherInfo(long pRefRID)
-        {
-            List<GetEAgentMDOtherInfoResult> result = null;
-            using (SUNCRMDataContext dc = new SUNCRMDataContext(__cs_api))
-            {
-                result = dc.GetEAgentMDOtherInfo(pRefRID).ToList();
-            }
-            return result;
         }
         #endregion
         #region 資金流匯總數據

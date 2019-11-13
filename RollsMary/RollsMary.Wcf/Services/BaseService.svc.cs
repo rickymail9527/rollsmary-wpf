@@ -2327,8 +2327,8 @@ namespace RollsMary.Wcf.Services {
                             benefit_category = item.benefit_category,
                             benefit_type_name = item.benefit_type_name,
                             benefit_type_icon_url = item.benefit_type_icon_url,
-                            count_total = item.count_total,
-                            count_unused = item.count_unused,
+                            count_total = (item.count_total == -1) ? Share.Resources.Lang.txtUnlimited : item.count_total.ToString(),
+                            count_unused = (item.count_unused == -1) ? Share.Resources.Lang.txtUnlimited : item.count_unused.ToString(),
                             count_exchanging = item.count_exchanging,
                             count_exchanged = item.count_exchanged,
                             count_cancelled = item.count_cancelled,
@@ -2336,14 +2336,15 @@ namespace RollsMary.Wcf.Services {
                         });
                     }
                 }
+                if (_BenefitToList_Data != null) {
+                    _rp.wData = _BenefitToList_Data;
+                }
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wData = null;
             }
-            if (_BenefitToList_Data != null) {
-                _rp.wData = _BenefitToList_Data;
-            }
+
             return _rp;
         }
         public SUNCRM_GetAgentScheduleByDateRp SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt) {

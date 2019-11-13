@@ -213,6 +213,13 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 月結總積分報表(RMONTHTOTALPOINTRPT)
+                // 2019-11-07 OP#34731 Add 報表: 食津累數報表->月結總積分報表  
+                case "RMONTHTOTALPOINTRPT":
+                    _rpt = new ExRptMonthTotalPoint(__valCollect);
+                    break;
+                #endregion
+
                 #region 轉碼報表
                 // 轉碼總數表 (rpt link)          --ok
                 case "ROLLING1RPT":
@@ -541,6 +548,14 @@ namespace RollsMary.Data.Infos {
                     break;
 
                 #endregion GrpReport_RoveTranReprt
+
+                //2019-10-14 Add OP#34160, FEATURE 巨額交易報告書()
+                #region 巨額交易資料報表Rove(RROVETRANDETAILRPT)
+                //巨額交易資料報表Rove                 
+                case "RROVETRANDETAILRPT":
+                    _rpt = new ExRptRoveTranDetail(__valCollect);
+                    break;
+                #endregion 
 
                 #region 私營報表(ROPERATEEXTERNALRPT)
 

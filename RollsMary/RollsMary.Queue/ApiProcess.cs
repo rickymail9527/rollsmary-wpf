@@ -138,7 +138,7 @@ namespace RollsMary.Queue {
             "MDMONITORLSTSMS","OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS","AGENTSPECIALCREATESMS", "AGENTSPECIALCREATEREMINDSMS","SCMV3_OP_TELEBET_MONITORING_SMS","SCMV3_START_TELEBETTING_SMS","SCMV3_TELB_NEWCUSTOMER_SMS","SCMV3_TELB_RESENDPW_SMS","SCMV3_TELB_RESETPW_SMS",
             "SCMV3_TELB_AGENT_WEBPW_SMS","SCMV3_TELB_EXIT_SMS","SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS","SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS","SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS","SCMV3_TELEBET_EXCHANGE","SCMV3_TELB_AGENT_DAILY_SUM_SMS","SCMV3_EASYBET_AGENT_DAILY_SMS","SCMV3_TELB_DATA_MONITORING_SMS","SCMV3_EASYBET_SUNPEOPLE_DAILY_SMS",
             "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS","AGENTPROFILECREDITSET_SMS","POKER_ACTIONSHIFTCUT_PROCESS","SCMV3_TELB_AGENT_RESET_WEBPW_SMS","AGENTPROFILECONDITIONSET_MARKERRETURNDAY_SMS",
-            "AGENTACCOUNTTYPE_G_SMS"};
+            "SMSIOUFOROVEROUTSTANDINGHALF","AGENTACCOUNTTYPE_G_SMS"};
 
             //因為有些類似call api的需要多次Retry,就需要加到_retryProcsType裡面
             //注意：如果是call多次sp,不建議retry,因為暫時沒做RollBack處理
@@ -1646,6 +1646,32 @@ namespace RollsMary.Queue {
                             ProcessAgentProfileConditionSetMarkerReturnDaySMS(pRowID, _pFromMarkerReturnDay, _pToMarkerReturnDay, _pYearMth);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
+                    case "SMSIOUFOROVEROUTSTANDINGHALF":
+                        try {
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            int beginIndex;
+                            string pGuidStr = null;
+                            string pIsSpecialStr = null;
+                            foreach (string spParam in spParamLst) {
+                                beginIndex = spParam.IndexOf("\'");
+                                if (spParam.StartsWith("@pGuid")) {
+                                    pGuidStr = spParam.Substring(beginIndex + 1, spParam.LastIndexOf("\'") - 1 - beginIndex);
+                                } else if (spParam.StartsWith("@pIsSpecial")) {
+                                    pIsSpecialStr = spParam.Substring(beginIndex + 1, spParam.LastIndexOf("\'") - 1 - beginIndex);
+                                }
+                            }
+                            int? errCode = 0;
+                            string errMsg = string.Empty;
+                            __info.SetSMSQueProcsIOUForOverOutstandingHalf(pGuidStr, pIsSpecialStr == null ? (bool?)null : (pIsSpecialStr.Equals("1") ? true : false), ref errCode, ref errMsg);
+                            if (errCode != 0) {
+                                throw new Exception(string.Format("{0}: {1}", errCode, errMsg));
+                            }
+                            __info.UpdateQueProcs(pData.RowID, "Success", "C");
                         } catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }

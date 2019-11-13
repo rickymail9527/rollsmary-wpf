@@ -863,13 +863,6 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             set { Set(() => ShowHighDeposit, ref __showHighDeposit, value); }
         }
 
-        private string __highDepositLabelText = "";
-
-        public string HighDepositLabelText {
-            get { return __highDepositLabelText; }
-            set { Set(() => HighDepositLabelText, ref __highDepositLabelText, value); }
-        }
-
         private bool __showLevelType = true;
 
         public bool ShowLevelType {
@@ -949,24 +942,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     ShowUpLvlShare = value.wUpLvCapitalAmt > 0;
                     ShowUpLvlShareInt = value.wUpLvMthInterestAmt > 0;
                     ShowUpLvlNew = System.DateTime.UtcNow.AddHours(8).Subtract((value.wUpLvCreateDate ?? DateTime.Now)).Days < 15;
-                    ShowUpLvlHighDeposit = (value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
+                    ShowUpLvlHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvlUpLv);  //(value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
                     ShowAccountType = !string.IsNullOrEmpty(value.wAccountType);
                     ShowShare = (value.wCapitalAmt > 0);
                     ShowShareInt = (value.wMthInterestAmt > 0);
                     ShowNew = (System.DateTime.UtcNow.AddHours(8).Subtract(value.wCreateDate).Days < 15);
                     //ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
                     ShowHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvl);//2019-10-24,OP#34362,查數易添加大額，高額，巨額 label
-                    switch (value.wHighDepositLvl) {
-                        case "BIG":
-                            HighDepositLabelText = Lang.txtAgentTypeHighDepositLvl_Big;
-                            break;
-                        case "HIGH":
-                            HighDepositLabelText = Lang.txtAgentTypeHighDepositLvl_High;
-                            break;
-                        case "GIANT":
-                            HighDepositLabelText = Lang.txtAgentTypeHighDepositLvl_Giant;
-                            break;
-                    }
                     ShowMarketLevelType = (value.wMarketLevelType != "EMPTY");
                     ShowLevelType = (!string.IsNullOrEmpty(value.wLevelType));
                     ShowAgentType = (!string.IsNullOrEmpty(value.wAgentType));
@@ -2164,7 +2146,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
 
         private void EditRemarkHisData(object pRecord) {
-            Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() {
+            Check_ActionCodeProcess("EDIT", new Base.Model.EditAgentRemarkHisMessage() {
                 RowId = ((GetAgentRemarkHisForAgentSummay_MDDResult)pRecord).RowID ?? 0,
                 pActionType = 'U',
                 bActionType = ActionType.EDIT
@@ -2179,7 +2161,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private void OnAddNewAgentRemarkHisCommand() {
             try {
                 if ((!string.IsNullOrEmpty(AgentSummaryData.wAgentCodeIn)) || AgentSummaryData.wAgentCodeIn != ".") {
-                    Check_ActionCodeProcess("INSERT", new EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentSummaryData.wAgentCodeIn }, ViewModelCode.AGENTREMARKHISLST);
+                    Check_ActionCodeProcess("INSERT", new Base.Model.EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentSummaryData.wAgentCodeIn }, ViewModelCode.AGENTREMARKHISLST);
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);

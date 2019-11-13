@@ -11,5 +11,7 @@
         public long wUpdBy { get; set; }
         public long wAuthby { get; set; }
 
+        public string wLocation { get; set; }
+
     }
 }

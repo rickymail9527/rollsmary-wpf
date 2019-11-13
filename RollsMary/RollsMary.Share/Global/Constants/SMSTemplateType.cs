@@ -439,5 +439,11 @@
 
         //R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS
         public const string SMS_AGENTACCOUNTTYPE_G = "SMS_AGENTACCOUNTTYPE_G";
+
+        public const string IOU_OVER_OUTSTANDING_HALF = "IOU_OVER_OUTSTANDING_HALF";
+
+        public const string CREDIT_CONTROL_CONTACT_RESPONSE = "CREDIT_CONTROL_CONTACT_RESPONSE";
+        public const string CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL = "CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL";
+        public const string CREDIT_CONTROL_NOTICE = "CREDIT_CONTROL_NOTICE";
     }
 }
