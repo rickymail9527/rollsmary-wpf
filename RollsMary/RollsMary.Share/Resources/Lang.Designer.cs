@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -23788,6 +23788,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶主名義.
+        /// </summary>
+        public static string txtByAgent {
+            get {
+                return ResourceManager.GetString("txtByAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 跳過戶口認證.
         /// </summary>
         public static string txtByPassAgentAuth {
@@ -26765,6 +26774,15 @@ namespace RollsMary.Share.Resources {
         public static string txtContactIM {
             get {
                 return ResourceManager.GetString("txtContactIM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 在語言不通地區可接觸,其他地區不接觸.
+        /// </summary>
+        public static string txtContactInBarrierLanRegion {
+            get {
+                return ResourceManager.GetString("txtContactInBarrierLanRegion", resourceCulture);
             }
         }
         
@@ -45034,6 +45052,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不需要.
+        /// </summary>
+        public static string txtNoNeed {
+            get {
+                return ResourceManager.GetString("txtNoNeed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 未到期.
         /// </summary>
         public static string txtNonExpired {
@@ -45345,6 +45372,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNotContactAgentCount {
             get {
                 return ResourceManager.GetString("txtNotContactAgentCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 全球各地區均不接觸.
+        /// </summary>
+        public static string txtNotContactInWorld {
+            get {
+                return ResourceManager.GetString("txtNotContactInWorld", resourceCulture);
             }
         }
         

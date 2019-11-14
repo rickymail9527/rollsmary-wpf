@@ -10284,7 +10284,7 @@
   </data>
   <data name="txtSMS_ROLLINGDAILY_V3" xml:space="preserve">
     <value>每日集團轉碼報表3.0</value>
-  </data>  
+  </data>
   <data name="txtRollingDailySettle" xml:space="preserve">
     <value>轉碼日結</value>
   </data>
@@ -33088,5 +33088,17 @@
   </data>
   <data name="typeEDITABLELOOKUPITEMDTL_Core" xml:space="preserve">
     <value>SUNERP系統設定</value>
+  </data>
+  <data name="txtNoNeed" xml:space="preserve">
+    <value>不需要</value>
+  </data>
+  <data name="txtByAgent" xml:space="preserve">
+    <value>戶主名義</value>
+  </data>
+  <data name="txtContactInBarrierLanRegion" xml:space="preserve">
+    <value>在語言不通地區可接觸,其他地區不接觸</value>
+  </data>
+  <data name="txtNotContactInWorld" xml:space="preserve">
+    <value>全球各地區均不接觸</value>
   </data>
 </root>

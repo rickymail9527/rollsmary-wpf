@@ -1134,41 +1134,116 @@
                                                         TextWrapping="WrapWithOverflow">
                                                         <Run Text="{x:Static lang:Lang.txtBirthdayMealPresentArrangement}" />
                                                     </TextBlock>
-                                                    <ComboBox
+                                                    <!--<ComboBox
                                                         DisplayMemberPath="Title"
                                                         ItemsSource="{Binding DownlineSettingsGeneralLst}"
                                                         SelectedValue="{Binding BirthdayMealPresentArrangement, Mode=TwoWay}"
-                                                        SelectedValuePath="Key" />
+                                                        SelectedValuePath="Key" />-->
+
                                                 </StackPanel>
+
+                                                <StackPanel Height="30" Orientation="Horizontal">
+                                                    <CheckBox
+                                                        Width="100"
+                                                        Margin="80,0,0,0"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.txtNotifyAgent_EveryTime}"
+                                                        IsChecked="{Binding BirthdayMealPresentArrangement_ET, Mode=TwoWay}" />
+                                                    <CheckBox
+                                                        Width="100"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.txtByAgent}"
+                                                        IsChecked="{Binding BirthdayMealPresentArrangement_Owner, Mode=TwoWay}" />
+                                                    <CheckBox
+                                                        Width="100"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.CRM_ByComp}"
+                                                        IsChecked="{Binding BirthdayMealPresentArrangement_Agent, Mode=TwoWay}" />
+                                                    <CheckBox
+                                                        Width="100"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.txtNoNeed}"
+                                                        IsChecked="{Binding BirthdayMealPresentArrangement_No, Mode=TwoWay}" />
+
+                                                </StackPanel>
+
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock
                                                         Width="250"
-                                                        Margin="5"
+                                                        Margin="-75,5,0,0"
                                                         Style="{StaticResource LabelStyle}"
                                                         TextAlignment="Right"
                                                         TextWrapping="WrapWithOverflow">
                                                         <Run Text="{x:Static lang:Lang.txtTargetAchievedGift}" />
                                                     </TextBlock>
-                                                    <ComboBox
+                                                    <!--<ComboBox
                                                         DisplayMemberPath="Title"
                                                         ItemsSource="{Binding DownlineSettingsGeneralLst}"
                                                         SelectedValue="{Binding TargetAchievedGift, Mode=TwoWay}"
-                                                        SelectedValuePath="Key" />
+                                                        SelectedValuePath="Key" />-->
+                                                </StackPanel>
+                                                <StackPanel Height="30" Orientation="Horizontal">
+                                                    <CheckBox
+                                                        Width="100"
+                                                        Margin="80,0,0,0"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.txtNotifyAgent_EveryTime}"
+                                                        IsChecked="{Binding TargetAchievedGift_ET, Mode=TwoWay}" />
+                                                    <CheckBox
+                                                        Width="100"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.txtByAgent}"
+                                                        IsChecked="{Binding TargetAchievedGift_Owner, Mode=TwoWay}" />
+                                                    <CheckBox
+                                                        Width="100"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.CRM_ByComp}"
+                                                        IsChecked="{Binding TargetAchievedGift_Agent, Mode=TwoWay}" />
+                                                    <CheckBox
+                                                        Width="100"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.txtNoNeed}"
+                                                        IsChecked="{Binding TargetAchievedGift_No, Mode=TwoWay}" />
+
                                                 </StackPanel>
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock
                                                         Width="250"
-                                                        Margin="5"
+                                                        Margin="-108,5,0,0"
                                                         Style="{StaticResource LabelStyle}"
                                                         TextAlignment="Right"
                                                         TextWrapping="WrapWithOverflow">
                                                         <Run Text="{x:Static lang:Lang.txtEventInvitation}" />
                                                     </TextBlock>
-                                                    <ComboBox
+                                                    <!--<ComboBox
                                                         DisplayMemberPath="Title"
                                                         ItemsSource="{Binding DownlineSettingsGeneralLst}"
                                                         SelectedValue="{Binding EventInvitation, Mode=TwoWay}"
-                                                        SelectedValuePath="Key" />
+                                                        SelectedValuePath="Key" />-->
+                                                </StackPanel>
+                                                <StackPanel Height="30" Orientation="Horizontal">
+                                                    <CheckBox
+                                                        Width="100"
+                                                        Margin="80,0,0,0"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.txtNotifyAgent_EveryTime}"
+                                                        IsChecked="{Binding EventInvitation_ET, Mode=TwoWay}" />
+                                                    <CheckBox
+                                                        Width="100"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.txtByAgent}"
+                                                        IsChecked="{Binding EventInvitation_Owner, Mode=TwoWay}" />
+                                                    <CheckBox
+                                                        Width="100"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.CRM_ByComp}"
+                                                        IsChecked="{Binding EventInvitation_Agent, Mode=TwoWay}" />
+                                                    <CheckBox
+                                                        Width="100"
+                                                        VerticalAlignment="Center"
+                                                        Content="{x:Static lang:Lang.txtNoNeed}"
+                                                        IsChecked="{Binding EventInvitation_No, Mode=TwoWay}" />
+
                                                 </StackPanel>
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock
@@ -1204,7 +1279,7 @@
                                                         TextWrapping="Wrap"
                                                         VerticalScrollBarVisibility="Auto" />
                                                 </StackPanel>
-                                                <StackPanel Orientation="Horizontal">
+                                                <!--<StackPanel Orientation="Horizontal">
                                                     <TextBlock
                                                         Width="250"
                                                         Margin="5"
@@ -1218,6 +1293,36 @@
                                                         IsEnabled="{Binding IsEnableTicketCollectionPoint}"
                                                         ItemsSource="{Binding DownlineSettingsExpensesLst}"
                                                         SelectedValue="{Binding IsResponsibleForExpenses, Mode=TwoWay}"
+                                                        SelectedValuePath="Key" />
+                                                </StackPanel>-->
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock
+                                                        Width="250"
+                                                        Margin="5"
+                                                        Style="{StaticResource LabelStyle}"
+                                                        TextAlignment="Right"
+                                                        TextWrapping="WrapWithOverflow">
+                                                        <Run Text="{x:Static lang:Lang.txtContactInBarrierLanRegion}" />
+                                                    </TextBlock>
+                                                    <ComboBox
+                                                        DisplayMemberPath="Title"
+                                                        ItemsSource="{Binding DownlineSettingsReminderLst}"
+                                                        SelectedValue="{Binding IsContactInBarrierLanRegion, Mode=TwoWay}"
+                                                        SelectedValuePath="Key" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock
+                                                        Width="250"
+                                                        Margin="5"
+                                                        Style="{StaticResource LabelStyle}"
+                                                        TextAlignment="Right"
+                                                        TextWrapping="WrapWithOverflow">
+                                                        <Run Text="{x:Static lang:Lang.txtNotContactInWorld}" />
+                                                    </TextBlock>
+                                                    <ComboBox
+                                                        DisplayMemberPath="Title"
+                                                        ItemsSource="{Binding DownlineSettingsReminderLst}"
+                                                        SelectedValue="{Binding IsNotContactInWorld, Mode=TwoWay}"
                                                         SelectedValuePath="Key" />
                                                 </StackPanel>
                                             </StackPanel>
@@ -1388,44 +1493,128 @@
                                                             TextWrapping="WrapWithOverflow">
                                                             <Run Text="{x:Static lang:Lang.txtBirthdayMealPresentArrangement}" />
                                                         </TextBlock>
-                                                        <ComboBox
+                                                        <!--<ComboBox
                                                             DisplayMemberPath="Title"
                                                             IsEnabled="{Binding IsEnableBirthdayMealPresentArrangement}"
                                                             ItemsSource="{Binding DownlineSettingsGeneralLst}"
                                                             SelectedValue="{Binding BirthdayMealPresentArrangementUpliner, Mode=TwoWay}"
-                                                            SelectedValuePath="Key" />
+                                                            SelectedValuePath="Key" />-->
+                                                    </StackPanel>
+                                                    <StackPanel Height="30" Orientation="Horizontal">
+                                                        <CheckBox
+                                                            Width="100"
+                                                            Margin="80,0,0,0"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.txtNotifyAgent_EveryTime}"
+                                                            IsChecked="{Binding BirthdayMealPresentArrangementUpliner_ET, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableBirthdayMealPresentArrangement}" />
+                                                        <CheckBox
+                                                            Width="100"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.txtByAgent}"
+                                                            IsChecked="{Binding BirthdayMealPresentArrangementUpliner_Owner, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableBirthdayMealPresentArrangement}" />
+                                                        <CheckBox
+                                                            Width="100"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.CRM_ByComp}"
+                                                            IsChecked="{Binding BirthdayMealPresentArrangementUpliner_Agent, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableBirthdayMealPresentArrangement}" />
+                                                        <CheckBox
+                                                            Width="100"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.txtNoNeed}"
+                                                            IsChecked="{Binding BirthdayMealPresentArrangementUpliner_No, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableBirthdayMealPresentArrangement}" />
+
                                                     </StackPanel>
                                                     <StackPanel Orientation="Horizontal">
                                                         <TextBlock
                                                             Width="250"
-                                                            Margin="5"
+                                                            Margin="-75,5,0,0"
                                                             Style="{StaticResource LabelStyle}"
                                                             TextAlignment="Right"
                                                             TextWrapping="WrapWithOverflow">
                                                             <Run Text="{x:Static lang:Lang.txtTargetAchievedGift}" />
                                                         </TextBlock>
-                                                        <ComboBox
+                                                        <!--<ComboBox
                                                             DisplayMemberPath="Title"
                                                             IsEnabled="{Binding IsEnableTargetAchievedGift}"
                                                             ItemsSource="{Binding DownlineSettingsGeneralLst}"
                                                             SelectedValue="{Binding TargetAchievedGiftUpliner, Mode=TwoWay}"
-                                                            SelectedValuePath="Key" />
+                                                            SelectedValuePath="Key" />-->
+                                                    </StackPanel>
+                                                    <StackPanel Height="30" Orientation="Horizontal">
+                                                        <CheckBox
+                                                            Width="100"
+                                                            Margin="80,0,0,0"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.txtNotifyAgent_EveryTime}"
+                                                            IsChecked="{Binding TargetAchievedGiftUpliner_ET, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableTargetAchievedGift}" />
+                                                        <CheckBox
+                                                            Width="100"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.txtByAgent}"
+                                                            IsChecked="{Binding TargetAchievedGiftUpliner_Owner, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableTargetAchievedGift}" />
+                                                        <CheckBox
+                                                            Width="100"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.CRM_ByComp}"
+                                                            IsChecked="{Binding TargetAchievedGiftUpliner_Agent, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableTargetAchievedGift}" />
+                                                        <CheckBox
+                                                            Width="100"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.txtNoNeed}"
+                                                            IsChecked="{Binding TargetAchievedGiftUpliner_No, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableTargetAchievedGift}" />
+
                                                     </StackPanel>
                                                     <StackPanel Orientation="Horizontal">
                                                         <TextBlock
                                                             Width="250"
-                                                            Margin="5"
+                                                            Margin="-108,5,0,0"
                                                             Style="{StaticResource LabelStyle}"
                                                             TextAlignment="Right"
                                                             TextWrapping="WrapWithOverflow">
                                                             <Run Text="{x:Static lang:Lang.txtEventInvitation}" />
                                                         </TextBlock>
-                                                        <ComboBox
+                                                        <!--<ComboBox
                                                             DisplayMemberPath="Title"
                                                             IsEnabled="{Binding IsEnableEventInvitation}"
                                                             ItemsSource="{Binding DownlineSettingsGeneralLst}"
                                                             SelectedValue="{Binding EventInvitationUpliner, Mode=TwoWay}"
-                                                            SelectedValuePath="Key" />
+                                                            SelectedValuePath="Key" />-->
+                                                    </StackPanel>
+                                                    <StackPanel Height="30" Orientation="Horizontal">
+                                                        <CheckBox
+                                                            Width="100"
+                                                            Margin="80,0,0,0"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.txtNotifyAgent_EveryTime}"
+                                                            IsChecked="{Binding EventInvitationUpliner_ET, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableEventInvitation}" />
+                                                        <CheckBox
+                                                            Width="100"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.txtByAgent}"
+                                                            IsChecked="{Binding EventInvitationUpliner_Owner, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableEventInvitation}" />
+                                                        <CheckBox
+                                                            Width="100"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.CRM_ByComp}"
+                                                            IsChecked="{Binding EventInvitationUpliner_Agent, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableEventInvitation}" />
+                                                        <CheckBox
+                                                            Width="100"
+                                                            VerticalAlignment="Center"
+                                                            Content="{x:Static lang:Lang.txtNoNeed}"
+                                                            IsChecked="{Binding EventInvitationUpliner_No, Mode=TwoWay}"
+                                                            IsEnabled="{Binding IsEnableEventInvitation}" />
+
                                                     </StackPanel>
                                                     <StackPanel Orientation="Horizontal">
                                                         <TextBlock
@@ -1497,4 +1686,3 @@
         </AdornerDecorator>
     </DockPanel>
 </local:BaseCore>
-
