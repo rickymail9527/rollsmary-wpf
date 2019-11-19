@@ -1,7 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.Infos.SMS;
-using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst.Poker;
@@ -1656,7 +1655,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             }
 
 
-            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("get_forgot_password", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -1702,7 +1701,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 pRowID = _lst.FirstOrDefault().RequestID,
                                 pCompNo = 95
                             };
-                            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg); 
+                            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
                         }
                     } else if (_errCode == 1001) {
                         _rp.Message = "三小時內已超過驗證上限";
@@ -1714,7 +1713,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             }
 
 
-            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("set_send_TPWD", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -1754,7 +1753,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             }
 
 
-            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("set_verification_code", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -1784,7 +1783,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             }
 
 
-            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("validate_TPW", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -1813,7 +1812,47 @@ namespace RollsMary.WebAPI.POKER.Info {
             }
 
 
-            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("set_login_password", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+
+        //4.6 set_new_login_password
+        public ResetPasswordRp SetNewLoginPassword(SetNewLoginPasswordRt pRt) {
+            ResetPasswordRp _rp = new ResetPasswordRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    List<GetPokerAgentByRowIDResult> _pokerAgentLst = new List<GetPokerAgentByRowIDResult>();
+                    _pokerAgentLst = _dc.GetPokerAgentByRowID(pRt.AgentId).ToList();
+
+                    if (_pokerAgentLst != null) {
+                        if (_pokerAgentLst.FirstOrDefault().Password == pRt.OldPassword) {
+                            List<SetProcessPokerAgent_PWDResult> _setAgentLst = new List<SetProcessPokerAgent_PWDResult>();
+                            _setAgentLst = _dc.SetProcessPokerAgent_PWD(pRt.AgentId, pRt.NewPassword, ref _errCode, ref _errMsg).ToList();
+                            _rp.code = _errCode.ToString();
+                            _rp.msg = _errMsg;
+                            _rp.Message = "Success";
+                            _rp.StatusCode = 200;
+                        } else {
+                            _rp.StatusCode = 423;
+                            _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                        }
+                    } else {
+                        _rp.StatusCode = 424;
+                        _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                    }
+                }
+
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+            Logging("set_new_login_password", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 

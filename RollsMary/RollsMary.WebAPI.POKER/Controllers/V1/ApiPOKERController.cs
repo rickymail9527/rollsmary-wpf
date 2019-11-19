@@ -341,5 +341,14 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
             return Json(_rp);
         }
 
+        //4.6
+        [ActionName("set_new_login_password")]
+        [HttpPost]
+        public JsonResult<ResetPasswordRp> SetNewLoginPassword([FromBody] SetNewLoginPasswordRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetNewLoginPassword(pRt);
+            return Json(_rp);
+        }
+
     }
 }

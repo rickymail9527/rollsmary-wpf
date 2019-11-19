@@ -118,6 +118,7 @@
     <Compile Include="Models\RequestModels\AgentLoginRt.cs" />
     <Compile Include="Models\RequestModels\GenInsuranceRationRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerEndRt.cs" />
+    <Compile Include="Models\RequestModels\SetNewLoginPasswordRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerAddCapitalRequestRt.cs" />
     <Compile Include="Models\RequestModels\SetSendTPWDRt.cs" />
     <Compile Include="Models\RequestModels\ValidateTPWDRt.cs" />
