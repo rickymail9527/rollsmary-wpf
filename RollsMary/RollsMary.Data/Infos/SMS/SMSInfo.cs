@@ -2496,7 +2496,9 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_ONETIME_PW:
                                 #region SMS_ONETIME_PW
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                if (_agent == null)
+                                    _agent = new GetAgent_ByKeyResult();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent == null ? "CHN" : _agent.wWrittenLang);
                                 _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = pRt.pTelNo });
                                 _oneTimePWModel = new SMSOneTimePWModel();
                                 _oneTimePWModel.wAgentCName = _agent.wCName;

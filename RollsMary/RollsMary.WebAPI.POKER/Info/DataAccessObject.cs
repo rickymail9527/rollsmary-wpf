@@ -1,6 +1,9 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
+using RollsMary.Data.Infos.SMS;
+using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst.Poker;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Resources;
@@ -1605,6 +1608,215 @@ namespace RollsMary.WebAPI.POKER.Info {
             Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
+
+        //4.1
+        public GetForgotPasswordRp GetForgotPassword(GetForgotPasswordRt pRt) {
+            GetForgotPasswordRp _rp = new GetForgotPasswordRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    List<GetPokerAgent_ForgotPwdResult> _lst = new List<GetPokerAgent_ForgotPwdResult>();
+                    GetPokerAgent_ForgotPwdResult _rtn = new GetPokerAgent_ForgotPwdResult();
+                    _lst = _dc.GetPokerAgent_ForgotPwd(pRt.AreaCode, pRt.PhoneNo).ToList();
+                    if (_lst.Count > 0) {
+                        _rtn = _lst.FirstOrDefault();
+                        _rp.ID = _rtn.RowID;
+                        _rp.Status = "N";
+                        List<GetForgotPasswordUserRp> _userLst = new List<GetForgotPasswordUserRp>();
+                        GetForgotPasswordUserRp _user = new GetForgotPasswordUserRp() {
+                            ID = _rtn.RowID,
+                            AgentType = "",
+                            AgentCode = "",
+                            AgentCName = _rtn.PokerNickName,
+                            AgentEName = _rtn.PokerNickName,
+                            AccountTypeName = "",
+                            AgentTiers = "",
+                            Active = true,
+                            IsResetPassword = false,
+                            DynamicPassword = false,
+                            AgentId = _rtn.RowID,
+                            AgentCodeIn = _rtn.RowID.ToString(),
+                            AuthId = null,
+                            AuthAgentCodeIn = null
+                        };
+                        _userLst.Add(_user);
+                        _rp.Users = _userLst;
+                    } else {
+                        _rp.Message = "該電話號碼沒有登記";
+                        _rp.StatusCode = 422;
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+
+            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+
+        //4.2
+        public SetSendTPWDRp SetSendTPWD(SetSendTPWDRt pRt) {
+            SetSendTPWDRp _rp = new SetSendTPWDRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    //List<SetPokerRollingCardResult> _lst = new List<SetPokerRollingCardResult>();
+                    //_lst = _dc.SetPokerRollingCard(pRt.AgentCodeIn, pRt.MainCompNo, pRt.CageCodeIn, pRt.CompNo, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+
+                    //_rp.RollTranNo = _lst.Select(s => s.RollTranNo).FirstOrDefault();
+                    //_rp.code = _errCode.ToString();
+                    //_rp.msg = _errMsg;
+                    List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
+                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, "SET", 0, ref _errCode, ref _errMsg).ToList();
+                    if (_lst.Count > 0) {
+                        var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+                        var stringChars = new char[5];
+                        var random = new Random();
+
+                        for (int i = 0; i < stringChars.Length; i++) {
+                            stringChars[i] = chars[random.Next(chars.Length)];
+                        }
+
+                        var finalString = new String(stringChars);
+                        _rp.VerificationCode = finalString;
+                        _rp.TPWD = _lst.FirstOrDefault().OneTimePassword ?? 0;
+                        string _smsResultMsg = "";
+                        SMSInfo _smsInfo = new SMSInfo();
+                        if ((_lst.FirstOrDefault().OneTimePassword ?? 0) != 0) {
+                            Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
+                                pTelNo = "+" + pRt.AreaCode + "-" + pRt.PhoneNo,
+                                pAgentCodeIn = pRt.AgentId.ToString(),
+                                pResult = (_lst.FirstOrDefault().OneTimePassword ?? 0).ToString(),
+                                pSMSType = SMSTemplateType.SMS_ONETIME_PW,
+                                pRowID = _lst.FirstOrDefault().RequestID,
+                                pCompNo = 95
+                            };
+                            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg); 
+                        }
+                    } else if (_errCode == 1001) {
+                        _rp.Message = "三小時內已超過驗證上限";
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+
+            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+
+        //4.3
+        public SetSendTPWDRp SetVerificationCode(SetSendTPWDRt pRt) {
+            SetSendTPWDRp _rp = new SetSendTPWDRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    //    List<SetPokerRollingCardResult> _lst = new List<SetPokerRollingCardResult>();
+                    //    _lst = _dc.SetPokerRollingCard(pRt.AgentCodeIn, pRt.MainCompNo, pRt.CageCodeIn, pRt.CompNo, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+
+                    //    _rp.RollTranNo = _lst.Select(s => s.RollTranNo).FirstOrDefault();
+                    //    _rp.code = _errCode.ToString();
+                    //    _rp.msg = _errMsg;
+                    //}
+                    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+                    var stringChars = new char[5];
+                    var random = new Random();
+
+                    for (int i = 0; i < stringChars.Length; i++) {
+                        stringChars[i] = chars[random.Next(chars.Length)];
+                    }
+
+                    var finalString = new String(stringChars);
+                    _rp.VerificationCode = finalString;
+                    _rp.TPWD = 804304;
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+
+            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+
+        //4.4
+        public ResetPasswordRp ValidateTPWD(ValidateTPWDRt pRt) {
+            ResetPasswordRp _rp = new ResetPasswordRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    //List<SetPokerRollingCardResult> _lst = new List<SetPokerRollingCardResult>();
+                    //_lst = _dc.SetPokerRollingCard(pRt.AgentCodeIn, pRt.MainCompNo, pRt.CageCodeIn, pRt.CompNo, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
+
+                    //_rp.RollTranNo = _lst.Select(s => s.RollTranNo).FirstOrDefault();
+                    //_rp.code = _errCode.ToString();
+                    //_rp.msg = _errMsg;
+                    _rp.Message = "Success";
+                    _rp.StatusCode = 200;
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+
+            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+
+        //4.5
+        public ResetPasswordRp SetLoginPassword(SetLoginPasswordRt pRt) {
+            ResetPasswordRp _rp = new ResetPasswordRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    List<SetProcessPokerAgent_PWDResult> _lst = new List<SetProcessPokerAgent_PWDResult>();
+                    _lst = _dc.SetProcessPokerAgent_PWD(pRt.AgentId, pRt.NewPassword, ref _errCode, ref _errMsg).ToList();
+
+                    _rp.code = _errCode.ToString();
+                    _rp.msg = _errMsg;
+                    _rp.Message = "Success";
+                    _rp.StatusCode = 200;
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+
+            Logging("set_poker_rolling_card", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
 
 
         private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid) {
