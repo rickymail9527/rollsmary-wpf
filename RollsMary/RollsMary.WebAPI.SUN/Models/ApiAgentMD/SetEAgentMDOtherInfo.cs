@@ -5,92 +5,93 @@ using RollsMary.WebAPI.SUN.Validator.CreditApplication;
 using System;
 using System.Xml.Serialization;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
-{
+namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
     [Serializable]
     [XmlRoot("Record")]
     [JsonObject]
     [Validator(typeof(SetEAgentMDOtherInfoValidator))]
-    public class SetEAgentMDOtherInfo
-    {
+    public class SetEAgentMDOtherInfo {
         [XmlAttribute]
         [JsonProperty("rowID")]
         public long RowID { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public string wAgentCode = string.Empty;
+        public string AgentCode = string.Empty;
         [XmlAttribute]
         [JsonIgnore]
-        public string wCategory = "OTHERROLLING";
+        public string Category = "OTHERROLLING";
         [XmlAttribute]
         [JsonProperty("seq")]
-        public int wSeq { get; set; }
+        public int Seq { get; set; }
         [XmlIgnore]
         [JsonProperty("fromYear")]
-        public int wFromYear { get; set; }
+        public int FromYear { get; set; }
         [XmlIgnore]
         [JsonProperty("fromMonth")]
-        public int wFromMonth { get; set; }
+        public int FromMonth { get; set; }
         [XmlIgnore]
         [JsonProperty("toYear")]
-        public int wToYear { get; set; }
+        public int ToYear { get; set; }
         [XmlIgnore]
         [JsonProperty("toMonth")]
-        public int wToMonth { get; set; }
+        public int ToMonth { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public DateTime wStartDateTime { get; set; }
+        public DateTime StartDateTime { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public DateTime wEndDateTime { get; set; }
+        public DateTime EndDateTime { get; set; }
         [XmlAttribute]
         [JsonProperty("otherComp")]
-        public string wOtherComp { get; set; }
+        public string OtherComp { get; set; }
         [XmlAttribute]
         [JsonProperty("operateTopAmt")]
-        public decimal wOperateTopAmt { get; set; }
+        public decimal OperateTopAmt { get; set; }
         [XmlAttribute]
         [JsonProperty("operateAvgAmt")]
-        public decimal wOperateAvgAmt { get; set; }
+        public decimal OperateAvgAmt { get; set; }
         [XmlAttribute]
         [JsonProperty("currCode")]
-        public string wCurrCode { get; set; }
+        public string CurrCode { get; set; }
         [XmlAttribute]
         [JsonProperty("rollingMonthAmt")]
-        public decimal wRollingMonthAmt { get; set; }
+        public decimal RollingMonthAmt { get; set; }
         [XmlAttribute]
         [JsonProperty("detailRemark")]
-        public string wDetailRemark { get; set; }
+        public string DetailRemark { get; set; }
         [XmlAttribute]
         [JsonProperty("detailValue")]
-        public string wDetailValue { get; set; }
+        public string DetailValue { get; set; }
         [XmlAttribute]
         [JsonProperty("creditAmt")]
-        public decimal wCreditAmt { get; set; }
+        public decimal CreditAmt { get; set; }
         [XmlAttribute]
         [JsonProperty("outstandingAmt")]
-        public decimal wOutstandingAmt { get; set; }
+        public decimal OutstandingAmt { get; set; }
         [XmlAttribute]
         [JsonProperty("creditDate")]
-        public DateTime wCreditDate { get; set; }
+        public DateTime CreditDate { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public int wCreditDay = 0;
+        public int CreditDay = 0;
         [XmlAttribute]
         [JsonIgnore]
-        public string wCreditItem = string.Empty;
+        public string CreditItem = string.Empty;
         [XmlAttribute]
         [JsonProperty("otherCasino")]
-        public string wOtherCasino { get; set; }
+        public string OtherCasino { get; set; }
         [XmlAttribute]
         [JsonProperty("capitalAmt")]
-        public decimal wCapitalAmt { get; set; }
+        public decimal CapitalAmt { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public long wFollowBy = 0;
+        public long FollowBy = 0;
         [XmlAttribute]
         [JsonProperty("remark")]
-        public string wRemark { get; set; }
+        public string Remark { get; set; }
+        [XmlAttribute]
+        [JsonProperty("gamblingType")]
+        public string GamblingType { get; set; }
         [XmlAttribute]
         [JsonProperty("recordStatus")]
         public RecordStatus RecordState { get; set; }

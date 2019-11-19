@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
     #endregion
 		
 		public ApiSCDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString1"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -234,37 +234,6 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 			return ((ISingleResult<GetCompPerformanceInfoOverviewResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SC_SetExpTran")]
-		public ISingleResult<SC_SetExpTranResult> SC_SetExpTran(
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pRefSysId, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(800)")] string pVoucherNo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pCustName, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDebitDate, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pExpenseDateTime, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pExpType, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pUnit, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pPrice, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmountActual_CRM, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pExpCategory, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pExpGroup, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pOperateion, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefundRid, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pAcsId_In, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode_In, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg_In)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefSysId, pVoucherNo, pCompNo, pAgentCodeIn, pCustName, pDebitDate, pExpenseDateTime, pExpType, pUnit, pPrice, pAmount, pAmountActual_CRM, pRemark, pExpCategory, pExpGroup, pOperateion, pRefundRid, pAcsId_In, pErrCode_In, pErrMsg_In);
-			pAcsId_In = ((System.Nullable<long>)(result.GetParameterValue(18)));
-			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(19)));
-			pErrMsg_In = ((string)(result.GetParameterValue(20)));
-			return ((ISingleResult<SC_SetExpTranResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SC_GetAgentTelLst")]
 		public ISingleResult<SC_GetAgentTelLstResult> SC_GetAgentTelLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pADAccount)
 		{
@@ -424,6 +393,41 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
 			return ((ISingleResult<BTM_GetCheckExpenseResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SC_SetExpTran")]
+		public ISingleResult<SC_SetExpTranResult> SC_SetExpTran(
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pRefSysId, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(800)")] string pVoucherNo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pCustName, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDebitDate, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pExpenseDateTime, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pExpTypeCode, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pUnit, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pPrice, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmountActual_CRM, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pExpCategory, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pExpGroup, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pOperateion, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefundRid, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pShopName, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pProductDetail, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pExpType, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pAcsId_In, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode_In, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg_In)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefSysId, pVoucherNo, pCompNo, pAgentCodeIn, pCustName, pDebitDate, pExpenseDateTime, pExpTypeCode, pUnit, pPrice, pAmount, pAmountActual_CRM, pRemark, pExpCategory, pExpGroup, pOperateion, pRefundRid, pShopName, pProductDetail, pCurrCode, pExpType, pAcsId_In, pErrCode_In, pErrMsg_In);
+			pAcsId_In = ((System.Nullable<long>)(result.GetParameterValue(22)));
+			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(23)));
+			pErrMsg_In = ((string)(result.GetParameterValue(24)));
+			return ((ISingleResult<SC_SetExpTranResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -7265,140 +7269,6 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 		}
 	}
 	
-	public partial class SC_SetExpTranResult
-	{
-		
-		private System.Nullable<int> _wCompNo;
-		
-		private string _wPeriodCodeIn;
-		
-		private string _wYear;
-		
-		private string _wMonth;
-		
-		private string _wPeriod;
-		
-		private System.Nullable<System.DateTime> _wStartDate;
-		
-		private System.Nullable<System.DateTime> _wEndDate;
-		
-		public SC_SetExpTranResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
-		public System.Nullable<int> wCompNo
-		{
-			get
-			{
-				return this._wCompNo;
-			}
-			set
-			{
-				if ((this._wCompNo != value))
-				{
-					this._wCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPeriodCodeIn", DbType="VarChar(14)")]
-		public string wPeriodCodeIn
-		{
-			get
-			{
-				return this._wPeriodCodeIn;
-			}
-			set
-			{
-				if ((this._wPeriodCodeIn != value))
-				{
-					this._wPeriodCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYear", DbType="VarChar(4)")]
-		public string wYear
-		{
-			get
-			{
-				return this._wYear;
-			}
-			set
-			{
-				if ((this._wYear != value))
-				{
-					this._wYear = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonth", DbType="VarChar(2)")]
-		public string wMonth
-		{
-			get
-			{
-				return this._wMonth;
-			}
-			set
-			{
-				if ((this._wMonth != value))
-				{
-					this._wMonth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPeriod", DbType="VarChar(2)")]
-		public string wPeriod
-		{
-			get
-			{
-				return this._wPeriod;
-			}
-			set
-			{
-				if ((this._wPeriod != value))
-				{
-					this._wPeriod = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wStartDate
-		{
-			get
-			{
-				return this._wStartDate;
-			}
-			set
-			{
-				if ((this._wStartDate != value))
-				{
-					this._wStartDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wEndDate
-		{
-			get
-			{
-				return this._wEndDate;
-			}
-			set
-			{
-				if ((this._wEndDate != value))
-				{
-					this._wEndDate = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SC_GetAgentTelLstResult
 	{
 		
@@ -12000,6 +11870,68 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 				if ((this._wQueryStr != value))
 				{
 					this._wQueryStr = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_SetExpTranResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private System.Nullable<int> _wErrCode;
+		
+		private string _wErrMsg;
+		
+		public SC_SetExpTranResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wErrCode", DbType="Int")]
+		public System.Nullable<int> wErrCode
+		{
+			get
+			{
+				return this._wErrCode;
+			}
+			set
+			{
+				if ((this._wErrCode != value))
+				{
+					this._wErrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wErrMsg", DbType="NVarChar(200)")]
+		public string wErrMsg
+		{
+			get
+			{
+				return this._wErrMsg;
+			}
+			set
+			{
+				if ((this._wErrMsg != value))
+				{
+					this._wErrMsg = value;
 				}
 			}
 		}

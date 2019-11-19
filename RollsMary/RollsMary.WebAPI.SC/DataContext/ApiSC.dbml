@@ -544,38 +544,6 @@
       <Column Name="wTargetAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiSet.SC_SetExpTran" Method="SC_SetExpTran">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRefSysId" Type="System.String" DbType="VarChar(40)" />
-    <Parameter Name="pVoucherNo" Type="System.String" DbType="NVarChar(800)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pDebitDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pExpType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pUnit" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPrice" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pAmountActual_CRM" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
-    <Parameter Name="pExpCategory" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pExpGroup" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pOperateion" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pRefundRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAcsId_In" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SC_SetExpTranResult">
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wPeriod" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SC_GetAgentTelLst" Method="SC_GetAgentTelLst">
     <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
     <ElementType Name="SC_GetAgentTelLstResult">
@@ -979,6 +947,38 @@
     <ElementType Name="BTM_GetCheckExpenseResult">
       <Column Name="wProcessID" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wQueryStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SC_SetExpTran" Method="SC_SetExpTran">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRefSysId" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pVoucherNo" Type="System.String" DbType="NVarChar(800)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pDebitDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pExpTypeCode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pUnit" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPrice" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmountActual_CRM" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pExpCategory" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pExpGroup" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pOperateion" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pRefundRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pShopName" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pProductDetail" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pExpType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pAcsId_In" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SC_SetExpTranResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wErrMsg" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

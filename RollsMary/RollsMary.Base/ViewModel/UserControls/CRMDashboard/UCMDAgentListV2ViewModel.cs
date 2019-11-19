@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.CommandWpf;
 using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -586,7 +587,15 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             //CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn });
 
             //CreatePopup(typeof(RollsMary.Base.View.Popup.PopupRemarkView), "", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, false, ActionType.NONE, true, false, true, ScrollBarVisibility.Hidden);
-            CreatePopup_MDAgentInfo(AgentResult.wAgentCodeIn);
+            //CreatePopup_MDAgentInfo(AgentResult.wAgentCodeIn);
+
+            MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
+                AgentCodeIn = AgentResult.wAgentCodeIn,
+                AgentCode_Display = AgentResult.wAgentCode_Display,
+                AgentCName = AgentResult.wCName
+            };
+
+            CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView", "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.UPDATE, true, false);
         }
 
 

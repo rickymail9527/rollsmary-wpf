@@ -155,6 +155,7 @@
     <Compile Include="Helper\DownloadHandler.cs" />
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
+    <Compile Include="Helper\SerializeStatic.cs" />
     <Compile Include="Model\AgentCreditControlModel.cs" />
     <Compile Include="Model\FilterCategoryModel.cs" />
     <Compile Include="Model\FilterAmountModel.cs" />
@@ -212,6 +213,8 @@
     <Compile Include="ViewModel\Popup\PopupCreditControlListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupCreditControlStoreListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupDocPreviewViewModel.cs" />
+    <Compile Include="ViewModel\SUNERPCefCreditControlV4ViewModel.cs" />
+    <Compile Include="ViewModel\SUNERPCefCreditTeamViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CreditControlDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CreditTabItemViewModel.cs" />
     <Compile Include="ViewModel\LyncsonCreditRptDtlViewModel.cs" />
@@ -311,6 +314,12 @@
     </Compile>
     <Compile Include="View\Popup\PopupDocPreviewView.xaml.cs">
       <DependentUpon>PopupDocPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SUNERPCefCreditTeamView.xaml.cs">
+      <DependentUpon>SUNERPCefCreditTeamView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SUNERPCefCreditControlV4View.xaml.cs">
+      <DependentUpon>SUNERPCefCreditControlV4View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\CreditControlDtlView.xaml.cs">
       <DependentUpon>CreditControlDtlView.xaml</DependentUpon>
@@ -819,6 +828,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupDocPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SUNERPCefCreditTeamView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SUNERPCefCreditControlV4View.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

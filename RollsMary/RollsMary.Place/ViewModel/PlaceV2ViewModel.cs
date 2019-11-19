@@ -448,6 +448,18 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private RelayCommand<object> __PopGroupContactViewCommand;
+        public RelayCommand<object> PopGroupContactViewCommand
+        {
+            get
+            {
+                if (__PopGroupContactViewCommand == null) {
+                    __PopGroupContactViewCommand = new RelayCommand<object>((param) => OnPopGroupContact(param));
+                }
+                return __PopGroupContactViewCommand;
+            }
+        }
+
 
         private RelayCommand<object> _checkoutWinLossCommand;
 
@@ -1458,6 +1470,22 @@ namespace RollsMary.Place.ViewModel {
             ActionType _at = ActionType.EDIT;
             PlaceActionType _pat = PlaceActionType.ENTER;
             Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at, bPageActionType = _pat, bFunctionCd = ViewModelCode.PLACEV2MEETUP }, ViewModelCode.PLACEV2MEETUP);
+        }
+
+        private void OnPopGroupContact(object pRecord) {
+            GroupContactModel _groupContact = new GroupContactModel();
+            if (pRecord is GetRollTranInForPlaceByCageV2Result) {
+                GetRollTranInForPlaceByCageV2Result _result = (GetRollTranInForPlaceByCageV2Result)pRecord;
+                _groupContact.AgentCodeIn = _result.wAgentCodeIn;
+                _groupContact.AgentCodeDisplay = _result.wAgentCode_Display;
+                _groupContact.wCompNo = _result.wCompNo ?? 0;
+            } else {
+                GetCustWinLossTranByCompV2Result _result = (GetCustWinLossTranByCompV2Result)pRecord;
+                _groupContact.AgentCodeIn = _result.wAgentCodeIn;
+                _groupContact.AgentCodeDisplay = _result.wAgentCode_Display;
+                _groupContact.wCompNo = _result.wCompNo;
+            }
+            CreatePopup(typeof(Place.View.PopUp.PopUpGroupContactCefView), "PopUpGroupContactCefView", new ModelBase() { bData = _groupContact }, true);
         }
 
         private void PopCustomerTravel(object pRecord) {

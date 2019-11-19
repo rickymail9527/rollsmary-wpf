@@ -168,6 +168,14 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessExpDailyV3(DateTime pDate, string pSettleYearMth, string pAgentCodeIn) {
+            try {
+                __info.SetDailyExpPointSMSV3(pDate, pSettleYearMth, pAgentCodeIn);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
         public void ProcessTelbAgentDailySum(string pAgentCodeIn, DateTime pDate) {
             try {
                 __info.SetTelbAgentDailySumSMS(pAgentCodeIn, pDate);
@@ -1734,6 +1742,15 @@ namespace RollsMary.Queue {
         public void ProcessAgentProfileConditionSetMarkerReturnDaySMS(long pRowID, int pFromMarkerReturnDay, int pToMarkerReturnDay, string pYearMth) {
             try {
                 __info.SetAgentProfileConditionSetMarkerReturnDaySMS(pRowID, pFromMarkerReturnDay, pToMarkerReturnDay, pYearMth);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessAgentAccountType_GSMS(long pRowID) {
+            try {
+                __info.SetAgentAccountType_GSMS(pRowID);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw new Exception(_ex.Message);

@@ -129,7 +129,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void EditData(object pRecord) {
-            Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() { RowId = ((GetAgentRemarkHis_ByUsrRIDResult)pRecord).RowID, pActionType = 'U', bActionType = ActionType.EDIT }, ViewModelCode.AGENTREMARKHISLST);
+            Check_ActionCodeProcess("EDIT", new Base.Model.EditAgentRemarkHisMessage() { RowId = ((GetAgentRemarkHis_ByUsrRIDResult)pRecord).RowID, pActionType = 'U', bActionType = ActionType.EDIT }, ViewModelCode.AGENTREMARKHISLST);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {

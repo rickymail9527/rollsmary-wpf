@@ -168,6 +168,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Api\RequestModels\BenefitToListRt.cs" />
     <Compile Include="Api\RequestModels\CreateLiveGameAdmissionRt.cs" />
     <Compile Include="Api\RequestModels\FundInBPlayInfoRt.cs" />
     <Compile Include="Api\RequestModels\FundInCompleteRt.cs" />
@@ -176,6 +177,7 @@
     <Compile Include="Api\RequestModels\LiveGameMemberRt.cs" />
     <Compile Include="Api\RequestModels\MemberMaxWinLimitRt.cs" />
     <Compile Include="Api\RequestModels\OperationMonitorTableRt.cs" />
+    <Compile Include="Api\ResponseModels\BenefitToListRp.cs" />
     <Compile Include="Api\ResponseModels\CreateLiveGameAdmissionRp.cs" />
     <Compile Include="Api\ResponseModels\GameRecordRp.cs" />
     <Compile Include="Api\ResponseModels\OperationMonitorTableRp.cs" />
@@ -839,7 +841,9 @@
     <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptOperateExternalV2.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReport.cs" />
+    <Compile Include="Infos\Report\BFReport\ExRptMembership.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentRemarkHis.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRoveTranDetail.cs" />
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListTranLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReportV2_Cage.cs" />
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
@@ -847,6 +851,7 @@
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
     <Compile Include="Infos\Report\OperateReport\ExRptOperateReport.cs" />
     <Compile Include="Infos\Report\OtherReport\ChartSeriesModel.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptAgentAccTypeGUpDownLevel.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentProfileLog.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDCOMMRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExAllKPICommSetTemplate.cs" />
@@ -871,6 +876,7 @@
     <Compile Include="Infos\Report\SCMV3Report\ExRTelebWalletTranRemainAmountSCMv3.cs" />
     <Compile Include="Infos\Report\StoreReport\AtRptChipStore1Report_NoLineGrp.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
+    <Compile Include="Infos\Report\VIPReport\ExRptHighDepositAgent.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouchManagement.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTipsTranReport.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptExtraCommissionByIOU.cs" />
@@ -1932,10 +1938,11 @@
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
-    <Compile Include="RequestModels\Agent\DailyAgentAccountTypeUpDownV3Rt.cs" />
+    <Compile Include="RequestModels\Agent\DailyAgentAccountTypeUpDownV4Rt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeLabelRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentPointExpCreditRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummaryProfileNotifyByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTypeLabelEliteRt.cs" />
@@ -2000,6 +2007,7 @@
     <Compile Include="RequestModels\Marketing\GetDocumentByCategoryType_MarketingRt.cs" />
     <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
+    <Compile Include="RequestModels\Master\GetEditableLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
     <Compile Include="RequestModels\Marker\GetIVRActionVerifyRequestDtlByRidRt.cs" />
@@ -2023,6 +2031,7 @@
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetRollingCentreSpecialSetLstRt.cs" />
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
+    <Compile Include="RequestModels\Master\SetLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\SetProcessRollingCentreSpecialSetRt.cs" />
     <Compile Include="RequestModels\Master\SetUsrSMSTel1Rt.cs" />
     <Compile Include="RequestModels\Others\GetRptRemittanceTranCageRt.cs" />
@@ -4110,8 +4119,8 @@
     </None>
     <None Include="DataContext\CRMBar.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>CRMBar.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>CRMBar.designer.cs</LastGenOutput>
     </None>
     <None Include="DataContext\CRMSMS.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

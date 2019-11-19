@@ -336,6 +336,19 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private UcAgentViewModel __UcAgentVM;
+        public UcAgentViewModel UcAgentVM {
+            get {
+                if (__UcAgentVM == null) {
+                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed };
+                    __UcAgentVM.isUseCardCode = true;
+                    __UcAgentVM.IsShowAgentRemark = false;
+                }
+
+                return __UcAgentVM;
+            }
+        }
+
         #region ICommand
         public RelayCommand _AddSMSTel = null;
 
@@ -488,6 +501,7 @@ namespace RollsMary.Agent.ViewModel {
             try {
                 IsBusy = true;
                 GetAgent_ByKeyRp _rp = await _repository.GetAgent_ByKey((ParamIn == null) ? -1 : (ParamIn.bRowID));
+                UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                 if (!string.IsNullOrEmpty(ParamIn.bType) && ParamIn.bType == "EditAuthSMSTypeSet") {
                     UpLvAgentCName = ParamIn.bMsg;
                     IsShowAuth = Visibility.Visible;
@@ -570,7 +584,8 @@ namespace RollsMary.Agent.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wUpdDt = DateTime.UtcNow.AddHours(8),
                         wStatus = '-',
-                        wNormalCount = 0,
+                        //2019-09-27,OP#32175,新增字段wNewStarCount，wPopStarCount，刪除字段 wNormalCount 
+                        //wNormalCount = 0,
                         wStarCount = 0,
                         wKingCount = 0,
                         wRollingAmt = 0,

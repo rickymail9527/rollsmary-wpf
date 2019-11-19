@@ -1464,7 +1464,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetPokerReserve(JsonConvert.DeserializeObject<SetPokerReserveRt>(_t.wInputJson));
+                                _rtnList = __info.SetPokerReserve(JsonConvert.DeserializeObject<SetPokerReserveLstRt>(_t.wInputJson));
 
                                 if (_rtnList != null) {
                                     _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.code);

@@ -741,7 +741,7 @@ public class SyncExpenseRt {
 
     public DateTime expenseDatetime { get; set; }
 
-    public EXP_TYPE type { get; set; }
+    public EXP_TYPE_CODE type { get; set; }
 
     public int unit { get; set; }
 
@@ -759,7 +759,16 @@ public class SyncExpenseRt {
     public EXP_CATEGORY expCategory { get; set; }
 
     public OPERATION operation { get; set; }
+
     public long? acsRefundRid { get; set; }
+
+    public string shopName { get; set; }
+
+    public string productDetail { get; set; }
+
+    public EXP_CURRCODE? currCode { get; set; }
+
+    public EXP_TYPE expType { get; set; }
 }
 
 public class SyncExpenseRtn : WsMsg {
@@ -793,7 +802,7 @@ public class BTMSubmitExpenseRt {
     public string wAgentCodeIn { get; set; }
     public string wRequestAgentCodeIn { get; set; }
 
-    public EXP_TYPE wType { get; set; }
+    public EXP_TYPE_CODE wType { get; set; }
 
     public string wCurrCode { get; set; }
     public Decimal wExpenseAmount { get; set; }
@@ -803,7 +812,7 @@ public class BTMSubmitExpenseRt {
     public string wCardCodeIn { get; set; }
 }
 
-public enum EXP_TYPE {
+public enum EXP_TYPE_CODE {
     LIMO,
     HOTEL,
     PLANE,
@@ -818,7 +827,13 @@ public enum EXP_TYPE {
     TOUR_GUIDE,
     VISA,
     I,
-    O
+    O,
+    SHOPPING
+}
+
+public enum EXP_TYPE {
+    I = 'I',
+    E = 'E'
 }
 
 public enum EXP_CATEGORY {
@@ -828,6 +843,10 @@ public enum EXP_CATEGORY {
     SHOPPING,
     STAY,
     TRAVEL,
+}
+
+public enum EXP_CURRCODE {
+    HKD
 }
 
 public enum OPERATION {

@@ -296,7 +296,50 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
             return Json(_rp);
         }
 
+        //4.1
+        [ActionName("forgotPassword")]
+        [HttpPost]
+        public JsonResult<GetForgotPasswordRp> GetForgotPassword([FromBody] GetForgotPasswordRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetForgotPassword(pRt);
+            return Json(_rp);
+        }
 
+        //4.2
+        [ActionName("sendTPWD")]
+        [HttpPost]
+        public JsonResult<SetSendTPWDRp> SetSendTPWD([FromBody] SetSendTPWDRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetSendTPWD(pRt);
+            return Json(_rp);
+        }
+
+        //4.3
+        [ActionName("getVerificationCode")]
+        [HttpPost]
+        public JsonResult<SetSendTPWDRp> SetVerificationCode([FromBody] SetSendTPWDRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetVerificationCode(pRt);
+            return Json(_rp);
+        }
+
+        //4.4
+        [ActionName("validateTPWD")]
+        [HttpPost]
+        public JsonResult<ResetPasswordRp> ValidateTPWD([FromBody] ValidateTPWDRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.ValidateTPWD(pRt);
+            return Json(_rp);
+        }
+
+        //4.5
+        [ActionName("setPassword")]
+        [HttpPost]
+        public JsonResult<ResetPasswordRp> SetLoginPassword([FromBody] SetLoginPasswordRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetLoginPassword(pRt);
+            return Json(_rp);
+        }
 
     }
 }

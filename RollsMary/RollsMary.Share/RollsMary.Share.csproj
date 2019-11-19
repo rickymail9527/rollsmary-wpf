@@ -180,7 +180,10 @@
     <Compile Include="Global\Constants\RecordStatus.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
     <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
+    <Compile Include="Global\OptionLst\HighDepositLvlOptLst.cs" />
+    <Compile Include="Global\OptionLst\HighLevelOptLst.cs" />
     <Compile Include="Global\OptionLst\MDYearLst.cs" />
     <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
@@ -264,9 +267,12 @@
     <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
+    <Compile Include="Global\OptionLst\RoveStoreTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoveTranTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\SeatNumberList.cs" />
+    <Compile Include="Global\OptionLst\SUNERPLookUpItem\LookUpItemRecStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />
@@ -1851,6 +1857,22 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\IOU_Return_Mac.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\groupContact.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Card_A01.jpg" />
+    <Resource Include="Resources\Images\Card_A02.jpg" />
+    <Resource Include="Resources\Images\Card_A03.jpg" />
+    <Resource Include="Resources\Images\Card_A04.jpg" />
+    <Resource Include="Resources\Images\Card_G01.jpg" />
+    <Resource Include="Resources\Images\Card_G03.jpg" />
+    <Resource Include="Resources\Images\Card_G05.jpg" />
+    <Resource Include="Resources\Images\Card_G06.jpg" />
+    <Resource Include="Resources\Images\Card_N01.jpg" />
+    <Resource Include="Resources\Images\Card_S01.jpg" />
+    <Resource Include="Resources\Images\Card_S02.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
