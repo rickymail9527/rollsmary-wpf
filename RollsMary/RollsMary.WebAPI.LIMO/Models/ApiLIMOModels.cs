@@ -83,7 +83,8 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public char? BigPlayer5000 { get; set; }
             public string AccountTypeName { get; set; }
             public string AccountTypeSubName { get; set; }
-
+            public char? AU_FREE_CAR { get; set; }
+            public char? AU_CHARGED_CAR { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {
@@ -152,7 +153,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string MthendName { get; set; }
             public string MthendSubname { get; set; }
             public string MthendCode { get; set; }
-            public string Arrears100Days { get; set; }
+            public char? Arrears100Days { get; set; }
             public string MembershipDueDateTime { get; set; }
             public string MembershipLevelDueDateTime { get; set; }
             public char? BigPlayer1000 { get; set; }
@@ -160,7 +161,8 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public char? BigPlayer5000 { get; set; }
             public string AccountTypeName { get; set; }
             public string AccountTypeSubName { get; set; }
-
+            public char? AU_FREE_CAR { get; set; }
+            public char? AU_CHARGED_CAR { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {
