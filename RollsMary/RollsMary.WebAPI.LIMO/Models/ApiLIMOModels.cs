@@ -200,13 +200,15 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string Period { get; set; }
             public int RollHeadCount_Current { get; set; }
             public int RollHeadCount_LastMth { get; set; }
-            public decimal HKDRollingMth { get; set; }
+            public decimal LocalRollingMth { get; set; }
+            public decimal ForeignRollingMth { get; set; }
             public List<Rolling> RollList { get; set; }
 
             public class Rolling {
                 public string Date { get; set; }
                 public int RollHeadCount { get; set; }
-                public decimal HKDRolling { get; set; }
+                public decimal LocalRolling { get; set; }
+                public decimal ForeignRolling { get; set; }
                 public string UpdDatetime { get; set; }
             }
         }

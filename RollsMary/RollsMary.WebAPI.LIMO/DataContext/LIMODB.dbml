@@ -221,21 +221,6 @@
       <Column Name="wStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.LIMO_GetCustomerDailyRolling" Method="LIMO_GetCustomerDailyRolling">
-    <Parameter Name="pAgentId" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <ElementType Name="LIMO_GetCustomerDailyRollingResult">
-      <Column Name="wAgentId" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wPeriod" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wHKDRolling" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wHKDRollingMth" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRollHeadCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRollHeadCnt_Curr" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRollHeadCnt_LastMth" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.LIMO_GetCustomerProfile" Method="LIMO_GetCustomerProfile">
     <Parameter Name="pFromDateTime" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pToDateTime" Type="System.DateTime" DbType="DateTime2" />
@@ -340,6 +325,23 @@
       <Column Name="wBigPlayer5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAccountTypeSubName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.LIMO_GetCustomerDailyRolling" Method="LIMO_GetCustomerDailyRolling">
+    <Parameter Name="pAgentId" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="LIMO_GetCustomerDailyRollingResult">
+      <Column Name="wAgentId" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wPeriod" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLocalRolling" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wForeignRolling" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocalRollingMth" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wForeignRollingMth" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRollHeadCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollHeadCnt_Curr" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollHeadCnt_LastMth" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
