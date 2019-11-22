@@ -1,0 +1,1658 @@
+﻿1.[RollsMary].[spq].[GetSMSAgentProfileConditionSetMarkerReturnDay]
+2.[RollsMary].[spa].[SetQueProcs]
+3.[SUNERP].[spa].[SetProcessAgentProfileConditionSet]
+4.[SUNERP].[apiSet].[SUN_SetAgentProfileConditionSet]
+5.[SUNERP].[apiSet].[SUN_SetAgentProfileDownConditionSet]
+6. Insert data to mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
+
+DECLARE @sThisTableName VARCHAR(50),
+	    @sRowID BIGINT
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mUsrSMSGroup WHERE wSMSGrp = 'SMS_GRP_AGENTPROFILECONDITIONSET_MARKERRETURNDAY')
+BEGIN
+ INSERT INTO RollsMary.dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_AGENTPROFILECONDITIONSET_MARKERRETURNDAY' , 'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY' ,'MANAGE' ,N'股東下線設定回M數期SMS' ,1),
+		 (0 ,'SMS_GRP_ACCOUNT' , 'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY' ,'AGENT' ,N'股東下線設定回M數期SMS' ,1)
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.eUsrSMSGroupSet WHERE wSMSGrp = 'SMS_GRP_AGENTPROFILECONDITIONSET_MARKERRETURNDAY')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSGroupSet'
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSGroupSet(RowID,wSMSGrp,wAgentCodeIn,wCustomerRid,wOutputType,wStatus)
+ VALUES  ( @sRowID, 'SMS_GRP_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',NULL,NULL,'SUNPEOPLE','A')
+END
+
+--上live的時候記得改為=bw6bx
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.eUsrSMSTel WHERE wSMSGrp = 'SMS_GRP_AGENTPROFILECONDITIONSET_MARKERRETURNDAY')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSTel'
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw53w','SMS_GRP_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',NULL,0,NULL)
+END
+
+7.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL1
+	(
+	    wSMSLex1Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateDesc,
+	    wTemplateValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'股東下線設定-天期設定:
+<wShareAgentCode_Display> <wShareAgentCName>
+下線:<w2DownLvlAgent>
+跟進人:<wAgentFollowStr>
+
+修改內容:
+地區:全部地區
+回M數期:<wFromMarkerReturnDay>天改為<wToMarkerReturnDay>天
+變更週期:<wYear>年<wMonth>月
+狀態:已完成
+日期:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'股東下線設定-天期設定:
+<wShareAgentCode_Display> <wShareAgentCName>
+下線:<w2DownLvlAgent>
+跟進人:<wAgentFollowStr>
+
+修改內容:
+地區:全部地區
+回M數期:<wFromMarkerReturnDay>天改為<wToMarkerReturnDay>天
+變更週期:<wYear>年<wMonth>月
+狀態:已完成
+日期:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'股东下线设定-天期设定:
+<wShareAgentCode_Display> <wShareAgentCName>
+下线:<w2DownLvlAgent>
+跟进人:<wAgentFollowStr>
+
+修改内容:
+地区:全部地区
+回M数期:<wFromMarkerReturnDay>天改为<wToMarkerReturnDay>天
+变更周期:<wYear>年<wMonth>月
+状态:已完成
+日期:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'Shareholder sub-agent settings – Repayment period:
+<wShareAgentCode_Display> <wShareAgentCName>
+Sub-agent:<w2DownLvlAgent>
+Responsible by:<wAgentFollowStr>
+
+Amendment:
+Area:All area
+Number of instalments for marker repayment:<wFromMarkerReturnDay> days changed to <wToMarkerReturnDay> days
+Amendment period:<wYear>-<wMonth>
+Status:Complete
+Date:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'株主サブエージェント設定– 返済期間:
+<wShareAgentCode_Display> <wShareAgentCName>
+サブエージェント:<w2DownLvlAgent>
+期限:<wAgentFollowStr>
+
+修正:
+エリア:全てのエリア
+借用書返済分割回数:<wFromMarkerReturnDay> 日を <wToMarkerReturnDay>日に変更
+修正時期:<wYear>年<wMonth>月
+ステータス:完了
+日付:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'주주 서브에이전트 설정-환급기간 설정:
+<wShareAgentCode_Display> <wShareAgentCName>
+서브에이전트:<w2DownLvlAgent>
+담당자:<wAgentFollowStr>
+
+변경 내용:
+지역:모든 지역
+마커 환급기간:<wFromMarkerReturnDay>일을 <wToMarkerReturnDay>일로
+변경 시기:<wYear>년 <wMonth>월
+상태:완료
+일시:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'SMS Template - 股東下線設定回M數期SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'การตั้งค่าเอเจนต์ย่อยของผู้ถือหุ้น – ระยะเวลาการจ่ายคืน:
+<wShareAgentCode_Display> <wShareAgentCName>
+เอเจนต์ย่อย:<w2DownLvlAgent>
+ผู้รับผิดชอบ:<wAgentFollowStr>
+
+การแก้ไข:
+พื้นที่:ทุกพื้นที่
+จำนวนงวดผ่อนจ่ายคืนยอดเครดิต:จาก <wFromMarkerReturnDay> วัน เปลี่ยนเป็น <wToMarkerReturnDay> วัน
+ช่วงเวลาการแก้ไข:<wYear>-<wMonth>
+สถานะ:เสร็จสิ้น
+วันที่:<wUpdDt>'  -- wTemplateValue - nvarchar(4000)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL2
+	(
+	    wSMSLex2Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wPreCondition,
+	    wIfCondition,
+	    wIfTrueTemplateValue,
+	    wIfFalseTemplateValue,
+	    wL2FunctionCall,
+	    wL3FormatCode,
+	    wPostPrependText,
+	    wPostAppendText,
+	    wRemarks,
+	    wIfTrueTemplateFunctionCall,
+	    wIfFalseTemplateFunctionCall,
+	    wFinalTemplateFunctionCall
+	)
+	VALUES
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wShareAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wShareAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2DownLvlAgent',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'AgentProfile.wProfileTranType == "D"', -- wIfCondition - nvarchar(1000)
+	    N'<wtxtDefalutConditionSetDownLvlAgent>', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'<wDownLvlAgentCode_Display> <wDownLvlAgentCName>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wDownLvlAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wDownLvlAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentFollowStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wAgentFollowStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wFromMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wFromMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wToMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wToMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wYear',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wYear', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wMonth',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wMonth', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wUpdDt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ConvertDateFormat(AgentProfile.wUpdDt,"yyyy-MM-dd HH:mm","Y")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'w2DownLvlAgent',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'AgentProfile.wProfileTranType == "D"', -- wIfCondition - nvarchar(1000)
+	    N'<wtxtDefalutConditionSetDownLvlAgent>', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'<wDownLvlAgentCode_Display> <wDownLvlAgentCName>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentFollowStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wAgentFollowStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFromMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wFromMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wToMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wToMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wYear',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wYear', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wMonth',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wMonth', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wUpdDt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ConvertDateFormat(AgentProfile.wUpdDt,"yyyy-MM-dd HH:mm","Y")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'w2DownLvlAgent',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'AgentProfile.wProfileTranType == "D"', -- wIfCondition - nvarchar(1000)
+	    N'<wtxtDefalutConditionSetDownLvlAgent>', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'<wDownLvlAgentCode_Display> <wDownLvlAgentCName>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentFollowStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wAgentFollowStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFromMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wFromMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wToMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wToMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wYear',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wYear', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wMonth',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wMonth', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wUpdDt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ConvertDateFormat(AgentProfile.wUpdDt,"yyyy-MM-dd HH:mm","Y")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'w2DownLvlAgent',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'AgentProfile.wProfileTranType == "D"', -- wIfCondition - nvarchar(1000)
+	    N'<wtxtDefalutConditionSetDownLvlAgent>', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'<wDownLvlAgentCode_Display> <wDownLvlAgentCName>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentFollowStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wAgentFollowStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFromMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wFromMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wToMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wToMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wYear',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wYear', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wMonth',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wMonth', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wUpdDt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ConvertDateFormat(AgentProfile.wUpdDt,"yyyy-MM-dd HH:mm","Y")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'w2DownLvlAgent',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'AgentProfile.wProfileTranType == "D"', -- wIfCondition - nvarchar(1000)
+	    N'<wtxtDefalutConditionSetDownLvlAgent>', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'<wDownLvlAgentCode_Display> <wDownLvlAgentCName>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentFollowStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wAgentFollowStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFromMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wFromMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wToMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wToMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wYear',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wYear', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wMonth',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wMonth', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wUpdDt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ConvertDateFormat(AgentProfile.wUpdDt,"yyyy-MM-dd HH:mm","Y")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'w2DownLvlAgent',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'AgentProfile.wProfileTranType == "D"', -- wIfCondition - nvarchar(1000)
+	    N'<wtxtDefalutConditionSetDownLvlAgent>', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'<wDownLvlAgentCode_Display> <wDownLvlAgentCName>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentFollowStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wAgentFollowStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFromMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wFromMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wToMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wToMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wYear',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wYear', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wMonth',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wMonth', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wUpdDt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ConvertDateFormat(AgentProfile.wUpdDt,"yyyy-MM-dd HH:mm","Y")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wShareAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'w2DownLvlAgent',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'AgentProfile.wProfileTranType == "D"', -- wIfCondition - nvarchar(1000)
+	    N'<wtxtDefalutConditionSetDownLvlAgent>', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'<wDownLvlAgentCode_Display> <wDownLvlAgentCName>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wDownLvlAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wAgentFollowStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wAgentFollowStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wFromMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wFromMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wToMarkerReturnDay',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wToMarkerReturnDay', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wYear',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wYear', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wMonth',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wMonth', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    'wUpdDt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ConvertDateFormat(AgentProfile.wUpdDt,"yyyy-MM-dd HH:mm","Y")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL3
+	(
+	    wSMSLex3Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wTemplateDesc,
+	    wValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
+	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'跟預設條件之直屬下線'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
+	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'跟預設條件之直屬下線'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'zh-CN',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
+	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'跟预设条件之直属下线'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
+	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'Direct sub-agent under default conditions'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
+	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'債務不履行条件下での直接サブエージェント'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
+	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'특별 조건 직속 서브에이전트'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    6,   -- wRecipientType - int
+	    N'txtDefalutConditionSetDownLvlAgent', -- wTemplateName - nvarchar(40)
+	    N'跟預設條件之直屬下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'เอเจนต์ย่อยสายตรงภายใต้เงื่อนไขเริ่มต้น'  -- wValue - nvarchar(3000)
+	    )
+END
