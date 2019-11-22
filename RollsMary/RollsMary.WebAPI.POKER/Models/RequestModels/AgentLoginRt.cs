@@ -11,7 +11,5 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "password")]
         public string Password { get; set; }
 
-        [JsonProperty(PropertyName = "mobileId")]
-        public string MobileId { get; set; }
     }
 }

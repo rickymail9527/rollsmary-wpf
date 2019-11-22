@@ -33098,4 +33098,16 @@
   <data name="txtAgentIDNotExisted" xml:space="preserve">
     <value>用戶不存在</value>
   </data>
+	<data name="POKER_msgWrongOldPassword" xml:space="preserve">
+    <value>舊密碼輸入錯誤</value>
+  </data>
+	<data name="POKER_msgResetPasswordError" xml:space="preserve">
+    <value>重設密碼失敗</value>
+  </data>
+	<data name="POKER_msgNewPasswordNotSame" xml:space="preserve">
+    <value>新密碼不一致</value>
+  </data>
+	<data name="POKER_msgSameWithOldPassword" xml:space="preserve">
+    <value>輸入的新密碼和舊密碼相同﹐請重新輸入</value>
+  </data>
 </root>

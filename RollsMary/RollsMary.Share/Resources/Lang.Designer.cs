@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -15190,11 +15190,47 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新密碼不一致.
+        /// </summary>
+        public static string POKER_msgNewPasswordNotSame {
+            get {
+                return ResourceManager.GetString("POKER_msgNewPasswordNotSame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 重設密碼失敗.
+        /// </summary>
+        public static string POKER_msgResetPasswordError {
+            get {
+                return ResourceManager.GetString("POKER_msgResetPasswordError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 輸入的新密碼和舊密碼相同﹐請重新輸入.
+        /// </summary>
+        public static string POKER_msgSameWithOldPassword {
+            get {
+                return ResourceManager.GetString("POKER_msgSameWithOldPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不可以超過100%.
         /// </summary>
         public static string poker_msgTotalInsRatioRateCanNotMoreThan100_ {
             get {
                 return ResourceManager.GetString("poker_msgTotalInsRatioRateCanNotMoreThan100%", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 舊密碼輸入錯誤.
+        /// </summary>
+        public static string POKER_msgWrongOldPassword {
+            get {
+                return ResourceManager.GetString("POKER_msgWrongOldPassword", resourceCulture);
             }
         }
         

@@ -347,6 +347,13 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetPokerAgentByRowIDResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerAgentPWByRowID")]
+		public ISingleResult<GetPokerAgentPWByRowIDResult> GetPokerAgentPWByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetPokerAgentPWByRowIDResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class POKER_GetAgentProfileResult
@@ -7490,6 +7497,50 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._PokerShowWinPercent1 != value))
 				{
 					this._PokerShowWinPercent1 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPokerAgentPWByRowIDResult
+	{
+		
+		private long _RowID;
+		
+		private string _Password;
+		
+		public GetPokerAgentPWByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Password", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string Password
+		{
+			get
+			{
+				return this._Password;
+			}
+			set
+			{
+				if ((this._Password != value))
+				{
+					this._Password = value;
 				}
 			}
 		}

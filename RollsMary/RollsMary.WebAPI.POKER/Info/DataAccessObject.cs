@@ -113,6 +113,12 @@ namespace RollsMary.WebAPI.POKER.Info {
                         //_rp = _lst.CastWithPropertyNames<List<AgentLoginRp>>();
                         _rp = _lst.Select(s => s.CastWithPropertyNames<AgentLoginRp>()).ToList();
                     }
+                    foreach (AgentLoginRp al in _rp) {
+                        al.MobileId = 10101;
+                        al.AgentId = 3117;
+                        al.AgentCodeIn2 = al.AgentCodeIn;
+
+                    }
                 }
             } catch (Exception _ex) {
 
@@ -1705,6 +1711,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         }
                     } else if (_errCode == 1001) {
                         _rp.Message = "三小時內已超過驗證上限";
+                        _rp.StatusCode = 422;
                     }
                 }
             } catch (Exception _ex) {
@@ -1799,12 +1806,17 @@ namespace RollsMary.WebAPI.POKER.Info {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
                     List<SetProcessPokerAgent_PWDResult> _lst = new List<SetProcessPokerAgent_PWDResult>();
-                    _lst = _dc.SetProcessPokerAgent_PWD(pRt.AgentId, pRt.NewPassword, ref _errCode, ref _errMsg).ToList();
+                    if (pRt.NewPassword != "" && pRt.NewPasswordConfirmation != "" && pRt.NewPassword != pRt.NewPasswordConfirmation) {
+                        _rp.StatusCode = 425;
+                        _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                    } else {
+                        _lst = _dc.SetProcessPokerAgent_PWD(pRt.AgentId, pRt.NewPassword, ref _errCode, ref _errMsg).ToList();
 
-                    _rp.code = _errCode.ToString();
-                    _rp.msg = _errMsg;
-                    _rp.Message = "Success";
-                    _rp.StatusCode = 200;
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+                        _rp.Message = "Success";
+                        _rp.StatusCode = 200;
+                    }
                 }
             } catch (Exception _ex) {
                 _rp.code = "999";
@@ -1827,21 +1839,25 @@ namespace RollsMary.WebAPI.POKER.Info {
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
-                    List<GetPokerAgentByRowIDResult> _pokerAgentLst = new List<GetPokerAgentByRowIDResult>();
-                    _pokerAgentLst = _dc.GetPokerAgentByRowID(pRt.AgentId).ToList();
+                    List<GetPokerAgentPWByRowIDResult> _pokerAgentLst = new List<GetPokerAgentPWByRowIDResult>();
+                    _pokerAgentLst = _dc.GetPokerAgentPWByRowID(pRt.AgentId).ToList();
+                    if (_pokerAgentLst.FirstOrDefault().Password != pRt.OldPassword) {
+                        _rp.StatusCode = 423;
+                        _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                    } else if (pRt.NewPassword != "" && pRt.NewPasswordConfirmation != "" && pRt.NewPassword != pRt.NewPasswordConfirmation) {
+                        _rp.StatusCode = 425;
+                        _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                    } else if (pRt.NewPassword == pRt.OldPassword) {
+                        _rp.StatusCode = 426;
+                        _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                    } else if (_pokerAgentLst != null) {
 
-                    if (_pokerAgentLst != null) {
-                        if (_pokerAgentLst.FirstOrDefault().Password == pRt.OldPassword) {
-                            List<SetProcessPokerAgent_PWDResult> _setAgentLst = new List<SetProcessPokerAgent_PWDResult>();
-                            _setAgentLst = _dc.SetProcessPokerAgent_PWD(pRt.AgentId, pRt.NewPassword, ref _errCode, ref _errMsg).ToList();
-                            _rp.code = _errCode.ToString();
-                            _rp.msg = _errMsg;
-                            _rp.Message = "Success";
-                            _rp.StatusCode = 200;
-                        } else {
-                            _rp.StatusCode = 423;
-                            _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
-                        }
+                        List<SetProcessPokerAgent_PWDResult> _setAgentLst = new List<SetProcessPokerAgent_PWDResult>();
+                        _setAgentLst = _dc.SetProcessPokerAgent_PWD(pRt.AgentId, pRt.NewPassword, ref _errCode, ref _errMsg).ToList();
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+                        _rp.Message = "Success";
+                        _rp.StatusCode = 200;
                     } else {
                         _rp.StatusCode = 424;
                         _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
@@ -1856,7 +1872,49 @@ namespace RollsMary.WebAPI.POKER.Info {
             return _rp;
         }
 
+        public ResetPasswordRp EncryptPW() {
+            ResetPasswordRp _rp = new ResetPasswordRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
 
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    List<GetPokerAgentPWByRowIDResult> _pokerAgentLst = new List<GetPokerAgentPWByRowIDResult>();
+                    _pokerAgentLst = _dc.GetPokerAgentPWByRowID(0).ToList();
+
+                    if (_pokerAgentLst != null) {
+                        foreach (GetPokerAgentPWByRowIDResult _agentPWDate in _pokerAgentLst) {
+                            //ToMD5(_agentPWDate.Password);
+                            _dc.SetProcessPokerAgent_PWD(_agentPWDate.RowID, ToMD5(ToMD5(_agentPWDate.Password) + "suncitygrouppasswordsalt"), ref _errCode, ref _errMsg).ToList();
+                        }
+                    }
+                }
+
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+            return _rp;
+        }
+
+        public string ToMD5(string str) {
+            using (var cryptoMD5 = System.Security.Cryptography.MD5.Create()) {
+                //將字串編碼成 UTF8 位元組陣列
+                var bytes = Encoding.UTF8.GetBytes(str);
+
+                //取得雜湊值位元組陣列
+                var hash = cryptoMD5.ComputeHash(bytes);
+
+                //取得 MD5
+                var md5 = BitConverter.ToString(hash)
+                  .Replace("-", String.Empty)
+                  .ToLower();
+
+                return md5;
+            }
+        }
 
         private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid) {
             if (ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
