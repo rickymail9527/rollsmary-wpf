@@ -1388,7 +1388,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wTelebetCurrCode = "CNY",
                                                 wTelbCashType = "CREDIT",
                                                 wCName = _saad.pName,
-                                                wAuthIdentity = string.IsNullOrEmpty(_saad.pAuthIdentity) ? "APPSAUTH" : _saad.pAuthIdentity,
+                                                wAuthIdentity = "APPSAUTH",
                                                 wAgentType = _saad.pAgentType,
                                                 wIDType = _saad.pIdCardType,
                                                 wIDNo = _saad.pIdCardNo,
