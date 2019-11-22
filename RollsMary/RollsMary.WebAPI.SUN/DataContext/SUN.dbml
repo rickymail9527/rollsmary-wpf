@@ -1656,6 +1656,27 @@
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetGroupContact_ByAgentCodeIn" Method="GetGroupContact_ByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetGroupContact_ByAgentCodeInResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ContactType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ContactRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="RollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentInfoByQR" Method="SUN_GetAgentInfoByQR">
+    <Parameter Name="pAgentCodeIn" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetAgentInfoByQRResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.SUN_GetAgent" Method="SUN_GetAgent">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
@@ -1697,27 +1718,53 @@
       <Column Name="wBigPlayer_1000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wBigPlayer_3000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wBigPlayer_5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMainFollowerGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wMainFollower" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetGroupContact_ByAgentCodeIn" Method="GetGroupContact_ByAgentCodeIn">
+  <Function Name="apiGet.SUN_GetAgent" Method="SUN_GetAgent1">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetGroupContact_ByAgentCodeInResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="ContactType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="ContactRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="RollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="RecStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUN_GetAgentInfoByQR" Method="SUN_GetAgentInfoByQR">
-    <Parameter Name="pAgentCodeIn" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SUN_GetAgentInfoByQRResult">
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pStartDatetime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="SUN_GetAgentResult1">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wSunBinding" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentTiers" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wHighlyValued" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCardNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsActivatePoker" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMthEnd_AccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMthEnd_AccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMthEnd_AccountTypeCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wArrears_100_days" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wmembership_due_dateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wmembership_level_dueDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wBigPlayer_1000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wBigPlayer_3000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wBigPlayer_5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMainFollowerGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wMainFollower" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -1,6 +1,5 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using RollsMary.Data;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Share;
@@ -1358,47 +1357,70 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //        tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? ""    //去掉Tel后面的","號
                     //    });
                     //}
+                    //2019-11-11 OP#34700, FEATURE [新會籍] apiSUN/V1 API 需要update
+                    var _preAgent = new SUN_GetAgentResult();
 
-                    _list = _resultLst.Select(_m => new AgentInfo() {
-                        acsid = _m.wAgentCodeIn,
-                        agent_type = _m.wType,
-                        agent_code_in = _m.wAgentCodeIn,
-                        old_agent_code = _m.wAgentCode_Old,
-                        account_type_code = _m.wAccountType,
-                        agent_code = _m.wAgentCode,
-                        agent_cn_name = _m.wCName,
-                        agent_en_name = _m.wEName,
-                        sex = _m.wSex.ToString(),
-                        account_type_name = _m.wAccountTypeName,//AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
-                        account_subtype_name = _m.wAccountSubTypeName,
-                        highly_valued = _m.wHighlyValued ?? 'N',
-                        card_no = _m.wCardNo,
-                        nationality = _m.wNationality,
-                        birth_date = _m.wBirthDate,
-                        id_card_no = _m.wIDNo,
-                        id_card_type = _m.wIDType,
-                        // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
-                        tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
-                        tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
-                        bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
-                        sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
-                        status = _m.wStatus.ToString(),
-                        location = _m.wLocation,
-                        company_no = _m.wCompNo ?? 0,
-                        company_name = _m.wCompCName,
-                        agent_tiers = _m.wAgentTiers,
-                        is_activate_poker = _m.wIsActivatePoker ?? 'N',
-                        mthend_account_type_name = _m.wMthEnd_AccountTypeName,
-                        mthend_account_subtype_name = _m.wMthEnd_AccountSubTypeName,
-                        mthend_account_type_code = _m.wMthEnd_AccountTypeCode,
-                        arrears_100_days = _m.wArrears_100_days,
-                        membership_due_dateTime = _m.wmembership_due_dateTime,
-                        membership_level_dueDateTime = _m.wmembership_level_dueDateTime,
-                        bigPlayer_1000 = _m.wBigPlayer_1000,
-                        bigPlayer_3000 = _m.wBigPlayer_3000,
-                        bigPlayer_5000 = _m.wBigPlayer_5000
+                    foreach (SUN_GetAgentResult _m in _resultLst) {
+                        var mdMainFollowerGroup = new List<MdMainFollowerGroup>();
+                        var vipMainFollowerGroup = new List<VipMainFollowerGroup>();
+                        if (_m.wAgentCodeIn != _preAgent.wAgentCodeIn) {
+                            _resultLst.Where(s => s.wMainFollowerGroup == "MD" && s.wAgentCodeIn == _m.wAgentCodeIn).ToList().ForEach(s =>
+                                             mdMainFollowerGroup.Add(new MdMainFollowerGroup() {
+                                                 mdMainFollwer = s.wMainFollower
+                                             }));
+                            _resultLst.Where(s => s.wMainFollowerGroup == "VIP" && s.wAgentCodeIn == _m.wAgentCodeIn).ToList().ForEach(s =>
+                                         vipMainFollowerGroup.Add(new VipMainFollowerGroup() {
+                                             vipMainFollwer = s.wMainFollower
+                                         }));
 
-                    }).ToList();
+                            _list.Add(new AgentInfo() {
+                                acsid = _m.wAgentCodeIn,
+                                agent_type = _m.wType,
+                                agent_code_in = _m.wAgentCodeIn,
+                                old_agent_code = _m.wAgentCode_Old,
+                                account_type_code = _m.wAccountType,
+                                agent_code = _m.wAgentCode,
+                                agent_cn_name = _m.wCName,
+                                agent_en_name = _m.wEName,
+                                sex = _m.wSex.ToString(),
+                                account_type_name = _m.wAccountTypeName,//AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
+                                account_subtype_name = _m.wAccountSubTypeName,
+                                highly_valued = _m.wHighlyValued ?? 'N',
+                                card_no = _m.wCardNo,
+                                nationality = _m.wNationality,
+                                birth_date = _m.wBirthDate,
+                                id_card_no = _m.wIDNo,
+                                id_card_type = _m.wIDType,
+                                // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
+                                tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
+                                tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
+                                bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
+                                sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
+                                status = _m.wStatus.ToString(),
+                                location = _m.wLocation,
+                                company_no = _m.wCompNo ?? 0,
+                                company_name = _m.wCompCName,
+                                agent_tiers = _m.wAgentTiers,
+                                is_activate_poker = _m.wIsActivatePoker ?? 'N',
+                                mthend_account_type_name = _m.wMthEnd_AccountTypeName,
+                                mthend_account_subtype_name = _m.wMthEnd_AccountSubTypeName,
+                                mthend_account_type_code = _m.wMthEnd_AccountTypeCode,
+                                arrears_100_days = _m.wArrears_100_days,
+                                membership_due_dateTime = _m.wmembership_due_dateTime,
+                                membership_level_dueDateTime = _m.wmembership_level_dueDateTime,
+                                bigPlayer_1000 = _m.wBigPlayer_1000,
+                                bigPlayer_3000 = _m.wBigPlayer_3000,
+                                bigPlayer_5000 = _m.wBigPlayer_5000,
+                                agentFollower = new List<AgentFollower>() {
+                                    new AgentFollower(){
+                                        mdMainFollowerGroup =mdMainFollowerGroup,
+                                        vipMainFollowerGroup=vipMainFollowerGroup
+                                    }
+                        }
+                            });
+                            _preAgent = _m;
+                        }
+                    }
 
                     _rtn.data = _list;
                     _rtn.wSuccess = true;
