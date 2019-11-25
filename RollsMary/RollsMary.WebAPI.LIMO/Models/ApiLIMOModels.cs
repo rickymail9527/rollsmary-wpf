@@ -83,8 +83,8 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public char? BigPlayer5000 { get; set; }
             public string AccountTypeName { get; set; }
             public string AccountTypeSubName { get; set; }
-            public char? AU_FREE_CAR { get; set; }
-            public char? AU_CHARGED_CAR { get; set; }
+            public char? IsAuthFreeCar { get; set; }
+            public char? IsAuthChargedCar { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {
@@ -161,8 +161,8 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public char? BigPlayer5000 { get; set; }
             public string AccountTypeName { get; set; }
             public string AccountTypeSubName { get; set; }
-            public char? AU_FREE_CAR { get; set; }
-            public char? AU_CHARGED_CAR { get; set; }
+            public char? IsAuthFreeCar { get; set; }
+            public char? IsAuthChargedCar { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {

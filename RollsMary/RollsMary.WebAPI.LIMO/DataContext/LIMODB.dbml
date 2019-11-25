@@ -289,8 +289,8 @@
       <Column Name="wBigPlayer5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAccountTypeSubName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAU_FREE_CAR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAU_CHARGED_CAR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsAuthFreeCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsAuthChargedCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.LIMO_GetCustomerProfileByAgentCodeIn" Method="LIMO_GetCustomerProfileByAgentCodeIn">
@@ -344,8 +344,8 @@
       <Column Name="wBigPlayer5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAccountTypeSubName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAU_FREE_CAR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAU_CHARGED_CAR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsAuthFreeCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsAuthChargedCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

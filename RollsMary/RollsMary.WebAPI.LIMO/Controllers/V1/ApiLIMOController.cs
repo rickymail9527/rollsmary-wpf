@@ -202,8 +202,8 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 BigPlayer5000 = _item.wBigPlayer5000,
                                 AccountTypeName = _item.wAccountTypeName,
                                 AccountTypeSubName = _item.wAccountTypeSubName,
-                                AU_FREE_CAR = _item.wAU_FREE_CAR,
-                                AU_CHARGED_CAR = _item.wAU_CHARGED_CAR,
+                                IsAuthFreeCar = _item.wIsAuthFreeCar,
+                                IsAuthChargedCar = _item.wIsAuthChargedCar,
                                 RemarkHistoryList = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile.RemarkHistory>(),
                                 TelList = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile.TelModel>()
                             };
@@ -341,8 +341,8 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 BigPlayer5000 = _item.wBigPlayer5000,
                                 AccountTypeName = _item.wAccountTypeName,
                                 AccountTypeSubName = _item.wAccountTypeSubName,
-                                AU_FREE_CAR = _item.wAU_FREE_CAR,
-                                AU_CHARGED_CAR = _item.wAU_CHARGED_CAR,
+                                IsAuthFreeCar = _item.wIsAuthFreeCar,
+                                IsAuthChargedCar = _item.wIsAuthChargedCar,
 
                                 RemarkHistoryList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.RemarkHistory>(),
                                 TelList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.TelModel>()

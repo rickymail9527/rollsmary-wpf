@@ -2719,9 +2719,9 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 		
 		private string _wAccountTypeSubName;
 		
-		private System.Nullable<char> _wAU_FREE_CAR;
+		private System.Nullable<char> _wIsAuthFreeCar;
 		
-		private System.Nullable<char> _wAU_CHARGED_CAR;
+		private System.Nullable<char> _wIsAuthChargedCar;
 		
 		public LIMO_GetCustomerProfileResult()
 		{
@@ -3479,34 +3479,34 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAU_FREE_CAR", DbType="Char(1)")]
-		public System.Nullable<char> wAU_FREE_CAR
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAuthFreeCar", DbType="Char(1)")]
+		public System.Nullable<char> wIsAuthFreeCar
 		{
 			get
 			{
-				return this._wAU_FREE_CAR;
+				return this._wIsAuthFreeCar;
 			}
 			set
 			{
-				if ((this._wAU_FREE_CAR != value))
+				if ((this._wIsAuthFreeCar != value))
 				{
-					this._wAU_FREE_CAR = value;
+					this._wIsAuthFreeCar = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAU_CHARGED_CAR", DbType="Char(1)")]
-		public System.Nullable<char> wAU_CHARGED_CAR
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAuthChargedCar", DbType="Char(1)")]
+		public System.Nullable<char> wIsAuthChargedCar
 		{
 			get
 			{
-				return this._wAU_CHARGED_CAR;
+				return this._wIsAuthChargedCar;
 			}
 			set
 			{
-				if ((this._wAU_CHARGED_CAR != value))
+				if ((this._wIsAuthChargedCar != value))
 				{
-					this._wAU_CHARGED_CAR = value;
+					this._wIsAuthChargedCar = value;
 				}
 			}
 		}
@@ -3609,9 +3609,9 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 		
 		private string _wAccountTypeSubName;
 		
-		private System.Nullable<char> _wAU_FREE_CAR;
+		private System.Nullable<char> _wIsAuthFreeCar;
 		
-		private System.Nullable<char> _wAU_CHARGED_CAR;
+		private System.Nullable<char> _wIsAuthChargedCar;
 		
 		public LIMO_GetCustomerProfileByAgentCodeInResult()
 		{
@@ -4369,34 +4369,34 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAU_FREE_CAR", DbType="Char(1)")]
-		public System.Nullable<char> wAU_FREE_CAR
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAuthFreeCar", DbType="Char(1)")]
+		public System.Nullable<char> wIsAuthFreeCar
 		{
 			get
 			{
-				return this._wAU_FREE_CAR;
+				return this._wIsAuthFreeCar;
 			}
 			set
 			{
-				if ((this._wAU_FREE_CAR != value))
+				if ((this._wIsAuthFreeCar != value))
 				{
-					this._wAU_FREE_CAR = value;
+					this._wIsAuthFreeCar = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAU_CHARGED_CAR", DbType="Char(1)")]
-		public System.Nullable<char> wAU_CHARGED_CAR
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAuthChargedCar", DbType="Char(1)")]
+		public System.Nullable<char> wIsAuthChargedCar
 		{
 			get
 			{
-				return this._wAU_CHARGED_CAR;
+				return this._wIsAuthChargedCar;
 			}
 			set
 			{
-				if ((this._wAU_CHARGED_CAR != value))
+				if ((this._wIsAuthChargedCar != value))
 				{
-					this._wAU_CHARGED_CAR = value;
+					this._wIsAuthChargedCar = value;
 				}
 			}
 		}
