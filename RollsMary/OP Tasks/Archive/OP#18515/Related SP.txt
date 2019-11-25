@@ -1,0 +1,114 @@
+﻿1.INSERT DATA INTO dbo.mFunction AND [dbo].[mParam]
+
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mFunction] WHERE wFunctionCd = 'COMMARKERRPT')
+BEGIN
+INSERT INTO [dbo].[mFunction](wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard, wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
+--綜合借貸現況報表
+SELECT 'COMMARKERRPT','ROLLING_SYSRPT','RollsMary.Report.View.ReportSummaryView','REPORTGRP','A','RollsMary.Report.dll',7,'N','N','N','N','N','N','N',NULL  UNION ALL 
+--借貸現況表
+SELECT 'RCOMMARKERRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',1,'Y','N','N','N','N','Y','N',NULL   UNION ALL 
+SELECT 'RCOMMARKERRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',1,'N','N','N','N','N','Y','N',NULL   UNION ALL 
+SELECT 'RCOMMARKERRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','RPT_SHARE_LEVEL','A','RollsMary.Report.dll',1,'N','N','N','N','N','N','N',NULL   UNION ALL 
+--借貸提存表
+SELECT 'RCOMMARKERTRANRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',2,'Y','N','N','N','N','Y','N',NULL   UNION ALL 
+SELECT 'RCOMMARKERTRANRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',2,'N','N','N','N','N','Y','N',NULL   UNION ALL 
+--借貸現況列表
+SELECT 'RCOMMARKERLSTRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',3,'Y','N','N','N','N','Y','N',NULL   UNION ALL 
+SELECT 'RCOMMARKERLSTRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',3,'N','N','N','N','N','Y','N',NULL   UNION ALL 
+--借貸還款列表
+SELECT 'RCOMMARKERLSTTRANRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',4,'Y','N','N','N','N','Y','N',NULL   UNION ALL 
+SELECT 'RCOMMARKERLSTTRANRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',4,'N','N','N','N','N','Y','N',NULL   UNION ALL 
+--借貸歸還類別報表
+SELECT 'RCOMMARKRETTYLSTRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',5,'Y','N','N','N','N','Y','N',NULL   UNION ALL 
+SELECT 'RCOMMARKRETTYLSTRPT','COMMARKERRPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',5,'N','N','N','N','N','Y','N',NULL 
+END
+
+
+
+--借貸現況表 Filter
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mParam] WHERE wFunctionCd = 'RCOMMARKERRPT')
+BEGIN
+	INSERT INTO [dbo].[mParam](wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+	SELECT 'RCOMMARKERRPT','pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}&pIsCompRelate={4}','global_txtAgent','UC_AGENT_R','',NULL,NULL,NULL,'Y',N'戶口','N',NULL  UNION ALL
+	SELECT 'RCOMMARKERRPT','pShowLevel={0}&pShowSubLevel={1}&pAgentSubLevelCName={2}','global_txtLevel','UC_LVLSET','',NULL,NULL,NULL,'N',N'層','N',NULL UNION ALL
+	SELECT 'RCOMMARKERRPT','pShowLineGrp={0}','txtLineGrp','TEXTBOX','A-Z',NULL,NULL,'^[A-Za-z]+$','Y',N'線組','N',1 UNION ALL
+	SELECT 'RCOMMARKERRPT','pRefNo={0}','wRefNo','TEXTBOX','',NULL,NULL,NULL,'Y',N'單號碼','N',2 UNION ALL
+	SELECT 'RCOMMARKERRPT','pOperateRefNo={0}','txtOperateRefNo','TEXTBOX','',NULL,NULL,NULL,'Y',N'營運編碼','N',3 UNION ALL
+	SELECT 'RCOMMARKERRPT','pOverDueDays={0}','wOverdueDay','TEXTBOX','',NULL,NULL,NULL,'Y',N'過期日數','N',3 UNION ALL
+	SELECT 'RCOMMARKERRPT','pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCages={10}','global_txtComp','UC_COMP_L','',NULL,NULL,NULL,'N',N'地區和公司','N',NULL UNION ALL
+	SELECT 'RCOMMARKERRPT','pFDate={0}&pTDate={1}','txtFromDate','UC_DATE_PT','',NULL,NULL,NULL,'Y',N'結算日期/至','N',NULL UNION ALL
+	SELECT 'RCOMMARKERRPT','pSettleDate={0}','txtCutOffDate','DATEPICKER','',NULL,NULL,NULL,'N',N'截數日期','N',NULL UNION ALL
+	SELECT 'RCOMMARKERRPT','pType={0}','wIOUType','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.CashTypeLst',NULL,'N',N'借貸類','Y',1 UNION ALL
+	SELECT 'RCOMMARKERRPT','pSearchType={0}','txtSearchType','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.MarkerSearchTypeLst',NULL,'N',N'搜尋類型','N',2 UNION ALL
+	SELECT 'RCOMMARKERRPT','pRollSource={0}','wRollSource','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.RollSourceLst','','N',N'借貸來源','N',99 UNION ALL
+	SELECT 'RCOMMARKERRPT','pShowOverDueOnly={0}','','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.SpecialMarkSearchTypeLst',NULL,'N',N'過期M,全部,顯示未結算','Y',1 UNION ALL
+	SELECT 'RCOMMARKERRPT','pShowUsrId={0}','txtDisplay','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.ShowUsrIdLst',NULL,'N',N'員工編號,員工名稱','N',100 UNION ALL
+	SELECT 'RCOMMARKERRPT','pIncludeOthLineGrp={0}','txtIncludePartner','CHECKBOX','',NULL,NULL,NULL,'N',N'包括外柜數','N',1 UNION ALL
+	SELECT 'RCOMMARKERRPT','pIncludeNonSettle={0}','txtIncludeNonSettle','CHECKBOX','',NULL,NULL,NULL,'N',N'包括未結算','N', 2
+END
+
+--借貸提存表 Filter
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mParam] WHERE wFunctionCd = 'RCOMMARKERTRANRPT')
+BEGIN
+	INSERT INTO [dbo].[mParam](wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+	SELECT 'RCOMMARKERTRANRPT','pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}','global_txtAgent','UC_AGENT','',NULL,NULL,NULL,'Y',N'戶口','N',NULL UNION ALL
+	SELECT 'RCOMMARKERTRANRPT','pShowSubLevel={0}','','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.ShowSubLevelRadioLst',NULL,'N',N'單一/下線','N',1 UNION ALL
+	SELECT 'RCOMMARKERTRANRPT','pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCages={10}','global_txtComp','UC_COMP_L','',NULL,NULL,NULL,'N',N'地區和公司','N',NULL UNION ALL
+	SELECT 'RCOMMARKERTRANRPT','pRefNo={0}','wRefNo','TEXTBOX','',NULL,NULL,NULL,'Y',N'單號碼','N',1 UNION ALL
+	SELECT 'RCOMMARKERTRANRPT','pFDate={0}&pTDate={1}','wDate','UC_DATE_PT','',NULL,NULL,NULL,'N',N'日期/至','N',NULL UNION ALL
+	SELECT 'RCOMMARKERTRANRPT','pIOUType={0}','txtSearchType','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.MarkerTranSearchTypeLst',NULL,'N',N'搜尋類型','Y',1 UNION ALL
+	SELECT 'RCOMMARKERTRANRPT','pType={0}','wIOUType','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.CashTypeLst',NULL,'N',N'借貸類','Y',2 UNION ALL
+	SELECT 'RCOMMARKERTRANRPT','pRollSource={0}','wRollSource','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.RollSourceLst','','N',N'借貸來源','N',99 UNION ALL
+	SELECT 'RCOMMARKERTRANRPT','pIncludeNonSettle={0}','txtIncludeNonSettle','CHECKBOX','',NULL,NULL,NULL,'N',N'包括未結算','N', NULL
+END
+
+--借貸現況列表 Filter
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mParam] WHERE wFunctionCd = 'RCOMMARKERLSTRPT')
+BEGIN
+	INSERT INTO [dbo].[mParam](wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+	SELECT 'RCOMMARKERLSTRPT','pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}','global_txtAgent','UC_AGENT','',NULL,NULL,NULL,'Y',N'戶口','N',NULL UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pShowSubLevel={0}','','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.ShowSubLevelRadioLst',NULL,'N',N'單一(下線)','N',1 UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pShowLineGrp={0}','txtLineGrp','TEXTBOX','A-Z',NULL,NULL,NULL,'Y',N'線組','N',1 UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pIncludeOthLineGrp={0}','txtIncludePartner','CHECKBOX','',NULL,NULL,NULL,'N',N'包括外柜數','N',1 UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCages={10}','global_txtComp','UC_COMP_L','',NULL,NULL,NULL,'N',N'地區和公司','N',NULL UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pSettleDate={0}','txtExpireDate','DATEPICKER','',NULL,NULL,NULL,'N',N'到期日','N',NULL UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pRefNo={0}','wRefNo','TEXTBOX','',NULL,NULL,NULL,'Y',N'單號碼','N',2 UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pShowOverDueOnly={0}','global_txtTypeCode','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.RpRadioLst',NULL,'N',N'過期M,全部','N',2 UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pType={0}','wIOUType','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.CashTypeLst',NULL,'N',N'借貸類','Y',1 UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pRollSource={0}','wRollSource','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.RollSourceLst','','N',N'借貸來源','N',99 UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pShowByCurrCode={0}','txtShowByCurrCode','CHECKBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.RpRadioLst',NULL,'N',N'分貨幣顯示','N',3 UNION ALL
+	SELECT 'RCOMMARKERLSTRPT','pIncludeNonSettle={0}','txtIncludeNonSettle','CHECKBOX','',NULL,NULL,NULL,'N',N'包括未結算','N', 4
+END
+
+--借貸還款列表 Filter
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mParam] WHERE wFunctionCd = 'RCOMMARKERLSTTRANRPT')
+BEGIN
+  INSERT INTO [dbo].[mParam](wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+  SELECT 'RCOMMARKERLSTTRANRPT','pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}','global_txtAgent','UC_AGENT','',NULL,NULL,NULL,'Y',N'戶口','N',NULL UNION ALL
+  SELECT 'RCOMMARKERLSTTRANRPT','pShowSubLevel={0}','','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.ShowSubLevelRadioLst',NULL,'N',N'單一(下線)','N',1 UNION ALL
+  SELECT 'RCOMMARKERLSTTRANRPT','pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCages={10}','global_txtComp','UC_COMP_L','',NULL,NULL,NULL,'N',N'地區和公司','N',NULL UNION ALL
+  SELECT 'RCOMMARKERLSTTRANRPT','pFDate={0}&pTDate={1}','wDate','UC_DATE_PT','',NULL,NULL,NULL,'N',N'日期/至','N',NULL UNION ALL
+  SELECT 'RCOMMARKERLSTTRANRPT','pRefNo={0}','wRefNo','TEXTBOX','',NULL,NULL,NULL,'Y',N'單號碼','N',1 UNION ALL
+  SELECT 'RCOMMARKERLSTTRANRPT','pType={0}','wIOUType','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.CashTypeLst',NULL,'N',N'借貸類','Y',1 UNION ALL
+  SELECT 'RCOMMARKERLSTTRANRPT','pRollSource={0}','wRollSource','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.RollSourceLst','','N',N'借貸來源','N',99 UNION ALL
+  SELECT 'RCOMMARKERLSTTRANRPT','pShowUsrId={0}','txtDisplay','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.ShowUsrIdLst',NULL,'N',N'員工編號,員工名稱','N',100
+END
+
+--借貸歸還類別報表 Filter
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mParam] WHERE wFunctionCd = 'RCOMMARKRETTYLSTRPT')
+BEGIN
+  INSERT INTO [dbo].[mParam](wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+  SELECT 'RCOMMARKRETTYLSTRPT','pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}','global_txtAgent','UC_AGENT','',NULL,NULL,NULL,'Y',N'戶口','N',NULL UNION ALL 
+  SELECT 'RCOMMARKRETTYLSTRPT','pShowSubLevel={0}','','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.ShowSubLevelRadioLst',NULL,'N',N'單一(下線)','N',1 UNION ALL 
+  SELECT 'RCOMMARKRETTYLSTRPT','pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCages={10}','global_txtComp','UC_COMP_L','',NULL,NULL,NULL,'N',N'地區和公司','N',NULL UNION ALL 
+  SELECT 'RCOMMARKRETTYLSTRPT','pUseCurDateTimeFilter={0}','txtUseCurDateTimeFilter','CHECKBOX','',NULL,NULL,NULL,'N',N'用於輸入借貸日期作篩選','N',1 UNION ALL 
+  SELECT 'RCOMMARKRETTYLSTRPT','pReturnType={0}','global_txtSearchType','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.RMarkRetTypeLst',NULL,'N',N'搜尋類型','Y',1 UNION ALL 
+  SELECT 'RCOMMARKRETTYLSTRPT','pRefNo={0}','wRefNo','TEXTBOX','',NULL,NULL,NULL,'Y',N'單號碼','N',1 UNION ALL 
+  SELECT 'RCOMMARKRETTYLSTRPT','pType={0}','wIOUType','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.CashTypeLst',NULL,'N',N'借貸類','Y',2 UNION ALL 
+  SELECT 'RCOMMARKRETTYLSTRPT','pFDate={0}&pTDate={1}','','UC_DATE_P','',NULL,NULL,NULL,'N',N'時間段','N',NULL UNION ALL 
+  SELECT 'RCOMMARKRETTYLSTRPT','pSettleDate={0}','txtExpireDate','DATEPICKER','',NULL,NULL,NULL,'N',N'到期日','N',NULL UNION ALL 
+  SELECT 'RCOMMARKRETTYLSTRPT','pRollSource={0}','wRollSource','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.RollSourceLst','','N',N'借貸來源','N',99 UNION ALL 
+  SELECT 'RCOMMARKRETTYLSTRPT','pShowUsrId={0}','txtDisplay','LISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.ShowUsrIdLst',NULL,'N',N'員工編號,員工名稱','N',100 UNION ALL
+  SELECT 'RCOMMARKRETTYLSTRPT','pIncludeNonSettle={0}','txtIncludeNonSettle','CHECKBOX','',NULL,NULL,NULL,'N',N'包括未結算','N', 2
+END
+

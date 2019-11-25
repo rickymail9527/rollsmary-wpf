@@ -1,0 +1,22 @@
+﻿1.[SUNERP].[spq].[GetTelbCageBuyChipInfo]
+2.insert data into mFunction
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'POPUPSCMV3TELBCAGEBUYCHIP')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction ( wFunctionCd,
+							wParentCd,
+							wNamespace,
+							wActionType,
+							wStatus,
+							wDllName,
+							wSort,
+							wChkStaffCard,
+							wChkActionCode,
+							wChkAuthStaffCard,
+							wChkAuthActionCode,
+							wChkIVR,
+							wIsKeepLog,
+							wReqAgentLock,
+							wDesc )
+	VALUES 
+	( 'POPUPSCMV3TELBCAGEBUYCHIP', 'CUSTOMERTELBLST', 'RollsMary.TeleBet.View.Popup.PopupSCMv3TelbCageBuyChipView', 'UPDATE', 'A', 'RollsMary.TeleBet.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', N'' )
+END

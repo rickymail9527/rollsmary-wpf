@@ -1,0 +1,51 @@
+﻿
+<local:BaseCore x:Class="RollsMary.Base.View.Popup.PopupCustomerRemarkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RollsMary.Base.View"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+             mc:Ignorable="d" >
+    <StackPanel x:Name="spRoot">
+
+        <uc:UcAgentLabelView DataContext="{Binding UcAgentLabelVM}"/>
+
+        <b:ListViewEx x:Name="dgCustomerRemark" ItemsSource="{Binding CustomerRemarkLst}">
+            <b:ListViewEx.View>
+                <GridView>
+                    <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="500">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Rectangle HorizontalAlignment="Center" Width="5" Margin="0,0,5,0" />
+                                    <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <!--<GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding wUpdByCName}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>-->
+                </GridView>
+            </b:ListViewEx.View>
+        </b:ListViewEx>
+        <Button x:Name="CancelButton"  Content="{x:Static lang:Lang.global_btnClose}" Width="120" Margin="5" Command="{Binding CancelCommand}" />
+    </StackPanel>
+</local:BaseCore>
+

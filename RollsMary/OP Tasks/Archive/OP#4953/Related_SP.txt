@@ -1,0 +1,112 @@
+﻿[spq].[GetRptPointTransfer]
+
+
+IF (SELECT COUNT(0) FROM dbo.mFunction WHERE wFunctionCd = 'POINTTRANSFERRPT') = 0 BEGIN
+		INSERT INTO dbo.mFunction
+				( wFunctionCd ,
+				  wParentCd ,
+				  wNamespace ,
+				  wActionType ,
+				  wStatus ,
+				  wDllName ,
+				  wSort ,
+				  wChkStaffCard ,
+				  wChkActionCode ,
+				  wChkAuthStaffCard ,
+				  wChkAuthActionCode ,
+				  wChkIVR ,
+				  wIsKeepLog ,
+				  wReqAgentLock ,
+				  wDesc
+				)
+		VALUES  ( 'POINTTRANSFERRPT' , -- wFunctionCd - varchar(40)
+				  'AGEXWITHOUTROLSTRPT' , -- wParentCd - varchar(40)
+				  'RollsMary.Report.View.ReportSummaryView' , -- wNamespace - varchar(100)
+				  'EXPORT' , -- wActionType - varchar(15)
+				  'A' , -- wStatus - char(1)
+				  'RollsMary.Report.dll' , -- wDllName - varchar(30)
+				  4 , -- wSort - int
+				  'Y' , -- wChkStaffCard - char(1)
+				  'N' , -- wChkActionCode - char(1)
+				  'N' , -- wChkAuthStaffCard - char(1)
+				  'N' , -- wChkAuthActionCode - char(1)
+				  'N' , -- wChkIVR - char(1)
+				  'Y' , -- wIsKeepLog - char(1)
+				  'N' , -- wReqAgentLock - char(1)
+				  N''  -- wDesc - nvarchar(50)
+				),(
+				  'POINTTRANSFERRPT' , -- wFunctionCd - varchar(40)
+				  'AGEXWITHOUTROLSTRPT' , -- wParentCd - varchar(40)
+				  'RollsMary.Report.View.ReportSummaryView' , -- wNamespace - varchar(100)
+				  'REPORT' , -- wActionType - varchar(15)
+				  'A' , -- wStatus - char(1)
+				  'RollsMary.Report.dll' , -- wDllName - varchar(30)
+				  4 , -- wSort - int
+				  'N' , -- wChkStaffCard - char(1)
+				  'N' , -- wChkActionCode - char(1)
+				  'N' , -- wChkAuthStaffCard - char(1)
+				  'N' , -- wChkAuthActionCode - char(1)
+				  'N' , -- wChkIVR - char(1)
+				  'N' , -- wIsKeepLog - char(1)
+				  'N' , -- wReqAgentLock - char(1)
+				  N''  -- wDesc - nvarchar(50)
+		
+				)
+	END
+	
+	 IF ( SELECT COUNT(0) FROM  dbo.mParam WHERE wFunctionCd='POINTTRANSFERRPT') = 0 BEGIN
+	      INSERT INTO dbo.mParam
+	              ( wFunctionCd ,
+	                wParamName ,
+	                wLabelName ,
+	                wParamType ,
+	                wDesc ,
+	                wSourceType ,
+	                wSource ,
+	                wInputValidation ,
+	                wIsNull ,
+	                wInternalRemark ,
+	                wHasAllOption ,
+	                wSort
+	              )
+	      VALUES  ( 'POINTTRANSFERRPT' , -- wFunctionCd - varchar(40)
+	                'pLocation={0}&pLocationName={1}&pLocationGrp={2}' , -- wParamName - varchar(200)
+	                'global_txtComp' , -- wLabelName - varchar(50)
+	                'UC_COMP_D' , -- wParamType - varchar(10)
+	                N'' , -- wDesc - nvarchar(50)
+	                '' , -- wSourceType - varchar(10)
+	                '' , -- wSource - varchar(100)
+	                '' , -- wInputValidation - varchar(300)
+	                'N' , -- wIsNull - char(1)
+	                N'地區和公司' , -- wInternalRemark - nvarchar(30)
+	                'N' , -- wHasAllOption - char(1)
+	                NULL -- wSort - int
+	              ),(
+		      'POINTTRANSFERRPT' , -- wFunctionCd - varchar(40)
+	                'pYearMth={0}' , -- wParamName - varchar(200)
+	                'wYearMth' , -- wLabelName - varchar(50)
+	                'UC_DATE' , -- wParamType - varchar(10)
+	                N'' , -- wDesc - nvarchar(50)
+	                '' , -- wSourceType - varchar(10)
+	                '' , -- wSource - varchar(100)
+	                '' , -- wInputValidation - varchar(300)
+	                'N' , -- wIsNull - char(1)
+	                N'週期' , -- wInternalRemark - nvarchar(30)
+	                'N' , -- wHasAllOption - char(1)
+	                NULL -- wSort - int		  
+		      ),( 'POINTTRANSFERRPT' , -- wFunctionCd - varchar(40)
+	          'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}' , -- wParamName - varchar(200)
+	          'global_txtAgent' , -- wLabelName - varchar(50)
+	          'UC_AGENT' , -- wParamType - varchar(10)
+	          N'' , -- wDesc - nvarchar(50)
+	          '' , -- wSourceType - varchar(10)
+	          '' , -- wSource - varchar(100)
+	          '' , -- wInputValidation - varchar(300)
+	          'Y' , -- wIsNull - char(1)
+	          N'戶口' , -- wInternalRemark - nvarchar(30)
+	          'N' , -- wHasAllOption - char(1)
+	          0  -- wSort - int
+	        )
+				
+			  		                                                                               
+	 END
