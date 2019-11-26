@@ -1677,14 +1677,6 @@
       <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetAgentFollower" Method="SUN_GetAgentFollower">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="SUN_GetAgentFollowerResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wMainFollowerGroup" Type="System.String" DbType="NVarChar(74)" CanBeNull="true" />
-      <Column Name="wMainFollower" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetAgent" Method="SUN_GetAgent">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
@@ -1726,6 +1718,14 @@
       <Column Name="wBigPlayer_1000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wBigPlayer_3000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wBigPlayer_5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentFollower" Method="SUN_GetAgentFollower">
+    <Parameter Name="pAgentList" Type="System.String" DbType="NVarChar(MAX)" />
+    <ElementType Name="SUN_GetAgentFollowerResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wMainFollowerGroup" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wMainFollower" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

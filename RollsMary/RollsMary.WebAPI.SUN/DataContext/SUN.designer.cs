@@ -566,18 +566,18 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
 			return ((ISingleResult<SUN_GetAgentInfoByQRResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentFollower")]
-		public ISingleResult<SUN_GetAgentFollowerResult> SUN_GetAgentFollower([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<SUN_GetAgentFollowerResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgent")]
 		public ISingleResult<SUN_GetAgentResult> SUN_GetAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pStartDatetime)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAgentCode, pStartDatetime);
 			return ((ISingleResult<SUN_GetAgentResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentFollower")]
+		public ISingleResult<SUN_GetAgentFollowerResult> SUN_GetAgentFollower([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pAgentList)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentList);
+			return ((ISingleResult<SUN_GetAgentFollowerResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -21555,68 +21555,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
 		}
 	}
 	
-	public partial class SUN_GetAgentFollowerResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wMainFollowerGroup;
-		
-		private string _wMainFollower;
-		
-		public SUN_GetAgentFollowerResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMainFollowerGroup", DbType="NVarChar(74)")]
-		public string wMainFollowerGroup
-		{
-			get
-			{
-				return this._wMainFollowerGroup;
-			}
-			set
-			{
-				if ((this._wMainFollowerGroup != value))
-				{
-					this._wMainFollowerGroup = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMainFollower", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string wMainFollower
-		{
-			get
-			{
-				return this._wMainFollower;
-			}
-			set
-			{
-				if ((this._wMainFollower != value))
-				{
-					this._wMainFollower = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SUN_GetAgentResult
 	{
 		
@@ -22268,6 +22206,68 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
 				if ((this._wBigPlayer_5000 != value))
 				{
 					this._wBigPlayer_5000 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetAgentFollowerResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wMainFollowerGroup;
+		
+		private string _wMainFollower;
+		
+		public SUN_GetAgentFollowerResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMainFollowerGroup", DbType="VarChar(15)")]
+		public string wMainFollowerGroup
+		{
+			get
+			{
+				return this._wMainFollowerGroup;
+			}
+			set
+			{
+				if ((this._wMainFollowerGroup != value))
+				{
+					this._wMainFollowerGroup = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMainFollower", DbType="NVarChar(200)")]
+		public string wMainFollower
+		{
+			get
+			{
+				return this._wMainFollower;
+			}
+			set
+			{
+				if ((this._wMainFollower != value))
+				{
+					this._wMainFollower = value;
 				}
 			}
 		}

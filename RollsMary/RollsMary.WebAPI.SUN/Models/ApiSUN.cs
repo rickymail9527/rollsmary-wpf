@@ -84,6 +84,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string vipMainFollwer { get; set; }
 
     }
+    public class AgentFollowerList {
+        public string wAgentCodeIn { get; set; }
+    }
 
 
     // 1.2   Get Agent Summary (戶口概況)

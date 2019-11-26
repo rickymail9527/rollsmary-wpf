@@ -1359,19 +1359,28 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //}
                     //2019-11-11 OP#34700, FEATURE [新會籍] apiSUN/V1 API 需要update
                     //2019-11-25 OP#34700, FEATURE [新會籍] apiSUN/V1 API  Update 獲取跟進人sp轉[apiGet].[SUN_GetAgentFollower]
+                    string _pAgentList = string.Empty;
+                    List<AgentFollowerList> agentFollowerList = new List<AgentFollowerList>();
+                    foreach (SUN_GetAgentResult _r in _resultLst) {
+                        agentFollowerList.Add(new AgentFollowerList() {
+                            wAgentCodeIn = _r.wAgentCodeIn
+                        });
+                    }
+                    _pAgentList = JsonConvert.SerializeObject(agentFollowerList);
+                    List<SUN_GetAgentFollowerResult> _AgentFollowerLst = _dc_api.SUN_GetAgentFollower(_pAgentList).ToList();
+
                     foreach (SUN_GetAgentResult _m in _resultLst) {
-                        List<SUN_GetAgentFollowerResult> _AgentFollowerltLst = _dc_api.SUN_GetAgentFollower(_m.wAgentCodeIn).ToList();
                         List<MdMainFollowerGroup> mdMainFollowerGroup = new List<MdMainFollowerGroup>();
                         List<VipMainFollowerGroup> vipMainFollowerGroup = new List<VipMainFollowerGroup>();
-                        if (_AgentFollowerltLst != null || _AgentFollowerltLst.Count() > 0) {
-                            _AgentFollowerltLst.Where(s => s.wMainFollowerGroup == "MD").ToList().ForEach(s =>
-                                                 mdMainFollowerGroup.Add(new MdMainFollowerGroup() {
-                                                     mdMainFollwer = s.wMainFollower
-                                                 }));
-                            _AgentFollowerltLst.Where(s => s.wMainFollowerGroup == "VIP").ToList().ForEach(s =>
-                                         vipMainFollowerGroup.Add(new VipMainFollowerGroup() {
-                                             vipMainFollwer = s.wMainFollower
-                                         }));
+                        if (_AgentFollowerLst != null || _AgentFollowerLst.Count() > 0) {
+                            _AgentFollowerLst.Where(s => s.wMainFollowerGroup == "MD" && s.wAgentCodeIn == _m.wAgentCodeIn).ToList().ForEach(s =>
+                                                    mdMainFollowerGroup.Add(new MdMainFollowerGroup() {
+                                                        mdMainFollwer = s.wMainFollower
+                                                    }));
+                            _AgentFollowerLst.Where(s => s.wMainFollowerGroup == "VIP" && s.wAgentCodeIn == _m.wAgentCodeIn).ToList().ForEach(s =>
+                                           vipMainFollowerGroup.Add(new VipMainFollowerGroup() {
+                                               vipMainFollwer = s.wMainFollower
+                                           }));
                         }
                         _list.Add(new AgentInfo() {
                             acsid = _m.wAgentCodeIn,
