@@ -1,0 +1,65 @@
+﻿1.[SUNERP].[spa].[SetProcessTeleBetApprovalFundInComplete_Begin]
+2.[SUNERP].[spa].[SetProcessTeleBetApprovalFundInComplete_End]
+3.[SUNERP].[spq].[GetTelebetApprovalFundInCompleteByRowID]
+4.[SUNERP].[spa].[SetProcessEasyBetApprovalFundInComplete_Begin]
+5.[SUNERP].[spa].[SetProcessEasyBetApprovalFundInComplete_End]
+6.[SUNERP].[spa].[SetProcessTelebetWalletTranComplete] 
+7.update mFlowSet
+
+UPDATE RollsMary.dbo.mFlowSet
+SET wParamInField = 'wTelebetWalletRowID=wTelebetWalletRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wSessionID=wSessionID,wSessionIDStr=wSessionIDStr,wFinancialServiceType=wFinancialServiceType,wPropsChipAgentCodeIn=wPropsChipAgentCodeIn,wRemark=wRemark,wExtendSysRemark=wExtendSysRemark,wTelebetTranDtlRowID=wTelebetTranDtlRowID,wAdmissionID=wAdmissionID,wTelebetWalletUUID=wTelebetWalletUUID',
+	wQueryForNew = 'DECLARE @sAgentCodeIn VARCHAR(14)
+DECLARE @sAdmissionID bigint
+DECLARE @sAgentCodeIn_B VARCHAR(14)
+SELECT @sAdmissionID = ttd.AdmissionID FROM SUNERP.dbo.TelebetTranDtl ttd where ttd.RowID = @pTelebetTranDtlRowID 
+SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''EASYBET_STORE_CARD''
+SELECT @sAgentCodeIn_B = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''EASYBET_B_STORE_CARD''
+SELECT TOP 1 wFunctionCd = ''FINANCIAL_CENTRE'',
+       bAgentCodeIn = (CASE WHEN (taw.UUIDMarker = '''') THEN taw.AgentCodeIn ELSE (CASE WHEN taw.Ratio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END) END),
+        (CASE WHEN taw.Ratio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END)  AS wPropsChipAgentCodeIn,
+       (taw.Amount * (1-taw.Ratio/100)) AS wAmount,
+       taw.CurrCode AS wCurrCode,
+       taw.CompNo AS wCompNo,
+       taw.RowID AS wTelebetWalletRowID,
+       (CASE WHEN (taw.UUIDMarker = '''') THEN ''TRANSFER'' ELSE ''DEPOSIT'' END) AS wFinancialServiceType,
+       m.wAgentCode_Display + N'' 聯盟E城好易投存入'' AS wRemark,
+       CONCAT(N''[錢包:'',m.wAgentCode_Old,''-'',FORMAT(taw.Ratio,''#,##0.##''),''%]'') AS wExtendSysRemark,
+	   wTelebetTranDtlRowID = @pTelebetTranDtlRowID,
+	   wAdmissionID = @sAdmissionID,
+	   taw.UUID AS wTelebetWalletUUID 
+FROM SUNERP.dbo.TelebetWalletTran taw
+LEFT JOIN dbo.mAgent m ON m.wAgentCodeIn = taw.AgentCodeIn
+WHERE taw.RowID = @pTelebetWalletRowID'
+WHERE wFlowCd = 'SCMv3_EasyBet' AND wSeq = 3 AND wFunctionCd = 'FINANCIAL_CENTRE'
+
+UPDATE RollsMary.dbo.mFlowSet
+SET wParamInField = 'wTelebetWalletRowID=wTelebetWalletRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wSessionID=wSessionID,wSessionIDStr=wSessionIDStr,wFinancialServiceType=wFinancialServiceType,wPropsChipAgentCodeIn=wPropsChipAgentCodeIn,wRemark=wRemark,wExtendSysRemark=wExtendSysRemark,bType=bType,wTelebetTranDtlRowID=wTelebetTranDtlRowID,wTelebetWalletUUID=wTelebetWalletUUID',
+	wQueryForNew = N'DECLARE @sAgentCodeIn VARCHAR(14)
+DECLARE @sAgentCodeIn_B VARCHAR(14)
+SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''EASYBET_STORE_CARD''
+SELECT @sAgentCodeIn_B = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''EASYBET_B_STORE_CARD''
+SELECT TOP 1 wFunctionCd = ''FINANCIAL_CENTRE'',
+       bAgentCodeIn = (CASE WHEN (taw.UUIDMarker = '''') THEN taw.AgentCodeIn ELSE (CASE WHEN taw.Ratio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END) END),
+        (CASE WHEN taw.Ratio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END)  AS wPropsChipAgentCodeIn,
+       (taw.Amount * (1-taw.Ratio/100)) AS wAmount,
+       taw.CurrCode AS wCurrCode,
+       taw.CompNo AS wCompNo,
+       taw.RowID AS wTelebetWalletRowID,
+       (CASE WHEN (taw.UUIDMarker = '''') THEN ''TRANSFER'' ELSE ''DEPOSIT'' END) AS wFinancialServiceType,
+       m.wAgentCode_Display + N'' 聯盟E城好易投存入'' AS wRemark,
+       CONCAT(N''[錢包:'',m.wAgentCode_Old,''-'',FORMAT(taw.Ratio,''#,##0.##''),''%]'') AS wExtendSysRemark,
+	   bType = @pType,
+	   wTelebetTranDtlRowID = @pTelebetTranDtlRowID,
+	   taw.UUID AS wTelebetWalletUUID
+FROM SUNERP.dbo.TelebetWalletTran taw
+LEFT JOIN dbo.mAgent m ON m.wAgentCodeIn = taw.AgentCodeIn
+WHERE taw.RowID = @pTelebetWalletRowID'
+WHERE wFlowCd = 'EasyBetWallet_V3' AND wSeq = 3 AND wFunctionCd = 'FINANCIAL_CENTRE'
+
+
+
+

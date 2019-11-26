@@ -1,0 +1,3 @@
+CREATE SCHEMA [arch]
+AUTHORIZATION [dbo]
+GO

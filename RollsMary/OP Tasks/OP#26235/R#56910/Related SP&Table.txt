@@ -1,0 +1,1 @@
+﻿1.[SUNERP].[spq].[GetTelebetTranDtlLst_ByAdmissionID]
