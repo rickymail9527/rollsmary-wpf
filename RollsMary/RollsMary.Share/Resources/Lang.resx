@@ -10284,7 +10284,7 @@
   </data>
   <data name="txtSMS_ROLLINGDAILY_V3" xml:space="preserve">
     <value>每日集團轉碼報表3.0</value>
-  </data>  
+  </data>
   <data name="txtRollingDailySettle" xml:space="preserve">
     <value>轉碼日結</value>
   </data>
@@ -32948,6 +32948,12 @@
   <data name="txtPokerProsCreditAmt_10K" xml:space="preserve">
     <value>Poker柴額(萬)</value>
   </data>
+  <data name="msgPokerFoundInOutCannotProcessedTogether" xml:space="preserve">
+    <value>出碼同退碼不能同時進行</value>
+  </data>
+  <data name="msgFundOutErrCannotBeNegativeOrZero" xml:space="preserve">
+    <value>退碼金額不能少於0</value>
+  </data>
   <data name="global_btnPrintAll" xml:space="preserve">
     <value>列印全部</value>
   </data>
@@ -33088,5 +33094,20 @@
   </data>
   <data name="typeEDITABLELOOKUPITEMDTL_Core" xml:space="preserve">
     <value>SUNERP系統設定</value>
+  </data>
+  <data name="txtAgentIDNotExisted" xml:space="preserve">
+    <value>用戶不存在</value>
+  </data>
+	<data name="POKER_msgWrongOldPassword" xml:space="preserve">
+    <value>舊密碼輸入錯誤</value>
+  </data>
+	<data name="POKER_msgResetPasswordError" xml:space="preserve">
+    <value>重設密碼失敗</value>
+  </data>
+	<data name="POKER_msgNewPasswordNotSame" xml:space="preserve">
+    <value>新密碼不一致</value>
+  </data>
+	<data name="POKER_msgSameWithOldPassword" xml:space="preserve">
+    <value>輸入的新密碼和舊密碼相同﹐請重新輸入</value>
   </data>
 </root>

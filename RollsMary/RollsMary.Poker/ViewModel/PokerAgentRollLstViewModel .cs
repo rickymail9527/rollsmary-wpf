@@ -698,10 +698,10 @@ namespace RollsMary.Poker.ViewModel {
                 ShowMessage(DialogType.Error, Lang.msgFundOutErrCannotBeNegative);
                 return false;
             } else if (FactChipAmt > 1 && FundOutAmtTal > 0) {
-                ShowMessage(DialogType.Error, "出碼同退碼不能同時進行");
+                ShowMessage(DialogType.Error, Lang.msgPokerFoundInOutCannotProcessedTogether);
                 return false;
             } else if (FundOutAmtTal < 0) {
-                ShowMessage(DialogType.Warning, "退碼金額不能少於0");
+                ShowMessage(DialogType.Warning, Lang.msgFundOutErrCannotBeNegativeOrZero);
                 return false;
             }
 
@@ -720,7 +720,7 @@ namespace RollsMary.Poker.ViewModel {
                     ShowMessage(DialogType.Warning, Lang.msgPokerFoundInAmtErr);
                     return false;
                 } else if (FactChipAmt == 0 && FundOutAmtTal < 0) {
-                    ShowMessage(DialogType.Warning, "退碼金額不能少於0");
+                    ShowMessage(DialogType.Warning, Lang.msgFundOutErrCannotBeNegativeOrZero);
                     return false;
                 } else {
 

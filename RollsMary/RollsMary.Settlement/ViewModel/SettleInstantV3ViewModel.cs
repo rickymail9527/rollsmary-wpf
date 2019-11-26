@@ -579,6 +579,7 @@ namespace RollsMary.Settlement.ViewModel {
                 InstantBFExpCard = cRp.wLst.Where(c => c.wType == "BFEXP_CARD").FirstOrDefault();
 
                 IsEnableMthSettle = cRp.wLst.Where(c => c.wType == "MTH_INSTANT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
+                IsMonSettle = IsEnableMthSettle;
                 IsEnableHavePoint = false;
                 _isAgentHavePoint = cRp.wLst.Where(c => c.wType == "HAVE_POINT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
 
