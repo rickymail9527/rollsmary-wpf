@@ -130,13 +130,22 @@ namespace RollsMary.Store.ViewModel {
         private void __FmUcAmountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wCurrCode":
-                case "wAmount":
+
+                    wExchangeFmToStr = string.Format("{0} {1} {2} {3} {4}", Lang.txtFrom, FmUcAmountVM.wCurrCodeCName, Lang.wExchangeTo, ToUcAmountVM.wCurrCodeCName, Lang.wFromFxRate);
+                    wExchangeFmToRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 1;
+      
                     wFmSysRemark = string.Concat("[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(FmUcAmountVM.wAmount), " ", FmUcAmountVM.wCurrCodeCName, "]");
                     wToSysRemark = string.Concat("[", Lang.global_btnWithdraw, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(ToUcAmountVM.wAmount), " ", ToUcAmountVM.wCurrCodeCName, "]");
 
-                    wExchangeFmToStr = string.Format("{0} {1} {2} {3} {4}", Lang.txtFrom, FmUcAmountVM.wCurrCodeCName, Lang.wExchangeTo, ToUcAmountVM.wCurrCodeCName, Lang.wFromFxRate);
+                    RaisePropertyChanged("wFmSysRemark");
+                    RaisePropertyChanged("wToSysRemark");
+
+                    break;
+                case "wAmount":
+
                     if (wExchangeFmToRate == 0) {
                         wExchangeFmToRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 1;
+
                     }
 
                     if (__EnableAmtTrigger) {
@@ -144,6 +153,12 @@ namespace RollsMary.Store.ViewModel {
                         ToUcAmountVM.wAmount = FmUcAmountVM.wAmount * wExchangeFmToRate;
                         __EnableAmtTrigger = true;
                     }
+
+                    wFmSysRemark = string.Concat("[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(FmUcAmountVM.wAmount), " ", FmUcAmountVM.wCurrCodeCName, "]");
+                    wToSysRemark = string.Concat("[", Lang.global_btnWithdraw, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(ToUcAmountVM.wAmount), " ", ToUcAmountVM.wCurrCodeCName, "]");
+
+                    RaisePropertyChanged("wFmSysRemark");
+                    RaisePropertyChanged("wToSysRemark");
 
                     break;
 
@@ -174,13 +189,22 @@ namespace RollsMary.Store.ViewModel {
         private void __ToUcAmountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wCurrCode":
-                case "wAmount":
+
+                    wExchangeFmToStr = string.Format("{0} {1} {2} {3} {4}", Lang.txtFrom, FmUcAmountVM.wCurrCodeCName, Lang.wExchangeTo, ToUcAmountVM.wCurrCodeCName, Lang.wFromFxRate);
+                    wExchangeFmToRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 1;
+
                     wFmSysRemark = string.Concat("[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(FmUcAmountVM.wAmount), " ", FmUcAmountVM.wCurrCodeCName, "]");
                     wToSysRemark = string.Concat("[", Lang.global_btnWithdraw, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(ToUcAmountVM.wAmount), " ", ToUcAmountVM.wCurrCodeCName, "]");
 
-                    wExchangeFmToStr = string.Format("{0} {1} {2} {3} {4}", Lang.txtFrom, FmUcAmountVM.wCurrCodeCName, Lang.wExchangeTo, ToUcAmountVM.wCurrCodeCName, Lang.wFromFxRate);
+                    RaisePropertyChanged("wFmSysRemark");
+                    RaisePropertyChanged("wToSysRemark");
+
+                    break;
+                case "wAmount":
+
                     if (wExchangeFmToRate == 0) {
                         wExchangeFmToRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 1;
+
                     }
 
                     if (__EnableAmtTrigger) {
@@ -192,6 +216,12 @@ namespace RollsMary.Store.ViewModel {
 
                         __EnableAmtTrigger = true;
                     }
+
+                    wFmSysRemark = string.Concat("[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(FmUcAmountVM.wAmount), " ", FmUcAmountVM.wCurrCodeCName, "]");
+                    wToSysRemark = string.Concat("[", Lang.global_btnWithdraw, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(ToUcAmountVM.wAmount), " ", ToUcAmountVM.wCurrCodeCName, "]");
+
+                    RaisePropertyChanged("wFmSysRemark");
+                    RaisePropertyChanged("wToSysRemark");
 
                     break;
 
@@ -205,6 +235,9 @@ namespace RollsMary.Store.ViewModel {
             set {
                 Set(() => wExchangeFmToRate, ref __wExchangeFmToRate, value);
                 FmUcAmountVM.wAmount = ToUcAmountVM.wAmount / wExchangeFmToRate;
+
+                RaisePropertyChanged("wFmSysRemark");
+                RaisePropertyChanged("wToSysRemark");
             }
         }
 
@@ -228,10 +261,10 @@ namespace RollsMary.Store.ViewModel {
         public string wToRemark { get { return __wToRemark; } set { Set(() => wToRemark, ref __wToRemark, value); } }
 
         private string __wFmSysRemark = "";
-        public string wFmSysRemark { get { return __wFmSysRemark; } set { Set(() => wFmSysRemark, ref __wFmSysRemark, value); } }
+        public string wFmSysRemark { get { return __wFmSysRemark + wExchangeRateRemark; } set { Set(() => wFmSysRemark, ref __wFmSysRemark, value); } }
 
         private string __wToSysRemark = "";
-        public string wToSysRemark { get { return __wToSysRemark; } set { Set(() => wToSysRemark, ref __wToSysRemark, value); } }
+        public string wToSysRemark { get { return __wToSysRemark + wExchangeRateRemark; } set { Set(() => wToSysRemark, ref __wToSysRemark, value); } }
 
         private bool __NotIncludeFmSysRemark = true;
         public bool NotIncludeFmSysRemark { get { return __NotIncludeFmSysRemark; } set { Set(() => NotIncludeFmSysRemark, ref __NotIncludeFmSysRemark, value); } }
@@ -245,6 +278,18 @@ namespace RollsMary.Store.ViewModel {
         private string __wExchangeFmToStr = "";
         public string wExchangeFmToStr { get { return __wExchangeFmToStr; } set { Set(() => wExchangeFmToStr, ref __wExchangeFmToStr, value); } }
 
+        public string wExchangeRateRemark {
+            get {
+
+                if (!string.IsNullOrEmpty(FmUcAmountVM.wCurrCode) &&
+                    !string.IsNullOrEmpty(ToUcAmountVM.wCurrCode) &&
+                    FmUcAmountVM.wCurrCode != ToUcAmountVM.wCurrCode) {
+                    return string.Concat("(", FmUcAmountVM.wCurrCodeCName.First(), Lang.txtExchangeSimple, ToUcAmountVM.wCurrCodeCName.First(), "@", wExchangeFmToRate.ToString(), ")");
+                } else {
+                    return "";
+                }
+            }
+        }
 
         #endregion
 
