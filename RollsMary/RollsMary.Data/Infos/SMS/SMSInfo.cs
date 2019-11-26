@@ -264,7 +264,8 @@ namespace RollsMary.Data.Infos.SMS {
             }
         }
 
-        public void SetOneTimePassword(string pDialCode, string pTel, string pAgentCodeIn, string pOneTimePassword, long pRequestID, int pCompNo = 95) {
+        public string SetOneTimePassword(string pDialCode, string pTel, string pAgentCodeIn, string pOneTimePassword, long pRequestID, int pCompNo = 95) {
+            string pMsg = "";
             try {
                 string pPostData = "";
                 GetAgent_ByKeyResult _agent = new GetAgent_ByKeyResult();
@@ -273,33 +274,49 @@ namespace RollsMary.Data.Infos.SMS {
                 }
 
                 APISMSModel _APISMS = new APISMSModel();
-                _APISMS.wDialCode = pDialCode;
-                _APISMS.wTel = pTel;
-                _APISMS.wRequestID = pRequestID;
-                _APISMS.wSystem = "rollsmary";
-                _APISMS.wGroup = "";
-                _APISMS.wService = "sunfinance";
+                if (_agent.wWrittenLang == "CHN" || _agent.wWrittenLang == "HKG") {
+                    _APISMS.wDialCode = pDialCode;
+                    _APISMS.wTel = pTel;
+                    _APISMS.wRequestID = pRequestID;
+                    _APISMS.wSystem = "rollsmary";
+                    _APISMS.wGroup = "";
+                    _APISMS.wService = "sunfinance";
 
 
-                APISMSContentModel _APISMSContent = new APISMSContentModel();
-                _APISMSContent.wOneTimePassword = pOneTimePassword;
-                _APISMSContent.wRequestID2 = pRequestID.ToString();
-                _APISMSContent.wSendDT = Func.ConvertDateFormat(DateTime.UtcNow.AddHours(8), ConstantString.STR_DATEMINUTE, "Y");
-                _APISMSContent.wSMSType = "OTP";
-                if (_agent.wWrittenLang == "CNY")
-                    _APISMSContent.wLang = "SC";
-                else
-                    _APISMSContent.wLang = "TC";
-                _APISMS.wContent = new APISMSContentModel();
-                _APISMS.wContent = _APISMSContent;
+                    APISMSContentModel _APISMSContent = new APISMSContentModel();
+                    _APISMSContent.wOneTimePassword = pOneTimePassword;
+                    _APISMSContent.wRequestID2 = pRequestID.ToString();
+                    _APISMSContent.wSendDT = Func.ConvertDateFormat(DateTime.UtcNow.AddHours(8), ConstantString.STR_DATEMINUTE, "Y");
+                    _APISMSContent.wSMSType = "OTP";
+                    if (_agent.wWrittenLang == "CHN")
+                        _APISMSContent.wLang = "SC";
+                    else
+                        _APISMSContent.wLang = "TC";
+                    _APISMS.wContent = new APISMSContentModel();
+                    _APISMS.wContent = _APISMSContent;
 
-                pPostData = Newtonsoft.Json.JsonConvert.SerializeObject(_APISMS);
+                    pPostData = Newtonsoft.Json.JsonConvert.SerializeObject(_APISMS);
 
-                WriteApiLog(pCompNo, "SMS_SC", "", pPostData, "O", "SC", "", pRequestID, "O", null, "SYNC");
+                    WriteApiLog(pCompNo, "SMS_SC", "", pPostData, "O", "SC", "", pRequestID, "O", null, "SYNC");
+                    pMsg = "OK";
+                } else {
+                    Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
+                        pTelNo = "+" + pDialCode + "-" + pTel,
+                        pAgentCodeIn = pAgentCodeIn,
+                        pResult = pOneTimePassword,
+                        pSMSType = SMSTemplateType.SMS_ONETIME_PW,
+                        pRowID = pRequestID,
+                        pCompNo = 95
+                    };
+                    string _smsResultMsg = "";
+                    SetTransferSMS(_smsRt, ref _smsResultMsg);
+                    pMsg = _smsResultMsg;
+                }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("SMS_SetOneTimePassword", _ex);
                 throw new Exception(_ex.Message);
             }
+            return pMsg;
         }
 
         private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
@@ -2496,7 +2513,9 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_ONETIME_PW:
                                 #region SMS_ONETIME_PW
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                if (_agent == null)
+                                    _agent = new GetAgent_ByKeyResult();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent == null ? "CHN" : _agent.wWrittenLang);
                                 _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = pRt.pTelNo });
                                 _oneTimePWModel = new SMSOneTimePWModel();
                                 _oneTimePWModel.wAgentCName = _agent.wCName;
