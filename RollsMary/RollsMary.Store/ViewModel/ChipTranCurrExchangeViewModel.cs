@@ -135,7 +135,9 @@ namespace RollsMary.Store.ViewModel {
                     wToSysRemark = string.Concat("[", Lang.global_btnWithdraw, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(ToUcAmountVM.wAmount), " ", ToUcAmountVM.wCurrCodeCName, "]");
 
                     wExchangeFmToStr = string.Format("{0} {1} {2} {3} {4}", Lang.txtFrom, FmUcAmountVM.wCurrCodeCName, Lang.wExchangeTo, ToUcAmountVM.wCurrCodeCName, Lang.wFromFxRate);
-                    wExchangeFmToRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 1;
+                    if (wExchangeFmToRate == 0) {
+                        wExchangeFmToRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 1;
+                    }
 
                     if (__EnableAmtTrigger) {
                         __EnableAmtTrigger = false;
@@ -177,7 +179,9 @@ namespace RollsMary.Store.ViewModel {
                     wToSysRemark = string.Concat("[", Lang.global_btnWithdraw, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(ToUcAmountVM.wAmount), " ", ToUcAmountVM.wCurrCodeCName, "]");
 
                     wExchangeFmToStr = string.Format("{0} {1} {2} {3} {4}", Lang.txtFrom, FmUcAmountVM.wCurrCodeCName, Lang.wExchangeTo, ToUcAmountVM.wCurrCodeCName, Lang.wFromFxRate);
-                    wExchangeFmToRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 1;
+                    if (wExchangeFmToRate == 0) {
+                        wExchangeFmToRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 1;
+                    }
 
                     if (__EnableAmtTrigger) {
                         __EnableAmtTrigger = false;
@@ -193,6 +197,17 @@ namespace RollsMary.Store.ViewModel {
 
             }
         }
+
+
+        private decimal __wExchangeFmToRate;
+        public decimal wExchangeFmToRate {
+            get { return __wExchangeFmToRate; }
+            set {
+                Set(() => wExchangeFmToRate, ref __wExchangeFmToRate, value);
+                FmUcAmountVM.wAmount = ToUcAmountVM.wAmount / wExchangeFmToRate;
+            }
+        }
+
 
         #region Binding
 
@@ -230,8 +245,6 @@ namespace RollsMary.Store.ViewModel {
         private string __wExchangeFmToStr = "";
         public string wExchangeFmToStr { get { return __wExchangeFmToStr; } set { Set(() => wExchangeFmToStr, ref __wExchangeFmToStr, value); } }
 
-        private decimal __wExchangeFmToRate;
-        public decimal wExchangeFmToRate { get { return __wExchangeFmToRate; } set { Set(() => wExchangeFmToRate, ref __wExchangeFmToRate, value); } }
 
         #endregion
 
