@@ -6963,6 +6963,11 @@ namespace RollsMary.Data.Infos.Base.Tests {
         }
 
         [Test()]
+        public void GetAgentBenefitToListTest() {
+            // CallApi ---> BENEFITTOLIST_URL 
+        }
+
+        [Test()]
         public void SetAgentTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SetAgent")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetAgent").ToList();

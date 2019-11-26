@@ -289,6 +289,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public decimal? pCashLoan { get; set; }
         public decimal? pYellowCredit { get; set; }
         public decimal? pForeignCredit { get; set; }
+        public decimal? pPokerCredit { get; set; }
         public string pIncludeDownLine { get; set; }
         public string pDirectCreditAcc { get; set; }
         public string pIsLvl2Credit { get; set; }
@@ -434,5 +435,17 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pShowSCMv3BOnly { get; set; }
         public string pAccountType { get; set; }
         public string pMainCageCodeIn { get; set; }
+        public char? pShowOutStanding { get; set; }
+        public string pRefTranNo { get; set; }
+        public string pMembershipCard { get; set; }
+        public string pInlucdeAgentType_Company { get; set; }
+        public string pInlucdeAgentType_Oversea { get; set; }
+        public string pInlucdeAgentType_Sleep_A { get; set; }
+        public string pInlucdeAgentType_Sleep_G { get; set; }
+        public string pInlucdeAgentType_Notype { get; set; }
+        public string pInlucdeAgentType_Expense { get; set; }
+        public string pHighDeposit { get; set; }
+        public DateTime? pCreateDateFm { get; set; }
+        public DateTime? pCreateDateTo { get; set; }
     }
 }
