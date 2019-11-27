@@ -359,5 +359,13 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
             return Json(_rp);
         }
 
+        //5.2
+        [ActionName("check_app_change")]
+        [HttpPost]
+        public JsonResult<CheckAppChangeRp> CheckAppChange() {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.CheckAppChange();
+            return Json(_rp);
+        }
     }
 }
