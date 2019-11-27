@@ -18475,7 +18475,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新會籍客人升降级提醒(場館).
+        ///   Looks up a localized string similar to 會籍客人升降级提醒(場館).
         /// </summary>
         public static string txtAccountTypeUpComp {
             get {
