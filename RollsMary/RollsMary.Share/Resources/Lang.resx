@@ -33113,4 +33113,7 @@
   <data name="AgentAccountType_G06" xml:space="preserve">
     <value>王者</value>
   </data>
+  <data name="txtAccountTypeRemind" xml:space="preserve">
+    <value>尊華會新提醒</value>
+  </data>
 </root>
