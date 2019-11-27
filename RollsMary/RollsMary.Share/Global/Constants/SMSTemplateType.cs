@@ -419,6 +419,7 @@
         public const string ACCOUNTTYPE_UP = "ACCOUNTTYPE_UP";
         public const string ACCOUNTTYPE_KEEP = "ACCOUNTTYPE_KEEP";
         public const string ACCOUNTTYPE_REMIND = "ACCOUNTTYPE_REMIND";
+        public const string ACCOUNTTYPE_UP_COMP = "ACCOUNTTYPE_UP_COMP";
         public const string ROLLINGDAILY_V3 = "ROLLINGDAILY_V3";
 
         //OP#30626 卡消費管理增加發送信息功能

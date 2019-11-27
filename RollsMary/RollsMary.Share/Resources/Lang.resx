@@ -33116,4 +33116,7 @@
   <data name="txtAccountTypeRemind" xml:space="preserve">
     <value>尊華會新提醒</value>
   </data>
+  <data name="txtAccountTypeUpComp" xml:space="preserve">
+    <value>新會籍客人升降级提醒(場館)</value>
+  </data>
 </root>
