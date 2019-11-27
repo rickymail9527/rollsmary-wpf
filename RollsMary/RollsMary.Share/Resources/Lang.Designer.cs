@@ -18457,7 +18457,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 尊華會新提醒.
+        ///   Looks up a localized string similar to 會籍新提醒.
         /// </summary>
         public static string txtAccountTypeRemind {
             get {
