@@ -126,6 +126,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             _lst.Add(new Option() { Key = SMSTemplateType.ACCOUNTTYPE_UP.ToString(), Title = Lang.txtAccountTypeUp });
             _lst.Add(new Option() { Key = SMSTemplateType.ACCOUNTTYPE_KEEP.ToString(), Title = Lang.txtAccountTypeKeep });
+            _lst.Add(new Option() { Key = SMSTemplateType.ACCOUNTTYPE_REMIND.ToString(), Title = Lang.txtAccountTypeRemind });
             _lst.Add(new Option() { Key = SMSTemplateType.ROLLINGDAILY_V3.ToString(), Title = Lang.txtSMS_ROLLINGDAILY_V3 });
             _lst.Add(new Option() { Key = SMSTemplateType.IOU_OVER_OUTSTANDING_HALF.ToString(), Title = Lang.SMS_IOU_OVER_OUTSTANDING_HALF });
             _lst.Add(new Option() { Key = SMSTemplateType.CREDIT_CONTROL_CONTACT_RESPONSE.ToString(), Title = Lang.SMS_CREDIT_CONTROL_CONTACT_RESPONSE });
