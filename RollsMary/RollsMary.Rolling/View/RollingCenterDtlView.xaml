@@ -986,49 +986,49 @@
                                 <DataGrid.RowDetailsTemplate>
                                     <DataTemplate>
                                         <DockPanel Margin="35,0,0,10" Visibility="{Binding wIsSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <DockPanel Visibility="{Binding DataContext.IsShowBtn, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <StackPanel Orientation="Vertical">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <!--  BTN 資金處理  -->
+                                                        <Button
+                                                            Width="50"
+                                                            Margin="0,0,5,0"
+                                                            Command="{Binding DataContext.FundProcessingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.txtFundProcessing}"
+                                                            IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}">
+                                                            <Button.Style>
+                                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                        </DataTrigger>
 
-                                            <StackPanel Orientation="Vertical">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <!--  BTN 資金處理  -->
-                                                    <Button
-                                                        Width="50"
-                                                        Margin="0,0,5,0"
-                                                        Command="{Binding DataContext.FundProcessingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        Content="{x:Static lang:Lang.txtFundProcessing}"
-                                                        IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}">
-                                                        <Button.Style>
-                                                            <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding wCardStatus}" Value="C">
-                                                                        <Setter Property="Visibility" Value="Collapsed" />
-                                                                    </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding IsSuspend}" Value="true">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                        </DataTrigger>
 
-                                                                    <DataTrigger Binding="{Binding IsSuspend}" Value="true">
-                                                                        <Setter Property="Visibility" Value="Collapsed" />
-                                                                    </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Button.Style>
+                                                        </Button>
 
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </Button.Style>
-                                                    </Button>
+                                                        <!--  BTN 存單  -->
+                                                        <Button
+                                                            Width="50"
+                                                            Margin="0,0,5,0"
+                                                            Command="{Binding DataContext.OnHoldCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}">
 
-                                                    <!--  BTN 存單  -->
-                                                    <Button
-                                                        Width="50"
-                                                        Margin="0,0,5,0"
-                                                        Command="{Binding DataContext.OnHoldCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}">
+                                                            <Button.Style>
+                                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsSuspend}" Value="false">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                        </DataTrigger>
 
-                                                        <Button.Style>
-                                                            <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding IsSuspend}" Value="false">
-                                                                        <Setter Property="Visibility" Value="Collapsed" />
-                                                                    </DataTrigger>
-
-                                                                    <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                        <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
                                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                                     </DataTrigger>
 
@@ -1042,22 +1042,22 @@
                                                                     </MultiDataTrigger>-->
 
 
-                                                                    <DataTrigger Binding="{Binding IsSuspend}" Value="true">
-                                                                        <Setter Property="Content" Value="{x:Static lang:Lang.txtResume}" />
-                                                                    </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding IsSuspend}" Value="true">
+                                                                            <Setter Property="Content" Value="{x:Static lang:Lang.txtResume}" />
+                                                                        </DataTrigger>
 
 
-                                                                    <DataTrigger Binding="{Binding IsSuspend}" Value="false">
-                                                                        <Setter Property="Content" Value="{x:Static lang:Lang.typePOPROLLINGCHIPI_Core}" />
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsSuspend}" Value="false">
+                                                                            <Setter Property="Content" Value="{x:Static lang:Lang.typePOPROLLINGCHIPI_Core}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
 
-                                                            </Style>
-                                                        </Button.Style>
-                                                    </Button>
+                                                                </Style>
+                                                            </Button.Style>
+                                                        </Button>
 
-                                                    <!--  BTN 存卡  -->
-                                                    <!--<Button
+                                                        <!--  BTN 存卡  -->
+                                                        <!--<Button
                                                         Width="50"
                                                         Margin="0,0,5,0"
                                                         Command="{Binding DataContext.ReturnChipCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
@@ -1079,8 +1079,8 @@
                                                         </Button.Style>
                                                     </Button>-->
 
-                                                    <!--  BTN 回M  -->
-                                                    <!--<Button
+                                                        <!--  BTN 回M  -->
+                                                        <!--<Button
                                                         Width="50"
                                                         Margin="0,0,5,0"
                                                         Command="{Binding DataContext.ReturnIOUCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
@@ -1103,99 +1103,99 @@
                                                         </Button.Style>
                                                     </Button>-->
 
-                                                    <!--  BTN 離場  -->
-                                                    <Button
-                                                        Width="50"
-                                                        Margin="0,0,5,0"
-                                                        Command="{Binding DataContext.OutSideCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}">
+                                                        <!--  BTN 離場  -->
+                                                        <Button
+                                                            Width="50"
+                                                            Margin="0,0,5,0"
+                                                            Command="{Binding DataContext.OutSideCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}">
 
-                                                        <Button.Style>
-                                                            <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
-                                                                <Style.Triggers>
+                                                            <Button.Style>
+                                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
+                                                                    <Style.Triggers>
 
-                                                                    <DataTrigger Binding="{Binding IsSuspend}" Value="false">
-                                                                        <Setter Property="Content" Value="{x:Static lang:Lang.global_btnCheckOut}" />
-                                                                    </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding IsSuspend}" Value="true">
-                                                                        <Setter Property="Content" Value="{x:Static lang:Lang.action_EXCHANGE_type}" />
-                                                                    </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding IsSuspend}" Value="false">
+                                                                            <Setter Property="Content" Value="{x:Static lang:Lang.global_btnCheckOut}" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding IsSuspend}" Value="true">
+                                                                            <Setter Property="Content" Value="{x:Static lang:Lang.action_EXCHANGE_type}" />
+                                                                        </DataTrigger>
 
-                                                                    <DataTrigger Binding="{Binding wCardStatus}" Value="C">
-                                                                        <Setter Property="Visibility" Value="Collapsed" />
-                                                                    </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                        </DataTrigger>
 
-                                                                    <!--<MultiDataTrigger>
+                                                                        <!--<MultiDataTrigger>
                                                                         <MultiDataTrigger.Conditions>
                                                                             <Condition Binding="{Binding wCardStatus}" Value="C" />
                                                                             <Condition Binding="{Binding IsSuspend}" Value="false" />
                                                                         </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                                     </MultiDataTrigger>-->
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </Button.Style>
-                                                    </Button>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Button.Style>
+                                                        </Button>
 
-                                                    <!--  BTN 再交易  -->
-                                                    <Button
-                                                        Width="50"
-                                                        Margin="0,0,5,0"
-                                                        Command="{Binding DataContext.ReExchangeCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        Content="{x:Static lang:Lang.action_EXCHANGE_type}"
-                                                        IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        Visibility="{Binding VisReExchangeLogBtn, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                        <Button.Style>
-                                                            <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
-                                                        </Button.Style>
-                                                    </Button>
+                                                        <!--  BTN 再交易  -->
+                                                        <Button
+                                                            Width="50"
+                                                            Margin="0,0,5,0"
+                                                            Command="{Binding DataContext.ReExchangeCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.action_EXCHANGE_type}"
+                                                            IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            Visibility="{Binding VisReExchangeLogBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                            <Button.Style>
+                                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
+                                                            </Button.Style>
+                                                        </Button>
 
-                                                    <!--  BTN 交易詳情  -->
-                                                    <Button
-                                                        Width="50"
-                                                        Margin="0,0,5,0"
-                                                        Command="{Binding DataContext.ExchangeLogCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        Content="{x:Static lang:Lang.txtRollingCentreExchangeDtl}"
-                                                        IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        Visibility="{Binding VisExchangeLogBtn, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                        <Button.Style>
-                                                            <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
-                                                        </Button.Style>
-                                                    </Button>
+                                                        <!--  BTN 交易詳情  -->
+                                                        <Button
+                                                            Width="50"
+                                                            Margin="0,0,5,0"
+                                                            Command="{Binding DataContext.ExchangeLogCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.txtRollingCentreExchangeDtl}"
+                                                            IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            Visibility="{Binding VisExchangeLogBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                            <Button.Style>
+                                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
+                                                            </Button.Style>
+                                                        </Button>
 
-                                                    <!--  BTN PRINTOUT  -->
-                                                    <Button
-                                                        Width="50"
-                                                        Margin="0,0,5,0"
-                                                        Command="{Binding DataContext.PrintExchangeCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        Content="{x:Static lang:Lang.global_btnPrint}"
-                                                        IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        Visibility="{Binding VisExchangeLogBtn, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                        <Button.Style>
-                                                            <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
-                                                        </Button.Style>
-                                                    </Button>
+                                                        <!--  BTN PRINTOUT  -->
+                                                        <Button
+                                                            Width="50"
+                                                            Margin="0,0,5,0"
+                                                            Command="{Binding DataContext.PrintExchangeCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.global_btnPrint}"
+                                                            IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            Visibility="{Binding VisExchangeLogBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                            <Button.Style>
+                                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
+                                                            </Button.Style>
+                                                        </Button>
 
-                                                    <!--  BTN 退上月  -->
-                                                    <Button
-                                                        Width="50"
-                                                        Margin="0,0,5,0"
-                                                        Command="{Binding DataContext.ReturnLastMonthRollingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        Content="{x:Static lang:Lang.txtReturnLastMonthRolling}"
-                                                        IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        Visibility="{Binding wCanRtnLastMthRolling, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                        <Button.Style>
-                                                            <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
-                                                        </Button.Style>
-                                                    </Button>
+                                                        <!--  BTN 退上月  -->
+                                                        <Button
+                                                            Width="50"
+                                                            Margin="0,0,5,0"
+                                                            Command="{Binding DataContext.ReturnLastMonthRollingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.txtReturnLastMonthRolling}"
+                                                            IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            Visibility="{Binding wCanRtnLastMthRolling, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                            <Button.Style>
+                                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
+                                                            </Button.Style>
+                                                        </Button>
 
-                                                    <!--  BTN 水錢  -->
-                                                    <!--<Button
+                                                        <!--  BTN 水錢  -->
+                                                        <!--<Button
                                                         Width="50"
                                                         Margin="0,0,5,0"
                                                         Command="{Binding DataContext.TipsCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
@@ -1205,11 +1205,11 @@
                                                         <Button.Style>
                                                             <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button">
                                                                 <Style.Triggers>
-                                                    -->
-                                                    <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                        -->
+                                                        <!--<DataTrigger Binding="{Binding wCardStatus}" Value="C">
                                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                                     </DataTrigger>-->
-                                                    <!--
+                                                        <!--
 
                                                                     <DataTrigger Binding="{Binding wCardStatus}" Value="C">
                                                                         <Setter Property="Visibility" Value="Collapsed" />
@@ -1223,38 +1223,39 @@
                                                         </Button.Style>
                                                     </Button>-->
 
-                                                    <!--  BTN QR Code  -->
-                                                    <Button
-                                                        Width="50"
-                                                        Margin="0,0,5,0"
-                                                        Command="{Binding DataContext.QRCodeCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        Content="{x:Static lang:Lang.btnPrintQRCode}">
-                                                        <Button.Style>
-                                                            <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
-                                                        </Button.Style>
-                                                    </Button>
+                                                        <!--  BTN QR Code  -->
+                                                        <Button
+                                                            Width="50"
+                                                            Margin="0,0,5,0"
+                                                            Command="{Binding DataContext.QRCodeCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.btnPrintQRCode}">
+                                                            <Button.Style>
+                                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
+                                                            </Button.Style>
+                                                        </Button>
 
 
 
+                                                    </StackPanel>
+
+                                                    <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                                        <!--  BTN POKER  -->
+                                                        <Button
+                                                            Width="50"
+                                                            Margin="0,0,5,0"
+                                                            Command="{Binding DataContext.ReturnPokerChip, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            CommandParameter="{Binding}"
+                                                            Content="{x:Static lang:Lang.txtReturnPokerChip}"
+                                                            IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                            Visibility="{Binding DataContext.VisRtnPoker, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}">
+                                                            <Button.Style>
+                                                                <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
+                                                            </Button.Style>
+                                                        </Button>
+                                                    </StackPanel>
                                                 </StackPanel>
-
-                                                <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
-                                                    <!--  BTN POKER  -->
-                                                    <Button
-                                                        Width="50"
-                                                        Margin="0,0,5,0"
-                                                        Command="{Binding DataContext.ReturnPokerChip, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        CommandParameter="{Binding}"
-                                                        Content="{x:Static lang:Lang.txtReturnPokerChip}"
-                                                        IsEnabled="{Binding DataContext.VisIsViewMode, Converter={StaticResource InverseBoolConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                        Visibility="{Binding DataContext.VisRtnPoker, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}">
-                                                        <Button.Style>
-                                                            <Style BasedOn="{StaticResource ButtonStyle_Roll}" TargetType="Button" />
-                                                        </Button.Style>
-                                                    </Button>
-                                                </StackPanel>
-                                            </StackPanel>
+                                            </DockPanel>
                                         </DockPanel>
                                     </DataTemplate>
                                 </DataGrid.RowDetailsTemplate>

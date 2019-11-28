@@ -1567,6 +1567,17 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private decimal __TmpCashAmt = 0;
+
+        public bool IsShowBtn {
+            get {
+                if (ChipTranLst.Count() > 0 || IOULst.Count() > 0) {
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        }
+
         #endregion
 
         #region ICommand
@@ -2748,7 +2759,7 @@ namespace RollsMary.Rolling.ViewModel {
                     VisRtnPoker = GetRollingCenterSourceHistoryRst.Where(q => q.wType == "POKER" && q.wStatus == 'C').Count() > 0;
                 }
 
-
+                RaisePropertyChanged("IsShowBtn");
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + ex.Message);
             } finally {
