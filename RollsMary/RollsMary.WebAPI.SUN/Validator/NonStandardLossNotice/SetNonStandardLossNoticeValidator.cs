@@ -10,7 +10,7 @@ namespace RollsMary.WebAPI.SUN.Validator.NonStandardLossNotice {
         private IOptionListService _optionListService;
         public SetNonStandardLossNoticeValidator(IOptionListService pOptionListService) {
             _optionListService = pOptionListService;
-            RuleFor(r => r.CompNo).GreaterThan(0).Must(CheckCompNoValid).WithMessage("The compNo is not supported.");
+            RuleFor(r => r.CompNo).Must(CheckCompNoValid).WithMessage("The compNo is not supported.");
             RuleFor(r => r).Must(CheckUpdatedRecordRowID).WithMessage("Please input a valid row id for UPDATE/DELETE.");
             RuleFor(r => r).Must(CheckUpdatedAndDeletedRecordRecStatus).WithMessage("For UPDATE/DELETE, the rec status has to be P(Pending) or A(Submitted).");
             RuleFor(r => r).Must(CheckUpdatedRecordRecStatus).WithMessage("Deleted records cannot be updated.");
