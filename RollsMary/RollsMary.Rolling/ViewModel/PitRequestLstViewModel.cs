@@ -82,7 +82,7 @@ namespace RollsMary.Rolling.ViewModel {
                         pUcList_ShowType = UcListShowType.ListBox,
                         pUcList_ItemList = Share.Global.OptionLst.Pit.RequestStatusLst.Options,
                         pUcList_ItemListName = Lang.global_txtStatus,
-                        pUcList_SelectionMode = SelectionMode.Multiple
+                        pUcList_SelectionMode = SelectionMode.Multiple,
                     });
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
@@ -93,6 +93,7 @@ namespace RollsMary.Rolling.ViewModel {
                         pText_Text = Lang.global_txtRefNo
                     });
 
+                    _spvm.UcList1VM.ItemList.Where(q => q.Key == "W" || q.Key == "I").ToList().ForEach(c => c.IsSelected = true);
                 }
 
                 _spvm.UcDateTimePeriodVM.IsShowDateShift = _spvm.UcDateTimePeriodVM.IsShowTime = false;
@@ -168,6 +169,56 @@ namespace RollsMary.Rolling.ViewModel {
                     __RejectCommand = new RelayCommand<object>((param) => OnReject(param));
                 }
                 return __RejectCommand;
+            }
+        }
+
+        private RelayCommand<object> __FinishCommand;
+        public RelayCommand<object> FinishCommand {
+            get {
+                if (__FinishCommand == null) {
+                    __FinishCommand = new RelayCommand<object>((param) => OnFinish(param));
+                }
+                return __FinishCommand;
+            }
+        }
+
+        private RelayCommand<object> __ARollingCommand;
+        public RelayCommand<object> ARollingCommand {
+            get {
+                if (__ARollingCommand == null) {
+                    __ARollingCommand = new RelayCommand<object>((param) => OnARolling(param));
+                }
+                return __ARollingCommand;
+            }
+        }
+
+        private RelayCommand<object> __BRollingCommand;
+        public RelayCommand<object> BRollingCommand {
+            get {
+                if (__BRollingCommand == null) {
+                    __BRollingCommand = new RelayCommand<object>((param) => OnBRolling(param));
+                }
+                return __BRollingCommand;
+            }
+        }
+
+        private RelayCommand<object> __ConfirmIVRCommand;
+        public RelayCommand<object> ConfirmIVRCommand {
+            get {
+                if (__ConfirmIVRCommand == null) {
+                    __ConfirmIVRCommand = new RelayCommand<object>((param) => OnConfirmIVR(param));
+                }
+                return __ConfirmIVRCommand;
+            }
+        }
+
+        private RelayCommand<object> __RedoIVRCommand;
+        public RelayCommand<object> RedoIVRCommand {
+            get {
+                if (__RedoIVRCommand == null) {
+                    __RedoIVRCommand = new RelayCommand<object>((param) => OnRedoIVR(param));
+                }
+                return __RedoIVRCommand;
             }
         }
 
@@ -485,6 +536,28 @@ namespace RollsMary.Rolling.ViewModel {
                         break;
                 }
             }
+        }
+
+        private void OnFinish(object pData) {
+
+        }
+
+        private void OnARolling(object pData) {
+
+        }
+
+
+        private void OnBRolling(object pData) {
+
+        }
+
+
+        private void OnConfirmIVR(object pData) {
+
+        }
+
+        private void OnRedoIVR(object pData) {
+
         }
 
         private async void Save_Data(SetPitRequestCageActionRt pRt) {

@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -21553,6 +21553,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A數(一條龍).
+        /// </summary>
+        public static string txtARolling_RollingCenter {
+            get {
+                return ResourceManager.GetString("txtARolling_RollingCenter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 欠消費.
         /// </summary>
         public static string txtArrearage {
@@ -23541,6 +23550,15 @@ namespace RollsMary.Share.Resources {
         public static string txtBRolling {
             get {
                 return ResourceManager.GetString("txtBRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to B數(B數管理).
+        /// </summary>
+        public static string txtBRolling_Management {
+            get {
+                return ResourceManager.GetString("txtBRolling_Management", resourceCulture);
             }
         }
         
@@ -26693,6 +26711,15 @@ namespace RollsMary.Share.Resources {
         public static string txtConfirmInterestRate {
             get {
                 return ResourceManager.GetString("txtConfirmInterestRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 確認IVR.
+        /// </summary>
+        public static string txtConfirmIVR {
+            get {
+                return ResourceManager.GetString("txtConfirmIVR", resourceCulture);
             }
         }
         
@@ -38445,6 +38472,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to IVR權限.
+        /// </summary>
+        public static string txtIVRAccessRight {
+            get {
+                return ResourceManager.GetString("txtIVRAccessRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 提卡開工.
         /// </summary>
         public static string txtIVRChipB_Roll {
@@ -45286,6 +45322,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 普通帳房請求.
+        /// </summary>
+        public static string txtNormalCageRequest {
+            get {
+                return ResourceManager.GetString("txtNormalCageRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 一般.
         /// </summary>
         public static string txtNormalTitle {
@@ -47925,6 +47970,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶稱呼.
+        /// </summary>
+        public static string txtPlaceAgentCName {
+            get {
+                return ResourceManager.GetString("txtPlaceAgentCName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 累計場次.
         /// </summary>
         public static string txtPlaceCnt {
@@ -50279,6 +50333,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPrintTime {
             get {
                 return ResourceManager.GetString("txtPrintTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優先.
+        /// </summary>
+        public static string txtPriority {
+            get {
+                return ResourceManager.GetString("txtPriority", resourceCulture);
             }
         }
         
@@ -53218,6 +53281,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 重做IVR.
+        /// </summary>
+        public static string txtRedoIVR {
+            get {
+                return ResourceManager.GetString("txtRedoIVR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 減少批額額度.
         /// </summary>
         public static string txtReduceCredit {
@@ -55447,6 +55519,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRollingTotalM {
             get {
                 return ResourceManager.GetString("txtRollingTotalM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開數類型.
+        /// </summary>
+        public static string txtRollingType {
+            get {
+                return ResourceManager.GetString("txtRollingType", resourceCulture);
             }
         }
         
@@ -59731,6 +59812,15 @@ namespace RollsMary.Share.Resources {
         public static string txtStartAppointment {
             get {
                 return ResourceManager.GetString("txtStartAppointment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開工帳房請求.
+        /// </summary>
+        public static string txtStartCageRequest {
+            get {
+                return ResourceManager.GetString("txtStartCageRequest", resourceCulture);
             }
         }
         

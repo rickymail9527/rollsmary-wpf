@@ -33098,16 +33098,46 @@
   <data name="txtAgentIDNotExisted" xml:space="preserve">
     <value>用戶不存在</value>
   </data>
-	<data name="POKER_msgWrongOldPassword" xml:space="preserve">
+  <data name="POKER_msgWrongOldPassword" xml:space="preserve">
     <value>舊密碼輸入錯誤</value>
   </data>
-	<data name="POKER_msgResetPasswordError" xml:space="preserve">
+  <data name="POKER_msgResetPasswordError" xml:space="preserve">
     <value>重設密碼失敗</value>
   </data>
-	<data name="POKER_msgNewPasswordNotSame" xml:space="preserve">
+  <data name="POKER_msgNewPasswordNotSame" xml:space="preserve">
     <value>新密碼不一致</value>
   </data>
-	<data name="POKER_msgSameWithOldPassword" xml:space="preserve">
+  <data name="POKER_msgSameWithOldPassword" xml:space="preserve">
     <value>輸入的新密碼和舊密碼相同﹐請重新輸入</value>
+  </data>
+  <data name="txtNormalCageRequest" xml:space="preserve">
+    <value>普通帳房請求</value>
+  </data>
+  <data name="txtStartCageRequest" xml:space="preserve">
+    <value>開工帳房請求</value>
+  </data>
+  <data name="txtPlaceAgentCName" xml:space="preserve">
+    <value>客戶稱呼</value>
+  </data>
+  <data name="txtIVRAccessRight" xml:space="preserve">
+    <value>IVR權限</value>
+  </data>
+  <data name="txtPriority" xml:space="preserve">
+    <value>優先</value>
+  </data>
+  <data name="txtARolling_RollingCenter" xml:space="preserve">
+    <value>A數(一條龍)</value>
+  </data>
+  <data name="txtBRolling_Management" xml:space="preserve">
+    <value>B數(B數管理)</value>
+  </data>
+  <data name="txtConfirmIVR" xml:space="preserve">
+    <value>確認IVR</value>
+  </data>
+  <data name="txtRedoIVR" xml:space="preserve">
+    <value>重做IVR</value>
+  </data>
+  <data name="txtRollingType" xml:space="preserve">
+    <value>開數類型</value>
   </data>
 </root>
