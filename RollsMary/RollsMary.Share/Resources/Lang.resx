@@ -33110,4 +33110,16 @@
 	<data name="POKER_msgSameWithOldPassword" xml:space="preserve">
     <value>輸入的新密碼和舊密碼相同﹐請重新輸入</value>
   </data>
+  <data name="txtNoNeed" xml:space="preserve">
+    <value>不需要</value>
+  </data>
+  <data name="txtByAgent" xml:space="preserve">
+    <value>戶主名義</value>
+  </data>
+  <data name="txtContactInBarrierLanRegion" xml:space="preserve">
+    <value>在語言不通地區可接觸,其他地區不接觸</value>
+  </data>
+  <data name="txtNotContactInWorld" xml:space="preserve">
+    <value>全球各地區均不接觸</value>
+  </data>
 </root>
