@@ -788,7 +788,19 @@ namespace RollsMary.Agent.ViewModel {
 
             if (pFunctionCd == ViewModelCode.AGENTEXT) {
                 try {
-                    var _rp = __repository.DailyAgentAccountTypeUpDownV4(new DailyAgentAccountTypeUpDownV4Rt { pAgentCodeIn = AgentSummaryData.wAgentCodeIn, pDate = null, pIsUpdate = 'Y', pIsKeepLog = 'Y', pIsManual = 'Y', pFilterJson = "", pUpdBy = base.UpdateUserRid ?? 0 });
+                    ParamJsonModel pJson = new ParamJsonModel() {
+                        Data = DateTime.UtcNow.AddHours(8),
+                        TestModel = 0,
+                        UpdDataSource = "",
+                        UpdDataAction = "MANUAL_RECAL",
+                        UpdDataTableName = "",
+                        UpdDataTableRid = 0,
+                        Remark = Lang.txtUpdateAccountType,
+                        SysRemark = Lang.txtUpdateAccountType,
+                        UpdBy = base.UpdateUserRid ?? 0,
+                        ReturnResultSet = "Y"
+                    };
+                    var _rp = __repository.ImmediatelyAgentAccountTypeUpDownV4(new ImmediatelyAgentAccountTypeUpDownV4Rt { pAgentList = AgentSummaryData.wAgentCodeIn, pJsonData = pJson });
                     if (_rp.msg == "OK") {
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     } else {

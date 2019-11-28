@@ -1987,18 +1987,20 @@ namespace RollsMary.Data.DataContext.AgentContext
 			return ((ISingleResult<GetAgentUpLvlAccountTypeByAgentCodeInResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.DailyAgentAccountTypeUpDownV4")]
-		public ISingleResult<DailyAgentAccountTypeUpDownV4Result> DailyAgentAccountTypeUpDownV4([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsUpdate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsKeepLog, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsManual, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pFilterJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDate, pIsUpdate, pIsKeepLog, pIsManual, pFilterJson, pUpdBy);
-			return ((ISingleResult<DailyAgentAccountTypeUpDownV4Result>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentTypeLabelElite")]
 		public ISingleResult<GetAgentTypeLabelEliteResult> GetAgentTypeLabelElite([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(MAX)")] string pAgentCodeInLst)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeInLst);
 			return ((ISingleResult<GetAgentTypeLabelEliteResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ImmediatelyAgentAccountTypeUpDownV4")]
+		public int ImmediatelyAgentAccountTypeUpDownV4([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pAgentList, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentList, pJson, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((int)(result.ReturnValue));
 		}
 	}
 	
@@ -93467,158 +93469,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wIsShareAgentLvl != value))
 				{
 					this._wIsShareAgentLvl = value;
-				}
-			}
-		}
-	}
-	
-	public partial class DailyAgentAccountTypeUpDownV4Result
-	{
-		
-		private System.Nullable<System.DateTime> _wDate;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAccountTypeFm;
-		
-		private string _wAccountTypeTo;
-		
-		private System.Nullable<decimal> _wRollingAmt;
-		
-		private System.Nullable<char> _wIsManual;
-		
-		private System.Nullable<System.DateTime> _wMemberDate;
-		
-		private System.Nullable<System.DateTime> _wLevelDate;
-		
-		public DailyAgentAccountTypeUpDownV4Result()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wDate
-		{
-			get
-			{
-				return this._wDate;
-			}
-			set
-			{
-				if ((this._wDate != value))
-				{
-					this._wDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeFm", DbType="VarChar(10)")]
-		public string wAccountTypeFm
-		{
-			get
-			{
-				return this._wAccountTypeFm;
-			}
-			set
-			{
-				if ((this._wAccountTypeFm != value))
-				{
-					this._wAccountTypeFm = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeTo", DbType="VarChar(10)")]
-		public string wAccountTypeTo
-		{
-			get
-			{
-				return this._wAccountTypeTo;
-			}
-			set
-			{
-				if ((this._wAccountTypeTo != value))
-				{
-					this._wAccountTypeTo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAmt", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wRollingAmt
-		{
-			get
-			{
-				return this._wRollingAmt;
-			}
-			set
-			{
-				if ((this._wRollingAmt != value))
-				{
-					this._wRollingAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsManual", DbType="Char(1)")]
-		public System.Nullable<char> wIsManual
-		{
-			get
-			{
-				return this._wIsManual;
-			}
-			set
-			{
-				if ((this._wIsManual != value))
-				{
-					this._wIsManual = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMemberDate", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wMemberDate
-		{
-			get
-			{
-				return this._wMemberDate;
-			}
-			set
-			{
-				if ((this._wMemberDate != value))
-				{
-					this._wMemberDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevelDate", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wLevelDate
-		{
-			get
-			{
-				return this._wLevelDate;
-			}
-			set
-			{
-				if ((this._wLevelDate != value))
-				{
-					this._wLevelDate = value;
 				}
 			}
 		}
