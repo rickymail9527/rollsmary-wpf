@@ -2969,6 +2969,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             //without sp
         }
 
+        /*
         [Test()]
         public void GetEAgentMDCompInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetEAgentMDCompInfo")) {
@@ -3022,7 +3023,9 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 Assert.Fail(msg);
             }
         }
+        */
 
+        /*
         [Test()]
         public void GetEAgentMDLstTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetEAgentMDLst")) {
@@ -3076,6 +3079,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 Assert.Fail(msg);
             }
         }
+        */
 
         [Test()]
         public void SetUserEnquiryLogTest() {
@@ -3129,6 +3133,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             }
         }
 
+        /*
         [Test()]
         public void GetEAgentMDOtherInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetEAgentMDOtherInfo")) {
@@ -3182,6 +3187,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 Assert.Fail(msg);
             }
         }
+        */
 
         [OneTimeTearDown]
         public void AfterAllTest() {

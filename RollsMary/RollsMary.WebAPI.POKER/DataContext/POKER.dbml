@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="POKERDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.POKER.Properties.Settings" SettingsPropertyName="SUNERPConnectionString3" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.POKER.Properties.Settings" SettingsPropertyName="SUNERPConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.POKER_GetAgentProfile" Method="POKER_GetAgentProfile">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="POKER_GetAgentProfileResult">
@@ -634,6 +634,57 @@
       <Column Name="AgentRecStage" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="PokerTranAgentRollStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="TableType" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetPokerAgent_ForgotPwd" Method="GetPokerAgent_ForgotPwd">
+    <Parameter Name="pAreaCode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPhoneNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetPokerAgent_ForgotPwdResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="PokerNickName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessPokerOTP" Method="SetProcessPokerOTP">
+    <Parameter Name="pPokerAgentRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAction" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pPassword" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetProcessPokerOTPResult">
+      <Column Name="RequestID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OneTimePassword" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessPokerAgent_PWD" Method="SetProcessPokerAgent_PWD">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pPassword" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetProcessPokerAgent_PWDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetPokerAgentByRowID" Method="GetPokerAgentByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetPokerAgentByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Password" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetPokerAgentPWByRowID" Method="GetPokerAgentPWByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetPokerAgentPWByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Password" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSysTableValue_ByItemCode" Method="GetSysTableValue_ByItemCode">
+    <Parameter Name="pItemCode" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetSysTableValue_ByItemCodeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="ItemCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ItemDesc" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="ItemValue" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

@@ -89,13 +89,13 @@ namespace RollsMary.Data.Infos {
         }
 
         public List<GetRptCreditTranResult> GetCreditTranReport(string pAgentCodeIn, string pIncludeAll, decimal? puCredit, decimal? puCreditShare, decimal? pShareCredit, decimal? pMthInt,
-                         int pCompNo, string pType, string pLineGrp, decimal? pCashLoan, decimal? pYellowCredit, decimal? pForeignCredit, string pIncludeDownLine, string pDirectCreditAcc,
+                         int pCompNo, string pType, string pLineGrp, decimal? pCashLoan, decimal? pYellowCredit, decimal? pForeignCredit, decimal? pPokerCredit, string pIncludeDownLine, string pDirectCreditAcc,
                          string pIsLvl2Credit, string pSearchType, DateTime? pFDate, DateTime? pTDate, decimal? pForeignCapital, string pDisplayInactiveAccount, string pDeductFreezeM, string pNoBadDebts) {
             try {
                 List<GetRptCreditTranResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptCreditTran(pAgentCodeIn, pIncludeAll, puCredit, puCreditShare, pShareCredit, pMthInt, pCompNo, pType, pLineGrp, pCashLoan,
-                                 pYellowCredit, pForeignCredit, pIncludeDownLine, pDirectCreditAcc, pIsLvl2Credit, pSearchType, pFDate, pTDate, pForeignCapital, pDisplayInactiveAccount, pDeductFreezeM, pNoBadDebts).ToList();
+                                 pYellowCredit, pForeignCredit, pPokerCredit, pIncludeDownLine, pDirectCreditAcc, pIsLvl2Credit, pSearchType, pFDate, pTDate, pForeignCapital, pDisplayInactiveAccount, pDeductFreezeM, pNoBadDebts).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

@@ -139,26 +139,26 @@ namespace RollsMary.Data.DataContext.BaseContext {
 
             -----------------------------------------------------------
 
-            **********RollSource*********	
+            **********RollSource*********   
 
-            ******無過期	不用M大數對扣 (月息+股本)******	
+            ******無過期    不用M大數對扣 (月息+股本)****** 
 
-	            對扣自己額類, 		
-	            就算股本 or 月息爆左, 都不用互扣, 其他額爆左都不用再順扣		
-	            最後出餘數		
-	            *下線推上線要順扣爆左果D一次		
-			
-            ******有過期	******
-            		
-	        "直接授信/股東CASE:
+                對扣自己額類,       
+                就算股本 or 月息爆左, 都不用互扣, 其他額爆左都不用再順扣        
+                最後出餘數      
+                *下線推上線要順扣爆左果D一次        
+            
+            ******有過期    ******
+                    
+            "直接授信/股東CASE:
                 如M大數, 大於 月息+股本
                 - 公U
 
                 如M大數, 小於 月息+股本, 
                 - M大數 減 (股本+月息), 餘額是可出 (股本+月息) 的Total
                 - 然後股本, 月息各自扣自己Type M單, 再(1)股本 (2)月息次序出餘數
-                - 如果出哂股,月餘數, 其他額都要用公U (即係有過期, 得股,月, 公U可用)"		
-	                
+                - 如果出哂股,月餘數, 其他額都要用公U (即係有過期, 得股,月, 公U可用)"        
+                    
             
             "下線 (無股本即是zero) :
                 如M大數, 大於 月息+股本
@@ -170,7 +170,7 @@ namespace RollsMary.Data.DataContext.BaseContext {
                 - 如果出哂股,月餘數, 其他額都要用上線額 (即係有過期, 得股,月, 上線額可用)
 
                 * U額已簽不用對扣 U額, 因為都是上線的
-                eg. Case 1 (上/下線CASE)"		
+                eg. Case 1 (上/下線CASE)"       
 
         */
 
@@ -269,11 +269,11 @@ namespace RollsMary.Data.DataContext.BaseContext {
 
             ******IOU Source******
 
-            無過期 同 有過期都一樣計法				
-            對扣自己額類, 				
-            爆左再 (1)股本(2)月息(3)娛樂場(4)信貸額(5)U可簽 順扣一次				
-            最後出餘數, 多左推上上線				
-            * 下線U額已簽不用對扣 U額, 因為都是上線的				
+            無過期 同 有過期都一樣計法              
+            對扣自己額類,               
+            爆左再 (1)股本(2)月息(3)娛樂場(4)信貸額(5)U可簽 順扣一次                
+            最後出餘數, 多左推上上線                
+            * 下線U額已簽不用對扣 U額, 因為都是上線的               
 
         */
 
@@ -434,6 +434,31 @@ namespace RollsMary.Data.DataContext.BaseContext {
 
         #endregion
 
+        #region  For testing add Poker柴额
+        [DataMember]
+        private char _wPokerPropsUnlimit = 'N';
+        [DataMember]
+        public char wPokerPropsUnlimit {
+            get {
+                return _wPokerPropsUnlimit;
+            }
+            set {
+                _wPokerPropsUnlimit = value;
+            }
+        }
+
+        [DataMember]
+        private decimal _wPokerPropsCreditAmt = 0;
+        [DataMember]
+        public decimal wPokerPropsCreditAmt {
+            get {
+                return _wPokerPropsCreditAmt;
+            }
+            set {
+                _wPokerPropsCreditAmt = value;
+            }
+        }
+        #endregion
         //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     }
 }

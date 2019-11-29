@@ -23,7 +23,10 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
             __lst.Add(new Option() { Key = "998", Title = "TableID cannot be null", wDescr = Lang.txtPokerErrorMsg_998 });
             __lst.Add(new Option() { Key = "1001", Title = "Record has existed", wDescr = Lang.txtPokerErrorMsg_1001 });
             __lst.Add(new Option() { Key = "1002", Title = "There is not poker game going process", wDescr = Lang.txtPokerErrorMsg_1002 });
-
+            __lst.Add(new Option() { Key = "423", Title = Lang.POKER_msgWrongOldPassword, wDescr = Lang.POKER_msgWrongOldPassword });
+            __lst.Add(new Option() { Key = "424", Title = Lang.POKER_msgResetPasswordError, wDescr = Lang.POKER_msgResetPasswordError });
+            __lst.Add(new Option() { Key = "425", Title = Lang.POKER_msgNewPasswordNotSame, wDescr = Lang.POKER_msgNewPasswordNotSame });
+            __lst.Add(new Option() { Key = "426", Title = Lang.POKER_msgSameWithOldPassword, wDescr = Lang.POKER_msgSameWithOldPassword });
 
 
 

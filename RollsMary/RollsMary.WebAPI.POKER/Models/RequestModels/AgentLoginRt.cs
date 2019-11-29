@@ -10,5 +10,6 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "password")]
         public string Password { get; set; }
+
     }
 }

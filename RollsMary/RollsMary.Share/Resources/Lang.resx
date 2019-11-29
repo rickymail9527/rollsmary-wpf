@@ -32948,6 +32948,12 @@
   <data name="txtPokerProsCreditAmt_10K" xml:space="preserve">
     <value>Poker柴額(萬)</value>
   </data>
+  <data name="msgPokerFoundInOutCannotProcessedTogether" xml:space="preserve">
+    <value>出碼同退碼不能同時進行</value>
+  </data>
+  <data name="msgFundOutErrCannotBeNegativeOrZero" xml:space="preserve">
+    <value>退碼金額不能少於0</value>
+  </data>
   <data name="global_btnPrintAll" xml:space="preserve">
     <value>列印全部</value>
   </data>
@@ -33118,5 +33124,38 @@
   </data>
   <data name="txtAccountTypeUpComp" xml:space="preserve">
     <value>會籍客人升降级提醒(場館)</value>
+  </data>
+  <data name="txtPokerCredit" xml:space="preserve">
+    <value>Poker借貸(萬)</value>
+  </data>
+  <data name="typeEDITABLELOOKUPITEMDTL_Core" xml:space="preserve">
+    <value>SUNERP系統設定</value>
+  </data>
+  <data name="txtAgentIDNotExisted" xml:space="preserve">
+    <value>用戶不存在</value>
+  </data>
+	<data name="POKER_msgWrongOldPassword" xml:space="preserve">
+    <value>舊密碼輸入錯誤</value>
+  </data>
+	<data name="POKER_msgResetPasswordError" xml:space="preserve">
+    <value>重設密碼失敗</value>
+  </data>
+	<data name="POKER_msgNewPasswordNotSame" xml:space="preserve">
+    <value>新密碼不一致</value>
+  </data>
+	<data name="POKER_msgSameWithOldPassword" xml:space="preserve">
+    <value>輸入的新密碼和舊密碼相同﹐請重新輸入</value>
+  </data>
+  <data name="txtNoNeed" xml:space="preserve">
+    <value>不需要</value>
+  </data>
+  <data name="txtByAgent" xml:space="preserve">
+    <value>戶主名義</value>
+  </data>
+  <data name="txtContactInBarrierLanRegion" xml:space="preserve">
+    <value>在語言不通地區可接觸,其他地區不接觸</value>
+  </data>
+  <data name="txtNotContactInWorld" xml:space="preserve">
+    <value>全球各地區均不接觸</value>
   </data>
 </root>

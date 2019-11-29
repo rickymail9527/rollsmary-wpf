@@ -46,6 +46,7 @@ namespace RollsMary.Agent.ViewModel {
         const string GetAgentCredit_AgentSummary_type_Credit = "CREDIT";
         const string GetAgentCredit_AgentSummary_type_CREDITCAPITAL = "CREDITCAPITAL";
         const string GetAgentCredit_AgentSummary_type_POKER = "POKER";
+        const string GetAgentCredit_AgentSummary_type_POKERPROS = "POKERPROS";
 
         const string GetAgentCredit_AgentSummary_type_CashLoan = "CASHLOAN";
 
@@ -2510,7 +2511,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR" && q.wAuthIdentity != "MDBOSS")
                             .OrderBy(q => q.wAuthIdentity == "BOSS" ? 1 : q.wAuthIdentity == "OWNER" ? 2 : 3).ThenBy(q => !String.IsNullOrEmpty(q.wRoomAuTypeCode) ? 1 : q.wAuOther == 'Y' ? 2 : 3).ThenBy(q => q.wAuthIdentity));
-                            //.OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
+                        //.OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
                         //turn AuCode To Lang
                         foreach (var auth in AgentAuthByCodeInDataList) {
@@ -4877,7 +4878,15 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.MDAGENTINFODTL:
-                    CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn });
+                    //CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn });
+
+                    MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
+                        AgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                        AgentCode_Display = AgentSummaryData.wAgentCode_Display,
+                        AgentCName = AgentSummaryData.wCName
+                    };
+
+                    CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView", "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.UPDATE, true, false);
                     break;
 
                 case ViewModelCode.AGENTSMSMESSAGE:
@@ -5795,6 +5804,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "PopCS_CI_CREDITAMT_Amount":
                 case "PopCS_CI_CREDITAMT_CapitalAmt":
                 case "PopCS_CI_POKER_Amt":
+                case "PopCS_CI_POKERPROS_Amt":
                 case "PopCS_CI_CashLoan_Amt":
                 case "Dev_PopCS_CI_Credit_Amount_Foreign":
                 case "Dev_PopCS_CI_Credit_Amount_Yellow":
@@ -6444,6 +6454,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "PopCS_CI_CREDITAMT_Amount":
                 case "PopCS_CI_CREDITAMT_CapitalAmt":
                 case "PopCS_CI_POKER_Amt":
+                case "PopCS_CI_POKERPROS_Amt":
                 case "PopCS_CI_CashLoan_Amt":
                 case "Dev_PopCS_CI_Credit_Amount_Foreign":
                 case "Dev_PopCS_CI_Credit_Amount_Yellow":
@@ -6455,6 +6466,8 @@ namespace RollsMary.Agent.ViewModel {
                         _type = GetAgentCredit_AgentSummary_type_CREDITCAPITAL; //U可簽額
                     if (_pPage == "PopCS_CI_POKER_Amt")
                         _type = GetAgentCredit_AgentSummary_type_POKER; //POKER額
+                    if (_pPage == "PopCS_CI_POKERPROS_Amt")
+                        _type = GetAgentCredit_AgentSummary_type_POKERPROS; //POKER柴額
                     if (_pPage == "PopCS_CI_CashLoan_Amt")
                         _type = GetAgentCredit_AgentSummary_type_CashLoan; //個人借貸
                     if (_pPage == "Dev_PopCS_CI_Credit_Amount_Foreign")
