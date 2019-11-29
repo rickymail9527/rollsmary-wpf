@@ -11,7 +11,6 @@ using RollsMary.Share.Resources;
 using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
-using System.Data.Linq;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -5282,19 +5281,19 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
-        public List<DailyAgentAccountTypeUpDownV4Result> DailyAgentAccountTypeUpDownV4(DailyAgentAccountTypeUpDownV4Rt pRt, ref int? pErrCode, ref string pMsg) {
-            List<DailyAgentAccountTypeUpDownV4Result> _rtnList = null;
+        public void ImmediatelyAgentAccountTypeUpDownV4(ImmediatelyAgentAccountTypeUpDownV4Rt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.DailyAgentAccountTypeUpDownV4(pRt.pAgentCodeIn, pRt.pDate, pRt.pIsUpdate, pRt.pIsKeepLog, pRt.pIsManual, pRt.pFilterJson, pRt.pUpdBy).ToList();
+                    string _pJson = string.Empty;
+                    _pJson = JsonConvert.SerializeObject(pRt.pJsonData);
+                    _dc.ImmediatelyAgentAccountTypeUpDownV4(pRt.pAgentList, _pJson, ref pErrCode, ref pMsg);
                 }
-                pErrCode = 0;
-                pMsg = "OK";
-                return _rtnList;
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("DailyAgentAccountTypeUpDownV4", _ex);
+                AcsUtils.WriteEvtLog("ImmediatelyAgentAccountTypeUpDownV4", _ex);
                 throw new Exception(_ex.Message);
             }
         }

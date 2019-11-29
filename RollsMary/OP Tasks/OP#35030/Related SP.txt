@@ -1,8 +1,5 @@
 ﻿[spq].[GetAgentFurtherInfoByAgentCode_UserControl]
 [spq].[GetAgentSummary]
 [spq].[GetRptHighDepositAgentLst]
-
-
-function：
-[dbo].[fnHighDepositAgent]
+[spq].[GetHighDepositAgentLst]
 

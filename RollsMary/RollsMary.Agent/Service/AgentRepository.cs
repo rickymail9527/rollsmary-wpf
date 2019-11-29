@@ -3374,11 +3374,11 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public DailyAgentAccountTypeUpDownV4Rp DailyAgentAccountTypeUpDownV4(DailyAgentAccountTypeUpDownV4Rt pRt) {
-            DailyAgentAccountTypeUpDownV4Rp _rtn = new DailyAgentAccountTypeUpDownV4Rp();
+        public SetBaseRp ImmediatelyAgentAccountTypeUpDownV4(ImmediatelyAgentAccountTypeUpDownV4Rt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.DailyAgentAccountTypeUpDownV4(pRt);
+                    _rtn = _client.ImmediatelyAgentAccountTypeUpDownV4(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

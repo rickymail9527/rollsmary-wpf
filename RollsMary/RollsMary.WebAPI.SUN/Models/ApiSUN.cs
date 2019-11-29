@@ -71,7 +71,21 @@ namespace RollsMary.WebAPI.SUN.Models {
         public char? bigPlayer_3000 { get; set; }
         public char? bigPlayer_5000 { get; set; }
 
+        public List<AgentFollower> agentFollower { get; set; }
+    }
+    public class AgentFollower {
+        public List<MdMainFollowerGroup> mdMainFollowerGroup { get; set; }
+        public List<VipMainFollowerGroup> vipMainFollowerGroup { get; set; }
+    }
+    public class MdMainFollowerGroup {
+        public string mdMainFollwer { get; set; }
+    }
+    public class VipMainFollowerGroup {
+        public string vipMainFollwer { get; set; }
 
+    }
+    public class AgentFollowerList {
+        public string wAgentCodeIn { get; set; }
     }
 
 
