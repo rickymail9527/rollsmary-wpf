@@ -10,8 +10,9 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lstAll = new List<Option>();
 
         static YearLst() {
+            //2019-11-15 Update 週期年份 SHOW當前年份 -10 +1   
             int thisYear = DateTime.UtcNow.AddHours(8).Year;
-            for (int i = thisYear - 3; i <= thisYear + 3; i++) {
+            for (int i = thisYear - 10; i <= thisYear + 1; i++) {
                 __lst.Add(new Option() { Key = i.ToString(), Title = i.ToString() });
             }
         }

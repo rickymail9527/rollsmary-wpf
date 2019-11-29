@@ -202,6 +202,8 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 BigPlayer5000 = _item.wBigPlayer5000,
                                 AccountTypeName = _item.wAccountTypeName,
                                 AccountTypeSubName = _item.wAccountTypeSubName,
+                                IsAuthFreeCar = _item.wIsAuthFreeCar,
+                                IsAuthChargedCar = _item.wIsAuthChargedCar,
                                 RemarkHistoryList = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile.RemarkHistory>(),
                                 TelList = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile.TelModel>()
                             };
@@ -305,7 +307,7 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 LineGrp = _item.LineGrp,
                                 Sex = _item.Sex.ToString(),
                                 IsShareholder = _item.IsShareholder,
-                                AgentLevel = _item.AgentLevel,
+                                AgentLevel = _item.AgentLevel.GetValueOrDefault(),
                                 MarketLevelType = _item.MarketLevelType,
                                 StopExp = _item.StopExp.ToString(),
                                 PhoneNo = _item.PhoneNo,
@@ -339,7 +341,8 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 BigPlayer5000 = _item.wBigPlayer5000,
                                 AccountTypeName = _item.wAccountTypeName,
                                 AccountTypeSubName = _item.wAccountTypeSubName,
-
+                                IsAuthFreeCar = _item.wIsAuthFreeCar,
+                                IsAuthChargedCar = _item.wIsAuthChargedCar,
 
                                 RemarkHistoryList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.RemarkHistory>(),
                                 TelList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.TelModel>()
@@ -425,14 +428,16 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 Period = _item.wPeriod,
                                 RollHeadCount_Current = _item.wRollHeadCnt_Curr ?? 0,
                                 RollHeadCount_LastMth = _item.wRollHeadCnt_LastMth ?? 0,
-                                HKDRollingMth = _item.wHKDRollingMth,
+                                LocalRollingMth = _item.wLocalRollingMth,
+                                ForeignRollingMth = _item.wForeignRollingMth,
                                 RollList = new List<LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling>()
                             };
                             if (_item.wDate != null) {
                                 _temp.RollList.Add(new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling() {
                                     Date = ((DateTime)_item.wDate).ToString(__dFormat),
                                     RollHeadCount = _item.wRollHeadCnt ?? 0,
-                                    HKDRolling = _item.wHKDRolling,
+                                    LocalRolling = _item.wLocalRolling,
+                                    ForeignRolling = _item.wForeignRolling,
                                     //2019-01-31 OP#24942, OP#25336  戶口轉碼數Limo & Mary不一致， 經check原因是時間少傳了最後毫秒fff
                                     //__dtFormat--> __dtFormat_detail
                                     //2019-07-07 ____dtFormat_detail --> __dtFormat_full
@@ -445,7 +450,8 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                             _preAgentPeriod.RollList.Add(new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling() {
                                 Date = ((DateTime)_item.wDate).ToString(__dFormat),
                                 RollHeadCount = _item.wRollHeadCnt ?? 0,
-                                HKDRolling = _item.wHKDRolling,
+                                LocalRolling = _item.wLocalRolling,
+                                ForeignRolling = _item.wForeignRolling,
                                 //2019-01-31 OP#24942, OP#25336  戶口轉碼數Limo & Mary不一致， 經check原因是時間少傳了最後毫秒fff
                                 //__dtFormat--> __dtFormat_detail
                                 //2019-07-07 ____dtFormat_detail --> __dtFormat_full

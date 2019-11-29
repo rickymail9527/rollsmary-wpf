@@ -228,8 +228,10 @@
       <Column Name="wAgentId" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wPeriod" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wHKDRolling" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wHKDRollingMth" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocalRolling" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wForeignRolling" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocalRollingMth" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wForeignRollingMth" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
       <Column Name="wUpdDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wRollHeadCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wRollHeadCnt_Curr" Type="System.Int32" DbType="Int" CanBeNull="true" />
@@ -287,52 +289,54 @@
       <Column Name="wBigPlayer5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAccountTypeSubName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsAuthFreeCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsAuthChargedCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.LIMO_GetCustomerProfileByAgentCodeIn" Method="LIMO_GetCustomerProfileByAgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
     <ElementType Name="LIMO_GetCustomerProfileByAgentCodeInResult">
-      <Column Name="AgentId" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentId" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="AgentCodeOld" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="AgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="AgentCodeSrc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="LineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="Sex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="MarketLevelType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="IsShareholder" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="StopExp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="Sex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="AgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MarketLevelType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="IsShareholder" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="StopExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="PhoneNo" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="Status" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="UpdDatetime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Status" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="UpdDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="DescId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="DescDetail" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
-      <Column Name="DescCreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DescCreatedOn" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="Location" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="ExpireDatetime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ExpireDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="DescOwner" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="DescStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="IsMarketingClient" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsMarketingClient" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wCountry" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wProvince" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wCity" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wCounty" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wStreet" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wIsPatron" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHiddenBossName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wHiddenBossName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wMthendName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wMthendSubname" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wMthendCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wArrears100Days" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wMthendCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wArrears100Days" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wMembershipDueDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wMembershipLevelDueDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wBigPlayer1000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
@@ -340,6 +344,8 @@
       <Column Name="wBigPlayer5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAccountTypeSubName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsAuthFreeCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsAuthChargedCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
