@@ -1237,15 +1237,18 @@ namespace RollsMary.WebAPI.POKER.Info {
                         XElement __pXMLPokerTranAgent = null;
                         XElement __pXMLChipAmt = null;
                         XElement __pXMLTableChipAmt = null;
+                        XElement __pXMLContact = null;
 
                         string __pXMLPokerTranAgentStr = "";
                         string __pXMLChipAmtStr = "";
                         string __pXMLTableChipAmtStr = "";
+                        string __pXMLContactStr = "";
 
                         List<SetProcessPokerTranAgentItem> __PokerTranAgentList = new List<SetProcessPokerTranAgentItem>();
                         SetProcessPokerTranAgentItem __PokerTranAgent = new SetProcessPokerTranAgentItem();
                         List<AmtItem> __ChipAmtList = new List<AmtItem>();
                         List<AmtItem> __TableChipAmtList = new List<AmtItem>();
+                        List<ContactItem> __ContactList = new List<ContactItem>();
 
                         if (pRt != null) {
                             __PokerTranAgent.PokerTranAgentRollRID = pRt.PokerTranAgentRollRID;
@@ -1292,8 +1295,13 @@ namespace RollsMary.WebAPI.POKER.Info {
                             __pXMLTableChipAmt = XElement.Parse(__pXMLTableChipAmtStr);
                         }
 
+                        if (pRt.ContactLst != null) {
+                            __pXMLContactStr = Transform.ToXML<ContactItem>(pRt.ContactLst).InnerXml;
+                            __pXMLContact = XElement.Parse(__pXMLContactStr);
+                        }
+
                         List<SetProcessPokerTranAgentResult> _lst = new List<SetProcessPokerTranAgentResult>();
-                        _lst = _dc.SetProcessPokerTranAgent(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.TableRID, __RecStage, __pXMLPokerTranAgent, __pXMLChipAmt, __pXMLTableChipAmt, 0, 0, ref _errCode, ref _errMsg).ToList();
+                        _lst = _dc.SetProcessPokerTranAgent(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.TableRID, __RecStage, __pXMLPokerTranAgent, __pXMLChipAmt, __pXMLTableChipAmt, __pXMLContact, 0, 0, ref _errCode, ref _errMsg).ToList();
                         _rp.code = _errCode.ToString();
                         _rp.msg = _errMsg;
                     }
@@ -1302,9 +1310,6 @@ namespace RollsMary.WebAPI.POKER.Info {
                     _rp.msg = _ex.Message;
                 }
             }
-
-
-
             Logging("set_process_poker_tran_agent", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
