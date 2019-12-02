@@ -74,12 +74,17 @@ namespace CRM.Master.ViewModel {
             get { return __isSPeriod; }
             set {
                 Set(() => IsSPeriod, ref __isSPeriod, value);
-                if (!value)
+                if (!value) {
                     wEndDate = null;
+                } else {
+                    if (!wEndDate.HasValue) {
+                        wEndDate = this.wStartDate?.Date.AddDays(1);
+                    }
+                }
             }
         }
 
-        private DateTime? __wStartDate;
+        private DateTime? __wStartDate = DateTime.Today;
         public DateTime? wStartDate {
             get { return __wStartDate; }
             set { Set(() => wStartDate, ref __wStartDate, value); }
@@ -221,9 +226,6 @@ namespace CRM.Master.ViewModel {
                 SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
                 RoomAllotmentQuantityResult.wSeqNo = SequenceNo.Value;
                 RoomAllotmentQuantityResult.wStatus = 'A';
-
-                wStartDate = DateTime.Today;
-                wEndDate = DateTime.Today.AddDays(1);
 
                 __oldRoomAllotmentQuantityResult.wSeqNo = SequenceNo.Value;
                 __oldRoomAllotmentQuantityResult.wStatus = 'A';

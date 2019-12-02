@@ -1,5 +1,5 @@
 ﻿<local:BaseCore
-    x:Class="CRM.Booking.View.RoomAllotmentDailyLstView"
+    x:Class="CRM.Booking.View.RoomAllotmentDailyRecordLstView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"

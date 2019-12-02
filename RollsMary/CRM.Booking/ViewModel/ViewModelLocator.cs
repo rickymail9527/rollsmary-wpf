@@ -40,8 +40,8 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<HotelBookingRequestLstViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestDtlViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestAssignViewModel>();
-                SimpleIoc.Default.Register<RoomAllotmentDailyLstViewModel>();
-                SimpleIoc.Default.Register<RoomAllotmentDailyDtlViewModel>();
+                SimpleIoc.Default.Register<RoomAllotmentDailyRecordLstViewModel>();
+                SimpleIoc.Default.Register<RoomAllotmentDailyRecordDtlViewModel>();
                 SimpleIoc.Default.Register<HotelBookingDtlViewModel>();
                 SimpleIoc.Default.Register<HotelDailyCheckInRecordLstViewModel>();
                 SimpleIoc.Default.Register<HotelDailyCheckInRecordDtlViewModel>();
@@ -101,8 +101,8 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<HotelBookingRequestLstViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestDtlViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestAssignViewModel>();
-                SimpleIoc.Default.Register<RoomAllotmentDailyLstViewModel>();
-                SimpleIoc.Default.Register<RoomAllotmentDailyDtlViewModel>();
+                SimpleIoc.Default.Register<RoomAllotmentDailyRecordLstViewModel>();
+                SimpleIoc.Default.Register<RoomAllotmentDailyRecordDtlViewModel>();
                 SimpleIoc.Default.Register<HotelBookingDtlViewModel>();
                 SimpleIoc.Default.Register<HotelDailyCheckInRecordLstViewModel>();
                 SimpleIoc.Default.Register<HotelDailyCheckInRecordDtlViewModel>();
@@ -399,16 +399,16 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region RoomAllotmentDailyRecord
-        internal static RoomAllotmentDailyLstViewModel RoomAllotmentDailyLstViewMain(string pKey) {
-            string _key = Func.Get_RealKey<RoomAllotmentDailyLstViewModel>(pKey);
-            RoomAllotmentDailyLstViewModel _vm = ServiceLocator.Current.GetInstance<RoomAllotmentDailyLstViewModel>(_key);
+        internal static RoomAllotmentDailyRecordLstViewModel RoomAllotmentDailyLstViewMain(string pKey) {
+            string _key = Func.Get_RealKey<RoomAllotmentDailyRecordLstViewModel>(pKey);
+            RoomAllotmentDailyRecordLstViewModel _vm = ServiceLocator.Current.GetInstance<RoomAllotmentDailyRecordLstViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
 
-        internal static RoomAllotmentDailyDtlViewModel RoomAllotmentDailyDtlViewMain(string pKey) {
-            string _key = Func.Get_RealKey<RoomAllotmentDailyDtlViewModel>(pKey);
-            RoomAllotmentDailyDtlViewModel _vm = ServiceLocator.Current.GetInstance<RoomAllotmentDailyDtlViewModel>(_key);
+        internal static RoomAllotmentDailyRecordDtlViewModel RoomAllotmentDailyDtlViewMain(string pKey) {
+            string _key = Func.Get_RealKey<RoomAllotmentDailyRecordDtlViewModel>(pKey);
+            RoomAllotmentDailyRecordDtlViewModel _vm = ServiceLocator.Current.GetInstance<RoomAllotmentDailyRecordDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -666,8 +666,8 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Unregister<HotelBookingRequestLstViewModel>();
             SimpleIoc.Default.Unregister<HotelBookingRequestDtlViewModel>();
             SimpleIoc.Default.Unregister<HotelBookingRequestAssignViewModel>();
-            SimpleIoc.Default.Unregister<RoomAllotmentDailyLstViewModel>();
-            SimpleIoc.Default.Unregister<RoomAllotmentDailyDtlViewModel>();
+            SimpleIoc.Default.Unregister<RoomAllotmentDailyRecordLstViewModel>();
+            SimpleIoc.Default.Unregister<RoomAllotmentDailyRecordDtlViewModel>();
             SimpleIoc.Default.Unregister<HotelBookingDtlViewModel>();
             SimpleIoc.Default.Unregister<HotelDailyCheckInRecordLstViewModel>();
             SimpleIoc.Default.Unregister<RoomBookingDtlViewModel>();

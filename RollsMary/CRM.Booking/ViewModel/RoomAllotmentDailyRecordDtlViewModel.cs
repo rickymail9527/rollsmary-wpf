@@ -12,7 +12,7 @@ using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 
 namespace CRM.Booking.ViewModel {
-    internal class RoomAllotmentDailyDtlViewModel : ViewModelBase {
+    internal class RoomAllotmentDailyRecordDtlViewModel : ViewModelBase {
 
         //Cleanup Action
         public override void Cleanup() {
@@ -23,7 +23,7 @@ namespace CRM.Booking.ViewModel {
             }
             base.Cleanup();
             /***************** 一定要加 ************************************/
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomAllotmentDailyDtlViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomAllotmentDailyRecordDtlViewModel>(TypeKey);
             /**************************************************************/
         }
         #region private properties
@@ -95,7 +95,7 @@ namespace CRM.Booking.ViewModel {
             RaisePropertyChanged("UcUpdatedbyViewModel" + "_" + e.PropertyName);
         }
 
-        public RoomAllotmentDailyDtlViewModel(IBookingRepository pRepository) {
+        public RoomAllotmentDailyRecordDtlViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
         }
         public override void Set_ViewModel() {

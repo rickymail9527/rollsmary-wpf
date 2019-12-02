@@ -20,7 +20,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-    internal class RoomAllotmentDailyLstViewModel : ViewModelBase {
+    internal class RoomAllotmentDailyRecordLstViewModel : ViewModelBase {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
@@ -31,7 +31,7 @@ namespace CRM.Booking.ViewModel {
             SearchPanelVM.Cleanup();
             base.Cleanup();
             /***************** 一定要加 ************************************/
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomAllotmentDailyLstViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomAllotmentDailyRecordLstViewModel>(TypeKey);
             /**************************************************************/
         }
 
@@ -136,7 +136,7 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region CONSTRUCTOR
-        public RoomAllotmentDailyLstViewModel(IBookingRepository pRepository) {
+        public RoomAllotmentDailyRecordLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
         }
         #endregion
@@ -205,7 +205,7 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = RoomAllotmentDailyRecordResult, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDDTL };
-            CreatePopup(typeof(RoomAllotmentDailyDtlView), "", _param, true, ActionType.INSERT);
+            CreatePopup(typeof(RoomAllotmentDailyRecordDtlView), "", _param, true, ActionType.INSERT);
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
@@ -544,7 +544,7 @@ namespace CRM.Booking.ViewModel {
         private async void EditRoomAllotmentDailyRecord(object pRecord) {
             var _result = pRecord as GetHotelAllotmentDailyLstResult;
             ModelBase _param = new ModelBase() { bRowID = _result.RowId, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDDTL };
-            CreatePopup(typeof(RoomAllotmentDailyDtlView), "", _param, true, ActionType.UPDATE);
+            CreatePopup(typeof(RoomAllotmentDailyRecordDtlView), "", _param, true, ActionType.UPDATE);
             this.IsBusy = true;
             await LoadRoomAllotmentDailyRecordData();
             this.IsBusy = false;

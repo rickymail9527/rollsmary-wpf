@@ -6,14 +6,14 @@ namespace CRM.Booking.View {
     /// Interaction logic for MainWindow.xaml
     /// </summary>
 
-    public partial class RoomAllotmentDailyLstView : BaseCore {
+    public partial class RoomAllotmentDailyRecordLstView : BaseCore {
 
-        public RoomAllotmentDailyLstView() {
+        public RoomAllotmentDailyRecordLstView() {
             this.DataContext = ViewModelLocator.RoomAllotmentDailyLstViewMain(null);
             InitializeComponent();
         }
 
-        public RoomAllotmentDailyLstView(string pKey = null) {
+        public RoomAllotmentDailyRecordLstView(string pKey = null) {
             this.DataContext = ViewModelLocator.RoomAllotmentDailyLstViewMain(pKey);
             InitializeComponent();
         }

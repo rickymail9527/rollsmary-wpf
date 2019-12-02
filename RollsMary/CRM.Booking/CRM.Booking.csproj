@@ -222,8 +222,8 @@
     <Compile Include="ViewModel\BookingHeliLstViewModel.cs" />
     <Compile Include="ViewModel\HotelDailyCheckInRecordDtlViewModel.cs" />
     <Compile Include="ViewModel\HotelDailyCheckInRecordLstViewModel.cs" />
-    <Compile Include="ViewModel\RoomAllotmentDailyDtlViewModel.cs" />
-    <Compile Include="ViewModel\RoomAllotmentDailyLstViewModel.cs" />
+    <Compile Include="ViewModel\RoomAllotmentDailyRecordDtlViewModel.cs" />
+    <Compile Include="ViewModel\RoomAllotmentDailyRecordLstViewModel.cs" />
     <Compile Include="ViewModel\UpdateFerryHelicopterTicketsCostDtlViewModel.cs" />
     <Compile Include="ViewModel\UpdateFerryHelicopterTicketsCostLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAdditionalExpensesDtlViewModel.cs" />
@@ -401,11 +401,11 @@
     <Compile Include="View\HotelDailyCheckInRecordLstView.xaml.cs">
       <DependentUpon>HotelDailyCheckInRecordLstView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\RoomAllotmentDailyDtlView.xaml.cs">
-      <DependentUpon>RoomAllotmentDailyDtlView.xaml</DependentUpon>
+    <Compile Include="View\RoomAllotmentDailyRecordDtlView.xaml.cs">
+      <DependentUpon>RoomAllotmentDailyRecordDtlView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\RoomAllotmentDailyLstView.xaml.cs">
-      <DependentUpon>RoomAllotmentDailyLstView.xaml</DependentUpon>
+    <Compile Include="View\RoomAllotmentDailyRecordLstView.xaml.cs">
+      <DependentUpon>RoomAllotmentDailyRecordLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ChangeCheckinDateDtlView.xaml.cs">
       <DependentUpon>ChangeCheckinDateDtlView.xaml</DependentUpon>
@@ -697,11 +697,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\RoomAllotmentDailyDtlView.xaml">
+    <Page Include="View\RoomAllotmentDailyRecordDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\RoomAllotmentDailyLstView.xaml">
+    <Page Include="View\RoomAllotmentDailyRecordLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
