@@ -277,22 +277,6 @@ namespace CRM.Data.Infos.Share {
             }
         }
 
-        public List<GetHotelRoomResult> GetHotelRoom(GetHotelRoom_ShareRt pRt, ref string pMsg) {
-            List<GetHotelRoomResult> _rtnList = null;
-            try {
-                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotelRoom(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetHotelRoom", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
         #region RoomAllotment
         public List<GetRoomAllotmentResult> GetRoomAllotment(GetRoomAllotment_ShareRt pRt, ref string pMsg) {
             List<GetRoomAllotmentResult> _rtnList = null;

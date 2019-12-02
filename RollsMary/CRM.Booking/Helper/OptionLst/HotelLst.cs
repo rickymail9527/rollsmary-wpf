@@ -25,7 +25,7 @@ namespace CRM.Booking.Helper.OptionLst {
             }
 
             var _hotelLst = !includeAllHotel ? new ObservableCollection<Option>() : new ObservableCollection<Option> { new Option { Key = "ALL Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle, IsEnabled = true } };
-            _hotelLst.AddRange(__hotelLst?.Where(item => (string.IsNullOrWhiteSpace(pRegionCd) || item.wRegionCode == pRegionCd) && (onlyBaseHotel == false || item.wIsBase == '1') && item.wStatus == 'A').Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName, IsEnabled = item.wStatus == 'A' })).OrderBy(item => item.Key).ThenBy(item => item.Title);
+            _hotelLst.AddRange(__hotelLst?.Where(item => (string.IsNullOrWhiteSpace(pRegionCd) || item.wRegion == pRegionCd) && (onlyBaseHotel == false || item.wIsBase == '1') && item.wStatus == 'A').Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName, IsEnabled = item.wStatus == 'A' })).OrderBy(item => item.Key).ThenBy(item => item.Title);
 
             return _hotelLst;
         }

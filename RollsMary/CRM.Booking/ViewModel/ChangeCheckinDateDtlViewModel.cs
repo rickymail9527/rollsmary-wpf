@@ -759,9 +759,6 @@ namespace CRM.Booking.ViewModel {
         // 房額類型
         private GetRoomAllotmentRp LoadRoomAllotmentData() {
             var request = new GetRoomAllotmentRt() {
-                pStatus = ' ',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
 

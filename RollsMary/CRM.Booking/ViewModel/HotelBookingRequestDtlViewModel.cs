@@ -1070,7 +1070,7 @@ namespace CRM.Booking.ViewModel {
         private void UpdateHotelSuggestionProvider(GetHotel_ShareResult[] _hotelLst) {
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
             if (_hotelLst?.Length > 0)
-                _lst.AddRange(_hotelLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wRegionCode.ToUpper().Trim() }));
+                _lst.AddRange(_hotelLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wRegion.ToUpper().Trim() }));
 
             this.HotelLst = _lst;
         }
@@ -1675,7 +1675,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadDistrictTabs(string pHotelName = "") {
             if (HotelNameLst != null && HotelNameLst.Count > 0) {
-                string previousRegion = HotelNameLst.FirstOrDefault().wRegionCode;
+                string previousRegion = HotelNameLst.FirstOrDefault().wRegion;
                 if (previousRegion != Region) {
                     if (MessageBox.Show(Lang.txtRegionChangeMessage
                         , Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
@@ -1697,7 +1697,7 @@ namespace CRM.Booking.ViewModel {
 
                 tabControl = new TabControl();
                 string _currentRegion = Region;
-                string[] _districtCodes = lvData.Where(x => x.wRegionCode.Equals(_currentRegion)).Select(p => p.wDistrictCd).Distinct().ToArray<string>();
+                string[] _districtCodes = lvData.Where(x => x.wRegion.Equals(_currentRegion)).Select(p => p.wDistrictCd).Distinct().ToArray<string>();
                 //部分在mLookUp中有定義的地區才需要根據lang轉換
                 string[] _districtTitles = new string[_districtCodes.Length];
                 for (int i = 0; i < _districtCodes.Length; i++) {
@@ -1709,11 +1709,11 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
                 var matchingRegion = (from x in lvData
-                                      where x.wRegionCode == _currentRegion
+                                      where x.wRegion == _currentRegion
                                       select x);
                 if (IsSelectRoom) {
                     matchingRegion = (from x in lvData
-                                      where x.wRegionCode == _currentRegion && x.wIsBase == '1'
+                                      where x.wRegion == _currentRegion && x.wIsBase == '1'
                                       select x);
                 }
                 TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = Lang.txtAll, DataList = new ObservableCollection<GetHotel_ShareResult>(matchingRegion) });
@@ -1724,7 +1724,7 @@ namespace CRM.Booking.ViewModel {
                                               select x);
                         if (IsSelectRoom) {
                             matchingResult = (from x in matchingRegion
-                                              where x.wRegionCode == _currentRegion && x.wIsBase == '1'
+                                              where x.wRegion == _currentRegion && x.wIsBase == '1'
                                               select x);
                         }
                         TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = _districtTitles[i], DataList = new ObservableCollection<GetHotel_ShareResult>(matchingResult) });

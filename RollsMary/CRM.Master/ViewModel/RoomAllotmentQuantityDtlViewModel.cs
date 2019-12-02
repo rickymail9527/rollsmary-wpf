@@ -1,8 +1,6 @@
 ﻿using CRM.Master.MasterService;
-using CRM.Master.Provider;
 using CRM.Master.Service;
 using CRM.Master.View;
-using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -20,15 +18,11 @@ using System.Windows;
 using System.Windows.Input;
 
 namespace CRM.Master.ViewModel {
-    /// <summary>
-    /// CRM > 基本管理 > 證件簽發地管理
-    /// </summary>
     public class RoomAllotmentQuantityDtlViewModel : ViewModelBase {
         #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
-            if (__ucUpdatedbyVM != null) {
-                __ucUpdatedbyVM.Cleanup();
+            if (__ucUpdatedByVM != null) {
+                __ucUpdatedByVM.Cleanup();
             }
 
             base.Cleanup();
@@ -40,14 +34,27 @@ namespace CRM.Master.ViewModel {
 
         #region PRIVATE FIELDS
         private IMasterRepository __repository;
-        private GetAllotmentHotelResult __oldAllotmentHotelResult;
+
         private GetHotelRoom_MasterResult[] __hotelRoomLst;
         #endregion
 
         #region PROPERTY
-        private UcUpdatedbyViewModel __ucUpdatedbyVM;
-        public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel()); }
+        private GetAllotmentHotelResult __oldRoomAllotmentQuantityResult = new GetAllotmentHotelResult();
+        private GetAllotmentHotelResult __roomAllotmentQuantityResult;
+        public GetAllotmentHotelResult RoomAllotmentQuantityResult {
+            get { return __roomAllotmentQuantityResult ?? (__roomAllotmentQuantityResult = new GetAllotmentHotelResult { wStatus = 'A', wIsSpecialDate = 'N', wCrtDt = DateTime.Now }); }
+            set { Set(() => RoomAllotmentQuantityResult, ref __roomAllotmentQuantityResult, value); }
+        }
+
+        private ObservableCollection<GetAllotmentHotelDtlResult> __roomAllotmentQuantityLst;
+        public ObservableCollection<GetAllotmentHotelDtlResult> RoomAllotmentQuantityLst {
+            get { return __roomAllotmentQuantityLst ?? (__roomAllotmentQuantityLst = new ObservableCollection<GetAllotmentHotelDtlResult>()); }
+            set { Set(() => RoomAllotmentQuantityLst, ref __roomAllotmentQuantityLst, value); }
+        }
+
+        private UcUpdatedbyViewModel __ucUpdatedByVM;
+        public UcUpdatedbyViewModel UcUpdatedByVM {
+            get { return __ucUpdatedByVM ?? (__ucUpdatedByVM = new UcUpdatedbyViewModel()); }
         }
 
         private ObservableCollection<Option> __hotelLst;
@@ -56,32 +63,17 @@ namespace CRM.Master.ViewModel {
             set { Set(() => HotelLst, ref __hotelLst, value); }
         }
 
-        private ObservableCollection<Option> __RoomLst;
+        private ObservableCollection<Option> __roomLst;
         public ObservableCollection<Option> RoomLst {
-            get { return __RoomLst; }
-            set {
-                Set(() => RoomLst, ref __RoomLst, value);
-                this.HotelroomProvider = new HotelRoomSuggestionProvider(value?.Select(item => new Option { Key = item.Key, Title = item.Title }).ToList());
-            }
+            get { return __roomLst; }
+            set { Set(() => RoomLst, ref __roomLst, value); }
         }
 
-        private HotelRoomSuggestionProvider __hotelroomProvider;
-        public HotelRoomSuggestionProvider HotelroomProvider {
-            get { return __hotelroomProvider; }
-            set { Set(() => HotelroomProvider, ref __hotelroomProvider, value); }
-        }
-
-        private bool __IsShow;
-        public bool IsShow {
-            get { return __IsShow; }
-            set { Set(() => IsShow, ref __IsShow, value); }
-        }
-
-        private bool __IsSPeriod;
+        private bool __isSPeriod;
         public bool IsSPeriod {
-            get { return __IsSPeriod; }
+            get { return __isSPeriod; }
             set {
-                Set(() => IsSPeriod, ref __IsSPeriod, value);
+                Set(() => IsSPeriod, ref __isSPeriod, value);
                 if (!value)
                     wEndDate = null;
             }
@@ -99,39 +91,58 @@ namespace CRM.Master.ViewModel {
             set { Set(() => wEndDate, ref __wEndDate, value); }
         }
 
-        private long __hotelId;
-        public long HotelId {
-            get { return __hotelId; }
+        private Option __selectedHotel;
+        public Option SelectedHotel {
+            get { return __selectedHotel; }
             set {
-                Set(() => HotelId, ref __hotelId, value);
-                RoomLst = LoadRoom(value);
-                if (RoomLst?.Count > 0)
-                    SelectedHotelRoom = RoomLst.FirstOrDefault(item => item.Key == RoomId.ToString());
+                Set(() => SelectedHotel, ref __selectedHotel, value);
+                HotelRID = (value?.Key).TryParse<long>();
             }
         }
 
-        private long __roomId;
-        public long RoomId {
-            get { return __roomId; }
-            set { Set(() => RoomId, ref __roomId, value); }
+        private string __hotelName;
+        public string HotelName {
+            get { return __hotelName; }
+            set { Set(() => HotelName, ref __hotelName, value); }
+        }
+
+        private long __hotelRID;
+        public long HotelRID {
+            get { return __hotelRID; }
+            set {
+                Set(() => HotelRID, ref __hotelRID, value);
+
+                RoomLst = LoadRoom(value);
+                if (RoomLst?.Count > 0)
+                    SelectedHotelRoom = RoomLst.FirstOrDefault(item => item.Key == RoomRID.ToString());
+            }
+        }
+
+        private Option __selectedHotelRoom;
+        public Option SelectedHotelRoom {
+            get { return __selectedHotelRoom; }
+            set {
+                Set(() => SelectedHotelRoom, ref __selectedHotelRoom, value);
+                RoomRID = (value?.Key).TryParse<long>();
+            }
+        }
+
+        private string __roomName;
+        public string RoomName {
+            get { return __roomName; }
+            set { Set(() => RoomName, ref __roomName, value); }
+        }
+
+        private long __roomRID;
+        public long RoomRID {
+            get { return __roomRID; }
+            set { Set(() => RoomRID, ref __roomRID, value); }
         }
 
         private int? __sequenceNo;
         public int? SequenceNo {
             get { return __sequenceNo; }
             set { Set(() => SequenceNo, ref __sequenceNo, value); }
-        }
-
-        private GetAllotmentHotelResult __RoomAllotmentQuantityResultData;
-        public GetAllotmentHotelResult RoomAllotmentQuantityResultData {
-            get { return __RoomAllotmentQuantityResultData; }
-            set { Set(() => RoomAllotmentQuantityResultData, ref __RoomAllotmentQuantityResultData, value); }
-        }
-
-        private ObservableCollection<GetAllotmentHotelDtlResult> __RoomAllotmentQuantityDtlData;
-        public ObservableCollection<GetAllotmentHotelDtlResult> RoomAllotmentQuantityDtlData {
-            get { return __RoomAllotmentQuantityDtlData; }
-            set { Set(() => RoomAllotmentQuantityDtlData, ref __RoomAllotmentQuantityDtlData, value); }
         }
 
         private bool __isActive = true;
@@ -144,34 +155,6 @@ namespace CRM.Master.ViewModel {
         public ObservableCollection<Option> StatusLst {
             get { return __statusLst; }
             set { Set(() => StatusLst, ref __statusLst, value); }
-        }
-
-        private Option __selectedHotel;
-        public Option SelectedHotel {
-            get { return __selectedHotel; }
-            set {
-                Set(() => SelectedHotel, ref __selectedHotel, value);
-                HotelId = value != null ? Convert.ToInt64(value.Key) : 0;
-            }
-        }
-        private Option __selectedHotelRoom;
-        public Option SelectedHotelRoom {
-            get { return __selectedHotelRoom; }
-            set {
-                Set(() => SelectedHotelRoom, ref __selectedHotelRoom, value);
-                RoomId = value != null ? Convert.ToInt64(value.Key) : 0;
-            }
-        }
-        private string __hotelName;
-        public string HotelName {
-            get { return __hotelName; }
-            set { Set(() => HotelName, ref __hotelName, value); }
-        }
-
-        private string __roomName;
-        public string RoomName {
-            get { return __roomName; }
-            set { Set(() => RoomName, ref __roomName, value); }
         }
 
         private ObservableCollection<Option> __departmentLst;
@@ -190,30 +173,25 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region ICOMMAND
-        private ICommand __addRoomAllotmentQtyWithDtlMappingCmd;
-        public ICommand AddRoomAllotmentQtyWithDtlMappingCmd {
-            get { return __addRoomAllotmentQtyWithDtlMappingCmd ?? (__addRoomAllotmentQtyWithDtlMappingCmd = new RelayCommand(() => AddRoomAllotmentQtyWithDtlMapping())); }
+        private ICommand __addRoomAllotmentQuantityCommand;
+        public ICommand AddRoomAllotmentQuantityCommand {
+            get { return __addRoomAllotmentQuantityCommand ?? (__addRoomAllotmentQuantityCommand = new RelayCommand(AddRoomAllotmentQuantity)); }
         }
 
-        private ICommand __removeAllotmentQuantity;
-        public ICommand RemoveAllotmentQuantity {
-            get { return __removeAllotmentQuantity ?? (__removeAllotmentQuantity = new RelayCommand<object>((param) => RemoveAllotQuantity(param))); }
+        private ICommand __removeAllotmentQuantityCommand;
+        public ICommand RemoveAllotmentQuantityCommand {
+            get { return __removeAllotmentQuantityCommand ?? (__removeAllotmentQuantityCommand = new RelayCommand<GetAllotmentHotelDtlResult>(RemoveAllotQuantity)); }
         }
         #endregion
 
-        #region Contructor
+        #region CONTRUCTOR
         public RoomAllotmentQuantityDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
-
-            __oldAllotmentHotelResult = new GetAllotmentHotelResult();
-            RoomAllotmentQuantityResultData = new GetAllotmentHotelResult() { wStatus = (char)Status.Active };
         }
         #endregion
 
         #region OVERRIDE
-
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROOMALLOTMENTQTYDTL;
             ModuleTitle = "ROOMALLOTMENTQTYDTL";
             TitleName = Lang.typeROOMALLOTMENTQUANTITYDTL_Core;
@@ -225,6 +203,7 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.SearchCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
 
             this.OnLoaded();
         }
@@ -232,63 +211,54 @@ namespace CRM.Master.ViewModel {
         private async void OnLoaded() {
             this.IsBusy = true;
 
-            var result = ParamIn.bData as GetAllotmentHotelResult;
+            var _oldResult = ParamIn.bData as GetAllotmentHotelResult;
 
             await this.LoadDropdownData();
-            await this.LoadRoomAllotmentQuantityDtlLst(result?.RowID ?? 0);
+            await this.LoadRoomAllotmentQuantityLst(_oldResult?.RowID ?? 0);
 
             if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                var record = ParamIn.bData as ObservableCollection<GetAllotmentHotelResult>;
-                int seqNo = record?.Count > 0 ? record.Max(item => item.wSeqNo) + 1 : 1;
-                SequenceNo = seqNo;
-                RoomAllotmentQuantityResultData.wSeqNo = seqNo;
-                RoomAllotmentQuantityResultData.wStatus = 'A';
-                __oldAllotmentHotelResult.wStatus = 'A';
-                __oldAllotmentHotelResult.wSeqNo = seqNo;
-                __oldAllotmentHotelResult.wIsSpecialDate = 'N';
-                wStartDate = DateTime.Now;
-                wEndDate = DateTime.Now;
+                var _lst = ParamIn.bData as ObservableCollection<GetAllotmentHotelResult>;
+                SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
+                RoomAllotmentQuantityResult.wSeqNo = SequenceNo.Value;
+                RoomAllotmentQuantityResult.wStatus = 'A';
+
+                wStartDate = DateTime.Today;
+                wEndDate = DateTime.Today.AddDays(1);
+
+                __oldRoomAllotmentQuantityResult.wSeqNo = SequenceNo.Value;
+                __oldRoomAllotmentQuantityResult.wStatus = 'A';
+                __oldRoomAllotmentQuantityResult.wIsSpecialDate = 'N';
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 IsEditable = false;
 
-                __oldAllotmentHotelResult = result;
-                if (result != null) {
-                    if (result.wStatus == (char)Status.Terminate) {
-                        IsActive = false;
-                        Set_CommandEnable(CommandLst.ResetCommand, false);
-                    }
+                __oldRoomAllotmentQuantityResult = _oldResult;
 
-                    if (result.wIsSpecialDate != 'Y')
-                        __oldAllotmentHotelResult.wEndDt = null;
+                if (_oldResult != null) {
+                    if (_oldResult.wIsSpecialDate != 'Y')
+                        __oldRoomAllotmentQuantityResult.wEndDt = null;
 
-                    RoomAllotmentQuantityResultData.RowID = result.RowID;
-                    RoomAllotmentQuantityResultData.wHotelRid = HotelId = result.wHotelRid;
-                    RoomAllotmentQuantityResultData.wRoomRid = RoomId = result.wRoomRid;
-                    RoomAllotmentQuantityResultData.wIsSpecialDate = result.wIsSpecialDate;
-                    RoomAllotmentQuantityResultData.wSeqNo = result.wSeqNo;
-                    wStartDate = result.wStartDt;
-                    wEndDate = result.wEndDt;
-                    SequenceNo = result.wSeqNo;
-                    RoomAllotmentQuantityResultData.wStatus = result.wStatus;
+                    wStartDate = _oldResult.wStartDt;
+                    wEndDate = _oldResult.wEndDt;
+                    SequenceNo = _oldResult.wSeqNo;
+                    IsActive = _oldResult.wStatus == 'A';
+                    IsSPeriod = _oldResult.wIsSpecialDate == 'Y';
+                    RoomAllotmentQuantityResult.RowID = _oldResult.RowID;
+                    RoomAllotmentQuantityResult.wHotelRid = HotelRID = _oldResult.wHotelRid;
+                    RoomAllotmentQuantityResult.wRoomRid = RoomRID = _oldResult.wRoomRid;
+                    RoomAllotmentQuantityResult.wIsSpecialDate = _oldResult.wIsSpecialDate;
+                    RoomAllotmentQuantityResult.wSeqNo = _oldResult.wSeqNo;
+                    RoomAllotmentQuantityResult.wStatus = _oldResult.wStatus;
 
-                    UcUpdatedbyVM.wUpdByCName = result.wUpdByCName;
-                    UcUpdatedbyVM.wUpdDt = result.wUpdDt;
-                    UcUpdatedbyVM.wCreateDate = result.wCrtDt;
-                    UcUpdatedbyVM.wCreatedByCName = result.wCreatedByCName;
-                    UcUpdatedbyVM.IsShow = true;
-                    IsSPeriod = RoomAllotmentQuantityResultData.wIsSpecialDate == 'Y';
+                    UcUpdatedByVM.wUpdByCName = _oldResult.wUpdByCName;
+                    UcUpdatedByVM.wUpdDt = _oldResult.wUpdDt;
+                    UcUpdatedByVM.wCreateDate = _oldResult.wCrtDt;
+                    UcUpdatedByVM.wCreatedByCName = _oldResult.wCreatedByCName;
+                    UcUpdatedByVM.IsShow = true;
 
-                    if (HotelId > 0 && HotelLst?.Count > 0)
-                        SelectedHotel = HotelLst.FirstOrDefault(item => item.Key == HotelId.ToString());
-
-                    Set_CommandEnable(CommandLst.ResetCommand, false);
+                    if (HotelRID > 0 && HotelLst?.Count > 0)
+                        SelectedHotel = HotelLst.FirstOrDefault(item => item.Key == HotelRID.ToString());
                 }
             }
-
-            RoomAllotmentQuantityResultData.wCrtDt = DateTime.Now;
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
-               (string.Equals(RoomAllotmentQuantityResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(RoomAllotmentQuantityResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
 
             base.Preload();
 
@@ -297,67 +267,62 @@ namespace CRM.Master.ViewModel {
             this.IsBusy = false;
         }
 
-        public override void Run_DelCommand() {
-            try {
-                this.IsBusy = true;
+        //public override void Run_DelCommand() {
+        //    try {
+        //        this.IsBusy = true;
 
-                var result = __oldAllotmentHotelResult;
-                var actionResult = new ActionAllotmentHotelSubRt();
-                actionResult.pAllotmentHotelResult = new SetAllotmentHotelResult {
-                    RowID = result.RowID,
-                    wHotelRid = result.wHotelRid,
-                    wRoomRid = result.wRoomRid,
-                    wIsSpecialDate = result.wIsSpecialDate,
-                    wStartDate = result.wStartDt,
-                    wEndDate = result.wEndDt,
-                    wSeqNo = result.wSeqNo,
-                    wStatus = 'A',
-                    wCrtDt = DateTime.Now,
-                    wCrtBy = base.UpdateUserRid ?? 0,
-                    wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
-                };
+        //        var result = __oldRoomAllotmentQuantityResult;
+        //        var actionResult = new ActionAllotmentHotelSubRt();
+        //        actionResult.pAllotmentHotelResult = new SetAllotmentHotelResult {
+        //            RowID = result.RowID,
+        //            wHotelRid = result.wHotelRid,
+        //            wRoomRid = result.wRoomRid,
+        //            wIsSpecialDate = result.wIsSpecialDate,
+        //            wStartDate = result.wStartDt,
+        //            wEndDate = result.wEndDt,
+        //            wSeqNo = result.wSeqNo,
+        //            wStatus = 'A',
+        //            wCrtDt = DateTime.Now,
+        //            wCrtBy = base.UpdateUserRid ?? 0,
+        //            wUpdBy = base.UpdateUserRid ?? 0,
+        //            wUpdDt = DateTime.Now
+        //        };
 
-                actionResult.pAllotmentHotelDtlResults = (new List<SetAllotmentHotelDtlResult>()).ToArray();
+        //        actionResult.pAllotmentHotelDtlResults = (new List<SetAllotmentHotelDtlResult>()).ToArray();
 
-                ParamIn.bActionType = ActionType.DELETE;
+        //        ParamIn.bActionType = ActionType.DELETE;
 
-                var _rt = new ActionAllotmentHotelRt {
-                    bIp = LoginInfo.wCurrentIp,
-                    pResult = actionResult,
-                    bActionType = ParamIn.bActionType.ToString().ToCharArray()[0],
-                    bMainCompNo = LoginInfo.wCompMainNo
-                };
+        //        var _rt = new ActionAllotmentHotelRt {
+        //            bIp = LoginInfo.wCurrentIp,
+        //            pResult = actionResult,
+        //            bActionType = ParamIn.bActionType.ToString().ToCharArray()[0],
+        //            bMainCompNo = LoginInfo.wCompMainNo
+        //        };
 
-                var _rp = __repository.ActionAllotmentHotel(_rt, ParamIn.bActionType);
-                if (_rp?.msg != "OK") {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Room Allotment Details", ParamIn.bActionType.ToString(), _rp.msg));
-                } else {
-                    base.Run_DelCommand();
-                    base.Run_CloseCommand();
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "RoomAllotment Delete", ex.Message));
-            } finally {
-                this.IsBusy = false;
-            }
-        }
-
-        public override void Run_ResetCommand() {
-            RoomAllotmentQuantityResultData = new GetAllotmentHotelResult();
-            base.Run_ResetCommand();
-        }
+        //        var _rp = __repository.ActionAllotmentHotel(_rt, ParamIn.bActionType);
+        //        if (_rp?.msg != "OK") {
+        //            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Room Allotment Details", ParamIn.bActionType.ToString(), _rp.msg));
+        //        } else {
+        //            base.Run_DelCommand();
+        //            base.Run_CloseCommand();
+        //        }
+        //    } catch (Exception ex) {
+        //        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "RoomAllotment Delete", ex.Message));
+        //    } finally {
+        //        this.IsBusy = false;
+        //    }
+        //}
 
         public override bool Before_SaveCommand() {
             //酒店名稱
             if (SelectedHotel == null) {
-                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst != null && HotelLst.Count > 0) {
-                    if (HotelLst.Where(obj => obj.Title == HotelName).ToList().Count == 0) {
+                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst?.Count > 0) {
+                    if (HotelLst.Count(item => item.Title == HotelName) == 0) {
                         HotelName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotelName)));
                         return false;
                     } else {
-                        SelectedHotel = HotelLst.Where(dl => dl.Title == HotelName).FirstOrDefault();
+                        SelectedHotel = HotelLst.FirstOrDefault(item => item.Title == HotelName);
                     }
                 } else if (!string.IsNullOrWhiteSpace(HotelName) && (HotelLst == null || HotelLst.Count == 0)) {
                     HotelName = string.Empty;
@@ -365,15 +330,16 @@ namespace CRM.Master.ViewModel {
                     return false;
                 }
             }
+
             //房間類型
             if (SelectedHotelRoom == null) {
-                if (!string.IsNullOrWhiteSpace(RoomName) && RoomLst != null && RoomLst.Count > 0) {
-                    if (RoomLst.Where(obj => obj.Title == RoomName).ToList().Count == 0) {
+                if (!string.IsNullOrWhiteSpace(RoomName) && RoomLst?.Count > 0) {
+                    if (RoomLst.Count(item => item.Title == RoomName) == 0) {
                         RoomName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtRoom)));
                         return false;
                     } else {
-                        SelectedHotelRoom = RoomLst.Where(dl => dl.Title == RoomName).FirstOrDefault();
+                        SelectedHotelRoom = RoomLst.FirstOrDefault(item => item.Title == RoomName);
                     }
                 } else if (!string.IsNullOrWhiteSpace(RoomName) && (RoomLst == null || RoomLst.Count == 0)) {
                     RoomName = string.Empty;
@@ -381,22 +347,23 @@ namespace CRM.Master.ViewModel {
                     return false;
                 }
             }
-            if (HotelId.Equals(0)) {
+
+            if (HotelRID == 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.wHotelName)));
                 return false;
-            } else if (RoomId.Equals(0)) {
+            } else if (RoomRID == 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.txtRoom)));
                 return false;
             } else if (wStartDate == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.wStartDate)));
                 return false;
-            } else if (wStartDate > wEndDate && IsSPeriod) {
+            } else if (IsSPeriod && wStartDate > wEndDate) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInvalidInputData + " - " + string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.wStartDate)));
                 return false;
             } else if (SequenceNo == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.wSeqNo)));
                 return false;
-            } else if (RoomAllotmentQuantityResultData.wStatus == '\0') {
+            } else if (RoomAllotmentQuantityResult.wStatus != 'A' && RoomAllotmentQuantityResult.wStatus != 'T') {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.wStatus)));
                 return false;
             } else if (IsSPeriod && wEndDate == null) {
@@ -408,77 +375,89 @@ namespace CRM.Master.ViewModel {
         }
 
         public override async void Run_SaveCommand() {
-            try {
-                this.IsBusy = true;
+            if (!this.IsBusy) {
+                try {
+                    // Check經手人，如果沒有，提示經手人錯誤
+                    long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                    if (_wUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
 
-                RoomAllotmentQuantityResultData.wStartDt = (DateTime)wStartDate;
-                if (wEndDate != null)
-                    RoomAllotmentQuantityResultData.wEndDt = (DateTime)wEndDate;
-                // 正常日子，沒有結束日期
-                if (!IsSPeriod)
-                    RoomAllotmentQuantityResultData.wEndDt = null;
+                    this.IsBusy = true;
 
+                    RoomAllotmentQuantityResult.wHotelRid = HotelRID;
+                    RoomAllotmentQuantityResult.wRoomRid = RoomRID;
+                    RoomAllotmentQuantityResult.wStartDt = wStartDate.Value;
+                    RoomAllotmentQuantityResult.wEndDt = IsSPeriod ? wEndDate : null; // 正常日子，沒有結束日期
+                    RoomAllotmentQuantityResult.wIsSpecialDate = IsSPeriod ? 'Y' : 'N';
 
-                RoomAllotmentQuantityResultData.wHotelRid = HotelId;
-                RoomAllotmentQuantityResultData.wRoomRid = RoomId;
-                RoomAllotmentQuantityResultData.wIsSpecialDate = IsSPeriod ? 'Y' : 'N';
+                    var result = new ActionAllotmentHotelSubRt {
+                        pAllotmentHotelResult = new SetAllotmentHotelResult {
+                            RowID = RoomAllotmentQuantityResult.RowID,
+                            wHotelRid = RoomAllotmentQuantityResult.wHotelRid,
+                            wRoomRid = RoomAllotmentQuantityResult.wRoomRid,
+                            wIsSpecialDate = RoomAllotmentQuantityResult.wIsSpecialDate,
+                            wStartDate = RoomAllotmentQuantityResult.wStartDt,
+                            wEndDate = RoomAllotmentQuantityResult.wEndDt,
+                            wSeqNo = SequenceNo ?? 0,
+                            wStatus = RoomAllotmentQuantityResult.wStatus,
+                            wCrtDt = DateTime.Now,
+                            wCrtBy = _wUpdBy,
+                            wUpdBy = _wUpdBy,
+                            wUpdDt = DateTime.Now
 
-                var actionResult = new ActionAllotmentHotelSubRt();
-                actionResult.pAllotmentHotelResult = new SetAllotmentHotelResult {
-                    RowID = RoomAllotmentQuantityResultData.RowID,
-                    wHotelRid = RoomAllotmentQuantityResultData.wHotelRid,
-                    wRoomRid = RoomAllotmentQuantityResultData.wRoomRid,
-                    wIsSpecialDate = RoomAllotmentQuantityResultData.wIsSpecialDate,
-                    wStartDate = RoomAllotmentQuantityResultData.wStartDt,
-                    wEndDate = RoomAllotmentQuantityResultData.wEndDt,
-                    wSeqNo = (int)SequenceNo,
-                    wStatus = RoomAllotmentQuantityResultData.wStatus,
-                    wCrtDt = DateTime.Now,
-                    wCrtBy = base.UpdateUserRid ?? 0,
-                    wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
+                        },
+                        pAllotmentHotelDtlResults = RoomAllotmentQuantityLst.Select(item => new SetAllotmentHotelDtlResult {
+                            wAllotmentGroupRid = item.wAllotmentGroupRid,
+                            wSunQty = item.wSunQty,
+                            wMonQty = item.wMonQty,
+                            wTueQty = item.wTueQty,
+                            wWedQty = item.wWedQty,
+                            wThuQty = item.wThuQty,
+                            wFriQty = item.wFriQty,
+                            wSatQty = item.wSatQty,
+                            wCrtDt = DateTime.Now,
+                            wCrtBy = _wUpdBy,
+                            wUpdBy = _wUpdBy,
+                            wUpdDt = DateTime.Now
+                        }).ToArray()
+                    };
 
-                };
+                    //中止操作，要这样设置 才会T掉eAllotmentHotelDaily表的相关数据，同时也check 是否可用做中止操作
+                    if (RoomAllotmentQuantityResult.wStatus == 'T')
+                        result.pAllotmentHotelDtlResults = (new List<SetAllotmentHotelDtlResult>()).ToArray();
 
-                actionResult.pAllotmentHotelDtlResults = LoadRoomAllotmentQuantityDtlLst(RoomAllotmentQuantityDtlData).ToArray();
+                    var _rt = new ActionAllotmentHotelRt {
+                        pResult = result,
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
 
-                //中止操作，要这样设置 才会T掉eAllotmentHotelDaily表的相关数据，同时也check 是否可用做中止操作
-                if (RoomAllotmentQuantityResultData.wStatus == 'T') {
-                    actionResult.pAllotmentHotelDtlResults = (new List<SetAllotmentHotelDtlResult>()).ToArray();
-                }
+                    var _rp = await Task.Run(() => __repository.ActionAllotmentHotel(_rt, ParamIn.bActionType));
+                    if (_rp?.msg != "OK") {
+                        if (_rp.ErrCode == 50000)
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Room Allotment Quantity ", ParamIn.bActionType.ToString(), string.Format(Lang.global_RoomAllotmentQuantityUpdateMsg, _rp.msg)));
+                        else
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Room Allotment Quantity ", ParamIn.bActionType.ToString(), _rp.msg));
+                    } else {
+                        RoomAllotmentQuantityResult.RowID = _rp.wAllotmentHotelRid;
 
-                var _rt = new ActionAllotmentHotelRt {
-                    bIp = LoginInfo.wCurrentIp,
-                    pResult = actionResult,
-                    bActionType = ParamIn.bActionType.ToString().ToCharArray()[0],
-                    bMainCompNo = LoginInfo.wCompMainNo
-                };
+                        __oldRoomAllotmentQuantityResult = RoomAllotmentQuantityResult;
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionAllotmentHotel(_rt, ParamIn.bActionType));
-                if (_rp?.msg != "OK") {
-                    if (_rp.ErrCode.HasValue && _rp.ErrCode == 50000)
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Room Allotment Details", ParamIn.bActionType.ToString(), string.Format(Lang.global_RoomAllotmentQuantityUpdateMsg, _rp.msg)));
-                    else
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Room Allotment Details", ParamIn.bActionType.ToString(), _rp.msg));
-                } else {
-                    if (_rp.wAllotmentHotelRid > 0) {
-                        RoomAllotmentQuantityResultData.RowID = _rp.wAllotmentHotelRid;
+                        IsEditable = false;
+
+                        ParamIn.bActionType = ActionType.UPDATE;
+
+                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
-
-                    IsEditable = false;
-
-                    ParamIn.bActionType = ActionType.UPDATE;
-                    Set_ViewModel();
-                    __oldAllotmentHotelResult = RoomAllotmentQuantityResultData;
-                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Room Allotment Quantity ", ParamIn.bActionType.ToString(), e.Message));
+                } finally {
+                    this.IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Room Allotment Quantity ", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                this.IsBusy = false;
-            }
 
-            base.Run_SaveCommand();
+                base.Run_SaveCommand();
+            }
         }
 
         public override bool Before_CloseCommand() {
@@ -494,7 +473,7 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetAllotmentHotelDtlResult);
+            OnRemoveRoomAllotmentQuantity(pParam.bData as GetAllotmentHotelDtlResult);
         }
         #endregion
 
@@ -506,7 +485,7 @@ namespace CRM.Master.ViewModel {
                 ObservableCollection<Option> _departmentLst = null;
                 ObservableCollection<Option> _hotelLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => _statusLst = this.LoadStatus(),
                         () => _departmentLst = this.LoadDepartment(),
@@ -531,10 +510,10 @@ namespace CRM.Master.ViewModel {
         }
 
         private ObservableCollection<Option> LoadHotel() {
-            var _hotelLst = new List<Option>() { new Option { Title = string.Empty, Key = "0" } };
+            var _hotelLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
 
             var _rt = new GetHotelRt() {
-                pStatus = 'A',
+                pStatus = ' ',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
                 bLangCd = LoginInfo.wUsrSysLang,
@@ -542,16 +521,15 @@ namespace CRM.Master.ViewModel {
             };
 
             var _rp = __repository.GetHotel(_rt);
-            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
-                _hotelLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Title));
 
-            return new ObservableCollection<Option>(_hotelLst.OrderBy(item => item.Title));
+            return _hotelLst;
         }
 
         private ObservableCollection<Option> LoadRoom(long pHotelRid) {
             if (this.__hotelRoomLst?.Any() != true) {
                 var _rt = new GetHotelRoomRt() {
-                    pStatus = 'A',
+                    pStatus = ' ',
                     bPageNum = 1,
                     bPageSize = int.MaxValue,
                     bLangCd = LoginInfo.wUsrSysLang,
@@ -564,101 +542,81 @@ namespace CRM.Master.ViewModel {
             }
 
             var _roomLst = new ObservableCollection<Option> { new Option() { Title = string.Empty, Key = "0" } };
-            if (pHotelRid > 0 && this.__hotelRoomLst?.Length > 0)
-                _roomLst.AddRange(this.__hotelRoomLst.Where(hr => hr.wHotelRid == pHotelRid).Select(item => new Option { Title = item.wHotelEname + " - " + item.wName, Key = item.RowID.ToString() }));
+            if (pHotelRid > 0)
+                _roomLst.AddRange(this.__hotelRoomLst?.Where(item => item.wHotelRid == pHotelRid).Select(item => new Option { Title = item.wRoomCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _roomLst;
         }
 
-        private async Task LoadRoomAllotmentQuantityDtlLst(long pAllotmentHotelRid) {
+        private async Task LoadRoomAllotmentQuantityLst(long pAllotmentHotelRid) {
+            var _lst = new ObservableCollection<GetAllotmentHotelDtlResult>();
+
             var _rt = new GetAllotmentHotelDtlRt() {
                 pwAllotmentHotelRid = pAllotmentHotelRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => pAllotmentHotelRid <= 0 ? null : __repository.GetAllotmentHotelDtl(_rt));
-            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
-                RoomAllotmentQuantityDtlData = new ObservableCollection<GetAllotmentHotelDtlResult>(_rp.wLst);
+            var _rp = await Task.Run(() => pAllotmentHotelRid <= 0 ? null : __repository.GetAllotmentHotelDtl(_rt));
+
+            _lst.AddRange(_rp?.wLst);
+
+            RoomAllotmentQuantityLst = _lst;
         }
         #endregion
 
         #region PRIVATE FUNTIONS
-        private void AddRoomAllotmentQtyWithDtlMapping() {
-            if (RoomAllotmentQuantityResultData.RowID > 0) {
-                ModelBase _param = new ModelBase() { bData = RoomAllotmentQuantityDtlData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMALLOTMENTQTYWITHDTLMAPPING };
-                IsDirty = CreatePopup(typeof(RoomAllotmentQtyWithDtlMappingView), "", _param, true, ActionType.INSERT);
+        private void AddRoomAllotmentQuantity() {
+            if (RoomAllotmentQuantityResult.RowID > 0) {
+                ModelBase _param = new ModelBase() {
+                    bData = RoomAllotmentQuantityLst,
+                    bActionType = ActionType.INSERT,
+                    bFunctionCd = ViewModelCode.ROOMALLOTMENTQTYWITHDTLMAPPING
+                };
+                IsDirty = CreatePopup(typeof(RoomAllotmentQtyWithDtlMappingView), string.Empty, _param, true, ActionType.INSERT);
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveRoomAllotmentFirst);
             }
         }
 
-        private void RemoveAllotQuantity(object pRecord) {
+        private void RemoveAllotQuantity(GetAllotmentHotelDtlResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "ROOMALLOTMENTQTYWITHDTLMAPPING");
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "ROOMALLOTMENTQTYWITHDTLMAPPING");
             }
         }
 
-        private void OnDeleteData(GetAllotmentHotelDtlResult pRecord) {
-            RoomAllotmentQuantityDtlData.Remove(pRecord);
+        private void OnRemoveRoomAllotmentQuantity(GetAllotmentHotelDtlResult result) {
+            RoomAllotmentQuantityLst.Remove(result);
             IsDirty = true;
         }
 
-        private bool CompareRoomAllotmentQuantity() {
-            char IsSpecialDate = IsSPeriod == true ? 'Y' : 'N';
-            if (__oldAllotmentHotelResult.wEndDt != wEndDate)
-                return true;
-            else if (__oldAllotmentHotelResult.wHotelRid != HotelId)
-                return true;
-            else if (__oldAllotmentHotelResult.wIsSpecialDate != IsSpecialDate)
-                return true;
-            else if (__oldAllotmentHotelResult.wRoomRid != RoomAllotmentQuantityResultData.wRoomRid)
-                return true;
-            else if (wStartDate != null && __oldAllotmentHotelResult.wStartDt != wStartDate)
-                return true;
-            else if (__oldAllotmentHotelResult.wStatus != RoomAllotmentQuantityResultData.wStatus)
-                return true;
-            else if (__oldAllotmentHotelResult.wSeqNo != SequenceNo)
-                return true;
-
-            return false;
-        }
-
-        private List<SetAllotmentHotelDtlResult> LoadRoomAllotmentQuantityDtlLst(IList<GetAllotmentHotelDtlResult> pResult) {
-            var list = new List<SetAllotmentHotelDtlResult>();
-            if (pResult?.Count > 0) {
-                list.AddRange(pResult.Select(item => new SetAllotmentHotelDtlResult {
-                    wAllotmentGroupRid = item.wAllotmentGroupRid,
-                    wSunQty = item.wSunQty,
-                    wMonQty = item.wMonQty,
-                    wTueQty = item.wTueQty,
-                    wWedQty = item.wWedQty,
-                    wThuQty = item.wThuQty,
-                    wFriQty = item.wFriQty,
-                    wSatQty = item.wSatQty,
-                    wCrtDt = item.wCrtDt,
-                    wCrtBy = item.wCrtBy,
-                    wUpdBy = item.wUpdBy,
-                    wUpdDt = item.wUpdDt
-                }));
-            }
-
-            return list;
-        }
-
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (pRtn != null && pFunctionCd == "ROOMALLOTMENTQTYWITHDTLMAPPING")
-                AddRoomAllotmentQuantityData(pRtn);
+            if (pRtn != null && pFunctionCd == "ROOMALLOTMENTQTYWITHDTLMAPPING") {
+                var result = pRtn.bData as GetAllotmentHotelDtlResult;
+                if (result != null)
+                    RoomAllotmentQuantityLst.Add(result);
+            }
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
 
-        private void AddRoomAllotmentQuantityData(ModelBase pRtn) {
-            if (RoomAllotmentQuantityDtlData == null)
-                RoomAllotmentQuantityDtlData = new ObservableCollection<GetAllotmentHotelDtlResult>();
+        private bool CompareRoomAllotmentQuantity() {
+            char IsSpecialDate = IsSPeriod == true ? 'Y' : 'N';
+            if (__oldRoomAllotmentQuantityResult.wEndDt != wEndDate)
+                return true;
+            else if (__oldRoomAllotmentQuantityResult.wHotelRid != HotelRID)
+                return true;
+            else if (__oldRoomAllotmentQuantityResult.wIsSpecialDate != IsSpecialDate)
+                return true;
+            else if (__oldRoomAllotmentQuantityResult.wRoomRid != RoomAllotmentQuantityResult.wRoomRid)
+                return true;
+            else if (wStartDate != null && __oldRoomAllotmentQuantityResult.wStartDt != wStartDate)
+                return true;
+            else if (__oldRoomAllotmentQuantityResult.wStatus != RoomAllotmentQuantityResult.wStatus)
+                return true;
+            else if (__oldRoomAllotmentQuantityResult.wSeqNo != SequenceNo)
+                return true;
 
-            var result = pRtn.bData as GetAllotmentHotelDtlResult;
-            if (result != null)
-                RoomAllotmentQuantityDtlData.Add(result);
+            return false;
         }
         #endregion
     }

@@ -211,8 +211,6 @@
     <Compile Include="ViewModel\HotelBookingRequestDtlViewModel.cs" />
     <Compile Include="ViewModel\HotelBookingRequestLstViewModel.cs" />
     <Compile Include="ViewModel\BookingAirTicketDtlViewModel.cs" />
-    <Compile Include="ViewModel\HotelAllotmentDailyRecordDtlViewModel.cs" />
-    <Compile Include="ViewModel\HotelAllotmentDailyRecordLstViewModel.cs" />
     <Compile Include="ViewModel\BookingHeliDtlViewModel.cs" />
     <Compile Include="ViewModel\BookingFerryDtlViewModel.cs" />
     <Compile Include="ViewModel\BookingFerryLstViewModel.cs" />
@@ -224,8 +222,8 @@
     <Compile Include="ViewModel\BookingHeliLstViewModel.cs" />
     <Compile Include="ViewModel\HotelDailyCheckInRecordDtlViewModel.cs" />
     <Compile Include="ViewModel\HotelDailyCheckInRecordLstViewModel.cs" />
-    <Compile Include="ViewModel\RoomAllotmentDailyRecordDtlViewModel.cs" />
-    <Compile Include="ViewModel\RoomAllotmentDailyRecordLstViewModel.cs" />
+    <Compile Include="ViewModel\RoomAllotmentDailyDtlViewModel.cs" />
+    <Compile Include="ViewModel\RoomAllotmentDailyLstViewModel.cs" />
     <Compile Include="ViewModel\UpdateFerryHelicopterTicketsCostDtlViewModel.cs" />
     <Compile Include="ViewModel\UpdateFerryHelicopterTicketsCostLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAdditionalExpensesDtlViewModel.cs" />
@@ -379,12 +377,6 @@
     <Compile Include="View\BookingAirTicketDtlView.xaml.cs">
       <DependentUpon>BookingAirTicketDtlView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\HotelAllotmentDailyRecordDtlView.xaml.cs">
-      <DependentUpon>HotelAllotmentDailyRecordDtlView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\HotelAllotmentDailyRecordLstView.xaml.cs">
-      <DependentUpon>HotelAllotmentDailyRecordLstView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\BookingHeliDtlView.xaml.cs">
       <DependentUpon>BookingHeliDtlView.xaml</DependentUpon>
     </Compile>
@@ -409,11 +401,11 @@
     <Compile Include="View\HotelDailyCheckInRecordLstView.xaml.cs">
       <DependentUpon>HotelDailyCheckInRecordLstView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\RoomAllotmentDailyRecordDtlView.xaml.cs">
-      <DependentUpon>RoomAllotmentDailyRecordDtlView.xaml</DependentUpon>
+    <Compile Include="View\RoomAllotmentDailyDtlView.xaml.cs">
+      <DependentUpon>RoomAllotmentDailyDtlView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\RoomAllotmentDailyRecordLstView.xaml.cs">
-      <DependentUpon>RoomAllotmentDailyRecordLstView.xaml</DependentUpon>
+    <Compile Include="View\RoomAllotmentDailyLstView.xaml.cs">
+      <DependentUpon>RoomAllotmentDailyLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ChangeCheckinDateDtlView.xaml.cs">
       <DependentUpon>ChangeCheckinDateDtlView.xaml</DependentUpon>
@@ -681,14 +673,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\HotelAllotmentDailyRecordDtlView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\HotelAllotmentDailyRecordLstView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Page Include="View\BookingHeliDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -713,11 +697,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\RoomAllotmentDailyRecordDtlView.xaml">
+    <Page Include="View\RoomAllotmentDailyDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\RoomAllotmentDailyRecordLstView.xaml">
+    <Page Include="View\RoomAllotmentDailyLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1249,7 +1233,7 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetExpenseTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetHotelAllotmentDailyRecordRp.datasource">
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetHotelAllotmentDailyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetHotelBookingRequestRp.datasource">
@@ -1337,9 +1321,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRollingWinLossForDeptRoomRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRoomAllotmentDailyRecordRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRoomAllotmentNoServiceCounterRp.datasource">

@@ -10,7 +10,6 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-
         <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
         <convert:CRMStatusConverter x:Key="StatusConverter" />
     </local:BaseCore.Resources>
@@ -35,11 +34,7 @@
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
                                         <Button Command="{Binding Path=DataContext.EditHotelCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                        <Button
-                                            Command="{Binding Path=DataContext.RemoveHotelCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
-                                            Style="{StaticResource ButtonStyle_ListView_Del}"
-                                            IsEnabled="{Binding wStatus, Converter={Comparison}, ConverterParameter='A'}" />
+                                        <Button Command="{Binding Path=DataContext.RemoveHotelCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" IsEnabled="{Binding wStatus, Converter={Comparison}, ConverterParameter='A'}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>

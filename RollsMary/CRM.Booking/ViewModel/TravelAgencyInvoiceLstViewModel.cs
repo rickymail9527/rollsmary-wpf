@@ -217,10 +217,8 @@ namespace CRM.Booking.ViewModel {
 
         private GetHotelListRp LoadHotelData() {
             var _rt = new GetHotelListRt() {
-                pIsLoadBaseHotel = '1',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pOnlyBaseHotel = 'Y',
+                pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -229,9 +227,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadHotelDataCallback(GetHotelListRp _rp) {
             var _hotelLst = new List<Option> { new Option { Title = string.Empty, Key = "" } };
-            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                _hotelLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-            }
+            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             HotelLst = new ObservableCollection<Option>(_hotelLst);
         }

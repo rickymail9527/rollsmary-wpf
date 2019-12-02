@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Booking {
-    public class GetHotelAllotmentDailyRecordRp : BaseRp {
+    [DataContract]
+    public class GetHotelAllotmentDailyLstRp : BaseRp {
 
         [DataMember]
-        public List<GetHotelAllotmentDailyRecordResult> wLst { get; set; }
+        public List<GetHotelAllotmentDailyLstResult> wLst { get; set; }
     }
 }

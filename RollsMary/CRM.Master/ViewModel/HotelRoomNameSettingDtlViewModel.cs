@@ -16,8 +16,9 @@ namespace CRM.Master.ViewModel {
     public class HotelRoomNameSettingDtlViewModel : ViewModelBase {
         #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
-            __ucUpdatedbyVM?.Cleanup();
+            if (__ucUpdatedbyVM != null) {
+                __ucUpdatedbyVM.Cleanup();
+            }
 
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -28,8 +29,6 @@ namespace CRM.Master.ViewModel {
 
         #region PRIVATE FIELDS
         private IMasterRepository __repository;
-
-        private GetHotelRoom_MasterResult __oldHotelRoomResult = new GetHotelRoom_MasterResult();
         #endregion
 
         #region PROPERTY
@@ -38,6 +37,7 @@ namespace CRM.Master.ViewModel {
             get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel()); }
         }
 
+        private GetHotelRoom_MasterResult __oldHotelRoomResult = new GetHotelRoom_MasterResult();
         private GetHotelRoom_MasterResult __hotelRoomResult;
         public GetHotelRoom_MasterResult HotelRoomResult {
             get { return __hotelRoomResult ?? (__hotelRoomResult = new GetHotelRoom_MasterResult { wStatus = 'A' }); }
@@ -48,12 +48,6 @@ namespace CRM.Master.ViewModel {
         public ReadOnlyObservableCollection<Option> HotelLst {
             get { return __hotelLst; }
             set { Set(() => HotelLst, ref __hotelLst, value); }
-        }
-
-        private ReadOnlyObservableCollection<Option> __statusLst;
-        public ReadOnlyObservableCollection<Option> StatusLst {
-            get { return __statusLst; }
-            set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
         private Option __selectedHotel;
@@ -69,6 +63,12 @@ namespace CRM.Master.ViewModel {
         public string HotelName {
             get { return __hotelName; }
             set { Set(() => HotelName, ref __hotelName, value); }
+        }
+
+        private ReadOnlyObservableCollection<Option> __statusLst;
+        public ReadOnlyObservableCollection<Option> StatusLst {
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
         private ReadOnlyObservableCollection<Option> __bedTypeLst;
@@ -166,7 +166,6 @@ namespace CRM.Master.ViewModel {
                     HotelRoomResult.wCRoomCondition = _hotelRoomResult.wCRoomCondition;
                     HotelRoomResult.wERoomCondition = _hotelRoomResult.wERoomCondition;
                     HotelRoomResult.wIsSunTrip = _hotelRoomResult.wIsSunTrip;
-                    HotelRoomResult.wRoomQtyOfPerID = _hotelRoomResult.wRoomQtyOfPerID;
                     HotelRoomResult.wRoomArea = _hotelRoomResult.wRoomArea;
                     HotelRoomResult.wAllOpenDeposit = _hotelRoomResult.wAllOpenDeposit;
                     HotelRoomResult.wAllLockDeposit = _hotelRoomResult.wAllLockDeposit;
@@ -186,21 +185,19 @@ namespace CRM.Master.ViewModel {
 
             SelectedHotel = HotelLst.FirstOrDefault(item => item.Key == HotelRoomResult?.wHotelRid.ToString());
 
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete && new[] { "A", "P" }.Contains(HotelRoomResult.wStatus.ToString().ToUpper()));
-
             this.IsBusy = false;
         }
 
         public override bool Before_SaveCommand() {
             //酒店名稱
             if (SelectedHotel == null) {
-                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst != null && HotelLst.Count > 0) {
-                    if (HotelLst.Where(obj => obj.Title == HotelName).ToList().Count == 0) {
+                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst?.Count > 0) {
+                    if (HotelLst.Count(item => item.Title == HotelName) == 0) {
                         HotelName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotelName)));
                         return false;
                     } else {
-                        SelectedHotel = HotelLst.Where(dl => dl.Title == HotelName).FirstOrDefault();
+                        SelectedHotel = HotelLst.FirstOrDefault(item => item.Title == HotelName);
                     }
                 } else if (!string.IsNullOrWhiteSpace(HotelName) && (HotelLst == null || HotelLst.Count == 0)) {
                     HotelName = string.Empty;
@@ -209,7 +206,7 @@ namespace CRM.Master.ViewModel {
                 }
             }
 
-            if (HotelRoomResult.wHotelRid.Equals(0)) {
+            if (HotelRoomResult.wHotelRid == 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wHotelName)));
                 return false;
             } else if (string.IsNullOrWhiteSpace(HotelRoomResult.wRoomCode)) {
@@ -229,9 +226,6 @@ namespace CRM.Master.ViewModel {
                 return false;
             } else if (HotelRoomResult.wMaxPeopleQty <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.wMaxPeopleQty, 0));
-                return false;
-            } else if (HotelRoomResult.wRoomQtyOfPerID <= 0) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.wRoomQtyOfPerID, 0));
                 return false;
             } else if (HotelRoomResult.wRoomArea < 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.wRoomArea, 0));
@@ -257,50 +251,49 @@ namespace CRM.Master.ViewModel {
 
                     this.IsBusy = true;
 
-                    var _result = new SetHotelRoomResult {
-                        RowID = HotelRoomResult.RowID,
-                        wHotelRid = HotelRoomResult.wHotelRid,
-                        wCode = HotelRoomResult.wRoomCode,
-                        wName = HotelRoomResult.wName,
-                        wEname = HotelRoomResult.wEname.IsNull(string.Empty),
-                        wJname = HotelRoomResult.wJname.IsNull(string.Empty),
-                        wThname = HotelRoomResult.wThname.IsNull(string.Empty),
-                        wKname = HotelRoomResult.wKname.IsNull(string.Empty),
-                        wRemarks = HotelRoomResult.wRemarks.IsNull(string.Empty),
-                        wMaxPeopleQty = HotelRoomResult.wMaxPeopleQty,
-                        wIsSunTrip = HotelRoomResult.wIsSunTrip == 'Y' ? 'Y' : 'N',
-                        wCanExtBedType = HotelRoomResult.wCanExtBedType == 'Y' ? 'Y' : 'N',
-                        wBedType = HotelRoomResult.wBedType.IsNull(string.Empty),
-                        wBreakfastType = HotelRoomResult.wBreakfastType.IsNull(string.Empty),
-                        wCRoomIntroduction = HotelRoomResult.wCRoomIntroduction.IsNull(string.Empty),
-                        wERoomIntroduction = HotelRoomResult.wERoomIntroduction.IsNull(string.Empty),
-                        wCRoomDescription = HotelRoomResult.wCRoomDescription.IsNull(string.Empty),
-                        wERoomDescription = HotelRoomResult.wERoomDescription.IsNull(string.Empty),
-                        wCRoomCondition = HotelRoomResult.wCRoomCondition.IsNull(string.Empty),
-                        wERoomCondition = HotelRoomResult.wERoomCondition.IsNull(string.Empty),
-                        wRoomQtyOfPerID = HotelRoomResult.wRoomQtyOfPerID,
-                        wRoomArea = HotelRoomResult.wRoomArea,
-                        wAllOpenDeposit = HotelRoomResult.wAllOpenDeposit,
-                        wAllLockDeposit = HotelRoomResult.wAllLockDeposit,
-                        wIsMinibarFree = HotelRoomResult.wIsMinibarFree == 'Y' ? 'Y' : 'N',
-                        wIsMinibarLock = HotelRoomResult.wIsMinibarLock == 'Y' ? 'Y' : 'N',
-                        wIsSmoking = HotelRoomResult.wIsSmoking == 'Y' ? 'Y' : 'N',
-                        wIsNoSmoking = HotelRoomResult.wIsNoSmoking == 'Y' ? 'Y' : 'N',
-                        wIsLongRoom = HotelRoomResult.wIsLongRoom == 'Y' ? 'Y' : 'N',
-                        wSeqNo = HotelRoomResult.wSeqNo,
-                        wStatus = HotelRoomResult.wStatus,
-                        wCrtBy = pUpdBy,
-                        wCrtDt = DateTime.Now,
-                        wUpdBy = pUpdBy,
-                        wUpdDt = DateTime.Now,
-                    };
-
                     var _rt = new SetHotelRoomRt {
                         bActionType = ParamIn.bActionType.ToString()[0],
                         bMainCompNo = LoginInfo.wCompMainNo,
                         bIp = LoginInfo.wCurrentIp
                     };
-                    _rt.pLst = new[] { _result };
+                    _rt.pLst = new[] {
+                        new SetHotelRoomResult {
+                            RowID = HotelRoomResult.RowID,
+                            wHotelRid = HotelRoomResult.wHotelRid,
+                            wCode = HotelRoomResult.wRoomCode,
+                            wName = HotelRoomResult.wName,
+                            wEname = HotelRoomResult.wEname.IsNull(string.Empty),
+                            wJname = HotelRoomResult.wJname.IsNull(string.Empty),
+                            wThname = HotelRoomResult.wThname.IsNull(string.Empty),
+                            wKname = HotelRoomResult.wKname.IsNull(string.Empty),
+                            wRemarks = HotelRoomResult.wRemarks.IsNull(string.Empty),
+                            wMaxPeopleQty = HotelRoomResult.wMaxPeopleQty,
+                            wIsSunTrip = HotelRoomResult.wIsSunTrip == 'Y' ? 'Y' : 'N',
+                            wCanExtBedType = HotelRoomResult.wCanExtBedType == 'Y' ? 'Y' : 'N',
+                            wBedType = HotelRoomResult.wBedType.IsNull(string.Empty),
+                            wBreakfastType = HotelRoomResult.wBreakfastType.IsNull(string.Empty),
+                            wCRoomIntroduction = HotelRoomResult.wCRoomIntroduction.IsNull(string.Empty),
+                            wERoomIntroduction = HotelRoomResult.wERoomIntroduction.IsNull(string.Empty),
+                            wCRoomDescription = HotelRoomResult.wCRoomDescription.IsNull(string.Empty),
+                            wERoomDescription = HotelRoomResult.wERoomDescription.IsNull(string.Empty),
+                            wCRoomCondition = HotelRoomResult.wCRoomCondition.IsNull(string.Empty),
+                            wERoomCondition = HotelRoomResult.wERoomCondition.IsNull(string.Empty),
+                            wRoomArea = HotelRoomResult.wRoomArea,
+                            wAllOpenDeposit = HotelRoomResult.wAllOpenDeposit,
+                            wAllLockDeposit = HotelRoomResult.wAllLockDeposit,
+                            wIsMinibarFree = HotelRoomResult.wIsMinibarFree == 'Y' ? 'Y' : 'N',
+                            wIsMinibarLock = HotelRoomResult.wIsMinibarLock == 'Y' ? 'Y' : 'N',
+                            wIsSmoking = HotelRoomResult.wIsSmoking == 'Y' ? 'Y' : 'N',
+                            wIsNoSmoking = HotelRoomResult.wIsNoSmoking == 'Y' ? 'Y' : 'N',
+                            wIsLongRoom = HotelRoomResult.wIsLongRoom == 'Y' ? 'Y' : 'N',
+                            wSeqNo = HotelRoomResult.wSeqNo,
+                            wStatus = HotelRoomResult.wStatus,
+                            wCrtBy = pUpdBy,
+                            wCrtDt = DateTime.Now,
+                            wUpdBy = pUpdBy,
+                            wUpdDt = DateTime.Now,
+                        }
+                    };
 
                     var _rp = await Task.Run(() => __repository.SetHotelRoom(_rt, ParamIn.bActionType));
 
@@ -341,18 +334,18 @@ namespace CRM.Master.ViewModel {
 
                     this.IsBusy = true;
 
-                    var _result = new SetHotelRoomResult {
-                        RowID = __oldHotelRoomResult.RowID,
-                        wUpdBy = pUpdBy,
-                        wStatus = 'T',
-                    };
-
                     var rt = new SetHotelRoomRt {
                         bActionType = 'D',
                         bMainCompNo = LoginInfo.wCompMainNo,
                         bIp = LoginInfo.wCurrentIp
                     };
-                    rt.pLst = new[] { _result };
+                    rt.pLst = new[] {
+                        new SetHotelRoomResult {
+                            RowID = __oldHotelRoomResult.RowID,
+                            wUpdBy = pUpdBy,
+                            wStatus = 'T',
+                        }
+                    };
 
                     var _rp = await Task.Run(() => __repository.SetHotelRoom(rt, ActionType.DELETE));
 

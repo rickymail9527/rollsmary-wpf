@@ -200,7 +200,6 @@
     <Compile Include="ResponseModels\Booking\GetVoucherByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingFerryByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingHeliByTravelPkgRidRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetHotelAllotmentDailyRecordRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelBookingRequestRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelChangeByBookingRoomIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelChangeCheckInListRp.cs" />
@@ -223,7 +222,7 @@
     <Compile Include="ResponseModels\Booking\GetRestaurantSettingByNameRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRestaurantSettingsRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRollingWinLossForDeptRoomRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetRoomAllotmentDailyRecordRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelAllotmentDailyLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomAllotmentNoServiceCounterRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomAllotmentRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingRoomByBookingHotelRidRp.cs" />
@@ -486,7 +485,6 @@
     <Compile Include="ResponseModels\Master\GetRoomAllotmentServiceCounterRp.cs" />
     <Compile Include="ResponseModels\Share\GetRoomAllotment_ShareRp.cs" />
     <Compile Include="ResponseModels\Master\GetAllotmentHotelRp.cs" />
-    <Compile Include="ResponseModels\Share\GetHotelRoom_ShareRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetContactTranLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetContactTranParticipantLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetContactTranParticipantRp.cs" />

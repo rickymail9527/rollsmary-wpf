@@ -11,7 +11,6 @@
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-
         <convert:CharYOrNToBoolConverter x:Key="YNBoolConverter" />
 
         <DataTemplate x:Key="AutoTemplate">
@@ -79,16 +78,10 @@
                         <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wThname}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomQtyOfPerID}" />
-                        <TextBox TextBoxProxy.IsNumberOnly="True" TextBoxProxy.TargetNullValue="0" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wRoomQtyOfPerID}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wKname}" />
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wKname}" />
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wMaxPeopleQty}" />
                         <TextBox TextBoxProxy.IsNumberOnly="True" TextBoxProxy.TargetNullValue="0" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wMaxPeopleQty}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomArea}" />
-                        <TextBox TextBoxProxy.IsNumberOnly="True" TextBoxProxy.TargetNullValue="0" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wRoomArea, StringFormat='{}{0:#,##0.####}'}" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wKname}" />
+                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wKname}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
@@ -101,8 +94,8 @@
                             SelectedValuePath="Key"
                             SelectedValue="{Binding HotelRoomResult.wBedType, Mode=TwoWay}"
                             ItemsSource="{Binding BedTypeLst, Mode=OneWay}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAllOpenDeposit}" />
-                        <TextBox TextBoxProxy.IsNumberOnly="True" TextBoxProxy.TargetNullValue="0" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wAllOpenDeposit, StringFormat='{}{0:#,##0.####}'}" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomArea}" />
+                        <TextBox TextBoxProxy.IsNumberOnly="True" TextBoxProxy.TargetNullValue="0" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wRoomArea, StringFormat='{}{0:#,##0.####}'}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
@@ -115,8 +108,8 @@
                             SelectedValuePath="Key"
                             SelectedValue="{Binding HotelRoomResult.wBreakfastType, Mode=TwoWay}"
                             ItemsSource="{Binding BreakfastTypeLst, Mode=OneWay}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAllLockDeposit}" />
-                        <TextBox TextBoxProxy.IsNumberOnly="True" TextBoxProxy.TargetNullValue="0" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wAllLockDeposit, StringFormat='{}{0:#,##0.####}'}" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAllOpenDeposit}" />
+                        <TextBox TextBoxProxy.IsNumberOnly="True" TextBoxProxy.TargetNullValue="0" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wAllOpenDeposit, StringFormat='{}{0:#,##0.####}'}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCanExtBedType}" />
@@ -126,9 +119,8 @@
                             SelectedValuePath="Key"
                             SelectedValue="{Binding HotelRoomResult.wCanExtBedType, Mode=TwoWay}"
                             ItemsSource="{Binding RefundLst, Mode=OneWay}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMiniBar}" />
-                        <CheckBox Width="100" FontSize="16" Content="{x:Static lang:Lang.wIsMinibarFree}" IsChecked="{Binding HotelRoomResult.wIsMinibarFree, Converter={StaticResource YNBoolConverter}}" />
-                        <CheckBox Width="100" FontSize="16" Content="{x:Static lang:Lang.wIsMinibarLock}" IsChecked="{Binding HotelRoomResult.wIsMinibarLock, Converter={StaticResource YNBoolConverter}}" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAllLockDeposit}" />
+                        <TextBox TextBoxProxy.IsNumberOnly="True" TextBoxProxy.TargetNullValue="0" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResult.wAllLockDeposit, StringFormat='{}{0:#,##0.####}'}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsSunTrip}" />
@@ -138,7 +130,12 @@
                             SelectedValuePath="Key"
                             SelectedValue="{Binding HotelRoomResult.wIsSunTrip, Mode=TwoWay}"
                             ItemsSource="{Binding YNLst, Mode=OneWay}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Visibility="Hidden" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMiniBar}" />
+                        <CheckBox Width="100" FontSize="16" Content="{x:Static lang:Lang.wIsMinibarFree}" IsChecked="{Binding HotelRoomResult.wIsMinibarFree, Converter={StaticResource YNBoolConverter}}" />
+                        <CheckBox Width="100" FontSize="16" Content="{x:Static lang:Lang.wIsMinibarLock}" IsChecked="{Binding HotelRoomResult.wIsMinibarLock, Converter={StaticResource YNBoolConverter}}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Margin="390,0,0,0" Style="{StaticResource LabelStyle}" Visibility="Hidden" />
                         <CheckBox Width="100" FontSize="16" Content="{x:Static lang:Lang.wIsSmoking}" IsChecked="{Binding HotelRoomResult.wIsSmoking, Converter={StaticResource YNBoolConverter}}" />
                         <CheckBox Width="100" FontSize="16" Content="{x:Static lang:Lang.wIsNoSmoking}" IsChecked="{Binding HotelRoomResult.wIsNoSmoking, Converter={StaticResource YNBoolConverter}}" />
                     </StackPanel>
@@ -232,7 +229,7 @@
                 <StackPanel Margin="10,6,0,0">
                     <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wCreateDate}" />
                     <Rectangle Fill="Black" Height="2" />
-                    <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
+                    <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM, Mode=OneWay}" />
                 </StackPanel>
             </DockPanel>
         </DockPanel>
