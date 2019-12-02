@@ -789,7 +789,7 @@ namespace RollsMary.Agent.ViewModel {
             if (pFunctionCd == ViewModelCode.AGENTEXT) {
                 try {
                     ParamJsonModel pJson = new ParamJsonModel() {
-                        Data = DateTime.UtcNow.AddHours(8),
+                        pDate = DateTime.UtcNow.AddHours(8),
                         TestModel = 0,
                         UpdDataSource = "",
                         UpdDataAction = "MANUAL_RECAL",
