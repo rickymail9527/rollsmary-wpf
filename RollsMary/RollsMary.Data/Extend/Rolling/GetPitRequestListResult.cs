@@ -1,40 +1,121 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Serialization;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Runtime.Serialization;
 
 namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
     public partial class GetPitRequestListResult {
 
         private bool _wIsSelected;
         [DataMember]
-        public bool wIsSelected
-        {
-            get
-            {
+        public bool wIsSelected {
+            get {
 
                 return _wIsSelected;
             }
-            set
-            {
+            set {
                 _wIsSelected = value;
             }
         }
 
         private bool _IsShowRequestDtl;
         [DataMember]
-        public bool IsShowRequestDtl
-        {
-            get
-            {
+        public bool IsShowRequestDtl {
+            get {
 
                 return _IsShowRequestDtl;
             }
-            set
-            {
+            set {
                 _IsShowRequestDtl = value;
+            }
+        }
+
+        private char? _IsPriority = 'N';
+        [DataMember]
+        public char? IsPriority {
+            get {
+                if (TickType == "B") {
+                    _IsPriority = 'Y';
+                } else {
+                    _IsPriority = 'N';
+                }
+                return _IsPriority;
+            }
+            set {
+                _IsPriority = value;
+            }
+        }
+
+        private char? _IsCashSecretPlay = 'N';
+        [DataMember]
+        public char? IsCashSecretPlay {
+            get {
+                if (LabelCashSecretPlay == 'Y') {
+                    _IsCashSecretPlay = 'Y';
+                } else {
+                    _IsCashSecretPlay = 'N';
+                }
+                return _IsCashSecretPlay;
+            }
+            set {
+                _IsCashSecretPlay = value;
+            }
+        }
+
+        private char? _IsCreditSecretPlay = 'N';
+        [DataMember]
+        public char? IsCreditSecretPlay {
+            get {
+                if (LabelCreditSecretPlay == 'Y') {
+                    _IsCreditSecretPlay = 'Y';
+                } else {
+                    _IsCreditSecretPlay = 'N';
+                }
+                return _IsCreditSecretPlay;
+            }
+            set {
+                _IsCreditSecretPlay = value;
+            }
+        }
+
+        private char? _IsSecretPlay = 'N';
+        [DataMember]
+        public char? IsSecretPlay {
+            get {
+                if (LabelCreditSecretPlay == 'Y' || LabelCreditSecretPlay == 'Y') {
+                    _IsSecretPlay = 'Y';
+                } else {
+                    _IsSecretPlay = 'N';
+                }
+                return _IsSecretPlay;
+            }
+            set {
+                _IsSecretPlay = value;
+            }
+        }
+
+        private char? _IsARolling = 'N';
+        [DataMember]
+        public char? IsARolling {
+            get {
+                if (ShowType == "A") {
+                    _IsARolling = 'Y';
+                }
+                return _IsARolling;
+            }
+            set {
+                _IsARolling = value;
+            }
+        }
+
+        private char? _IsBRolling = 'N';
+        [DataMember]
+        public char? IsBRolling {
+            get {
+                if (ShowType == "B") {
+
+                }
+                return _IsBRolling;
+            }
+            set {
+                _IsBRolling = value;
             }
         }
     }

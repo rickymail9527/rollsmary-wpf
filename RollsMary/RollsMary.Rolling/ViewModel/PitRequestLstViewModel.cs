@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -112,23 +113,43 @@ namespace RollsMary.Rolling.ViewModel {
             if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        private RelayCommand<object> __ShowSubRequestDtlCommand;
-        public RelayCommand<object> ShowSubRequestDtlCommand {
+        private RelayCommand<object> __ShowSubRequestDtlCommand_Normal;
+        public RelayCommand<object> ShowSubRequestDtlCommand_Normal {
             get {
-                if (__ShowSubRequestDtlCommand == null) {
-                    __ShowSubRequestDtlCommand = new RelayCommand<object>((param) => OnShowSubRequestDtl(param));
+                if (__ShowSubRequestDtlCommand_Normal == null) {
+                    __ShowSubRequestDtlCommand_Normal = new RelayCommand<object>((param) => OnShowSubRequestDtl_Normal(param));
                 }
-                return __ShowSubRequestDtlCommand;
+                return __ShowSubRequestDtlCommand_Normal;
             }
         }
 
-        private RelayCommand<object> __ShowTabRequestDtlCommand;
-        public RelayCommand<object> ShowTabRequestDtlCommand {
+        private RelayCommand<object> __ShowSubRequestDtlCommand_WorkStart;
+        public RelayCommand<object> ShowSubRequestDtlCommand_WorkStart {
             get {
-                if (__ShowTabRequestDtlCommand == null) {
-                    __ShowTabRequestDtlCommand = new RelayCommand<object>((param) => OnShowTabRequestDtl(param));
+                if (__ShowSubRequestDtlCommand_WorkStart == null) {
+                    __ShowSubRequestDtlCommand_WorkStart = new RelayCommand<object>((param) => OnShowSubRequestDtl_WorkStart(param));
                 }
-                return __ShowTabRequestDtlCommand;
+                return __ShowSubRequestDtlCommand_WorkStart;
+            }
+        }
+
+        private RelayCommand<object> __ShowTabRequestDtlCommand_Normal;
+        public RelayCommand<object> ShowTabRequestDtlCommand_Normal {
+            get {
+                if (__ShowTabRequestDtlCommand_Normal == null) {
+                    __ShowTabRequestDtlCommand_Normal = new RelayCommand<object>((param) => OnShowTabRequestDtl_Normal(param));
+                }
+                return __ShowTabRequestDtlCommand_Normal;
+            }
+        }
+
+        private RelayCommand<object> __ShowTabRequestDtlCommand_WorkStart;
+        public RelayCommand<object> ShowTabRequestDtlCommand_WorkStart {
+            get {
+                if (__ShowTabRequestDtlCommand_WorkStart == null) {
+                    __ShowTabRequestDtlCommand_WorkStart = new RelayCommand<object>((param) => OnShowTabRequestDtl_WorkStart(param));
+                }
+                return __ShowTabRequestDtlCommand_WorkStart;
             }
         }
 
@@ -241,11 +262,67 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private List<GetPitRequestListResult> _GetPitRequestLst_Normal;
+        public List<GetPitRequestListResult> GetPitRequestLst_Normal {
+            get { return _GetPitRequestLst_Normal; }
+            set {
+                _GetPitRequestLst_Normal = value;
+                OnPropertyChanged("GetPitRequestLst_Normal");
+                if (GetPitRequestLst_Normal != null) {
+                    NormalPitRequestCount = GetPitRequestLst_Normal.Count();
+                }
+            }
+        }
+
+        private List<GetPitRequestListResult> _GetPitRequestLst_WorkStart;
+        public List<GetPitRequestListResult> GetPitRequestLst_WorkStart {
+            get { return _GetPitRequestLst_WorkStart; }
+            set {
+                _GetPitRequestLst_WorkStart = value;
+                OnPropertyChanged("GetPitRequestLst_WorkStart");
+                if (GetPitRequestLst_WorkStart != null) {
+                    WorkStartPitRequestCount = GetPitRequestLst_WorkStart.Count();
+                }
+            }
+        }
+
         private List<PitListItem> __PitItemLst;
         public List<PitListItem> PitItemLst {
             get { return __PitItemLst; }
             set {
                 Set(() => PitItemLst, ref __PitItemLst, value);
+            }
+        }
+
+        private List<PitListItem> __PitItemLst_Normal;
+        public List<PitListItem> PitItemLst_Normal {
+            get { return __PitItemLst_Normal; }
+            set {
+                Set(() => PitItemLst_Normal, ref __PitItemLst_Normal, value);
+            }
+        }
+
+        private List<PitListItem> __PitItemLst_WorkStart;
+        public List<PitListItem> PitItemLst_WorkStart {
+            get { return __PitItemLst_WorkStart; }
+            set {
+                Set(() => PitItemLst_WorkStart, ref __PitItemLst_WorkStart, value);
+            }
+        }
+
+        private int __NormalPitRequestCount = 0;
+        public int NormalPitRequestCount {
+            get { return __NormalPitRequestCount; }
+            set {
+                Set(() => NormalPitRequestCount, ref __NormalPitRequestCount, value);
+            }
+        }
+
+        private int __WorkStartPitRequestCount = 0;
+        public int WorkStartPitRequestCount {
+            get { return __WorkStartPitRequestCount; }
+            set {
+                Set(() => WorkStartPitRequestCount, ref __WorkStartPitRequestCount, value);
             }
         }
 
@@ -315,60 +392,148 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_rp.msg == "OK") {
                     if (_rp.wLst == null || _rp.wRecordCount == 0) {
                         GetPitRequestLst = new List<GetPitRequestListResult>();
+                        GetPitRequestLst_Normal = new List<GetPitRequestListResult>();
+                        GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
                     } else {
                         GetPitRequestLst = _rp.wLst.ToList();
+                        GetPitRequestLst_Normal = _rp.wLst.Where(q => q.TranType == "PAYCOMM" || q.TranType == "DEPOSIT" || q.TranType == "WITHDRAWAL" || q.TranType == "TRANSFER").ToList();
+                        GetPitRequestLst_WorkStart = _rp.wLst.Where(q => q.TranType == "CHECKIN" || q.TranType == "ADDCAPITAL").ToList();
 
+                        if (GetPitRequestLst_Normal.Count() > 0) {
+                            var _ticketQuery_Normal = from item in GetPitRequestLst_Normal
+                                                      group item by new {
+                                                          item.TicketNumber,
+                                                          item.AgentCodeIn,
+                                                          item.AgentCode,
+                                                          item.AgentCodeInDisplay,
+                                                          item.AgentCName,
+                                                          item.ReferTable,
+                                                          item.ReferRID,
+                                                          item.CustType,
+                                                          item.CustReferRID,
+                                                          item.CustName,
+                                                          item.CustTel,
+                                                          item.TicketRecStatus,
+                                                          item.FollowByStaffName,
+                                                          item.IsIVR,
+                                                          item.IsPriority,
+                                                          item.AUCOMM,
+                                                          item.AUIOU,
+                                                          item.AUSTORE
+                                                      } into x
+                                                      select new PitTicketItemModel_Normal {
+                                                          TicketNumber = x.Key.TicketNumber,
+                                                          AgentCodeIn = x.Key.AgentCodeIn,
+                                                          AgentCode = x.Key.AgentCode,
+                                                          AgentCodeInDisplay = x.Key.AgentCodeInDisplay,
+                                                          AgentCName = x.Key.AgentCName,
+                                                          ReferTable = x.Key.ReferTable,
+                                                          ReferRID = x.Key.ReferRID ?? 0,
+                                                          CustType = x.Key.CustType,
+                                                          CustReferRID = x.Key.CustReferRID ?? 0,
+                                                          CustName = x.Key.CustName,
+                                                          CustTel = x.Key.CustTel,
+                                                          TicketRecStatus = x.Key.TicketRecStatus ?? 'W',
+                                                          FollowByStaffName = x.Key.FollowByStaffName,
+                                                          IsIVR = x.Key.IsIVR ?? 'N',
+                                                          IsPriority = x.Key.IsPriority ?? 'N',
+                                                          AUCOMM = x.Key.AUCOMM ?? 'N',
+                                                          AUIOU = x.Key.AUIOU ?? 'N',
+                                                          AUSTORE = x.Key.AUSTORE ?? 'N'
+                                                      };
+                            List<PitListItem> _lst_Normal = new List<PitListItem>();
+                            List<PitTicketItemModel_Normal> _ticketLst_Normal = new List<PitTicketItemModel_Normal>();
 
-                        var _ticketQuery = from item in GetPitRequestLst
-                                           group item by new {
-                                               item.TicketNumber,
-                                               item.AgentCodeIn,
-                                               item.AgentCode,
-                                               item.AgentCodeInDisplay,
-                                               item.AgentCName,
-                                               item.ReferTable,
-                                               item.ReferRID,
-                                               item.CustType,
-                                               item.CustReferRID,
-                                               item.CustName,
-                                               item.CustTel,
-                                               item.TicketRecStatus,
-                                               item.FollowByStaffName,
-                                               item.IsIVR
-                                           } into x
-                                           select new PitTicketItemModel {
-                                               TicketNumber = x.Key.TicketNumber,
-                                               AgentCodeIn = x.Key.AgentCodeIn,
-                                               AgentCode = x.Key.AgentCode,
-                                               AgentCodeInDisplay = x.Key.AgentCodeInDisplay,
-                                               AgentCName = x.Key.AgentCName,
-                                               ReferTable = x.Key.ReferTable,
-                                               ReferRID = x.Key.ReferRID ?? 0,
-                                               CustType = x.Key.CustType,
-                                               CustReferRID = x.Key.CustReferRID ?? 0,
-                                               CustName = x.Key.CustName,
-                                               CustTel = x.Key.CustTel,
-                                               TicketRecStatus = x.Key.TicketRecStatus ?? 'W',
-                                               FollowByStaffName = x.Key.FollowByStaffName,
-                                               IsIVR = x.Key.IsIVR ?? 'N'
-                                           };
+                            foreach (PitTicketItemModel_Normal item in _ticketQuery_Normal) {
+                                var _ticketItem_Normal = GetPitRequestLst_Normal.Where(x => x.TicketNumber == item.TicketNumber).ToList();
+                                item.GetPitRequestLst_Normal = new List<GetPitRequestListResult>();
+                                item.GetPitRequestLst_Normal = _ticketItem_Normal.ToList();
+                                //2019-3-27 預設所有ROW 都是打開的
+                                item.IsShowRequestDtl = true;
+                                _ticketLst_Normal.Add(item);
+                            }
 
-                        List<PitListItem> _lst = new List<PitListItem>();
-                        List<PitTicketItemModel> _ticketLst = new List<PitTicketItemModel>();
+                            _lst_Normal.Add(new PitListItem {
+                                GetPitTicketLst_Normal = _ticketLst_Normal
+                            });
 
-                        foreach (PitTicketItemModel item in _ticketQuery) {
-                            var _ticketItem = GetPitRequestLst.Where(x => x.TicketNumber == item.TicketNumber).ToList();
-                            item.GetPitRequestLst = _ticketItem.ToList();
-                            //2019-3-27 預設所有ROW 都是打開的
-                            item.IsShowRequestDtl = true;
-                            _ticketLst.Add(item);
+                            this.PitItemLst_Normal = _lst_Normal;
+                        } else {
+                            GetPitRequestLst_Normal = new List<GetPitRequestListResult>();
                         }
 
-                        _lst.Add(new PitListItem {
-                            GetPitTicketLst = _ticketLst
-                        });
+                        if (GetPitRequestLst_WorkStart.Count() > 0) {
+                            var _ticketQuery_WorkStart = from item in GetPitRequestLst_WorkStart
+                                                         group item by new {
+                                                             item.TicketNumber,
+                                                             item.AgentCodeIn,
+                                                             item.AgentCode,
+                                                             item.AgentCodeInDisplay,
+                                                             item.AgentCName,
+                                                             item.ReferTable,
+                                                             item.ReferRID,
+                                                             item.CustType,
+                                                             item.CustReferRID,
+                                                             item.CustName,
+                                                             item.CustTel,
+                                                             item.TicketRecStatus,
+                                                             item.FollowByStaffName,
+                                                             item.IsIVR,
+                                                             item.IsSecretPlay,
+                                                             item.IsCashSecretPlay,
+                                                             item.IsCreditSecretPlay,
+                                                             item.IsPriority,
+                                                             item.AUCOMM,
+                                                             item.AUIOU,
+                                                             item.AUSTORE
+                                                         } into x
+                                                         select new PitTicketItemModel_WorkStart {
+                                                             TicketNumber = x.Key.TicketNumber,
+                                                             AgentCodeIn = x.Key.AgentCodeIn,
+                                                             AgentCode = x.Key.AgentCode,
+                                                             AgentCodeInDisplay = x.Key.AgentCodeInDisplay,
+                                                             AgentCName = x.Key.AgentCName,
+                                                             ReferTable = x.Key.ReferTable,
+                                                             ReferRID = x.Key.ReferRID ?? 0,
+                                                             CustType = x.Key.CustType,
+                                                             CustReferRID = x.Key.CustReferRID ?? 0,
+                                                             CustName = x.Key.CustName,
+                                                             CustTel = x.Key.CustTel,
+                                                             TicketRecStatus = x.Key.TicketRecStatus ?? 'W',
+                                                             FollowByStaffName = x.Key.FollowByStaffName,
+                                                             IsIVR = x.Key.IsIVR ?? 'N',
+                                                             IsSecretPlay = x.Key.IsSecretPlay ?? 'N',
+                                                             IsCashSecretPlay = x.Key.IsCashSecretPlay ?? 'N',
+                                                             IsCreditSecretPlay = x.Key.IsCreditSecretPlay ?? 'N',
+                                                             IsPriority = x.Key.IsPriority ?? 'N',
+                                                             AUCOMM = x.Key.AUCOMM ?? 'N',
+                                                             AUIOU = x.Key.AUIOU ?? 'N',
+                                                             AUSTORE = x.Key.AUSTORE ?? 'N'
+                                                         };
+                            List<PitListItem> _lst_WorkStart = new List<PitListItem>();
 
-                        this.PitItemLst = _lst;
+                            List<PitTicketItemModel_WorkStart> _ticketLst_WorkStart = new List<PitTicketItemModel_WorkStart>();
+
+
+
+
+                            foreach (PitTicketItemModel_WorkStart item in _ticketQuery_WorkStart) {
+                                var _ticketItem_WorkStart = GetPitRequestLst_WorkStart.Where(x => x.TicketNumber == item.TicketNumber).ToList();
+                                item.GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
+                                item.GetPitRequestLst_WorkStart = _ticketItem_WorkStart.ToList();
+                                //2019-3-27 預設所有ROW 都是打開的
+                                item.IsShowRequestDtl = true;
+                                _ticketLst_WorkStart.Add(item);
+                            }
+
+                            _lst_WorkStart.Add(new PitListItem {
+                                GetPitTicketLst_WorkStart = _ticketLst_WorkStart
+                            });
+
+                            this.PitItemLst_WorkStart = _lst_WorkStart;
+                        } else {
+                            GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
+                        }
 
                         if (_spvm != null) {
                             _spvm.ShowShortSearchPanel();
@@ -432,18 +597,32 @@ namespace RollsMary.Rolling.ViewModel {
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
 
-        private void OnShowTabRequestDtl(object pData) {
+        private void OnShowTabRequestDtl_Normal(object pData) {
             ((PitListItem)pData).IsShowTabRequestDtl = ((PitListItem)pData).IsShowTabRequestDtl != true ? true : false;
 
-            (from p in ((PitListItem)pData).GetPitTicketLst select p).ToList()
+            (from p in ((PitListItem)pData).GetPitTicketLst_Normal select p).ToList()
                                                                            .ForEach(
                                                                                      x => {
                                                                                          x.IsShowRequestDtl = ((PitListItem)pData).IsShowTabRequestDtl;
                                                                                      });
         }
 
-        private void OnShowSubRequestDtl(object pData) {
-            ((PitTicketItemModel)pData).IsShowRequestDtl = ((PitTicketItemModel)pData).IsShowRequestDtl != true ? true : false;
+        private void OnShowTabRequestDtl_WorkStart(object pData) {
+            ((PitListItem)pData).IsShowTabRequestDtl = ((PitListItem)pData).IsShowTabRequestDtl != true ? true : false;
+
+            (from p in ((PitListItem)pData).GetPitTicketLst_WorkStart select p).ToList()
+                                                                           .ForEach(
+                                                                                     x => {
+                                                                                         x.IsShowRequestDtl = ((PitListItem)pData).IsShowTabRequestDtl;
+                                                                                     });
+        }
+
+        private void OnShowSubRequestDtl_Normal(object pData) {
+            ((PitTicketItemModel_Normal)pData).IsShowRequestDtl = ((PitTicketItemModel_Normal)pData).IsShowRequestDtl != true ? true : false;
+        }
+
+        private void OnShowSubRequestDtl_WorkStart(object pData) {
+            ((PitTicketItemModel_WorkStart)pData).IsShowRequestDtl = ((PitTicketItemModel_WorkStart)pData).IsShowRequestDtl != true ? true : false;
         }
 
         private void OnProgress(object pData) {
@@ -501,63 +680,112 @@ namespace RollsMary.Rolling.ViewModel {
 
                 _pitReqData = (GetPitRequestListResult)pData;
 
-                switch (_pitReqData.TranType) {
-                    case "DEPOSIT":
-                    case "WITHDRAWAL":
-                    case "TRANSFER":
-                        // Call 綜合理財
-                        Call_FinancialCentre(_pitReqData);
-                        break;
+                switch (_pitReqData.ShowType) {
+                    //case "DEPOSIT":
+                    //case "WITHDRAWAL":
+                    //case "TRANSFER":
+                    //    // Call 綜合理財
+                    //    Call_FinancialCentre(_pitReqData);
+                    //    break;
 
-                    case "ADDCAPITAL":
-                        if (_pitReqData.CashFlow == "CHIPI") {
+                    case "A":
+                        // Call 一條龍
+                        if (_pitReqData.RollType == "CHIPI") {
                             Call_CounterRolling(_pitReqData.RowID ?? 0, _pitReqData.RollTranNo ?? "", _pitReqData.Amt ?? 0);
                         } else {
                             Call_RollingCentre(_pitReqData.RowID ?? 0);
                         }
                         break;
-                    case "CHECKIN":
-                        // Call 一條龍
-                        Call_RollingCentre(_pitReqData.RowID ?? 0);
+                    case "B":
+                        //Call B數管理
+                        CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = _pitReqData.AgentCodeIn, wCapital = _pitReqData.Amt ?? 0, wCurrCode = _pitReqData.CurrCode }, ActionType.INSERT);
                         break;
 
-                    case "PAYCOMM":
-                        _rt.pCompNo = LoginInfo.wCompNo;
-                        _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
-                        _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
-                        _rt.pAction = "C";
-                        _rt.pSettleUUID = "";
-                        _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
+                        //case "PAYCOMM":
+                        //    _rt.pCompNo = LoginInfo.wCompNo;
+                        //    _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                        //    _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                        //    _rt.pAction = "C";
+                        //    _rt.pSettleUUID = "";
+                        //    _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
 
-                        Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                            bActionType = ActionType.UPDATE,
-                            bData = _rt
-                        });
-                        break;
+                        //    Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                        //        bActionType = ActionType.UPDATE,
+                        //        bData = _rt
+                        //    });
+                        //    break;
                 }
+
+
             }
         }
 
         private void OnFinish(object pData) {
+            if (pData != null) {
+                SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
 
+                _rt.pCompNo = LoginInfo.wCompNo;
+                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                _rt.pAction = "C";
+                _rt.pSettleUUID = "";
+                _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
+
+                Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                    bActionType = ActionType.UPDATE,
+                    bData = _rt
+                });
+            }
         }
 
         private void OnARolling(object pData) {
+            GetPitRequestListResult _pitReqData = new GetPitRequestListResult();
 
+            _pitReqData = (GetPitRequestListResult)pData;
+
+            if (_pitReqData.RollType == "CHIPI") {
+                Call_CounterRolling(_pitReqData.RowID ?? 0, _pitReqData.RollTranNo ?? "", _pitReqData.Amt ?? 0);
+            } else {
+                Call_RollingCentre(_pitReqData.RowID ?? 0);
+            }
         }
 
 
         private void OnBRolling(object pData) {
 
+            GetPitRequestListResult _pitReqData = new GetPitRequestListResult();
+            _pitReqData = (GetPitRequestListResult)pData;
+
+            CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = _pitReqData.AgentCodeIn, wCapital = _pitReqData.Amt ?? 0, wCurrCode = _pitReqData.CurrCode }, ActionType.INSERT);
         }
 
 
         private void OnConfirmIVR(object pData) {
+            if (MessageBox.Show(Lang.msgAskConfirmChipTranB, Lang.msgIVRAccessRightNotMatchShowType, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                return;
+            } else {
 
+            }
         }
 
         private void OnRedoIVR(object pData) {
+            var _rt = pData as GetPitRequestListResult;
 
+            if (SysInfo.IsTelB) {
+                CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
+                    IVRType = IVRType.CHECKING_PWD,
+                    pAgentCodeIn = _rt.AgentCodeIn,
+                    pUpLvlAgentCodeIn = "",
+                    pType = ""
+                });
+            } else {
+                CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
+                    IVRType = IVRType.CHECKING_PWD,
+                    pAgentCodeIn = _rt.AgentCodeIn,
+                    pUpLvlAgentCodeIn = "",
+                    pType = ""
+                });
+            }
         }
 
         private async void Save_Data(SetPitRequestCageActionRt pRt) {
@@ -570,31 +798,31 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private void Call_FinancialCentre(GetPitRequestListResult pitReqData) {
+        //private void Call_FinancialCentre(GetPitRequestListResult pitReqData) {
 
-            if (!string.IsNullOrEmpty(pitReqData.AgentCodeIn)) {
-                CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
-                    bAgentCodeIn = pitReqData.AgentCodeIn,
-                    pDisplayType = FinancialDisplayType.REQUEST,
-                    RequestDtl = new RequestModel() {
-                        TranType = pitReqData.TranType,
-                        CashFlow = pitReqData.CashFlow,
-                        Action = pitReqData.RequestAction,
-                        ToAgentCodeIn = pitReqData.ToAgentCodeIn,
-                        CurrCode = pitReqData.CurrCode,
-                        HaveIVR = pitReqData.IsIVR ?? 'N',
-                    },
-                    wCurrCode = pitReqData.CurrCode,
-                    RequestRID = pitReqData.RowID ?? 0,
-                    bFunctionCd = FunctionCd,
-                    bFlowCd = FunctionCd,
-                    wAmount = pitReqData.Amt ?? 0,
-                }, true, ActionType.NONE, false);
-            } else {
+        //    if (!string.IsNullOrEmpty(pitReqData.AgentCodeIn)) {
+        //        CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+        //            bAgentCodeIn = pitReqData.AgentCodeIn,
+        //            pDisplayType = FinancialDisplayType.REQUEST,
+        //            RequestDtl = new RequestModel() {
+        //                TranType = pitReqData.TranType,
+        //                CashFlow = pitReqData.RollType,
+        //                Action = "",
+        //                ToAgentCodeIn = pitReqData.AgentCodeIn,
+        //                CurrCode = pitReqData.CurrCode,
+        //                HaveIVR = pitReqData.IsIVR ?? 'N',
+        //            },
+        //            wCurrCode = pitReqData.CurrCode,
+        //            RequestRID = pitReqData.RowID ?? 0,
+        //            bFunctionCd = FunctionCd,
+        //            bFlowCd = FunctionCd,
+        //            wAmount = pitReqData.Amt ?? 0,
+        //        }, true, ActionType.NONE, false);
+        //    } else {
 
-                ShowMessage(DialogType.Error, Lang.global_msgInfoAgentRequired);
-            }
-        }
+        //        ShowMessage(DialogType.Error, Lang.global_msgInfoAgentRequired);
+        //    }
+        //}
 
         private async void Call_RollingCentre(long pRowID) {
 
@@ -636,12 +864,21 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private List<PitTicketItemModel> _GetPitTicketLst;
-        public List<PitTicketItemModel> GetPitTicketLst {
-            get { return _GetPitTicketLst; }
+        private List<PitTicketItemModel_Normal> _GetPitTicketLst_Normal;
+        public List<PitTicketItemModel_Normal> GetPitTicketLst_Normal {
+            get { return _GetPitTicketLst_Normal; }
             set {
-                _GetPitTicketLst = value;
-                OnPropertyChanged("GetPitTicketLst");
+                _GetPitTicketLst_Normal = value;
+                OnPropertyChanged("GetPitTicketLst_Normal");
+            }
+        }
+
+        private List<PitTicketItemModel_WorkStart> _GetPitTicketLst_WorkStart;
+        public List<PitTicketItemModel_WorkStart> GetPitTicketLst_WorkStart {
+            get { return _GetPitTicketLst_WorkStart; }
+            set {
+                _GetPitTicketLst_WorkStart = value;
+                OnPropertyChanged("GetPitTicketLst_WorkStart");
             }
         }
 
@@ -653,7 +890,7 @@ namespace RollsMary.Rolling.ViewModel {
         }
     }
 
-    public class PitTicketItemModel : INotifyPropertyChanged {
+    public class PitTicketItemModel_Normal : INotifyPropertyChanged {
 
         private bool _IsShowRequestDtl = false;
         public bool IsShowRequestDtl {
@@ -680,14 +917,17 @@ namespace RollsMary.Rolling.ViewModel {
         public string UpdByStaffName { get; set; }
         public DateTime UpdDT { get; set; }
 
-        private List<GetPitRequestListResult> _GetPitRequestLst;
-        public List<GetPitRequestListResult> GetPitRequestLst {
+        private List<GetPitRequestListResult> _GetPitRequestLst_Normal;
+        public List<GetPitRequestListResult> GetPitRequestLst_Normal {
             get {
-                return _GetPitRequestLst;
+                if (_GetPitRequestLst_Normal == null) {
+                    _GetPitRequestLst_Normal = new List<GetPitRequestListResult>();
+                }
+                return _GetPitRequestLst_Normal;
             }
             set {
-                _GetPitRequestLst = value;
-                OnPropertyChanged("GetPitRequestLst");
+                _GetPitRequestLst_Normal = value;
+                OnPropertyChanged("GetPitRequestLst_Normal");
             }
         }
 
@@ -696,5 +936,64 @@ namespace RollsMary.Rolling.ViewModel {
             PropertyChangedEventHandler changed = PropertyChanged;
             if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
         }
+        public char IsPriority { get; set; }
+        public char AUCOMM { get; set; }
+        public char AUIOU { get; set; }
+        public char AUSTORE { get; set; }
+    }
+
+    public class PitTicketItemModel_WorkStart : INotifyPropertyChanged {
+
+        private bool _IsShowRequestDtl = false;
+        public bool IsShowRequestDtl {
+            get { return _IsShowRequestDtl; }
+            set {
+                _IsShowRequestDtl = value;
+                OnPropertyChanged("IsShowRequestDtl");
+            }
+        }
+        public string TicketNumber { get; set; }
+        public string AgentCodeIn { get; set; }
+        public string AgentCode { get; set; }
+        public string AgentCodeInDisplay { get; set; }
+        public string AgentCName { get; set; }
+        public string ReferTable { get; set; }
+        public long ReferRID { get; set; }
+        public string CustType { get; set; }
+        public string CustName { get; set; }
+        public long CustReferRID { get; set; }
+        public string CustTel { get; set; }
+        public char IsIVR { get; set; }
+        public char TicketRecStatus { get; set; }
+        public string FollowByStaffName { get; set; }
+        public string UpdByStaffName { get; set; }
+        public DateTime UpdDT { get; set; }
+
+        private List<GetPitRequestListResult> _GetPitRequestLst_WorkStart;
+        public List<GetPitRequestListResult> GetPitRequestLst_WorkStart {
+            get {
+                if (_GetPitRequestLst_WorkStart == null) {
+                    _GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
+                }
+                return _GetPitRequestLst_WorkStart;
+            }
+            set {
+                _GetPitRequestLst_WorkStart = value;
+                OnPropertyChanged("GetPitRequestLst_WorkStart");
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(string propertyName) {
+            PropertyChangedEventHandler changed = PropertyChanged;
+            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+        }
+        public char IsSecretPlay { get; set; }
+        public char IsCashSecretPlay { get; set; }
+        public char IsCreditSecretPlay { get; set; }
+        public char IsPriority { get; set; }
+        public char AUCOMM { get; set; }
+        public char AUIOU { get; set; }
+        public char AUSTORE { get; set; }
     }
 }

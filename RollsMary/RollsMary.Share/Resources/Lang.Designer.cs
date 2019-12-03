@@ -13984,6 +13984,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開數類型和帳房權限不合乎, 請問是否繼續進行操作.
+        /// </summary>
+        public static string msgIVRAccessRightNotMatchShowType {
+            get {
+                return ResourceManager.GetString("msgIVRAccessRightNotMatchShowType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請先進行電話認證.
         /// </summary>
         public static string msgIVRError {

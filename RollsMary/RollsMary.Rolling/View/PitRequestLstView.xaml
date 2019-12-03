@@ -65,12 +65,17 @@
                                         <TextBlock
                                             Margin="0,0,5,0"
                                             Style="{StaticResource TextStyle_Data}"
-                                            Text="{x:Static lang:Lang.txtNormalCageRequest}" />
+                                            Text="">
+                                            <Run Text="{x:Static lang:Lang.txtNormalCageRequest}" />
+                                            <Run Text="(" />
+                                            <Run Text="{Binding NormalPitRequestCount}" />
+                                            <Run Text=")" />
+                                        </TextBlock>
                                     </StackPanel>
 
                                 </TabItem.Header>
 
-                                <ItemsControl ItemsSource="{Binding PitItemLst, IsAsync=True}">
+                                <ItemsControl ItemsSource="{Binding PitItemLst_Normal, IsAsync=True}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <Grid Margin="0,0,0,10" Background="#f9f9f9">
@@ -93,7 +98,7 @@
                                                     GridLinesVisibility="None"
                                                     IsReadOnly="True"
                                                     IsSynchronizedWithCurrentItem="True"
-                                                    ItemsSource="{Binding GetPitTicketLst, IsAsync=True}"
+                                                    ItemsSource="{Binding GetPitTicketLst_Normal, IsAsync=True}"
                                                     RowDetailsVisibilityMode="Visible"
                                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
@@ -214,14 +219,14 @@
                                                                                     <Button
                                                                                         HorizontalAlignment="Left"
                                                                                         VerticalAlignment="Bottom"
-                                                                                        Command="{Binding Path=DataContext.ShowTabRequestDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                        Command="{Binding Path=DataContext.ShowTabRequestDtlCommand_Normal, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                         CommandParameter="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
                                                                                         Style="{StaticResource ButtonStyle_ListView_Down_List}"
                                                                                         Visibility="{Binding DataContext.IsShowTabRequestDtl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
                                                                                     <Button
                                                                                         HorizontalAlignment="Left"
                                                                                         VerticalAlignment="Bottom"
-                                                                                        Command="{Binding Path=DataContext.ShowTabRequestDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                        Command="{Binding Path=DataContext.ShowTabRequestDtlCommand_Normal, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                         CommandParameter="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
                                                                                         Style="{StaticResource ButtonStyle_ListView_Up_List}"
                                                                                         Visibility="{Binding DataContext.IsShowTabRequestDtl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}, Converter={StaticResource BoolToVisibilityConverter}}" />
@@ -238,13 +243,13 @@
                                                                 <DataTemplate>
                                                                     <Grid>
                                                                         <Button
-                                                                            Command="{Binding Path=DataContext.ShowSubRequestDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                            Command="{Binding Path=DataContext.ShowSubRequestDtlCommand_Normal, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                             CommandParameter="{Binding}"
                                                                             Style="{StaticResource ButtonStyle_ListView_Down_List}"
                                                                             Visibility="{Binding IsShowRequestDtl, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
                                                                         <Button
                                                                             Height="50"
-                                                                            Command="{Binding Path=DataContext.ShowSubRequestDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                            Command="{Binding Path=DataContext.ShowSubRequestDtlCommand_Normal, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                             CommandParameter="{Binding}"
                                                                             Style="{StaticResource ButtonStyle_ListView_Up_List}"
                                                                             Visibility="{Binding IsShowRequestDtl, Converter={StaticResource BoolToVisibilityConverter}}" />
@@ -301,19 +306,19 @@
                                                                                 Width="50"
                                                                                 HorizontalAlignment="Center"
                                                                                 VerticalAlignment="Center"
-                                                                                IsChecked="{Binding IsAuComm, Converter={converter:BoolYNConverter}}"
+                                                                                IsChecked="{Binding AUCOMM, Converter={converter:BoolYNConverter}}"
                                                                                 IsEnabled="False" />
                                                                             <CheckBox
                                                                                 Width="50"
                                                                                 HorizontalAlignment="Center"
                                                                                 VerticalAlignment="Center"
-                                                                                IsChecked="{Binding IsAuStore, Converter={converter:BoolYNConverter}}"
+                                                                                IsChecked="{Binding AUSTORE, Converter={converter:BoolYNConverter}}"
                                                                                 IsEnabled="False" />
                                                                             <CheckBox
                                                                                 Width="50"
                                                                                 HorizontalAlignment="Center"
                                                                                 VerticalAlignment="Center"
-                                                                                IsChecked="{Binding IsAuIOU, Converter={converter:BoolYNConverter}}"
+                                                                                IsChecked="{Binding AUIOU, Converter={converter:BoolYNConverter}}"
                                                                                 IsEnabled="False" />
                                                                         </StackPanel>
                                                                     </StackPanel>
@@ -329,7 +334,7 @@
                                                                     <CheckBox
                                                                         HorizontalAlignment="Center"
                                                                         VerticalAlignment="Center"
-                                                                        IsChecked="{Binding IsIVR, Converter={converter:BoolYNConverter}}"
+                                                                        IsChecked="{Binding IsPriority, Converter={converter:BoolYNConverter}}"
                                                                         IsEnabled="False" />
                                                                 </DataTemplate>
                                                             </DataGridTemplateColumn.CellTemplate>
@@ -352,7 +357,7 @@
                                                                     <Button
                                                                         Grid.Row="0"
                                                                         Grid.Column="0"
-                                                                        Command="{Binding Path=DataContext.ShowSubRequestDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                        Command="{Binding Path=DataContext.ShowSubRequestDtlCommand_Normal, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                         CommandParameter="{Binding}"
                                                                         Style="{StaticResource ButtonStyle_ListView_SubUp_List}" />
 
@@ -360,7 +365,7 @@
                                                                         x:Name="lvPaymentSolution"
                                                                         Grid.Row="0"
                                                                         Grid.Column="1"
-                                                                        ItemsSource="{Binding GetPitRequestLst, IsAsync=True}"
+                                                                        ItemsSource="{Binding GetPitRequestLst_Normal, IsAsync=True}"
                                                                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                                                         Tag="GetPitRequestLstResult">
@@ -414,8 +419,8 @@
                                                                                             <Button
                                                                                                 Command="{Binding Path=DataContext.FinishCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.global_txtComplete}" />
-                                                                                            <!--  Visibility="{Binding RecStatus, ConverterParameter='W', Converter={converter:ComparisonConverter CompareType=Equals}}"  -->
+                                                                                                Content="{x:Static lang:Lang.global_txtComplete}"
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -423,10 +428,10 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
-                                                                                                Command="{Binding Path=DataContext.ActionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                Command="{Binding Path=DataContext.ProgressCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtFollowAction}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -546,12 +551,17 @@
                                         <TextBlock
                                             Margin="0,0,5,0"
                                             Style="{StaticResource TextStyle_Data}"
-                                            Text="{x:Static lang:Lang.txtStartCageRequest}" />
+                                            Text="">
+                                            <Run Text="{x:Static lang:Lang.txtStartCageRequest}" />
+                                            <Run Text="(" />
+                                            <Run Text="{Binding WorkStartPitRequestCount}" />
+                                            <Run Text=")" />
+                                        </TextBlock>
                                     </StackPanel>
 
                                 </TabItem.Header>
 
-                                <ItemsControl ItemsSource="{Binding PitItemLst, IsAsync=True}">
+                                <ItemsControl ItemsSource="{Binding PitItemLst_WorkStart, IsAsync=True}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <Grid Margin="0,0,0,10" Background="#f9f9f9">
@@ -574,7 +584,7 @@
                                                     GridLinesVisibility="None"
                                                     IsReadOnly="True"
                                                     IsSynchronizedWithCurrentItem="True"
-                                                    ItemsSource="{Binding GetPitTicketLst, IsAsync=True}"
+                                                    ItemsSource="{Binding GetPitTicketLst_WorkStart, IsAsync=True}"
                                                     RowDetailsVisibilityMode="Visible"
                                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
@@ -651,14 +661,14 @@
                                                                                     <Button
                                                                                         HorizontalAlignment="Left"
                                                                                         VerticalAlignment="Bottom"
-                                                                                        Command="{Binding Path=DataContext.ShowTabRequestDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                        Command="{Binding Path=DataContext.ShowTabRequestDtlCommand_WorkStart, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                         CommandParameter="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
                                                                                         Style="{StaticResource ButtonStyle_ListView_Down_List}"
                                                                                         Visibility="{Binding DataContext.IsShowTabRequestDtl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
                                                                                     <Button
                                                                                         HorizontalAlignment="Left"
                                                                                         VerticalAlignment="Bottom"
-                                                                                        Command="{Binding Path=DataContext.ShowTabRequestDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                        Command="{Binding Path=DataContext.ShowTabRequestDtlCommand_WorkStart, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                         CommandParameter="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
                                                                                         Style="{StaticResource ButtonStyle_ListView_Up_List}"
                                                                                         Visibility="{Binding DataContext.IsShowTabRequestDtl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}, Converter={StaticResource BoolToVisibilityConverter}}" />
@@ -675,13 +685,13 @@
                                                                 <DataTemplate>
                                                                     <Grid>
                                                                         <Button
-                                                                            Command="{Binding Path=DataContext.ShowSubRequestDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                            Command="{Binding Path=DataContext.ShowSubRequestDtlCommand_WorkStart, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                             CommandParameter="{Binding}"
                                                                             Style="{StaticResource ButtonStyle_ListView_Down_List}"
                                                                             Visibility="{Binding IsShowRequestDtl, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
                                                                         <Button
                                                                             Height="50"
-                                                                            Command="{Binding Path=DataContext.ShowSubRequestDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                            Command="{Binding Path=DataContext.ShowSubRequestDtlCommand_WorkStart, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                             CommandParameter="{Binding}"
                                                                             Style="{StaticResource ButtonStyle_ListView_Up_List}"
                                                                             Visibility="{Binding IsShowRequestDtl, Converter={StaticResource BoolToVisibilityConverter}}" />
@@ -712,13 +722,24 @@
                                                         <DataGridTextColumn Binding="{Binding AgentCName}" Header="{x:Static lang:Lang.wAgentName}" />
                                                         <DataGridTextColumn Binding="{Binding CustType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestCustTypeLst.Options}}" Header="{x:Static lang:Lang.txtOperatorType}" />
                                                         <DataGridTextColumn Binding="{Binding CustName}" Header="{x:Static lang:Lang.txtOperator}" />
-                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.global_txtBNumber_X}">
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wLabelCashSecretPlay}">
                                                             <DataGridTemplateColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <CheckBox
                                                                         HorizontalAlignment="Center"
                                                                         VerticalAlignment="Center"
-                                                                        IsChecked="{Binding IsBNumber_X, Converter={converter:BoolYNConverter}}"
+                                                                        IsChecked="{Binding IsCashSecretPlay, Converter={converter:BoolYNConverter}}"
+                                                                        IsEnabled="False" />
+                                                                </DataTemplate>
+                                                            </DataGridTemplateColumn.CellTemplate>
+                                                        </DataGridTemplateColumn>
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wLabelCreditSecretPlay}">
+                                                            <DataGridTemplateColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <CheckBox
+                                                                        HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center"
+                                                                        IsChecked="{Binding IsCreditSecretPlay, Converter={converter:BoolYNConverter}}"
                                                                         IsEnabled="False" />
                                                                 </DataTemplate>
                                                             </DataGridTemplateColumn.CellTemplate>
@@ -812,7 +833,7 @@
                                                                     <Button
                                                                         Grid.Row="0"
                                                                         Grid.Column="0"
-                                                                        Command="{Binding Path=DataContext.ShowSubRequestDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                        Command="{Binding Path=DataContext.ShowSubRequestDtlCommand_WorkStart, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                         CommandParameter="{Binding}"
                                                                         Style="{StaticResource ButtonStyle_ListView_SubUp_List}" />
 
@@ -820,7 +841,7 @@
                                                                         x:Name="lvPaymentSolution"
                                                                         Grid.Row="0"
                                                                         Grid.Column="1"
-                                                                        ItemsSource="{Binding GetPitRequestLst, IsAsync=True}"
+                                                                        ItemsSource="{Binding GetPitRequestLst_WorkStart, IsAsync=True}"
                                                                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                                                         Tag="GetPitRequestLstResult">
@@ -833,7 +854,8 @@
                                                                                             <Button
                                                                                                 Command="{Binding Path=DataContext.ARollingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtARolling_RollingCenter}" />
+                                                                                                Content="{x:Static lang:Lang.txtARolling_RollingCenter}"
+                                                                                                Visibility="{Binding IsSecretPlay, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -843,7 +865,8 @@
                                                                                             <Button
                                                                                                 Command="{Binding Path=DataContext.BRollingcommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtBRolling_Management}" />
+                                                                                                Content="{x:Static lang:Lang.txtBRolling_Management}"
+                                                                                                Visibility="{Binding IsSecretPlay, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -853,7 +876,8 @@
                                                                                             <Button
                                                                                                 Command="{Binding Path=DataContext.ActionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.global_txtInProgress}" />
+                                                                                                Content="{x:Static lang:Lang.global_txtInProgress}"
+                                                                                                Visibility="{Binding IsSecretPlay, ConverterParameter='N', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -901,7 +925,7 @@
                                                                                 </GridViewColumn>
                                                                                 <GridViewColumn
                                                                                     Width="auto"
-                                                                                    DisplayMemberBinding="{Binding TranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestTranTypeLst.Options}}"
+                                                                                    DisplayMemberBinding="{Binding ShowType}"
                                                                                     Header="{x:Static lang:Lang.txtRollingType}" />
                                                                                 <GridViewColumn
                                                                                     Width="auto"
@@ -915,14 +939,14 @@
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding CurrCode}"
                                                                                     Header="{x:Static lang:Lang.wCurrCode}" />
-                                                                                <GridViewColumn
+                                                                                <!--<GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding CashFlow, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestCashFlowLst.Options}}"
                                                                                     Header="{x:Static lang:Lang.txtCashFlow}" />
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding RequestAction, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestActionLst.Options}}"
-                                                                                    Header="{x:Static lang:Lang.wAction}" />
+                                                                                    Header="{x:Static lang:Lang.wAction}" />-->
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding ReferNo}"

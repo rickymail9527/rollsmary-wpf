@@ -33140,4 +33140,7 @@
   <data name="txtRollingType" xml:space="preserve">
     <value>開數類型</value>
   </data>
+  <data name="msgIVRAccessRightNotMatchShowType" xml:space="preserve">
+    <value>開數類型和帳房權限不合乎, 請問是否繼續進行操作</value>
+  </data>
 </root>
