@@ -1707,7 +1707,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 pRowID = _lst.FirstOrDefault().RequestID,
                                 pCompNo = 95
                             };
-                            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                            //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                            _smsResultMsg = _smsInfo.SetOneTimePassword(pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), pRt.AgentId.ToString(), (_lst.FirstOrDefault().OneTimePassword ?? 0).ToString(), _lst.FirstOrDefault().RequestID);
                         }
                     } else if (_errCode == 1001) {
                         _rp.Message = "三小時內已超過驗證上限";
