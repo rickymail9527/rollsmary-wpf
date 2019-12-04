@@ -221,5 +221,8 @@ namespace RollsMary.Data.RequestModels.SMS {
 
         [DataMember]
         public string pYearMth { get; set; }
+
+        [DataMember]
+        public string pIsSendVIPFollow { get; set; }
     }
 }

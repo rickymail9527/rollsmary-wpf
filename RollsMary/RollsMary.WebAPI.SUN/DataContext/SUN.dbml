@@ -1656,6 +1656,27 @@
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetGroupContact_ByAgentCodeIn" Method="GetGroupContact_ByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetGroupContact_ByAgentCodeInResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ContactType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ContactRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="RollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentInfoByQR" Method="SUN_GetAgentInfoByQR">
+    <Parameter Name="pAgentCodeIn" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetAgentInfoByQRResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.SUN_GetAgent" Method="SUN_GetAgent">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
@@ -1699,25 +1720,12 @@
       <Column Name="wBigPlayer_5000" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetGroupContact_ByAgentCodeIn" Method="GetGroupContact_ByAgentCodeIn">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetGroupContact_ByAgentCodeInResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="ContactType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="ContactRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="RollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="RecStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUN_GetAgentInfoByQR" Method="SUN_GetAgentInfoByQR">
-    <Parameter Name="pAgentCodeIn" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SUN_GetAgentInfoByQRResult">
+  <Function Name="apiGet.SUN_GetAgentFollower" Method="SUN_GetAgentFollower">
+    <Parameter Name="pAgentList" Type="System.String" DbType="NVarChar(MAX)" />
+    <ElementType Name="SUN_GetAgentFollowerResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMainFollowerGroup" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wMainFollower" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

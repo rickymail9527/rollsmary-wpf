@@ -204,6 +204,7 @@
     <Compile Include="Extend\GetDelCompRIDLstResult.cs" />
     <Compile Include="Extend\GetPokerTran_ByRowIDResult.cs" />
     <Compile Include="Extend\GetQueProcsResult.cs" />
+    <Compile Include="Extend\GetSMSAgentAccountType_GResult.cs" />
     <Compile Include="Extend\GetSMSAirTicketBookingWait_ReminderResult.cs" />
     <Compile Include="Extend\GetSMSOperateTableHisResult.cs" />
     <Compile Include="Extend\GetSMSTourGuideBookingResult.cs" />

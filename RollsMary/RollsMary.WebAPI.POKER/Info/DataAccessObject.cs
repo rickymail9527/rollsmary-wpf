@@ -1707,7 +1707,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 pRowID = _lst.FirstOrDefault().RequestID,
                                 pCompNo = 95
                             };
-                            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                            //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                            _smsResultMsg = _smsInfo.SetOneTimePassword(pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), pRt.AgentId.ToString(), (_lst.FirstOrDefault().OneTimePassword ?? 0).ToString(), _lst.FirstOrDefault().RequestID);
                         }
                     } else if (_errCode == 1001) {
                         _rp.Message = "三小時內已超過驗證上限";
@@ -1872,6 +1873,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             return _rp;
         }
 
+        //5.1
         public ResetPasswordRp EncryptPW() {
             ResetPasswordRp _rp = new ResetPasswordRp();
             DateTime _now = DateTime.UtcNow;
@@ -1896,6 +1898,41 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
+            return _rp;
+        }
+
+        //5.2
+        public CheckAppChangeRp CheckAppChange() {
+            CheckAppChangeRp _rp = new CheckAppChangeRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    List<GetSysTableValue_ByItemCodeResult> _lst = new List<GetSysTableValue_ByItemCodeResult>();
+                    GetSysTableValue_ByItemCodeResult _rtn = new GetSysTableValue_ByItemCodeResult();
+                    _lst = _dc.GetSysTableValue_ByItemCode("Is_Enable_APP_Change").ToList();
+                    _rp.IsEnable = _lst.Select(s => s.ItemValue).FirstOrDefault() ?? "";
+
+                    _lst = _dc.GetSysTableValue_ByItemCode("Check_Ver_APP_Change_APK").ToList();
+                    _rp.CheckVersion_Android = _lst.Select(s => s.ItemValue).FirstOrDefault() ?? "";
+
+                    _lst = _dc.GetSysTableValue_ByItemCode("Check_Ver_APP_Change_IPA").ToList();
+                    _rp.CheckVersion_IOS = _lst.Select(s => s.ItemValue).FirstOrDefault() ?? "";
+
+                }
+                //    _rp.CheckVersion_Android = "2.3.5";
+                //_rp.CheckVersion_IOS = "2.3.5";
+                //_rp.IsEnable = "Y";
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+
+
+            Logging("checkAppChange", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 

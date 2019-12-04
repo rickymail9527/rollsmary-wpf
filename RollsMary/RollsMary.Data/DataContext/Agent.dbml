@@ -6611,18 +6611,6 @@
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentTypeLabelElite" Method="GetAgentTypeLabelElite">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetAgentTypeLabelEliteResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wLabel" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wColorA" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wColorB" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wTextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentCommDrinkDtl_Agent" Method="GetAgentCommDrinkDtl_Agent">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -7133,23 +7121,20 @@
       <Column Name="wIsShareAgentLvl" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spa.DailyAgentAccountTypeUpDownV4" Method="DailyAgentAccountTypeUpDownV4">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pIsUpdate" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pIsKeepLog" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pIsManual" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="DailyAgentAccountTypeUpDownV4Result">
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+  <Function Name="spq.GetAgentTypeLabelElite" Method="GetAgentTypeLabelElite">
+    <Parameter Name="pAgentCodeInLst" Type="System.String" DbType="VarChar(MAX)" />
+    <ElementType Name="GetAgentTypeLabelEliteResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAccountTypeFm" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAccountTypeTo" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRollingAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wIsManual" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wMemberDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wLevelDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLabelCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLabelTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="spa.ImmediatelyAgentAccountTypeUpDownV4" Method="ImmediatelyAgentAccountTypeUpDownV4">
+    <Parameter Name="pAgentList" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

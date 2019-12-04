@@ -40,9 +40,9 @@ namespace RollsMary.Share.Global.OptionLst {
             // OP#25342 尊華會
             __lstImage.Add(new Option() { Key = "N01", Title = "/RollsMary.Share;Component/Resources/images/Card_N01.jpg" });
             __lstImage.Add(new Option() { Key = "G01", Title = "/RollsMary.Share;Component/Resources/images/Card_G01.jpg" });
-            __lstImage.Add(new Option() { Key = "G02", Title = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
+            __lstImage.Add(new Option() { Key = "G02", Title = "/RollsMary.Share;Component/Resources/images/Card_G02.jpg" });
             __lstImage.Add(new Option() { Key = "G03", Title = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
-            __lstImage.Add(new Option() { Key = "G04", Title = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
+            __lstImage.Add(new Option() { Key = "G04", Title = "/RollsMary.Share;Component/Resources/images/Card_G04.jpg" });
             __lstImage.Add(new Option() { Key = "G05", Title = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
             __lstImage.Add(new Option() { Key = "G06", Title = "/RollsMary.Share;Component/Resources/images/Card_G06.jpg" });
             __lstImage.Add(new Option() { Key = "A01", Title = "/RollsMary.Share;Component/Resources/images/Card_A01.jpg" });
@@ -56,9 +56,9 @@ namespace RollsMary.Share.Global.OptionLst {
             __normallst.Add(new Option() { Key = "N01", Title = Lang.global_txtAgentAccountType_N01, Icon = "/RollsMary.Share;Component/Resources/images/Card_N01.jpg" });
 
             __gamblerslst.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G01, Icon = "/RollsMary.Share;Component/Resources/images/Card_G01.jpg" });
-            __gamblerslst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02, Icon = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
+            __gamblerslst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02, Icon = "/RollsMary.Share;Component/Resources/images/Card_G02.jpg" });
             __gamblerslst.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G03, Icon = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
-            __gamblerslst.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G04, Icon = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
+            __gamblerslst.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G04, Icon = "/RollsMary.Share;Component/Resources/images/Card_G04.jpg" });
             __gamblerslst.Add(new Option() { Key = "G05", Title = Lang.global_txtAgentAccountType_G05, Icon = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
             __gamblerslst.Add(new Option() { Key = "G06", Title = Lang.global_txtAgentAccountType_G06, Icon = "/RollsMary.Share;Component/Resources/images/Card_G06.jpg" });
 

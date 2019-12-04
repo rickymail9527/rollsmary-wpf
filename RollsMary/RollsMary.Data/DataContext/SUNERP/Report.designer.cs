@@ -174,6 +174,13 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCompNo, pCageCodeIn, pFDate, pTDate);
 			return ((ISingleResult<GetRptRoveTranDetailResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentAccTypeGInternalCond")]
+		public ISingleResult<GetRptAgentAccTypeGInternalCondResult> GetRptAgentAccTypeGInternalCond([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pSpecialAccountType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pSpecialAccountType);
+			return ((ISingleResult<GetRptAgentAccTypeGInternalCondResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptTelebeWalletTranResult
@@ -4999,6 +5006,176 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._Remark != value))
 				{
 					this._Remark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAgentAccTypeGInternalCondResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Old;
+		
+		private string _AgentCName;
+		
+		private string _AccountTypeName;
+		
+		private string _SpecialAccountTypeName;
+		
+		private string _ConditionStr;
+		
+		private decimal _CurMthWinLossAPlay10k;
+		
+		private decimal _CurMthWinLossBPlay10k;
+		
+		private string _MDFollowStr;
+		
+		public GetRptAgentAccTypeGInternalCondResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="NVarChar(20)")]
+		public string AgentCode_Old
+		{
+			get
+			{
+				return this._AgentCode_Old;
+			}
+			set
+			{
+				if ((this._AgentCode_Old != value))
+				{
+					this._AgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string AccountTypeName
+		{
+			get
+			{
+				return this._AccountTypeName;
+			}
+			set
+			{
+				if ((this._AccountTypeName != value))
+				{
+					this._AccountTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SpecialAccountTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string SpecialAccountTypeName
+		{
+			get
+			{
+				return this._SpecialAccountTypeName;
+			}
+			set
+			{
+				if ((this._SpecialAccountTypeName != value))
+				{
+					this._SpecialAccountTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ConditionStr", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string ConditionStr
+		{
+			get
+			{
+				return this._ConditionStr;
+			}
+			set
+			{
+				if ((this._ConditionStr != value))
+				{
+					this._ConditionStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurMthWinLossAPlay10k", DbType="Decimal(18,4) NOT NULL")]
+		public decimal CurMthWinLossAPlay10k
+		{
+			get
+			{
+				return this._CurMthWinLossAPlay10k;
+			}
+			set
+			{
+				if ((this._CurMthWinLossAPlay10k != value))
+				{
+					this._CurMthWinLossAPlay10k = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurMthWinLossBPlay10k", DbType="Decimal(18,4) NOT NULL")]
+		public decimal CurMthWinLossBPlay10k
+		{
+			get
+			{
+				return this._CurMthWinLossBPlay10k;
+			}
+			set
+			{
+				if ((this._CurMthWinLossBPlay10k != value))
+				{
+					this._CurMthWinLossBPlay10k = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MDFollowStr", DbType="NVarChar(200)")]
+		public string MDFollowStr
+		{
+			get
+			{
+				return this._MDFollowStr;
+			}
+			set
+			{
+				if ((this._MDFollowStr != value))
+				{
+					this._MDFollowStr = value;
 				}
 			}
 		}
