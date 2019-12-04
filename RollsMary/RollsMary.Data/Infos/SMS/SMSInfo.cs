@@ -273,6 +273,10 @@ namespace RollsMary.Data.Infos.SMS {
                     _agent = _dc.GetAgent_ByKey(pAgentCodeIn).FirstOrDefault();
                 }
 
+                if (_agent == null) {
+                    _agent = new GetAgent_ByKeyResult();
+                    _agent.wWrittenLang = "HKG";
+                }
                 APISMSModel _APISMS = new APISMSModel();
                 if (_agent.wWrittenLang == "CHN" || _agent.wWrittenLang == "HKG") {
                     _APISMS.wDialCode = pDialCode;

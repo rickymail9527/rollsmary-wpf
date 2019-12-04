@@ -1693,8 +1693,8 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    //_rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).ToList();
-                    _rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3_Alex(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).Select(s => s.CastWithPropertyNames<GetAgentSummaryCredit_UpLvl_V3Result>()).ToList();
+                    _rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).ToList();
+                    //_rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3_Alex(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).Select(s => s.CastWithPropertyNames<GetAgentSummaryCredit_UpLvl_V3Result>()).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {

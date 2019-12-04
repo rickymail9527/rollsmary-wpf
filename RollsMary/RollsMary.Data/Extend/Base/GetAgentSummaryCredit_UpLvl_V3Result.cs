@@ -434,31 +434,31 @@ namespace RollsMary.Data.DataContext.BaseContext {
 
         #endregion
 
-        #region  For testing add Poker柴额
-        [DataMember]
-        private char _wPokerPropsUnlimit = 'N';
-        [DataMember]
-        public char wPokerPropsUnlimit {
-            get {
-                return _wPokerPropsUnlimit;
-            }
-            set {
-                _wPokerPropsUnlimit = value;
-            }
-        }
+        //#region  For testing add Poker柴额
+        //[DataMember]
+        //private char _wPokerPropsUnlimit = 'N';
+        //[DataMember]
+        //public char wPokerPropsUnlimit {
+        //    get {
+        //        return _wPokerPropsUnlimit;
+        //    }
+        //    set {
+        //        _wPokerPropsUnlimit = value;
+        //    }
+        //}
 
-        [DataMember]
-        private decimal _wPokerPropsCreditAmt = 0;
-        [DataMember]
-        public decimal wPokerPropsCreditAmt {
-            get {
-                return _wPokerPropsCreditAmt;
-            }
-            set {
-                _wPokerPropsCreditAmt = value;
-            }
-        }
-        #endregion
+        //[DataMember]
+        //private decimal _wPokerPropsCreditAmt = 0;
+        //[DataMember]
+        //public decimal wPokerPropsCreditAmt {
+        //    get {
+        //        return _wPokerPropsCreditAmt;
+        //    }
+        //    set {
+        //        _wPokerPropsCreditAmt = value;
+        //    }
+        //}
+        //#endregion
         //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     }
 }
