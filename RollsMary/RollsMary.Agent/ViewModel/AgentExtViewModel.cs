@@ -791,12 +791,12 @@ namespace RollsMary.Agent.ViewModel {
                     ParamJsonModel pJson = new ParamJsonModel() {
                         pDate = DateTime.UtcNow.AddHours(8),
                         TestModel = 0,
-                        UpdDataSource = "",
+                        UpdDataSource = "AgentExtViewModel",
                         UpdDataAction = "MANUAL_RECAL",
                         UpdDataTableName = "",
                         UpdDataTableRid = 0,
                         Remark = Lang.txtUpdateAccountType,
-                        SysRemark = Lang.txtUpdateAccountType,
+                        SysRemark = "#RF106 手動計算會籍 ",
                         UpdBy = base.UpdateUserRid ?? 0,
                         ReturnResultSet = "Y"
                     };
