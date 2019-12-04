@@ -761,7 +761,7 @@ namespace RollsMary.Rolling.ViewModel {
 
 
         private void OnConfirmIVR(object pData) {
-            if (MessageBox.Show(Lang.msgAskConfirmChipTranB, Lang.msgIVRAccessRightNotMatchShowType, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+            if (MessageBox.Show(Lang.msgIVRAccessRightNotMatchShowType, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                 return;
             } else {
 
