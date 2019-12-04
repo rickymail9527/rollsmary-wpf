@@ -4083,7 +4083,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetCreditTranReport(rt.pAgentCodeIn, rt.pIncludeAll, rt.puCredit, rt.puCreditShare, rt.pShareCredit, rt.pMthInt,
-                                                                                     (int)rt.pCompNo, rt.pType, rt.pLineGrp, rt.pCashLoan, rt.pYellowCredit, rt.pForeignCredit, rt.pIncludeDownLine, rt.pDirectCreditAcc,
+                                                                                     (int)rt.pCompNo, rt.pType, rt.pLineGrp, rt.pCashLoan, rt.pYellowCredit, rt.pForeignCredit, rt.pPokerCredit, rt.pIncludeDownLine, rt.pDirectCreditAcc,
                                                                     rt.pIsLvl2Credit, rt.pSearchType, rt.pFDate, rt.pTDate, rt.pForeignCapital, rt.pDisplayInactiveAccount, rt.pDeductFreezeM, rt.pNoBadDebts).ToList();
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptCreditTranResult), __testresultlist);

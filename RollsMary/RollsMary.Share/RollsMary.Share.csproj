@@ -115,9 +115,12 @@
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\AgentActivityRecStatus.cs" />
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
     <Compile Include="Global\Constants\DocumentStatus.cs" />
     <Compile Include="Global\Constants\CreditApplicationStatus.cs" />
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
@@ -1879,6 +1882,30 @@
     <Resource Include="Resources\Images\CRMBarImage\icn-consume%402x.png" />
     <Resource Include="Resources\Images\CRMBarImage\icn-consume%403x.png" />
     <Resource Include="Resources\Images\CRMBarImage\icn-consume.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-down-arrow-light-blue.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-Dropdown-Blue.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Advice.png" />
+    <Resource Include="Resources\Images\Calendar_Ferry.png" />
+    <Resource Include="Resources\Images\Calendar_Gaming.png" />
+    <Resource Include="Resources\Images\Calendar_Helicopter.png" />
+    <Resource Include="Resources\Images\Calendar_Poker.png" />
+    <Resource Include="Resources\Images\Calendar_Request.png" />
+    <Resource Include="Resources\Images\Calendar_Restaurant.png" />
+    <Resource Include="Resources\Images\Calendar_Star.png" />
+    <Resource Include="Resources\Images\Calendar_Ticket.png" />
+    <Resource Include="Resources\Images\Calendar_Train.png" />
+    <Resource Include="Resources\Images\Calendar_Vip.png" />
+    <Resource Include="Resources\Images\Calendar_Yacht.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-inprogress-agent_activity_mark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-up-arrow-light-blue.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

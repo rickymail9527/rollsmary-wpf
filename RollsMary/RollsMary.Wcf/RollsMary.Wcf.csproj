@@ -562,11 +562,15 @@
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCardRp.cs" />
     <Compile Include="ResponseModels\Agent\SetPokerAgentLevelRp.cs" />
+    <Compile Include="ResponseModels\Base\GetLookUpItemListByTypesRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByCategoryDocTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetExpTranCard_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSHistoryBySMSTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSLang_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSTemplateByTemplatePrefixRp.cs" />
+    <Compile Include="ResponseModels\Base\SUNCRM_GetAgentActivityCountRp.cs" />
+    <Compile Include="ResponseModels\Base\SUNCRM_GetAgentActivityListRp.cs" />
+    <Compile Include="ResponseModels\Base\SUNCRM_GetAgentCalendarRp.cs" />
     <Compile Include="ResponseModels\Base\GetTransferAllTran_PrintRp.cs" />
     <Compile Include="ResponseModels\Base\SetApiGoogleTranslateRp.cs" />
     <Compile Include="ResponseModels\BPlay\CheckCanBPlayMaxRatioRp.cs" />
@@ -591,7 +595,7 @@
     <Compile Include="ResponseModels\CreditControl\GetAgentFollowRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetTeamMemberList_CreditControlRp.cs" />
     <Compile Include="ResponseModels\CRMBar\BenefitToListRp.cs" />
-    <Compile Include="ResponseModels\CRMBar\GetAgentSuggestCompAmountRp.cs" />    	
+    <Compile Include="ResponseModels\CRMBar\GetAgentSuggestCompAmountRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
     <Compile Include="ResponseModels\Expense\SetExpTranCardRp.cs" />
     <Compile Include="ResponseModels\IVR\GetApiLookUpRp.cs" />

@@ -289,6 +289,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public decimal? pCashLoan { get; set; }
         public decimal? pYellowCredit { get; set; }
         public decimal? pForeignCredit { get; set; }
+        public decimal? pPokerCredit { get; set; }
         public string pIncludeDownLine { get; set; }
         public string pDirectCreditAcc { get; set; }
         public string pIsLvl2Credit { get; set; }

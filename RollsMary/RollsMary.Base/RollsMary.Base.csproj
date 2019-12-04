@@ -476,6 +476,9 @@
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDNewAssignListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDTransferListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRM\UcDateRangeViewModel.cs" />
+    <Compile Include="View\UserControls\General\UcBadgeView.xaml.cs">
+      <DependentUpon>UcBadgeView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="ViewModel\UserControls\Schedule\UcDayScheduleViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Schedule\UcDaySumScheduleViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Schedule\UcFullWeekScheduleViewModel.cs" />
@@ -694,6 +697,10 @@
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\General\UcBadgeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\NotifyMessageBoxView.xaml">
       <SubType>Designer</SubType>
@@ -2273,6 +2280,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIVRAuthPersonRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetLookUpItemListByTypesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentList_MDDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2441,7 +2451,16 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetUserRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentActivityCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentActivityDateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentActivityListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentCalendarRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentScheduleByDateRp.datasource">

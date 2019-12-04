@@ -1,13 +1,14 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -25,28 +26,26 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private Service.BaseRepository __repository = new Service.BaseRepository();
         private AuthorizedModel __Authorized = null;
-        public RelayCommand<object> ShowDtl_Command { get; private set; }
+
+        private const string AGENT_ACTIVITY_INTERVAL_DEFAYLT_REC_CODE = "7";
+        private const string MANY_RECORDS_DISPLAY = "99+";
+        private const int PAGE_SIZE = 20;
+        private int loadedPages;
+
+        private GetLookUpItemListByTypesResult[] agentActivityRecStatusClrLst;
+        private GetLookUpItemListByTypesResult[] agentActivityRecStatusLst;
+        private bool bInitDone = false;
+        private static readonly char[] IN_PROGRESS_REC_STATUSES = new char[] { (char)AgentActivityRecStatus.PENDING, (char)AgentActivityRecStatus.IN_PROGRESS };
         #endregion private properties
         public UcCRMBarAgentScheduleV2ViewModel() {
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
-
-
+            ShowCalendar_Command = new RelayCommand<object>((param) => ChangeCalendarVisibility());
+            ShowScheduleListPaging_Command = new RelayCommand<object>((param) => LoadMoreScheduleList());
             wTitle = Lang.txtSchedule;
             wTitleImage = "/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-schedule@2x.png";
         }
 
         #region commands
-        private ICommand _SelectDateCommand;
-
-        public ICommand SelectDateCommand {
-            get {
-                if (_SelectDateCommand == null) {
-
-                    _SelectDateCommand = new RelayCommand<object>((param) => OnSelectDateComand(param));
-                }
-                return _SelectDateCommand;
-            }
-        }
 
         private ICommand _ClickLeftCommand;
 
@@ -111,7 +110,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private RelayCommand<object> __keyLocationCommand;
         public RelayCommand<object> KeyLocationCommand {
             get {
-                if (__keyLocationCommand == null) { __keyLocationCommand = new RelayCommand<object>((prarm) => KeyLocationPress(prarm as string)); }
+                if (__keyLocationCommand == null) { __keyLocationCommand = new RelayCommand<object>((prarm) => KeyAgentActivityIntervalPress(prarm as string)); }
                 return __keyLocationCommand;
             }
         }
@@ -124,6 +123,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private ICommand _ShowDetail_Command;
+
+        public ICommand ShowDetail_Command {
+            get {
+                if (_ShowDetail_Command == null) {
+                    _ShowDetail_Command = new RelayCommand<object>((param) => ShowActivityDetail(param as CRMBarScheduleLst));
+                }
+                return _ShowDetail_Command;
+            }
+        }
         #endregion commands
 
         #region getters and setters
@@ -202,13 +211,11 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
-        private DateTime _CurDateTime = DateTime.Now.Date;
+        private DateTime _CurDateTime = DateTime.Today;
         public DateTime CurDateTime {
             get { return _CurDateTime; }
             set {
                 Set(() => CurDateTime, ref _CurDateTime, value);
-
-                this.wLocationName = Lang.wLocation;
                 GetAgentScheduleTable(wAgentCodeIn); IsPopDate = false;
             }
         }
@@ -224,6 +231,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private bool __IsShowAfter = false;
         public bool IsShowAfter { get { return __IsShowAfter; } set { Set(() => IsShowAfter, ref __IsShowAfter, value); } }
+
+        private bool __IsShowCalendar = true;
+        public bool IsShowCalendar { get { return __IsShowCalendar; } set { Set(() => IsShowCalendar, ref __IsShowCalendar, value); } }
+
+        private bool __IsShowLoadingMore = false;
+        public bool IsShowLoadingMore { get { return __IsShowLoadingMore; } set { Set(() => IsShowLoadingMore, ref __IsShowLoadingMore, value); } }
 
         private UcCRMBarSubHeaderViewModel __UcSubHeaderShowBeforeVM;
         public UcCRMBarSubHeaderViewModel UcSubHeaderShowBeforeVM {
@@ -284,29 +297,38 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
-        private List<SUNCRM_GetAgentScheduleByDateResult> _SUNCRM_GetAgentScheduleByDateLst;
-        public List<SUNCRM_GetAgentScheduleByDateResult> SUNCRM_GetAgentScheduleByDateLst {
-            get { return _SUNCRM_GetAgentScheduleByDateLst; }
+        private List<CRMBarScheduleLst> _ScheduleInPagingLst;
+        public List<CRMBarScheduleLst> ScheduleInPagingLst {
+            get { return _ScheduleInPagingLst; }
             set {
-                Set(() => SUNCRM_GetAgentScheduleByDateLst, ref _SUNCRM_GetAgentScheduleByDateLst, value);
+                Set(() => ScheduleInPagingLst, ref _ScheduleInPagingLst, value);
+                RaisePropertyChanged("ScheduleInPagingLst");
             }
         }
 
-        private List<ScheduleLocationLst> _LocationDataLst;
-        public List<ScheduleLocationLst> LocationDataLst {
-            get { return _LocationDataLst; }
+        private SUNCRM_GetAgentCalendarResult[] _SUNCRM_GetAgentCalendarResult;
+        public SUNCRM_GetAgentCalendarResult[] SUNCRM_GetAgentCalendarResult {
+            get { return _SUNCRM_GetAgentCalendarResult; }
             set {
-                Set(() => LocationDataLst, ref _LocationDataLst, value);
-                RaisePropertyChanged("LocationDataLst");
+                Set(() => SUNCRM_GetAgentCalendarResult, ref _SUNCRM_GetAgentCalendarResult, value);
+            }
+        }
+
+        private GetLookUpItemListByTypesResult[] _AgentActivityIntervalLst;
+        public GetLookUpItemListByTypesResult[] AgentActivityIntervalLst {
+            get { return _AgentActivityIntervalLst; }
+            set {
+                Set(() => AgentActivityIntervalLst, ref _AgentActivityIntervalLst, value);
+                RaisePropertyChanged("AgentActivityIntervalLst");
             }
         }
 
 
-        private ScheduleLocationLst __LocationData;
-        public ScheduleLocationLst LocationData {
-            get { return __LocationData; }
+        private GetLookUpItemListByTypesResult __AgentActivityInterval;
+        public GetLookUpItemListByTypesResult AgentActivityInterval {
+            get { return __AgentActivityInterval; }
             set {
-                Set(() => LocationData, ref __LocationData, value);
+                Set(() => AgentActivityInterval, ref __AgentActivityInterval, value);
 
             }
         }
@@ -359,11 +381,11 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
-        private string _wCheckInCount;
-        public string wCheckInCount {
-            get { return _wCheckInCount; }
+        private string _wGamingCount;
+        public string wGamingCount {
+            get { return _wGamingCount; }
             set {
-                Set(() => wCheckInCount, ref _wCheckInCount, value);
+                Set(() => wGamingCount, ref _wGamingCount, value);
             }
         }
 
@@ -383,11 +405,92 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
-        private string _wRequestCount;
-        public string wRequestCount {
-            get { return _wRequestCount; }
+        private string _wComplainCount;
+        public string wComplainCount {
+            get { return _wComplainCount; }
             set {
-                Set(() => wRequestCount, ref _wRequestCount, value);
+                Set(() => wComplainCount, ref _wComplainCount, value);
+            }
+        }
+
+        private int _TotalInProgressGaming;
+        public int TotalInProgressGaming {
+            get { return _TotalInProgressGaming; }
+            set {
+                Set(() => TotalInProgressGaming, ref _TotalInProgressGaming, value);
+                RaisePropertyChanged("sTotalInProgressGaming");
+                RaisePropertyChanged("IsShowGamingBadge");
+            }
+        }
+        public string sTotalInProgressGaming {
+            get { if (_TotalInProgressGaming > 99) return MANY_RECORDS_DISPLAY; else return _TotalInProgressGaming.ToString(); }
+        }
+        public bool IsShowGamingBadge {
+            get { return _TotalInProgressGaming > 0; }
+        }
+
+        private int _TotalInProgressContact;
+        public int TotalInProgressContact {
+            get { return _TotalInProgressContact; }
+            set {
+                Set(() => TotalInProgressContact, ref _TotalInProgressContact, value);
+                RaisePropertyChanged("sTotalInProgressContact");
+                RaisePropertyChanged("IsShowContactBadge");
+            }
+        }
+        public string sTotalInProgressContact {
+            get { if (_TotalInProgressContact > 99) return MANY_RECORDS_DISPLAY; else return _TotalInProgressContact.ToString(); }
+        }
+        public bool IsShowContactBadge {
+            get { return _TotalInProgressContact > 0; }
+        }
+
+        private int _TotalInProgressBooking;
+        public int TotalInProgressBooking {
+            get { return _TotalInProgressBooking; }
+            set {
+                Set(() => TotalInProgressBooking, ref _TotalInProgressBooking, value);
+                RaisePropertyChanged("sTotalInProgressBooking");
+                RaisePropertyChanged("IsShowBookingBadge");
+            }
+        }
+        public string sTotalInProgressBooking {
+            get { if (_TotalInProgressBooking > 99) return MANY_RECORDS_DISPLAY; else return _TotalInProgressBooking.ToString(); }
+        }
+        public bool IsShowBookingBadge {
+            get { return _TotalInProgressBooking > 0; }
+        }
+
+        private int _TotalInProgressComplain;
+        public int TotalInProgressComplain {
+            get { return _TotalInProgressComplain; }
+            set {
+                Set(() => TotalInProgressComplain, ref _TotalInProgressComplain, value);
+                RaisePropertyChanged("sTotalInProgressComplain");
+                RaisePropertyChanged("IsShowComplainBadge");
+            }
+        }
+        public string sTotalInProgressComplain {
+            get { if (_TotalInProgressComplain > 99) return MANY_RECORDS_DISPLAY; else return _TotalInProgressComplain.ToString(); }
+        }
+        public bool IsShowComplainBadge {
+            get { return _TotalInProgressComplain > 0; }
+        }
+
+
+        private Brush _BadgeBgColor = Brushes.Red;
+        public Brush BadgeBgColor {
+            get { return _BadgeBgColor; }
+            set {
+                Set(() => BadgeBgColor, ref _BadgeBgColor, value);
+            }
+        }
+
+        private Brush _BadgeFgColor = Brushes.White;
+        public Brush BadgeFgColor {
+            get { return _BadgeFgColor; }
+            set {
+                Set(() => BadgeFgColor, ref _BadgeFgColor, value);
             }
         }
 
@@ -403,48 +506,49 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public string wCategoryFilterStr {
             get { return _wCategoryFilterStr; }
             set {
+                bool bSame = (_wCategoryFilterStr != null && value == null) || (_wCategoryFilterStr == null && value != null) || !_wCategoryFilterStr.Equals(value) ? false : true;
                 Set(() => wCategoryFilterStr, ref _wCategoryFilterStr, value);
-                OnSelectDateComand(curCRMBarScheduleTableLst);
+                OnSelectDateComand(bSame);
             }
         }
 
-        public bool IsPopupLocationList { get { return (IsFocusLocationBtn || IsFocusLocationLst) && !__isLockLocationPopup; } }
+        public bool IsPopupAgentActivityIntervalList { get { return (IsFocusAgentActivityIntervalBtn || IsFocusAgentActivityIntervalLst) && !__isLockAgentActivityIntervalPopup; } }
 
 
 
-        private bool __isFocusLocationBtn = false;
-        public bool IsFocusLocationBtn {
-            get { return __isFocusLocationBtn; }
+        private bool __isFocusAgentActivityIntervalBtn = false;
+        public bool IsFocusAgentActivityIntervalBtn {
+            get { return __isFocusAgentActivityIntervalBtn; }
             set {
-                Set(() => IsFocusLocationBtn, ref __isFocusLocationBtn, value);
-                RaisePropertyChanged("IsPopupLocationList");
+                Set(() => IsFocusAgentActivityIntervalBtn, ref __isFocusAgentActivityIntervalBtn, value);
+                RaisePropertyChanged("IsPopupAgentActivityIntervalList");
             }
         }
 
-        private bool __isFocusLocatioLst = false;
-        public bool IsFocusLocationLst {
-            get { return __isFocusLocatioLst; }
+        private bool __isFocusAgentActivityIntervalLst = false;
+        public bool IsFocusAgentActivityIntervalLst {
+            get { return __isFocusAgentActivityIntervalLst; }
             set {
-                Set(() => IsFocusLocationLst, ref __isFocusLocatioLst, value);
-                RaisePropertyChanged("IsPopupLocationList");
+                Set(() => IsFocusAgentActivityIntervalLst, ref __isFocusAgentActivityIntervalLst, value);
+                RaisePropertyChanged("IsPopupAgentActivityIntervalList");
             }
         }
 
-        private bool __isLockLocationPopup = false;
+        private bool __isLockAgentActivityIntervalPopup = false;
         public bool IsLockLocationPopup {
-            get { return __isLockLocationPopup; }
-            set { Set(() => IsLockLocationPopup, ref __isLockLocationPopup, value); }
+            get { return __isLockAgentActivityIntervalPopup; }
+            set { Set(() => IsLockLocationPopup, ref __isLockAgentActivityIntervalPopup, value); }
         }
 
-        private int __LocationDataIndex = 0;
-        public int LocationDataIndex { get { return __LocationDataIndex; } set { Set(() => LocationDataIndex, ref __LocationDataIndex, value); } }
+        private int __AgentActivityIntervalIndex = 0;
+        public int AgentActivityIntervalIndex { get { return __AgentActivityIntervalIndex; } set { Set(() => AgentActivityIntervalIndex, ref __AgentActivityIntervalIndex, value); } }
 
-        private string __wLocationName = Lang.wLocation;
-        public string wLocationName {
-            get { return __wLocationName; }
+        private string __SelectedAgentActivityIntervalTitle;
+        public string SelectedAgentActivityIntervalTitle {
+            get { return __SelectedAgentActivityIntervalTitle; }
             set {
-                Set(() => wLocationName, ref __wLocationName, value);
-                OnSelectDateComand(curCRMBarScheduleTableLst);
+                Set(() => SelectedAgentActivityIntervalTitle, ref __SelectedAgentActivityIntervalTitle, value);
+                OnSelectDateComand(false);
 
             }
         }
@@ -496,18 +600,25 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion
 
         #region public functions
+        public RelayCommand<object> ShowDtl_Command { get; private set; }
+
+        public RelayCommand<object> ShowCalendar_Command { get; private set; }
+
+        public RelayCommand<object> ShowScheduleListPaging_Command { get; private set; }
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = "CRM_RIGHT_BAR";
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            switch (pFunctionCd) {
-                default:
-                    __Authorized = Authorized;
-                    GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
-                    Show_Detail(pFunctionCd);
-                    break;
+            if (pParam == null) {
+                __Authorized = Authorized;
+                GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
+                new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
+                Show_Detail(pFunctionCd);
+            } else {
+                if (pParam.bData.GetType() == typeof(CRMBarScheduleLst)) {
+                    ((CRMBarScheduleLst)pParam.bData).IsShowDetail = true;
+                }
             }
         }
 
@@ -531,7 +642,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                         Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, _Authorized);
                     } else {
                         Show_Detail(DetailTitle);
-                    }                    
+                    }
                     break;
                 default:
                     Show_Detail(DetailTitle);
@@ -539,6 +650,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private void ChangeCalendarVisibility() {
+            IsShowCalendar = !IsShowCalendar;
+        }
+
+        private void LoadMoreScheduleList() {
+            this.ScheduleInPagingLst = this.ScheduleLst.Take(++loadedPages * PAGE_SIZE).ToList();
+            if (this.ScheduleInPagingLst.Count >= this.ScheduleLst.Count) {
+                IsShowLoadingMore = false;
+            }
+        }
         private void Show_Detail(string DetailTitle) {
 
 
@@ -574,12 +695,24 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (wAgentCodeIn != pAgentCodeIn)
                 wAgentCodeIn = pAgentCodeIn;
             if (IsShowTab) {
+                GetLookUpItemListByTypes();
                 GetAgentScheduleTable(pAgentCodeIn);
-                GetAgentActivity(pAgentCodeIn);
-                //GetAgentSchedule(pAgentCodeIn);
+                this.AgentActivityInterval = AgentActivityIntervalLst.Where(r => r.RecCode.Equals(AGENT_ACTIVITY_INTERVAL_DEFAYLT_REC_CODE)).FirstOrDefault();
+                this.SelectedAgentActivityIntervalTitle = AgentActivityInterval?.Title;
+                bInitDone = true;
             }
         }
 
+        private void GetLookUpItemListByTypes() {
+            var lookUpItemRt = new GetLookUpItemListByTypesRt();
+            lookUpItemRt.pRecTypes = string.Format("|{0}|{1}|{2}|", LookupType.AGENT_ACTIVITY_INTERVAL, LookupType.AGENT_ACTIVITY_REC_STATUS_CLR, LookupType.AGENT_ACTIVITY_REC_STATUS);
+            var lookUpItemRp = __repository.GetLookUpItemListByTypes(lookUpItemRt);
+            if (lookUpItemRp.wResult != null) {
+                AgentActivityIntervalLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_INTERVAL];
+                agentActivityRecStatusClrLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_REC_STATUS_CLR];
+                agentActivityRecStatusLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_REC_STATUS];
+            }
+        }
         public async void GetAgentScheduleTable(string pAgentCodeIn) {
             IsBusy = true;
             DateTime _FrmDate = CurDateTime.AddDays(-3).Date;
@@ -588,87 +721,125 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             this.wYear = _FrmDate.Year.ToString();
             this.wMonth = GetMonth(_FrmDate.Month.ToString());
 
-            SUNCRM_GetAgentScheduleByDateRt _rt = new SUNCRM_GetAgentScheduleByDateRt() {
-                AgentCodeIn = pAgentCodeIn,
-                pFmDate = _FrmDate,
-                pToDate = _ToDate
+            SUNCRM_GetAgentCalendarRt _rt = new SUNCRM_GetAgentCalendarRt() {
+                pAgentCodeIn = pAgentCodeIn,
+                pDateFrom = _FrmDate,
+                pDateTo = _ToDate
 
             };
 
             try {
-                SUNCRM_GetAgentScheduleByDateRp _rtn = await __repository.SUNCRM_GetAgentScheduleByDate(_rt);
+                SUNCRM_GetAgentCalendarRp _rtn = await __repository.SUNCRM_GetAgentCalendarAsync(_rt);
+
+                this.SUNCRM_GetAgentCalendarResult = _rtn?.wLst;
                 List<CRMBarScheduleTableLst> _tbLst = new List<CRMBarScheduleTableLst>();
-
-
-
-
-                //if (_rtn.wData.Count() > 0) {
-
-                this.SUNCRM_GetAgentScheduleByDateLst = _rtn.wData.ToList();
-
+                List<SUNCRM_GetAgentCalendarResult> relatedResultList;
+                DateTime today = DateTime.Today;
+                CRMBarScheduleTableLst scheduleTable;
                 for (int i = 0; i < 7; i++) {
-                    _tbLst.Add(new CRMBarScheduleTableLst {
-
-                        wIsToday = (_FrmDate.AddDays(i).Date == DateTime.Now.Date),
-                        wDate = _FrmDate.AddDays(i),
-                        wWeekDay = GetWeekDay(_FrmDate.AddDays(i).DayOfWeek),
-                        wDay = _FrmDate.AddDays(i).Day.ToString(),
-                        wIsInOut = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "GAMING"
-                                                 && x.wCategoryDetailType == "IN_OUT").Any(),
-                        wIsIn = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "GAMING"
-                                                 && x.wCategoryDetailType == "IN").Any(),
-                        wIsOut = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "GAMING"
-                                                 && x.wCategoryDetailType == "Out").Any(),
-                        wIsOn = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                  && x.wCategoryType == "GAMING"
-                                                  && x.wCategoryDetailType == "ON").Any(),
-                        wIsOnFloor = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                  && x.wCategoryType == "GAMING"
-                                                  && x.wCategoryDetailType == "ON_FLOOR").Any(),
-                        wIsInFloor = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "GAMING"
-                                                 && x.wCategoryDetailType == "IN_FLOOR").Any(),
-
-                        wIsTel = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "CONTACT"
-                                                 && x.wCategoryDetailType == "CALL").Any(),
-                        wIsContact = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "CONTACT"
-                                                 && x.wCategoryDetailType == "CONTACT").Any(),
-                        wIsGift = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "CONTACT"
-                                                 && x.wCategoryDetailType == "GIFT").Any(),
-                        wIsFlight = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "BOOKING"
-                                                 && x.wCategoryDetailType == "FLIGHT").Any(),
-                        wIsLimo = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "BOOKING"
-                                                 && x.wCategoryDetailType == "LIMO").Any(),
-                        wIsHotel = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "BOOKING"
-                                                 && x.wCategoryDetailType == "HOTEL").Any(),
-                        wIsOther = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && (x.wCategoryDetailType == "OTHERS" || x.wCategoryDetailType == "FERRY")
-                                                 && x.wCategoryType == "BOOKING").Any(),
-                        wIsComplain = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && (x.wCategoryType == "COMPLAIN" || x.wCategoryType == "REQUEST")
-                                                 && (x.wCategoryDetailType == "COMPLAIN" || x.wCategoryDetailType == "REQUEST")).Any(),
-                        IsShowLeft = (i == 0),
-                        IsShowRight = (i == 6)
-
-
-
-
-                    });
+                    scheduleTable = new CRMBarScheduleTableLst();
+                    scheduleTable.wDate = _FrmDate.AddDays(i);
+                    scheduleTable.wIsToday = scheduleTable.wDate == today;
+                    scheduleTable.wWeekDay = GetWeekDay(scheduleTable.wDate.DayOfWeek);
+                    scheduleTable.wDay = scheduleTable.wDate.Day.ToString();
+                    scheduleTable.IsShowLeft = (i == 0);
+                    scheduleTable.IsShowRight = (i == 6);
+                    relatedResultList = _SUNCRM_GetAgentCalendarResult.Where(r => r.StartDate <= scheduleTable.wDate && ((r.EndDate == null && scheduleTable.wDate <= today) || (r.EndDate != null && r.EndDate >= scheduleTable.wDate))).GroupBy(r => new { r.ActivityType, r.SubType }).Select(r => r.First()).ToList();
+                    foreach (var r in relatedResultList) {
+                        switch (r.ActivityType) {
+                            case CRM_Schedule_Type.GAMING:
+                                switch (r.SubType) {
+                                    case CRM_Schedule_SubType.GAMING_GAMING:
+                                        scheduleTable.wIsGaming = true;
+                                        break;
+                                    case CRM_Schedule_SubType.GAMING_POKER:
+                                        scheduleTable.wIsPoker = true;
+                                        break;
+                                }
+                                break;
+                            case CRM_Schedule_Type.CONTACT:
+                                switch (r.SubType) {
+                                    case CRM_Schedule_SubType.CONTACT_MD:
+                                        scheduleTable.wIsContact = true;
+                                        break;
+                                    case CRM_Schedule_SubType.CONTACT_VIP:
+                                        scheduleTable.wIsContact = true;
+                                        break;
+                                    case CRM_Schedule_SubType.CONTACT_PIT:
+                                        scheduleTable.wIsContact = true;
+                                        break;
+                                    case CRM_Schedule_SubType.CONTACT_CREDIT:
+                                        scheduleTable.wIsContact = true;
+                                        break;
+                                    case CRM_Schedule_SubType.CONTACT_OTHER:
+                                        scheduleTable.wIsContact = true;
+                                        break;
+                                }
+                                break;
+                            case CRM_Schedule_Type.BOOKING:
+                                switch (r.SubType) {
+                                    case CRM_Schedule_SubType.BOOKING_LIMO:
+                                        scheduleTable.wIsLimo = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_HOTEL:
+                                        scheduleTable.wIsHotel = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_TICKET:
+                                        scheduleTable.wIsTicket = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_RESTAURANT:
+                                        scheduleTable.wIsRestaurant = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_HELICOPTER:
+                                        scheduleTable.wIsHelicopter = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_PLANE:
+                                        scheduleTable.wIsFlight = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_FERRY:
+                                        scheduleTable.wIsFerry = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_PRIVATEPLANE:
+                                        scheduleTable.wIsFlight = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_LEADINGSERVICE:
+                                        scheduleTable.wIsStarService = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_CHECKINSERVICE:
+                                        scheduleTable.wIsCheckinService = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_PICKUPSERVICE:
+                                        scheduleTable.wIsPickupService = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_TOURGUIDE:
+                                        scheduleTable.wIsStarService = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_YACHT:
+                                        scheduleTable.wIsYacht = true;
+                                        break;
+                                    case CRM_Schedule_SubType.BOOKING_TRAIN:
+                                        scheduleTable.wIsTrain = true;
+                                        break;
+                                }
+                                break;
+                            case CRM_Schedule_Type.COMPLAIN:
+                                switch (r.SubType) {
+                                    case CRM_Schedule_SubType.COMPLAIN_COMPLAINT:
+                                        scheduleTable.wIsComplain = true;
+                                        break;
+                                    case CRM_Schedule_SubType.COMPLAIN_ADVICE:
+                                        scheduleTable.wIsAdvice = true;
+                                        break;
+                                    case CRM_Schedule_SubType.COMPLAIN_REQUEST:
+                                        scheduleTable.wIsRequest = true;
+                                        break;
+                                }
+                                break;
+                        }
+                    }
+                    _tbLst.Add(scheduleTable);
                 }
-
-
                 this.ScheduleTableLst = _tbLst;
-
-
 
 
 
@@ -680,161 +851,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
             if (ScheduleTableLst != null) {
                 curCRMBarScheduleTableLst = ScheduleTableLst[3];
-                this.wLocationName = Lang.wLocation;
-                this.LocationData = new ScheduleLocationLst();
-                this.wCategoryFilterStr = "";
+                (from p in this.ScheduleTableLst select p).ToList()
+                    .ForEach(x => { x.wHeadColor = "#cfe4fc"; x.wBackColor = "Transparent"; });
+                curCRMBarScheduleTableLst.wHeadColor = "#b6c7d9";
+                curCRMBarScheduleTableLst.wBackColor = "#daebeb";
             }
         }
 
-
-
-        public async void GetAgentActivity(string pAgentCodeIn) {
-
-            try {
-                List<ScheduleActivityLst> _lst = new List<ScheduleActivityLst>();
-
-                SUNCRM_GetAgentActivityDateRp _rtn = await __repository.SUNCRM_GetAgentActivityDateAsync(new SUNCRM_GetAgentActivityDateRt {
-                    AgentCodeIn = pAgentCodeIn,
-                    pDate = DateTime.Now.Date
-                });
-                if (_rtn.wData.Count() > 0) {
-                    SUNCRM_GetAgentActivityDateResult _data = new SUNCRM_GetAgentActivityDateResult();
-                    _data = _rtn.wData.ToList().FirstOrDefault();
-
-                    if (_data.wLastGamingStartDate != null)
-                        _lst.Add(new ScheduleActivityLst {
-                            wDate = _data.wLastGamingStartDate.Value,
-                            wActivityStr = Lang.txtLastCheckin + " | " + _data.wLastGamingStartDate.Value.ToString("yyyy-MM-dd"),
-                            wDateDiffStr = GetDateDiffDayStr(_data.wLastGamingStartDate.Value)
-
-                        });
-
-                    if (_data.wLastContactStartDate != null)
-                        _lst.Add(new ScheduleActivityLst {
-                            wDate = _data.wLastContactStartDate.Value,
-                            wActivityStr = Lang.txtRecentContact + " | " + _data.wLastContactStartDate.Value.ToString("yyyy-MM-dd"),
-                            wDateDiffStr = GetDateDiffDayStr(_data.wLastContactStartDate.Value)
-
-                        });
-
-                    if (_data.wLastBookingStartDate != null)
-                        _lst.Add(new ScheduleActivityLst {
-                            wDate = _data.wLastBookingStartDate.Value,
-                            wActivityStr = Lang.txtRecentBooking + " | " + _data.wLastBookingStartDate.Value.ToString("yyyy-MM-dd"),
-                            wDateDiffStr = GetDateDiffDayStr(_data.wLastBookingStartDate.Value)
-
-                        });
-
-                    if (_data.wLastComplainStartDate != null)
-                        _lst.Add(new ScheduleActivityLst {
-                            wDate = _data.wLastComplainStartDate.Value,
-                            wActivityStr = Lang.txtRecentComplain + " | " + _data.wLastComplainStartDate.Value.ToString("yyyy-MM-dd"),
-                            wDateDiffStr = GetDateDiffDayStr(_data.wLastComplainStartDate.Value)
-
-                        });
-                    if (_data.wNextGamingStartDate != null)
-                        _lst.Add(new ScheduleActivityLst {
-                            wDate = _data.wNextGamingStartDate.Value,
-                            wActivityStr = Lang.txtComingCheckIn + " | " + _data.wNextGamingStartDate.Value.ToString("yyyy-MM-dd"),
-                            wDateDiffStr = GetDateDiffDayStr(_data.wNextGamingStartDate.Value)
-
-                        });
-
-                    if (_data.wNextContactStartDate != null)
-                        _lst.Add(new ScheduleActivityLst {
-                            wDate = _data.wNextContactStartDate.Value,
-                            wActivityStr = Lang.txtComingContact + " | " + _data.wNextContactStartDate.Value.ToString("yyyy-MM-dd"),
-                            wDateDiffStr = GetDateDiffDayStr(_data.wNextContactStartDate.Value)
-
-                        });
-
-                    if (_data.wNextBookingStartDate != null)
-                        _lst.Add(new ScheduleActivityLst {
-                            wDate = _data.wNextBookingStartDate.Value,
-                            wActivityStr = Lang.txtComingBooking + " | " + _data.wNextBookingStartDate.Value.ToString("yyyy-MM-dd"),
-                            wDateDiffStr = GetDateDiffDayStr(_data.wNextBookingStartDate.Value)
-
-                        });
-
-
-
-                }
-
-
-                this.ActivityDataLst = _lst;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
-            }
-        }
-
-        private string GetDateDiffDayStr(DateTime pDate) {
-
-            string _rtn = "";
-
-
-            if (DateTime.Now.Date == pDate.Date) {
-                _rtn = "(" + Lang.global_btnToday + ")";
-            } else if (pDate.Date > DateTime.Now.Date) {
-                _rtn = "(" + (pDate - DateTime.Now).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txtAfterDay + ")";
-            } else if (pDate.Date < DateTime.Now.Date) {
-                _rtn = "(" + (DateTime.Now - pDate).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txtBeforeDay + ")";
-            }
-
-
-
-            return _rtn;
-
-        }
-
-
-        public async void GetAgentSchedule(string pAgentCodeIn) {
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn
-            };
-
-            try {
-                GetAgentScheduleRp _rtn = await __repository.GetAgentScheduleAsync(_rt);
-                if (_rtn.wData.Count() > 0) {
-                    List<SUNCRM_GetAgentScheduleResult> Lst = new List<SUNCRM_GetAgentScheduleResult>();
-                    Lst = _rtn.wData.ToList();
-                    DateTime Before24DateTime = DateTime.Now.AddHours(-24);
-                    DateTime After24DateTime = DateTime.Now.Date.AddHours(24);
-
-                    wNowCount = "(" + Lst.Where(x => x.wDatetime <= After24DateTime && x.wDatetime >= Before24DateTime).Count().ToString() + ")";
-                    wAfterCount = "(" + Lst.Where(x => x.wStatus != "COMPLETED" && x.wDatetime > After24DateTime).Count().ToString() + ")";
-
-
-                    List<AfterItem> _afterLst = new List<AfterItem>();
-
-
-
-                    foreach (SUNCRM_GetAgentScheduleResult item in Lst.Where(x => x.wStatus != "COMPLETED" && x.wDatetime > After24DateTime)) {
-
-                        _afterLst.Add(new AfterItem() {
-                            wCategoryName = item.wCategoryName != string.Empty ? item.wCategoryName + " | " : string.Empty,
-                            wLocationName = item.wLocationName != string.Empty ? item.wLocationName + " | " : string.Empty,
-                            wRemark = item.wRemark != string.Empty ? item.wRemark + " | " : string.Empty,
-                            wDateTimeRange = item.wDatetime.Value.ToString(ConstantString.STR_DATE) + " " + Lang.txtTo + " " + item.wEndDatetime.Value.ToString(ConstantString.STR_DATE),
-                            wStatus = ScheduleStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.Title).FirstOrDefault() ?? "",
-                            wStatusColor = ScheduleStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.wDescr).FirstOrDefault() ?? "",
-
-                        });
-                    }
-                    if (_afterLst.Count > 0) AfterList = _afterLst;
-
-
-
-
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
-            }
-        }
-
-
-
-        private void OnSelectDateComand(object pRecord) {
-
+        private void OnSelectDateComand(bool bSameCategoryFilter) {
             new Task(() => {
 
                 IsBusy = true;
@@ -843,123 +867,122 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
                     List<ScheduleLocationLst> _LocLst = new List<ScheduleLocationLst>();
 
-
-                    if (((CRMBarScheduleTableLst)pRecord).wDate != SelectedDate) {
-
-                        wLocationName = Lang.wLocation;
-
-                        SelectedDate = ((CRMBarScheduleTableLst)pRecord).wDate;
-
+                    int interval;
+                    if (!Int32.TryParse(this.AgentActivityInterval.RecCode, out interval)) {
+                        interval = 0;
                     }
+                    bool bCategoryFilterNotNull = !string.IsNullOrEmpty(wCategoryFilterStr);
+                    SUNCRM_GetAgentActivityListRt rt = new SUNCRM_GetAgentActivityListRt() {
+                        pAgentCodeIn = _wAgentCodeIn,
+                        pActivityType = wCategoryFilterStr,
+                        pInterval = interval,
+                        pUserID = LoginInfo.wUserRid ?? 0
+                    };
+                    var agentScheduleLst = __repository.SUNCRM_GetAgentActivityList(rt)?.wLst;
 
-
-                    curCRMBarScheduleTableLst = ((CRMBarScheduleTableLst)pRecord);
-
-                    (from p in this.ScheduleTableLst select p).ToList()
-                                              .ForEach(x => { x.wHeadColor = "#cfe4fc"; x.wBackColor = "Transparent"; });
-                    ((CRMBarScheduleTableLst)pRecord).wHeadColor = "#b6c7d9";
-                    ((CRMBarScheduleTableLst)pRecord).wBackColor = "#daebeb";
-
-
-                    //_LocLst.Add(new ScheduleLocationLst {
-                    //    wLocationName = Lang.wLocation
-                    //});
-
-                    //foreach (var Locateitem in this.SUNCRM_GetAgentScheduleByDateLst
-                    //    .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
-
-
-
-                    //    string[] _region = Locateitem.wRegionLstStr.Split(',');
-                    //    foreach (var item in _region) {
-
-                    //        if (!_LocLst.Where(x => x.wLocationName == item).Any())
-                    //            _LocLst.Add(new ScheduleLocationLst {
-                    //                wLocationName = item
-                    //            });
-
-                    //    }
-
-
-
-
-                    //}
-
-                    var AgentScheduleByDateLst = this.SUNCRM_GetAgentScheduleByDateLst.Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr) || (x.wCategoryType == "REQUEST" && wCategoryFilterStr == "COMPLAIN")));
-
-                    foreach (var item in Share.Global.OptionLst.ScheduleLocationOptLst.OptionsAll) {
-                        if (item.Key == "" || (item.Key == "Other" && AgentScheduleByDateLst.Where(x => IsOther(x.wRegionLstStr)).Any())
-                            || AgentScheduleByDateLst.Where(x => x.wRegionLstStr.Contains(item.Title)).Any())
-                            _LocLst.Add(new ScheduleLocationLst {
-                                wLocationName = item.Title
-                            });
-
+                    Dictionary<string, SUNCRM_GetAgentActivityCountResult> agentScheduleCountResult = null;
+                    if (bCategoryFilterNotNull) {
+                        SUNCRM_GetAgentActivityCountRt countRt = new SUNCRM_GetAgentActivityCountRt() {
+                            pAgentCodeIn = _wAgentCodeIn,
+                            pInterval = interval
+                        };
+                        agentScheduleCountResult = __repository.SUNCRM_GetAgentActivityCount(countRt)?.wResult;
                     }
-
-                    if (wLocationName == Lang.txtOther)
-                        AgentScheduleByDateLst = AgentScheduleByDateLst.Where(x => IsOther(x.wRegionLstStr));
-                    else
-                        AgentScheduleByDateLst = AgentScheduleByDateLst.Where(x => (x.wRegionLstStr.Contains(this.wLocationName) || this.wLocationName == Lang.wLocation || this.wLocationName == Lang.txtAll));
-
-
-
-                    foreach (var item in AgentScheduleByDateLst) {
-
-                        string _MentionTime = "";
-                        if (DateTime.Now.Date == item.wStartDateTime.Value.Date && DateTime.Now < item.wStartDateTime) {
-                            TimeSpan ts = DateTime.Now.Subtract(item.wStartDateTime.Value);
-                            if (ts.TotalMinutes < 60) {
-                                _MentionTime = "1" + Lang.txtWithInHour;
-                            } else {
-                                _MentionTime = ts.TotalHours.ToString() + Lang.txtAfterHour;
-                            }
-                        } else if (item.wStartDateTime > DateTime.Now) {
-
-                            _MentionTime = (item.wStartDateTime.Value - DateTime.Now).TotalDays.ToString() + Lang.txtAfterDay;
-                        }
-
+                    string sRecStatus;
+                    bool isInProgress;
+                    int gamingCount = 0, contactCount = 0, bookingCount = 0, complainCount = 0;
+                    int inProgressGamingCount = 0, inProgressContactCount = 0, inProgressBookingCount = 0, inProgressComplainCount = 0;
+                    foreach (var item in agentScheduleLst) {
+                        sRecStatus = item.RecStatus.ToString();
+                        isInProgress = IN_PROGRESS_REC_STATUSES.Any(status => item.RecStatus == status);
                         _lst.Add(new CRMBarScheduleLst {
-                            wStartDate = item.wStartDateTime == null ? "" : item.wStartDateTime.Value.ToString(ConstantString.STR_DATE_MONTHDAY),
-                            wStartTime = item.wStartDateTime == null ? "" : item.wStartDateTime.Value.ToString(ConstantString.STR_DATE_HOURMIN),
-                            wEndDate = item.wEndDateTime == null ? "" : item.wEndDateTime.Value.ToString(ConstantString.STR_DATE_MONTHDAY),
-                            wEndTime = item.wEndDateTime == null ? "" : item.wEndDateTime.Value.ToString(ConstantString.STR_DATE_HOURMIN),
-                            wNoEndTime = (item.wEndDateTime == null),
-                            wIsPast = ((item.wStartDateTime == null && item.wEndDateTime == null) || DateTime.Now > item.wStartDateTime.Value),
-                            wType = item.wCategoryDetailType,
-                            wTypeImage = GetImg(item.wCategoryType + "_" + item.wCategoryDetailType),
-                            wVisInOut = (item.wCategoryDetailType == "IN_OUT"),
-                            wTitle = item.wCategoryName + " | " + item.wLocationName,
-                            wDesc = item.wRemark,
-                            wStatus = item.wStatus,
-                            wStatusColor = GetStatusColor(item.wStatus),
-                            wMentionTime = _MentionTime
+                            wStartDate = item.StartTimestamp.ToString(ConstantString.STR_DATE_MONTH_AND_DAY),
+                            wStartTime = item.StartTimestamp.ToString(ConstantString.STR_DATE_HOURMIN),
+                            wEndDate = item.EndTimestamp == null ? "" : item.EndTimestamp.Value.ToString(ConstantString.STR_DATE_MONTH_AND_DAY),
+                            wEndTime = item.EndTimestamp == null ? "" : item.EndTimestamp.Value.ToString(ConstantString.STR_DATE_HOURMIN),
+                            wNoEndTime = (item.EndTimestamp == null),
+                            wIsPast = ((item.StartTimestamp == null && item.EndTimestamp == null) || DateTime.Now > item.StartTimestamp),
+                            wType = item.SubType,
+                            wTypeImage = GetImg(item.ActivityType, item.SubType),
+                            wTitle = item.Title,
+                            wDesc = item.SubType,
+                            wRemark = item.Remark,
+                            wStatus = agentActivityRecStatusLst.Where(r => r.RecCode.Equals(sRecStatus)).Select(r => r.Title).FirstOrDefault(),
+                            wStatusColor = GetStatusColor(sRecStatus),
+                            wIsInProgress = isInProgress ? System.Windows.Visibility.Visible : System.Windows.Visibility.Hidden,
+                            wFreeExpandFlag = item.FreeExpandFlag == 1 ? true : false,
 
                         });
-
+                        switch (item.ActivityType) {
+                            case CRM_Schedule_Type.GAMING:
+                                gamingCount++;
+                                if (isInProgress)
+                                    inProgressGamingCount++;
+                                break;
+                            case CRM_Schedule_Type.CONTACT:
+                                if (isInProgress)
+                                    inProgressContactCount++;
+                                contactCount++;
+                                break;
+                            case CRM_Schedule_Type.BOOKING:
+                                if (isInProgress)
+                                    inProgressBookingCount++;
+                                bookingCount++;
+                                break;
+                            case CRM_Schedule_Type.COMPLAIN:
+                                if (isInProgress)
+                                    inProgressComplainCount++;
+                                complainCount++;
+                                break;
+                        }
                     }
 
                     this.ScheduleLst = _lst;
-                    this.LocationDataLst = _LocLst;
+                    if (bSameCategoryFilter) {
+                        this.ScheduleInPagingLst = _lst.Take((loadedPages) * PAGE_SIZE).ToList();
+                    } else {
+                        this.ScheduleInPagingLst = _lst.Take(PAGE_SIZE).ToList();
+                        int pagingCount = this.ScheduleInPagingLst.Count;
+                        int total = _lst.Count;
+                        if (pagingCount < total) {
+                            IsShowLoadingMore = true;
+                            loadedPages = 1;
+                        } else {
+                            IsShowLoadingMore = false;
+                        }
+                    }
 
-                    var _ScheduleLstByLoc = this.SUNCRM_GetAgentScheduleByDateLst
-                    .Where(x => (x.wRegionLstStr.Contains(this.wLocationName) || this.wLocationName == Lang.wLocation)
-                        && x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate);
-
-
-                    this.wCheckInCount = Lang.txtInOutPlace + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "GAMING").Count() + ")";
-                    this.wContactCount = Lang.txtContect + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "CONTACT").Count() + ")";
-                    this.wBookingCount = Lang.global_txtShowAgentSummaryOrderService + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "BOOKING").Count() + ")";
-                    this.wRequestCount = Lang.txtComplain_Request + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "COMPLAIN" || x.wCategoryType == "REQUEST").Count() + ")";
-
-
-
-
-
-
-
-
-                } catch (Exception ex) {
-
+                    if (bCategoryFilterNotNull) {
+                        SUNCRM_GetAgentActivityCountResult countRecord;
+                        if (!wCategoryFilterStr.Equals(CRM_Schedule_Type.GAMING) && agentScheduleCountResult.ContainsKey(CRM_Schedule_Type.GAMING)) {
+                            countRecord = agentScheduleCountResult?[CRM_Schedule_Type.GAMING];
+                            gamingCount = countRecord?.Total ?? 0;
+                            inProgressGamingCount = countRecord?.InProgressTotal ?? 0;
+                        }
+                        if (!wCategoryFilterStr.Equals(CRM_Schedule_Type.CONTACT) && agentScheduleCountResult.ContainsKey(CRM_Schedule_Type.CONTACT)) {
+                            countRecord = agentScheduleCountResult?[CRM_Schedule_Type.CONTACT];
+                            contactCount = countRecord?.Total ?? 0;
+                            inProgressContactCount = countRecord?.InProgressTotal ?? 0;
+                        }
+                        if (!wCategoryFilterStr.Equals(CRM_Schedule_Type.BOOKING) && agentScheduleCountResult.ContainsKey(CRM_Schedule_Type.BOOKING)) {
+                            countRecord = agentScheduleCountResult?[CRM_Schedule_Type.BOOKING];
+                            bookingCount = countRecord?.Total ?? 0;
+                            inProgressBookingCount = countRecord?.InProgressTotal ?? 0;
+                        }
+                        if (!wCategoryFilterStr.Equals(CRM_Schedule_Type.COMPLAIN) && agentScheduleCountResult.ContainsKey(CRM_Schedule_Type.COMPLAIN)) {
+                            countRecord = agentScheduleCountResult?[CRM_Schedule_Type.COMPLAIN];
+                            complainCount = countRecord?.Total ?? 0;
+                            inProgressComplainCount = countRecord?.InProgressTotal ?? 0;
+                        }
+                    }
+                    this.wGamingCount = Lang.txtInOutPlace + " (" + gamingCount + ")";
+                    this.wContactCount = Lang.txtContect + " (" + contactCount + ")";
+                    this.wBookingCount = Lang.global_txtShowAgentSummaryOrderService + " (" + bookingCount + ")";
+                    this.wComplainCount = Lang.txtComplain_Request + " (" + complainCount + ")";
+                    TotalInProgressGaming = inProgressGamingCount;
+                    TotalInProgressContact = inProgressContactCount;
+                    TotalInProgressBooking = inProgressBookingCount;
+                    TotalInProgressComplain = inProgressComplainCount;
                 } finally {
                     IsBusy = false;
                 }
@@ -993,12 +1016,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
 
         private void OnCategoryFilterCommand(object pFilter) {
-
-            if (this.wCategoryFilterStr == pFilter.ToString())
-                this.wCategoryFilterStr = "";
-            else
-                this.wCategoryFilterStr = pFilter.ToString();
-
+            this.wCategoryFilterStr = pFilter.ToString();
         }
 
 
@@ -1103,57 +1121,91 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         }
 
-        private string GetImg(string pType) {
+        private string GetImg(string pActivityType, string pSubType) {
             string _rtn = "";
             string ImgPath = "pack://application:,,,/RollsMary.Share;component/Resources/Images/";
-            switch (pType) {
-                case "GAMING_IN_OUT":
-                    _rtn = "";
+            switch (pActivityType) {
+                case CRM_Schedule_Type.GAMING:
+                    switch (pSubType) {
+                        case CRM_Schedule_SubType.GAMING_GAMING:
+                            _rtn = ImgPath + "Calendar_Gaming.png";
+                            break;
+                        case CRM_Schedule_SubType.GAMING_POKER:
+                            _rtn = ImgPath + "Calendar_Poker.png";
+                            break;
+                    }
                     break;
-                case "GAMING_IN":
-                    _rtn = ImgPath + "Calendar_In.png";
+                case CRM_Schedule_Type.CONTACT:
+                    switch (pSubType) {
+                        case CRM_Schedule_SubType.CONTACT_MD:
+                        case CRM_Schedule_SubType.CONTACT_VIP:
+                        case CRM_Schedule_SubType.CONTACT_PIT:
+                        case CRM_Schedule_SubType.CONTACT_CREDIT:
+                        case CRM_Schedule_SubType.CONTACT_OTHER:
+                            _rtn = ImgPath + "Calendar_Contact.png";
+                            break;
+                    }
                     break;
-                case "GAMING_OUT":
-                    _rtn = ImgPath + "Calendar_Out.png";
+                case CRM_Schedule_Type.BOOKING:
+                    switch (pSubType) {
+                        case CRM_Schedule_SubType.BOOKING_LIMO:
+                            _rtn = ImgPath + "Calendar_Car.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_HOTEL:
+                            _rtn = ImgPath + "Calendar_Hotel.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_TICKET:
+                            _rtn = ImgPath + "Calendar_Ticket.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_RESTAURANT:
+                            _rtn = ImgPath + "Calendar_Restaurant.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_HELICOPTER:
+                            _rtn = ImgPath + "Calendar_Helicopter.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_PLANE:
+                            _rtn = ImgPath + "Calendar_Transport.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_FERRY:
+                            _rtn = ImgPath + "Calendar_Ferry.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_PRIVATEPLANE:
+                            _rtn = ImgPath + "Calendar_Transport.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_LEADINGSERVICE:
+                            _rtn = ImgPath + "Calendar_Star.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_CHECKINSERVICE:
+                            _rtn = ImgPath + "Calendar_Vip.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_PICKUPSERVICE:
+                            _rtn = ImgPath + "Calendar_Car.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_TOURGUIDE:
+                            _rtn = ImgPath + "Calendar_Star.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_YACHT:
+                            _rtn = ImgPath + "Calendar_Yacht.png";
+                            break;
+                        case CRM_Schedule_SubType.BOOKING_TRAIN:
+                            _rtn = ImgPath + "Calendar_Train.png";
+                            break;
+                    }
                     break;
-                case "GAMING_ON":
-                    _rtn = ImgPath + "Calendar_On.png";
-                    break;
-                case "GAMING_ON_FLOOR":
-                    _rtn = ImgPath + "Calendar_OnFloor.png";
-                    break;
-                case "GAMING_IN_FLOOR":
-                    _rtn = ImgPath + "Calendar_InFloor.png";
-                    break;
-                case "CONTACT_CONTACT":
-                    _rtn = ImgPath + "Calendar_Contact.png";
-                    break;
-                case "CONTACT_CALL":
-                    _rtn = ImgPath + "Calendar_Phone.png";
-                    break;
-                case "CONTACT_GIFT":
-                    _rtn = ImgPath + "Calendar_Gift.png";
-                    break;
-                case "BOOKING_HOTEL":
-                    _rtn = ImgPath + "Calendar_Hotel.png";
-                    break;
-                case "BOOKING_FLIGHT":
-                    _rtn = ImgPath + "Calendar_Transport.png";
-                    break;
-                case "BOOKING_LIMO":
-                    _rtn = ImgPath + "Calendar_Car.png";
-                    break;
-                case "BOOKING_FERRY":
-                case "BOOKING_OTHERS":
-                    _rtn = ImgPath + "Calendar_OtherV2.png";
-                    break;
-                case "COMPLAIN_COMPLAIN":
-                case "REQUEST_REQUEST":
-                    _rtn = ImgPath + "Calendar_Complaints.png";
+                case CRM_Schedule_Type.COMPLAIN:
+                    switch (pSubType) {
+                        case CRM_Schedule_SubType.COMPLAIN_COMPLAINT:
+                            _rtn = ImgPath + "Calendar_Complaints.png";
+                            break;
+                        case CRM_Schedule_SubType.COMPLAIN_ADVICE:
+                            _rtn = ImgPath + "Calendar_Advice.png";
+                            break;
+                        case CRM_Schedule_SubType.COMPLAIN_REQUEST:
+                            _rtn = ImgPath + "Calendar_Request.png";
+                            break;
+                    }
                     break;
             }
-
-
             return _rtn;
         }
 
@@ -1178,80 +1230,64 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             如果status 的文字mapping 唔到的, 就統一用紅色
 
             */
+            _rtn = agentActivityRecStatusClrLst.Where(r => r.RecCode.Equals(pStatus)).Select(r => r.Title).FirstOrDefault();
+            if (_rtn == null) {
+                switch (pStatus) {
+                    case null:
+                        _rtn = "Transparent";
+                        break;
+                    default:
+                        _rtn = "#E49394";
+                        break;
 
-            switch (pStatus) {
-                case null:
-                    _rtn = "Transparent";
-                    break;
-                case "離場":
-                case "已領取":
-                case "已處理":
-                case "已確認":
-                case "已完成":
-                    _rtn = "#8ABF78";
-                    break;
-                case "在場":
-                case "未領取":
-                case "未完成":
-                case "未確認":
-                case "待處理":
-                case "未開始":
-                    _rtn = "#E49394";
-                    break;
-                case "處理中":
-                    _rtn = "#E4B75D";
-                    break;
-                default:
-                    _rtn = "#E49394";
-                    break;
-
+                }
             }
-
             return _rtn;
         }
 
-        private void KeyLocationPress(string pKey) {
-            if (LocationDataLst != null) {
+        private void KeyAgentActivityIntervalPress(string pKey) {
+            if (AgentActivityIntervalLst != null) {
                 switch (pKey) {
                     case "Down":
-                        if (!IsPopupLocationList) {
-                            wLocationName = Lang.wLocation;
+                        if (!IsPopupAgentActivityIntervalList) {
+                            SelectedAgentActivityIntervalTitle = Lang.wLocation;
 
-                            LocationDataIndex = -1;
+                            AgentActivityIntervalIndex = -1;
                         }
-                        if (LocationDataIndex >= LocationDataLst.Count) {
-                            LocationDataIndex = LocationDataLst.Count;
+                        int total = AgentActivityIntervalLst.Count();
+                        if (AgentActivityIntervalIndex >= total) {
+                            AgentActivityIntervalIndex = total;
                         } else {
-                            LocationDataIndex = LocationDataIndex + 1;
+                            AgentActivityIntervalIndex = AgentActivityIntervalIndex + 1;
                         }
                         break;
                     case "Up":
-                        if (LocationDataIndex > 0) {
-                            LocationDataIndex = LocationDataIndex - 1;
+                        if (AgentActivityIntervalIndex > 0) {
+                            AgentActivityIntervalIndex = AgentActivityIntervalIndex - 1;
                         }
                         break;
                     case "Enter":
-                        if (LocationData != null) {
-                            wLocationName = LocationData.wLocationName;
+                        if (AgentActivityInterval != null) {
+                            SelectedAgentActivityIntervalTitle = AgentActivityInterval.Title;
 
                         }
 
-                        IsFocusLocationBtn = false;
-                        IsFocusLocationLst = false;
+                        IsFocusAgentActivityIntervalBtn = false;
+                        IsFocusAgentActivityIntervalLst = false;
                         //RaisePropertyChanged("IsPopupList");
                         break;
 
                     case "Btn_GotFocus":
-                        IsFocusLocationBtn = true;
+                        IsFocusAgentActivityIntervalBtn = true;
                         break;
                     case "Btn_LostFocus":
-                        IsFocusLocationBtn = false;
+                        IsFocusAgentActivityIntervalBtn = false;
                         break;
                     case "Lst_GotFocus":
-                        IsFocusLocationLst = true;
+                        IsFocusAgentActivityIntervalLst = true;
                         break;
                     case "Lst_LostFocus":
-                        IsFocusLocationLst = false;
+                        IsFocusAgentActivityIntervalLst = false;
                         break;
 
                     default:
@@ -1312,26 +1348,17 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
-        private bool IsOther(string pRegionStr) {
-
-            bool _isOther = false;
-
-            if (string.IsNullOrEmpty(pRegionStr)) return true;
-
-            string[] _str = pRegionStr.Split(',');
-
-            foreach (var item in _str) {
-                if (Share.Global.OptionLst.ScheduleLocationOptLst.Options.Where(x => x.Title == item).Any())
-                    _isOther = true;
-
+        private void ShowActivityDetail(CRMBarScheduleLst activity) {
+            if (activity.IsShowDetail) {
+                activity.IsShowDetail = false;
+            } else if (activity.wFreeExpandFlag) {
+                activity.IsShowDetail = true;
+            } else {
+                AuthorizedModel _Authorized = __Authorized;
+                string _crmBarFunctionCd = "CRMBAR_SCHEDULE";
+                Check_ActionCodeProcess("VIEW", new ModelBase() { bData = activity }, _crmBarFunctionCd, _Authorized);
             }
-
-
-
-            return _isOther;
         }
-
-
         #endregion private functions
     }
 

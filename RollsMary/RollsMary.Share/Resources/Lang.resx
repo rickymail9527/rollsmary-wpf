@@ -33098,16 +33098,16 @@
   <data name="txtAgentIDNotExisted" xml:space="preserve">
     <value>用戶不存在</value>
   </data>
-	<data name="POKER_msgWrongOldPassword" xml:space="preserve">
+  <data name="POKER_msgWrongOldPassword" xml:space="preserve">
     <value>舊密碼輸入錯誤</value>
   </data>
-	<data name="POKER_msgResetPasswordError" xml:space="preserve">
+  <data name="POKER_msgResetPasswordError" xml:space="preserve">
     <value>重設密碼失敗</value>
   </data>
-	<data name="POKER_msgNewPasswordNotSame" xml:space="preserve">
+  <data name="POKER_msgNewPasswordNotSame" xml:space="preserve">
     <value>新密碼不一致</value>
   </data>
-	<data name="POKER_msgSameWithOldPassword" xml:space="preserve">
+  <data name="POKER_msgSameWithOldPassword" xml:space="preserve">
     <value>輸入的新密碼和舊密碼相同﹐請重新輸入</value>
   </data>
   <data name="typeNON_STANDARD_LOSS_NOTICE_Core" xml:space="preserve">
@@ -33115,7 +33115,7 @@
   </data>
   <data name="SMS_CREDIT_APPLICATION" xml:space="preserve">
     <value>批額審核</value>
-  </data>  
+  </data>
   <data name="txtCompAmount" xml:space="preserve">
     <value>累積可禮遇數</value>
   </data>
@@ -33124,5 +33124,8 @@
   </data>
   <data name="txtThisMthCompAmount" xml:space="preserve">
     <value>當月可禮遇數</value>
-  </data>  
+  </data>
+  <data name="txtLoadingMore" xml:space="preserve">
+    <value>載入更多</value>
+  </data>
 </root>

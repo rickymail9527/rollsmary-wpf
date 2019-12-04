@@ -479,10 +479,11 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 decimal? sCompAmount = null, sThisMthCompAmount = null;
                 using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = 18000;
                     _dc.GetSuggestCompAmount(pRt.AgentCodeIn, pRt.YearMth, ref sCompAmount, ref sThisMthCompAmount).FirstOrDefault();
                 }
                 pCompAmount = sCompAmount;
-                pThisMthCompAmount = sCompAmount;
+                pThisMthCompAmount = sThisMthCompAmount;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetSuggestCompAmount", _ex);

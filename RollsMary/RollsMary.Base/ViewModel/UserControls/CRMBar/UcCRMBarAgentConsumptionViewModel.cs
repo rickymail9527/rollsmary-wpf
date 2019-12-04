@@ -1,6 +1,8 @@
-﻿using RollsMary.Base.BaseService;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 
@@ -17,8 +19,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private Service.BaseRepository __repository = new Service.BaseRepository();
         private AuthorizedModel __Authorized = null;
+        public RelayCommand<object> ShowDtl_Command { get; private set; }
         #endregion private properties
         public UcCRMBarAgentConsumptionViewModel() {
+            ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
             wTitle = Lang.txtConsumption;
             wTitleImage = "/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-consume@2x.png";
         }
@@ -67,8 +71,30 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private bool __IsShowTab = false;
         public bool IsShowTab { get { return __IsShowTab; } set { Set(() => IsShowTab, ref __IsShowTab, value); } }
+        #endregion getters and setters
 
-
+        #region public functions
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = "CRM_RIGHT_BAR";
+        }
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pFunctionCd) {
+                default:
+                    __Authorized = Authorized;
+                    GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
+                    Show_Detail(pFunctionCd);
+                    break;
+            }
+        }
+        /// <summary>
+        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+        /// </summary>
+        /// <param name="pAuthorized"></param>
+        public void UpdateAuthorized(AuthorizedModel pAuthorized) {
+            __Authorized = pAuthorized;
+        }
         #endregion public functions
 
         #region private functions

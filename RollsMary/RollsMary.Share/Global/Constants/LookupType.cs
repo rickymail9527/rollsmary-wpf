@@ -17,5 +17,8 @@
         public const string MD_GAMBLING_TYPE = "MD_GAMBLING_TYPE";
         public const string NSLN_REC_TYPE = "NSLN_REC_TYPE";
         public const string NSLN_REC_STATUS = "NSLN_REC_STATUS";
+        public const string AGENT_ACTIVITY_INTERVAL = "AGENT_ACTIVITY_INTERVAL";
+        public const string AGENT_ACTIVITY_REC_STATUS_CLR = "AGENT_ACTIVITY_REC_STATUS_CLR";
+        public const string AGENT_ACTIVITY_REC_STATUS = "AGENT_ACTIVITY_REC_STATUS";
     }
 }

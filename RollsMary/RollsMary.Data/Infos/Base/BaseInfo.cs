@@ -34,6 +34,8 @@ namespace RollsMary.Data.Infos.Base {
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
         private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string connectionString_sunerpRpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
+        private string connectionString_sunerp_warehouse = RollsMary.Data.Properties.Settings.Default.SUNERPWarehouseConnectionString;
+        private string connectionString_sunerp_warehouseRpt = RollsMary.Data.Properties.Settings.Default.SUNERPWarehouseRptConnectionString;
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -3447,7 +3449,61 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public Dictionary<string, List<GetLookUpItemListByTypesResult>> GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt, ref string pMsg) {
+            Dictionary<string, List<GetLookUpItemListByTypesResult>> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp)) {
+                    _rtnList = _dc.GetLookUpItemListByTypes(pRt.pRecTypes).GroupBy(r => r.RecType).ToDictionary(r => r.Key, r => r.ToList());
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
 
+        public List<SUNCRM_GetAgentCalendarResult> SUNCRM_GetAgentCalendar(SUNCRM_GetAgentCalendarRt pRt, ref string pMsg) {
+            List<SUNCRM_GetAgentCalendarResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp_warehouseRpt)) {
+                    _rtnList = _dc.SUNCRM_GetAgentCalendar(pRt.pAgentCodeIn, pRt.pDateFrom, pRt.pDateTo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SUNCRM_GetAgentActivityListResult> SUNCRM_GetAgentActivityList(SUNCRM_GetAgentActivityListRt pRt, ref string pMsg) {
+            List<SUNCRM_GetAgentActivityListResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp_warehouseRpt)) {
+                    _rtnList = _dc.SUNCRM_GetAgentActivityList(pRt.pAgentCodeIn, pRt.pEndDate, pRt.pActivityType, pRt.pInterval, pRt.pUserID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public Dictionary<string, SUNCRM_GetAgentActivityCountResult> SUNCRM_GetAgentActivityCount(SUNCRM_GetAgentActivityCountRt pRt, ref string pMsg) {
+            Dictionary<string, SUNCRM_GetAgentActivityCountResult> _rtnCount = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp_warehouseRpt)) {
+                    _rtnCount = _dc.SUNCRM_GetAgentActivityCount(pRt.pAgentCodeIn, pRt.pEndDate, pRt.pActivityType, pRt.pInterval).GroupBy(r => r.ActivityType).ToDictionary(r => r.Key, r => r.FirstOrDefault());
+                }
+                pMsg = "OK";
+                return _rtnCount;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }

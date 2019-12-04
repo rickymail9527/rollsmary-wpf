@@ -1961,6 +1961,10 @@
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
+    <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityCountRt.cs" />
+    <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityListRt.cs" />
+    <Compile Include="RequestModels\Base\SUNCRM_GetAgentCalendarRt.cs" />
+    <Compile Include="RequestModels\Base\GetLookUpItemListByTypesRt.cs" />
     <Compile Include="RequestModels\Base\GetIVRAuthPersonRt.cs" />
     <Compile Include="RequestModels\Base\BaseTestModel.cs" />
     <Compile Include="RequestModels\Base\GetSMSHistoryBySMSTypeRt.cs" />

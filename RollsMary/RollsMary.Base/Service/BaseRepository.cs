@@ -2612,6 +2612,52 @@ namespace RollsMary.Base.Service {
 
             return _rtn;
         }
+
+        public GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.GetLookUpItemListByTypes(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+        #endregion
+
+        #region "SUNERP Warehouse"
+        public async Task<SUNCRM_GetAgentCalendarRp> SUNCRM_GetAgentCalendarAsync(SUNCRM_GetAgentCalendarRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SUNCRM_GetAgentCalendarAsync(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
+        public SUNCRM_GetAgentActivityListRp SUNCRM_GetAgentActivityList(SUNCRM_GetAgentActivityListRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.SUNCRM_GetAgentActivityList(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
+        public SUNCRM_GetAgentActivityCountRp SUNCRM_GetAgentActivityCount(SUNCRM_GetAgentActivityCountRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.SUNCRM_GetAgentActivityCount(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
         #endregion
     }
 
