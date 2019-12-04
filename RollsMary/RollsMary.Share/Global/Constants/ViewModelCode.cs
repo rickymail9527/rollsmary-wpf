@@ -934,6 +934,8 @@
         public const string TEAMMEMBERBYUSRLST = "TEAMMEMBERBYUSRLST";
         public const string TEAMMEMBERBYUSRDTL = "TEAMMEMBERBYUSRDTL";
 
+        public const string CAPITALTRAN_H_LST_BOOKING = "CAPITALTRAN_H_LST_BOOKING";
+
         //CRM LOOKUP
         public const string LOOKUPLST_RELATE = "LOOKUPLST_RELATE";
         public const string LOOKUPDTL_RELATE = "LOOKUPDTL_RELATE";

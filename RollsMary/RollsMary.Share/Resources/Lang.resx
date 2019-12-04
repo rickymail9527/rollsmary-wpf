@@ -33158,4 +33158,7 @@
   <data name="txtNotContactInWorld" xml:space="preserve">
     <value>全球各地區均不接觸</value>
   </data>
+  <data name="typeCAPITALTRAN_H_LST_BOOKING_Core" xml:space="preserve">
+    <value>凍結存款單管理</value>
+  </data>
 </root>

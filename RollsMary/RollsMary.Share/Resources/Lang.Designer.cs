@@ -69533,6 +69533,15 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 凍結存款單管理.
         /// </summary>
+        public static string typeCAPITALTRAN_H_LST_BOOKING_Core {
+            get {
+                return ResourceManager.GetString("typeCAPITALTRAN_H_LST_BOOKING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 凍結存款單管理.
+        /// </summary>
         public static string typeCAPITALTRAN_H_LST_Core {
             get {
                 return ResourceManager.GetString("typeCAPITALTRAN_H_LST_Core", resourceCulture);
