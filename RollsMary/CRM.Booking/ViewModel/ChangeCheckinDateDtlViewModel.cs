@@ -154,11 +154,15 @@ namespace CRM.Booking.ViewModel {
                                     var newResult = item as GetHotelCheckInLstByHotelChangeRidResult;
                                     var oldResult = __newHotelCheckInLst.FirstOrDefault(x => x.wBookingDate.Date == newResult.wBookingDate.Date);
                                     if (oldResult != null) {
-                                        newResult.wPrice = oldResult.wPrice;
                                         newResult.wCost = oldResult.wCost;
-                                        newResult.wBreakfastPrice = oldResult.wBreakfastPrice;
-                                        newResult.wExtraBedPrice = oldResult.wExtraBedPrice;
-                                        newResult.wExtraBed = oldResult.wExtraBed;
+
+                                        if (newResult.wAgencyRoom == 'Y') {
+                                            newResult.wPrice = oldResult.wPrice;
+                                            newResult.wBreakfastPrice = oldResult.wBreakfastPrice;
+                                            newResult.wExtraBedPrice = oldResult.wExtraBedPrice;
+                                            newResult.wExtraBed = oldResult.wExtraBed;
+                                        }
+
                                         __newHotelCheckInLst.Remove(oldResult);
                                     }
 
@@ -169,7 +173,7 @@ namespace CRM.Booking.ViewModel {
                                         newResult.WRoomName = __oldBookingRoomResult.wHotelRoomName;
 
                                     // 保存外館酒店更改記錄（金額、成本），重複選擇可以保持記錄
-                                    if (newResult.wAgencyRoom == 'Y')
+                                    if (newResult.wAgencyRoom == 'Y' || IsUseExtraAllotment == 'Y')
                                         __newHotelCheckInLst.Add(newResult);
                                 }
                                 break;

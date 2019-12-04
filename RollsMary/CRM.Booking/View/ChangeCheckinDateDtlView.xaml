@@ -406,9 +406,15 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                <TextBox.Tag>
+                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="OR">
+                                                        <Binding Path="DataContext.UseAgencyAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" />
+                                                        <Binding Path="DataContext.IsUseExtraAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" Converter="{Comparison}" ConverterParameter="Y"/>
+                                                    </MultiBinding>
+                                                </TextBox.Tag>
                                                 <TextBox.IsEnabled>
                                                     <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
-                                                        <Binding Path="DataContext.UseAgencyAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" />
+                                                        <Binding Path="Tag" RelativeSource="{RelativeSource Mode=Self}" TargetNullValue="False"/>
                                                         <Binding Path="wOldRecord" Converter="{Comparison Operator=NotEqual}" ConverterParameter="True" />
                                                     </MultiBinding>
                                                 </TextBox.IsEnabled>
