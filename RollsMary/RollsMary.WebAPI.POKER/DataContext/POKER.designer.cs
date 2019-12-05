@@ -347,6 +347,13 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			pErrMsg = ((string)(result.GetParameterValue(11)));
 			return ((ISingleResult<SetProcessPokerTranAgentResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerOTPByPokerAgentRID")]
+		public ISingleResult<GetPokerOTPByPokerAgentRIDResult> GetPokerOTPByPokerAgentRID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerAgentRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerAgentRID);
+			return ((ISingleResult<GetPokerOTPByPokerAgentRIDResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class POKER_GetAgentProfileResult
@@ -6968,6 +6975,50 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPokerOTPByPokerAgentRIDResult
+	{
+		
+		private long _PokerAgentRID;
+		
+		private int _OTP;
+		
+		public GetPokerOTPByPokerAgentRIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerAgentRID", DbType="BigInt NOT NULL")]
+		public long PokerAgentRID
+		{
+			get
+			{
+				return this._PokerAgentRID;
+			}
+			set
+			{
+				if ((this._PokerAgentRID != value))
+				{
+					this._PokerAgentRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OTP", DbType="Int NOT NULL")]
+		public int OTP
+		{
+			get
+			{
+				return this._OTP;
+			}
+			set
+			{
+				if ((this._OTP != value))
+				{
+					this._OTP = value;
 				}
 			}
 		}

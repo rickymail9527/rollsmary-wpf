@@ -1773,14 +1773,24 @@ namespace RollsMary.WebAPI.POKER.Info {
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
+                    List<GetPokerOTPByPokerAgentRIDResult> _pokerOTPLst = new List<GetPokerOTPByPokerAgentRIDResult>();
+                    _pokerOTPLst = _dc.GetPokerOTPByPokerAgentRID(pRt.AgentId).ToList();
+
+                    if (_pokerOTPLst != null) {
+                        if (_pokerOTPLst.FirstOrDefault().OTP == pRt.TPWD) {
+                            _rp.Message = "Success";
+                            _rp.StatusCode = 200;
+                        } else {
+                            _rp.Message = "Failed";
+                            _rp.StatusCode = 201;
+                        }
+                    }
                     //List<SetPokerRollingCardResult> _lst = new List<SetPokerRollingCardResult>();
                     //_lst = _dc.SetPokerRollingCard(pRt.AgentCodeIn, pRt.MainCompNo, pRt.CageCodeIn, pRt.CompNo, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
 
                     //_rp.RollTranNo = _lst.Select(s => s.RollTranNo).FirstOrDefault();
                     //_rp.code = _errCode.ToString();
                     //_rp.msg = _errMsg;
-                    _rp.Message = "Success";
-                    _rp.StatusCode = 200;
                 }
             } catch (Exception _ex) {
                 _rp.code = "999";
@@ -1860,8 +1870,6 @@ namespace RollsMary.WebAPI.POKER.Info {
             Logging("set_new_login_password", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
-
-
 
         private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid) {
             if (ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {

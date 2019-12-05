@@ -672,4 +672,11 @@
       <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetPokerOTPByPokerAgentRID" Method="GetPokerOTPByPokerAgentRID">
+    <Parameter Name="pPokerAgentRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetPokerOTPByPokerAgentRIDResult">
+      <Column Name="PokerAgentRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OTP" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>
