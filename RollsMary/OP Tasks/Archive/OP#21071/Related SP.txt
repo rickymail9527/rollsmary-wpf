@@ -1,0 +1,4 @@
+1.update mFunction table data 
+
+UPDATE dbo.mFunction set wChkAuthStaffCard = 'N' 
+WHERE wFunctionCd='MTHINTERWORKLST' AND (wActionType = 'UPDATE' OR wActionType= 'VOID_INTEREST')

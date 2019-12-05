@@ -1,0 +1,95 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.Chart.UcChartStepLine2DView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dxc="http://schemas.devexpress.com/winfx/2008/xaml/charts"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    Background="Transparent">
+    <StackPanel Margin="0,33,0,0" Orientation="Horizontal">
+        <dxc:ChartControl
+            Name="chart"
+            Width="{Binding ChartWidth}"
+            Height="{Binding ChartHeight}"
+            Panel.ZIndex="0"
+            CrosshairEnabled="False">
+            <dxc:ChartControl.Diagram>
+                <dxc:XYDiagram2D>
+                    <dxc:XYDiagram2D.AxisY>
+                        <dxc:AxisY2D>
+                            <dxc:AxisY2D.Title>
+                                <dxc:AxisTitle Alignment="Far" Content="{Binding AxisYTitle}" />
+                            </dxc:AxisY2D.Title>
+                            <dxc:AxisY2D.WholeRange>
+                                <dxc:Range
+                                    dxc:AxisY2D.AlwaysShowZeroLevel="True"
+                                    MaxValue="{Binding RangeMaxValueForAxisY}"
+                                    MinValue="{Binding RangeMinValueForAxisY}"
+                                    SideMarginsValue="0" />
+                            </dxc:AxisY2D.WholeRange>
+                            <dxc:AxisY2D.Label>
+                                <dxc:AxisLabel />
+                            </dxc:AxisY2D.Label>
+                            <dxc:AxisY2D.NumericOptions>
+                                <dxc:NumericOptions Format="Number" Precision="0" />
+                            </dxc:AxisY2D.NumericOptions>
+                            <dxc:AxisY2D.ConstantLinesBehind>
+                                <dxc:ConstantLine
+                                    Brush="Aquamarine"
+                                    Visible="{Binding TargetVisible}"
+                                    Value="{Binding TargetValue}">
+                                    <dxc:ConstantLine.Title>
+                                        <dxc:ConstantLineTitle
+                                            Alignment="Far"
+                                            Content="{Binding TargetTitle}"
+                                            ShowBelowLine="False" />
+                                    </dxc:ConstantLine.Title>
+                                </dxc:ConstantLine>
+                            </dxc:AxisY2D.ConstantLinesBehind>
+                        </dxc:AxisY2D>
+                    </dxc:XYDiagram2D.AxisY>
+                    <dxc:XYDiagram2D.AxisX>
+                        <dxc:AxisX2D GridLinesVisible="False">
+                            <dxc:AxisX2D.Title>
+                                <dxc:AxisTitle Alignment="Far" Content="{Binding AxisXTitle}" />
+                            </dxc:AxisX2D.Title>
+                            <dxc:AxisX2D.WholeRange>
+                                <dxc:Range
+                                    AutoSideMargins="False"
+                                    MaxValue="{Binding RangeMaxValueForAxisX}"
+                                    MinValue="{Binding RangeMinValueForAxisX}"
+                                    SideMarginsValue="0" />
+                            </dxc:AxisX2D.WholeRange>
+                            <dxc:AxisX2D.NumericScaleOptions>
+                                <dxc:ContinuousNumericScaleOptions
+                                    AutoGrid="False"
+                                    GridAlignment="1"
+                                    GridOffset="0"
+                                    GridSpacing="1" />
+                            </dxc:AxisX2D.NumericScaleOptions>
+                        </dxc:AxisX2D>
+                    </dxc:XYDiagram2D.AxisX>
+                    <dxc:XYDiagram2D.Series>
+                        <dxc:LineStepSeries2D
+                            ArgumentDataMember="wGroupTypeCode"
+                            ArgumentScaleType="Numerical"
+                            DataSource="{Binding LineDataList}"
+                            ValueDataMember="wLineValue" />
+                    </dxc:XYDiagram2D.Series>
+                </dxc:XYDiagram2D>
+            </dxc:ChartControl.Diagram>
+            <dxc:ChartControl.Legend>
+                <dxc:Legend IndentFromDiagram="0" />
+            </dxc:ChartControl.Legend>
+            <dxc:ChartControl.Titles>
+                <dxc:Title HorizontalAlignment="Center">
+                    <TextBlock
+                        Margin="0,6,0,3"
+                        FontSize="19"
+                        FontWeight="Bold"
+                        Foreground="#5789D1"
+                        Text="{Binding Path=ChartTitle}" />
+                </dxc:Title>
+            </dxc:ChartControl.Titles>
+        </dxc:ChartControl>
+    </StackPanel>
+</local:BaseCore>

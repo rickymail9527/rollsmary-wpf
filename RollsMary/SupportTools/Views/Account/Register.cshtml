@@ -1,0 +1,80 @@
+﻿@model RollexSupportTools.Models.RegisterViewModel
+@{
+    ViewBag.Title = @RollexSupportTools.Resources.Lang.txtFnRegister;
+}
+
+<h2>@ViewBag.Title.</h2>
+
+@using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" })) {
+    @Html.AntiForgeryToken()
+    <h4>@RollexSupportTools.Resources.Lang.msgCreateNewAccount</h4>
+    <hr />
+    @Html.ValidationSummary("", new { @class = "text-danger" })
+    <div class="form-group">
+        @Html.LabelFor(m => m.wUsrId, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.wUsrId, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.wCName, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.wCName, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.wName, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.wName, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-md-2 control-label">@RollexSupportTools.Resources.Lang.txtUserType</label>
+        <div class="col-md-10">
+            <select id="cbUserType" name="cbUserType">
+                <option value="MASTER">Master</option>
+                <option value="STAFF">Staff</option>
+                <option value="NORMAL">Normal</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.wDbList, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.CheckBoxListFor(model => model.wDbList,
+                                  model => model.wDbList,
+                                  db => db.wDBCode,
+                                  db => db.wCompGrp +"-"+ db.wDBName,
+                                  model => model.wDbList,
+                                  MvcCheckBoxList.Model.Position.Horizontal)
+
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" class="btn btn-default" value=@RollexSupportTools.Resources.Lang.txtFnRegister />
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
