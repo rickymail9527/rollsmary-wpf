@@ -33143,4 +33143,10 @@
   <data name="msgIVRAccessRightNotMatchShowType" xml:space="preserve">
     <value>開數類型和帳房權限不合乎, 請問是否繼續進行操作</value>
   </data>
+  <data name="txtRollType_CHIPI" xml:space="preserve">
+    <value>存單(出碼)</value>
+  </data>
+  <data name="txtRollType" xml:space="preserve">
+    <value>本金類型</value>
+  </data>
 </root>

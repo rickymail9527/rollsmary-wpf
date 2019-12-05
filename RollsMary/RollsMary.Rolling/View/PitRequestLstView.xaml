@@ -12,6 +12,7 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:optPit="clr-namespace:RollsMary.Share.Global.OptionLst.Pit;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     d:DesignHeight="500"
@@ -501,6 +502,10 @@
                                                                                 </GridViewColumn>
                                                                                 <GridViewColumn
                                                                                     Width="auto"
+                                                                                    DisplayMemberBinding="{Binding RollType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollTypeOptLst.Options}}"
+                                                                                    Header="{x:Static lang:Lang.txtRollType}" />
+                                                                                <GridViewColumn
+                                                                                    Width="auto"
                                                                                     DisplayMemberBinding="{Binding Amt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                                                     Header="{x:Static lang:Lang.global_txtAmount10k}" />
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtOperatRemark}">
@@ -863,10 +868,21 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
-                                                                                                Command="{Binding Path=DataContext.BRollingcommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                Command="{Binding Path=DataContext.BRollingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtBRolling_Management}"
                                                                                                 Visibility="{Binding IsSecretPlay, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>
+                                                                                <GridViewColumn Width="120" Header="">
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <Button
+                                                                                                Command="{Binding Path=DataContext.FinishCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                CommandParameter="{Binding}"
+                                                                                                Content="{x:Static lang:Lang.global_txtComplete}"
+                                                                                                Visibility="{Binding IsSecretPlay, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -968,6 +984,10 @@
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
+                                                                                <GridViewColumn
+                                                                                    Width="auto"
+                                                                                    DisplayMemberBinding="{Binding RollType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollTypeOptLst.Options}}"
+                                                                                    Header="{x:Static lang:Lang.txtRollType}" />
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding Amt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"

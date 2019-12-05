@@ -55694,6 +55694,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本金類型.
+        /// </summary>
+        public static string txtRollType {
+            get {
+                return ResourceManager.GetString("txtRollType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存單(出碼).
+        /// </summary>
+        public static string txtRollType_CHIPI {
+            get {
+                return ResourceManager.GetString("txtRollType_CHIPI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 轉碼類型.
         /// </summary>
         public static string txtRollTypeCode {

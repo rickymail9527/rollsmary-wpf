@@ -268,9 +268,7 @@ namespace RollsMary.Rolling.ViewModel {
             set {
                 _GetPitRequestLst_Normal = value;
                 OnPropertyChanged("GetPitRequestLst_Normal");
-                if (GetPitRequestLst_Normal != null) {
-                    NormalPitRequestCount = GetPitRequestLst_Normal.Count();
-                }
+
             }
         }
 
@@ -280,9 +278,7 @@ namespace RollsMary.Rolling.ViewModel {
             set {
                 _GetPitRequestLst_WorkStart = value;
                 OnPropertyChanged("GetPitRequestLst_WorkStart");
-                if (GetPitRequestLst_WorkStart != null) {
-                    WorkStartPitRequestCount = GetPitRequestLst_WorkStart.Count();
-                }
+
             }
         }
 
@@ -299,6 +295,7 @@ namespace RollsMary.Rolling.ViewModel {
             get { return __PitItemLst_Normal; }
             set {
                 Set(() => PitItemLst_Normal, ref __PitItemLst_Normal, value);
+
             }
         }
 
@@ -396,6 +393,8 @@ namespace RollsMary.Rolling.ViewModel {
                         GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
                     } else {
                         GetPitRequestLst = _rp.wLst.ToList();
+                        this.PitItemLst_Normal = new List<PitListItem>();
+                        this.PitItemLst_WorkStart = new List<PitListItem>();
                         GetPitRequestLst_Normal = _rp.wLst.Where(q => q.TranType == "PAYCOMM" || q.TranType == "DEPOSIT" || q.TranType == "WITHDRAWAL" || q.TranType == "TRANSFER").ToList();
                         GetPitRequestLst_WorkStart = _rp.wLst.Where(q => q.TranType == "CHECKIN" || q.TranType == "ADDCAPITAL").ToList();
 
@@ -458,6 +457,8 @@ namespace RollsMary.Rolling.ViewModel {
                             });
 
                             this.PitItemLst_Normal = _lst_Normal;
+                            this.NormalPitRequestCount = _ticketLst_Normal.Count();
+
                         } else {
                             GetPitRequestLst_Normal = new List<GetPitRequestListResult>();
                         }
@@ -531,6 +532,7 @@ namespace RollsMary.Rolling.ViewModel {
                             });
 
                             this.PitItemLst_WorkStart = _lst_WorkStart;
+                            this.WorkStartPitRequestCount = _ticketLst_WorkStart.Count();
                         } else {
                             GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
                         }

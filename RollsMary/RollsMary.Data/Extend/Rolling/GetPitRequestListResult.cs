@@ -79,7 +79,7 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
         [DataMember]
         public char? IsSecretPlay {
             get {
-                if (LabelCreditSecretPlay == 'Y' || LabelCreditSecretPlay == 'Y') {
+                if (LabelCashSecretPlay == 'Y' || LabelCreditSecretPlay == 'Y') {
                     _IsSecretPlay = 'Y';
                 } else {
                     _IsSecretPlay = 'N';

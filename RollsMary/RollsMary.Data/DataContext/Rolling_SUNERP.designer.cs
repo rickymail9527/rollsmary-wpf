@@ -65,18 +65,18 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			return ((ISingleResult<SetPitRequestCageActionResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitRequestDtl")]
-		public ISingleResult<GetPitRequestDtlResult> GetPitRequestDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPitTranRequestRID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPitTranRequestRID);
-			return ((ISingleResult<GetPitRequestDtlResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitRequestList")]
 		public ISingleResult<GetPitRequestListResult> GetPitRequestList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pTicketNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pStartDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pEndDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pReferNo)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pAgentCodeIn, pTicketNumber, pStartDT, pEndDT, pRecStatus, pReferNo);
 			return ((ISingleResult<GetPitRequestListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitRequestDtl")]
+		public ISingleResult<GetPitRequestDtlResult> GetPitRequestDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPitTranRequestRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPitTranRequestRID);
+			return ((ISingleResult<GetPitRequestDtlResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -101,248 +101,6 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetPitRequestDtlResult
-	{
-		
-		private string _AgentCodeIn;
-		
-		private string _TranType;
-		
-		private char _IsIVR;
-		
-		private long _RowID;
-		
-		private long _PitTranRequestRID;
-		
-		private string _RollTranNo;
-		
-		private string _ReferNo;
-		
-		private string _CashFlow;
-		
-		private string _CurrCode;
-		
-		private decimal _Amt;
-		
-		private string _ReferTable;
-		
-		private long _ReferRID;
-		
-		private string _wBatchGuid;
-		
-		public GetPitRequestDtlResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TranType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string TranType
-		{
-			get
-			{
-				return this._TranType;
-			}
-			set
-			{
-				if ((this._TranType != value))
-				{
-					this._TranType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsIVR", DbType="Char(1) NOT NULL")]
-		public char IsIVR
-		{
-			get
-			{
-				return this._IsIVR;
-			}
-			set
-			{
-				if ((this._IsIVR != value))
-				{
-					this._IsIVR = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitTranRequestRID", DbType="BigInt NOT NULL")]
-		public long PitTranRequestRID
-		{
-			get
-			{
-				return this._PitTranRequestRID;
-			}
-			set
-			{
-				if ((this._PitTranRequestRID != value))
-				{
-					this._PitTranRequestRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string RollTranNo
-		{
-			get
-			{
-				return this._RollTranNo;
-			}
-			set
-			{
-				if ((this._RollTranNo != value))
-				{
-					this._RollTranNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferNo", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string ReferNo
-		{
-			get
-			{
-				return this._ReferNo;
-			}
-			set
-			{
-				if ((this._ReferNo != value))
-				{
-					this._ReferNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashFlow", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string CashFlow
-		{
-			get
-			{
-				return this._CashFlow;
-			}
-			set
-			{
-				if ((this._CashFlow != value))
-				{
-					this._CashFlow = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string CurrCode
-		{
-			get
-			{
-				return this._CurrCode;
-			}
-			set
-			{
-				if ((this._CurrCode != value))
-				{
-					this._CurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal Amt
-		{
-			get
-			{
-				return this._Amt;
-			}
-			set
-			{
-				if ((this._Amt != value))
-				{
-					this._Amt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferTable", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string ReferTable
-		{
-			get
-			{
-				return this._ReferTable;
-			}
-			set
-			{
-				if ((this._ReferTable != value))
-				{
-					this._ReferTable = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferRID", DbType="BigInt NOT NULL")]
-		public long ReferRID
-		{
-			get
-			{
-				return this._ReferRID;
-			}
-			set
-			{
-				if ((this._ReferRID != value))
-				{
-					this._ReferRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBatchGuid", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wBatchGuid
-		{
-			get
-			{
-				return this._wBatchGuid;
-			}
-			set
-			{
-				if ((this._wBatchGuid != value))
-				{
-					this._wBatchGuid = value;
 				}
 			}
 		}
@@ -1071,6 +829,248 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._SeqNo != value))
 				{
 					this._SeqNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPitRequestDtlResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _TranType;
+		
+		private char _IsIVR;
+		
+		private long _RowID;
+		
+		private long _PitTranRequestRID;
+		
+		private string _RollTranNo;
+		
+		private string _RollType;
+		
+		private string _ReferNo;
+		
+		private string _CurrCode;
+		
+		private decimal _Amt;
+		
+		private string _ReferTable;
+		
+		private long _ReferRID;
+		
+		private string _wBatchGuid;
+		
+		public GetPitRequestDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TranType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string TranType
+		{
+			get
+			{
+				return this._TranType;
+			}
+			set
+			{
+				if ((this._TranType != value))
+				{
+					this._TranType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsIVR", DbType="Char(1) NOT NULL")]
+		public char IsIVR
+		{
+			get
+			{
+				return this._IsIVR;
+			}
+			set
+			{
+				if ((this._IsIVR != value))
+				{
+					this._IsIVR = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitTranRequestRID", DbType="BigInt NOT NULL")]
+		public long PitTranRequestRID
+		{
+			get
+			{
+				return this._PitTranRequestRID;
+			}
+			set
+			{
+				if ((this._PitTranRequestRID != value))
+				{
+					this._PitTranRequestRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string RollTranNo
+		{
+			get
+			{
+				return this._RollTranNo;
+			}
+			set
+			{
+				if ((this._RollTranNo != value))
+				{
+					this._RollTranNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string RollType
+		{
+			get
+			{
+				return this._RollType;
+			}
+			set
+			{
+				if ((this._RollType != value))
+				{
+					this._RollType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferNo", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string ReferNo
+		{
+			get
+			{
+				return this._ReferNo;
+			}
+			set
+			{
+				if ((this._ReferNo != value))
+				{
+					this._ReferNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Amt
+		{
+			get
+			{
+				return this._Amt;
+			}
+			set
+			{
+				if ((this._Amt != value))
+				{
+					this._Amt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferTable", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string ReferTable
+		{
+			get
+			{
+				return this._ReferTable;
+			}
+			set
+			{
+				if ((this._ReferTable != value))
+				{
+					this._ReferTable = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferRID", DbType="BigInt NOT NULL")]
+		public long ReferRID
+		{
+			get
+			{
+				return this._ReferRID;
+			}
+			set
+			{
+				if ((this._ReferRID != value))
+				{
+					this._ReferRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBatchGuid", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wBatchGuid
+		{
+			get
+			{
+				return this._wBatchGuid;
+			}
+			set
+			{
+				if ((this._wBatchGuid != value))
+				{
+					this._wBatchGuid = value;
 				}
 			}
 		}

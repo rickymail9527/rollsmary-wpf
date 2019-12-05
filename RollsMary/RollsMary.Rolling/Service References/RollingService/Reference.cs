@@ -44113,9 +44113,6 @@ namespace RollsMary.Rolling.RollingService {
         private decimal AmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CashFlowField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -44135,6 +44132,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RollTranNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RollTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
@@ -44177,19 +44177,6 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.AmtField.Equals(value) != true)) {
                     this.AmtField = value;
                     this.RaisePropertyChanged("Amt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CashFlow {
-            get {
-                return this.CashFlowField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CashFlowField, value) != true)) {
-                    this.CashFlowField = value;
-                    this.RaisePropertyChanged("CashFlow");
                 }
             }
         }
@@ -44281,6 +44268,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.RollTranNoField, value) != true)) {
                     this.RollTranNoField = value;
                     this.RaisePropertyChanged("RollTranNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RollType {
+            get {
+                return this.RollTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RollTypeField, value) != true)) {
+                    this.RollTypeField = value;
+                    this.RaisePropertyChanged("RollType");
                 }
             }
         }
