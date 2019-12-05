@@ -119,7 +119,7 @@
                                 <RowDefinition Height="32"/>
                                 <RowDefinition Height="32"/>
                                 <RowDefinition Height="32"/>
-                                <RowDefinition Height="32"/>
+                                <RowDefinition Height="40"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="50"/>
@@ -160,27 +160,27 @@
                             </StackPanel>
 
                             <StackPanel Grid.Column="0" Grid.Row="2" >
-                                <TextBlock Text="{x:Static lang:Lang.txtInOutPlace}" Margin="0,10,0,0"
+                                <TextBlock Text="{x:Static lang:Lang.txtInOutPlace}" Margin="0,8,0,0" TextWrapping="Wrap"
                                     Style="{StaticResource ScTable_LeftTextBlockStyle}" />
 
                             </StackPanel>
 
                             <StackPanel Grid.Column="0" Grid.Row="3" >
-                                <TextBlock Text="{x:Static lang:Lang.txtContect}" Margin="0,10,0,0"
+                                <TextBlock Text="{x:Static lang:Lang.txtContect}" Margin="0,8,0,0" TextWrapping="Wrap"
                                     Style="{StaticResource ScTable_LeftTextBlockStyle}"/>
 
 
                             </StackPanel>
 
                             <StackPanel Grid.Column="0" Grid.Row="4" >
-                                <TextBlock Text="{x:Static lang:Lang.global_txtShowAgentSummaryOrderService}" Margin="0,10,0,0"
+                                <TextBlock Text="{x:Static lang:Lang.global_txtShowAgentSummaryOrderService}" Margin="0,8,0,0" TextWrapping="Wrap"
                                     Style="{StaticResource ScTable_LeftTextBlockStyle}"/>
 
 
                             </StackPanel>
 
                             <StackPanel Grid.Column="0" Grid.Row="5" >
-                                <TextBlock Text="{x:Static lang:Lang.txtComplain_Request}" Margin="0,10,0,0"
+                                <TextBlock Text="{x:Static lang:Lang.txtComplain_Request}" Margin="0,8,0,0" TextWrapping="Wrap"
                                    Style="{StaticResource ScTable_LeftTextBlockStyle}"/>
 
 
@@ -256,104 +256,61 @@
 
                                                 </StackPanel>
 
-                                                <Grid Grid.Column="0" Grid.Row="1">
-                                                    <Border  >
-                                                        <StackPanel Background="{Binding wBackColor}" >
-
-
-                                                        </StackPanel>
-                                                    </Border>
-
-                                                    <Border  BorderBrush="#ebf2f8" BorderThickness="0,0.5,0,0">
-                                                        <StackPanel Background="{Binding wBackColor}" Visibility="{Binding wIsGaming, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
-                                                            <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Gaming.png" Width="12" Height="12" Margin="4,0,0,0"/>
-                                                        </StackPanel>
-                                                    </Border>
-
-                                                    <Border  BorderBrush="#ebf2f8" BorderThickness="0,0.5,0,0">
-                                                        <StackPanel Background="{Binding wBackColor}" Visibility="{Binding wIsPoker, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
-                                                            <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Poker.png" Width="12" Height="12" Margin="11,0,0,0"/>
-                                                        </StackPanel>
-                                                    </Border>
-                                                </Grid>
-
-
-                                                <Border Grid.Column="0" Grid.Row="2" BorderBrush="#ebf2f8" BorderThickness="0,0.5,0,0">
-
-                                                    <StackPanel Background="{Binding wBackColor}">
-                                                        <Grid>
-                                                            <Grid.RowDefinitions>
-                                                                <RowDefinition Height="auto"/>
-                                                                <RowDefinition Height="auto"/>
-                                                            </Grid.RowDefinitions>
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="auto"/>
-                                                                <ColumnDefinition Width="auto"/>
-                                                            </Grid.ColumnDefinitions>
-                                                            <Image Visibility="{Binding wIsContact, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Contact.png" Width="12" Height="12" Margin="2,0,0,0"/>
-                                                        </Grid>
-
-
-                                                    </StackPanel>
+                                                <Border Grid.Column="0" Grid.Row="1" BorderBrush="#ebf2f8" Background="{Binding wBackColor}">
+                                                    <WrapPanel  HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <Image Visibility="{Binding wIsGaming, Converter={StaticResource BoolToVisibilityConverter}}" Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Gaming.png" Width="12" Height="12" Margin="2"/>
+                                                        <Image Visibility="{Binding wIsPoker, Converter={StaticResource BoolToVisibilityConverter}}" Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Poker.png" Width="12" Height="12" Margin="2"/>
+                                                    </WrapPanel>
                                                 </Border>
 
-                                                <Border Grid.Column="0" Grid.Row="3" BorderBrush="#ebf2f8" BorderThickness="0,0.5,0,0">
 
-                                                    <StackPanel  Background="{Binding wBackColor}">
-                                                        <Grid>
-                                                            <Grid.RowDefinitions>
-                                                                <RowDefinition Height="auto" MinHeight="12"/>
-                                                                <RowDefinition Height="auto" MinHeight="12"/>
-                                                            </Grid.RowDefinitions>
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="auto"/>
-                                                                <ColumnDefinition Width="auto"/>
-                                                            </Grid.ColumnDefinitions>
-                                                            <Image Visibility="{Binding wIsLimo, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="1" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Car.png" Width="12" Height="12" Margin="5,0,0,0"/>
-                                                            <Image Visibility="{Binding wIsHotel, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="1"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Hotel.png" Width="12" Height="12" Margin="2,2,0,0"/>
-                                                            <Image Visibility="{Binding wIsTicket, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Ticket.png" Width="12" Height="12" Margin="2,0,0,0"/>
-                                                            <Image Visibility="{Binding wIsRestaurant, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Restaurant.png" Width="12" Height="12" Margin="2,0,0,0"/>
-                                                            <Image Visibility="{Binding wIsHelicopter, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Helicopter.png" Width="12" Height="12" Margin="2,0,0,0"/>
-                                                            <Image Visibility="{Binding wIsFlight, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Transport.png" Width="12" Height="12" Margin="2,0,0,0"/>
-                                                            <Image Visibility="{Binding wIsFerry, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Ferry.png" Width="12" Height="12" Margin="2,0,0,0"/>
-                                                            <Image Visibility="{Binding wIsStarService, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Star.png" Width="12" Height="12" Margin="2,0,0,0"/>
-                                                            <Image Visibility="{Binding wIsCheckinService, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Vip.png" Width="12" Height="12" Margin="2,0,0,0"/>
-                                                            <Image Visibility="{Binding wIsPickupService, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Car.png" Width="12" Height="12" Margin="2,0,0,0"/>
-                                                            <Image Visibility="{Binding wIsYacht, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="1" Grid.Row ="1"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Yacht.png" Width="12" Height="12" Margin="5,0,0,0"/>
-                                                            <Image Visibility="{Binding wIsTrain, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="1" Grid.Row ="1"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Train.png" Width="12" Height="12" Margin="5,0,0,0"/>
-
-
-                                                        </Grid>
-
-
-                                                    </StackPanel>
+                                                <Border Grid.Column="0" Grid.Row="2" BorderBrush="#ebf2f8" BorderThickness="0,0.5,0,0" Background="{Binding wBackColor}">
+                                                    <WrapPanel  HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <Image Visibility="{Binding wIsContact, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Contact.png" Width="12" Height="12" Margin="2"/>
+                                                    </WrapPanel>
                                                 </Border>
 
-                                                <Border Grid.Column="0" Grid.Row="4" BorderBrush="#ebf2f8" BorderThickness="0.5" >
+                                                <Border Grid.Column="0" Grid.Row="3" BorderBrush="#ebf2f8" BorderThickness="0,0.5,0,0" Background="{Binding wBackColor}">
 
-                                                    <StackPanel Background="{Binding wBackColor}">
+                                                    <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+                                                            <Image Visibility="{Binding wIsLimo, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Car.png" Width="12" Height="12" Margin="2"/>
+                                                            <Image Visibility="{Binding wIsHotel, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Hotel.png" Width="12" Height="12" Margin="2"/>
+                                                            <Image Visibility="{Binding wIsTicket, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Ticket.png" Width="12" Height="12" Margin="2"/>
+                                                            <Image Visibility="{Binding wIsRestaurant, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Restaurant.png" Width="12" Height="12" Margin="2"/>
+                                                            <Image Visibility="{Binding wIsHelicopter, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Helicopter.png" Width="12" Height="12" Margin="2"/>
+                                                            <Image Visibility="{Binding wIsFlight, Converter={StaticResource BoolToVisibilityConverter}}" 
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Transport.png" Width="12" Height="12" Margin="2"/>
+                                                            <Image Visibility="{Binding wIsFerry, Converter={StaticResource BoolToVisibilityConverter}}" 
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Ferry.png" Width="12" Height="12" Margin="2"/>
+                                                            <Image Visibility="{Binding wIsStarService, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Star.png" Width="12" Height="12" Margin="2"/>
+                                                            <Image Visibility="{Binding wIsCheckinService, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Vip.png" Width="12" Height="12" Margin="2"/>
+                                                            <Image Visibility="{Binding wIsPickupService, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Car.png" Width="12" Height="12" Margin="2"/>
+                                                            <Image Visibility="{Binding wIsYacht, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Yacht.png" Width="12" Height="12" Margin="2"/>
+                                                        <Image Visibility="{Binding wIsTrain, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Train.png" Width="12" Height="12" Margin="2"/>
+                                                    </WrapPanel>
+                                                </Border>
+
+                                                <Border Grid.Column="0" Grid.Row="4" BorderBrush="#ebf2f8" BorderThickness="0.5" Background="{Binding wBackColor}">
+
+                                                    <WrapPanel  HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
                                                         <Image Visibility="{Binding wIsComplain, Converter={StaticResource BoolToVisibilityConverter}}"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Complaints.png" Width="12" Height="12" Margin="3,10,0,0"/>
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Complaints.png" Width="12" Height="12" Margin="2"/>
                                                         <Image Visibility="{Binding wIsAdvice, Converter={StaticResource BoolToVisibilityConverter}}"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Advice.png" Width="12" Height="12" Margin="3,10,0,0"/>
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Advice.png" Width="12" Height="12" Margin="2"/>
                                                         <Image Visibility="{Binding wIsRequest, Converter={StaticResource BoolToVisibilityConverter}}"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Request.png" Width="12" Height="12" Margin="3,10,0,0"/>
-
-
-                                                    </StackPanel>
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Request.png" Width="12" Height="12" Margin="2"/>
+                                                    </WrapPanel>
                                                 </Border>
 
                                             </Grid>
@@ -370,9 +327,12 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"  Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}">
                     <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"   Margin="2,5,0,5">
                         <Button Style="{StaticResource FilterBtn_Style}" Name="btnLocation" Command="{Binding KeyLocationCommand}" CommandParameter="Btn_GotFocus" >
-
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding SelectedAgentActivityIntervalTitle}" 
+                                    <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/CRMBarImage/icn-inprogress-agent_activity_mark.png" 
+                                               VerticalAlignment="Top" Width="13" Height="13" Margin="-5,-13,0,0"  
+                                           HorizontalAlignment="Left"
+                                                Visibility="{Binding IsShowIntervalInProgressMark}"/>
+                                    <TextBlock Text="{Binding SelectedAgentActivityIntervalTitle}" 
                                     Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap" Margin="2,0,0,0"/>
                                 <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/CRMBarImage/icn-Dropdown-Blue.png" Width="12" Height="12"/>
                             </StackPanel>
@@ -427,13 +387,13 @@
                     </Popup>
 
 
-                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center" Margin="2,5,0,5">
+                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center" Margin="3,5,0,5">
                         <Grid>
                             <Button Style="{StaticResource FilterBtn_Style}" Command="{Binding CategoryFilterCommand}" CommandParameter="GAMING">
                                 <StackPanel>
 
                                     <TextBlock Text="{Binding wGamingCount}" 
-                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap"/>
+                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap" Margin="0,5,0,5"/>
 
 
                                 </StackPanel>
@@ -442,9 +402,9 @@
                             </Button>
                             
                             <Border
-                                Width="20"
-                                Height="20"
-                                Margin="40,-15,0,0"
+                                Width="18"
+                                Height="18"
+                                Margin="40,-10,-10,0"
                                 VerticalAlignment="Top"
                                 CornerRadius="10"
                                 Visibility="{Binding IsShowGamingBadge, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -455,7 +415,7 @@
                                     </LinearGradientBrush>
                                 </Border.Background>
                                 <TextBlock
-                                    FontSize="10"
+                                    FontSize="9"
                                     FontWeight="Bold"
                                     Foreground="White"
                                     HorizontalAlignment="Center"
@@ -467,23 +427,23 @@
                            
                     </Border>
 
-                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"  Margin="2,5,0,5">
+                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"  Margin="3,5,0,5" Panel.ZIndex="-2">
                         <Grid>
                             <Button Style="{StaticResource FilterBtn_Style}" Command="{Binding CategoryFilterCommand}" CommandParameter="CONTACT">
                                 <StackPanel>
 
                                     <TextBlock Text="{Binding wContactCount}" 
-                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap"/>
+                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap" Margin="0,5,0,5"/>
 
 
                                 </StackPanel>
                             </Button>
                             <Border
-                                Width="20"
-                                Height="20"
-                                Margin="40,-15,0,0"
+                                Width="18"
+                                Height="18"
+                                Margin="40,-10,-10,0"
                                 VerticalAlignment="Top"
-                                CornerRadius="10"  
+                                CornerRadius="10"
                                 Visibility="{Binding IsShowContactBadge, Converter={StaticResource BoolToVisibilityConverter}}">
 
                                 <Border.Background>
@@ -492,7 +452,7 @@
                                     </LinearGradientBrush>
                                 </Border.Background>
                                 <TextBlock
-                                    FontSize="10"
+                                    FontSize="9"
                                     FontWeight="Bold"
                                     Foreground="White"
                                     HorizontalAlignment="Center"
@@ -502,20 +462,20 @@
                         </Grid>
                     </Border>
 
-                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"   Margin="2,5,0,5">
+                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"   Margin="3,5,0,5" Panel.ZIndex="-3">
                         <Grid>
                             <Button Style="{StaticResource FilterBtn_Style}" Command="{Binding CategoryFilterCommand}" CommandParameter="BOOKING">
                                 <StackPanel>
 
                                     <TextBlock Text="{Binding wBookingCount}" 
-                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap"/>
+                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap" Margin="0,5,0,5"/>
 
                                 </StackPanel>
                             </Button>
                             <Border
-                                Width="20"
-                                Height="20"
-                                Margin="40,-15,0,0"
+                                Width="18"
+                                Height="18"
+                                Margin="40,-10,-10,0"
                                 VerticalAlignment="Top"
                                 CornerRadius="10"
                                 Visibility="{Binding IsShowBookingBadge, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -526,7 +486,7 @@
                                     </LinearGradientBrush>
                                 </Border.Background>
                                 <TextBlock
-                                    FontSize="10"
+                                    FontSize="9"
                                     FontWeight="Bold"
                                     Foreground="White"
                                     HorizontalAlignment="Center"
@@ -536,20 +496,20 @@
                         </Grid>
                     </Border>
 
-                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"   Margin="2,5,0,5">
+                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"   Margin="3,5,0,5" Panel.ZIndex="-4">
                         <Grid>
                             <Button Style="{StaticResource FilterBtn_Style}" Command="{Binding CategoryFilterCommand}" CommandParameter="COMPLAIN">
                                 <StackPanel>
 
                                     <TextBlock Text="{Binding wComplainCount}" 
-                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap"/>
+                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap" Margin="0,5,0,5"/>
 
                                 </StackPanel>
                             </Button>
                             <Border
-                                Width="20"
-                                Height="20"
-                                Margin="40,-15,0,0"
+                                Width="18"
+                                Height="18"
+                                Margin="40,-10,-10,0"
                                 VerticalAlignment="Top"
                                 CornerRadius="10"
                                 Visibility="{Binding IsShowComplainBadge, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -560,7 +520,7 @@
                                     </LinearGradientBrush>
                                 </Border.Background>
                                 <TextBlock
-                                    FontSize="10"
+                                    FontSize="9"
                                     FontWeight="Bold"
                                     Foreground="White"
                                     HorizontalAlignment="Center"
@@ -630,28 +590,26 @@
                                     <TextBlock Text="{Binding wStatus}" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Height="auto" Foreground="GhostWhite"/>
                                 </Border>
 
-                                <Border BorderBrush="#ebf2f8" BorderThickness="1" Grid.Column="2" Grid.Row="0">
+                                <Border BorderBrush="#ebf2f8" BorderThickness="1,1,0,1" Grid.Column="2" Grid.Row="0">
                                     <StackPanel Orientation="Horizontal">
-                                        <StackPanel Orientation="Vertical">
-                                            <Image Source="{Binding wTypeImage}" Width="12" Height="12" Margin="5,2,0,0" VerticalAlignment="Top" />
-                                        </StackPanel>
+                                        <Image Source="{Binding wTypeImage}" Width="12" Height="12" Margin="5,5,0,0" VerticalAlignment="Top" />
                                         <StackPanel Orientation="Vertical">
 
 
                                             <TextBlock Text="{Binding wTitle}" FontSize="14" Style="{StaticResource ScTable_LeftTextBlockStyle}" Foreground="#555658" Margin="5,2,0,0" HorizontalAlignment="Left"
                                                        TextWrapping="Wrap" MaxWidth="150"
                                                        />
-                                            <TextBlock Text="{Binding wDesc}"  Style="{StaticResource ScTable_LeftTextBlockStyle}" Foreground="#afa8a8"  Margin="2,2,0,0" HorizontalAlignment="Left"
+                                            <TextBlock Text="{Binding wDesc}"  Style="{StaticResource ScTable_LeftTextBlockStyle}" Foreground="#afa8a8"  Margin="2" HorizontalAlignment="Left"
                                                     TextWrapping="Wrap" MaxWidth="180"
                                                    />
-                                            <TextBlock Text="{Binding wRemark}"  Style="{StaticResource ScTable_LeftTextBlockStyle}" Foreground="#afa8a8"  Margin="2,2,0,0" HorizontalAlignment="Left"
+                                            <TextBlock Text="{Binding wRemark}"  Style="{StaticResource ScTable_LeftTextBlockStyle}" Foreground="#afa8a8"  Margin="2" HorizontalAlignment="Left"
                                                     TextWrapping="Wrap" MaxWidth="180" Visibility="{Binding IsShowDetail, Converter={StaticResource BoolToVisibilityConverter}}"
                                                    />
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
 
-                                <Border BorderBrush="#ebf2f8" BorderThickness="1" Grid.Column="3" Grid.Row="0" VerticalAlignment="Stretch">
+                                <Border BorderBrush="#ebf2f8" BorderThickness="0,1,0,1" Grid.Column="3" Grid.Row="0" VerticalAlignment="Stretch">
                                     <Image Width="15" Height="10" HorizontalAlignment="Right" VerticalAlignment="Center">
                                         <Image.Style>
                                             <Style TargetType="{x:Type Image}">

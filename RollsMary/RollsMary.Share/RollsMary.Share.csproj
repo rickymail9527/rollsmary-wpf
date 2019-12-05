@@ -115,10 +115,10 @@
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
-    <Compile Include="Global\Constants\AgentActivityRecStatus.cs" />
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
     <Compile Include="Global\Constants\DocumentStatus.cs" />

@@ -1226,13 +1226,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pEndDate, pActivityType, pInterval, pUserID);
 			return ((ISingleResult<SUNCRM_GetAgentActivityListResult>)(result.ReturnValue));
 		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentActivityCount")]
-		public ISingleResult<SUNCRM_GetAgentActivityCountResult> SUNCRM_GetAgentActivityCount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pEndDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pActivityType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pInterval)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pEndDate, pActivityType, pInterval);
-			return ((ISingleResult<SUNCRM_GetAgentActivityCountResult>)(result.ReturnValue));
-		}
 	}
 	
 	public partial class GetAgentByAgentCodeResult
@@ -58516,68 +58509,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._SortingNum != value))
 				{
 					this._SortingNum = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNCRM_GetAgentActivityCountResult
-	{
-		
-		private string _ActivityType;
-		
-		private System.Nullable<int> _Total;
-		
-		private System.Nullable<int> _InProgressTotal;
-		
-		public SUNCRM_GetAgentActivityCountResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ActivityType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string ActivityType
-		{
-			get
-			{
-				return this._ActivityType;
-			}
-			set
-			{
-				if ((this._ActivityType != value))
-				{
-					this._ActivityType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Total", DbType="Int")]
-		public System.Nullable<int> Total
-		{
-			get
-			{
-				return this._Total;
-			}
-			set
-			{
-				if ((this._Total != value))
-				{
-					this._Total = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_InProgressTotal", DbType="Int")]
-		public System.Nullable<int> InProgressTotal
-		{
-			get
-			{
-				return this._InProgressTotal;
-			}
-			set
-			{
-				if ((this._InProgressTotal != value))
-				{
-					this._InProgressTotal = value;
 				}
 			}
 		}

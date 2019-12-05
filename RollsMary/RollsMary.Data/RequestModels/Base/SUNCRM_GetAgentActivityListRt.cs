@@ -1,23 +1,17 @@
-﻿using System;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.Base {
 
     [DataContract]
     public class SUNCRM_GetAgentActivityListRt {
         [DataMember]
-        public string pAgentCodeIn { get; set; }
+        public string pSearchKey { get; set; }
 
         [DataMember]
-        public DateTime? pEndDate { get; set; }
+        public int pPageSize { get; set; }
 
         [DataMember]
-        public string pActivityType { get; set; }
+        public int pPageNum { get; set; }
 
-        [DataMember]
-        public int pInterval { get; set; }
-
-        [DataMember]
-        public long pUserID { get; set; }
     }
 }

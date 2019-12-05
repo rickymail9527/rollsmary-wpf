@@ -4375,15 +4375,4 @@
       <Column Name="SortingNum" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUNCRM_GetAgentActivityCount" Method="SUNCRM_GetAgentActivityCount">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pEndDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pActivityType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pInterval" Type="System.Int32" DbType="Int" />
-    <ElementType Name="SUNCRM_GetAgentActivityCountResult">
-      <Column Name="ActivityType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="InProgressTotal" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
 </Database>

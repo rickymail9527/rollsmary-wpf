@@ -3315,9 +3315,10 @@ namespace RollsMary.Wcf.Services {
             string _msg = string.Empty;
             try {
                 BaseInfo _info = new BaseInfo();
-                _rp.wLst = _info.SUNCRM_GetAgentActivityList(pRt, ref _msg);
+                _rp.wLst = _info.SUNCRM_GetAgentActivityList(pRt, ref _msg, out var redisKeyExist);
+                _rp.RedisKeyExist = redisKeyExist;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.wRecordCount = _rp.wLst?.Count;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
@@ -3333,7 +3334,7 @@ namespace RollsMary.Wcf.Services {
                 BaseInfo _info = new BaseInfo();
                 _rp.wResult = _info.SUNCRM_GetAgentActivityCount(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wRecordCount = _rp.wResult.Sum(r => r.Value != null ? 1 : 0);
+                _rp.wRecordCount = _rp.wResult.Values.Count;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wResult = null;

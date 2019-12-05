@@ -4049,6 +4049,7 @@
     <Compile Include="RequestModels\WebApi\WriteApiLogRt.cs" />
     <Compile Include="RequestModels\WebApi\WriteCustTelebetLogRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_GetAgentRt.cs" />
+    <Compile Include="ResultModels\Base\SUNCRM_GetAgentActivityCountResult.cs" />
     <Compile Include="Service References\WS_CRM\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
