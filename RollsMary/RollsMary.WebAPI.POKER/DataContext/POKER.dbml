@@ -628,17 +628,6 @@
       <Column Name="PokerNickName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetProcessPokerOTP" Method="SetProcessPokerOTP">
-    <Parameter Name="pPokerAgentRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAction" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pPassword" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetProcessPokerOTPResult">
-      <Column Name="RequestID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="OneTimePassword" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetProcessPokerAgent_PWD" Method="SetProcessPokerAgent_PWD">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pPassword" Type="System.String" DbType="VarChar(50)" />
@@ -677,6 +666,18 @@
     <ElementType Name="GetPokerOTPByPokerAgentRIDResult">
       <Column Name="PokerAgentRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="OTP" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessPokerOTP" Method="SetProcessPokerOTP">
+    <Parameter Name="pPokerAgentRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTel" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pAction" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pPassword" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetProcessPokerOTPResult">
+      <Column Name="RequestID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OneTimePassword" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
