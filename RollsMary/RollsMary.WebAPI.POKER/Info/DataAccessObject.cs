@@ -1681,8 +1681,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                     //_rp.RollTranNo = _lst.Select(s => s.RollTranNo).FirstOrDefault();
                     //_rp.code = _errCode.ToString();
                     //_rp.msg = _errMsg;
+                    string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
                     List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
-                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, "SET", 0, ref _errCode, ref _errMsg).ToList();
+                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, _tel, "SET", 0, ref _errCode, ref _errMsg).ToList();
                     if (_lst.Count > 0) {
                         var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
                         var stringChars = new char[5];
@@ -1773,17 +1774,16 @@ namespace RollsMary.WebAPI.POKER.Info {
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
-                    List<GetPokerOTPByPokerAgentRIDResult> _pokerOTPLst = new List<GetPokerOTPByPokerAgentRIDResult>();
-                    _pokerOTPLst = _dc.GetPokerOTPByPokerAgentRID(pRt.AgentId).ToList();
+                    string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
+                    List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
+                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, _tel, "CHECK", pRt.TPWD, ref _errCode, ref _errMsg).ToList();
+                    if (_lst.Count() > 0) {
+                        _rp.Message = "Success";
+                        _rp.StatusCode = 200;
+                    } else {
+                        _rp.Message = "Failed";
+                        _rp.StatusCode = 201;
 
-                    if (_pokerOTPLst != null) {
-                        if (_pokerOTPLst.FirstOrDefault().OTP == pRt.TPWD) {
-                            _rp.Message = "Success";
-                            _rp.StatusCode = 200;
-                        } else {
-                            _rp.Message = "Failed";
-                            _rp.StatusCode = 201;
-                        }
                     }
                     //List<SetPokerRollingCardResult> _lst = new List<SetPokerRollingCardResult>();
                     //_lst = _dc.SetPokerRollingCard(pRt.AgentCodeIn, pRt.MainCompNo, pRt.CageCodeIn, pRt.CompNo, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
