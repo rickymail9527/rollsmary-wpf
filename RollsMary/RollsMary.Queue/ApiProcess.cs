@@ -1681,13 +1681,15 @@ namespace RollsMary.Queue {
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
                             spParamLst = pData.wSpParam.Split(',');
 
-                            string _pCreditStatus = string.Empty;
+                            string _pIsSendVIPFollow = string.Empty;
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pRowID")) {
                                     pRowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                } else if (spParam.StartsWith("@pIsSendVIPFollow")) {
+                                    _pIsSendVIPFollow = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
-                            ProcessAgentAccountType_GSMS(pRowID);
+                            ProcessAgentAccountType_GSMS(pRowID, _pIsSendVIPFollow);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {

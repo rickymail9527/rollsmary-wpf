@@ -2590,6 +2590,21 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        //2019-11-19 OP#34955報表--MD報表->尊悅卡（內部條件）報表  
+        public List<DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult> GetRptAgentAccTypeGInternalCond(string pAgentCodeIn, string pSpecialAccountType) {
+            try {
+                List<DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult> _return = null;
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _return = _dc.GetRptAgentAccTypeGInternalCond(pAgentCodeIn, pSpecialAccountType).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAgentAccTypeGInternalCond", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetLookUpByTypeByActiveResult> GetLookUpByTypeByActive(string pType, string pCode) {
             try {
                 List<GetLookUpByTypeByActiveResult> _return = null;
@@ -2646,7 +2661,7 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> GetRptCreditControlExtSummary(string pAgentCodeIn) {
+        public List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> GetRptMDV4CreditControlExtSummary(string pAgentCodeIn) {
             List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> _rtnList = null;
             try {
                 using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {

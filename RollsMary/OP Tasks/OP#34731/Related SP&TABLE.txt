@@ -1,0 +1,17 @@
+﻿[RollsMary].[spq].[GetRptMonthTotalPoint] 
+
+
+IF NOT  EXISTS (SELECT 1 FROM  mFunction WHERE wFunctionCd='RMONTHTOTALPOINTRPT')
+BEGIN
+	INSERT INTO dbo.mFunction VALUES
+	( 'RMONTHTOTALPOINTRPT', 'FOODDRINKBFRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 3, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ), 
+	( 'RMONTHTOTALPOINTRPT', 'FOODDRINKBFRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 3, 'N', 'N', 'N', 'N', 'N', 'Y', 'N', N'' )
+END 
+
+
+IF NOT  EXISTS (SELECT 1 FROM  mParam WHERE wFunctionCd='RMONTHTOTALPOINTRPT')
+BEGIN
+INSERT INTO dbo.mParam( wFunctionCd,wParamName,wLabelName,wParamType, wDesc, wSourceType,wSource,wInputValidation,
+wIsNull,wInternalRemark,wHasAllOption,wSort)VALUES
+( 'RMONTHTOTALPOINTRPT', 'pYearMth={0}', 'wYearMth', 'UC_DATE', N'', NULL, NULL, NULL, 'N', N'週期', 'N', NULL )
+END 

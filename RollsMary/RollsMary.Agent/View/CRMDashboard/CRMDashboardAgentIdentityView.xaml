@@ -931,9 +931,9 @@
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal" Margin="0,0,5,0">
-                                                                <TextBlock Foreground="Red" Text="{Binding wSeq}"/>
+                                                                <TextBlock Foreground="Red" Text="{Binding wSeqNo}"/>
                                                                 <TextBlock Foreground="Red" Text="."/>
-                                                                <TextBlock Foreground="Red" Text="{Binding wTitle}"/>
+                                                                <TextBlock Foreground="Red" Text="{Binding wLabelTitle}"/>
                                                             </StackPanel>
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>

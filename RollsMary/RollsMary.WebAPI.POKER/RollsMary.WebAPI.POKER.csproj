@@ -135,6 +135,7 @@
     <Compile Include="Models\RequestModels\SetProcessPokerReserveRt.cs" />
     <Compile Include="Models\RequestModels\SetProcessPokerTranAgentRt.cs" />
     <Compile Include="Models\RequestModels\SetProcessPokerTranPokerRt.cs" />
+    <Compile Include="Models\ResponseModels\CheckAppChangeRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerAgentAddCapitalDtlRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerReserveLstRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTableSeatLstRp.cs" />

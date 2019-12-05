@@ -1875,6 +1875,10 @@
     <Resource Include="Resources\Images\Card_S01.jpg" />
     <Resource Include="Resources\Images\Card_S02.jpg" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Card_G02.jpg" />
+    <Resource Include="Resources\Images\Card_G04.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>
