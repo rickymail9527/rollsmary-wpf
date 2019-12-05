@@ -43,9 +43,9 @@ namespace RollsMary.Place.ViewModel {
                     return null;
                 }
                 //if (_winFormsBrowser == null) {
-                    //_winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "placeV3");
-                    _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser("http://localhost:3000/" + __function_url);
-                    _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
+                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "placeV3");
+                //_winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser("http://localhost:3000/" + __function_url);
+                _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                     _winFormsBrowser.MenuHandler = new MenuHandler();
                     _winFormsBrowser.DownloadHandler = new DownloadHandler();
                     _winFormsBrowser.FrameLoadEnd += (sender, args) => {
