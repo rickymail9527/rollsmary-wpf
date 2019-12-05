@@ -766,17 +766,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                             case CRM_Schedule_Type.CONTACT:
                                 switch (r.SubType) {
                                     case CRM_Schedule_SubType.CONTACT_MD:
-                                        scheduleTable.wIsContact = true;
-                                        break;
                                     case CRM_Schedule_SubType.CONTACT_VIP:
-                                        scheduleTable.wIsContact = true;
-                                        break;
                                     case CRM_Schedule_SubType.CONTACT_PIT:
-                                        scheduleTable.wIsContact = true;
-                                        break;
                                     case CRM_Schedule_SubType.CONTACT_CREDIT:
-                                        scheduleTable.wIsContact = true;
-                                        break;
                                     case CRM_Schedule_SubType.CONTACT_OTHER:
                                         scheduleTable.wIsContact = true;
                                         break;
