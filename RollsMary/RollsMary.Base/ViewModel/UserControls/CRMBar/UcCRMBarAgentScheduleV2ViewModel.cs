@@ -546,7 +546,6 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         private int __AgentActivityIntervalIndex = 0;
-        private int __OriginalAgentActivityIntervalIndex = 0;
         public int AgentActivityIntervalIndex { get { return __AgentActivityIntervalIndex; } set { Set(() => AgentActivityIntervalIndex, ref __AgentActivityIntervalIndex, value); } }
 
         private string __SelectedAgentActivityIntervalTitle;
@@ -1271,10 +1270,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     case "Enter":
                         if (AgentActivityInterval != null) {
                             SelectedAgentActivityIntervalTitle = AgentActivityInterval.Title;
-                            if (__OriginalAgentActivityIntervalIndex != __AgentActivityIntervalIndex) {
-                                GetAgentScheduleList();
-                                __OriginalAgentActivityIntervalIndex = __AgentActivityIntervalIndex;
-                            }
+                            GetAgentScheduleList();
                             OnSelectDateComand(true, false);
 
                         }

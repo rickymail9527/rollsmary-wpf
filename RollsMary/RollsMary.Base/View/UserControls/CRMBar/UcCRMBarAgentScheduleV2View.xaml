@@ -556,8 +556,7 @@
                     Orientation="Horizontal"
                     Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}">
                     <Border
-                        Margin="0,5,0,5"
-                        HorizontalAlignment="Center"
+                        Margin="0,5,2,5"
                         BorderBrush="#cfe4fc"
                         BorderThickness="1"
                         CornerRadius="2">
@@ -565,20 +564,22 @@
                             Name="btnLocation"
                             Command="{Binding KeyLocationCommand}"
                             CommandParameter="Btn_GotFocus"
-                            Style="{StaticResource FilterBtn_Style}">
-                            <StackPanel Orientation="Horizontal">
+                            Style="{StaticResource FilterBtn_Style}"
+                            HorizontalAlignment="Stretch">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
                                 <Image
                                     Width="13"
                                     Height="13"
-                                    Margin="-1,-13,0,0"
+                                    Margin="0,-13,0,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top"
                                     Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/CRMBarImage/icn-inprogress-agent_activity_mark.png"
                                     Visibility="{Binding IsShowIntervalInProgressMark}" />
                                 <TextBlock
-                                    Margin="-5,0,0,0"
+                                    Margin="0,0,0,0"
                                     Style="{StaticResource ScTable_LeftTextBlockStyle}"
                                     Text="{Binding SelectedAgentActivityIntervalTitle}"
+                                    Width="29"
                                     TextWrapping="Wrap" />
                                 <Image
                                     Width="12"
