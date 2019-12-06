@@ -465,7 +465,7 @@
                                                             Width="12"
                                                             Height="12"
                                                             Margin="2"
-                                                            Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Transport.png"
+                                                            Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Flight.png"
                                                             Visibility="{Binding wIsFlight, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                         <Image
                                                             Width="12"

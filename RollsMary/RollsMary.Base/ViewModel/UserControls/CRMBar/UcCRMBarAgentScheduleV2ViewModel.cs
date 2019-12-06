@@ -1271,8 +1271,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     case "Enter":
                         if (AgentActivityInterval != null) {
                             SelectedAgentActivityIntervalTitle = AgentActivityInterval.Title;
-                            OnSelectDateComand(__OriginalAgentActivityIntervalIndex == __AgentActivityIntervalIndex, false);
-                            __OriginalAgentActivityIntervalIndex = __AgentActivityIntervalIndex;
+                            if (__OriginalAgentActivityIntervalIndex != __AgentActivityIntervalIndex) {
+                                GetAgentScheduleList();
+                                __OriginalAgentActivityIntervalIndex = __AgentActivityIntervalIndex;
+                            }
+                            OnSelectDateComand(true, false);
+
                         }
 
                         IsFocusAgentActivityIntervalBtn = false;
