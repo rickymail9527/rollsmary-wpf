@@ -33,7 +33,6 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private const int PAGE_SIZE = 20;
         private const string DEFAULT_CATEGORY = "CONTACT";
         private int loadedPages;
-
         private GetLookUpItemListByTypesResult[] agentActivityRecStatusClrLst;
         private GetLookUpItemListByTypesResult[] agentActivityRecStatusLst;
         private GetLookUpItemListByTypesResult[] agentActivityGamingRecStatusLst;
@@ -336,7 +335,6 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             get { return __AgentActivityInterval; }
             set {
                 Set(() => AgentActivityInterval, ref __AgentActivityInterval, value);
-
             }
         }
 
@@ -548,6 +546,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         private int __AgentActivityIntervalIndex = 0;
+        private int __OriginalAgentActivityIntervalIndex = 0;
         public int AgentActivityIntervalIndex { get { return __AgentActivityIntervalIndex; } set { Set(() => AgentActivityIntervalIndex, ref __AgentActivityIntervalIndex, value); } }
 
         private string __SelectedAgentActivityIntervalTitle;
@@ -946,6 +945,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     var rp = __repository.SUNCRM_GetAgentActivityList(rt);
                     if (rp?.msg == null || !rp.msg.Equals("OK") || !rp.RedisKeyExist) {
                         GetAgentScheduleList();
+                        rt.pSearchKey = agentActivityCountResultInMap?[wCategoryFilterStr]?.SearchKey;
                     }
 
                     if (agentActivityCountResultInMap != null) {
@@ -1268,28 +1268,11 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private void KeyAgentActivityIntervalPress(string pKey) {
             if (AgentActivityIntervalLst != null) {
                 switch (pKey) {
-                    case "Down":
-                        if (!IsPopupAgentActivityIntervalList) {
-                            SelectedAgentActivityIntervalTitle = Lang.wLocation;
-
-                            AgentActivityIntervalIndex = -1;
-                        }
-                        int total = AgentActivityIntervalLst.Count();
-                        if (AgentActivityIntervalIndex >= total) {
-                            AgentActivityIntervalIndex = total;
-                        } else {
-                            AgentActivityIntervalIndex = AgentActivityIntervalIndex + 1;
-                        }
-                        break;
-                    case "Up":
-                        if (AgentActivityIntervalIndex > 0) {
-                            AgentActivityIntervalIndex = AgentActivityIntervalIndex - 1;
-                        }
-                        break;
                     case "Enter":
                         if (AgentActivityInterval != null) {
                             SelectedAgentActivityIntervalTitle = AgentActivityInterval.Title;
-
+                            OnSelectDateComand(__OriginalAgentActivityIntervalIndex == __AgentActivityIntervalIndex, false);
+                            __OriginalAgentActivityIntervalIndex = __AgentActivityIntervalIndex;
                         }
 
                         IsFocusAgentActivityIntervalBtn = false;
