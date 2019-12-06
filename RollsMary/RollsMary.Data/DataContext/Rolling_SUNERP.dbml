@@ -83,4 +83,18 @@
       <Column Name="wBatchGuid" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetPitRequestListCount" Method="GetPitRequestListCount">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pTicketNumber" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pFmDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pRecStatus" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pReferNo" Type="System.String" DbType="VarChar(15)" />
+    <ElementType Name="GetPitRequestListCountResult">
+      <Column Name="NormalPitRequestCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="WorkStartPitRequestCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -78,6 +78,13 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPitTranRequestRID);
 			return ((ISingleResult<GetPitRequestDtlResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitRequestListCount")]
+		public ISingleResult<GetPitRequestListCountResult> GetPitRequestListCount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pTicketNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFmDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pReferNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pAgentCodeIn, pTicketNumber, pFmDate, pToDate, pRecStatus, pReferNo);
+			return ((ISingleResult<GetPitRequestListCountResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetPitRequestCageActionResult
@@ -1071,6 +1078,50 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._wBatchGuid != value))
 				{
 					this._wBatchGuid = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPitRequestListCountResult
+	{
+		
+		private System.Nullable<int> _NormalPitRequestCount;
+		
+		private System.Nullable<int> _WorkStartPitRequestCount;
+		
+		public GetPitRequestListCountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NormalPitRequestCount", DbType="Int")]
+		public System.Nullable<int> NormalPitRequestCount
+		{
+			get
+			{
+				return this._NormalPitRequestCount;
+			}
+			set
+			{
+				if ((this._NormalPitRequestCount != value))
+				{
+					this._NormalPitRequestCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WorkStartPitRequestCount", DbType="Int")]
+		public System.Nullable<int> WorkStartPitRequestCount
+		{
+			get
+			{
+				return this._WorkStartPitRequestCount;
+			}
+			set
+			{
+				if ((this._WorkStartPitRequestCount != value))
+				{
+					this._WorkStartPitRequestCount = value;
 				}
 			}
 		}

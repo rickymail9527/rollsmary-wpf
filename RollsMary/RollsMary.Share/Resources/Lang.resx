@@ -33197,4 +33197,7 @@
   <data name="txtRollType" xml:space="preserve">
     <value>本金類型</value>
   </data>
+  <data name="txtFollowAction" xml:space="preserve">
+    <value>跟進行動</value>
+  </data>
 </root>

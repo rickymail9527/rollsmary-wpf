@@ -33637,7 +33637,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 跟進動作.
+        ///   Looks up a localized string similar to 跟進行動.
         /// </summary>
         public static string txtFollowAction {
             get {

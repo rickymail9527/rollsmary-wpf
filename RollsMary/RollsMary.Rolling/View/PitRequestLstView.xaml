@@ -882,7 +882,7 @@
                                                                                                 Command="{Binding Path=DataContext.FinishCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.global_txtComplete}"
-                                                                                                Visibility="{Binding IsSecretPlay, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}" />
+                                                                                                Visibility="{Binding ShowType, ConverterParameter='B', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -892,7 +892,7 @@
                                                                                             <Button
                                                                                                 Command="{Binding Path=DataContext.ActionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.global_txtInProgress}"
+                                                                                                Content="{Binding StatusStr}"
                                                                                                 Visibility="{Binding IsSecretPlay, ConverterParameter='N', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>

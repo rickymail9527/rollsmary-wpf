@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Resources;
+using System.Runtime.Serialization;
 
 namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
     public partial class GetPitRequestListResult {
@@ -116,6 +117,23 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
             }
             set {
                 _IsBRolling = value;
+            }
+        }
+
+
+        private string _StatusStr = Lang.global_txtInProgress;
+        [DataMember]
+        public string StatusStr {
+            get {
+                if (RecStatus == 'I') {
+                    _StatusStr = Lang.txtFollowAction;
+                } else {
+                    _StatusStr = Lang.global_txtInProgress;
+                }
+                return _StatusStr;
+            }
+            set {
+                _StatusStr = value;
             }
         }
     }
