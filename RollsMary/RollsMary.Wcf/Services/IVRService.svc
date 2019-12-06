@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="RollsMary.Wcf.Services.IVRService" CodeBehind="IVRService.svc.cs" Factory="Acs.Gz.ServiceModel.CertificateServiceHostFactory"%>

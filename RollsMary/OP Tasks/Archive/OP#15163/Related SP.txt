@@ -1,0 +1,3 @@
+[RollsMary_Operate].[spa].[SetCustomerMapping]
+[RollsMary_Operate].[spq].[GetCustomerMappingByCustRID]
+[RollsMary_Operate].[spq].[GetCustomerMappingLst]

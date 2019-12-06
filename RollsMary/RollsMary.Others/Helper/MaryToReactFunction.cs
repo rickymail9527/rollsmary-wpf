@@ -1,0 +1,94 @@
+﻿using Newtonsoft.Json;
+using RollsMary.Base.ViewModel;
+using RollsMary.Others.Model;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System.Web.Script.Serialization;
+
+namespace RollsMary.Others.Helper {
+    public class MaryToReactFunction {
+        private ViewModelBase __callbackVM;
+
+        public MaryToReactFunction(ViewModelBase callbackVM) {
+            __callbackVM = callbackVM;
+        }
+
+        public void CheckActionCode(string pActionType, string pFunctionCd) {
+            __callbackVM.Check_ActionCodeProcess(pActionType, new ModelBase() { }, pFunctionCd);
+        }
+
+        public void showSuccessMessage() {
+            __callbackVM.ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+        }
+
+        public void showSaveFailMessage() {
+            __callbackVM.ShowMessage(DialogType.Error, Lang.global_msgFail);
+        }
+
+        public void showFailMessage(string errorMsg) {
+            __callbackVM.ShowMessage(DialogType.Error, errorMsg);
+        }
+
+        public void popupAgentSummary(string agentCodeIn) {
+            __callbackVM.CreatePopup_AgentSummary(agentCodeIn);
+        }
+
+        //public void PassObjectToMary(object test) {
+        //    var t = test;
+
+        //}
+
+        public string ComplexParamObject(object param) {
+            if (param == null) {
+                return "param is null";
+            }
+            param = (ModelBase)param;
+            return "The param type is:" + param.GetType();
+        }
+
+
+        //Failed. Seems that the class is too complex?
+        public string RealModelBaseObject(ModelBase param) {
+            return "The param type is:" + param.GetType();
+        }
+
+        ////Failed. Dont know why
+        //public string SimpleObject(CustWinLossSummaryModel param) {
+        //    return "The param type is:" + param.GetType();
+        //}
+
+        //this method seem slower
+        public string ModelBaseObject(dynamic param) {
+            var jsSerializer = new JavaScriptSerializer();
+            ModelBase test = jsSerializer.ConvertToType<ModelBase>(param);
+            return "The param type is:" + test.GetType();
+        }
+
+        //this seems better
+        public string PassJsonToMary(string json) {
+            ModelBase test = JsonConvert.DeserializeObject<ModelBase>(json);
+            return "The param type is:" + test.GetType();
+        }
+
+        public void EditEAgentMD(string agentCodeIn) {
+            __callbackVM.CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", "", new ModelBase { bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.MDAGENTINFODTL, bAgentCodeIn = agentCodeIn }, true, ActionType.EDIT, true, true);
+
+        }
+
+        public void CallCreditPreset(string agentCodeIn, string currCode, string refRID) {
+            __callbackVM.CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlPresetView", "CreditDtlPresetView", new ModelBase {
+                bAgentCodeIn = agentCodeIn,
+                bRowID = 0,
+                bActionType = ActionType.INSERT,
+                bCurrCode = currCode,
+                bRefNo = refRID
+            }, true, ActionType.INSERT, true, true);
+
+        }
+
+        public void CallCredit(string agentCodeIn, string currCode, string refRID) {
+            __callbackVM.CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", ViewModelCode.CREDITDTL, new ModelBase() { bAgentCodeIn = agentCodeIn, bFunctionCd = ViewModelCode.CREDITDTL, bCurrCode = currCode, bRefNo = refRID }, ActionType.EDIT);
+        }
+    }
+}
