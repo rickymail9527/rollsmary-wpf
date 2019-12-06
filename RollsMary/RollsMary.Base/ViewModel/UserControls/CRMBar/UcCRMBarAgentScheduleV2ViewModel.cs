@@ -31,6 +31,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private const string AGENT_ACTIVITY_INTERVAL_DEFAYLT_REC_CODE = "7";
         private const string MANY_RECORDS_DISPLAY = "99+";
         private const int PAGE_SIZE = 20;
+        private const string DEFAULT_CATEGORY = "CONTACT";
         private int loadedPages;
 
         private GetLookUpItemListByTypesResult[] agentActivityRecStatusClrLst;
@@ -514,7 +515,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             set {
                 bool bSame = (_wCategoryFilterStr != null && value == null) || (_wCategoryFilterStr == null && value != null) || !_wCategoryFilterStr.Equals(value) ? false : true;
                 Set(() => wCategoryFilterStr, ref _wCategoryFilterStr, value);
-                OnSelectDateComand(bSame);
+                OnSelectDateComand(bSame, false);
             }
         }
 
@@ -555,7 +556,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             set {
                 Set(() => SelectedAgentActivityIntervalTitle, ref __SelectedAgentActivityIntervalTitle, value);
                 if (!string.IsNullOrEmpty(wCategoryFilterStr))
-                    OnSelectDateComand(false);
+                    OnSelectDateComand(false, false);
 
             }
         }
@@ -662,7 +663,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         private void LoadMoreScheduleList() {
-            OnSelectDateComand(true);
+            OnSelectDateComand(true, true);
         }
         private void Show_Detail(string DetailTitle) {
 
@@ -703,7 +704,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 GetAgentScheduleTable();
                 this.AgentActivityInterval = AgentActivityIntervalLst.Where(r => r.RecCode.Equals(AGENT_ACTIVITY_INTERVAL_DEFAYLT_REC_CODE)).FirstOrDefault();
                 this.SelectedAgentActivityIntervalTitle = AgentActivityInterval?.Title;
-                new Task(() => GetAgentScheduleList()).Start();
+                new Task(() => { GetAgentScheduleList(); wCategoryFilterStr = DEFAULT_CATEGORY; }).Start();
             }
         }
 
@@ -913,7 +914,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     IsBusy = false;
             }
         }
-        private void OnSelectDateComand(bool bSameCategoryFilter) {
+        private void OnSelectDateComand(bool bSameCategoryFilter, bool bLoadMore) {
             new Task(() => {
                 IsBusy = true;
                 try {
@@ -926,11 +927,22 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     var countResult = agentActivityCountResultInMap[wCategoryFilterStr];
                     if (!bSameCategoryFilter)
                         loadedPages = 0;
+                    else if (bLoadMore)
+                        loadedPages++;
+                    int pageNum, pageSize;
+                    if (bSameCategoryFilter && !bLoadMore) {
+                        pageNum = 0;
+                        pageSize = (loadedPages + 1) * PAGE_SIZE;
+                    } else {
+                        pageNum = loadedPages;
+                        pageSize = PAGE_SIZE;
+                    }
                     SUNCRM_GetAgentActivityListRt rt = new SUNCRM_GetAgentActivityListRt() {
                         pSearchKey = countResult.SearchKey,
-                        pPageNum = loadedPages++,
-                        pPageSize = PAGE_SIZE
+                        pPageNum = pageNum,
+                        pPageSize = pageSize
                     };
+
                     var rp = __repository.SUNCRM_GetAgentActivityList(rt);
                     if (rp?.msg == null || !rp.msg.Equals("OK") || !rp.RedisKeyExist) {
                         GetAgentScheduleList();
@@ -948,6 +960,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
                             string sRecStatus;
                             bool isInProgress;
+                            GetLookUpItemListByTypesResult[] recStatusList;
+                            if (wCategoryFilterStr.Equals(CRM_Schedule_Type.GAMING)) {
+                                recStatusList = agentActivityGamingRecStatusLst;
+                            } else {
+                                recStatusList = agentActivityRecStatusLst;
+                            }
                             foreach (var item in agentScheduleLst) {
                                 sRecStatus = item.RecStatus.ToString();
                                 isInProgress = CRM_Schedule_RecStatus.IN_PROGRESS_REC_STATUS_LIST.Any(status => item.RecStatus == status);
@@ -963,14 +981,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                     wTitle = item.Title,
                                     wDesc = item.SubTitle,
                                     wRemark = item.Remark,
-                                    wStatus = item.ActivityType.Equals(CRM_Schedule_Type.GAMING) ? agentActivityGamingRecStatusLst.Where(r => r.RecCode.Equals(sRecStatus)).Select(r => r.Title).FirstOrDefault() : agentActivityRecStatusLst.Where(r => r.RecCode.Equals(sRecStatus)).Select(r => r.Title).FirstOrDefault(),
+                                    wStatus = recStatusList.Where(r => r.RecCode.Equals(sRecStatus)).Select(r => r.Title).FirstOrDefault(),
                                     wStatusColor = GetStatusColor(sRecStatus),
                                     wIsInProgress = isInProgress ? System.Windows.Visibility.Visible : System.Windows.Visibility.Hidden,
                                     wFreeExpandFlag = item.FreeExpandFlag == 1 ? true : false,
 
                                 });
                             }
-                            if (ScheduleInPagingLst == null || !bSameCategoryFilter) {
+                            if (ScheduleInPagingLst == null || !bSameCategoryFilter || !bLoadMore) {
                                 ScheduleInPagingLst = _lst;
                             } else {
                                 var pagingList = new List<CRMBarScheduleLst>(ScheduleInPagingLst);
@@ -1166,13 +1184,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                             _rtn = ImgPath + "Calendar_Helicopter.png";
                             break;
                         case CRM_Schedule_SubType.BOOKING_PLANE:
-                            _rtn = ImgPath + "Calendar_Transport.png";
+                            _rtn = ImgPath + "Calendar_Flight.png";
                             break;
                         case CRM_Schedule_SubType.BOOKING_FERRY:
                             _rtn = ImgPath + "Calendar_Ferry.png";
                             break;
                         case CRM_Schedule_SubType.BOOKING_PRIVATEPLANE:
-                            _rtn = ImgPath + "Calendar_Transport.png";
+                            _rtn = ImgPath + "Calendar_Flight.png";
                             break;
                         case CRM_Schedule_SubType.BOOKING_LEADINGSERVICE:
                             _rtn = ImgPath + "Calendar_Star.png";
