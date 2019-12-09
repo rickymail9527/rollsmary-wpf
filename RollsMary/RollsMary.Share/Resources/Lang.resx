@@ -33128,4 +33128,7 @@
   <data name="txtLoadingMore" xml:space="preserve">
     <value>載入更多</value>
   </data>
+  <data name="typeCRMBAR_CONSUMPTION_Core" xml:space="preserve">
+    <value>可禮遇數</value>
+  </data>
 </root>
