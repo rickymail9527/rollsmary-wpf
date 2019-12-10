@@ -33221,4 +33221,7 @@
   <data name="txtFollowAction" xml:space="preserve">
     <value>跟進行動</value>
   </data>
+  <data name="typeCRMBAR_CONSUMPTION_Core" xml:space="preserve">
+    <value>可禮遇數</value>
+  </data>
 </root>

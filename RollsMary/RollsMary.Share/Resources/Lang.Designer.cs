@@ -71547,6 +71547,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 可禮遇數.
+        /// </summary>
+        public static string typeCRMBAR_CONSUMPTION_Core {
+            get {
+                return ResourceManager.GetString("typeCRMBAR_CONSUMPTION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 批額/佣金條件.
         /// </summary>
         public static string typeCRMBAR_CREDITCOMMISSION_Core {
