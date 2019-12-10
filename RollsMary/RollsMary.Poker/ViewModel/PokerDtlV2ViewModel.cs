@@ -870,7 +870,7 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => PitTranAgentData, ref __PitTranAgentData, value);
                 if (PitTranAgentData != null && PlayType == "AGENT") {
                     IsEnableNextStep = true;
-                } else if (PitTranAgentData != null && PlayType == "PLAYER" && PitTranPlayerData != null) {
+                } else if (PitTranAgentData != null && PlayType == "GAMBLERS" && PitTranPlayerData != null) {
                     IsEnableNextStep = true;
                 } else if (VisCustInfoPart1) {
                     IsEnableNextStep = true;
@@ -936,7 +936,7 @@ namespace RollsMary.Poker.ViewModel {
 
                 if (PitTranAgentData != null && PlayType == "AGENT") {
                     IsEnableNextStep = true;
-                } else if (PitTranAgentData != null && PlayType == "PLAYER" && PitTranPlayerData != null) {
+                } else if (PitTranAgentData != null && PlayType == "GAMBLERS" && PitTranPlayerData != null) {
                     IsEnableNextStep = true;
                 } else if (VisCustInfoPart1) {
                     IsEnableNextStep = true;
@@ -994,7 +994,7 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => PlayType, ref __PlayType, value);
                 if (PitTranAgentData != null && PlayType == "AGENT") {
                     IsEnableNextStep = true;
-                } else if (PitTranAgentData != null && PlayType == "PLAYER" && PitTranPlayerData != null) {
+                } else if (PitTranAgentData != null && PlayType == "GAMBLERS" && PitTranPlayerData != null) {
                     IsEnableNextStep = true;
                 } else if (VisCustInfoPart1) {
                     IsEnableNextStep = true;
@@ -2306,7 +2306,7 @@ namespace RollsMary.Poker.ViewModel {
                 VisCustInfoPart1 = false;
                 VisCustInfoPart2 = true;
                 VisCustInfoPart3 = false;
-                if (PitTranPlayerData != null && PlayType == "PLAYER" && PitTranAgentData != null) {
+                if (PitTranPlayerData != null && PlayType == "GAMBLERS" && PitTranAgentData != null) {
                     IsEnableNextStep = true;
                 } else if (PlayType == "AGENT" && PitTranAgentData != null) {
                     IsEnableNextStep = true;
