@@ -33,9 +33,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private const int PAGE_SIZE = 20;
         private const string DEFAULT_CATEGORY = "CONTACT";
         private int loadedPages;
-        private GetLookUpItemListByTypesResult[] agentActivityRecStatusClrLst;
+        private GetLookUpItemListByTypesResult[] agentActivityGamingRecStatusClrLst;
+        private GetLookUpItemListByTypesResult[] agentActivityContactRecStatusClrLst;
+        private GetLookUpItemListByTypesResult[] agentActivityBookingRecStatusClrLst;
+        private GetLookUpItemListByTypesResult[] agentActivityComplainRecStatusClrLst;
         private GetLookUpItemListByTypesResult[] agentActivityRecStatusLst;
         private GetLookUpItemListByTypesResult[] agentActivityGamingRecStatusLst;
+        private GetLookUpItemListByTypesResult[] agentActivityContactRecStatusLst;
+        private GetLookUpItemListByTypesResult[] agentActivityBookingRecStatusLst;
+        private GetLookUpItemListByTypesResult[] agentActivityComplainRecStatusLst;
 
         private bool isScheduleTableBusy, isScheduleListBusy;
         private Dictionary<string, SUNCRM_GetAgentActivityCountResult> agentActivityCountResultInMap;
@@ -131,7 +137,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public ICommand ShowDetail_Command {
             get {
                 if (_ShowDetail_Command == null) {
-                    _ShowDetail_Command = new RelayCommand<object>((param) => ShowActivityDetail(param as CRMBarScheduleLst));
+                    _ShowDetail_Command = new RelayCommand<object>((param) => ShowActivityRemark(param as CRMBarScheduleLst));
                 }
                 return _ShowDetail_Command;
             }
@@ -623,7 +629,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 Show_Detail(pFunctionCd);
             } else {
                 if (pParam.bData.GetType() == typeof(CRMBarScheduleLst)) {
-                    ((CRMBarScheduleLst)pParam.bData).IsShowDetail = true;
+                    var data = ((CRMBarScheduleLst)pParam.bData);
+                    data.IsShowDetail = false;
+                    data.IsShowRemark = true;
                 }
             }
         }
@@ -708,13 +716,18 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private void GetLookUpItemListByTypes() {
             var lookUpItemRt = new GetLookUpItemListByTypesRt();
-            lookUpItemRt.pRecTypes = string.Format("|{0}|{1}|{2}|{3}|", LookupType.AGENT_ACTIVITY_INTERVAL, LookupType.AGENT_ACTIVITY_REC_STATUS_CLR, LookupType.AGENT_ACTIVITY_REC_STATUS, LookupType.AGENT_ACTIVITY_GAMING_STATUS);
+            lookUpItemRt.pRecTypes = string.Format("|{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}|{8}|", LookupType.AGENT_ACTIVITY_INTERVAL, LookupType.AGENT_ACTIVITY_GAMING_CLR, LookupType.AGENT_ACTIVITY_CONTACT_CLR, LookupType.AGENT_ACTIVITY_BOOKING_CLR, LookupType.AGENT_ACTIVITY_COMPLAIN_CLR, LookupType.AGENT_ACTIVITY_GAMING_STATUS, LookupType.AGENT_ACTIVITY_CONTACT_STATUS, LookupType.AGENT_ACTIVITY_BOOKING_STATUS, LookupType.AGENT_ACTIVITY_COMPLAIN_STATUS);
             var lookUpItemRp = __repository.GetLookUpItemListByTypes(lookUpItemRt);
             if (lookUpItemRp.wResult != null) {
                 AgentActivityIntervalLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_INTERVAL];
-                agentActivityRecStatusClrLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_REC_STATUS_CLR];
-                agentActivityRecStatusLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_REC_STATUS];
+                agentActivityGamingRecStatusClrLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_GAMING_CLR];
+                agentActivityContactRecStatusClrLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_CONTACT_CLR];
+                agentActivityBookingRecStatusClrLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_BOOKING_CLR];
+                agentActivityComplainRecStatusClrLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_COMPLAIN_CLR];
                 agentActivityGamingRecStatusLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_GAMING_STATUS];
+                agentActivityContactRecStatusLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_CONTACT_STATUS];
+                agentActivityBookingRecStatusLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_BOOKING_STATUS];
+                agentActivityComplainRecStatusLst = lookUpItemRp.wResult[LookupType.AGENT_ACTIVITY_COMPLAIN_STATUS];
             }
         }
         public async void GetAgentScheduleTable() {
@@ -958,16 +971,30 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                             var agentScheduleLst = rp?.wLst;
 
                             string sRecStatus;
-                            bool isInProgress;
+                            bool isInProgress, isGaming;
                             GetLookUpItemListByTypesResult[] recStatusList;
-                            if (wCategoryFilterStr.Equals(CRM_Schedule_Type.GAMING)) {
-                                recStatusList = agentActivityGamingRecStatusLst;
-                            } else {
-                                recStatusList = agentActivityRecStatusLst;
+                            switch (wCategoryFilterStr) {
+                                case CRM_Schedule_Type.GAMING:
+                                    recStatusList = agentActivityGamingRecStatusLst;
+                                    break;
+                                case CRM_Schedule_Type.CONTACT:
+                                    recStatusList = agentActivityContactRecStatusLst;
+                                    break;
+                                case CRM_Schedule_Type.BOOKING:
+                                    recStatusList = agentActivityBookingRecStatusLst;
+                                    break;
+                                case CRM_Schedule_Type.COMPLAIN:
+                                    recStatusList = agentActivityComplainRecStatusLst;
+                                    break;
+                                default:
+                                    recStatusList = null;
+                                    break;
                             }
                             foreach (var item in agentScheduleLst) {
-                                sRecStatus = item.RecStatus.ToString();
-                                isInProgress = CRM_Schedule_RecStatus.IN_PROGRESS_REC_STATUS_LIST.Any(status => item.RecStatus == status);
+                                sRecStatus = item.ShowStatus;
+                                isGaming = item.ActivityType.Equals(CRM_Schedule_Type.GAMING);
+                                isInProgress = (isGaming && !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_GAMING_CLOSED_STATUS)) ||
+                                (!isGaming && !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_CLOSED_STATUS));
                                 _lst.Add(new CRMBarScheduleLst {
                                     wStartDate = item.StartTimestamp.ToString(ConstantString.STR_DATE_MONTH_AND_DAY),
                                     wStartTime = item.StartTimestamp.ToString(ConstantString.STR_DATE_HOURMIN),
@@ -980,7 +1007,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                     wTitle = item.Title,
                                     wDesc = item.SubTitle,
                                     wRemark = item.Remark,
-                                    wStatus = recStatusList.Where(r => r.RecCode.Equals(sRecStatus)).Select(r => r.Title).FirstOrDefault(),
+                                    wStatus = recStatusList?.Where(r => r.RecCode.Equals(sRecStatus)).Select(r => r.Title).FirstOrDefault(),
                                     wStatusColor = GetStatusColor(sRecStatus),
                                     wIsInProgress = isInProgress ? System.Windows.Visibility.Visible : System.Windows.Visibility.Hidden,
                                     wFreeExpandFlag = item.FreeExpandFlag == 1 ? true : false,
@@ -1249,7 +1276,25 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             如果status 的文字mapping 唔到的, 就統一用紅色
 
             */
-            _rtn = agentActivityRecStatusClrLst.Where(r => r.RecCode.Equals(pStatus)).Select(r => r.Title).FirstOrDefault();
+            GetLookUpItemListByTypesResult[] recStatusList;
+            switch (wCategoryFilterStr) {
+                case CRM_Schedule_Type.GAMING:
+                    recStatusList = agentActivityGamingRecStatusClrLst;
+                    break;
+                case CRM_Schedule_Type.CONTACT:
+                    recStatusList = agentActivityContactRecStatusClrLst;
+                    break;
+                case CRM_Schedule_Type.BOOKING:
+                    recStatusList = agentActivityBookingRecStatusClrLst;
+                    break;
+                case CRM_Schedule_Type.COMPLAIN:
+                    recStatusList = agentActivityComplainRecStatusClrLst;
+                    break;
+                default:
+                    recStatusList = null;
+                    break;
+            }
+            _rtn = recStatusList?.Where(r => r.RecCode.Equals(pStatus)).Select(r => r.Title).FirstOrDefault();
             if (_rtn == null) {
                 switch (pStatus) {
                     case null:
@@ -1351,11 +1396,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
-        private void ShowActivityDetail(CRMBarScheduleLst activity) {
-            if (activity.IsShowDetail) {
-                activity.IsShowDetail = false;
-            } else if (activity.wFreeExpandFlag) {
+        private void ShowActivityRemark(CRMBarScheduleLst activity) {
+            if (activity.IsShowRemark) {
                 activity.IsShowDetail = true;
+                activity.IsShowRemark = false;
+            } else if (activity.wFreeExpandFlag) {
+                activity.IsShowDetail = false;
+                activity.IsShowRemark = true;
             } else {
                 AuthorizedModel _Authorized = __Authorized;
                 string _crmBarFunctionCd = "CRMBAR_SCHEDULE";

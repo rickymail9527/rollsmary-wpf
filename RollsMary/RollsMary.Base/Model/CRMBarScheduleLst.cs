@@ -19,12 +19,21 @@ namespace RollsMary.Base.Model {
         public string wStatusColor { get; set; }
         public Visibility wIsInProgress { get; set; }
         public bool wFreeExpandFlag { get; set; }
-        public bool wIsShowDetail { get; set; }
+        private bool wIsShowDetail = true;
         public bool IsShowDetail {
             get { return wIsShowDetail; }
             set {
                 wIsShowDetail = value;
                 OnPropertyChanged("IsShowDetail");
+            }
+        }
+
+        private bool wIsShowRemark;
+        public bool IsShowRemark {
+            get { return wIsShowRemark; }
+            set {
+                wIsShowRemark = value;
+                OnPropertyChanged("IsShowRemark");
             }
         }
 

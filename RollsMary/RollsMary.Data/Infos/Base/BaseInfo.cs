@@ -3494,13 +3494,15 @@ namespace RollsMary.Data.Infos.Base {
                     _rtnCount.Add(type, new SUNCRM_GetAgentActivityCountResult());
                     resultListInMap.Add(type, new List<SUNCRM_GetAgentActivityListResult>());
                 }
-
+                bool bGaming;
                 foreach (var r in rtnList) {
                     countResult = _rtnCount[r.ActivityType];
                     resultList = resultListInMap[r.ActivityType];
                     if (countResult != null) {
                         countResult.Total++;
-                        if (CRM_Schedule_RecStatus.IN_PROGRESS_REC_STATUS_LIST.Any(status => status == r.RecStatus)) {
+                        bGaming = r.ActivityType.Equals(CRM_Schedule_Type.GAMING);
+                        if ((bGaming && !CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_GAMING_CLOSED_STATUS.Equals(r.ShowStatus)) ||
+                               (!bGaming && !CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_CLOSED_STATUS.Equals(r.ShowStatus))) {
                             countResult.InProgressTotal++;
                         }
                         resultList.Add(r);

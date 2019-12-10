@@ -43352,7 +43352,7 @@ namespace RollsMary.Base.BaseService {
         private int FreeExpandFlagField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char RecStatusField;
+        private string RecSourceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RemarkField;
@@ -43361,10 +43361,10 @@ namespace RollsMary.Base.BaseService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> SortingNumField;
+        private string ShowStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string SourceField;
+        private System.Nullable<long> SortingNumField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime StartTimestampField;
@@ -43428,14 +43428,14 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char RecStatus {
+        public string RecSource {
             get {
-                return this.RecStatusField;
+                return this.RecSourceField;
             }
             set {
-                if ((this.RecStatusField.Equals(value) != true)) {
-                    this.RecStatusField = value;
-                    this.RaisePropertyChanged("RecStatus");
+                if ((object.ReferenceEquals(this.RecSourceField, value) != true)) {
+                    this.RecSourceField = value;
+                    this.RaisePropertyChanged("RecSource");
                 }
             }
         }
@@ -43467,6 +43467,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ShowStatus {
+            get {
+                return this.ShowStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ShowStatusField, value) != true)) {
+                    this.ShowStatusField = value;
+                    this.RaisePropertyChanged("ShowStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<long> SortingNum {
             get {
                 return this.SortingNumField;
@@ -43475,19 +43488,6 @@ namespace RollsMary.Base.BaseService {
                 if ((this.SortingNumField.Equals(value) != true)) {
                     this.SortingNumField = value;
                     this.RaisePropertyChanged("SortingNum");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Source {
-            get {
-                return this.SourceField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.SourceField, value) != true)) {
-                    this.SourceField = value;
-                    this.RaisePropertyChanged("Source");
                 }
             }
         }
