@@ -356,8 +356,8 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
-        
-        
+
+
         public async Task<string> SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt) {
             string _rtn = String.Empty;
             using (var _client = CreateClient()) {
@@ -1006,17 +1006,12 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
-        public async Task<GetRollingCenterPitLstRp> GetRollingCenterPitLstAsync(GetRollingCenterPitLstRt pRt)
-        {
+        public async Task<GetRollingCenterPitLstRp> GetRollingCenterPitLstAsync(GetRollingCenterPitLstRt pRt) {
             GetRollingCenterPitLstRp _rtn = new GetRollingCenterPitLstRp();
-            using (var _client = CreateClient())
-            {
-                try
-                {
+            using (var _client = CreateClient()) {
+                try {
                     _rtn = await _client.GetRollingCenterPitLstAsync(pRt);
-                }
-                catch (Exception ex)
-                {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1249,6 +1244,19 @@ namespace RollsMary.Rolling.Service {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = await _client.GetPitRequestListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetPitRequestListCountRp GetPitRequestListCount(GetPitRequestListCountRt pRt) {
+            GetPitRequestListCountRp _rtn = new GetPitRequestListCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetPitRequestListCount(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -1501,7 +1509,7 @@ namespace RollsMary.Rolling.Service {
 
             pRt.pRowID = telebetPropsChipRowId;
             pRt.pUuidChipB = "";
-            pRt.pUuidRolling = inputGuid; 
+            pRt.pUuidRolling = inputGuid;
             pRt.pIsUuidChipB = "N";
             pRt.pIsUuidRolling = "Y";
             pRt.pUpdBy = pUpdBy;
@@ -1515,7 +1523,7 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
-		
+
         public async Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
             GetPokerAgentRollInfoRp _rtn = new GetPokerAgentRollInfoRp();
             using (var _client = CreateClient()) {

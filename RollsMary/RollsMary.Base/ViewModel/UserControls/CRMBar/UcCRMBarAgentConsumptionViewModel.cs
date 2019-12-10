@@ -137,8 +137,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         private async void GetSuggestCompAmount(string pAgentCodeIn, string pYearMth) {
-
-
+            IsBusy = true;
             //GetAgentPerformance
             GetSuggestCompAmountRt _rt = new GetSuggestCompAmountRt() {
                 AgentCodeIn = pAgentCodeIn,
@@ -154,6 +153,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             } catch (Exception ex) {
 
                 ShowMessage(DialogType.Error, ex.Message);
+            } finally {
+                IsBusy = false;
             }
         }
 

@@ -27,7 +27,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _obj = _dc.SetRollingCentreSourceStatus(pRt.BaseJsonString, pRt.jsonString,pRt.bMainCompNo, pRt.ReturnResultSet, ref _errorCode, ref pMsg);
+                    _obj = _dc.SetRollingCentreSourceStatus(pRt.BaseJsonString, pRt.jsonString, pRt.bMainCompNo, pRt.ReturnResultSet, ref _errorCode, ref pMsg);
                 }
                 return pMsg;
             } catch (Exception _ex) {
@@ -35,7 +35,7 @@ namespace RollsMary.Data.Infos.Rolling {
                 AcsUtils.WriteEvtLog("SetRollingCentreSourceStatus", _ex);
                 throw new Exception(_ex.Message);
             }
-            
+
         }
         public List<GetRollingCenterPitLstResult> GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt, ref string pMsg) {
             List<GetRollingCenterPitLstResult> _rtnList = new List<GetRollingCenterPitLstResult>();
@@ -2724,6 +2724,21 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
                     _rtnList = _dc.GetPitRequestList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPitRequestListCountResult> GetPitRequestListCount(GetPitRequestListCountRt pRt, ref string pMsg) {
+            List<GetPitRequestListCountResult> _rtnList = null;
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetPitRequestListCount(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

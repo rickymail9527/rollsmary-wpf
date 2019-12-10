@@ -1987,7 +1987,7 @@ namespace RollsMary.Rolling.ViewModel {
                             }
 
                             foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
-                                switch (item.CashFlow) {
+                                switch (item.RollType) {
                                     case "IOU":
                                         InputIOU = item.Amt;
                                         break;
@@ -1996,6 +1996,12 @@ namespace RollsMary.Rolling.ViewModel {
                                         break;
                                     case "CHIPB":
                                         InputChip = item.Amt;
+                                        break;
+                                    case "CHIPNN":
+                                        InputNNChip = item.Amt;
+                                        break;
+                                    case "CHIPC":
+                                        InputCashChip = item.Amt;
                                         break;
                                     case "CHIPI":
                                         break;

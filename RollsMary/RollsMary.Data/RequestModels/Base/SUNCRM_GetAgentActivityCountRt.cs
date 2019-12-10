@@ -16,5 +16,8 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public int pInterval { get; set; }
+
+        [DataMember]
+        public long pUserID { get; set; }
     }
 }

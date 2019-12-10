@@ -1,4 +1,4 @@
-﻿using RollsMary.Data.DataContext.BaseContext;
+﻿using RollsMary.Data.ResultModels.Base;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 

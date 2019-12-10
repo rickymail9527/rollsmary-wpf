@@ -26553,7 +26553,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 投訴/需求.
+        ///   Looks up a localized string similar to 投訴/意見/需求.
         /// </summary>
         public static string txtComplain_Request {
             get {
@@ -33673,7 +33673,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 跟進動作.
+        ///   Looks up a localized string similar to 跟進行動.
         /// </summary>
         public static string txtFollowAction {
             get {
@@ -55856,6 +55856,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本金類型.
+        /// </summary>
+        public static string txtRollType {
+            get {
+                return ResourceManager.GetString("txtRollType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存單(出碼).
+        /// </summary>
+        public static string txtRollType_CHIPI {
+            get {
+                return ResourceManager.GetString("txtRollType_CHIPI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 轉碼類型.
         /// </summary>
         public static string txtRollTypeCode {
@@ -71525,6 +71543,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCRMBAR_COMMENTREQUEST_Core {
             get {
                 return ResourceManager.GetString("typeCRMBAR_COMMENTREQUEST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 可禮遇數.
+        /// </summary>
+        public static string typeCRMBAR_CONSUMPTION_Core {
+            get {
+                return ResourceManager.GetString("typeCRMBAR_CONSUMPTION_Core", resourceCulture);
             }
         }
         

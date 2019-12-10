@@ -281,7 +281,7 @@ namespace RollsMary.Data.Infos.SMS {
                 if (_agent.wWrittenLang == "CHN" || _agent.wWrittenLang == "HKG") {
                     _APISMS.wDialCode = pDialCode;
                     _APISMS.wTel = pTel;
-                    _APISMS.wRequestID = Int32.Parse(DateTime.UtcNow.AddHours(8).ToString("yyyyMMddHHmmssfff"));
+                    _APISMS.wRequestID = Int64.Parse(DateTime.UtcNow.AddHours(8).ToString("yyyyMMddHHmmssfff"));
                     _APISMS.wSystem = "rollsmary";
                     _APISMS.wGroup = "";
                     _APISMS.wService = "sunfinance";

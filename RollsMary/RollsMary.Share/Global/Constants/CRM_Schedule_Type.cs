@@ -4,5 +4,7 @@
         public const string CONTACT = "CONTACT";
         public const string BOOKING = "BOOKING";
         public const string COMPLAIN = "COMPLAIN";
+
+        public readonly static string[] TYPE_LIST = new string[] { GAMING, CONTACT, BOOKING, COMPLAIN };
     }
 }
