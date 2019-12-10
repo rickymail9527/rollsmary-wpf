@@ -54,12 +54,11 @@
                             Margin="0,0,0,0"
                             DockPanel.Dock="Top"
                             SelectedIndex="{Binding TabControlSelectedIndex}">
-                            <TabControl.Resources>
+                            <!--<TabControl.Resources>
                                 <Style TargetType="TabPanel">
                                     <Setter Property="HorizontalAlignment" Value="Right" />
                                 </Style>
-                            </TabControl.Resources>
-
+                            </TabControl.Resources>-->
                             <TabItem Name="tabItem1">
                                 <TabItem.Header>
                                     <StackPanel Orientation="Horizontal">
@@ -925,7 +924,8 @@
                                                                                             <Button
                                                                                                 Command="{Binding Path=DataContext.ConfirmIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}" />
+                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}"
+                                                                                                IsEnabled="{Binding CanConfirmIVR}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>

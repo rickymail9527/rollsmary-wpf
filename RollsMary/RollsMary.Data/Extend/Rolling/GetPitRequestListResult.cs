@@ -136,5 +136,18 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
                 _StatusStr = value;
             }
         }
+
+
+        private bool _CanConfirmIVR = true;
+        [DataMember]
+        public bool CanConfirmIVR {
+            get {
+                _CanConfirmIVR = true;
+                return _CanConfirmIVR;
+            }
+            set {
+                _CanConfirmIVR = value;
+            }
+        }
     }
 }

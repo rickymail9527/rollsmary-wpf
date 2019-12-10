@@ -1275,6 +1275,17 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
+        public async Task<string> SetPitRequestCageIVR(SetPitRequestCageIVRRt pRt) {
+            string _rtn = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetPitRequestCageIVRAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
 
         public async Task<SetRollingCentreRtnLastMthRollingRp> SetRollingCentreRtnLastMthRollingAsync(SetRollingCentreRtnLastMthRollingRt pRt) {
             SetRollingCentreRtnLastMthRollingRp _rtn = new SetRollingCentreRtnLastMthRollingRp();

@@ -323,6 +323,22 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private long? __RedoIVRRequestedRID = 0;
+        public long? RedoIVRRequestedRID {
+            get { return __RedoIVRRequestedRID; }
+            set {
+                Set(() => RedoIVRRequestedRID, ref __RedoIVRRequestedRID, value);
+            }
+        }
+
+        private char? __IsIVR = 'N';
+        public char? IsIVR {
+            get { return __IsIVR; }
+            set {
+                Set(() => IsIVR, ref __IsIVR, value);
+            }
+        }
+
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Run_Base_Command(CommandLst.SearchCommand);
@@ -501,7 +517,8 @@ namespace RollsMary.Rolling.ViewModel {
                                                              item.AUCOMM,
                                                              item.AUIOU,
                                                              item.AUSTORE,
-                                                             item.StatusStr
+                                                             item.StatusStr,
+                                                             item.CanConfirmIVR
                                                          } into x
                                                          select new PitTicketItemModel_WorkStart {
                                                              TicketNumber = x.Key.TicketNumber,
@@ -525,7 +542,8 @@ namespace RollsMary.Rolling.ViewModel {
                                                              AUCOMM = x.Key.AUCOMM ?? 'N',
                                                              AUIOU = x.Key.AUIOU ?? 'N',
                                                              AUSTORE = x.Key.AUSTORE ?? 'N',
-                                                             StatusStr = x.Key.StatusStr
+                                                             StatusStr = x.Key.StatusStr,
+                                                             CanConfirmIVR = x.Key.CanConfirmIVR
                                                          };
                             List<PitListItem> _lst_WorkStart = new List<PitListItem>();
 
@@ -699,8 +717,20 @@ namespace RollsMary.Rolling.ViewModel {
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pFunctionCd == "POPUPPITREQUESTREMARK" && pRtnType == PopupResultType.Success) {
                 LoadData();
-            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success) {
+            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success && pFunctionCd != "IVR") {
                 LoadData();
+            } else if (pFunctionCd == "IVR") {
+                SetPitRequestCageIVRRt _rt = new SetPitRequestCageIVRRt();
+
+                GetPitRequestLst_WorkStart.Where(w => w.RowID == RedoIVRRequestedRID).ToList().ForEach(i => i.CanConfirmIVR = false);
+
+                _rt.pCompNo = LoginInfo.wCompNo;
+                _rt.pRequestRID = RedoIVRRequestedRID ?? 0;
+                _rt.pIVR = "Y";
+                _rt.pSettleUUID = "";
+                _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
+                _rt.pUpdBy = base.UpdateUserRid ?? 0;
+                Save_IVR(_rt);
             }
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
@@ -760,9 +790,10 @@ namespace RollsMary.Rolling.ViewModel {
                 _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
                 _rt.pAction = (((GetPitRequestListResult)pData).RecStatus ?? 'W').ToString();
                 _rt.pSettleUUID = ((GetPitRequestListResult)pData).SettleUUID;
+                _rt.pTel = ((GetPitRequestListResult)pData).CustTel;
                 _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
 
-                CreatePopup(typeof(View.Popup.PopupRequestRemarkView), ViewModelCode.POPUPPITREQUESTREMARK, new ModelBase() { bData = _rt }, true, ActionType.SAVE);
+                CreatePopup(typeof(View.Popup.PopupRequestRemarkView), ViewModelCode.POPUPPITREQUESTREMARK, new ModelBase() { bData = _rt, }, true, ActionType.SAVE);
             }
         }
 
@@ -844,12 +875,23 @@ namespace RollsMary.Rolling.ViewModel {
             if (MessageBox.Show(Lang.msgIVRAccessRightNotMatchShowType, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                 return;
             } else {
-
+                SetPitRequestCageIVRRt _rt = new SetPitRequestCageIVRRt();
+                IsIVR = ((GetPitRequestListResult)pData).IsIVR ?? 'N';
+                _rt.pCompNo = LoginInfo.wCompNo;
+                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                _rt.pIVR = "Y";
+                _rt.pSettleUUID = "";
+                _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
+                if (((GetPitRequestListResult)pData).IsIVR != 'Y') {
+                    Save_IVR(_rt);
+                }
             }
         }
 
         private void OnRedoIVR(object pData) {
             var _rt = pData as GetPitRequestListResult;
+            RedoIVRRequestedRID = _rt.RowID;
+            IsIVR = _rt.IsIVR ?? 'N';
 
             if (SysInfo.IsTelB) {
                 CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
@@ -877,6 +919,19 @@ namespace RollsMary.Rolling.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn);
             }
         }
+
+        private async void Save_IVR(SetPitRequestCageIVRRt pRt) {
+            if (IsIVR == 'N') {
+                string _rtn = await _repository.SetPitRequestCageIVR(pRt);
+                if (_rtn == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    LoadData();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn);
+                }
+            }
+        }
+
 
         //private void Call_FinancialCentre(GetPitRequestListResult pitReqData) {
 
@@ -1076,5 +1131,6 @@ namespace RollsMary.Rolling.ViewModel {
         public char AUIOU { get; set; }
         public char AUSTORE { get; set; }
         public string StatusStr { get; set; }
+        public bool CanConfirmIVR { get; set; }
     }
 }

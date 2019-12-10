@@ -97,4 +97,17 @@
       <Column Name="WorkStartPitRequestCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetPitRequestCageIVR" Method="SetPitRequestCageIVR">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRequestRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pIVR" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pSettleUUID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetPitRequestCageIVRResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
