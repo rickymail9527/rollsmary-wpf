@@ -343,7 +343,7 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         }
 
         //4.6
-        [ActionName("set_new_login_password")]
+        [ActionName("updatePassword")]
         [HttpPost]
         public JsonResult<ResetPasswordRp> SetNewLoginPassword([FromBody] SetNewLoginPasswordRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
@@ -353,7 +353,7 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
 
 
         //4.7
-        [ActionName("get_poker_player_by_tel")]
+        [ActionName("mobile")]
         [HttpPost]
         public JsonResult<GetPokerPlayerByTelRp> GetPokerPlayerByTel([FromBody] GetPokerPlayerByTelRt pRt, HttpRequestMessage request) {
 
@@ -363,7 +363,7 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         }
 
         //4.8
-        [ActionName("get_poker_login_account")]
+        [ActionName("login")]
         [HttpPost]
         public JsonResult<GetPokerLoginAccountRp> GetPokerLoginAccount([FromBody] GetPokerLoginAccountRt pRt, HttpRequestMessage request) {
             DataAccessObject _dao = new DataAccessObject();
@@ -372,7 +372,7 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         }
 
         //4.9
-        [ActionName("get_poker_switch_account_info")]
+        [ActionName("switchAccount")]
         [HttpPost]
         public JsonResult<GetPokerSwitchAccountInfoRp> GetPokerSwitchAccountInfo([FromBody] GetPokerSwitchAccountInfoRt pRt, HttpRequestMessage request) {
             DataAccessObject _dao = new DataAccessObject();
