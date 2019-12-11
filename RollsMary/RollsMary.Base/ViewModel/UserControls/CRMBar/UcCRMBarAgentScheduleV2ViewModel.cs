@@ -762,7 +762,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     scheduleTable.wDay = scheduleTable.wDate.Day.ToString();
                     scheduleTable.IsShowLeft = (i == 0);
                     scheduleTable.IsShowRight = (i == 6);
-                    relatedResultList = _SUNCRM_GetAgentCalendarResult.Where(r => r.StartDate <= scheduleTable.wDate && ((r.EndDate == null && scheduleTable.wDate <= today) || (r.EndDate != null && r.EndDate >= scheduleTable.wDate))).GroupBy(r => new { r.ActivityType, r.SubType }).Select(r => r.First()).ToList();
+                    relatedResultList = _SUNCRM_GetAgentCalendarResult.Where(r => { var bComplain = r.ActivityType.Equals(CRM_Schedule_Type.COMPLAIN); return (bComplain && DateTime.Compare(r.StartDate, scheduleTable.wDate) == 0) || (!bComplain && r.StartDate <= scheduleTable.wDate && ((r.EndDate == null && scheduleTable.wDate <= today) || (r.EndDate != null && r.EndDate >= scheduleTable.wDate))); }).GroupBy(r => new { r.ActivityType, r.SubType }).Select(r => r.First()).ToList();
                     foreach (var r in relatedResultList) {
                         switch (r.ActivityType) {
                             case CRM_Schedule_Type.GAMING:
