@@ -179,9 +179,6 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "ext_value")]
         public string ExtValue { get; set; }
 
-        [JsonProperty(PropertyName = "created_at")]
-        public DateTime? CrtDate { get; set; }
-
         [JsonProperty(PropertyName = "void_by")]
         public long? VoidBy { get; set; }
 
