@@ -4,6 +4,7 @@ using RollsMary.WebAPI.POKER.Models;
 using RollsMary.WebAPI.POKER.Models.RequestModels;
 using RollsMary.WebAPI.POKER.Models.ResponseModels;
 using System.Collections.Generic;
+using System.Net.Http;
 using System.Web.Http;
 using System.Web.Http.Results;
 
@@ -365,6 +366,34 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         public JsonResult<CheckAppChangeRp> CheckAppChange() {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.CheckAppChange();
+            return Json(_rp);
+        }
+
+        //4.7
+        [ActionName("get_poker_player_by_tel")]
+        [HttpPost]
+        public JsonResult<GetPokerPlayerByTelRp> GetPokerPlayerByTel([FromBody] GetPokerPlayerByTelRt pRt, HttpRequestMessage request) {
+
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerPlayerByTel(pRt, request);
+            return Json(_rp);
+        }
+
+        //4.8
+        [ActionName("get_poker_login_account")]
+        [HttpPost]
+        public JsonResult<GetPokerLoginAccountRp> GetPokerLoginAccount([FromBody] GetPokerLoginAccountRt pRt, HttpRequestMessage request) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerLoginAccount(pRt, request);
+            return Json(_rp);
+        }
+
+        //4.9
+        [ActionName("get_poker_switch_account_info")]
+        [HttpPost]
+        public JsonResult<GetPokerSwitchAccountInfoRp> GetPokerSwitchAccountInfo([FromBody] GetPokerSwitchAccountInfoRt pRt, HttpRequestMessage request) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerSwitchAccountInfo(pRt, request);
             return Json(_rp);
         }
     }

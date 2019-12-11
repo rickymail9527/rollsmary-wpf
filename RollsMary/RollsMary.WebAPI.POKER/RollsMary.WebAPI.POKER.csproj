@@ -46,14 +46,16 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="JWT, Version=5.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\JWT.5.3.1\lib\net46\JWT.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NLog">
       <HintPath>..\packages\NLog.4.5.8\lib\netstandard2.0\NLog.dll</HintPath>
@@ -111,8 +113,11 @@
     <Compile Include="Models\RequestModels\GetForgotPasswordRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerAgentAddCapitalDtlRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerInsTranEditRt.cs" />
+    <Compile Include="Models\RequestModels\GetPokerLoginAccountRt.cs" />
+    <Compile Include="Models\RequestModels\GetPokerPlayerByTelRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerPlayerSummaryRt.cs" />
     <Compile Include="Models\RequestModels\EncryptRt.cs" />
+    <Compile Include="Models\RequestModels\GetPokerSwitchAccountInfoRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerTableSeatLstRt.cs" />
     <Compile Include="Models\RequestModels\GetUserInfoByActionCodeRt.cs" />
     <Compile Include="Models\RequestModels\AgentLoginRt.cs" />
@@ -137,7 +142,10 @@
     <Compile Include="Models\RequestModels\SetProcessPokerTranPokerRt.cs" />
     <Compile Include="Models\ResponseModels\CheckAppChangeRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerAgentAddCapitalDtlRp.cs" />
+    <Compile Include="Models\ResponseModels\GetPokerLoginAccountRp.cs" />
+    <Compile Include="Models\ResponseModels\GetPokerPlayerByTelRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerReserveLstRp.cs" />
+    <Compile Include="Models\ResponseModels\GetPokerSwitchAccountInfoRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTableSeatLstRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTranAgentCapitalLstByTableRidRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTranAgentLstRp.cs" />
@@ -157,6 +165,8 @@
     <Compile Include="Models\ResponseModels\ResetPasswordRp.cs" />
     <Compile Include="Models\ResponseModels\GetForgotPasswordRp.cs" />
     <Compile Include="Models\ResponseModels\SetPokerRollingCardRp.cs" />
+    <Compile Include="Models\TokenHelper.cs" />
+    <Compile Include="Models\TokenInfo.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
