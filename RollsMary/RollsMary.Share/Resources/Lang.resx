@@ -33224,4 +33224,7 @@
   <data name="typeCRMBAR_CONSUMPTION_Core" xml:space="preserve">
     <value>可禮遇數</value>
   </data>
+  <data name="msgErrorNotInitialFollower" xml:space="preserve">
+    <value>經手人與原經手人不同</value>
+  </data>
 </root>
