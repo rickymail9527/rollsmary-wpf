@@ -54,12 +54,11 @@
                             Margin="0,0,0,0"
                             DockPanel.Dock="Top"
                             SelectedIndex="{Binding TabControlSelectedIndex}">
-                            <TabControl.Resources>
+                            <!--<TabControl.Resources>
                                 <Style TargetType="TabPanel">
                                     <Setter Property="HorizontalAlignment" Value="Right" />
                                 </Style>
-                            </TabControl.Resources>
-
+                            </TabControl.Resources>-->
                             <TabItem Name="tabItem1">
                                 <TabItem.Header>
                                     <StackPanel Orientation="Horizontal">
@@ -418,9 +417,11 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.FinishCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.global_txtComplete}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}"
                                                                                                 Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
@@ -429,9 +430,11 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.ProgressCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtFollowAction}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}"
                                                                                                 Visibility="{Binding RecStatus, ConverterParameter='W', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
@@ -441,9 +444,11 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtReject}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}"
                                                                                                 Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
@@ -452,9 +457,11 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RemarkCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.global_txtRemark}" />
+                                                                                                Content="{x:Static lang:Lang.global_txtRemark}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -857,10 +864,38 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                Width="120"
+                                                                                                VerticalAlignment="Center"
+                                                                                                HorizontalContentAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.ARollingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtARolling_RollingCenter}"
-                                                                                                Visibility="{Binding IsSecretPlay, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                                Content="{x:Static lang:Lang.txtARolling_RollingCenter}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
+                                                                                            </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -868,10 +903,38 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                Width="120"
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.BRollingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtBRolling_Management}"
-                                                                                                Visibility="{Binding IsSecretPlay, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                                Content="{x:Static lang:Lang.txtBRolling_Management}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
+
+                                                                                            </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -879,10 +942,12 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.FinishCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.global_txtComplete}"
-                                                                                                Visibility="{Binding ShowType, ConverterParameter='B', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                                Style="{StaticResource ButtonStyle_Global}"
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -890,10 +955,36 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.ActionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{Binding StatusStr}"
-                                                                                                Visibility="{Binding IsSecretPlay, ConverterParameter='N', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                                Content="{Binding StatusStr}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsSecretPlay}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
+                                                                                            </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -902,9 +993,11 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtReject}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}"
                                                                                                 Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
@@ -913,9 +1006,11 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RemarkCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.global_txtRemark}" />
+                                                                                                Content="{x:Static lang:Lang.global_txtRemark}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -923,9 +1018,12 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.ConfirmIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}" />
+                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}"
+                                                                                                IsEnabled="{Binding CanConfirmIVR}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -933,9 +1031,11 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
+                                                                                                HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RedoIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtRedoIVR}" />
+                                                                                                Content="{x:Static lang:Lang.txtRedoIVR}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>

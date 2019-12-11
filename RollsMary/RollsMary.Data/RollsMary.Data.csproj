@@ -2188,6 +2188,7 @@
     <Compile Include="RequestModels\Rolling\GetPitRequestListRt.cs" />
     <Compile Include="RequestModels\Rolling\GetCounterBalV3_RollingAmtRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentrePreCheckOutRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetPitRequestCageIVRRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreExchangeV2Rt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreSourceStatusRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentrePokerRt.cs" />

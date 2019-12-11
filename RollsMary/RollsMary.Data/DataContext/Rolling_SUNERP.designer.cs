@@ -85,6 +85,15 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pAgentCodeIn, pTicketNumber, pFmDate, pToDate, pRecStatus, pReferNo);
 			return ((ISingleResult<GetPitRequestListCountResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPitRequestCageIVR")]
+		public ISingleResult<SetPitRequestCageIVRResult> SetPitRequestCageIVR([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIVR, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSettleUUID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pRequestRID, pIVR, pSettleUUID, pUpdBy, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((ISingleResult<SetPitRequestCageIVRResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetPitRequestCageActionResult
@@ -1122,6 +1131,32 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._WorkStartPitRequestCount != value))
 				{
 					this._WorkStartPitRequestCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetPitRequestCageIVRResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetPitRequestCageIVRResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

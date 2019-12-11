@@ -181,6 +181,7 @@ namespace RollsMary.Rolling.Service {
         GetPitRequestListCountRp GetPitRequestListCount(GetPitRequestListCountRt pRt);
 
         Task<string> SetPitRequestCageAction(SetPitRequestCageActionRt pRt);
+        Task<string> SetPitRequestCageIVR(SetPitRequestCageIVRRt pRt);
         Task<SetRollingCentreRtnLastMthRollingRp> SetRollingCentreRtnLastMthRollingAsync(SetRollingCentreRtnLastMthRollingRt pRt);
 
         GetRollingCentreExchangeLogRp GetRollingCentreExchangeLog(GetRollingCentreExchangeLogRt pRt);

@@ -2767,6 +2767,23 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public string SetPitRequestCageIVR(SetPitRequestCageIVRRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetPitRequestCageIVR(pRt.pCompNo, pRt.pRequestRID, pRt.pIVR, pRt.pSettleUUID, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<SetRollingCentreRtnLastMthRollingResult> SetRollingCentreRtnLastMthRolling(SetRollingCentreRtnLastMthRollingRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
             List<SetRollingCentreRtnLastMthRollingResult> _rtnList = new List<SetRollingCentreRtnLastMthRollingResult>();
             try {
