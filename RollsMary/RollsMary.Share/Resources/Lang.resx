@@ -33200,4 +33200,7 @@
   <data name="txtFollowAction" xml:space="preserve">
     <value>跟進行動</value>
   </data>
+  <data name="msgErrorNotInitialFollower" xml:space="preserve">
+    <value>經手人與原經手人不同</value>
+  </data>
 </root>

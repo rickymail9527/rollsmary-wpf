@@ -95,20 +95,27 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         private async void Save_Data(SetPitRequestCageActionRt pRt) {
-
-            pRt.pUpdBy = UpdateUserRid ?? 0;
-            string _rtn = await _repository.SetPitRequestCageAction(pRt);
-            if (_rtn == "OK") {
-                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                Run_CloseCommand(PopupResultType.Success);
+            if (pRt.pRecStatus == "W") {
+                pRt.pUpdBy = UpdateUserRid ?? 0;
+            }
+            if (pRt.pUpdBy == UpdateUserRid) {
+                string _rtn = await _repository.SetPitRequestCageAction(pRt);
+                if (_rtn == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    Run_CloseCommand(PopupResultType.Success);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn);
+                }
             } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn);
+                ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
             }
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == "REJECTREQUEST") {
-                _rt.pUpdBy = UpdateUserRid ?? 0;
+                if (_rt.pRecStatus == "W") {
+                    _rt.pUpdBy = UpdateUserRid ?? 0;
+                }
             }
         }
         #endregion

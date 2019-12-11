@@ -14581,6 +14581,9 @@ namespace RollsMary.Rolling.RollingService {
         private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pRequestRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14627,6 +14630,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.pCompNoField.Equals(value) != true)) {
                     this.pCompNoField = value;
                     this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRecStatus {
+            get {
+                return this.pRecStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRecStatusField, value) != true)) {
+                    this.pRecStatusField = value;
+                    this.RaisePropertyChanged("pRecStatus");
                 }
             }
         }
@@ -42240,9 +42256,6 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<char> LabelCreditSecretPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NormalRemarkField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> RecStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -42678,19 +42691,6 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.LabelCreditSecretPlayField.Equals(value) != true)) {
                     this.LabelCreditSecretPlayField = value;
                     this.RaisePropertyChanged("LabelCreditSecretPlay");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string NormalRemark {
-            get {
-                return this.NormalRemarkField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NormalRemarkField, value) != true)) {
-                    this.NormalRemarkField = value;
-                    this.RaisePropertyChanged("NormalRemark");
                 }
             }
         }
