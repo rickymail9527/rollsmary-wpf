@@ -1837,7 +1837,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         }
 
 
-        //4.6 set_new_login_password
+        //4.6 updatePassword
         public ResetPasswordRp SetNewLoginPassword(SetNewLoginPasswordRt pRt) {
             ResetPasswordRp _rp = new ResetPasswordRp();
             DateTime _now = DateTime.UtcNow;
@@ -1872,7 +1872,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("set_new_login_password", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("updatePassword", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -1898,7 +1898,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             }
         }
 
-        //4.7 get_poker_player_by_tel
+        //4.7 mobile
         public GetPokerPlayerByTelRp GetPokerPlayerByTel(GetPokerPlayerByTelRt pRt, HttpRequestMessage request) {
             GetPokerPlayerByTelRp _rp = new GetPokerPlayerByTelRp();
             DateTime _now = DateTime.UtcNow;
@@ -1945,12 +1945,12 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("get_poker_player_by_tel", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("mobile", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
 
-        //4.8 get_poker_login_account
+        //4.8 login
         public GetPokerLoginAccountRp GetPokerLoginAccount(GetPokerLoginAccountRt pRt, HttpRequestMessage request) {
             GetPokerLoginAccountRp _rp = new GetPokerLoginAccountRp();
             DateTime _now = DateTime.UtcNow;
@@ -2020,12 +2020,12 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("get_poker_login_account", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("login", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
 
-        //4.9 get_poker_switch_account_info
+        //4.9 switchAccount
         public GetPokerSwitchAccountInfoRp GetPokerSwitchAccountInfo(GetPokerSwitchAccountInfoRt pRt, HttpRequestMessage request) {
             GetPokerSwitchAccountInfoRp _rp = new GetPokerSwitchAccountInfoRp();
             DateTime _now = DateTime.UtcNow;
@@ -2133,7 +2133,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("get_poker_switch_account_info", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("switchAccount", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
