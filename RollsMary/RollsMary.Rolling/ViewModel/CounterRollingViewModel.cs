@@ -3653,7 +3653,7 @@ namespace RollsMary.Rolling.ViewModel {
                         richTextData += _tmpSeqNo.ToString("000") + "     " +
                             ((DateTime)_localDatetimeConverter.Convert(rollDtlData.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATE_HOURMIN) + " " +
                             ShowNumberInString(rollDtlData.wRolling) +
-                            ShowNumberInString(_tmpSeqNo == 1 ? 0 : (rollDtlData.wRollTranRolling ?? 0)) +
+                            ShowNumberInString(AllRollingTranDtlData.Where(x => x.wRollDateTime <= rollDtlData.wRollDateTime).Sum(x => x.wRolling)) +
                             ShowNumberInString(rollDtlData.wDailyBal) + "\r\n";
                         _tmpSeqNo--;
                     }

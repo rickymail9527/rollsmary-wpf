@@ -75,7 +75,7 @@
         public const string PLACE_MDCONTACTNOTES = "PLACE_MDCONTACTNOTES";
         public const string PLACEV2MEETUP = "PLACEV2MEETUP";
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
-        public const string CEFSHARP = "CefSharpTest";
+        public const string SUNERP_PIT = "SUNERP_PIT";
         public const string CEFPITREGISTER = "CefPitRegister";
         public const string CEFTABLEFOLLOWMANAGEMENT = "CefTableFollowManagement";
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";

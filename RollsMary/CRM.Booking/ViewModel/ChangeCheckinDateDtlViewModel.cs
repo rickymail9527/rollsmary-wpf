@@ -154,14 +154,11 @@ namespace CRM.Booking.ViewModel {
                                     var newResult = item as GetHotelCheckInLstByHotelChangeRidResult;
                                     var oldResult = __newHotelCheckInLst.FirstOrDefault(x => x.wBookingDate.Date == newResult.wBookingDate.Date);
                                     if (oldResult != null) {
+                                        newResult.wPrice = oldResult.wPrice;
                                         newResult.wCost = oldResult.wCost;
-
-                                        if (newResult.wAgencyRoom == 'Y') {
-                                            newResult.wPrice = oldResult.wPrice;
-                                            newResult.wBreakfastPrice = oldResult.wBreakfastPrice;
-                                            newResult.wExtraBedPrice = oldResult.wExtraBedPrice;
-                                            newResult.wExtraBed = oldResult.wExtraBed;
-                                        }
+                                        newResult.wBreakfastPrice = oldResult.wBreakfastPrice;
+                                        newResult.wExtraBedPrice = oldResult.wExtraBedPrice;
+                                        newResult.wExtraBed = oldResult.wExtraBed;
 
                                         __newHotelCheckInLst.Remove(oldResult);
                                     }
@@ -173,7 +170,7 @@ namespace CRM.Booking.ViewModel {
                                         newResult.WRoomName = __oldBookingRoomResult.wHotelRoomName;
 
                                     // 保存外館酒店更改記錄（金額、成本），重複選擇可以保持記錄
-                                    if (newResult.wAgencyRoom == 'Y' || IsUseExtraAllotment == 'Y')
+                                    if (newResult.wAgencyRoom == 'Y' || UseExtraAllotment)
                                         __newHotelCheckInLst.Add(newResult);
                                 }
                                 break;
@@ -436,14 +433,14 @@ namespace CRM.Booking.ViewModel {
         }
 
         // 使用額外房
-        public char __isUseExtraAllotment;
-        public char IsUseExtraAllotment {
-            get { return __isUseExtraAllotment; }
+        public bool __useExtraAllotment;
+        public bool UseExtraAllotment {
+            get { return __useExtraAllotment; }
             set {
-                Set(() => IsUseExtraAllotment, ref __isUseExtraAllotment, value);
+                Set(() => UseExtraAllotment, ref __useExtraAllotment, value);
 
-                HotelChangeResult.wUseExtraAllotment = IsUseExtraAllotment;
-                if (IsUseExtraAllotment != 'Y') {
+                HotelChangeResult.wUseExtraAllotment = UseExtraAllotment ? 'Y' : 'N';
+                if (UseExtraAllotment) {
                     //AmountCalculations();
                     if (HotelChangeResult != null) {
                         HotelChangeResult.wUseUpAllotment = 'N';
@@ -484,7 +481,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         // 揀佐額外房，顯示“用盡房額”
-        public bool IsUseUpAllotmentVisible => IsUseExtraAllotment == 'Y';
+        public bool IsUseUpAllotmentVisible => UseExtraAllotment;
 
         // 更改入住日期Enabled
         public bool __isNewCheckInDateEnabled;
@@ -617,7 +614,7 @@ namespace CRM.Booking.ViewModel {
             if (HotelChangeResult.wHotelRoomRid > 0) {
                 IsAmountEnabled = false;
                 IsUseExtraAllotmentVisible = true;
-                IsUseExtraAllotment = HotelChangeResult.wUseExtraAllotment;
+                UseExtraAllotment = HotelChangeResult.wUseExtraAllotment == 'Y';
                 IsUseUpAllotment = HotelChangeResult.wUseUpAllotment;
             } else {
                 //使用外馆酒店，Insert时可以编辑变动成本和变动总值
@@ -1410,10 +1407,10 @@ namespace CRM.Booking.ViewModel {
                                         __update = true;
                                         return ShowNoRoomMessage();
                                     }
-                                } else if (IsUseExtraAllotment == 'Y' && HotelChangeResult.wUseUpAllotment != 'Y') {
+                                } else if (UseExtraAllotment && HotelChangeResult.wUseUpAllotment != 'Y') {
                                     // 使用額外房
                                     CreateHotelCheckIn(_roomPrice, 'Y');
-                                } else if (IsUseExtraAllotment == 'Y' && HotelChangeResult.wUseUpAllotment == 'Y') {
+                                } else if (UseExtraAllotment && HotelChangeResult.wUseUpAllotment == 'Y') {
                                     //if (_roomPrice.wAllotmentQty < 1 || _roomPrice.wAllotmentQty <= (_roomPrice.wBookedQty - _roomPrice.wExtraQty)) {
                                     //    CreateHotelCheckIn(_roomPrice, 'Y');
                                     //} else {
@@ -1556,10 +1553,10 @@ namespace CRM.Booking.ViewModel {
                                         __update = true;
                                         return;
                                     }
-                                } else if (IsUseExtraAllotment == 'Y' && HotelChangeResult.wUseUpAllotment != 'Y') {
+                                } else if (UseExtraAllotment && HotelChangeResult.wUseUpAllotment != 'Y') {
                                     // 使用額外房
                                     CreateHotelCheckIn(_roomPrice, 'Y');
-                                } else if (IsUseExtraAllotment == 'Y' && HotelChangeResult.wUseUpAllotment == 'Y') {
+                                } else if (UseExtraAllotment && HotelChangeResult.wUseUpAllotment == 'Y') {
                                     //if (_roomPrice.wAllotmentQty < 1 || _roomPrice.wAllotmentQty <= (_roomPrice.wBookedQty - _roomPrice.wExtraQty)) {
                                     //    CreateHotelCheckIn(_roomPrice, 'Y');
                                     //} else {
@@ -1891,6 +1888,22 @@ namespace CRM.Booking.ViewModel {
                 if ((wAction == "ECI" || wAction == "EX") && CheckRoomNumber()) {
                     ShowMessage(DialogType.Caution, Lang.wRoomNumber);
                     return false;
+                }
+
+                if (UseExtraAllotment && HotelCheckInLst?.Count > 0) {
+                    // 未输入金额
+                    if (HotelCheckInLst.Count(item => item.wOldRecord != true) != HotelCheckInLst.Count(item => item.wOldRecord != true && item.wPrice > 0)) {
+                        if (MessageBox.Show(string.Format(Lang.msg_SaveFieldInputMissing, Lang.wCheckInRecord + Lang.wAmount), Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                            return false;
+                        }
+                    }
+
+                    // 未输入成本
+                    if (HotelCheckInLst.Count(item => item.wOldRecord != true) != HotelCheckInLst.Count(item => item.wOldRecord != true && item.wCost > 0)) {
+                        if (MessageBox.Show(string.Format(Lang.msg_SaveFieldInputMissing, Lang.wCheckInRecord + Lang.wCost), Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                            return false;
+                        }
+                    }
                 }
             }
 

@@ -17,7 +17,7 @@ namespace RollsMary.Place.ViewModel {
         public override void Cleanup() {
             base.Cleanup();
             _winFormsBrowser.Dispose();
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<CefPitRegisterViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PitSupportCefViewModel>(TypeKey);
         }
 
         private PlaceRepository _repository = new PlaceRepository();

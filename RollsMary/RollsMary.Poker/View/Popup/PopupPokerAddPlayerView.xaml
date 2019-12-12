@@ -193,7 +193,7 @@
                             ItemsSource="{x:Static opt:PokerOwnerOrMDBOSSPlaySelfOptLst.Options}"
                             SelectedValuePath="Key">
                             <b:ListBoxEx.SelectedValue>
-                                <Binding Mode="TwoWay" Path="IsAgent" />
+                                <Binding Mode="TwoWay" Path="IsAgentSelfBet" />
                             </b:ListBoxEx.SelectedValue>
                             <b:ListBoxEx.ItemsPanel>
                                 <ItemsPanelTemplate>

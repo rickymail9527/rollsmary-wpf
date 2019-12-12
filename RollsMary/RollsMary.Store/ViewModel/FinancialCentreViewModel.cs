@@ -5389,7 +5389,8 @@ namespace RollsMary.Store.ViewModel {
 
             if (!string.IsNullOrEmpty(UcAmountVM.wCurrCode) &&
                 !string.IsNullOrEmpty(UcAmountVM_To.wCurrCode) &&
-                UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode) {
+                UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode &&
+                AreaType == "O") {
                 _exchangeRateRemark = string.Concat("(", UcAmountVM.wCurrCodeCName.First(), Lang.txtExchangeSimple, UcAmountVM_To.wCurrCodeCName.First(), "@", wExchangeFxRate.ToString(), ")");
             }
 

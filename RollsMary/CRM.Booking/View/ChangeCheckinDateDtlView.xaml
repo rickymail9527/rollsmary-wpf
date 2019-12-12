@@ -15,11 +15,20 @@
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     Width="1200">
     <local:BaseCore.Resources>
+        <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+        <BindingProxy x:Key="UseAgencyOrExtraAllotmentProxy">
+            <BindingProxy.Value>
+                <MultiBinding Converter="{MultiBooleanOperator Operation=Or}">
+                    <Binding Path="UseAgencyAllotment" />
+                    <Binding Path="UseExtraAllotment" />
+                </MultiBinding>
+            </BindingProxy.Value>
+        </BindingProxy>
+        
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
         <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-        <convert:MultiBooleanConverter x:Key="MultiBooleanConverter" />
 
         <Style x:Key="LabelStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="16" />
@@ -123,7 +132,7 @@
                             Margin="5,0,0,0"
                             VerticalAlignment="Center"
                             IsEnabled="{Binding IsHotelChangeEnabled}"
-                            IsChecked="{Binding IsUseExtraAllotment, Converter={convert:BoolYNConverter}}"
+                            IsChecked="{Binding UseExtraAllotment}"
                             Visibility="{Binding IsUseExtraAllotmentVisible, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
                         <TextBlock IsEnabled="{Binding IsHotelChangeEnabled}" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseUpAllotment}" Visibility="{Binding IsUseUpAllotmentVisible, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
                         <CheckBox
@@ -138,12 +147,13 @@
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wReceiptNo}" />
                         <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding HotelChangeResult.wCashReceiptNo, Mode=TwoWay}" />
                         <Button
-                            Margin="5,0,0,0"
+                            Width="70"
+                            Margin="5,0"
                             Command="{Binding OpenRelatedCashTransferCommand}"
                             Content="{x:Static lang:Lang.global_btnRelatedCashTransfer}"
                             Style="{StaticResource ButtonStyle_Default}"
                             IsEnabled="{Binding HotelChangeResult.wPaymentMethod, Converter={InList}, ConverterParameter='DA,DC'}"
-                            Visibility="{Binding RelativeSource={RelativeSource Self}, Path=IsEnabled, Converter={ValueToVisibility}, ConverterParameter=True}" />
+                            Visibility="{Binding RelativeSource={RelativeSource Self}, Path=IsEnabled, Converter={ValueToVisibility VisibleMode=VisibleOrHidden}, ConverterParameter=True}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wChangeTotalAmount}" />
                         <TextBox
                             Width="220"
@@ -385,8 +395,8 @@
                                         <DataTemplate>
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
-                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
-                                                        <Binding Path="DataContext.UseAgencyAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" />
+                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                        <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}"/>
                                                         <Binding Path="wOldRecord" Converter="{Comparison Operator=NotEqual}" ConverterParameter="True" />
                                                     </MultiBinding>
                                                 </TextBox.IsEnabled>
@@ -406,15 +416,9 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                                <TextBox.Tag>
-                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="OR">
-                                                        <Binding Path="DataContext.UseAgencyAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" />
-                                                        <Binding Path="DataContext.IsUseExtraAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" Converter="{Comparison}" ConverterParameter="Y"/>
-                                                    </MultiBinding>
-                                                </TextBox.Tag>
                                                 <TextBox.IsEnabled>
-                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
-                                                        <Binding Path="Tag" RelativeSource="{RelativeSource Mode=Self}" TargetNullValue="False"/>
+                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                        <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}"/>
                                                         <Binding Path="wOldRecord" Converter="{Comparison Operator=NotEqual}" ConverterParameter="True" />
                                                     </MultiBinding>
                                                 </TextBox.IsEnabled>
@@ -435,8 +439,8 @@
                                         <DataTemplate>
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wBreakfastPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
-                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
-                                                        <Binding Path="DataContext.UseAgencyAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" />
+                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                        <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}" />
                                                         <Binding Path="wOldRecord" Converter="{Comparison Operator=NotEqual}" ConverterParameter="True" />
                                                         <Binding Path="wIncludeBreakfast" Converter="{Comparison}" ConverterParameter="Y" />
                                                     </MultiBinding>
@@ -458,8 +462,8 @@
                                         <DataTemplate>
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wExtraBedPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
-                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
-                                                        <Binding Path="DataContext.UseAgencyAllotment" RelativeSource="{RelativeSource AncestorType=ListView}" />
+                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                        <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}" />
                                                         <Binding Path="wOldRecord" Converter="{Comparison Operator=NotEqual}" ConverterParameter="True" />
                                                         <Binding Path="wExtraBed" Converter="{Comparison}" ConverterParameter="Y" />
                                                     </MultiBinding>

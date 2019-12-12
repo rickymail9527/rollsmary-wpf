@@ -16,13 +16,21 @@
     xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls">
     <local:BaseCore.Resources>
         <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+        <!-- 外馆房或额外房 -->
+        <BindingProxy x:Key="UseAgencyOrExtraAllotmentProxy">
+            <BindingProxy.Value>
+                <MultiBinding Converter="{MultiBooleanOperator Operation=Or}">
+                    <Binding Path="UseAgencyAllotment"/>
+                    <Binding Path="UseExtraAllotment"/>
+                </MultiBinding>
+            </BindingProxy.Value>
+        </BindingProxy>
 
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
         <OptionSuggestionProvider x:Key="OptionSuggestionProvider" />
         <convert:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-        <convert:MultiBooleanConverter x:Key="MultiBooleanConverter" />
         <convert:DateChangeConverter x:Key="DateChangeConverter" />
         <convert:DayOfStayConverter x:Key="DayOfStayConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
@@ -583,8 +591,8 @@
                                         <DataTemplate>
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
-                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
-                                                        <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
+                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                        <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}" />
                                                         <Binding Path="Value.IsBookingInProcess" Source="{StaticResource DataContextProxy}" />
                                                     </MultiBinding>
                                                 </TextBox.IsEnabled>
@@ -605,10 +613,7 @@
                                         <DataTemplate>
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
-                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="OR">
-                                                        <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
-                                                        <Binding Path="Value.UseExtraAllotment" Source="{StaticResource DataContextProxy}" />
-                                                    </MultiBinding>
+                                                    <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}" />
                                                 </TextBox.IsEnabled>
                                                 <i:Interaction.Behaviors>
                                                     <behavior:ClickSelectAllBehavior />
@@ -628,7 +633,7 @@
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wBreakfastPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
                                                     <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
-                                                        <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
+                                                        <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}" />
                                                         <Binding Path="Value.IsIncludeBreakfast" Source="{StaticResource DataContextProxy}" Converter="{Comparison}" ConverterParameter="Y" />
                                                         <Binding Path="Value.IsBookingInProcess" Source="{StaticResource DataContextProxy}" />
                                                     </MultiBinding>
@@ -650,9 +655,9 @@
                                         <DataTemplate>
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
-                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}" >
+                                                        <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}" />
                                                         <Binding Path="Value.BookingRoomResult.wIsExtraBed" Source="{StaticResource DataContextProxy}" Converter="{Comparison}" ConverterParameter="Y" />
-                                                        <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
                                                         <Binding Path="Value.IsBookingInProcess" Source="{StaticResource DataContextProxy}" />
                                                     </MultiBinding>
                                                 </TextBox.IsEnabled>

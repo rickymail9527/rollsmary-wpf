@@ -3028,7 +3028,10 @@ namespace CRM.Booking.ViewModel {
                                         var _result = __oldHotelChangeCheckInLst?.FirstOrDefault(x => x.wBookingDate == date);
 
                                         if (_result != null) {
+                                            _checkIn.wPrice = _result.wPrice;
                                             _checkIn.wCost = _result.wCost;
+                                            _checkIn.wBreakfastPrice = IsIncludeBreakfast == 'Y' ? _result.wBreakfastPrice : 0;
+                                            _checkIn.wExtraBedPrice = BookingRoomResult.wIsExtraBed == 'Y' ? _result.wExtraBedPrice : 0;
                                         }
 
                                         HotelCheckInLst.Add(_checkIn);
@@ -3044,7 +3047,12 @@ namespace CRM.Booking.ViewModel {
                                         var _result = __oldHotelChangeCheckInLst?.FirstOrDefault(x => x.wBookingDate == date);
 
                                         if (_result != null) {
-                                            _checkIn.wCost = _result.wCost;
+                                            if (_result != null) {
+                                                _checkIn.wPrice = _result.wPrice;
+                                                _checkIn.wCost = _result.wCost;
+                                                _checkIn.wBreakfastPrice = IsIncludeBreakfast == 'Y' ? _result.wBreakfastPrice : 0;
+                                                _checkIn.wExtraBedPrice = BookingRoomResult.wIsExtraBed == 'Y' ? _result.wExtraBedPrice : 0;
+                                            }
                                         }
 
                                         HotelCheckInLst.Add(_checkIn);
@@ -3548,10 +3556,20 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (UseExtraAllotment && (BookingRoomResult.wBookingStatus != "CL" && BookingRoomResult.wBookingStatus != "UQ")) {
-                if (HotelCheckInLst.Count > 0 && HotelCheckInLst.Count != HotelCheckInLst.Count(item => item.wCost > 0)) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wCost)));
+                if (HotelCheckInLst.Count > 0) {
+                    // 未输入金额（处理中）
+                    if (IsBookingInProcess && HotelCheckInLst.Count != HotelCheckInLst.Count(item => item.wPrice > 0)) {
+                        if (MessageBox.Show(string.Format(Lang.msg_SaveFieldInputMissing, Lang.wCheckInRecord + Lang.wAmount), Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                            return false;
+                        }
+                    }
 
-                    return false;
+                    // 未输入成本
+                    if (HotelCheckInLst.Count != HotelCheckInLst.Count(item => item.wCost > 0)) {
+                        if (MessageBox.Show(string.Format(Lang.msg_SaveFieldInputMissing, Lang.wCheckInRecord + Lang.wCost), Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                            return false;
+                        }
+                    }
                 }
             }
 

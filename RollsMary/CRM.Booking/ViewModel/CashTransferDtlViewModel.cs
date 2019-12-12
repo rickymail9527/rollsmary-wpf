@@ -1065,10 +1065,11 @@ namespace CRM.Booking.ViewModel {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Cash Transfer Details", ParamIn.bActionType.ToString(), _rp.msg));
                     } else {
                         if (_rp.wCashTransferRid > 0) {
+                            if (ParamIn.bActionType == ActionType.INSERT)
+                                SendExchangeSMS(_rp.wTransferGUID, "CashTransferDtlViewModel");
                             PageActionType = ParamIn.bActionType = ActionType.UPDATE;
 
                             long _rowID = (long)_rp.wCashTransferRid;
-                            SendExchangeSMS(_rp.wTransferGUID, "CashTransferDtlViewModel");
                             //Reset
                             CashTransferResultData = new GetCashTransferResult();
                             BookingRefNoLstData.Clear();

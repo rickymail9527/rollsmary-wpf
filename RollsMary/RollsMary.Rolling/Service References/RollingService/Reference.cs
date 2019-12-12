@@ -148,6 +148,7 @@ namespace RollsMary.Rolling.RollingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollingCenterSourceHistoryICR_RollingCardRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetCounterRollingPrincipalDtlForRollingCentreRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetPitRequestListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetPitRequestListCountRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollingCentreExchangeLogRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetPitRequestDtlRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Rolling.RollingService.GetRollingCentreSpecialRatioCheckRt))]
@@ -4461,6 +4462,141 @@ namespace RollsMary.Rolling.RollingService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPitRequestListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
     [System.SerializableAttribute()]
     public partial class GetPitRequestListRt : RollsMary.Rolling.RollingService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pEndDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pReferNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pStartDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTicketNumberField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCageCodeIn {
+            get {
+                return this.pCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCageCodeInField, value) != true)) {
+                    this.pCageCodeInField = value;
+                    this.RaisePropertyChanged("pCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pEndDT {
+            get {
+                return this.pEndDTField;
+            }
+            set {
+                if ((this.pEndDTField.Equals(value) != true)) {
+                    this.pEndDTField = value;
+                    this.RaisePropertyChanged("pEndDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRecStatus {
+            get {
+                return this.pRecStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRecStatusField, value) != true)) {
+                    this.pRecStatusField = value;
+                    this.RaisePropertyChanged("pRecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pReferNo {
+            get {
+                return this.pReferNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pReferNoField, value) != true)) {
+                    this.pReferNoField = value;
+                    this.RaisePropertyChanged("pReferNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pStartDT {
+            get {
+                return this.pStartDTField;
+            }
+            set {
+                if ((this.pStartDTField.Equals(value) != true)) {
+                    this.pStartDTField = value;
+                    this.RaisePropertyChanged("pStartDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTicketNumber {
+            get {
+                return this.pTicketNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTicketNumberField, value) != true)) {
+                    this.pTicketNumberField = value;
+                    this.RaisePropertyChanged("pTicketNumber");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPitRequestListCountRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetPitRequestListCountRt : RollsMary.Rolling.RollingService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -14445,6 +14581,9 @@ namespace RollsMary.Rolling.RollingService {
         private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pRequestRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14452,6 +14591,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pSettleUUIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pUpdByField;
@@ -14493,6 +14635,19 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRecStatus {
+            get {
+                return this.pRecStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRecStatusField, value) != true)) {
+                    this.pRecStatusField = value;
+                    this.RaisePropertyChanged("pRecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long pRequestRID {
             get {
                 return this.pRequestRIDField;
@@ -14514,6 +14669,128 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.pResponseRemarkField, value) != true)) {
                     this.pResponseRemarkField = value;
                     this.RaisePropertyChanged("pResponseRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSettleUUID {
+            get {
+                return this.pSettleUUIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSettleUUIDField, value) != true)) {
+                    this.pSettleUUIDField = value;
+                    this.RaisePropertyChanged("pSettleUUID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTel {
+            get {
+                return this.pTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTelField, value) != true)) {
+                    this.pTelField = value;
+                    this.RaisePropertyChanged("pTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetPitRequestCageIVRRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class SetPitRequestCageIVRRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIVRField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRequestRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSettleUUIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIVR {
+            get {
+                return this.pIVRField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIVRField, value) != true)) {
+                    this.pIVRField = value;
+                    this.RaisePropertyChanged("pIVR");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRequestRID {
+            get {
+                return this.pRequestRIDField;
+            }
+            set {
+                if ((this.pRequestRIDField.Equals(value) != true)) {
+                    this.pRequestRIDField = value;
+                    this.RaisePropertyChanged("pRequestRID");
                 }
             }
         }
@@ -41895,6 +42172,21 @@ namespace RollsMary.Rolling.RollingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ATARefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> AUCOMMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> AUIOUField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> AUOTHERField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> AUSTOREField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AgentCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -41910,7 +42202,7 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<decimal> AmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CashFlowField;
+        private bool CanConfirmIVRField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CurrCodeField;
@@ -41934,10 +42226,34 @@ namespace RollsMary.Rolling.RollingService {
         private string FollowByStaffNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> IsARollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> IsBRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> IsCashSecretPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> IsCreditSecretPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> IsIVRField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> IsPriorityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> IsSecretPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsShowRequestDtlField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> LabelCashSecretPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> LabelCreditSecretPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> RecStatusField;
@@ -41952,9 +42268,6 @@ namespace RollsMary.Rolling.RollingService {
         private string ReferTableField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RequestActionField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RequestRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -41962,6 +42275,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RollTranNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RollTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> RowIDField;
@@ -41973,16 +42289,19 @@ namespace RollsMary.Rolling.RollingService {
         private string SettleUUIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ShowTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string StatusStrField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TickTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TicketNumberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> TicketRecStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ToAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ToAgentCodeInDisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TranTypeField;
@@ -42009,6 +42328,71 @@ namespace RollsMary.Rolling.RollingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ATARefNo {
+            get {
+                return this.ATARefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ATARefNoField, value) != true)) {
+                    this.ATARefNoField = value;
+                    this.RaisePropertyChanged("ATARefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> AUCOMM {
+            get {
+                return this.AUCOMMField;
+            }
+            set {
+                if ((this.AUCOMMField.Equals(value) != true)) {
+                    this.AUCOMMField = value;
+                    this.RaisePropertyChanged("AUCOMM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> AUIOU {
+            get {
+                return this.AUIOUField;
+            }
+            set {
+                if ((this.AUIOUField.Equals(value) != true)) {
+                    this.AUIOUField = value;
+                    this.RaisePropertyChanged("AUIOU");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> AUOTHER {
+            get {
+                return this.AUOTHERField;
+            }
+            set {
+                if ((this.AUOTHERField.Equals(value) != true)) {
+                    this.AUOTHERField = value;
+                    this.RaisePropertyChanged("AUOTHER");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> AUSTORE {
+            get {
+                return this.AUSTOREField;
+            }
+            set {
+                if ((this.AUSTOREField.Equals(value) != true)) {
+                    this.AUSTOREField = value;
+                    this.RaisePropertyChanged("AUSTORE");
+                }
             }
         }
         
@@ -42078,14 +42462,14 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CashFlow {
+        public bool CanConfirmIVR {
             get {
-                return this.CashFlowField;
+                return this.CanConfirmIVRField;
             }
             set {
-                if ((object.ReferenceEquals(this.CashFlowField, value) != true)) {
-                    this.CashFlowField = value;
-                    this.RaisePropertyChanged("CashFlow");
+                if ((this.CanConfirmIVRField.Equals(value) != true)) {
+                    this.CanConfirmIVRField = value;
+                    this.RaisePropertyChanged("CanConfirmIVR");
                 }
             }
         }
@@ -42182,6 +42566,58 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> IsARolling {
+            get {
+                return this.IsARollingField;
+            }
+            set {
+                if ((this.IsARollingField.Equals(value) != true)) {
+                    this.IsARollingField = value;
+                    this.RaisePropertyChanged("IsARolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> IsBRolling {
+            get {
+                return this.IsBRollingField;
+            }
+            set {
+                if ((this.IsBRollingField.Equals(value) != true)) {
+                    this.IsBRollingField = value;
+                    this.RaisePropertyChanged("IsBRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> IsCashSecretPlay {
+            get {
+                return this.IsCashSecretPlayField;
+            }
+            set {
+                if ((this.IsCashSecretPlayField.Equals(value) != true)) {
+                    this.IsCashSecretPlayField = value;
+                    this.RaisePropertyChanged("IsCashSecretPlay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> IsCreditSecretPlay {
+            get {
+                return this.IsCreditSecretPlayField;
+            }
+            set {
+                if ((this.IsCreditSecretPlayField.Equals(value) != true)) {
+                    this.IsCreditSecretPlayField = value;
+                    this.RaisePropertyChanged("IsCreditSecretPlay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<char> IsIVR {
             get {
                 return this.IsIVRField;
@@ -42195,6 +42631,32 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> IsPriority {
+            get {
+                return this.IsPriorityField;
+            }
+            set {
+                if ((this.IsPriorityField.Equals(value) != true)) {
+                    this.IsPriorityField = value;
+                    this.RaisePropertyChanged("IsPriority");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> IsSecretPlay {
+            get {
+                return this.IsSecretPlayField;
+            }
+            set {
+                if ((this.IsSecretPlayField.Equals(value) != true)) {
+                    this.IsSecretPlayField = value;
+                    this.RaisePropertyChanged("IsSecretPlay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool IsShowRequestDtl {
             get {
                 return this.IsShowRequestDtlField;
@@ -42203,6 +42665,32 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.IsShowRequestDtlField.Equals(value) != true)) {
                     this.IsShowRequestDtlField = value;
                     this.RaisePropertyChanged("IsShowRequestDtl");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> LabelCashSecretPlay {
+            get {
+                return this.LabelCashSecretPlayField;
+            }
+            set {
+                if ((this.LabelCashSecretPlayField.Equals(value) != true)) {
+                    this.LabelCashSecretPlayField = value;
+                    this.RaisePropertyChanged("LabelCashSecretPlay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> LabelCreditSecretPlay {
+            get {
+                return this.LabelCreditSecretPlayField;
+            }
+            set {
+                if ((this.LabelCreditSecretPlayField.Equals(value) != true)) {
+                    this.LabelCreditSecretPlayField = value;
+                    this.RaisePropertyChanged("LabelCreditSecretPlay");
                 }
             }
         }
@@ -42260,19 +42748,6 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RequestAction {
-            get {
-                return this.RequestActionField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RequestActionField, value) != true)) {
-                    this.RequestActionField = value;
-                    this.RaisePropertyChanged("RequestAction");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string RequestRemark {
             get {
                 return this.RequestRemarkField;
@@ -42307,6 +42782,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.RollTranNoField, value) != true)) {
                     this.RollTranNoField = value;
                     this.RaisePropertyChanged("RollTranNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RollType {
+            get {
+                return this.RollTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RollTypeField, value) != true)) {
+                    this.RollTypeField = value;
+                    this.RaisePropertyChanged("RollType");
                 }
             }
         }
@@ -42351,6 +42839,45 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ShowType {
+            get {
+                return this.ShowTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ShowTypeField, value) != true)) {
+                    this.ShowTypeField = value;
+                    this.RaisePropertyChanged("ShowType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string StatusStr {
+            get {
+                return this.StatusStrField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StatusStrField, value) != true)) {
+                    this.StatusStrField = value;
+                    this.RaisePropertyChanged("StatusStr");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TickType {
+            get {
+                return this.TickTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TickTypeField, value) != true)) {
+                    this.TickTypeField = value;
+                    this.RaisePropertyChanged("TickType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string TicketNumber {
             get {
                 return this.TicketNumberField;
@@ -42372,32 +42899,6 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.TicketRecStatusField.Equals(value) != true)) {
                     this.TicketRecStatusField = value;
                     this.RaisePropertyChanged("TicketRecStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ToAgentCodeIn {
-            get {
-                return this.ToAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ToAgentCodeInField, value) != true)) {
-                    this.ToAgentCodeInField = value;
-                    this.RaisePropertyChanged("ToAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ToAgentCodeInDisplay {
-            get {
-                return this.ToAgentCodeInDisplayField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ToAgentCodeInDisplayField, value) != true)) {
-                    this.ToAgentCodeInDisplayField = value;
-                    this.RaisePropertyChanged("ToAgentCodeInDisplay");
                 }
             }
         }
@@ -42476,6 +42977,88 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wIsSelectedField.Equals(value) != true)) {
                     this.wIsSelectedField = value;
                     this.RaisePropertyChanged("wIsSelected");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPitRequestListCountRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetPitRequestListCountRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Rolling.RollingService.GetPitRequestListCountResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Rolling.RollingService.GetPitRequestListCountResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPitRequestListCountResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.Rolling_SUNERP" +
+        "Context")]
+    [System.SerializableAttribute()]
+    public partial class GetPitRequestListCountResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> NormalPitRequestCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> WorkStartPitRequestCountField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> NormalPitRequestCount {
+            get {
+                return this.NormalPitRequestCountField;
+            }
+            set {
+                if ((this.NormalPitRequestCountField.Equals(value) != true)) {
+                    this.NormalPitRequestCountField = value;
+                    this.RaisePropertyChanged("NormalPitRequestCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> WorkStartPitRequestCount {
+            get {
+                return this.WorkStartPitRequestCountField;
+            }
+            set {
+                if ((this.WorkStartPitRequestCountField.Equals(value) != true)) {
+                    this.WorkStartPitRequestCountField = value;
+                    this.RaisePropertyChanged("WorkStartPitRequestCount");
                 }
             }
         }
@@ -43921,9 +44504,6 @@ namespace RollsMary.Rolling.RollingService {
         private decimal AmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CashFlowField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -43943,6 +44523,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RollTranNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RollTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
@@ -43985,19 +44568,6 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.AmtField.Equals(value) != true)) {
                     this.AmtField = value;
                     this.RaisePropertyChanged("Amt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CashFlow {
-            get {
-                return this.CashFlowField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CashFlowField, value) != true)) {
-                    this.CashFlowField = value;
-                    this.RaisePropertyChanged("CashFlow");
                 }
             }
         }
@@ -44089,6 +44659,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.RollTranNoField, value) != true)) {
                     this.RollTranNoField = value;
                     this.RaisePropertyChanged("RollTranNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RollType {
+            get {
+                return this.RollTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RollTypeField, value) != true)) {
+                    this.RollTypeField = value;
+                    this.RaisePropertyChanged("RollType");
                 }
             }
         }
@@ -48747,11 +49330,23 @@ namespace RollsMary.Rolling.RollingService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetPitRequestList", ReplyAction="http://tempuri.org/IRollingService/GetPitRequestListResponse")]
         System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetPitRequestListRp> GetPitRequestListAsync(RollsMary.Rolling.RollingService.GetPitRequestListRt rt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetPitRequestListCount", ReplyAction="http://tempuri.org/IRollingService/GetPitRequestListCountResponse")]
+        RollsMary.Rolling.RollingService.GetPitRequestListCountRp GetPitRequestListCount(RollsMary.Rolling.RollingService.GetPitRequestListCountRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetPitRequestListCount", ReplyAction="http://tempuri.org/IRollingService/GetPitRequestListCountResponse")]
+        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetPitRequestListCountRp> GetPitRequestListCountAsync(RollsMary.Rolling.RollingService.GetPitRequestListCountRt rt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetPitRequestCageAction", ReplyAction="http://tempuri.org/IRollingService/SetPitRequestCageActionResponse")]
         string SetPitRequestCageAction(RollsMary.Rolling.RollingService.SetPitRequestCageActionRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetPitRequestCageAction", ReplyAction="http://tempuri.org/IRollingService/SetPitRequestCageActionResponse")]
         System.Threading.Tasks.Task<string> SetPitRequestCageActionAsync(RollsMary.Rolling.RollingService.SetPitRequestCageActionRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetPitRequestCageIVR", ReplyAction="http://tempuri.org/IRollingService/SetPitRequestCageIVRResponse")]
+        string SetPitRequestCageIVR(RollsMary.Rolling.RollingService.SetPitRequestCageIVRRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetPitRequestCageIVR", ReplyAction="http://tempuri.org/IRollingService/SetPitRequestCageIVRResponse")]
+        System.Threading.Tasks.Task<string> SetPitRequestCageIVRAsync(RollsMary.Rolling.RollingService.SetPitRequestCageIVRRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetRollingCentreRtnLastMthRolling", ReplyAction="http://tempuri.org/IRollingService/SetRollingCentreRtnLastMthRollingResponse")]
         RollsMary.Rolling.RollingService.SetRollingCentreRtnLastMthRollingRp SetRollingCentreRtnLastMthRolling(RollsMary.Rolling.RollingService.SetRollingCentreRtnLastMthRollingRt pRt);
@@ -49603,12 +50198,28 @@ namespace RollsMary.Rolling.RollingService {
             return base.Channel.GetPitRequestListAsync(rt);
         }
         
+        public RollsMary.Rolling.RollingService.GetPitRequestListCountRp GetPitRequestListCount(RollsMary.Rolling.RollingService.GetPitRequestListCountRt rt) {
+            return base.Channel.GetPitRequestListCount(rt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetPitRequestListCountRp> GetPitRequestListCountAsync(RollsMary.Rolling.RollingService.GetPitRequestListCountRt rt) {
+            return base.Channel.GetPitRequestListCountAsync(rt);
+        }
+        
         public string SetPitRequestCageAction(RollsMary.Rolling.RollingService.SetPitRequestCageActionRt pRt) {
             return base.Channel.SetPitRequestCageAction(pRt);
         }
         
         public System.Threading.Tasks.Task<string> SetPitRequestCageActionAsync(RollsMary.Rolling.RollingService.SetPitRequestCageActionRt pRt) {
             return base.Channel.SetPitRequestCageActionAsync(pRt);
+        }
+        
+        public string SetPitRequestCageIVR(RollsMary.Rolling.RollingService.SetPitRequestCageIVRRt pRt) {
+            return base.Channel.SetPitRequestCageIVR(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<string> SetPitRequestCageIVRAsync(RollsMary.Rolling.RollingService.SetPitRequestCageIVRRt pRt) {
+            return base.Channel.SetPitRequestCageIVRAsync(pRt);
         }
         
         public RollsMary.Rolling.RollingService.SetRollingCentreRtnLastMthRollingRp SetRollingCentreRtnLastMthRolling(RollsMary.Rolling.RollingService.SetRollingCentreRtnLastMthRollingRt pRt) {

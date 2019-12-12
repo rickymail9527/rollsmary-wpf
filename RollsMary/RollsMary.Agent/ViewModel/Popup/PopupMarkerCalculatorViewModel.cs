@@ -124,25 +124,66 @@ namespace RollsMary.Agent.ViewModel.Popup {
             get { return _wSourceFxRate == 0 ? wSourceFxRate_Default : _wSourceFxRate; }
             set {
                 Set(() => wSourceFxRate, ref _wSourceFxRate, value);
+
+                if (!_lockamt) {
+                    _lockamt = true;
+
+                    wSourceAmount = wAmount * wSourceFxRate;
+
+                    _lockamt = false;
+                }
+
+                RaisePropertyChanged("wAmountHKD");
+                RaisePropertyChanged("wAmount");
                 RaisePropertyChanged("wSourceAmount");
                 RaisePropertyChanged("wSourceFxRate");
             }
         }
+
+        private bool _lockamt = false;
 
         private decimal _wAmount;
         public decimal wAmount {
             get { return _wAmount; }
             set {
                 Set(() => wAmount, ref _wAmount, value);
+
+                if (!_lockamt) {
+                    _lockamt = true;
+
+                    wSourceAmount = wAmount * wSourceFxRate;
+
+                    _lockamt = false;
+                }
+                
                 RaisePropertyChanged("wAmountHKD");
                 RaisePropertyChanged("wSourceAmount");
                 RaisePropertyChanged("wSourceFxRate");
-                RaisePropertyChanged("wAmount_Ttl");
             }
         }
 
         public decimal wAmountHKD { get { return wAmount * wFxRate; } set { } }
-        public decimal wSourceAmount { get { return wAmount * wSourceFxRate; } set { } }
+
+        private decimal _wSourceAmount;
+        public decimal wSourceAmount {
+            get { return _wSourceAmount; }
+            set {
+                Set(() => wSourceAmount, ref _wSourceAmount, value);
+
+                if (!_lockamt) {
+                    _lockamt = true;
+
+                    wAmount = wSourceAmount / wSourceFxRate;
+
+                    _lockamt = false;
+                }
+
+                RaisePropertyChanged("wAmountHKD");
+                RaisePropertyChanged("wAmount");
+                RaisePropertyChanged("wSourceFxRate");
+            }
+        }
+
 
         public string wRateText {
             get {

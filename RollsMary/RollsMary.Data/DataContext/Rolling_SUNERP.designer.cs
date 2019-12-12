@@ -78,6 +78,22 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPitTranRequestRID);
 			return ((ISingleResult<GetPitRequestDtlResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitRequestListCount")]
+		public ISingleResult<GetPitRequestListCountResult> GetPitRequestListCount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pTicketNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFmDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pReferNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pAgentCodeIn, pTicketNumber, pFmDate, pToDate, pRecStatus, pReferNo);
+			return ((ISingleResult<GetPitRequestListCountResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPitRequestCageIVR")]
+		public ISingleResult<SetPitRequestCageIVRResult> SetPitRequestCageIVR([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIVR, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSettleUUID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pRequestRID, pIVR, pSettleUUID, pUpdBy, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((ISingleResult<SetPitRequestCageIVRResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetPitRequestCageActionResult
@@ -113,6 +129,8 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		
 		private string _TicketNumber;
 		
+		private string _TickType;
+		
 		private string _ReferTable;
 		
 		private System.Nullable<long> _ReferRID;
@@ -143,15 +161,9 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		
 		private string _CurrCode;
 		
-		private string _CashFlow;
-		
-		private string _RequestAction;
-		
 		private string _ReferNo;
 		
-		private string _ToAgentCodeIn;
-		
-		private string _ToAgentCodeInDisplay;
+		private string _ATARefNo;
 		
 		private System.Nullable<decimal> _Amt;
 		
@@ -160,6 +172,8 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		private string _ResponseRemark;
 		
 		private string _RollTranNo;
+		
+		private string _RollType;
 		
 		private System.Nullable<long> _FollowBy;
 		
@@ -174,6 +188,20 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		private string _SettleUUID;
 		
 		private System.Nullable<System.DateTime> _UpdDT;
+		
+		private System.Nullable<char> _AUCOMM;
+		
+		private System.Nullable<char> _AUIOU;
+		
+		private System.Nullable<char> _AUSTORE;
+		
+		private System.Nullable<char> _AUOTHER;
+		
+		private System.Nullable<char> _LabelCashSecretPlay;
+		
+		private System.Nullable<char> _LabelCreditSecretPlay;
+		
+		private string _ShowType;
 		
 		private System.Nullable<int> _SeqNo;
 		
@@ -209,6 +237,22 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._TicketNumber != value))
 				{
 					this._TicketNumber = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TickType", DbType="VarChar(5)")]
+		public string TickType
+		{
+			get
+			{
+				return this._TickType;
+			}
+			set
+			{
+				if ((this._TickType != value))
+				{
+					this._TickType = value;
 				}
 			}
 		}
@@ -453,38 +497,6 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashFlow", DbType="VarChar(20)")]
-		public string CashFlow
-		{
-			get
-			{
-				return this._CashFlow;
-			}
-			set
-			{
-				if ((this._CashFlow != value))
-				{
-					this._CashFlow = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestAction", DbType="VarChar(20)")]
-		public string RequestAction
-		{
-			get
-			{
-				return this._RequestAction;
-			}
-			set
-			{
-				if ((this._RequestAction != value))
-				{
-					this._RequestAction = value;
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferNo", DbType="VarChar(15)")]
 		public string ReferNo
 		{
@@ -501,39 +513,23 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ToAgentCodeIn", DbType="VarChar(14)")]
-		public string ToAgentCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ATARefNo", DbType="VarChar(30)")]
+		public string ATARefNo
 		{
 			get
 			{
-				return this._ToAgentCodeIn;
+				return this._ATARefNo;
 			}
 			set
 			{
-				if ((this._ToAgentCodeIn != value))
+				if ((this._ATARefNo != value))
 				{
-					this._ToAgentCodeIn = value;
+					this._ATARefNo = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ToAgentCodeInDisplay", DbType="NVarChar(20)")]
-		public string ToAgentCodeInDisplay
-		{
-			get
-			{
-				return this._ToAgentCodeInDisplay;
-			}
-			set
-			{
-				if ((this._ToAgentCodeInDisplay != value))
-				{
-					this._ToAgentCodeInDisplay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amt", DbType="Decimal(18,0)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amt", DbType="Decimal(18,4)")]
 		public System.Nullable<decimal> Amt
 		{
 			get
@@ -593,6 +589,22 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._RollTranNo != value))
 				{
 					this._RollTranNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollType", DbType="VarChar(20)")]
+		public string RollType
+		{
+			get
+			{
+				return this._RollType;
+			}
+			set
+			{
+				if ((this._RollType != value))
+				{
+					this._RollType = value;
 				}
 			}
 		}
@@ -709,6 +721,118 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AUCOMM", DbType="Char(1)")]
+		public System.Nullable<char> AUCOMM
+		{
+			get
+			{
+				return this._AUCOMM;
+			}
+			set
+			{
+				if ((this._AUCOMM != value))
+				{
+					this._AUCOMM = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AUIOU", DbType="Char(1)")]
+		public System.Nullable<char> AUIOU
+		{
+			get
+			{
+				return this._AUIOU;
+			}
+			set
+			{
+				if ((this._AUIOU != value))
+				{
+					this._AUIOU = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AUSTORE", DbType="Char(1)")]
+		public System.Nullable<char> AUSTORE
+		{
+			get
+			{
+				return this._AUSTORE;
+			}
+			set
+			{
+				if ((this._AUSTORE != value))
+				{
+					this._AUSTORE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AUOTHER", DbType="Char(1)")]
+		public System.Nullable<char> AUOTHER
+		{
+			get
+			{
+				return this._AUOTHER;
+			}
+			set
+			{
+				if ((this._AUOTHER != value))
+				{
+					this._AUOTHER = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LabelCashSecretPlay", DbType="Char(1)")]
+		public System.Nullable<char> LabelCashSecretPlay
+		{
+			get
+			{
+				return this._LabelCashSecretPlay;
+			}
+			set
+			{
+				if ((this._LabelCashSecretPlay != value))
+				{
+					this._LabelCashSecretPlay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LabelCreditSecretPlay", DbType="Char(1)")]
+		public System.Nullable<char> LabelCreditSecretPlay
+		{
+			get
+			{
+				return this._LabelCreditSecretPlay;
+			}
+			set
+			{
+				if ((this._LabelCreditSecretPlay != value))
+				{
+					this._LabelCreditSecretPlay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ShowType", DbType="VarChar(5)")]
+		public string ShowType
+		{
+			get
+			{
+				return this._ShowType;
+			}
+			set
+			{
+				if ((this._ShowType != value))
+				{
+					this._ShowType = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeqNo", DbType="Int")]
 		public System.Nullable<int> SeqNo
 		{
@@ -741,9 +865,9 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		
 		private string _RollTranNo;
 		
-		private string _ReferNo;
+		private string _RollType;
 		
-		private string _CashFlow;
+		private string _ReferNo;
 		
 		private string _CurrCode;
 		
@@ -855,6 +979,22 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string RollType
+		{
+			get
+			{
+				return this._RollType;
+			}
+			set
+			{
+				if ((this._RollType != value))
+				{
+					this._RollType = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferNo", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
 		public string ReferNo
 		{
@@ -867,22 +1007,6 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._ReferNo != value))
 				{
 					this._ReferNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashFlow", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string CashFlow
-		{
-			get
-			{
-				return this._CashFlow;
-			}
-			set
-			{
-				if ((this._CashFlow != value))
-				{
-					this._CashFlow = value;
 				}
 			}
 		}
@@ -963,6 +1087,76 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._wBatchGuid != value))
 				{
 					this._wBatchGuid = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPitRequestListCountResult
+	{
+		
+		private System.Nullable<int> _NormalPitRequestCount;
+		
+		private System.Nullable<int> _WorkStartPitRequestCount;
+		
+		public GetPitRequestListCountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NormalPitRequestCount", DbType="Int")]
+		public System.Nullable<int> NormalPitRequestCount
+		{
+			get
+			{
+				return this._NormalPitRequestCount;
+			}
+			set
+			{
+				if ((this._NormalPitRequestCount != value))
+				{
+					this._NormalPitRequestCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WorkStartPitRequestCount", DbType="Int")]
+		public System.Nullable<int> WorkStartPitRequestCount
+		{
+			get
+			{
+				return this._WorkStartPitRequestCount;
+			}
+			set
+			{
+				if ((this._WorkStartPitRequestCount != value))
+				{
+					this._WorkStartPitRequestCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetPitRequestCageIVRResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetPitRequestCageIVRResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

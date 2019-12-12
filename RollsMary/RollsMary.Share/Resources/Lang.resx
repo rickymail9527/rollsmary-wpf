@@ -24894,7 +24894,7 @@
     <value>即將訂務</value>
   </data>
   <data name="txtComplain_Request" xml:space="preserve">
-    <value>投訴/需求</value>
+    <value>投訴/意見/需求</value>
   </data>
   <data name="action_CONTACT_type" xml:space="preserve">
     <value>聯絡資料</value>
@@ -30299,7 +30299,7 @@
   <data name="typePOPUPPITREQUESTREMARK_Core" xml:space="preserve">
     <value>備註</value>
   </data>
-  <data name="typeCefSharpTest_Core" xml:space="preserve">
+  <data name="typeSUNERP_PIT_Core" xml:space="preserve">
     <value>場面管理V3</value>
   </data>
   <data name="txtRollingCentreExchangeDtl" xml:space="preserve">
@@ -33134,17 +33134,50 @@
   <data name="txtAgentIDNotExisted" xml:space="preserve">
     <value>用戶不存在</value>
   </data>
-	<data name="POKER_msgWrongOldPassword" xml:space="preserve">
+  <data name="POKER_msgWrongOldPassword" xml:space="preserve">
     <value>舊密碼輸入錯誤</value>
   </data>
-	<data name="POKER_msgResetPasswordError" xml:space="preserve">
+  <data name="POKER_msgResetPasswordError" xml:space="preserve">
     <value>重設密碼失敗</value>
   </data>
-	<data name="POKER_msgNewPasswordNotSame" xml:space="preserve">
+  <data name="POKER_msgNewPasswordNotSame" xml:space="preserve">
     <value>新密碼不一致</value>
   </data>
-	<data name="POKER_msgSameWithOldPassword" xml:space="preserve">
+  <data name="POKER_msgSameWithOldPassword" xml:space="preserve">
     <value>輸入的新密碼和舊密碼相同﹐請重新輸入</value>
+  </data>
+  <data name="txtNormalCageRequest" xml:space="preserve">
+    <value>普通帳房請求</value>
+  </data>
+  <data name="txtStartCageRequest" xml:space="preserve">
+    <value>開工帳房請求</value>
+  </data>
+  <data name="txtPlaceAgentCName" xml:space="preserve">
+    <value>客戶稱呼</value>
+  </data>
+  <data name="txtIVRAccessRight" xml:space="preserve">
+    <value>IVR權限</value>
+  </data>
+  <data name="txtPriority" xml:space="preserve">
+    <value>優先</value>
+  </data>
+  <data name="txtARolling_RollingCenter" xml:space="preserve">
+    <value>A數(一條龍)</value>
+  </data>
+  <data name="txtBRolling_Management" xml:space="preserve">
+    <value>B數(B數管理)</value>
+  </data>
+  <data name="txtConfirmIVR" xml:space="preserve">
+    <value>確認IVR</value>
+  </data>
+  <data name="txtRedoIVR" xml:space="preserve">
+    <value>重做IVR</value>
+  </data>
+  <data name="txtRollingType" xml:space="preserve">
+    <value>開數類型</value>
+  </data>
+  <data name="msgIVRAccessRightNotMatchShowType" xml:space="preserve">
+    <value>開數類型和帳房權限不合乎, 請問是否繼續進行操作</value>
   </data>
   <data name="txtNoNeed" xml:space="preserve">
     <value>不需要</value>
@@ -33157,5 +33190,41 @@
   </data>
   <data name="txtNotContactInWorld" xml:space="preserve">
     <value>全球各地區均不接觸</value>
+  </data>
+  <data name="typeNON_STANDARD_LOSS_NOTICE_Core" xml:space="preserve">
+    <value>不達標流失</value>
+  </data>
+  <data name="SMS_CREDIT_APPLICATION" xml:space="preserve">
+    <value>批額審核</value>
+  </data>
+  <data name="txtCompAmount" xml:space="preserve">
+    <value>累積可禮遇數</value>
+  </data>
+  <data name="txtConsumption" xml:space="preserve">
+    <value>可禮遇數</value>
+  </data>
+  <data name="txtThisMthCompAmount" xml:space="preserve">
+    <value>當月可禮遇數</value>
+  </data>
+  <data name="txtLoadingMore" xml:space="preserve">
+    <value>載入更多</value>
+  </data>
+  <data name="msg_SaveFieldInputMissing" xml:space="preserve">
+    <value>未输入{0}，是否继续保存？</value>
+  </data>
+  <data name="txtRollType_CHIPI" xml:space="preserve">
+    <value>存單(出碼)</value>
+  </data>
+  <data name="txtRollType" xml:space="preserve">
+    <value>本金類型</value>
+  </data>
+  <data name="txtFollowAction" xml:space="preserve">
+    <value>跟進行動</value>
+  </data>
+  <data name="typeCRMBAR_CONSUMPTION_Core" xml:space="preserve">
+    <value>可禮遇數</value>
+  </data>
+  <data name="msgErrorNotInitialFollower" xml:space="preserve">
+    <value>經手人與原經手人不同</value>
   </data>
 </root>

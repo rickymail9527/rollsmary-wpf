@@ -1087,7 +1087,7 @@ namespace RollsMary.Queue.Infos {
                                                            SMSTemplateType.SMS_AGENTACCOUNTTYPE_G,
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT, SMSTemplateType.SMS_CUSTWINLOSS_OPEN,
-                                                          SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
+                                                          SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW, SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
                                                           SMSTemplateType.SMS_IOURTN_FOREIGN, SMSTemplateType.SMS_IOURTN_OPERATE,//R#55392
                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT,
                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT,
