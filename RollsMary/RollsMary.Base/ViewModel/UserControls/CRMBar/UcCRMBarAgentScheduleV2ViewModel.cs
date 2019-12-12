@@ -1002,14 +1002,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                             foreach (var item in agentScheduleLst) {
                                 sRecStatus = item.ShowStatus;
                                 isGaming = item.ActivityType.Equals(CRM_Schedule_Type.GAMING);
-                                isInProgress = (isGaming && !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_GAMING_CLOSED_STATUS)) ||
-                                (!isGaming && !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_CLOSED_STATUS));
+                                isInProgress = ((isGaming && !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_GAMING_CLOSED_STATUS)) ||
+                                (!isGaming && !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_CLOSED_STATUS))) &&
+                                !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_CANCEL_STATUS);
                                 _lst.Add(new CRMBarScheduleLst {
                                     wStartDate = item.StartTimestamp.ToString(ConstantString.STR_DATE_MONTH_AND_DAY),
                                     wStartTime = item.StartTimestamp.ToString(ConstantString.STR_DATE_HOURMIN),
-                                    wEndDate = item.EndTimestamp == null ? "" : item.EndTimestamp.Value.ToString(ConstantString.STR_DATE_MONTH_AND_DAY),
-                                    wEndTime = item.EndTimestamp == null ? "" : item.EndTimestamp.Value.ToString(ConstantString.STR_DATE_HOURMIN),
-                                    wNoEndTime = (item.EndTimestamp == null),
+                                    wEndDate = item.EndTimestamp == null ? string.Empty : item.EndTimestamp.Value.ToString(ConstantString.STR_DATE_MONTH_AND_DAY),
+                                    wEndTime = item.EndTimestamp == null ? string.Empty : item.EndTimestamp.Value.ToString(ConstantString.STR_DATE_HOURMIN),
+                                    wIsShowEndDateTime = !item.ActivityType.Equals(CRM_Schedule_Type.CONTACT),
                                     wIsPast = ((item.StartTimestamp == null && item.EndTimestamp == null) || DateTime.Now > item.StartTimestamp),
                                     wType = item.SubType,
                                     wTypeImage = GetImg(item.ActivityType, item.SubType),

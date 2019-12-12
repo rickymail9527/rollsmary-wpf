@@ -1710,9 +1710,7 @@
     <Resource Include="Resources\Images\Calendar_Car.png" />
     <Resource Include="Resources\Images\Calendar_Complaints.png" />
     <Resource Include="Resources\Images\Calendar_Contact.png" />
-    <Resource Include="Resources\Images\Calendar_Flight.png" />
     <Resource Include="Resources\Images\Calendar_Gift.png" />
-    <Resource Include="Resources\Images\Calendar_Hotel.png" />
     <Resource Include="Resources\Images\Calendar_In.png" />
     <Resource Include="Resources\Images\Calendar_On.png" />
     <Resource Include="Resources\Images\Calendar_OnFloor.png" />
@@ -1906,6 +1904,10 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\CRMBarImage\icn-up-arrow-light-blue.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Flight.png" />
+    <Resource Include="Resources\Images\Calendar_Hotel.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
