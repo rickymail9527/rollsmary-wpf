@@ -122,15 +122,6 @@ namespace RollsMary.Data.DataContext
 			return ((ISingleResult<GetPokerChipAmtAndLeaveAmtTypeResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerTranAgent")]
-		public ISingleResult<SetProcessPokerTranAgentResult> SetProcessPokerTranAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pRecStage, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPokerTranAgentXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pChipAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pLeaveAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerTranRID, pPokaiAppRID, pTableRID, pRecStage, pPokerTranAgentXML, pChipAmtLstXML, pLeaveAmtLstXML, pMainCompNo, pTestMode, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(9)));
-			pErrMsg = ((string)(result.GetParameterValue(10)));
-			return ((ISingleResult<SetProcessPokerTranAgentResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerInsuranceTranDtl")]
 		public ISingleResult<SetProcessPokerInsuranceTranDtlResult> SetProcessPokerInsuranceTranDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -508,6 +499,15 @@ namespace RollsMary.Data.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn);
 			return ((ISingleResult<GetPokerAgentRollLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerTranAgent")]
+		public ISingleResult<SetProcessPokerTranAgentResult> SetProcessPokerTranAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pRecStage, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPokerTranAgentXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pChipAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pLeaveAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pContactLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerTranRID, pPokaiAppRID, pTableRID, pRecStage, pPokerTranAgentXML, pChipAmtLstXML, pLeaveAmtLstXML, pContactLstXML, pMainCompNo, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(10)));
+			pErrMsg = ((string)(result.GetParameterValue(11)));
+			return ((ISingleResult<SetProcessPokerTranAgentResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1020,32 +1020,6 @@ namespace RollsMary.Data.DataContext
 				if ((this._Title != value))
 				{
 					this._Title = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetProcessPokerTranAgentResult
-	{
-		
-		private int _RowID;
-		
-		public SetProcessPokerTranAgentResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
-		public int RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
 				}
 			}
 		}
@@ -16110,6 +16084,32 @@ namespace RollsMary.Data.DataContext
 				if ((this._PokerPropsUnlimit != value))
 				{
 					this._PokerPropsUnlimit = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessPokerTranAgentResult
+	{
+		
+		private int _RowID;
+		
+		public SetProcessPokerTranAgentResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
+		public int RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

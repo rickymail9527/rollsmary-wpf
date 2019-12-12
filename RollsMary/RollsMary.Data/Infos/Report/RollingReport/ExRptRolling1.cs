@@ -362,7 +362,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 _tempWS.Cells["C" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtType", _tempWS.Cells["C" + _headerRowStr].Value.ToString());
                 _tempWS.Cells["D" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCardNo", _tempWS.Cells["D" + _headerRowStr].Value.ToString());
                 _tempWS.Cells["E" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtMCash", _tempWS.Cells["E" + _headerRowStr].Value.ToString(), "rRolling1");
-                _tempWS.Cells["F" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtForeignCashRolling", _tempWS.Cells["F" + _headerRowStr].Value.ToString(), "rRolling1");
+                //_tempWS.Cells["F" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtForeignCashRolling", _tempWS.Cells["F" + _headerRowStr].Value.ToString(), "rRolling1");
                 /* the problem of version
                 //_tempWS.Cells["F" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtNonDoubleIdentity", _tempWS.Cells["F" + _headerRowStr].Value.ToString());
                 //_tempWS.Cells["G" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBettingMethod", _tempWS.Cells["G" + _headerRowStr].Value.ToString());
@@ -375,16 +375,16 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 //_tempWS.Cells["N" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "totalRolling", _tempWS.Cells["N" + _headerRowStr].Value.ToString()) +
                                                            _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSuffix10K", ""); _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSuffix10K", "")
                  */
-                _tempWS.Cells["G" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtNonDoubleIdentity", _tempWS.Cells["G" + _headerRowStr].Value.ToString());
-                _tempWS.Cells["H" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBettingMethod", _tempWS.Cells["H" + _headerRowStr].Value.ToString());
-                _tempWS.Cells["I" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtChipType", _tempWS.Cells["I" + _headerRowStr].Value.ToString());
-                _tempWS.Cells["J" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCName", _tempWS.Cells["J" + _headerRowStr].Value.ToString());
-                _tempWS.Cells["K" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCashAmt", _tempWS.Cells["K" + _headerRowStr].Value.ToString());
-                _tempWS.Cells["L" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtShowShareCredit", _tempWS.Cells["L" + _headerRowStr].Value.ToString());
-                _tempWS.Cells["M" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtIOURoll", _tempWS.Cells["M" + _headerRowStr].Value.ToString());
-                _tempWS.Cells["N" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCIOURoll", _tempWS.Cells["N" + _headerRowStr].Value.ToString());
-                _tempWS.Cells["O" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtMIOURoll", _tempWS.Cells["O" + _headerRowStr].Value.ToString());
-                _tempWS.Cells["P" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "totalRolling", _tempWS.Cells["P" + _headerRowStr].Value.ToString()) +
+                _tempWS.Cells["F" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtNonDoubleIdentity", _tempWS.Cells["F" + _headerRowStr].Value.ToString());
+                //_tempWS.Cells["H" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBettingMethod", _tempWS.Cells["H" + _headerRowStr].Value.ToString());
+                _tempWS.Cells["G" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtChipType", _tempWS.Cells["G" + _headerRowStr].Value.ToString());
+                _tempWS.Cells["H" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCName", _tempWS.Cells["H" + _headerRowStr].Value.ToString());
+                _tempWS.Cells["I" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCashAmt", _tempWS.Cells["I" + _headerRowStr].Value.ToString());
+                _tempWS.Cells["J" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtShowShareCredit", _tempWS.Cells["J" + _headerRowStr].Value.ToString());
+                _tempWS.Cells["K" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtIOURoll", _tempWS.Cells["K" + _headerRowStr].Value.ToString());
+                _tempWS.Cells["L" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCIOURoll", _tempWS.Cells["L" + _headerRowStr].Value.ToString());
+                _tempWS.Cells["M" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtMIOURoll", _tempWS.Cells["M" + _headerRowStr].Value.ToString());
+                _tempWS.Cells["N" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "totalRolling", _tempWS.Cells["N" + _headerRowStr].Value.ToString()) +
                                                             _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSuffix10K", ""); //_info.GetRptTranslatedCode(_langLst, pLangCode, "txtSuffix10K", "");
 
                 foreach (KeyValuePair<string, List<GetRptRollingSumResult>> _itemLst in _dict) {
@@ -440,17 +440,17 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                                 //_ws.Cells["B" + _rowId].Value = item.wAgentCode;
                                 _ws.Cells["D" + _rowId].Value = item.wCardCode;
                                 _ws.Cells["E" + _rowId].Value = item.wIsMthInterestRoll;
-                                _ws.Cells["F" + _rowId].Value = item.wIsLocalCapital;
-                                _ws.Cells["G" + _rowId].Value = item.wCustType;
-                                _ws.Cells["H" + _rowId].Value = item.wPlayType;
-                                _ws.Cells["I" + _rowId].Value = item.wShowType;
-                                _ws.Cells["J" + _rowId].Value = item.wAgentCName;
-                                _ws.Cells["K" + _rowId].Value = item.wCashRollC / 10000;
-                                _ws.Cells["L" + _rowId].Value = item.wCashRollS / 10000;
-                                _ws.Cells["M" + _rowId].Value = item.wIOURoll / 10000;
-                                _ws.Cells["N" + _rowId].Value = item.wCIOURoll / 10000;
-                                _ws.Cells["O" + _rowId].Value = item.wMIOURoll / 10000;
-                                _ws.Cells["P" + _rowId].Value = item.wTotRollAmt / 10000;
+                                //  _ws.Cells["F" + _rowId].Value = item.wIsLocalCapital;
+                                _ws.Cells["F" + _rowId].Value = item.wCustType;
+                                //  _ws.Cells["H" + _rowId].Value = item.wPlayType;
+                                _ws.Cells["G" + _rowId].Value = item.wShowType;
+                                _ws.Cells["H" + _rowId].Value = item.wAgentCName;
+                                _ws.Cells["I" + _rowId].Value = item.wCashRollC / 10000;
+                                _ws.Cells["J" + _rowId].Value = item.wCashRollS / 10000;
+                                _ws.Cells["K" + _rowId].Value = item.wIOURoll / 10000;
+                                _ws.Cells["L" + _rowId].Value = item.wCIOURoll / 10000;
+                                _ws.Cells["M" + _rowId].Value = item.wMIOURoll / 10000;
+                                _ws.Cells["N" + _rowId].Value = item.wTotRollAmt / 10000;
                                 _startRow++;
                             }
 
@@ -472,19 +472,19 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                                 //Insert Value                               
                                 _ws.Cells["B" + _startRow.ToString()].Value = "[" + _compName + "]" + _info.GetRptTranslatedCode(_langLst, pLangCode, "txtGrandTotal", Lang.txtTotal) + " :";
 
-                                _ws.Cells["K" + _rowId].Value = (decimal)query.wCashRollC / 10000;
-                                _ws.Cells["L" + _rowId].Value = (decimal)query.wCashRollS / 10000;
-                                _ws.Cells["M" + _rowId].Value = (decimal)query.wIOURoll / 10000;
-                                _ws.Cells["N" + _rowId].Value = (decimal)query.wCIOURoll / 10000;
-                                _ws.Cells["O" + _rowId].Value = (decimal)query.wMIOURoll / 10000;
-                                _ws.Cells["P" + _rowId].Value = (decimal)query.wTotRollAmt / 10000;
+                                _ws.Cells["I" + _rowId].Value = (decimal)query.wCashRollC / 10000;
+                                _ws.Cells["J" + _rowId].Value = (decimal)query.wCashRollS / 10000;
+                                _ws.Cells["K" + _rowId].Value = (decimal)query.wIOURoll / 10000;
+                                _ws.Cells["L" + _rowId].Value = (decimal)query.wCIOURoll / 10000;
+                                _ws.Cells["M" + _rowId].Value = (decimal)query.wMIOURoll / 10000;
+                                _ws.Cells["N" + _rowId].Value = (decimal)query.wTotRollAmt / 10000;
 
+                                _ws.Cells["I" + _rowId].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
+                                _ws.Cells["J" + _rowId].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
                                 _ws.Cells["K" + _rowId].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
                                 _ws.Cells["L" + _rowId].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
                                 _ws.Cells["M" + _rowId].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
                                 _ws.Cells["N" + _rowId].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
-                                _ws.Cells["O" + _rowId].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
-                                _ws.Cells["P" + _rowId].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
 
                                 _startRow++;
                             }

@@ -418,6 +418,8 @@
         public const string POKERTRAN_CHECKOUT = "POKERTRAN_CHECKOUT";
         public const string ACCOUNTTYPE_UP = "ACCOUNTTYPE_UP";
         public const string ACCOUNTTYPE_KEEP = "ACCOUNTTYPE_KEEP";
+        public const string ACCOUNTTYPE_REMIND = "ACCOUNTTYPE_REMIND";
+        public const string ACCOUNTTYPE_UP_COMP = "ACCOUNTTYPE_UP_COMP";
         public const string ROLLINGDAILY_V3 = "ROLLINGDAILY_V3";
 
         //OP#30626 卡消費管理增加發送信息功能
@@ -445,5 +447,7 @@
         public const string CREDIT_CONTROL_CONTACT_RESPONSE = "CREDIT_CONTROL_CONTACT_RESPONSE";
         public const string CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL = "CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL";
         public const string CREDIT_CONTROL_NOTICE = "CREDIT_CONTROL_NOTICE";
+
+        public const string CREDIT_APPLICATION = "CREDIT_APPLICATION";
     }
 }

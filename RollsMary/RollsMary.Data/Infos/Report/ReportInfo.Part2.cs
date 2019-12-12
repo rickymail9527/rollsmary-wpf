@@ -289,6 +289,20 @@ namespace RollsMary.Data.Infos {
         }
 
 
+        //GetRptMonthTotalPointResult 月結總積分        
+        public List<GetRptMonthTotalPointResult> GetRptMonthTotalPoint(string pYearMth) {
+            try {
+                List<GetRptMonthTotalPointResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _db.CommandTimeout = 10 * 60;
+                    _return = _db.GetRptMonthTotalPoint(pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //spqGetHaveStoreChipNotRollingByHourResult
         public List<GetHaveStoreChipNotRollingByHourResult> GetHaveStoreChipNotRollingByHour(int pCompNo, string bCageCodeIn, string pFAgentCode, string pTAgentCode, int pHour, string pLineGrp) {
             try {

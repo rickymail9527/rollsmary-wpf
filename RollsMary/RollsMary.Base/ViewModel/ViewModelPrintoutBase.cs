@@ -169,6 +169,14 @@ namespace RollsMary.Base.ViewModel {
                 } else {
                     item.Content = (BindingEvaluator.GetValue(item.wFieldName, source, item.wConverter, item.wConverterParam, item.wStringFormat) ?? "").ToString();
                 }
+
+                //OP#34044 修改系統細項 澳門PRINTOUT 不出CNY
+                if (item.key == "wCurrCName"
+                    && (SysInfo.UcCompany.Where(q => q.wCompNo == _printObj.wCompNo).Select(s => s.wLocation).FirstOrDefault() == "macau")
+                    && (BindingEvaluator.GetValue("wCurrCode", source).ToString() == "CNY")) {
+                    item.Content = "";
+                }
+                
                 Fields.Add(item);
             }
 

@@ -51,7 +51,7 @@ namespace CRM.Data.Infos.Report {
             try {
                 using (var dc = new ReportDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetHotel_Report(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetHotel_Report(pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return list;

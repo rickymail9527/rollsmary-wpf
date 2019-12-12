@@ -2909,7 +2909,11 @@ namespace RollsMary.Store.ViewModel {
 
             //* 99. 沒有存款人 - 自動填上AGENT
             if (string.IsNullOrEmpty(UcCustomerVM.wCustCName)) {
-                UcCustomerVM.wCustCName = UcAgentVM.wAgentCName;
+                //UcCustomerVM.wCustCName = UcAgentVM.wAgentCName;
+
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing,Lang.txtCustCName));
+                return false;
+
             }
 
             //2018-09-04 OP#20576,會計開戶條件，wIsSpecialCreateQualified為I提款或者轉賬的時候需要check存款提完之後是否滿足條件
@@ -5339,6 +5343,10 @@ namespace RollsMary.Store.ViewModel {
                 item.wRemark = _Remark_To;
             }
 
+
+ 
+
+
             //wRemark = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
             if (FinancialServiceType == "TRANSFER") {
                 wSysRemark = _Remark_Fm;
@@ -5374,8 +5382,23 @@ namespace RollsMary.Store.ViewModel {
                 _extendSysRemark_Org = string.Concat(" [", Lang.txtSession, ":", ((FinancialCentreModel)ParamIn).wAdmissionID, "]");
             }
 
-
             wSysRemark_Org = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To, _extendSysRemark_Org);
+
+
+            string _exchangeRateRemark = string.Empty;
+
+            if (!string.IsNullOrEmpty(UcAmountVM.wCurrCode) &&
+                !string.IsNullOrEmpty(UcAmountVM_To.wCurrCode) &&
+                UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode &&
+                AreaType == "O") {
+                _exchangeRateRemark = string.Concat("(", UcAmountVM.wCurrCodeCName.First(), Lang.txtExchangeSimple, UcAmountVM_To.wCurrCodeCName.First(), "@", wExchangeFxRate.ToString(), ")");
+            }
+
+            if (!string.IsNullOrEmpty(_exchangeRateRemark)) {
+                wSysRemark = string.Concat(wSysRemark, _exchangeRateRemark);
+                wSysRemark_Org = string.Concat(wSysRemark_Org, _exchangeRateRemark);
+            }
+
         }
 
         private string Get_IOURemark(string pRefNo, string pTranType) {

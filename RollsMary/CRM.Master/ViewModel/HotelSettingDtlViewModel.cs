@@ -19,8 +19,9 @@ namespace CRM.Master.ViewModel {
     public class HotelSettingDtlViewModel : ViewModelBase {
         #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
-            __ucUpdatedbyVM?.Cleanup();
+            if (__ucUpdatedByVM != null) {
+                __ucUpdatedByVM.Cleanup();
+            }
 
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -31,16 +32,15 @@ namespace CRM.Master.ViewModel {
 
         #region PRIVATE FIELDS
         private IMasterRepository __repository;
-
-        private GetHotel_MasterResult __oldHotelResult = new GetHotel_MasterResult();
         #endregion
 
         #region PROPERTY
-        private UcUpdatedbyViewModel __ucUpdatedbyVM;
+        private UcUpdatedbyViewModel __ucUpdatedByVM;
         public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel()); }
+            get { return __ucUpdatedByVM ?? (__ucUpdatedByVM = new UcUpdatedbyViewModel()); }
         }
 
+        private GetHotel_MasterResult __oldHotelResult = new GetHotel_MasterResult();
         private GetHotel_MasterResult __hotelResult;
         public GetHotel_MasterResult HotelResult {
             get { return __hotelResult ?? (__hotelResult = new GetHotel_MasterResult { wStatus = 'A' }); }
@@ -151,7 +151,6 @@ namespace CRM.Master.ViewModel {
 
         #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.HOTELSETTINGDTL;
             ModuleTitle = "HOTELDTL";
             TitleName = Lang.typeHOTELDTL_Core;
@@ -191,8 +190,7 @@ namespace CRM.Master.ViewModel {
 
                 UcUpdatedbyVM.IsShow = false;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                var _hotelResult = ParamIn.bData as GetHotel_MasterResult;
-                __oldHotelResult = ParamIn.bData as GetHotel_MasterResult;
+                var _hotelResult = __oldHotelResult = ParamIn.bData as GetHotel_MasterResult;
 
                 if (_hotelResult != null) {
                     SequenceNo = _hotelResult.wSeqNo;
@@ -229,6 +227,7 @@ namespace CRM.Master.ViewModel {
                     HotelResult.wNeedPassengerBirthday = _hotelResult.wNeedPassengerBirthday;
                     HotelResult.wNeedUploadID = _hotelResult.wNeedUploadID;
                     HotelResult.wUploadIDType = _hotelResult.wUploadIDType;
+                    HotelResult.wRoomQtyOfPerID = _hotelResult.wRoomQtyOfPerID;
 
                     UcUpdatedbyVM.IsShow = true;
                     UcUpdatedbyVM.wUpdByCName = _hotelResult.wUpdByCName;
@@ -250,8 +249,6 @@ namespace CRM.Master.ViewModel {
 
             if (ServiceCounterLst?.Count > 0 && HotelResult.wDebitServiceCounter > 0)
                 SelectedDebitCounter = ServiceCounterLst.FirstOrDefault(item => item.Key == HotelResult.wDebitServiceCounter.ToString());
-
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete && new[] { "A", "P" }.Contains(HotelResult.wStatus.ToString().ToUpper()));
 
             base.Preload();
         }
@@ -299,48 +296,49 @@ namespace CRM.Master.ViewModel {
 
                     this.IsBusy = true;
 
-                    var _result = new SetHotelResult {
-                        RowID = HotelResult.RowID,
-                        wCode = HotelResult.wHotelCode,
-                        wName = HotelResult.wName,
-                        wEname = HotelResult.wHotelEname.IsNull(string.Empty),
-                        wJname = HotelResult.wJname.IsNull(string.Empty),
-                        wThname = HotelResult.wThname.IsNull(string.Empty),
-                        wKname = HotelResult.wKname.IsNull(string.Empty),
-                        wRegion = HotelResult.wLocation,
-                        wDistrictCd = HotelResult.wDistrictCd.IsNull(string.Empty),
-                        wCurrCode = HotelResult.wCurrCode,
-                        wIsBase = IsAllotment ? '1' : '0',
-                        wAddress = HotelResult.wAddress,
-                        wRemark = HotelResult.wRemark,
-                        wSmsRemark = HotelResult.wSMSRemark,
-                        wSeqNo = SequenceNo.GetValueOrDefault(1),
-                        wGetKeyMethod = this.IsGetKey_RoomService & this.IsGetKey_HotelDesktop ? "3" : (this.IsGetKey_RoomService ? "1" : "2"),
-                        wIsSunTrip = HotelResult.wIsSunTrip == 'Y' ? 'Y' : 'N',
-                        wDebitServiceCounter = HotelResult.wDebitServiceCounter,
-                        wHasWIFI = HotelResult.wHasWIFI == 'Y' ? 'Y' : 'N',
-                        wNeedEntrancePaper = HotelResult.wNeedEntrancePaper == 'Y' ? 'Y' : 'N',
-                        wEntrancePaperTips = HotelResult.wEntrancePaperTips.IsNull(string.Empty),
-                        wRoomServiceDesc = HotelResult.wRoomServiceDesc.IsNull(string.Empty),
-                        wHotelDesktopDesc = HotelResult.wHotelDesktopDesc.IsNull(string.Empty),
-                        wNeedPassengerName = HotelResult.wNeedPassengerName == 'Y' ? 'Y' : 'N',
-                        wNeedPassengerID = HotelResult.wNeedPassengerID == 'Y' ? 'Y' : 'N',
-                        wNeedPassengerBirthday = HotelResult.wNeedPassengerBirthday == 'Y' ? 'Y' : 'N',
-                        wNeedUploadID = HotelResult.wNeedUploadID == 'Y' ? 'Y' : 'N',
-                        wUploadIDType = HotelResult.wUploadIDType.IsNull(string.Empty),
-                        wStatus = HotelResult.wStatus == 'T' ? 'T' : 'A',
-                        wCrtBy = pUpdBy,
-                        wCrtDt = DateTime.Now,
-                        wUpdBy = pUpdBy,
-                        wUpdDt = DateTime.Now,
-                    };
-
                     var _rt = new SetHotelRt {
                         bActionType = ParamIn.bActionType.ToString()[0],
                         bMainCompNo = LoginInfo.wCompMainNo,
                         bIp = LoginInfo.wCurrentIp
                     };
-                    _rt.pLst = new[] { _result };
+                    _rt.pLst = new[] {
+                        new SetHotelResult {
+                            RowID = HotelResult.RowID,
+                            wCode = HotelResult.wHotelCode,
+                            wName = HotelResult.wName,
+                            wEname = HotelResult.wHotelEname.IsNull(string.Empty),
+                            wJname = HotelResult.wJname.IsNull(string.Empty),
+                            wThname = HotelResult.wThname.IsNull(string.Empty),
+                            wKname = HotelResult.wKname.IsNull(string.Empty),
+                            wRegion = HotelResult.wLocation,
+                            wDistrictCd = HotelResult.wDistrictCd.IsNull(string.Empty),
+                            wCurrCode = HotelResult.wCurrCode,
+                            wIsBase = IsAllotment ? '1' : '0',
+                            wAddress = HotelResult.wAddress,
+                            wRemark = HotelResult.wRemark,
+                            wSmsRemark = HotelResult.wSMSRemark,
+                            wSeqNo = SequenceNo.GetValueOrDefault(1),
+                            wGetKeyMethod = this.IsGetKey_RoomService & this.IsGetKey_HotelDesktop ? "3" : (this.IsGetKey_RoomService ? "1" : "2"),
+                            wIsSunTrip = HotelResult.wIsSunTrip == 'Y' ? 'Y' : 'N',
+                            wDebitServiceCounter = HotelResult.wDebitServiceCounter,
+                            wHasWIFI = HotelResult.wHasWIFI == 'Y' ? 'Y' : 'N',
+                            wNeedEntrancePaper = HotelResult.wNeedEntrancePaper == 'Y' ? 'Y' : 'N',
+                            wEntrancePaperTips = HotelResult.wEntrancePaperTips.IsNull(string.Empty),
+                            wRoomServiceDesc = HotelResult.wRoomServiceDesc.IsNull(string.Empty),
+                            wHotelDesktopDesc = HotelResult.wHotelDesktopDesc.IsNull(string.Empty),
+                            wNeedPassengerName = HotelResult.wNeedPassengerName == 'Y' ? 'Y' : 'N',
+                            wNeedPassengerID = HotelResult.wNeedPassengerID == 'Y' ? 'Y' : 'N',
+                            wNeedPassengerBirthday = HotelResult.wNeedPassengerBirthday == 'Y' ? 'Y' : 'N',
+                            wNeedUploadID = HotelResult.wNeedUploadID == 'Y' ? 'Y' : 'N',
+                            wUploadIDType = HotelResult.wUploadIDType.IsNull(string.Empty),
+                            wRoomQtyOfPerID = HotelResult.wRoomQtyOfPerID,
+                            wStatus = HotelResult.wStatus == 'T' ? 'T' : 'A',
+                            wCrtBy = pUpdBy,
+                            wCrtDt = DateTime.Now,
+                            wUpdBy = pUpdBy,
+                            wUpdDt = DateTime.Now,
+                        }
+                    };
 
                     var _rp = await Task.Run(() => __repository.SetHotel(_rt, ParamIn.bActionType));
                     if (_rp.msg == "OK") {
@@ -384,19 +382,19 @@ namespace CRM.Master.ViewModel {
 
                     this.IsBusy = true;
 
-                    var _result = new SetHotelResult {
-                        RowID = __oldHotelResult.RowID,
-                        wUpdBy = pUpdBy,
-                        wStatus = 'T',
-                        wIsBase = '0',
-                    };
-
                     var _rt = new SetHotelRt {
                         bActionType = 'D',
                         bMainCompNo = LoginInfo.wCompMainNo,
                         bIp = LoginInfo.wCurrentIp
                     };
-                    _rt.pLst = new[] { _result };
+                    _rt.pLst = new[] {
+                        new SetHotelResult {
+                            RowID = __oldHotelResult.RowID,
+                            wUpdBy = pUpdBy,
+                            wStatus = 'T',
+                            wIsBase = '0',
+                        }
+                    };
 
                     var _rp = await Task.Run(() => __repository.SetHotel(_rt, ActionType.DELETE));
                     if (_rp.msg == "OK") {

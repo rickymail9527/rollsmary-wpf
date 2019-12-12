@@ -474,5 +474,21 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public void GetSuggestCompAmount(GetSuggestCompAmountRt pRt, ref string pMsg, out decimal? pCompAmount, out decimal? pThisMthCompAmount) {
+            try {
+                decimal? sCompAmount = null, sThisMthCompAmount = null;
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = 18000;
+                    _dc.GetSuggestCompAmount(pRt.AgentCodeIn, pRt.YearMth, ref sCompAmount, ref sThisMthCompAmount).FirstOrDefault();
+                }
+                pCompAmount = sCompAmount;
+                pThisMthCompAmount = sThisMthCompAmount;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSuggestCompAmount", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

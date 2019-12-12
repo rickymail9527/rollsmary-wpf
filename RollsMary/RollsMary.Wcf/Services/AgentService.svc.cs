@@ -3,7 +3,6 @@ using RollsMary.Data;
 using RollsMary.Data.Infos.Agent;
 using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Agent;
-using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.Helpers;
@@ -4398,19 +4397,18 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public DailyAgentAccountTypeUpDownV4Rp DailyAgentAccountTypeUpDownV4(DailyAgentAccountTypeUpDownV4Rt pRt) {
-            DailyAgentAccountTypeUpDownV4Rp _rp = new DailyAgentAccountTypeUpDownV4Rp();
+        public ResponseModels.SetBaseRp ImmediatelyAgentAccountTypeUpDownV4(ImmediatelyAgentAccountTypeUpDownV4Rt pRt) {
+            ResponseModels.SetBaseRp _rp = new ResponseModels.SetBaseRp();
             string _msg = String.Empty;
             int? _ErrCode = 0;
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.DailyAgentAccountTypeUpDownV4(pRt, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
+                _info.ImmediatelyAgentAccountTypeUpDownV4(pRt, ref _ErrCode, ref _msg);
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
+                _rp.ReturnRowID = 0;
             }
 
             return _rp;

@@ -13,6 +13,11 @@
             </StackPanel>
 
             <StackPanel Margin="0,0,0,2">
+                <!--行程 CRMBarAgentConsumption-->
+                <uc:UcCRMBarAgentConsumptionView DataContext="{Binding UcCRMBarAgentConsumptionViewModel}"  />
+            </StackPanel>
+            
+            <StackPanel Margin="0,0,0,2">
                 <!--行程 CRMBarAgentScheduleV2-->
                 <uc:UcCRMBarAgentScheduleV2View DataContext="{Binding UcCRMBarAgentScheduleV2ViewModel}"  />
             </StackPanel>

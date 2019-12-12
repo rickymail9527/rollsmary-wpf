@@ -86,17 +86,17 @@ namespace RollsMary.CreditControl.ViewModel {
         }
 
         private void RegisterMessage() {
-            Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
+            //Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
 
-            Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
+            //Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
 
-            Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
+            //Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
         }
 
         private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
-            if (pMsg.Type == SignalRCode.CounterRolling) {
-                ExecuteReactFunction("app2maryBridge.refresh()");
-            }
+            //if (pMsg.Type == SignalRCode.CounterRolling) {
+            //    ExecuteReactFunction("app2maryBridge.refresh()");
+            //}
         }
 
 

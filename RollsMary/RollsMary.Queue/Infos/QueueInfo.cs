@@ -1087,7 +1087,7 @@ namespace RollsMary.Queue.Infos {
                                                            SMSTemplateType.SMS_AGENTACCOUNTTYPE_G,
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT, SMSTemplateType.SMS_CUSTWINLOSS_OPEN,
-                                                          SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
+                                                          SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW, SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
                                                           SMSTemplateType.SMS_IOURTN_FOREIGN, SMSTemplateType.SMS_IOURTN_OPERATE,//R#55392
                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT,
                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT,
@@ -2698,11 +2698,18 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_AGENTACCOUNTTYPE_G:
                                 #region SMS_AGENTACCOUNTTYPE_G
                                 GetSMSAgentAccountType_GResult _agentAccountType_G = _dc.GetSMSAgentAccountType_G(pRt.pRowID).FirstOrDefault();
-                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "DEVELOP", "Y").ToList();//發給股東的MD和VIP主跟進人
+                                _agentAccountType_G.wIsSendVIPFollow = pRt.pIsSendVIPFollow;
                                 _smsEbolaTemplateType = TemplateType.SMS_AGENTACCOUNTTYPE_G;
                                 _smsTemplateType = SMSTemplateType.SMS_AGENTACCOUNTTYPE_G;
                                 _smsType = SMSTemplateType.SMS_AGENTACCOUNTTYPE_G.ToString();
                                 _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                if (pRt.pIsSendVIPFollow == "Y") {//單獨發給VIP的格式和MD,GROUPID不同
+                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "HOUSEKEEPER", "Y").ToList();//發給VIP主跟進人
+                                } else {
+                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "DEVELOP", "Y").ToList();//發給MD主跟進人
+                                    ManageSMSTypeList.Add(_smsType);//發給GROUPID
+                                }
 
                                 _smsEbolaKey = "AgentAccountType";
                                 _smsDataObj = _agentAccountType_G;
@@ -4893,13 +4900,14 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
-        public void SetAgentAccountType_GSMS(long pRowID) {
+        public void SetAgentAccountType_GSMS(long pRowID,string pIsSendVIPFollow) {
             try {
                 string pMsg = string.Empty;
 
                 // Send SMS	
                 SetTransferSMSRt pRt = new SetTransferSMSRt();
                 pRt.pRowID = pRowID;
+                pRt.pIsSendVIPFollow = pIsSendVIPFollow;
                 pRt.pSMSType = SMSTemplateType.SMS_AGENTACCOUNTTYPE_G;
                 pRt.bMainCompNo = 95;
                 try {

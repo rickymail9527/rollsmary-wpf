@@ -64,14 +64,6 @@ namespace CRM.Share.Service {
 
         #endregion
 
-        #region HotelRoom
-
-        Task<GetHotelRoom_ShareRp> GetHotelRoomAsync(GetHotelRoom_ShareRt GetHotelRoomRt);
-
-        GetHotelRoom_ShareRp GetHotelRoom(GetHotelRoom_ShareRt GetHotelRoomRt);
-
-        #endregion
-
         #region RoomAllotment
 
         Task<GetRoomAllotment_ShareRp> GetRoomAllotmentAsync(GetRoomAllotment_ShareRt GetRoomAllotmentRt);

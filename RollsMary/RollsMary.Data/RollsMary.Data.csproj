@@ -839,9 +839,11 @@
     <Compile Include="Infos\Report\AccountingReport\ExRptRemittanceTranListReport.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptAgentAccTypeGInternalCond.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptOperateExternalV2.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReport.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptMembership.cs" />
+    <Compile Include="Infos\Report\BFReport\ExRptMonthTotalPoint.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentRemarkHis.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRoveTranDetail.cs" />
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListTranLog.cs" />
@@ -1938,7 +1940,7 @@
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
-    <Compile Include="RequestModels\Agent\DailyAgentAccountTypeUpDownV4Rt.cs" />
+    <Compile Include="RequestModels\Agent\ImmediatelyAgentAccountTypeUpDownV4Rt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeLabelRt.cs" />
@@ -1961,6 +1963,10 @@
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
+    <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityCountRt.cs" />
+    <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityListRt.cs" />
+    <Compile Include="RequestModels\Base\SUNCRM_GetAgentCalendarRt.cs" />
+    <Compile Include="RequestModels\Base\GetLookUpItemListByTypesRt.cs" />
     <Compile Include="RequestModels\Base\GetIVRAuthPersonRt.cs" />
     <Compile Include="RequestModels\Base\BaseTestModel.cs" />
     <Compile Include="RequestModels\Base\GetSMSHistoryBySMSTypeRt.cs" />
@@ -1993,6 +1999,7 @@
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetTeamMemberList_CreditControlRt.cs" />
+    <Compile Include="RequestModels\CRMBar\GetSuggestCompAmountRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
     <Compile Include="RequestModels\IVR\BaseIVRListRt.cs" />
     <Compile Include="RequestModels\IVR\GetApiLookUpRt.cs" />
@@ -2134,6 +2141,7 @@
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerNewsRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerCardCodeRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetPitRequestListCountRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPokerAgentRollInfoRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByRowIDRt.cs" />
@@ -2180,6 +2188,7 @@
     <Compile Include="RequestModels\Rolling\GetPitRequestListRt.cs" />
     <Compile Include="RequestModels\Rolling\GetCounterBalV3_RollingAmtRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentrePreCheckOutRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetPitRequestCageIVRRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreExchangeV2Rt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreSourceStatusRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentrePokerRt.cs" />
@@ -4044,6 +4053,7 @@
     <Compile Include="RequestModels\WebApi\WriteApiLogRt.cs" />
     <Compile Include="RequestModels\WebApi\WriteCustTelebetLogRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_GetAgentRt.cs" />
+    <Compile Include="ResultModels\Base\SUNCRM_GetAgentActivityCountResult.cs" />
     <Compile Include="Service References\WS_CRM\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

@@ -496,6 +496,13 @@ namespace RollsMary.Data.DataContext.CoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetUsr_ByRowIDResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSDisplayTypeList")]
+		public ISingleResult<GetSMSDisplayTypeListResult> GetSMSDisplayTypeList()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetSMSDisplayTypeListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCompShiftResult
@@ -2773,7 +2780,7 @@ namespace RollsMary.Data.DataContext.CoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -13733,6 +13740,86 @@ namespace RollsMary.Data.DataContext.CoreContext
 				if ((this._wDeskTel != value))
 				{
 					this._wDeskTel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSDisplayTypeListResult
+	{
+		
+		private long _RowID;
+		
+		private string _DisplayType;
+		
+		private string _Title;
+		
+		private char _RecStatus;
+		
+		public GetSMSDisplayTypeListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DisplayType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string DisplayType
+		{
+			get
+			{
+				return this._DisplayType;
+			}
+			set
+			{
+				if ((this._DisplayType != value))
+				{
+					this._DisplayType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string Title
+		{
+			get
+			{
+				return this._Title;
+			}
+			set
+			{
+				if ((this._Title != value))
+				{
+					this._Title = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
 				}
 			}
 		}

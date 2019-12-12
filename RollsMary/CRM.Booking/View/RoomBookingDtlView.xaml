@@ -16,13 +16,21 @@
     xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls">
     <local:BaseCore.Resources>
         <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+        <!-- 外馆房或额外房 -->
+        <BindingProxy x:Key="UseAgencyOrExtraAllotmentProxy">
+            <BindingProxy.Value>
+                <MultiBinding Converter="{MultiBooleanOperator Operation=Or}">
+                    <Binding Path="UseAgencyAllotment"/>
+                    <Binding Path="UseExtraAllotment"/>
+                </MultiBinding>
+            </BindingProxy.Value>
+        </BindingProxy>
 
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
         <OptionSuggestionProvider x:Key="OptionSuggestionProvider" />
         <convert:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-        <convert:MultiBooleanConverter x:Key="MultiBooleanConverter" />
         <convert:DateChangeConverter x:Key="DateChangeConverter" />
         <convert:DayOfStayConverter x:Key="DayOfStayConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
@@ -61,11 +69,7 @@
     </i:Interaction.Triggers>
 
     <AdornerDecorator>
-        <ScrollViewer
-            Padding="10,10,0,10"
-            HorizontalScrollBarVisibility="Disabled"
-            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+        <ScrollViewer Padding="10,10,0,10" HorizontalScrollBarVisibility="Disabled" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeROOMBOOKINGDETAILS_Core}" />
                 <DockPanel DockPanel.Dock="Top" Margin="0,10,10,10">
@@ -77,11 +81,7 @@
                         <Run Text="{x:Static lang:Lang.wRoomBookingRefNo}" />
                         <Run Text="{Binding BookingResult.wRefNo}" />
                     </TextBlock>
-                    <Button
-                        Margin="10,0"
-                        Command="{Binding CopyBookingCommand}"
-                        ToolTip="{x:Static lang:Lang.global_txtCopy}"
-                        Visibility="{Binding IsShowCopy}">
+                    <Button Margin="10,0" Command="{Binding CopyBookingCommand}" ToolTip="{x:Static lang:Lang.global_txtCopy}" Visibility="{Binding IsShowCopy}">
                         <TextBlock Style="{StaticResource FontAwesome}">
                             <Run Text="&#xf055;" />
                             <Run Text="{x:Static lang:Lang.global_txtCopy}" />
@@ -121,11 +121,7 @@
                             </ComboBox.IsEnabled>
                         </ComboBox>
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wReceiptNo}" />
-                        <TextBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding BookingRoomResult.wCashReceiptNo}" />
+                        <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding BookingRoomResult.wCashReceiptNo}" />
                         <Button
                             Margin="5,0,0,0"
                             Command="{Binding OpenRelatedCashTransferCommand}"
@@ -147,11 +143,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOrderNo}" />
-                        <TextBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding BookingRoomResult.wOrderNo, Mode=TwoWay}" />
+                        <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding BookingRoomResult.wOrderNo, Mode=TwoWay}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Visibility="{Binding UseAgencyAllotment, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Run Text="{x:Static lang:Lang.wSupplier}" />
                             <Run Foreground="Red" Text="*" />
@@ -271,11 +263,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wConformationNo}" />
-                        <TextBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding BookingRoomResult.wConfirmationNo, Mode=TwoWay}" />
+                        <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding BookingRoomResult.wConfirmationNo, Mode=TwoWay}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBedType}" />
                         <ComboBox
                             Width="220"
@@ -388,11 +376,7 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseBlackCardFlag}" />
-                                <CheckBox
-                                    Width="220"
-                                    Margin="5,0,0,0"
-                                    VerticalAlignment="Center"
-                                    IsChecked="{Binding BookingRoomResult.wUseMemberCard, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
+                                <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding BookingRoomResult.wUseMemberCard, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCheckoutRemarks}" />
@@ -414,11 +398,7 @@
                     <Rectangle Height="2" Margin="0,5" Fill="Black" />
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomNo}" />
-                        <TextBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding RoomNumber, Mode=TwoWay}" />
+                        <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding RoomNumber, Mode=TwoWay}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wExtension}" />
                         <CheckBox
                             Width="220"
@@ -436,11 +416,7 @@
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding BookingRoomResult.wGetKeyPasscode}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wConsignment}" />
-                        <CheckBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding BookingRoomResult.wIsConsigned, Converter={StaticResource CheckBoxValConverter}}" />
+                        <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding BookingRoomResult.wIsConsigned, Converter={StaticResource CheckBoxValConverter}}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wKeyCollectionMethod}" />
@@ -453,11 +429,7 @@
                             SelectedValue="{Binding BookingRoomResult.wGetKeyMethod, Mode=TwoWay}"
                             ItemsSource="{Binding KeyCollectionMethodLst, Mode=OneWay}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wKeyReadyCall}" />
-                        <CheckBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding BookingRoomResult.wCallCustomer, Converter={StaticResource CheckBoxValConverter}}" />
+                        <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding BookingRoomResult.wCallCustomer, Converter={StaticResource CheckBoxValConverter}}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCounterCollectedKey}" />
@@ -468,11 +440,7 @@
                             VerticalAlignment="Center"
                             IsChecked="{Binding BookingRoomResult.wHasStaffGetKey, Converter={StaticResource CheckBoxValConverter}}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wQuickKey}" />
-                        <CheckBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding BookingRoomResult.wQuickCollectKey, Converter={StaticResource CheckBoxValConverter}}" />
+                        <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding BookingRoomResult.wQuickCollectKey, Converter={StaticResource CheckBoxValConverter}}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wClientCollectedKey}" />
@@ -483,25 +451,13 @@
                             VerticalAlignment="Center"
                             IsChecked="{Binding BookingRoomResult.wHasClientGetKey, Converter={StaticResource CheckBoxValConverter}}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomCleaning}" />
-                        <CheckBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding BookingRoomResult.wIsCleaning, Converter={StaticResource CheckBoxValConverter}}" />
+                        <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding BookingRoomResult.wIsCleaning, Converter={StaticResource CheckBoxValConverter}}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wResetKeyCollectionDate}" />
-                        <DatePicker
-                            Width="220"
-                            Margin="5,0,0,0"
-                            Style="{StaticResource DatePickerStyle}"
-                            SelectedDate="{Binding BookingRoomResult.wReGetKeyDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                        <DatePicker Width="220" Margin="5,0,0,0" Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding BookingRoomResult.wReGetKeyDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNotetheremarks}" />
-                        <CheckBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding BookingRoomResult.wNoteRemark, Converter={StaticResource CheckBoxValConverter}}" />
+                        <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding BookingRoomResult.wNoteRemark, Converter={StaticResource CheckBoxValConverter}}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomSMSSent}" />
@@ -521,17 +477,9 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSameFloor}" />
-                        <CheckBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding BookingRoomResult.wSameFloor, Converter={StaticResource CheckBoxValConverter}}" />
+                        <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding BookingRoomResult.wSameFloor, Converter={StaticResource CheckBoxValConverter}}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wConnectionRoom}" />
-                        <CheckBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding BookingRoomResult.wIsConnectedRoom, Converter={StaticResource CheckBoxValConverter}}" />
+                        <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding BookingRoomResult.wIsConnectedRoom, Converter={StaticResource CheckBoxValConverter}}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomExp}" />
@@ -543,11 +491,7 @@
                             SelectedValue="{Binding BookingRoomResult.wRoomExpenseState}"
                             ItemsSource="{Binding RoomExpenseStateLst, Mode=OneWay}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSmokingNonSmok}" />
-                        <CheckBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding BookingRoomResult.wIsSmoke, Converter={StaticResource CheckBoxValConverter}}" />
+                        <CheckBox Width="220" Margin="5,0,0,0" VerticalAlignment="Center" IsChecked="{Binding BookingRoomResult.wIsSmoke, Converter={StaticResource CheckBoxValConverter}}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCreatedBy}" />
@@ -586,11 +530,7 @@
                 <!--  Passenger  -->
                 <StackPanel DockPanel.Dock="Top" Margin="0,20,0,0">
                     <DockPanel>
-                        <Button
-                            DockPanel.Dock="Right"
-                            Margin="15,0"
-                            Command="{Binding AddPassengerCommand}"
-                            Style="{StaticResource GridAddButton}" />
+                        <Button DockPanel.Dock="Right" Margin="15,0" Command="{Binding AddPassengerCommand}" Style="{StaticResource GridAddButton}" />
                         <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wClientInfo}" />
                     </DockPanel>
                     <Rectangle Height="2" Margin="0,5" Fill="Black" />
@@ -607,11 +547,7 @@
                                 <GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Button
-                                                Command="{Binding Path=DataContext.DeletePassengerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                CommandParameter="{Binding}"
-                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                            <Button Command="{Binding Path=DataContext.DeletePassengerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}" CommandParameter="{Binding}" IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}" Style="{StaticResource ButtonStyle_ListView_Del}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -655,8 +591,8 @@
                                         <DataTemplate>
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
-                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
-                                                        <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
+                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                        <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}" />
                                                         <Binding Path="Value.IsBookingInProcess" Source="{StaticResource DataContextProxy}" />
                                                     </MultiBinding>
                                                 </TextBox.IsEnabled>
@@ -675,11 +611,10 @@
                                 <GridViewColumn Width="100" Header="{x:Static lang:Lang.wCost}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBox
-                                                MinWidth="100"
-                                                Style="{StaticResource TextBoxStyle}"
-                                                IsEnabled="{Binding Value.UseAgencyAllotment, Source={StaticResource DataContextProxy}}"
-                                                Text="{Binding wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                            <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                <TextBox.IsEnabled>
+                                                    <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}" />
+                                                </TextBox.IsEnabled>
                                                 <i:Interaction.Behaviors>
                                                     <behavior:ClickSelectAllBehavior />
                                                 </i:Interaction.Behaviors>
@@ -698,7 +633,7 @@
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wBreakfastPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
                                                     <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
-                                                        <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
+                                                        <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}" />
                                                         <Binding Path="Value.IsIncludeBreakfast" Source="{StaticResource DataContextProxy}" Converter="{Comparison}" ConverterParameter="Y" />
                                                         <Binding Path="Value.IsBookingInProcess" Source="{StaticResource DataContextProxy}" />
                                                     </MultiBinding>
@@ -720,9 +655,9 @@
                                         <DataTemplate>
                                             <TextBox MinWidth="100" Style="{StaticResource TextBoxStyle}" Text="{Binding wExtraBedPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                                 <TextBox.IsEnabled>
-                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                    <MultiBinding Converter="{MultiBooleanOperator Operation=And}" >
+                                                        <Binding Path="Value" Source="{StaticResource UseAgencyOrExtraAllotmentProxy}" />
                                                         <Binding Path="Value.BookingRoomResult.wIsExtraBed" Source="{StaticResource DataContextProxy}" Converter="{Comparison}" ConverterParameter="Y" />
-                                                        <Binding Path="Value.UseAgencyAllotment" Source="{StaticResource DataContextProxy}" />
                                                         <Binding Path="Value.IsBookingInProcess" Source="{StaticResource DataContextProxy}" />
                                                     </MultiBinding>
                                                 </TextBox.IsEnabled>

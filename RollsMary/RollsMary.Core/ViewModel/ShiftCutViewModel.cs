@@ -201,12 +201,20 @@ namespace RollsMary.Core.ViewModel {
             });
 
             if (_rp.msg == Share.Global.Constants.ConstantString.STR_OK) {
-                if (LoginInfo.wInputShift.First() != _rp.wData.wInputShift) {
-                    Messenger.Default.Send(new ShiftCutMessage {
-                        IsLocalChange = true,
-                        CurrentCompDate = _rp.wData.wInputDate,
-                        CurrentCompShift = _rp.wData.wInputShift
-                    });
+
+                if (_rp.wData != null) { 
+                    if (LoginInfo.wInputShift.First() != _rp.wData.wInputShift) {
+                        Messenger.Default.Send(new ShiftCutMessage {
+                            IsLocalChange = true,
+                            CurrentCompDate = _rp.wData.wInputDate,
+                            CurrentCompShift = _rp.wData.wInputShift
+                        });
+                    }
+
+                    //2019-11-11 發現營運Rollsmary.opt.eOPTranDtlSection , RollsMary_Operate.dbo.eOperateTran, RollsMary_Operate.dbo.eOperateTranDtl的wPeriodCodeIn不正確，原因是截更的時候如果已經跳了月份，但沒有更新LoginInfo.wPeriodCodeIn,所以這裡加上
+                    if (LoginInfo.wCageCodeIn == _rp.wData.wCageCodeIn && !string.IsNullOrEmpty(_rp.wData.wPeriodCodeIn) && LoginInfo.wPeriodCodeIn != _rp.wData.wPeriodCodeIn) {
+                        LoginInfo.wPeriodCodeIn = _rp.wData.wPeriodCodeIn;
+                    }
                 }
 
                 //OnLoadShiftCutCommand();

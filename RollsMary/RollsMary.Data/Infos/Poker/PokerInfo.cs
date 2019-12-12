@@ -672,7 +672,8 @@ namespace RollsMary.Data.Infos.Poker {
                         string _pXMLtableChipAmtLst = Transform.ToXML<AmtItem>(pRt.pTableChipAmtList).InnerXml;
                         pXMLTableChipAmtLst = XElement.Parse(_pXMLtableChipAmtLst);
                     }
-                    _dc.SetProcessPokerTranAgent(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.pTableRID, pRt.pRecStage, pXMLAgentLst, pXMLChipAmtLst, pXMLTableChipAmtLst, pRt.bMainCompNo, 0, ref pErrCode, ref pMsg);
+
+                    _dc.SetProcessPokerTranAgent(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.pTableRID, pRt.pRecStage, pXMLAgentLst, pXMLChipAmtLst, pXMLTableChipAmtLst, null, pRt.bMainCompNo, 0, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

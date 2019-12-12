@@ -3203,6 +3203,25 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentSuggestCompAmountRp GetSuggestCompAmount(GetSuggestCompAmountRt pRt) {
+            GetAgentSuggestCompAmountRp _rp = new GetAgentSuggestCompAmountRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                decimal? sCompAmount, sThisMthCompAmount;
+                _info.GetSuggestCompAmount(pRt, ref _msg, out sCompAmount, out sThisMthCompAmount);
+                _rp.CompAmount = sCompAmount;
+                _rp.ThisMthCompAmount = sThisMthCompAmount;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
         #region "SUNERP"
         public GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt) {
             GetDocumentByCategoryDocTypeRp _rp = new GetDocumentByCategoryDocTypeRp();
@@ -3254,6 +3273,73 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = null;
             }
 
+            return _rp;
+        }
+
+        public GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt) {
+            GetLookUpItemListByTypesRp _rp = new GetLookUpItemListByTypesRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wResult = _info.GetLookUpItemListByTypes(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wResult.Sum(r => r.Value.Count);
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+        #endregion  "SUNERP"
+
+        #region "SUNERP Warehouse"
+        public SUNCRM_GetAgentCalendarRp SUNCRM_GetAgentCalendar(SUNCRM_GetAgentCalendarRt pRt) {
+            SUNCRM_GetAgentCalendarRp _rp = new SUNCRM_GetAgentCalendarRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.SUNCRM_GetAgentCalendar(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public SUNCRM_GetAgentActivityListRp SUNCRM_GetAgentActivityList(SUNCRM_GetAgentActivityListRt pRt) {
+            SUNCRM_GetAgentActivityListRp _rp = new SUNCRM_GetAgentActivityListRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.SUNCRM_GetAgentActivityList(pRt, ref _msg, out var redisKeyExist);
+                _rp.RedisKeyExist = redisKeyExist;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst?.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public SUNCRM_GetAgentActivityCountRp SUNCRM_GetAgentActivityCount(SUNCRM_GetAgentActivityCountRt pRt) {
+            SUNCRM_GetAgentActivityCountRp _rp = new SUNCRM_GetAgentActivityCountRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wResult = _info.SUNCRM_GetAgentActivityCount(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wResult.Values.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
             return _rp;
         }
         #endregion  "SUNERP"

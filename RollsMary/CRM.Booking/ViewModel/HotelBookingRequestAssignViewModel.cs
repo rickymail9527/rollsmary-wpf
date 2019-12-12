@@ -612,7 +612,7 @@ namespace CRM.Booking.ViewModel {
                 if (!string.IsNullOrWhiteSpace(result.wHotelCodeSCV)) {
                     //取消、不達標，不允許拒絕派房
                     //控制拒绝派房按钮是否可用 --根据结果的列表的当前登录人场馆的 和 是否拒绝派房 的值设置
-                    HotelRequestDtlData.Foreach(item => item.isEnabledReject = this.Status != "UQ" && this.Status != "CL" && AssignedRoomBookingDetails?.FirstOrDefault(x => x.ServiceCounterRID == LoginInfo.wServiceCounterRid && x.HotelRid == item.wHotelRid)?.IsRejected != 'Y');
+                    HotelRequestDtlData.Foreach(item => item.IsEnabledReject = this.Status != "UQ" && this.Status != "CL" && AssignedRoomBookingDetails?.FirstOrDefault(x => x.ServiceCounterRID == LoginInfo.wServiceCounterRid && x.HotelRid == item.wHotelRid)?.IsRejected != 'Y');
                     lvData = new ObservableCollection<GetHotelRequestDtlResult>();
                     if ((HotelRequestDtlData != null) && (HotelRequestDtlData.Count > 0)) {
                         //與登錄場館匹配的數據
@@ -974,8 +974,8 @@ namespace CRM.Booking.ViewModel {
         private GetHotelRequestDtlRp LoadHotelDataByCode(string wCodes) {
             var _rt = new GetHotelRequestDtlRt() {
                 pCodes = wCodes,
-                pLangCd = LoginInfo.wUsrSysLang,
                 pHotelRequestRid = HotelRequestId,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -1579,7 +1579,7 @@ namespace CRM.Booking.ViewModel {
                     __repository.ActionHotelBookingRequest(rt, ActionType.DELETE);
 
                     //拒絕派房后不能再進行拒絕派房操作
-                    pRecord.isEnabledReject = false;
+                    pRecord.IsEnabledReject = false;
                     this.LoadAssignedRoomBookingDetailsCallback(await Task.Factory.StartNew(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
                     this.LoadAssignRemarkCallback(await Task.Factory.StartNew(() => this.LoadAssignRemark((ParamIn.bData as GetHotelBookingRequestResult)?.RowID)));
                 }

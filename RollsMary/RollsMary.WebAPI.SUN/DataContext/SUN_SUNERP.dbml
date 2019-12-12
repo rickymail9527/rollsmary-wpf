@@ -829,4 +829,110 @@
       <Column Name="RecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiSet.SUN_SetNonStandardLossNotice" Method="SUN_SetNonStandardLossNotice">
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pExecutedBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUN_SetNonStandardLossNoticeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetNonStandardLossNoticeTotalByStatus" Method="SUN_GetNonStandardLossNoticeTotalByStatus">
+    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRecTypeKeys" Type="System.String" DbType="VarChar(300)" />
+    <Parameter Name="pRecStatusKeys" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <ElementType Name="SUN_GetNonStandardLossNoticeTotalByStatusResult">
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCompanyList" Method="GetCompanyList">
+    <ElementType Name="GetCompanyListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="EName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ShortName" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="SortSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="Location" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="LocationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetNonStandardLossNotice" Method="SUN_GetNonStandardLossNotice">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetNonStandardLossNoticeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Reason" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
+      <Column Name="RecType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="RecDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="SubmittedDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetNonStandardLossNoticeListByStatus" Method="SUN_GetNonStandardLossNoticeListByStatus">
+    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRecTypeKeys" Type="System.String" DbType="VarChar(300)" />
+    <Parameter Name="pRecStatusKeys" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pPage" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SUN_GetNonStandardLossNoticeListByStatusResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Reason" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="RecType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="RecTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RecDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="RecStatusName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="SubmittedDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="AgentAccountTypeLabelTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentAccountTypeLabelFontColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgentAccountTypeLabelBackGroundColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgentTypeLabelTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentTypeLabelFontColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgentTypeLabelBackgroundColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="RecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

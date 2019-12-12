@@ -6,6 +6,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -366,25 +367,20 @@ namespace CRM.Master.ViewModel {
         }
 
         private void LoadHotelList() {
+            var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
 
-            ObservableCollection<Option> _hotelList = new ObservableCollection<Option>();
-            GetHotelRt _rt = new GetHotelRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
+            var _rt = new GetHotelRt() {
+                pStatus = ' ',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            GetHotelRp _rp = __repository.GetHotel(_rt);
 
-            _hotelList.Add(new Option { Title = string.Empty, Key = " " });
-            if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
+            var _rp = __repository.GetHotel(_rt);
+            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Title));
 
-                foreach (GetHotel_MasterResult result in _rp.wLst)
-                    _hotelList.Add(new Option { Title = result.wHotelCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-            HotelLst = new ObservableCollection<Option>(from i in _hotelList orderby i.Title select i);
-
+            HotelLst = _hotelLst;
         }
     }
 

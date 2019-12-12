@@ -4186,20 +4186,6 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSMSAgentAccountType_G" Method="GetSMSAgentAccountType_G">
-    <Parameter Name="pAgentAccountTypeTranV2RowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetSMSAgentAccountType_GResult">
-      <Column Name="wUpDownType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAccountSubTypeFmName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAccountSubTypeToName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wMDFollowStaffCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetDailyExpPointSMSDtl" Method="GetDailyExpPointSMSDtl">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
@@ -4221,6 +4207,22 @@
       <Column Name="wBfExpCardHKD" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
       <Column Name="wPointHKD_Share" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wPointHKD_NonShare" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSAgentAccountType_G" Method="GetSMSAgentAccountType_G">
+    <Parameter Name="pAgentAccountTypeTranV2RowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSAgentAccountType_GResult">
+      <Column Name="wAccountCard" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpDownType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAccountSubTypeFmName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAccountSubTypeToName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMDFollowStaffCName" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wVIPFollowStaffCName" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

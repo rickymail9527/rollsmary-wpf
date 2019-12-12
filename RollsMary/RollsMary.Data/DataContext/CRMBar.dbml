@@ -465,4 +465,14 @@
       <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSuggestCompAmount" Method="GetSuggestCompAmount">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pCompAmount" Type="System.Decimal" DbType="Decimal(18,4)" Direction="InOut" />
+    <Parameter Name="pThisMthCompAmount" Type="System.Decimal" DbType="Decimal(18,4)" Direction="InOut" />
+    <ElementType Name="GetSuggestCompAmountResult">
+      <Column Name="CompAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ThisMthCompAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

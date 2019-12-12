@@ -5,6 +5,7 @@ using RollsMary.Core.CoreService;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -117,6 +118,7 @@ namespace RollsMary.Core.ViewModel {
                 GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false, LoginInfo.wIsOffline);
                 GetDeviceIdentityMapping();
                 GetCreditDaySet();
+                GetSMSDisplayTypeList();
             } catch (Exception ex) {
                 IsBusy = false;
                 txtErrMsg = Lang.global_msgConnectTimeOut;
@@ -1267,7 +1269,12 @@ namespace RollsMary.Core.ViewModel {
             SysInfo.InTouchIdentityList = _converList;
         }
 
+        private void GetSMSDisplayTypeList() {
+            GetSMSDisplayTypeListRp _rp = __repository.GetSMSDisplayTypeList();
 
+            if (_rp?.wLst != null)
+                _rp.wLst.ToList().ForEach(e => SMSTypeLst.Options.Add(new Option() { Key = e.DisplayType, Title = e.Title }));
+        }
 
         public void CheckUpdateApplicationUpdate() {
             if (string.IsNullOrEmpty(__updateClientFolder))

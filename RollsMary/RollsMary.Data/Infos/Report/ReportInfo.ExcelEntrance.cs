@@ -213,6 +213,13 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 月結總積分報表(RMONTHTOTALPOINTRPT)
+                // 2019-11-07 OP#34731 Add 報表: 食津累數報表->月結總積分報表  
+                case "RMONTHTOTALPOINTRPT":
+                    _rpt = new ExRptMonthTotalPoint(__valCollect);
+                    break;
+                #endregion
+
                 #region 轉碼報表
                 // 轉碼總數表 (rpt link)          --ok
                 case "ROLLING1RPT":
@@ -1554,6 +1561,13 @@ namespace RollsMary.Data.Infos {
                 // 2019-10-10 OP#31166 Add 報表: MD報表->尊悅會升降級報表  
                 case "AGENTACCTYPEGUPDOWNLEVELRPT":
                     _rpt = new ExRptAgentAccTypeGUpDownLevel(__valCollect);
+                    break;
+                #endregion
+
+                #region 尊悅卡（內部條件）報表(RAGENTACCTYPEGINTERNALCONDRPT)
+                // 2019-11-18 OP#34955 Add 報表: MD報表->尊悅卡（內部條件）報表  
+                case "RAGENTACCTYPEGINTERNALCONDRPT":
+                    _rpt = new ExRptAgentAccTypeGInternalCond(__valCollect);
                     break;
                 #endregion
 

@@ -35,11 +35,11 @@ namespace CRM.Share.Global.OptionLst {
 
             if (__hotelLst?.Any() == true) {
                 if (wRegionCode != "ALL") {
-                    _lst = __hotelLst.Where(item => item.wRegionCode == wRegionCode)?.ToArray();
+                    _lst = __hotelLst.Where(item => item.wRegion == wRegionCode)?.ToArray();
                 } else {
                     _lst = __hotelLst;
                 }
-                _hotelList.AddRange(__hotelLst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegionCode }));
+                _hotelList.AddRange(__hotelLst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegion }));
             }
             return _hotelList;
         }

@@ -4,6 +4,7 @@ using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
+using RollsMary.WebAPI.SUN.Models.ApiNonStandardLossNotice;
 using System;
 
 namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
@@ -30,6 +31,8 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                     opt => opt.MapFrom(src => string.Concat(src.wDocName, ".", src.wDocExt)));
                 cfg.CreateMap<GetDocumentFileData, GetDocumentByRowIDRp>().ForMember(dest => dest.wFileData,
                     opt => opt.MapFrom(src => src.wFileData == null ? null : Convert.ToBase64String(src.wFileData.ToArray(), Base64FormattingOptions.None)));
+                cfg.CreateMap<SUN_GetNonStandardLossNoticeResult, GetNonStandardLossNoticeBaseRp>();
+                cfg.CreateMap<SUN_GetNonStandardLossNoticeTotalByStatusResult, GetNonStandardLossNoticeTotalItemRp>();
             });
 
             _mapper = config.CreateMapper();
