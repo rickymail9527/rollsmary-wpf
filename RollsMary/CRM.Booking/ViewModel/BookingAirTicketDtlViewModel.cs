@@ -2710,7 +2710,7 @@ namespace CRM.Booking.ViewModel {
                 });
 
                 // 如果狀態是【處理中】，小單航線要跟著大單一起修改
-                if (__originalBookingStatus == "P") {
+                if (__oldBookingStatus.IsNull("P") == "P") {
                     foreach (var num in __passengerRouteLst.GroupBy(x => x.wTypeRid)) {
                         var _passengerRoute = __passengerRouteLst.FindAll(x => x.wTypeRid == num.Key);
                         foreach (var item in UcRouteVM.AirRouteLst) {
