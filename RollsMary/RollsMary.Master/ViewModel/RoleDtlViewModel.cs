@@ -331,7 +331,7 @@ namespace RollsMary.Master.ViewModel {
             }
 
             if (((EditRoleMessage)ParamIn).pActionType == 'I') {
-                RoleResult = new GetRole_ByRowIDResult() { wCompNo = LoginInfo.wCompNo, wCageCodeIn = LoginInfo.wCageCodeIn };
+                RoleResult = new GetRole_ByRowIDResult() { wCompNo = LoginInfo.wCompNo, wCageCodeIn = LoginInfo.wCageCodeIn, wStatus = 'A' };
                 UcListVM.SelectedItem = UcListVM.ItemList.Where(p => p.Key == "1").FirstOrDefault();
 
                 Set_CommandEnable(CommandLst.DelCommand, false);

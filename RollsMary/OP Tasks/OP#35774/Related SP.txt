@@ -1,0 +1,4 @@
+﻿[spq].[GetRole_ByRowID]
+[spq].[GetRoleList]
+[spa].[SetRole]
+[spq].[GetRoleList_ByCompNo]
