@@ -73,6 +73,8 @@
                                                     Header="{x:Static lang:Lang.wUpdBy}" />
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleStatusLst.Options}}"
                                                     Header="{x:Static lang:Lang.wStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wUserCount}"
+                                                    Header="{x:Static lang:Lang.txtUserCount}" />
                     </GridView>
                 </b:ListViewEx.View>
 

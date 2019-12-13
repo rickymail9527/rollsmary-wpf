@@ -2,3 +2,4 @@
 [spq].[GetRoleList]
 [spa].[SetRole]
 [spq].[GetRoleList_ByCompNo]
+[spa].[SetUsr]

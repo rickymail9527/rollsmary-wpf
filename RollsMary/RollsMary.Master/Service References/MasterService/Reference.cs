@@ -3946,6 +3946,9 @@ namespace RollsMary.Master.MasterService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wUpdDtField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wUserCountField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -4121,6 +4124,19 @@ namespace RollsMary.Master.MasterService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wUserCount {
+            get {
+                return this.wUserCountField;
+            }
+            set {
+                if ((this.wUserCountField.Equals(value) != true)) {
+                    this.wUserCountField = value;
+                    this.RaisePropertyChanged("wUserCount");
                 }
             }
         }
@@ -14491,6 +14507,9 @@ namespace RollsMary.Master.MasterService {
         private string wUpdENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wUserCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUserGrpField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -14720,6 +14739,19 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wUpdENameField, value) != true)) {
                     this.wUpdENameField = value;
                     this.RaisePropertyChanged("wUpdEName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wUserCount {
+            get {
+                return this.wUserCountField;
+            }
+            set {
+                if ((this.wUserCountField.Equals(value) != true)) {
+                    this.wUserCountField = value;
+                    this.RaisePropertyChanged("wUserCount");
                 }
             }
         }

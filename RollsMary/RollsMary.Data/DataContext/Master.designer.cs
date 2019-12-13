@@ -18435,6 +18435,8 @@ namespace RollsMary.Data.DataContext.MasterContext
 		
 		private char _wStatus;
 		
+		private System.Nullable<int> _wUserCount;
+		
 		public GetRole_ByRowIDResult()
 		{
 		}
@@ -18630,6 +18632,22 @@ namespace RollsMary.Data.DataContext.MasterContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserCount", DbType="Int")]
+		public System.Nullable<int> wUserCount
+		{
+			get
+			{
+				return this._wUserCount;
+			}
+			set
+			{
+				if ((this._wUserCount != value))
+				{
+					this._wUserCount = value;
+				}
+			}
+		}
 	}
 	
 	public partial class GetRoleListResult
@@ -18668,6 +18686,8 @@ namespace RollsMary.Data.DataContext.MasterContext
 		private string _wUpdEName;
 		
 		private char _wStatus;
+		
+		private System.Nullable<int> _wUserCount;
 		
 		private System.Nullable<int> _wRecordCount;
 		
@@ -18943,6 +18963,22 @@ namespace RollsMary.Data.DataContext.MasterContext
 				if ((this._wStatus != value))
 				{
 					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserCount", DbType="Int")]
+		public System.Nullable<int> wUserCount
+		{
+			get
+			{
+				return this._wUserCount;
+			}
+			set
+			{
+				if ((this._wUserCount != value))
+				{
+					this._wUserCount = value;
 				}
 			}
 		}
