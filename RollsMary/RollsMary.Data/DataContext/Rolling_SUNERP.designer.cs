@@ -521,6 +521,8 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		
 		private System.Nullable<int> _SeqNo;
 		
+		private string _IVRPwd;
+		
 		public GetPitRequestListResult()
 		{
 		}
@@ -1193,6 +1195,22 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._SeqNo != value))
 				{
 					this._SeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IVRPwd", DbType="VarChar(64)")]
+		public string IVRPwd
+		{
+			get
+			{
+				return this._IVRPwd;
+			}
+			set
+			{
+				if ((this._IVRPwd != value))
+				{
+					this._IVRPwd = value;
 				}
 			}
 		}
