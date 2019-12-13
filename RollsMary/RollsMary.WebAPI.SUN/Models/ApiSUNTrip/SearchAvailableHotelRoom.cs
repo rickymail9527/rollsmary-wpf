@@ -54,8 +54,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNTrip {
             public long RowID { get; set; }
 
             [JsonProperty("date")]
-            [XmlAnyAttribute]
-            public string BookedDate { get; set; }
+            [XmlAttribute]
+            public string wDate { get; set; }
 
             [JsonProperty("isAvailable")]
             [XmlAttribute]
