@@ -42202,6 +42202,12 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<decimal> AmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AuthAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AuthAgentCodeInDisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool CanConfirmIVRField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -42457,6 +42463,32 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.AmtField.Equals(value) != true)) {
                     this.AmtField = value;
                     this.RaisePropertyChanged("Amt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AuthAgentCodeIn {
+            get {
+                return this.AuthAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AuthAgentCodeInField, value) != true)) {
+                    this.AuthAgentCodeInField = value;
+                    this.RaisePropertyChanged("AuthAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AuthAgentCodeInDisplay {
+            get {
+                return this.AuthAgentCodeInDisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AuthAgentCodeInDisplayField, value) != true)) {
+                    this.AuthAgentCodeInDisplayField = value;
+                    this.RaisePropertyChanged("AuthAgentCodeInDisplay");
                 }
             }
         }
