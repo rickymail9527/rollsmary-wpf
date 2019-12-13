@@ -42232,6 +42232,9 @@ namespace RollsMary.Rolling.RollingService {
         private string FollowByStaffNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IVRPwdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> IsARollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -42593,6 +42596,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.FollowByStaffNameField, value) != true)) {
                     this.FollowByStaffNameField = value;
                     this.RaisePropertyChanged("FollowByStaffName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IVRPwd {
+            get {
+                return this.IVRPwdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IVRPwdField, value) != true)) {
+                    this.IVRPwdField = value;
+                    this.RaisePropertyChanged("IVRPwd");
                 }
             }
         }

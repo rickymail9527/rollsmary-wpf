@@ -931,9 +931,10 @@ namespace RollsMary.Rolling.ViewModel {
                 SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                 SysInfo.IVR.wAgentCodeIn = ((GetPitRequestListResult)pData).AgentCodeIn;
                 SysInfo.IVR.wCheckAgentCodeIn = ((GetPitRequestListResult)pData).AuthAgentCodeIn;
-                SysInfo.IVR.wIVRpw = "ConfirmIVR";
+                SysInfo.IVR.wIVRpw = ((GetPitRequestListResult)pData).IVRPwd;
                 SysInfo.IVR.wAgentCode_Display = ((GetPitRequestListResult)pData).AuthAgentCodeInDisplay;
             }
+
         }
 
         private void OnRedoIVR(object pData) {
