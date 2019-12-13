@@ -173,6 +173,7 @@
     <Compile Include="ViewModel\DeptRequestRoom\DeptRespRoomActionLogViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\DeptRoomBase.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\DeptRoomMsgViewModel.cs" />
+    <Compile Include="ViewModel\DeptRequestRoom\FollowStaffScheduleViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\PageNavigatorViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestSummaryViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestViewModel.cs" />
@@ -274,6 +275,9 @@
     </Compile>
     <Compile Include="View\DeptRequestRoom\DeptRoomMsgView.xaml.cs">
       <DependentUpon>DeptRoomMsgView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DeptRequestRoom\FollowStaffScheduleView.xaml.cs">
+      <DependentUpon>FollowStaffScheduleView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\DeptRequestRoom\RoomRequestSummaryView.xaml.cs">
       <DependentUpon>RoomRequestSummaryView.xaml</DependentUpon>
@@ -534,6 +538,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\DeptRequestRoom\DeptRoomMsgView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DeptRequestRoom\FollowStaffScheduleView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1231,6 +1239,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetExpenseTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetFollowStaffScheduleRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetHotelAllotmentDailyLstRp.datasource">

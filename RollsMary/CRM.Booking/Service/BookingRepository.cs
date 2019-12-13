@@ -711,6 +711,10 @@ namespace CRM.Booking.Service {
         public SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt) {
             return this.Invoke(_client => _client.SetDeptRequsetRoomTestMode(pRt));
         }
+
+        public GetFollowStaffScheduleRp GetFollowStaffSchedule() {
+            return this.Invoke(_client => _client.GetFollowStaffSchedule());
+        }
         #endregion
 
         #region Cash Transfer

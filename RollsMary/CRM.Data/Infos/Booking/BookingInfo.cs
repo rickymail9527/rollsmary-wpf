@@ -3736,6 +3736,11 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+        public List<GetFollowStaffScheduleResult> GetFollowStaffSchedule(ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetFollowStaffSchedule(), null, ref pMsg);
+            return _lst;
+        }
+
         #region Private XML Method
         private XElement CastToXML<T>(T pResult, string pRootName, string pNodeName) where T : class {
             XElement _xml = null;

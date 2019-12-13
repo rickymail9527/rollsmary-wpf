@@ -33826,6 +33826,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 分配率.
+        /// </summary>
+        public static string txtFollowStaffSchedule {
+            get {
+                return ResourceManager.GetString("txtFollowStaffSchedule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 跟進人.
         /// </summary>
         public static string txtFollowStaffTitle {

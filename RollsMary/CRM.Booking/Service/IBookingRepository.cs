@@ -366,6 +366,8 @@ namespace CRM.Booking.Service {
         GetBookingHotelOfSunTripRp GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt);
 
         SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt);
+
+        GetFollowStaffScheduleRp GetFollowStaffSchedule();
         #endregion
 
         #region Cash Transfer

@@ -863,6 +863,12 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetDeptRequsetRoomTestMode")]
         SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetFollowStaffSchedule")]
+        GetFollowStaffScheduleRp GetFollowStaffSchedule();
+
         #endregion
 
         #region Cash Transfer
