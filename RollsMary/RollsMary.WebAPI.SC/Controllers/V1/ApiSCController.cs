@@ -468,7 +468,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
                         && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
                         ) {
-                            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                            //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
                             //if (_rp.dial_code == "86")
                             _smsResultMsg = _smsInfo.SetOneTimePassword(_rp.dial_code, _rp.tel, _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
                         } else {
