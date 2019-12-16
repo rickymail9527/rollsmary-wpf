@@ -33227,4 +33227,13 @@
   <data name="msgErrorNotInitialFollower" xml:space="preserve">
     <value>經手人與原經手人不同</value>
   </data>
+  <data name="txtUserCount" xml:space="preserve">
+    <value>使用者數量</value>
+  </data>
+  <data name="msgErrorRoleUserCount" xml:space="preserve">
+    <value>權限仍然有用戶使用，不能停用</value>
+  </data>
+  <data name="msgErrorRoleUserCountDel" xml:space="preserve">
+    <value>權限仍然有用戶使用，不能刪除</value>
+  </data>
 </root>
