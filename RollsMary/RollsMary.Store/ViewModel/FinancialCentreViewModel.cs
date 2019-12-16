@@ -1722,6 +1722,8 @@ namespace RollsMary.Store.ViewModel {
         private string __wSysRemark_Org = "";
         public string wSysRemark_Org { get { return __wSysRemark_Org; } set { Set(() => wSysRemark_Org, ref __wSysRemark_Org, value); } }
 
+        private string __wSysRemark_ForInclude = "";
+        public string wSysRemark_ForInclude { get { return __wSysRemark_ForInclude; } set { Set(() => wSysRemark_ForInclude, ref __wSysRemark_ForInclude, value); } }
 
         public string wChipIRemark { get { return ChipTran_I_Data_Item == null ? "" : ChipTran_I_Data_Item.wRemark; } }
 
@@ -3090,7 +3092,7 @@ namespace RollsMary.Store.ViewModel {
                 decimal _To_FxRate = UcAmountVM.wFxRate;
                 decimal _To_FxRateToHKD = UcAmountVM.wFxRate;
 
-                string _Final_Remark = NotIncludeSysRemark ? wRemark : string.Concat(wRemark, "\r\n", wSysRemark);
+                string _Final_Remark = NotIncludeSysRemark ? wRemark : string.Concat(wRemark, "\r\n", wSysRemark_ForInclude);
 
                 //暫存/未取必為WIN
                 if (FinancialTranType == "IOUSTORE") {
@@ -5393,6 +5395,8 @@ namespace RollsMary.Store.ViewModel {
                 AreaType == "O") {
                 _exchangeRateRemark = string.Concat("(", UcAmountVM.wCurrCodeCName.First(), Lang.txtExchangeSimple, UcAmountVM_To.wCurrCodeCName.First(), "@", wExchangeFxRate.ToString(), ")");
             }
+
+            wSysRemark_ForInclude = wSysRemark;
 
             if (!string.IsNullOrEmpty(_exchangeRateRemark)) {
                 wSysRemark = string.Concat(wSysRemark, _exchangeRateRemark);
