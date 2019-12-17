@@ -2708,7 +2708,9 @@ namespace RollsMary.Queue.Infos {
                                     _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "HOUSEKEEPER", "Y").ToList();//發給VIP主跟進人
                                 } else {
                                     _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "DEVELOP", "Y").ToList();//發給MD主跟進人
-                                    ManageSMSTypeList.Add(_smsType);//發給GROUPID
+                                    if (!string.IsNullOrEmpty(_agentAccountType_G.wMDFollowStaffCName)) {//如果沒有的話，不需要發給GROUPID:=bw6d3
+                                        ManageSMSTypeList.Add(_smsType);//發給GROUPID
+                                    }
                                 }
 
                                 _smsEbolaKey = "AgentAccountType";
