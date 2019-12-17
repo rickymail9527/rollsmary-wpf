@@ -232,13 +232,14 @@
                             Style="{StaticResource CalendarCombBoxStyle}"
                             ItemsSource="{Binding CalendarViewLst, Mode=OneWay}"
                             Visibility="{Binding IsWeekCalendarVisible, Converter={ValueToVisibility VisibleMode=VisibleOrHidden}, ConverterParameter='True'}" />
-                        <!--OP#344297，新增分配率顯示-->
+                        <!--  OP#344297，新增分配率顯示  -->
                         <Button
                             DockPanel.Dock="Right"
                             Width="90"
                             Height="26"
                             Style="{StaticResource StandardButtonStyle}"
-                            Background="{StaticResource Faded_Blue_FF2CA2DD}">
+                            Background="{StaticResource Faded_Blue_FF2CA2DD}"
+                            Content="{x:Static lang:Lang.txtDeptReqRoomFollowSummary}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="Click">
                                     <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
@@ -252,9 +253,6 @@
                                     </crm_util:CallMethodAction>
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
-                            <TextBlock>
-                                <TextBlock Padding="10,0,0,0" Text="{x:Static lang:Lang.txtDeptReqRoomFollowSummary}" />
-                            </TextBlock>
                         </Button>
 
                         <!--  預留一個Button寬度的間隔  -->

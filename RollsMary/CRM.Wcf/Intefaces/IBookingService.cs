@@ -868,7 +868,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDeptReqRoomFollowSummary")]
         GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt);
-
         #endregion
 
         #region Cash Transfer

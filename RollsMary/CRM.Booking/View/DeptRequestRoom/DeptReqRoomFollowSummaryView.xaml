@@ -6,8 +6,10 @@
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"   
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     Background="sc#0.7, 1, 1, 1"
     TextBlock.FontSize="14">
     <i:Interaction.Triggers>
@@ -15,21 +17,23 @@
             <ei:CallMethodAction MethodName="OnLoaded" TargetObject="{Binding}" />
         </i:EventTrigger>
     </i:Interaction.Triggers>
-
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:CalculationConverter x:Key="Multiply" OperatorType="Multiply" />
 
             <Style x:Key="FollowSummaryItemStyle" TargetType="{x:Type ListBox}">
                 <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type ListBox}">
-                            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <ScrollViewer>
                                 <ItemsPresenter />
                             </ScrollViewer>
                         </ControlTemplate>
@@ -38,40 +42,30 @@
                 <Setter Property="ItemsPanel">
                     <Setter.Value>
                         <ItemsPanelTemplate>
-                            <UniformGrid  IsItemsHost="True" Columns="10"/>
+                            <UniformGrid IsItemsHost="True" Columns="10" VerticalAlignment="Top" />
                         </ItemsPanelTemplate>
                     </Setter.Value>
                 </Setter>
-                
                 <Setter Property="ItemContainerStyle">
                     <Setter.Value>
                         <Style TargetType="{x:Type ListBoxItem}">
                             <Setter Property="IsTabStop" Value="False" />
-                            <Setter Property="MinWidth" Value="60" />
-                            <Setter Property="Height" Value="52" />
+                            <Setter Property="Margin" Value="3" />
+                            <Setter Property="Height" Value="48" />
                             <Setter Property="Foreground" Value="White" />
-                            <!--<Setter Property="Margin" Value="2,0" />-->
                             <Setter Property="Background" Value="#FF3380CE" />
                             <Setter Property="BorderProxy.CornerRadius" Value="3" />
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="{TemplateBinding BorderProxy.CornerRadius}" Margin="3">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <Grid.RowDefinitions>
-                                                    <RowDefinition Height="*" />
-                                                    <RowDefinition Height="*" />
-                                                </Grid.RowDefinitions>
-                                                <TextBlock Grid.Row ="0" Grid.Column="0" Grid.ColumnSpan="3" Text="{Binding FollowStaff}" TextAlignment="Center"/>
-                                                <TextBlock Grid.Row ="1" Grid.Column="0" Text="{Binding UnCompletedQty}" TextAlignment="Right" />
-                                                <TextBlock Grid.Row ="1" Grid.Column="1" Text="|" TextAlignment="Center" />
-                                                <TextBlock Grid.Row ="1" Grid.Column="2" Text="{Binding CompletedQty}" TextAlignment="Left" />
-                                            </Grid>
+                                        <Border Name="Root" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding BorderProxy.CornerRadius}">
+                                            <TextBlock VerticalAlignment="Center" TextAlignment="Center" LineHeight="20">
+                                                <TextBlock Text="{Binding FollowStaff}" TextTrimming="CharacterEllipsis"/>
+                                                <LineBreak />
+                                                <TextBlock Width="{Binding ElementName=Root, Path=ActualWidth, Converter={StaticResource Multiply}, ConverterParameter='0.4', Mode=OneWay}" Text="{Binding UnCompletedQty}" />
+                                                <TextBlock Text="|" />
+                                                <TextBlock Width="{Binding ElementName=Root, Path=ActualWidth, Converter={StaticResource Multiply}, ConverterParameter='0.4', Mode=OneWay}" Text="{Binding CompletedQty}" />
+                                            </TextBlock>
                                         </Border>
                                     </ControlTemplate>
                                 </Setter.Value>
@@ -80,71 +74,58 @@
                     </Setter.Value>
                 </Setter>
             </Style>
-           
-
-
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Grid Width="1000" Height="500" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True">
-        <i:Interaction.Behaviors>
-            <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
-        </i:Interaction.Behaviors>
-        <Rectangle RadiusX="8" RadiusY="8" Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}">
-            <Rectangle.Effect>
-                <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
-            </Rectangle.Effect>
-        </Rectangle>
-        <DockPanel BorderProxy.RadiusX="8" BorderProxy.RadiusY="8">
-            <Grid DockPanel.Dock="Top" Height="48">
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    FontWeight="Bold"
-                    Foreground="White"
-                    Text="{x:Static lang:Lang.txtDeptReqRoomFollowSummary}" />
-                <Button Margin="16,0" HorizontalAlignment="Right" Style="{StaticResource CloseButtonStyle}">
+    <AdornerDecorator>
+        <Grid Width="1000" Height="600" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay, IsAsync=True}">
+            <i:Interaction.Behaviors>
+                <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
+            </i:Interaction.Behaviors>
+            <Rectangle RadiusX="8" RadiusY="8" Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}">
+                <Rectangle.Effect>
+                    <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
+                </Rectangle.Effect>
+            </Rectangle>
+            <DockPanel BorderProxy.RadiusX="8" BorderProxy.RadiusY="8">
+                <Grid DockPanel.Dock="Top" Height="48">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Text="{x:Static lang:Lang.txtDeptReqRoomFollowSummary}" />
+                    <Button Margin="16,0" HorizontalAlignment="Right" Style="{StaticResource CloseButtonStyle}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptReqRoomFollowSummaryView}}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Button>
+                </Grid>
+                <DockPanel Background="White">
                     <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptReqRoomFollowSummaryView}}" />
+                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                            <crm_util:RoutedEventHandledAction Handled="True" />
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
-                </Button>
-            </Grid>
-            <DockPanel Background="White" Height="450" VerticalAlignment="Top">
-                <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="MouseLeftButtonDown">
-                        <crm_util:RoutedEventHandledAction Handled="True" />
-                    </i:EventTrigger>
-                </i:Interaction.Triggers>
-                <Button
-                    DockPanel.Dock="Bottom"
-                    Height="45"
-                    Margin="0,4,0,20"
-                    Style="{StaticResource ConfirmButtonStyle}"
-                    Content="{x:Static lang:Lang.txtConfirm}"
-                    Background="{StaticResource Faded_FF2CA4DE_FF347BCC}">
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptReqRoomFollowSummaryView}}" />
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </Button>
-
-                <Rectangle
-                    DockPanel.Dock="Bottom"
-                    Height="2"
-                    Margin="10"
-                    Fill="{StaticResource Faded_Blue_FF347BCC}" />
-
-                <ListBox 
-                    DockPanel.Dock="Top"
-                    Margin="10"
-                    Style="{StaticResource FollowSummaryItemStyle}" 
-                    ItemsSource="{Binding FollowSummaryItems, Mode=OneWay, IsAsync=True}"/>
-
-
+                    <Button
+                        DockPanel.Dock="Bottom"
+                        Height="45"
+                        Margin="0,4,0,20"
+                        Style="{StaticResource ConfirmButtonStyle}"
+                        Content="{x:Static lang:Lang.txtConfirm}"
+                        Background="{StaticResource Faded_FF2CA4DE_FF347BCC}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptReqRoomFollowSummaryView}}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Button>
+                    <Rectangle DockPanel.Dock="Bottom" Height="2" Margin="10" Fill="{StaticResource Faded_Blue_FF347BCC}" />
+                    <ListBox Margin="10" Style="{StaticResource FollowSummaryItemStyle}" ItemsSource="{Binding FollowSummaryLst, Mode=OneWay}" />
+                </DockPanel>
             </DockPanel>
-        </DockPanel>
-    </Grid>
+        </Grid>
+    </AdornerDecorator>
 </UserControl>

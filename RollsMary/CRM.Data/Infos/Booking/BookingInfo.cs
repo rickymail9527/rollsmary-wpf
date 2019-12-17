@@ -3740,7 +3740,8 @@ namespace CRM.Data.Infos.Booking {
             var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomFollowSummary(
                 pRt.pDeptCd,
                 pRt.pLangCd
-                ), pRt, ref pMsg);
+            ), pRt, ref pMsg);
+
             return _lst;
         }
 

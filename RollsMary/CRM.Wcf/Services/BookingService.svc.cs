@@ -1854,14 +1854,12 @@ namespace CRM.Wcf.Services {
         public GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt) {
             var _rp = new GetDeptReqRoomFollowSummaryRp();
             var _msg = string.Empty;
-            int? _errCode = 0;
 
-            _rp.wLst = this.Invoke(_info => _info.GetDeptReqRoomFollowSummary(pRt, ref _msg), ref _msg);
-            _rp.ErrCode = _errCode;
+            var _lst = this.Invoke(_info => _info.GetDeptReqRoomFollowSummary(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
+            _rp.wLst = _lst;
 
             return _rp;
-
         }
         #endregion
 
