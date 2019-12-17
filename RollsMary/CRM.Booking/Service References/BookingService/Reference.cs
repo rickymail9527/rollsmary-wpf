@@ -10652,6 +10652,67 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptReqRoomFollowSummaryRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
+    [System.SerializableAttribute()]
+    public partial class GetDeptReqRoomFollowSummaryRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeptCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDeptCd {
+            get {
+                return this.pDeptCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDeptCdField, value) != true)) {
+                    this.pDeptCdField = value;
+                    this.RaisePropertyChanged("pDeptCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
+                    this.pLangCdField = value;
+                    this.RaisePropertyChanged("pLangCd");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ActionCashTransferRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
     [System.SerializableAttribute()]
     public partial class ActionCashTransferRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -43541,15 +43602,15 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetFollowStaffScheduleRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptReqRoomFollowSummaryRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class GetFollowStaffScheduleRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetDeptReqRoomFollowSummaryRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Booking.BookingService.GetFollowStaffScheduleResult[] wLstField;
+        private CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Booking.BookingService.GetFollowStaffScheduleResult[] wLst {
+        public CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -43561,9 +43622,9 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetFollowStaffScheduleResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptReqRoomFollowSummaryResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
     [System.SerializableAttribute()]
-    public partial class GetFollowStaffScheduleResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetDeptReqRoomFollowSummaryResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -102535,11 +102596,11 @@ namespace CRM.Booking.BookingService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/SetDeptRequsetRoomTestMode", ReplyAction="http://tempuri.org/IBookingService/SetDeptRequsetRoomTestModeResponse")]
         System.Threading.Tasks.Task<CRM.Booking.BookingService.SetDeptRequsetRoomTestModeRp> SetDeptRequsetRoomTestModeAsync(CRM.Booking.BookingService.SetDeptRequsetRoomTestModeRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetFollowStaffSchedule", ReplyAction="http://tempuri.org/IBookingService/GetFollowStaffScheduleResponse")]
-        CRM.Booking.BookingService.GetFollowStaffScheduleRp GetFollowStaffSchedule();
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptReqRoomFollowSummary", ReplyAction="http://tempuri.org/IBookingService/GetDeptReqRoomFollowSummaryResponse")]
+        CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetFollowStaffSchedule", ReplyAction="http://tempuri.org/IBookingService/GetFollowStaffScheduleResponse")]
-        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetFollowStaffScheduleRp> GetFollowStaffScheduleAsync();
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptReqRoomFollowSummary", ReplyAction="http://tempuri.org/IBookingService/GetDeptReqRoomFollowSummaryResponse")]
+        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryRp> GetDeptReqRoomFollowSummaryAsync(CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/ActionCashTransfer", ReplyAction="http://tempuri.org/IBookingService/ActionCashTransferResponse")]
         CRM.Booking.BookingService.ActionCashTransferRp ActionCashTransfer(CRM.Booking.BookingService.ActionCashTransferRt pRt);
@@ -103731,12 +103792,12 @@ namespace CRM.Booking.BookingService {
             return base.Channel.SetDeptRequsetRoomTestModeAsync(pRt);
         }
         
-        public CRM.Booking.BookingService.GetFollowStaffScheduleRp GetFollowStaffSchedule() {
-            return base.Channel.GetFollowStaffSchedule();
+        public CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryRt pRt) {
+            return base.Channel.GetDeptReqRoomFollowSummary(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetFollowStaffScheduleRp> GetFollowStaffScheduleAsync() {
-            return base.Channel.GetFollowStaffScheduleAsync();
+        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryRp> GetDeptReqRoomFollowSummaryAsync(CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryRt pRt) {
+            return base.Channel.GetDeptReqRoomFollowSummaryAsync(pRt);
         }
         
         public CRM.Booking.BookingService.ActionCashTransferRp ActionCashTransfer(CRM.Booking.BookingService.ActionCashTransferRt pRt) {

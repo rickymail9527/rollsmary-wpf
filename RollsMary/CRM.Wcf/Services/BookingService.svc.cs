@@ -1851,12 +1851,12 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetFollowStaffScheduleRp GetFollowStaffSchedule() {
-            var _rp = new GetFollowStaffScheduleRp();
+        public GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt) {
+            var _rp = new GetDeptReqRoomFollowSummaryRp();
             var _msg = string.Empty;
             int? _errCode = 0;
 
-            _rp.wLst = this.Invoke(_info => _info.GetFollowStaffSchedule(ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetDeptReqRoomFollowSummary(pRt, ref _msg), ref _msg);
             _rp.ErrCode = _errCode;
             _rp.msg = _msg;
 

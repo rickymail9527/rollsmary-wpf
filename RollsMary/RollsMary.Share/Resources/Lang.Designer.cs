@@ -30847,6 +30847,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 分配率.
+        /// </summary>
+        public static string txtDeptReqRoomFollowSummary {
+            get {
+                return ResourceManager.GetString("txtDeptReqRoomFollowSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 房數列表.
         /// </summary>
         public static string txtDeptReqRoomHotelRoomView {
@@ -33822,15 +33831,6 @@ namespace RollsMary.Share.Resources {
         public static string txtFollowRemark {
             get {
                 return ResourceManager.GetString("txtFollowRemark", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 分配率.
-        /// </summary>
-        public static string txtFollowStaffSchedule {
-            get {
-                return ResourceManager.GetString("txtFollowStaffSchedule", resourceCulture);
             }
         }
         

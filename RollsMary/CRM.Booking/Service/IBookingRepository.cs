@@ -367,7 +367,7 @@ namespace CRM.Booking.Service {
 
         SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt);
 
-        GetFollowStaffScheduleRp GetFollowStaffSchedule();
+        GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt);
         #endregion
 
         #region Cash Transfer

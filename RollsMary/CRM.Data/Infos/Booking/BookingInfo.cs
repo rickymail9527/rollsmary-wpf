@@ -3736,8 +3736,11 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetFollowStaffScheduleResult> GetFollowStaffSchedule(ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetFollowStaffSchedule(), null, ref pMsg);
+        public List<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomFollowSummary(
+                pRt.pDeptCd,
+                pRt.pLangCd
+                ), pRt, ref pMsg);
             return _lst;
         }
 

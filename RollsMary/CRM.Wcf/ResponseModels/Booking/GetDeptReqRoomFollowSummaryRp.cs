@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 namespace CRM.Wcf.ResponseModels.Booking {
     [DataContract]
-    public class GetFollowStaffScheduleRp : BaseRp {
+    public class GetDeptReqRoomFollowSummaryRp : BaseRp {
         [DataMember]
-        public List<GetFollowStaffScheduleResult> wLst { get; set; }
+        public List<GetDeptReqRoomFollowSummaryResult> wLst { get; set; }
     }
 }

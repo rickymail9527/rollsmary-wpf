@@ -1999,11 +1999,11 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<GetAllotmentRoomLstForBookingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetFollowStaffSchedule")]
-		public ISingleResult<GetFollowStaffScheduleResult> GetFollowStaffSchedule()
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptReqRoomFollowSummary")]
+		public ISingleResult<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
-			return ((ISingleResult<GetFollowStaffScheduleResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pLangCd);
+			return ((ISingleResult<GetDeptReqRoomFollowSummaryResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -89739,7 +89739,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetFollowStaffScheduleResult
+	public partial class GetDeptReqRoomFollowSummaryResult
 	{
 		
 		private string _FollowStaff;
@@ -89748,7 +89748,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 		
 		private int _CompletedQty;
 		
-		public GetFollowStaffScheduleResult()
+		public GetDeptReqRoomFollowSummaryResult()
 		{
 		}
 		

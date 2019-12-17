@@ -169,7 +169,7 @@
     <Compile Include="ResponseModels\Booking\GetDeptRoomEventLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseSubtypeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseTypeRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetFollowStaffScheduleRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptReqRoomFollowSummaryRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelBookingsByRequestRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingAirTicketByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAirTicketDetailsByOrderNoRp.cs" />

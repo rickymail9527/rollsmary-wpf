@@ -6885,8 +6885,10 @@
       <Column Name="wStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetFollowStaffSchedule" Method="GetFollowStaffSchedule">
-    <ElementType Name="GetFollowStaffScheduleResult">
+  <Function Name="spq.GetDeptReqRoomFollowSummary" Method="GetDeptReqRoomFollowSummary">
+    <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetDeptReqRoomFollowSummaryResult">
       <Column Name="FollowStaff" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="UnCompletedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="CompletedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />

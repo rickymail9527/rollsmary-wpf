@@ -712,8 +712,8 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.SetDeptRequsetRoomTestMode(pRt));
         }
 
-        public GetFollowStaffScheduleRp GetFollowStaffSchedule() {
-            return this.Invoke(_client => _client.GetFollowStaffSchedule());
+        public GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt) {
+            return this.Invoke(_client => _client.GetDeptReqRoomFollowSummary(pRt));
         }
         #endregion
 

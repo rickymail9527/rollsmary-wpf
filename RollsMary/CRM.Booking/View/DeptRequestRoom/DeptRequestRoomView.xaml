@@ -245,14 +245,15 @@
                                         <crm_util:CallMethodAction.Parameter>
                                             <i:ParameterCollection>
                                                 <i:Parameter Key="parent" Value="{Binding ElementName=RootGrid}" />
-                                                <i:Parameter Key="childrenType" Value="{x:Type local:FollowStaffScheduleView}" />
+                                                <i:Parameter Key="childrenType" Value="{x:Type local:DeptReqRoomFollowSummaryView}" />
+                                                <i:Parameter Key="parameter" Value="{Binding SelectedDept.Key}" />
                                             </i:ParameterCollection>
                                         </crm_util:CallMethodAction.Parameter>
                                     </crm_util:CallMethodAction>
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                             <TextBlock>
-                                <TextBlock Padding="10,0,0,0" Text="{x:Static lang:Lang.txtAgentFollowUsr}" />
+                                <TextBlock Padding="10,0,0,0" Text="{x:Static lang:Lang.txtDeptReqRoomFollowSummary}" />
                             </TextBlock>
                         </Button>
 

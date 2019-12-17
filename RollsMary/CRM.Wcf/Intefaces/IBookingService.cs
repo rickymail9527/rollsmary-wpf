@@ -866,8 +866,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetFollowStaffSchedule")]
-        GetFollowStaffScheduleRp GetFollowStaffSchedule();
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptReqRoomFollowSummary")]
+        GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt);
 
         #endregion
 
