@@ -33230,4 +33230,7 @@
   <data name="txtDeptReqRoomFollowSummary" xml:space="preserve">
     <value>分配率</value>
   </data>
+  <data name="action_FOLLOWSUMMARY_type" xml:space="preserve">
+    <value>分配率</value>
+  </data>
 </root>
