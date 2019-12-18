@@ -96,7 +96,9 @@ namespace CRM.Booking.ViewModel {
         public UcStrCounterAndAccountViewModel UcStrCounterAndAccountVM {
             get {
                 if (__ucStrCounterAndAccountVM == null) {
-                    __ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
+                    __ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false) {
+                        IsAutoCompleteCoordinator = true
+                    };
                     __ucStrCounterAndAccountVM.PropertyChanged += UcStrCounterAndAccountVM_PropertyChanged;
                 }
 
