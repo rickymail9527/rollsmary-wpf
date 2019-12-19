@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.POKER.DataContext
     #endregion
 		
 		public POKERDataContext() : 
-				base(global::RollsMary.WebAPI.POKER.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
+				base(global::RollsMary.WebAPI.POKER.Properties.Settings.Default.SUNERPConnectionString2, mappingSource)
 		{
 			OnCreated();
 		}
@@ -346,17 +346,33 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			return ((ISingleResult<GetPokerOTPByPokerAgentRIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerOTP")]
-		public ISingleResult<SetProcessPokerOTPResult> SetProcessPokerOTP([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerAgentRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPassword, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeviceIdentityLstByDeviceID")]
+		public ISingleResult<GetDeviceIdentityLstByDeviceIDResult> GetDeviceIdentityLstByDeviceID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pDeviceID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pModel)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerAgentRowID, pTel, pAction, pPassword, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
-			pErrMsg = ((string)(result.GetParameterValue(5)));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeviceID, pModel);
+			return ((ISingleResult<GetDeviceIdentityLstByDeviceIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessDeviceIdentityMapping")]
+		public ISingleResult<SetProcessDeviceIdentityMappingResult> SetProcessDeviceIdentityMapping([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pAction, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SetProcessDeviceIdentityMappingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerOTP")]
+		public ISingleResult<SetProcessPokerOTPResult> SetProcessPokerOTP([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerAgentRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPassword, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerAgentRowID, pDialCode, pTel, pAction, pPassword, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetProcessPokerOTPResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerLoginAccountLst")]
-		public ISingleResult<GetPokerLoginAccountLstResult> GetPokerLoginAccountLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pPassword)
+		public ISingleResult<GetPokerLoginAccountLstResult> GetPokerLoginAccountLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pPassword)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTel, pPassword);
 			return ((ISingleResult<GetPokerLoginAccountLstResult>)(result.ReturnValue));
@@ -6982,6 +6998,130 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._OTP != value))
 				{
 					this._OTP = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDeviceIdentityLstByDeviceIDResult
+	{
+		
+		private long _RowID;
+		
+		private string _IdentityType;
+		
+		private string _DialCode;
+		
+		private string _Tel;
+		
+		private char _RecStatus;
+		
+		public GetDeviceIdentityLstByDeviceIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IdentityType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string IdentityType
+		{
+			get
+			{
+				return this._IdentityType;
+			}
+			set
+			{
+				if ((this._IdentityType != value))
+				{
+					this._IdentityType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DialCode", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string DialCode
+		{
+			get
+			{
+				return this._DialCode;
+			}
+			set
+			{
+				if ((this._DialCode != value))
+				{
+					this._DialCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string Tel
+		{
+			get
+			{
+				return this._Tel;
+			}
+			set
+			{
+				if ((this._Tel != value))
+				{
+					this._Tel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessDeviceIdentityMappingResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetProcessDeviceIdentityMappingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

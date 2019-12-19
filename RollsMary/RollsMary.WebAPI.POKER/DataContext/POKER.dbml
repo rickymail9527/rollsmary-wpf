@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="POKERDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=SUNERP;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.POKER.Properties.Settings" SettingsPropertyName="SUNERPConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=SUNERP;Integrated Security=True" SettingsObjectName="RollsMary.WebAPI.POKER.Properties.Settings" SettingsPropertyName="SUNERPConnectionString2" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.POKER_GetAgentProfile" Method="POKER_GetAgentProfile">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="POKER_GetAgentProfileResult">
@@ -668,9 +668,33 @@
       <Column Name="OTP" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetDeviceIdentityLstByDeviceID" Method="GetDeviceIdentityLstByDeviceID">
+    <Parameter Name="pDeviceID" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pModel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="GetDeviceIdentityLstByDeviceIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="IdentityType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessDeviceIdentityMapping" Method="SetProcessDeviceIdentityMapping">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pAction" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetProcessDeviceIdentityMappingResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spa.SetProcessPokerOTP" Method="SetProcessPokerOTP">
     <Parameter Name="pPokerAgentRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTel" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pAction" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pPassword" Type="System.Int32" DbType="Int" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
@@ -681,7 +705,7 @@
     </ElementType>
   </Function>
   <Function Name="spq.GetPokerLoginAccountLst" Method="GetPokerLoginAccountLst">
-    <Parameter Name="pTel" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pTel" Type="System.String" DbType="NVarChar(200)" />
     <Parameter Name="pPassword" Type="System.String" DbType="VarChar(50)" />
     <ElementType Name="GetPokerLoginAccountLstResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
