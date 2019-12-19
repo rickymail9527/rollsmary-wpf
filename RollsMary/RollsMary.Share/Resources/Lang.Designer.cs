@@ -70332,7 +70332,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 存碼細數表.
+        ///   Looks up a localized string similar to 存碼細報表.
         /// </summary>
         public static string typeCHIPSTORE1RPT_Report {
             get {
@@ -77235,7 +77235,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 存碼出入數表.
+        ///   Looks up a localized string similar to 存單報表.
         /// </summary>
         public static string typeRCHIPTRANRPT_Report {
             get {
@@ -77334,7 +77334,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 授信戶口信貸概況報表.
+        ///   Looks up a localized string similar to 信貸監控報表.
         /// </summary>
         public static string typeRCREDITCONTROL_STATUS_LIST_RPT_Report {
             get {
@@ -77361,7 +77361,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 信用監控列表.
+        ///   Looks up a localized string similar to 信用監控報表.
         /// </summary>
         public static string typeRCREDITCONTROLRPT_Report {
             get {
@@ -77793,7 +77793,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to J11及J12博彩佣金報表.
+        ///   Looks up a localized string similar to 博彩合作人佣金月結報告.
         /// </summary>
         public static string typeRGAMINGCOMMISRPT_Report {
             get {
@@ -78270,7 +78270,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 轉碼細數表.
+        ///   Looks up a localized string similar to 轉碼細報表.
         /// </summary>
         public static string typeROLLING2RPT_Report {
             get {
@@ -79053,7 +79053,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 即出報表.
+        ///   Looks up a localized string similar to 即出碼佣報表.
         /// </summary>
         public static string typeRSETTTRANINSLSTRPT_Report {
             get {
