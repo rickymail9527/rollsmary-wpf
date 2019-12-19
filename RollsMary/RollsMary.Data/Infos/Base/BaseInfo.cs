@@ -3586,8 +3586,13 @@ namespace RollsMary.Data.Infos.Base {
 
                     try {
                         ModifyBenefitsRp _apiRtn = Utils.CallApi<ModifyBenefitsRp>(_endPoint, "/benefits/modifyBenefits", _rt);
-                        if (_apiRtn != null && _apiRtn.errorCode != 0) {
-                            _apiMsg = "Call Api modifyBenefits Failed:" + "errorCode:" + _apiRtn.errorCode.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.errorMessage)) ? ("Message:" + _apiRtn.errorMessage) : string.Empty);
+                        if (_apiRtn != null && (!AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code) || _apiRtn.errorCode != 0)) {
+                            if(!AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code)) {
+                                _apiMsg = "Call Api modifyBenefits Failed:" + "errorCode:" + _apiRtn.code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? (",errorMessage:" + _apiRtn.message) : string.Empty);
+                            }else if(_apiRtn.errorCode != 0) {
+                                _apiMsg = "Call Api modifyBenefits Failed:" + "errorCode:" + _apiRtn.errorCode.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.errorMessage)) ? (",errorMessage:" + _apiRtn.errorMessage) : string.Empty);
+                            }
+                            
                         } else {
                             _apiSuccess = true;
                         }

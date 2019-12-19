@@ -20,6 +20,14 @@
                 <Setter Property="VerticalAlignment" Value="Center" />
                 <Setter Property="Margin" Value="5,0,0,0" />
                 <Setter Property="FontSize" Value="15" />
+            </Style>
+            <Style x:Key="ScTable_ClickLeftTextBlockStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#4b698B" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Margin" Value="5,0,0,0" />
+                <Setter Property="FontSize" Value="15" />
                 <Style.Triggers>
                     <Trigger Property="IsMouseOver" Value="True">
                         <Setter Property="TextDecorations" Value="UnderLine" />
@@ -50,21 +58,18 @@
                         Margin="10,0,0,0"
                         HorizontalAlignment="Left"
                         FontSize="14"
-                        IsEnabled="False"
                         Style="{StaticResource ScTable_LeftTextBlockStyle}"
                         Text="{x:Static lang:Lang.txtBenefitName}" />
                     <TextBlock
                         Margin="100,0,0,0"
                         HorizontalAlignment="Left"
                         FontSize="14"
-                        IsEnabled="False"
                         Style="{StaticResource ScTable_LeftTextBlockStyle}"
                         Text="{x:Static lang:Lang.txtBenefitExchangingCount}" />
                     <TextBlock
                         Margin="30,0,0,0"
                         HorizontalAlignment="Left"
                         FontSize="14"
-                        IsEnabled="False"
                         Style="{StaticResource ScTable_LeftTextBlockStyle}"
                         Text="{x:Static lang:Lang.txtBenefitLeftCount}" />
                 </StackPanel>
@@ -89,14 +94,13 @@
                                             Width="170"
                                             Margin="5,0,0,0"
                                             FontSize="14"
-                                            IsEnabled="False"
                                             Style="{StaticResource ScTable_LeftTextBlockStyle}"
                                             Text="{Binding benefit_type_name}" />
                                         <TextBlock
                                             Width="75"
                                             FontSize="14"
                                             IsEnabled="{Binding count_exchanging, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='0'}"
-                                            Style="{StaticResource ScTable_LeftTextBlockStyle}"
+                                            Style="{StaticResource ScTable_ClickLeftTextBlockStyle}"
                                             Text="{Binding count_exchanging}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
@@ -113,7 +117,7 @@
                                             Width="40"
                                             FontSize="14"
                                             IsEnabled="{Binding count_unused, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='0'}"
-                                            Style="{StaticResource ScTable_LeftTextBlockStyle}"
+                                            Style="{StaticResource ScTable_ClickLeftTextBlockStyle}"
                                             Text="{Binding count_unused}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
