@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.POKER.DataContext
     #endregion
 		
 		public POKERDataContext() : 
-				base(global::RollsMary.WebAPI.POKER.Properties.Settings.Default.SUNERPConnectionString2, mappingSource)
+				base(global::RollsMary.WebAPI.POKER.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -344,13 +344,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerAgentRID);
 			return ((ISingleResult<GetPokerOTPByPokerAgentRIDResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeviceIdentityLstByDeviceID")]
-		public ISingleResult<GetDeviceIdentityLstByDeviceIDResult> GetDeviceIdentityLstByDeviceID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pDeviceID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pModel)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeviceID, pModel);
-			return ((ISingleResult<GetDeviceIdentityLstByDeviceIDResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessDeviceIdentityMapping")]
@@ -6998,104 +6991,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._OTP != value))
 				{
 					this._OTP = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetDeviceIdentityLstByDeviceIDResult
-	{
-		
-		private long _RowID;
-		
-		private string _IdentityType;
-		
-		private string _DialCode;
-		
-		private string _Tel;
-		
-		private char _RecStatus;
-		
-		public GetDeviceIdentityLstByDeviceIDResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IdentityType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string IdentityType
-		{
-			get
-			{
-				return this._IdentityType;
-			}
-			set
-			{
-				if ((this._IdentityType != value))
-				{
-					this._IdentityType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DialCode", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string DialCode
-		{
-			get
-			{
-				return this._DialCode;
-			}
-			set
-			{
-				if ((this._DialCode != value))
-				{
-					this._DialCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string Tel
-		{
-			get
-			{
-				return this._Tel;
-			}
-			set
-			{
-				if ((this._Tel != value))
-				{
-					this._Tel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
-		public char RecStatus
-		{
-			get
-			{
-				return this._RecStatus;
-			}
-			set
-			{
-				if ((this._RecStatus != value))
-				{
-					this._RecStatus = value;
 				}
 			}
 		}
