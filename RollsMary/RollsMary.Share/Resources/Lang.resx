@@ -33236,4 +33236,22 @@
   <data name="msgErrorRoleUserCountDel" xml:space="preserve">
     <value>權限仍然有用戶使用，不能刪除</value>
   </data>
+  <data name="global_btnCancelExchange" xml:space="preserve">
+    <value>取消兌換</value>
+  </data>
+  <data name="global_btnCompleteExchange" xml:space="preserve">
+    <value>完成兌換</value>
+  </data>
+  <data name="txtBenefitExchangingCount" xml:space="preserve">
+    <value>兌換中</value>
+  </data>
+  <data name="typePOPUPMODIFYBENEFITS_Core" xml:space="preserve">
+    <value>修改禮遇</value>
+  </data>
+  <data name="txtExchangeBenefit" xml:space="preserve">
+    <value>兌換禮遇</value>
+  </data>
+  <data name="global_btnGoBack" xml:space="preserve">
+    <value>返回</value>
+  </data>
 </root>

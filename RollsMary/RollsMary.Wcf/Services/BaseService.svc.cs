@@ -3222,6 +3222,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public CallModifyBenefitsRp CallModifyBenefits(CallModifyBenefitsRt pRt) {
+            CallModifyBenefitsRp _rp = new CallModifyBenefitsRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _info.CallModifyBenefits(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
         #region "SUNERP"
         public GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt) {
             GetDocumentByCategoryDocTypeRp _rp = new GetDocumentByCategoryDocTypeRp();

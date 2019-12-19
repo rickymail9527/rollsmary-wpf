@@ -1,6 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.RequestModels.Base;
 using RollsMary.Data.ResultModels.Base;
@@ -3559,6 +3560,54 @@ namespace RollsMary.Data.Infos.Base {
                 }
             }
             return _rtnList;
+        }
+
+        public void CallModifyBenefits(CallModifyBenefitsRt pRt, ref int? pErrCode, ref string pMsg) {
+            string _apiMsg = string.Empty;
+            bool _apiSuccess = false;
+            string _endPoint = string.Empty;
+            string _userEmail = string.Empty;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    List<GetUsrInfo_ByRowIDResult> _lst = new List<GetUsrInfo_ByRowIDResult>();
+                    _lst = _dc.GetUsrInfo_ByRowID(pRt.pUsrRID).ToList();
+                    if (_lst != null && _lst.Any()) {
+                        _userEmail = _lst.Select(s => s.wEmail).FirstOrDefault() ?? string.Empty;
+                    }
+
+                    _endPoint = _dc.GetSysTable_ByItemCode_Base("BENEFITTOLIST_URL").Select(s => s.wValue).FirstOrDefault();
+
+                    ModifyBenefitsRt _rt = new ModifyBenefitsRt();
+                    _rt.agent_code_in = pRt.pAgentCodeIn;
+                    _rt.id = pRt.pId;
+                    _rt.status = pRt.pStatus;
+                    _rt.userEmail = _userEmail;
+                    _rt.remark = pRt.pRemark;
+
+                    try {
+                        ModifyBenefitsRp _apiRtn = Utils.CallApi<ModifyBenefitsRp>(_endPoint, "/benefits/modifyBenefits", _rt);
+                        if (_apiRtn != null && _apiRtn.errorCode != 0) {
+                            _apiMsg = "Call Api modifyBenefits Failed:" + "errorCode:" + _apiRtn.errorCode.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.errorMessage)) ? ("Message:" + _apiRtn.errorMessage) : string.Empty);
+                        } else {
+                            _apiSuccess = true;
+                        }
+                    } catch (Exception _apiEx) {
+                        _apiMsg = "Call Api modifyBenefits Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                    }
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    if (_apiSuccess) {
+                        pMsg = "OK";
+                    } else {
+                        pMsg = _apiMsg;
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CallModifyBenefits", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 

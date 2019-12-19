@@ -3229,6 +3229,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 取消兌換.
+        /// </summary>
+        public static string global_btnCancelExchange {
+            get {
+                return ResourceManager.GetString("global_btnCancelExchange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 中央信貸部.
         /// </summary>
         public static string global_btnCentralAuth {
@@ -3270,6 +3279,15 @@ namespace RollsMary.Share.Resources {
         public static string global_btnClose {
             get {
                 return ResourceManager.GetString("global_btnClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 完成兌換.
+        /// </summary>
+        public static string global_btnCompleteExchange {
+            get {
+                return ResourceManager.GetString("global_btnCompleteExchange", resourceCulture);
             }
         }
         
@@ -3432,6 +3450,15 @@ namespace RollsMary.Share.Resources {
         public static string global_btnGenCardActCode {
             get {
                 return ResourceManager.GetString("global_btnGenCardActCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 返回.
+        /// </summary>
+        public static string global_btnGoBack {
+            get {
+                return ResourceManager.GetString("global_btnGoBack", resourceCulture);
             }
         }
         
@@ -22426,6 +22453,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 兌換中.
+        /// </summary>
+        public static string txtBenefitExchangingCount {
+            get {
+                return ResourceManager.GetString("txtBenefitExchangingCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 剩餘次數.
         /// </summary>
         public static string txtBenefitLeftCount {
@@ -32625,6 +32661,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExchangeBackCurrCode {
             get {
                 return ResourceManager.GetString("txtExchangeBackCurrCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 兌換禮遇.
+        /// </summary>
+        public static string txtExchangeBenefit {
+            get {
+                return ResourceManager.GetString("txtExchangeBenefit", resourceCulture);
             }
         }
         
@@ -76403,6 +76448,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPLIST_Core {
             get {
                 return ResourceManager.GetString("typePOPUPLIST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 修改禮遇.
+        /// </summary>
+        public static string typePOPUPMODIFYBENEFITS_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPMODIFYBENEFITS_Core", resourceCulture);
             }
         }
         
