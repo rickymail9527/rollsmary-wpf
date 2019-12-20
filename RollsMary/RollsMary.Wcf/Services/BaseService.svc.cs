@@ -2330,8 +2330,7 @@ namespace RollsMary.Wcf.Services {
                             count_total = (item.count_total == -1) ? Share.Resources.Lang.txtUnlimited : item.count_total.ToString(),
                             count_unused = (item.count_unused == -1) ? Share.Resources.Lang.txtUnlimited : item.count_unused.ToString(),
                             count_exchanging = item.count_exchanging,
-                            count_exchanged = item.count_exchanged,
-                            count_cancelled = item.count_cancelled,
+                            count_exchanged = item.count_exchanged
 
                         });
                     }

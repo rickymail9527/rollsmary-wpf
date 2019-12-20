@@ -3566,13 +3566,13 @@ namespace RollsMary.Data.Infos.Base {
             string _apiMsg = string.Empty;
             bool _apiSuccess = false;
             string _endPoint = string.Empty;
-            string _userEmail = string.Empty;
+            string _email = string.Empty;
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
                     List<GetUsrInfo_ByRowIDResult> _lst = new List<GetUsrInfo_ByRowIDResult>();
                     _lst = _dc.GetUsrInfo_ByRowID(pRt.pUsrRID).ToList();
                     if (_lst != null && _lst.Any()) {
-                        _userEmail = _lst.Select(s => s.wEmail).FirstOrDefault() ?? string.Empty;
+                        _email = _lst.Select(s => s.wEmail).FirstOrDefault() ?? string.Empty;
                     }
 
                     _endPoint = _dc.GetSysTable_ByItemCode_Base("BENEFITTOLIST_URL").Select(s => s.wValue).FirstOrDefault();
@@ -3581,16 +3581,16 @@ namespace RollsMary.Data.Infos.Base {
                     _rt.agent_code_in = pRt.pAgentCodeIn;
                     _rt.id = pRt.pId;
                     _rt.status = pRt.pStatus;
-                    _rt.userEmail = _userEmail;
+                    _rt.email = _email;
                     _rt.remark = pRt.pRemark;
 
                     try {
-                        ModifyBenefitsRp _apiRtn = Utils.CallApi<ModifyBenefitsRp>(_endPoint, "/benefits/modifyBenefits", _rt);
-                        if (_apiRtn != null && (!AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code) || _apiRtn.errorCode != 0)) {
-                            if(!AcsUtils.IsOutputMessageOK(_apiRtn.message, _apiRtn.code)) {
-                                _apiMsg = "Call Api modifyBenefits Failed:" + "errorCode:" + _apiRtn.code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? (",errorMessage:" + _apiRtn.message) : string.Empty);
-                            }else if(_apiRtn.errorCode != 0) {
-                                _apiMsg = "Call Api modifyBenefits Failed:" + "errorCode:" + _apiRtn.errorCode.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.errorMessage)) ? (",errorMessage:" + _apiRtn.errorMessage) : string.Empty);
+                        ModifyBenefitsRp _apiRtn = Utils.CallApi<ModifyBenefitsRp>(_endPoint, "/benefits/changeBenefitStatus", _rt);
+                        if (_apiRtn != null && (_apiRtn.code != 0 || _apiRtn.status_code != 200)) {
+                            if(_apiRtn.code != 0) {
+                                _apiMsg = "Call Api changeBenefitStatus Failed:" + "code:" + _apiRtn.code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? (",message:" + _apiRtn.message) : string.Empty);
+                            }else if(_apiRtn.status_code != 200) {
+                                _apiMsg = "Call Api changeBenefitStatus Failed:" + "status_code:" + _apiRtn.status_code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? (",message:" + _apiRtn.message) : string.Empty);
                             }
                             
                         } else {

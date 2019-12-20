@@ -11,8 +11,8 @@ namespace RollsMary.Data.Api.RequestModels {
         [JsonProperty(PropertyName = "status")]
         public string status { get; set; }
 
-        [JsonProperty(PropertyName = "userEmail")]
-        public string userEmail { get; set; }
+        [JsonProperty(PropertyName = "email")]
+        public string email { get; set; }
 
         [JsonProperty(PropertyName = "remark")]
         public string remark { get; set; }
