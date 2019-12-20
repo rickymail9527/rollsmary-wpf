@@ -556,6 +556,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 分配率.
+        /// </summary>
+        public static string action_FOLLOWSUMMARY_type {
+            get {
+                return ResourceManager.GetString("action_FOLLOWSUMMARY_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 生成數據.
         /// </summary>
         public static string action_generate_type {
@@ -30843,6 +30852,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDeptReqRoomCalandarView {
             get {
                 return ResourceManager.GetString("txtDeptReqRoomCalandarView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 分配率.
+        /// </summary>
+        public static string txtDeptReqRoomFollowSummary {
+            get {
+                return ResourceManager.GetString("txtDeptReqRoomFollowSummary", resourceCulture);
             }
         }
         

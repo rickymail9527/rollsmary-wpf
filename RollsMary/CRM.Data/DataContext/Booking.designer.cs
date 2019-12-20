@@ -1998,6 +1998,13 @@ namespace CRM.Data.DataContext.BookingDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pHotelRid, pAllotmentGroupRid, pServiceCounterRid);
 			return ((ISingleResult<GetAllotmentRoomLstForBookingResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptReqRoomFollowSummary")]
+		public ISingleResult<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pLangCd);
+			return ((ISingleResult<GetDeptReqRoomFollowSummaryResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCasinoByPersonResult
@@ -89727,6 +89734,68 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wStatus != value))
 				{
 					this._wStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDeptReqRoomFollowSummaryResult
+	{
+		
+		private string _FollowStaff;
+		
+		private int _UnCompletedQty;
+		
+		private int _CompletedQty;
+		
+		public GetDeptReqRoomFollowSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FollowStaff", DbType="NVarChar(30)")]
+		public string FollowStaff
+		{
+			get
+			{
+				return this._FollowStaff;
+			}
+			set
+			{
+				if ((this._FollowStaff != value))
+				{
+					this._FollowStaff = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UnCompletedQty", DbType="Int NOT NULL")]
+		public int UnCompletedQty
+		{
+			get
+			{
+				return this._UnCompletedQty;
+			}
+			set
+			{
+				if ((this._UnCompletedQty != value))
+				{
+					this._UnCompletedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompletedQty", DbType="Int NOT NULL")]
+		public int CompletedQty
+		{
+			get
+			{
+				return this._CompletedQty;
+			}
+			set
+			{
+				if ((this._CompletedQty != value))
+				{
+					this._CompletedQty = value;
 				}
 			}
 		}

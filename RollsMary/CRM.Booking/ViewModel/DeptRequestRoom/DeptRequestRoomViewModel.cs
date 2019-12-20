@@ -164,6 +164,8 @@ namespace CRM.Booking.ViewModels {
                     // 是否顯房額/日曆
                     this.IsCalendarVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "SHOWCALENDAR");
                     this.IsWeekCalendarVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "SHOWEEKCALENDAR");
+                    //是否顯示分配率
+                    this.IsFollowSummaryVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "FOLLOWSUMMARY");
                     // 日曆圖表下拉列表是否可見
                     this.CalendarViewLst.Where(item => item.Key == "Calendar").Foreach(item => item.IsEnabled = this.IsCalendarVisible);
                     // 房數列表、總額列表下拉列表是否可見
