@@ -1,0 +1,4 @@
+spq.GetCustWinLossIPadTableAmt
+spq.GetFloorPlan
+
+spa.SetCustWinLOssDtl_Draft

@@ -1,0 +1,142 @@
+1.[RollsMary].[apiGet].[OP_GetValue_RptOperate]
+2.[RollsMary_Operate].[spq].[GetRptOperate]
+3.insert data into RollsMary.dbo.mFunction
+IF NOT EXISTS (SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'ROPERATERPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction
+			( wFunctionCd ,
+			  wParentCd ,
+			  wNamespace ,
+			  wActionType ,
+			  wStatus ,
+			  wDllName ,
+			  wSort ,
+			  wChkStaffCard ,
+			  wChkActionCode ,
+			  wChkAuthStaffCard ,
+			  wChkAuthActionCode ,
+			  wChkIVR ,
+			  wIsKeepLog ,
+			  wReqAgentLock ,
+			  wDesc
+			)
+	VALUES  ( 'ROPERATERPT' , -- wFunctionCd - varchar(40)
+			  'OPERATERPT' , -- wParentCd - varchar(40)
+			  'RollsMary.Report.View.ReportSummaryView' , -- wNamespace - varchar(100)
+			  'EXPORT' , -- wActionType - varchar(15)
+			  'A' , -- wStatus - char(1)
+			  'RollsMary.Report.dll' , -- wDllName - varchar(30)
+			  4 , -- wSort - int
+			  'Y' , -- wChkStaffCard - char(1)
+			  'N' , -- wChkActionCode - char(1)
+			  'N' , -- wChkAuthStaffCard - char(1)
+			  'N' , -- wChkAuthActionCode - char(1)
+			  'N' , -- wChkIVR - char(1)
+			  'Y' , -- wIsKeepLog - char(1)
+			  'N' , -- wReqAgentLock - char(1)
+			  N''  -- wDesc - nvarchar(50)
+			),
+			( 'ROPERATERPT' , -- wFunctionCd - varchar(40)
+			  'OPERATERPT' , -- wParentCd - varchar(40)
+			  'RollsMary.Report.View.ReportSummaryView' , -- wNamespace - varchar(100)
+			  'REPORT' , -- wActionType - varchar(15)
+			  'A' , -- wStatus - char(1)
+			  'RollsMary.Report.dll' , -- wDllName - varchar(30)
+			  4 , -- wSort - int
+			  'Y' , -- wChkStaffCard - char(1)
+			  'N' , -- wChkActionCode - char(1)
+			  'N' , -- wChkAuthStaffCard - char(1)
+			  'N' , -- wChkAuthActionCode - char(1)
+			  'N' , -- wChkIVR - char(1)
+			  'Y' , -- wIsKeepLog - char(1)
+			  'N' , -- wReqAgentLock - char(1)
+			  N''  -- wDesc - nvarchar(50)
+			)
+END
+
+4. insert data into RollsMary.dbo.mParam
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mParam WHERE wFunctionCd = 'ROPERATERPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mParam
+	(
+		wFunctionCd,
+		wParamName,
+		wLabelName,
+		wParamType,
+		wDesc,
+		wSourceType,
+		wSource,
+		wInputValidation,
+		wIsNull,
+		wInternalRemark,
+		wHasAllOption,
+		wSort
+	)
+	VALUES
+
+	(   'ROPERATERPT',  -- wFunctionCd - varchar(40)
+		'pGameSite={0}',  -- wParamName - varchar(200)
+		'wServiceCounter',  -- wLabelName - varchar(50)
+		'COMBOBOX',  -- wParamType - varchar(10)
+		N'', -- wDesc - nvarchar(50)
+		NULL,  -- wSourceType - varchar(10)
+		N'RollsMary.Report.Helpers.RptOptionLst.OperateGameSiteOptLst',  -- wSource - varchar(100)
+		NULL,  -- wInputValidation - varchar(300)
+		'Y',  -- wIsNull - char(1)
+		N'場館', -- wInternalRemark - nvarchar(30)
+		'N',  -- wHasAllOption - char(1)
+		1    -- wSort - int
+		),
+	(   'ROPERATERPT',  -- wFunctionCd - varchar(40)
+		'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}',  -- wParamName - varchar(200)
+		'global_txtAgent',  -- wLabelName - varchar(50)
+		'UC_AGENT',  -- wParamType - varchar(10)
+		N'', -- wDesc - nvarchar(50)
+		NULL,  -- wSourceType - varchar(10)
+		NULL,  -- wSource - varchar(100)
+		NULL,  -- wInputValidation - varchar(300)
+		'Y',  -- wIsNull - char(1)
+		N'戶口', -- wInternalRemark - nvarchar(30)
+		'N',  -- wHasAllOption - char(1)
+		2    -- wSort - int
+		),
+	(   'ROPERATERPT',  -- wFunctionCd - varchar(40)
+		'pInFDate={0}&pInTDate={1}',  -- wParamName - varchar(200)
+		'wInDate',  -- wLabelName - varchar(50)
+		'UC_DATE_DR',  -- wParamType - varchar(10)
+		N'', -- wDesc - nvarchar(50)
+		NULL,  -- wSourceType - varchar(10)
+		NULL,  -- wSource - varchar(100)
+		NULL,  -- wInputValidation - varchar(300)
+		'Y',  -- wIsNull - char(1)
+		N'入場日期', -- wInternalRemark - nvarchar(30)
+		'N',  -- wHasAllOption - char(1)
+		3    -- wSort - int
+		),
+	(   'ROPERATERPT',  -- wFunctionCd - varchar(40)
+		'pOutFDate={0}&pOutTDate={1}',  -- wParamName - varchar(200)
+		'wOutDate',  -- wLabelName - varchar(50)
+		'UC_DATE_DR',  -- wParamType - varchar(10)
+		N'', -- wDesc - nvarchar(50)
+		NULL,  -- wSourceType - varchar(10)
+		NULL,  -- wSource - varchar(100)
+		NULL,  -- wInputValidation - varchar(300)
+		'Y',  -- wIsNull - char(1)
+		N'離場日期', -- wInternalRemark - nvarchar(30)
+		'N',  -- wHasAllOption - char(1)
+		4    -- wSort - int
+		),
+	(   'ROPERATERPT',  -- wFunctionCd - varchar(40)
+		'pRefNo={0}',  -- wParamName - varchar(200)
+		'wRefNo',  -- wLabelName - varchar(50)
+		'TEXTBOX',  -- wParamType - varchar(10)
+		N'', -- wDesc - nvarchar(50)
+		NULL,  -- wSourceType - varchar(10)
+		NULL,  -- wSource - varchar(100)
+		NULL,  -- wInputValidation - varchar(300)
+		'Y',  -- wIsNull - char(1)
+		N'單號', -- wInternalRemark - nvarchar(30)
+		'N',  -- wHasAllOption - char(1)
+		5    -- wSort - int
+		)
+END
