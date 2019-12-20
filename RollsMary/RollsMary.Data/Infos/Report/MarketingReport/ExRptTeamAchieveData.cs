@@ -8,17 +8,14 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 
-namespace RollsMary.Data.Infos.Report.MarketingReport
-{
-    public class ExRptTeamAchieveData : BaseExcelReport, IExcelReport
-    {
+namespace RollsMary.Data.Infos.Report.MarketingReport {
+    public class ExRptTeamAchieveData : BaseExcelReport, IExcelReport {
         /*
         * MDTEAMACHIEVEDATARPT
         * MD 組別管理業績數據報表
         */
 
-        public ExRptTeamAchieveData(NameValueCollection valCollect)
-        {
+        public ExRptTeamAchieveData(NameValueCollection valCollect) {
             __valCollect = valCollect;
             base.InitParam();
         }
@@ -27,16 +24,14 @@ namespace RollsMary.Data.Infos.Report.MarketingReport
 
         private const decimal TenK = 10000;
 
-        public byte[] ExportExcelReport()
-        {
+        public byte[] ExportExcelReport() {
 
             //  long pUsrRid = 0;
             // if (__valCollect["pUsrId"] is string) long.TryParse(__valCollect["pUsrId"].ToString(), out pUsrRid);
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pUpdateUserRid"] is string) pUpdateUserRid = __valCollect["pUpdateUserRid"].ToString();
 
-            try
-            {
+            try {
                 ReportInfo _info = new ReportInfo();
                 List<GetMDAgentList_MDD_V2Result> _DataSet = _info.GetMDAgentList_MDD_V2(pUpdateUserRid, null, null, pYearMth, "", "LEADER", 0, ' ', 1, 99999999);
 
@@ -50,11 +45,9 @@ namespace RollsMary.Data.Infos.Report.MarketingReport
                 int _rowNum = _startRow;
                 string _rowNumStr = _rowNum.ToString();
 
-                if (_DataSet.Count() > 0)
-                {
+                if (_DataSet.Count() > 0) {
 
-                    foreach (var _i in _DataSet)
-                    {
+                    foreach (var _i in _DataSet) {
                         _ws.Cells["A" + _rowNumStr].Value = _i.wAgentCode_Display;
                         _ws.Cells["B" + _rowNumStr].Value = _i.wAgentCode_Old;
                         _ws.Cells["C" + _rowNumStr].Value = _i.wCName;
@@ -179,9 +172,7 @@ namespace RollsMary.Data.Infos.Report.MarketingReport
                     //int _columnCount = _ws.CalculateMaxUsedColumns();
                     //for (int i = 0; i < _columnCount; i++)
                     //    _ws.Columns[i].AutoFit(1, _ws.Rows[1], _ws.Rows[_ws.Rows.Count - 1]);
-                }
-                else
-                {
+                } else {
                     _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                 }
 
@@ -191,9 +182,7 @@ namespace RollsMary.Data.Infos.Report.MarketingReport
                 tbl1.HasTotalsRow = false;
 
                 return ExportExcelStream(__excel);
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }
             return __streamArr;
