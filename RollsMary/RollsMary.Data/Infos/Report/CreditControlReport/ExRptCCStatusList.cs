@@ -41,12 +41,12 @@ namespace RollsMary.Data.Infos.Report {
                 _sheet.Cells["C" + _startRow.ToString()].Value += item.wBookmark.ToString();
                 _sheet.Cells["D" + _startRow.ToString()].Value += item.wAgentCode_Display;
                 _sheet.Cells["E" + _startRow.ToString()].Value += item.wCName;
-                _sheet.Cells["F" + _startRow.ToString()].Value += item.wTel;
-                _sheet.Cells["G" + _startRow.ToString()].Value += decimal.Parse(item.wCredit.ToString()).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT);
-                _sheet.Cells["H" + _startRow.ToString()].Value += decimal.Parse(item.wAmountHKD.ToString()).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT);
-                _sheet.Cells["I" + _startRow.ToString()].Value += decimal.Parse(item.wOverdueHKD.ToString()).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT);
-                _sheet.Cells["J" + _startRow.ToString()].Value += item.wLongestDay.ToString();
-                _sheet.Cells["K" + _startRow.ToString()].Value += item.wNoReturn;
+                //_sheet.Cells["F" + _startRow.ToString()].Value += item.wTel;
+                _sheet.Cells["F" + _startRow.ToString()].Value += decimal.Parse(item.wCredit.ToString()).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT);
+                _sheet.Cells["G" + _startRow.ToString()].Value += decimal.Parse(item.wAmountHKD.ToString()).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT);
+                _sheet.Cells["H" + _startRow.ToString()].Value += decimal.Parse(item.wOverdueHKD.ToString()).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT);
+                _sheet.Cells["I" + _startRow.ToString()].Value += item.wLongestDay.ToString();
+                _sheet.Cells["J" + _startRow.ToString()].Value += item.wNoReturn;
                 //_sheet.Cells["J" + _startRow.ToString()].Value += 
 
                 _startRow++;

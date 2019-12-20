@@ -50,7 +50,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 _ws.Cells["B2"].Value = pFDate.GetValueOrDefault().ToString(ConstantString.STR_DATE);
                 _ws.Cells["D2"].Value = pTDate.GetValueOrDefault().ToString(ConstantString.STR_DATE);
-                _ws.Cells["N2"].Value = DateTime.Now.ToString(ConstantString.STR_DATE);
+                _ws.Cells["L2"].Value = DateTime.Now.ToString(ConstantString.STR_DATE);
 
                 int _startRow = 5;
 
@@ -61,18 +61,18 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A" + _rowNumStr].Value = _i.wRefNo;
                         _ws.Cells["C" + _rowNumStr].Value = _i.wCName;
                         _ws.Cells["D" + _rowNumStr].Value = _i.wAgentCode_Display;
-                        _ws.Cells["E" + _rowNumStr].Value = _i.wIDNo;
-                        _ws.Cells["F" + _rowNumStr].Value = _i.wBirthDate;
-                        _ws.Cells["G" + _rowNumStr].Value = _i.wSex;
-                        _ws.Cells["H" + _rowNumStr].Value = _i.wNationalityCName;
-
-                        _ws.Cells["I" + _rowNumStr].Value = _i.wEnquiryUsrCName;
-                        _ws.Cells["J" + _rowNumStr].Value = _i.wEnquiryUsrId;
-                        _ws.Cells["K" + _rowNumStr].Value = _i.wEnquiryUsrTeamName;
-
-                        _ws.Cells["L" + _rowNumStr].Value = _i.wDateTime;
-                        _ws.Cells["M" + _rowNumStr].Value = _i.wFollowByCName;
-                        _ws.Cells["N" + _rowNumStr].Value = _i.wFollowByTeamName;
+                        //_ws.Cells["" + _rowNumStr].Value = _i.wIDNo;
+                        //_ws.Cells["" + _rowNumStr].Value = _i.wBirthDate;
+                        _ws.Cells["E" + _rowNumStr].Value = _i.wSex;
+                        _ws.Cells["F" + _rowNumStr].Value = _i.wNationalityCName;
+                                   
+                        _ws.Cells["G" + _rowNumStr].Value = _i.wEnquiryUsrCName;
+                        _ws.Cells["H" + _rowNumStr].Value = _i.wEnquiryUsrId;
+                        _ws.Cells["I" + _rowNumStr].Value = _i.wEnquiryUsrTeamName;
+                                   
+                        _ws.Cells["J" + _rowNumStr].Value = _i.wDateTime;
+                        _ws.Cells["K" + _rowNumStr].Value = _i.wFollowByCName;
+                        _ws.Cells["L" + _rowNumStr].Value = _i.wFollowByTeamName;
 
 
                         _rowNum++;
