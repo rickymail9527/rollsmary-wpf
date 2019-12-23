@@ -177,18 +177,18 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 			return ((ISingleResult<LIMO_GetCustomerDailyRollingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.LIMO_GetCustomerProfileByAgentCodeIn")]
-		public ISingleResult<LIMO_GetCustomerProfileByAgentCodeInResult> LIMO_GetCustomerProfileByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAgentCode);
-			return ((ISingleResult<LIMO_GetCustomerProfileByAgentCodeInResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.LIMO_GetCustomerProfile")]
 		public ISingleResult<LIMO_GetCustomerProfileResult> LIMO_GetCustomerProfile([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDateTime)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFromDateTime, pToDateTime);
 			return ((ISingleResult<LIMO_GetCustomerProfileResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.LIMO_GetCustomerProfileByAgentCodeIn")]
+		public ISingleResult<LIMO_GetCustomerProfileByAgentCodeInResult> LIMO_GetCustomerProfileByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAgentCode);
+			return ((ISingleResult<LIMO_GetCustomerProfileByAgentCodeInResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2622,7 +2622,7 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 		}
 	}
 	
-	public partial class LIMO_GetCustomerProfileByAgentCodeInResult
+	public partial class LIMO_GetCustomerProfileResult
 	{
 		
 		private string _AgentId;
@@ -2723,7 +2723,15 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 		
 		private System.Nullable<char> _wIsAuthChargedCar;
 		
-		public LIMO_GetCustomerProfileByAgentCodeInResult()
+		private System.Nullable<char> _wDeFreezeGift;
+		
+		private System.Nullable<char> _wDeFreezeService;
+		
+		private System.Nullable<char> _wFreezeGift;
+		
+		private System.Nullable<char> _wFreezeService;
+		
+		public LIMO_GetCustomerProfileResult()
 		{
 		}
 		
@@ -3510,9 +3518,73 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeFreezeGift", DbType="Char(1)")]
+		public System.Nullable<char> wDeFreezeGift
+		{
+			get
+			{
+				return this._wDeFreezeGift;
+			}
+			set
+			{
+				if ((this._wDeFreezeGift != value))
+				{
+					this._wDeFreezeGift = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeFreezeService", DbType="Char(1)")]
+		public System.Nullable<char> wDeFreezeService
+		{
+			get
+			{
+				return this._wDeFreezeService;
+			}
+			set
+			{
+				if ((this._wDeFreezeService != value))
+				{
+					this._wDeFreezeService = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeGift", DbType="Char(1)")]
+		public System.Nullable<char> wFreezeGift
+		{
+			get
+			{
+				return this._wFreezeGift;
+			}
+			set
+			{
+				if ((this._wFreezeGift != value))
+				{
+					this._wFreezeGift = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeService", DbType="Char(1)")]
+		public System.Nullable<char> wFreezeService
+		{
+			get
+			{
+				return this._wFreezeService;
+			}
+			set
+			{
+				if ((this._wFreezeService != value))
+				{
+					this._wFreezeService = value;
+				}
+			}
+		}
 	}
 	
-	public partial class LIMO_GetCustomerProfileResult
+	public partial class LIMO_GetCustomerProfileByAgentCodeInResult
 	{
 		
 		private string _AgentId;
@@ -3621,7 +3693,7 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 		
 		private System.Nullable<char> _wFreezeService;
 		
-		public LIMO_GetCustomerProfileResult()
+		public LIMO_GetCustomerProfileByAgentCodeInResult()
 		{
 		}
 		
