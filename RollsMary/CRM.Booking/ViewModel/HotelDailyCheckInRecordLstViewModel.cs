@@ -348,7 +348,7 @@ namespace CRM.Booking.ViewModel {
             };
 
             var _rp = __repository.GetHotelList(_rt);
-            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+            _lst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _lst;
         }
@@ -363,7 +363,7 @@ namespace CRM.Booking.ViewModel {
             var _rp = __repository.GetHotelRoom(request);
 
             var _lst = new ObservableCollection<GetHotelRoom_BookingResult>();
-            _lst.AddRange(_rp?.wLst);
+            _lst.AddRange(_rp?.wLst.Where(item => item.wStatus == 'A'));
 
             return _lst;
         }
@@ -400,7 +400,7 @@ namespace CRM.Booking.ViewModel {
                 var _rp = await Task.Run(() => __repository.GetRoomAllotmentNoServiceCounter(_rt));
                 HotelRoomAllotmentLst.AddRange(_rp?.wLst);
 
-                _roomAllotmentLst.AddRange(HotelRoomAllotmentLst.Select(item => new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() }).Distinct());
+                _roomAllotmentLst.AddRange(HotelRoomAllotmentLst.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() }).Distinct());
             }
 
             SearchPanelVM.UcList3VM.ItemList = _roomAllotmentLst;
