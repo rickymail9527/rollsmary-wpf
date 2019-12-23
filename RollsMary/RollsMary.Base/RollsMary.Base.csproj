@@ -417,6 +417,7 @@
     <Compile Include="ViewModel\Popup\PopupBaseWindowViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupIVRViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupCentroidPersonCheckViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupModifyBenefitsViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupNameCardViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRemarkViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupScheduleInfoViewModel.cs" />
@@ -476,6 +477,9 @@
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDNewAssignListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDTransferListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRM\UcDateRangeViewModel.cs" />
+    <Compile Include="View\Popup\PopupModifyBenefitsView.xaml.cs">
+      <DependentUpon>PopupModifyBenefitsView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\General\UcBadgeView.xaml.cs">
       <DependentUpon>UcBadgeView.xaml</DependentUpon>
     </Compile>
@@ -697,6 +701,10 @@
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupModifyBenefitsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\General\UcBadgeView.xaml">
       <SubType>Designer</SubType>
@@ -1941,6 +1949,12 @@
     <None Include="Service References\BaseService\BaseService23.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService231.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService232.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService24.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1966,6 +1980,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.BenefitToListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.CallModifyBenefitsRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GenBaseAccessTokenRp.datasource">
