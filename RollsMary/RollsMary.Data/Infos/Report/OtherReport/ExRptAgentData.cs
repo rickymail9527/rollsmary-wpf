@@ -55,13 +55,14 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["D4"].Value = _agentInfo.wCreateDate.ToString(ConstantString.STR_DATE);//開戶日期
                 _ws.Cells["D5"].Value = String.Format("{0} {1} {2} {3} {4} {5} {6}", _agentInfo.wAccountTypeName, ShareInt, Share, New, HighDeposit, _agentInfo.wLevelType, _agentInfo.wMarketLevelType).Replace("  ", " "); //身份 / 級別                
                 _ws.Cells["D6"].Value = _agentInfo.wLang1CName; //主語言                
-                _ws.Cells["D7"].Value = RollsMary.Share.Global.OptionLst.IDTypeOptionLst.Options.Where(m => m.Key == _agentInfo.wIDType).Select(s => s.Title).FirstOrDefault(); //證件類型                
-                _ws.Cells["D8"].Value = _agentInfo.wTel; //電話                
+                //_ws.Cells["D7"].Value = RollsMary.Share.Global.OptionLst.IDTypeOptionLst.Options.Where(m => m.Key == _agentInfo.wIDType).Select(s => s.Title).FirstOrDefault(); //證件類型                              
+                //_ws.Cells["D8"].Value = _agentInfo.wTel; //電話  
                 _ws.Cells["H3"].Value = _agentInfo.wCName; //姓名                
                 _ws.Cells["H4"].Value = _agentInfo.wAgentType; //類別                
-                _ws.Cells["H5"].Value = _agentInfo.wProvince; //國籍 (省份/縣)                
-                _ws.Cells["H6"].Value = _agentInfo.wBirthDate == null ? "" : ((DateTime)_agentInfo.wBirthDate).ToString(ConstantString.STR_DATE); //出生日期                
-                _ws.Cells["H7"].Value = _agentInfo.wIDNo; //證件號碼
+                _ws.Cells["H5"].Value = _agentInfo.wProvince; //國籍 (省份/縣)  
+                _ws.Cells["H6"].Value = RollsMary.Share.Global.OptionLst.IDTypeOptionLst.Options.Where(m => m.Key == _agentInfo.wIDType).Select(s => s.Title).FirstOrDefault(); //證件類型                              
+                //_ws.Cells["H6"].Value = _agentInfo.wBirthDate == null ? "" : ((DateTime)_agentInfo.wBirthDate).ToString(ConstantString.STR_DATE); //出生日期                
+                //_ws.Cells["H7"].Value = _agentInfo.wIDNo; //證件號碼
                 #endregion
 
                 #region 信貸概況
@@ -458,7 +459,7 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells.GetSubrange("H" + _rollingFPStartRow, "H" + (_rowNum - 1)).Style = _PerStyle;
                 _ws.Cells.GetSubrange("G" + _rollingFPStartRow, "G" + (_rowNum - 1)).Style = _NegStyle;
 
-                _ws.Cells.GetSubrange("R1", "AF133").Merged = false;
+                _ws.Cells.GetSubrange("R1", "AF130").Merged = false;
                 var maxCols = _ws.CalculateMaxUsedColumns();
 
                 while (maxCols > 17) {

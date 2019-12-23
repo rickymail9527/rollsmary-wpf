@@ -770,7 +770,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                         } else {
                             recordEndDate = r.EndDate;
                         }
-                        var bOnlyStartDate = r.ActivityType.Equals(CRM_Schedule_Type.COMPLAIN) || (r.ActivityType.Equals(CRM_Schedule_Type.BOOKING) && !bBeforeEndDate); return (bOnlyStartDate && DateTime.Compare(r.StartDate, scheduleTable.wDate) == 0) || (!bOnlyStartDate && r.StartDate <= scheduleTable.wDate && ((recordEndDate == null && scheduleTable.wDate <= today) || (recordEndDate != null && recordEndDate >= scheduleTable.wDate)));
+                        var bOnlyStartDate = r.ActivityType.Equals(CRM_Schedule_Type.CONTACT) || r.ActivityType.Equals(CRM_Schedule_Type.COMPLAIN) || (r.ActivityType.Equals(CRM_Schedule_Type.BOOKING) && !bBeforeEndDate); return (bOnlyStartDate && DateTime.Compare(r.StartDate, scheduleTable.wDate) == 0) || (!bOnlyStartDate && r.StartDate <= scheduleTable.wDate && ((recordEndDate == null && scheduleTable.wDate <= today) || (recordEndDate != null && recordEndDate >= scheduleTable.wDate)));
                     }).GroupBy(r => new { r.ActivityType, r.SubType }).Select(r => r.First()).ToList();
                     foreach (var r in relatedResultList) {
                         switch (r.ActivityType) {
@@ -791,6 +791,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                     case CRM_Schedule_SubType.CONTACT_PIT:
                                     case CRM_Schedule_SubType.CONTACT_CREDIT:
                                     case CRM_Schedule_SubType.CONTACT_OTHER:
+                                    case CRM_Schedule_SubType.CONTACT_MEETUP:
                                         scheduleTable.wIsContact = true;
                                         break;
                                 }
@@ -1198,6 +1199,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                         case CRM_Schedule_SubType.CONTACT_PIT:
                         case CRM_Schedule_SubType.CONTACT_CREDIT:
                         case CRM_Schedule_SubType.CONTACT_OTHER:
+                        case CRM_Schedule_SubType.CONTACT_MEETUP:
                             _rtn = ImgPath + "Calendar_Contact.png";
                             break;
                     }
