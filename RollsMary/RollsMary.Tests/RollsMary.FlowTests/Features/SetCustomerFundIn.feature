@@ -9,22 +9,10 @@ Background:
 
 Scenario: Test SetCustomerFundIn
 
-	Given do NewTelebetCustomer
+	Given A new Telebet Customer with assign credit 90000
 
-	Given do EditCustPoint
+	Then fund in with no wallet
 
-	Given do SetCustomerLoginPw
+	Then fund in approvalled
 
-	Given do TelebetFundInRequest
-
-	Given do SetTransferCentre of Scm
-
-	Given do TeleBetApprovalFundInComplete
-
-	Given do SyncGameHistory
-
-	Given do TelebetExit
-
-	Given do DataCompare of Scm
-
-	Given do SetTestFlowTranDel of Scm
+	Then customer leave

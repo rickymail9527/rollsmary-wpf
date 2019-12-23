@@ -9,37 +9,11 @@ Background:
 
 Scenario: Test SetCustomerFundInEasyBet
 
-	Given do NewTelebetCustomer
+	Given A new Telebet Customer with assign credit 90000
 
-	Given do SetCustomerLoginPw
+	Then fund in with no wallet (easy bet)
 
-	Given do EditCustPoint
+	Then fund in approvalled (easy bet)
 
-	Given do SetPropsChipTran
-
-	Given do SetTransferCentre of Scm
-
-	Given do SetPropsChipTranUpdate
-
-	Given do ERollTranRecordInsertXML
-
-	Given do SetAgentFollowForMDClient
-
-	Given do PropsChipFundIn
-
-	Given do EasybetFundInRequest
-
-	Given do SetProcessTelebetWalletTran
-
-	Given do SetTransferCentreMember
-
-	Given do TeleBetApprovalFundInComplete
-
-	Given do SyncGameHistory
-
-	Given do TelebetExit
-
-	Given do DataCompare of Scm
-
-	Given do SetTestFlowTranDel of Scm
+	Then customer leave
 

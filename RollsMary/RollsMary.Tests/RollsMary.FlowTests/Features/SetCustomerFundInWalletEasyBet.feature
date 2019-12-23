@@ -9,26 +9,10 @@ Background:
 
 Scenario: Test SetCustomerFundInWalletEasyBet
 
-	Given do NewTelebetCustomer
+	Given A new Telebet Customer
 
-	Given do SetCustomerLoginPw
+	Then withdrawal from local
 
-	Given do SetProcessTelebetWalletTran
+	Then gunner bets 10000 at player, then client loses all (easy bet)
 
-	Given do SetTransferCentre of Scm
-
-	Given do SetProcessTelebetWalletTranUpdate
-
-	Given do telebetAssignPoint
-
-	Given do SyncGameHistory
-
-	Given do syncGameHistoryOnBet
-
-	Given do TelebetExit
-
-	Given do SetTelebetWalletCashout
-
-	Given do DataCompare of Scm
-
-	Given do SetTestFlowTranDel of Scm
+	Then customer cashout and leave

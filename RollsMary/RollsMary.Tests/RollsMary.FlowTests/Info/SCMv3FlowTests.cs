@@ -114,7 +114,12 @@ namespace RollsMary.Data.FlowTests {
                     }
                 } else if (p_key == "Set:EditCustPoint".ToLower()) {
                     if (_isContinue && _refKey != "") {
-                        EditCustPoint(p_t, _refKey, ref p_rtnList, ref _curPointBal, ref p_rtnMsg);
+                        if (HasKVMapValue("EditCustPoint:Amount")) {
+                            int value = GetKVMapInt("EditCustPoint:Amount");
+                            EditCustPointWithAmount(p_t, _refKey, value, ref p_rtnList, ref _curPointBal, ref p_rtnMsg);
+                        } else {
+                            EditCustPoint(p_t, _refKey, ref p_rtnList, ref _curPointBal, ref p_rtnMsg);
+                        }
                     }
                 } else if (p_key == "Set:SetCustomerLoginPw".ToLower()) {
                     if (_isContinue && _refKey != "") {
@@ -247,6 +252,11 @@ namespace RollsMary.Data.FlowTests {
 
             public bool stepEditCustPoint() { return runStep("Set", "EditCustPoint", 0); }
 
+            public bool stepEditCustPointWithAmount(int p_value) {
+                SetKVMapInt("EditCustPoint:Amount", p_value);
+                return runStep("Set", "EditCustPoint", 0);
+            }
+
             public bool stepERollTranRecordInsertXML() { return runStep("Set", "ERollTranRecordInsertXML", 0); }
 
             public bool stepNewTelebetCustomer() { return runStep("Set", "NewTelebetCustomer", 0); }
@@ -377,6 +387,25 @@ namespace RollsMary.Data.FlowTests {
                 }
 
 
+            }
+
+            /* Edit Customer Point or Assign Credit */
+            private void EditCustPointWithAmount(TestFlowCaseModel pTestCase, string pRefKey, decimal pPointAmt, ref object pRtnList, ref decimal pCurPointBal, ref string pRtnMsg) {
+                EditCustPointRt _rt = JsonConvert.DeserializeObject<EditCustPointRt>(pTestCase.wParams);
+                _rt.pCustomerRID = Convert.ToInt64(pRefKey);
+                _rt.pCustPointAmt = pPointAmt;
+                pCurPointBal = _rt.pCustPointAmt;
+                pRtnList = _scmWebApiInfo.EditCustPoint(_rt);
+
+                if (pRtnList != null) {
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = "OK";
+                    pRtnMsg = pTestCase.wRtnMsg;
+                } else {
+                    pTestCase.wRtnErrCode = 999;
+                    pTestCase.wRtnMsg = "EditCustPoint Error";
+                    pRtnMsg = pTestCase.wRtnMsg;
+                }
             }
 
             /*交還柴盒*/
@@ -848,6 +877,8 @@ namespace RollsMary.Data.FlowTests {
         public bool stepEasybetFundInRequest() { return safeStep(((TestController)_ctrl).stepEasybetFundInRequest()); }
 
         public bool stepEditCustPoint() { return safeStep(((TestController)_ctrl).stepEditCustPoint()); }
+
+        public bool stepEditCustPointWithAmount(int p_value) { return safeStep(((TestController)_ctrl).stepEditCustPointWithAmount(p_value)); }
 
         public bool stepERollTranRecordInsertXML() { return safeStep(((TestController)_ctrl).stepERollTranRecordInsertXML()); }
 

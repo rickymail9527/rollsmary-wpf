@@ -141,7 +141,6 @@
     </None>
     <None Include="Features\SetCustomerFundIn.feature" />
     <None Include="Features\SetCustomerFundInEasyBet.feature" />
-    <None Include="Features\SetCustomerFundInWalletEasyBet_alt.feature" />
     <None Include="Features\SetCustomerFundInWallet.feature" />
     <None Include="Features\SetCustomerFundInWalletEasyBet.feature" />
     <None Include="Features\SetProcessPokerTran.feature" />

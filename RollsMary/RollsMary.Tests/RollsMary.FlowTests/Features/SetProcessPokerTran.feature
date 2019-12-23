@@ -9,46 +9,16 @@ Background:
 
 Scenario: Test SetProcessPokerTran
 
-	Given do SetProcessPokerAddCapitalRequest
-	
-	Given do GetPokerTranCentreRequest
+	Given fund in 100000 and prepare send SMS
 
-	Given do SetPokerTranCentreApproval
+	Then agent set process poker tran of 200000
 
-	Given do GetPokerTranLst
+	Then set rolling (step 11, 12, 13)
 
-	Given do GetPokerTranAgentLst
+	Then set rolling (step 14, 15, 16)
 
-	Given do SetProcessPokerTranAgent by data of step 8
+	Then set rolling centre poker
 
-	Given do SetProcessPokerTranAgent by data of step 9
+	Then set rolling centre exchange
 
-	Given do SetProcessPokerTranAgent by data of step 10
-
-	Given do SetRollingV2 by data of step 11
-
-	Given do GetRollTranDtl_ByGuid by data of step 12
-
-	Given do SetTransferSMS by data of step 13
-
-	Given do SetRollingV2 by data of step 14
-
-	Given do GetRollTranDtl_ByGuid by data of step 15
-
-	Given do SetTransferSMS by data of step 16
-
-	Given do SetRollingCentrePoker
-
-	Given do GetRollTranDtl_ByGuid by data of step 18
-
-	Given do SetTransferSMS by data of step 19
-
-	Given do SetRollingCentreExchange
-
-	Given do GetRollTranDtl_ByGuid by data of step 21
-
-	Given do SetTransferSMS by data of step 22
-
-	Given do DataCompare of Poker
-
-	Given do SetTestFlowTranDel of Poker
+	Then end process

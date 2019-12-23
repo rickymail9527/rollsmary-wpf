@@ -60,7 +60,7 @@ namespace CRM.Data.FlowTests {
             }
 
             public bool stepSetCorpEvent(string p_remark) {
-                _KVMap["remark"] = p_remark;
+                SetKVMapStr("remark", p_remark);
                 return runStep("Set", "SetCorpEvent", 0);
             }
 
@@ -75,11 +75,8 @@ namespace CRM.Data.FlowTests {
                     _actionType = Func.GetActionType(_rtExt.wActionType);
                     SetCorpEventRt _rt = JsonConvert.DeserializeObject<SetCorpEventRt>(pTestCase.wParams);
                     // Testing use params from senario
-                    string remark = "";
-                    if (_KVMap.TryGetValue("remark", out remark)) {
-                        if (_rt.pLst != null && _rt.pLst.Count > 0) {
-                            _rt.pLst[0].wRemark = remark;
-                        }
+                    if (_rt.pLst != null && _rt.pLst.Count > 0) {
+                        _rt.pLst[0].wRemark = GetKVMapStr("remark");
                     }
 
                     _rtnList = _marketingInfo.SetCorpEvent(_rt, _actionType, ref _rtnErrorCode, ref _rtnMsg);

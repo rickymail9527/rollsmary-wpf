@@ -59,6 +59,46 @@ namespace RollsMary.Data.FlowTests {
             ;
         }
 
+        protected bool HasKVMapValue(string p_key) {
+            string str = "";
+            if (_KVMap.TryGetValue(p_key, out str)) {
+                return true;
+            }
+
+            return false;
+        }
+
+        protected void SetKVMapStr(string p_key, string p_value) {
+            _KVMap[p_key] = p_value;
+        }
+
+        protected string GetKVMapStr(string p_key) {
+            string str = "";
+            if (_KVMap.TryGetValue(p_key, out str)) {
+                return str;
+            }
+
+            return "";
+        }
+
+        protected void SetKVMapInt(string p_key, int p_value) {
+            _KVMap[p_key] = p_value.ToString();
+        }
+
+        protected int GetKVMapInt(string p_key) {
+            string str = "";
+            if (_KVMap.TryGetValue(p_key, out str)) {
+                try {
+                    int value = Int32.Parse(str);
+                    return value;
+                } catch (FormatException e) {
+                    return 0;
+                }
+            }
+
+            return 0;
+        }
+
         public List<TestFlowCaseModel> getProcessCaseList() {
             return _tcl;
         }
