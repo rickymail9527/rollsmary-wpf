@@ -1,0 +1,594 @@
+﻿--REGION Data Manipulation
+/* relate method if add field
+	spa.mAgentInsert, spa.mAgentUpdate
+	dbo.vwAgent, dbo.spqGetAgentByAgentCode, dbo.spqNewAgentCodeList	
+	util.spzCreateAgentSeq
+*/
+CREATE PROCEDURE [spa].[SetAgentUpdate]
+	/* 戶口>戶口列表 */
+    @pSessionInfo	VARCHAR(255) = '',
+    @pRtnCode		INT OUTPUT,
+    @pErrMessage	NVARCHAR(2000) OUTPUT,
+    @pRowCompNo		INT,
+    @pAction		NVARCHAR(1),
+    @pMAgent		XML,
+	@pIsSyncOthLineGrp	bit = 0,  --- 0 不 call..
+	@pUsrSMSTel		XML,
+	@pUsrSMSGroupSet	XML
+--@mAgentTT [dbo].mAgent_TT readonly
+AS 
+SET NOCOUNT ON 
+--SET XACT_ABORT ON  
+	
+BEGIN TRY
+
+	DECLARE
+	    @sThisTableName			VARCHAR(50) = 'eUsrSMSTel', -- For RowID
+	    @sBeginTranCount		INT = 0
+
+	SET @sBeginTranCount = @@trancount;
+
+    DECLARE @vProc NVARCHAR(50) = 'spa.SetAgentUpdate'
+    DECLARE @vKey BIGINT, @vCheck INT
+    DECLARE @vAllowCreate INT, @vAllowRead INT, @vAllowUpdate INT, @vAllowDelete INT, @wRecordState VARCHAR(10)
+    DECLARE @vToken VARCHAR(50), @vServerId VARCHAR(50), @vSessionUserId INT, @vSessionTime DATETIME, @vSessionCulture VARCHAR(10)
+    DECLARE @key INT, @vCount INT
+    DECLARE @keyList TABLE (
+					  wKeyCol BIGINT)
+    DECLARE @RowID BIGINT, @wCompNo INT, @wCageCodeIn VARCHAR(14), @wAgentCode NVARCHAR(20), @wSubCode NVARCHAR(5), @wAgentCodeIn VARCHAR(14), 
+	@wCName NVARCHAR(30), @wEName NVARCHAR(40), @wNickName NVARCHAR(40), @wSex CHAR(1), @wBirthDate DATE, @wAddress NVARCHAR(200), 
+	@wTel NVARCHAR(150), @wTelSMS VARCHAR(200), @wTelSMS_Roll VARCHAR(200), @wIDType VARCHAR(50), @wIDNo VARCHAR(50), @wNationality VARCHAR(50), 
+	@wProvince VARCHAR(50), @wLang1 VARCHAR(50), @wLang2 VARCHAR(50), @wEmail NVARCHAR(50), @wRemark NVARCHAR(500), @wGroupRemark NVARCHAR(2000), 
+	@wWebPassword VARCHAR(64), @wAgentLevel int, @wUpLvlAgentCodeIn VARCHAR(14), @wIntroducerCodeIn VARCHAR(14), @wIntroducerCodeIn2 VARCHAR(14), @wIntroducerRemark NVARCHAR(200), 
+	@wAllLevelAgentCodeIn VARCHAR(200), @wMemberCardNo VARCHAR(50), @wAuComm CHAR(1), @wAuStore CHAR(1), @wAuIOU CHAR(1), @wAuRoom CHAR(1), @wAuTicket CHAR(1), @wAuExp CHAR(1), 
+	@wAuStoreBook CHAR(1), @wAuOther CHAR(1), @wAuOtherRemark NVARCHAR(100), @wRelateAgentCodeIn VARCHAR(14), @wAccountType VARCHAR(10), @wAccountType1 VARCHAR(10), 
+	@wCreateDate DATETIME2, @wTerminateDate DATETIME2, @wLineGrp NVARCHAR(10), @wStatus CHAR(1), @wCurAgentCodeIn VARCHAR(14), @wCurAgentCode NVARCHAR(20), 
+	@wType VARCHAR(50), @wUpdBy BIGINT, @wUpdDt DATETIME2, @wTelSMS_IOU VARCHAR(200), @wStoreLock CHAR(1), @wStoreNegative CHAR(1), @wSort1 NVARCHAR(20), @wSort2 NVARCHAR(20), 
+	@wSort3 NVARCHAR(20), @wShareJoinDate DATETIME2, @wIsShareGrp CHAR(1), @wShareLevel INT, @wStoreAmt NUMERIC(18, 4), @wStoreNoInt CHAR(10), @wTelSMS_Exp VARCHAR(200), 
+	@wSmsSingleRoom CHAR(1), @wTelOther NVARCHAR(200), @wIntroducerStaff NVARCHAR(50), @wAuthIdentity VARCHAR(10), @wCity NVARCHAR(20), @wAuthBy BIGINT, @wInternalRemark NVARCHAR(200), 
+	@wGroupNo NVARCHAR(15), @wAgentNo NVARCHAR(20), @wAgentCode_Src NVARCHAR(20), @wAgentCode_Old NVARCHAR(20), @wShareGrp NVARCHAR(10), @wAgentCode_Display NVARCHAR(30), 
+	@wInternalUse CHAR(1), @wAcctType VARCHAR(30), @wAppliedBy NVARCHAR(30), @wTitle NVARCHAR(30), @wTitleOther NVARCHAR(30), @wLastName NVARCHAR(30), @wFirstName NVARCHAR(30), 
+	@wPinyin NVARCHAR(30), @wPhoneOthers NVARCHAR(30), @wPhoneSameAsSms NVARCHAR(30), @wSmsTested VARCHAR(10), @wWeibo NVARCHAR(30), @wQQ VARCHAR(30), @wFacebook NVARCHAR(30), 
+	@wOtherSocialMedia NVARCHAR(30), @wPostalCode VARCHAR(50), @wStaffReferral NVARCHAR(30), @wSpokenLang VARCHAR(50), @wSpokenOther NVARCHAR(50), @wWrittenLang VARCHAR(50), 
+	@wContactMethod VARCHAR(50), @wHasNameCard BIT, @wDtCrt DATETIME2, @wDtApproved DATETIME2, @wCountry NVARCHAR(50), @wTempAppId INT, @wPassptExpiry DATE, @wApprovedby BIGINT, 
+	@wCrtby BIGINT, @wCanBeElite CHAR(1), @wIsInterestedInGoft CHAR(1), @wIsBindingMobileSunApps CHAR(1), @wIsNameCardProvided CHAR(1), @wOverseasVIPExp CHAR(1), 
+	@wOverseasVIPExpDtl NVARCHAR(50), @wAgentType VARCHAR(15), @wLevelType VARCHAR(50), @wHoldStoreCashChip NUMERIC(18, 4), @wOperateAppsPwd VARCHAR(64), @wFailCnt SMALLINT, 
+	@wOperateAppsDeviceID VARCHAR(64), @wTelSMS_OpIntroducer VARCHAR(200), @wStoreNegativeAmt DECIMAL, @wIVRPwd VARCHAR(64), @wOccupation NVARCHAR(50), @wAssetsReport NVARCHAR(100), 
+	@wOverseasTimes VARCHAR(50), @wOverseasArea NVARCHAR(200), @wOverseasFrequency NVARCHAR(30), @wOtherCageCredit NVARCHAR(50), @wOtherCage NVARCHAR(200), @wOtherCageType VARCHAR(50), 
+	@wPost NVARCHAR(50), @wAuShopping CHAR(1), @wTelSMS_Foreign VARCHAR(200), @wCounty NVARCHAR(50), @wIOUContractNo NVARCHAR(50), @wCashIOUContractNo NVARCHAR(50), 
+	@wRelation NVARCHAR(50), @wRelativeName NVARCHAR(30), @wRelativeDepartment NVARCHAR(50), @wAgentCreateAmt NVARCHAR(20), @wOperateBidPwd VARCHAR(64), 
+	@wPercentAgent NVARCHAR(20), @wPercentPlayer NVARCHAR(20), @wIsDirectCreditAcc CHAR(1), @wNoIVR CHAR(10), @wImportRid BIGINT, @wFormNumber VARCHAR(20), 
+	@wViewGrp VARCHAR(50), @wWeChat NVARCHAR(30), @wIDExpireDate DATE, @wExpTerminate CHAR(1), @wExpAutoTransfer CHAR(1), @wSMS_Remark NVARCHAR(50),
+	@wWhatsapp VARCHAR(50), @wLine VARCHAR(50), @wExpireDatetime DATETIME2, @wEliteMember VARCHAR(15), @wOthersIDType NVARCHAR(50), @wLvl2CreditContractNo NVARCHAR(50)
+	DECLARE @wTelebetCurrCode varchar(3)
+
+    DECLARE @vCurrYearMth NVARCHAR(6), @vAgentLevelRowID BIGINT, @vAgentLevelRowTot INT, @vAgentLevelRowReserved INT
+    DECLARE @vSettleSetLevelRowID BIGINT, @vSettleSetLevelRowTot INT, @vSettleSetLevelRowReserved INT
+    DECLARE @vPeriodCodeIn NVARCHAR(20), @vShareGrp NVARCHAR(1), @vShareLevel INT
+
+    DECLARE @vSortCount INT, @vSortLen INT, @vSortSwitch INT, @vSortCurType INT, @vSortGetType INT
+    DECLARE @vSort1 NVARCHAR(20), @vSort2 NVARCHAR(20), @vSort3 NVARCHAR(20), @vPartChar NVARCHAR(1)
+    DECLARE @vOrgAgentCode NVARCHAR(20), @vOrgAgentCName NVARCHAR(30), @vOrgAgentEName NVARCHAR(40), @vOrgStoreNegativeAmt decimal(18,4)
+	DECLARE @wIsSysTelbPw char(1), @wTelbCashType varchar(10)
+    DECLARE @vDocHandle INT
+
+	DECLARE @sAgentXmlNew XML,
+			@sAgentXMLOrg  XML;
+			
+    EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pMAgent
+
+    SELECT
+		 *		
+	INTO
+    	#DataSet_Agent
+    FROM OPENXML(@vDocHandle, 'DataSet/Record', 1)
+    WITH(RowID BIGINT, wCompNo INT, wCageCodeIn VARCHAR(14), wAgentCode NVARCHAR(20), wSubCode NVARCHAR(5), wAgentCodeIn VARCHAR(14), wCName NVARCHAR(30), wEName NVARCHAR(40), wNickName NVARCHAR(40), 
+			wSex CHAR(1), wBirthDate DATE, wAddress NVARCHAR(200), wTel NVARCHAR(150), wTelSMS VARCHAR(200), wTelSMS_Roll VARCHAR(200), wIDType VARCHAR(50), wIDNo VARCHAR(50), wNationality VARCHAR(50), 
+			wProvince VARCHAR(50), wLang1 VARCHAR(50), wLang2 VARCHAR(50), wEmail NVARCHAR(50), wRemark NVARCHAR(500), wGroupRemark NVARCHAR(2000), wWebPassword VARCHAR(64), wAgentLevel int, 
+			wUpLvlAgentCodeIn VARCHAR(14), wIntroducerCodeIn VARCHAR(14), wIntroducerCodeIn2 VARCHAR(14), wIntroducerRemark NVARCHAR(200), wAllLevelAgentCodeIn VARCHAR(200), wMemberCardNo VARCHAR(50), 
+			wAuComm CHAR(1), wAuStore CHAR(1), wAuIOU CHAR(1), wAuRoom CHAR(1), wAuTicket CHAR(1), wAuExp CHAR(1), wAuStoreBook CHAR(1), wAuOther CHAR(1), wAuOtherRemark NVARCHAR(100), 
+			wRelateAgentCodeIn VARCHAR(14), wAccountType VARCHAR(10), wAccountType1 VARCHAR(10), wCreateDate DATETIME2, wTerminateDate DATETIME2, wLineGrp NVARCHAR(10), wStatus CHAR(1), 
+			wCurAgentCodeIn VARCHAR(14), wCurAgentCode NVARCHAR(20), wType VARCHAR(50), wUpdBy BIGINT, wUpdDt DATETIME2, wTelSMS_IOU VARCHAR(200), wStoreLock CHAR(1), wStoreNegative CHAR(1), 
+			wSort1 NVARCHAR(20), wSort2 NVARCHAR(20), wSort3 NVARCHAR(20), wShareJoinDate DATETIME2, wIsShareGrp CHAR(1), wShareLevel INT, wStoreAmt NUMERIC(18, 4), wStoreNoInt CHAR(10), 
+			wTelSMS_Exp VARCHAR(200), wSmsSingleRoom CHAR(1), wTelOther NVARCHAR(200), wIntroducerStaff NVARCHAR(50), wAuthIdentity VARCHAR(10), wCity NVARCHAR(20), wAuthBy BIGINT, 
+			wInternalRemark NVARCHAR(200), wGroupNo NVARCHAR(15), wAgentNo NVARCHAR(20), wAgentCode_Src NVARCHAR(20), wAgentCode_Old NVARCHAR(20), wShareGrp NVARCHAR(10), wAgentCode_Display NVARCHAR(30), 
+			wInternalUse CHAR(1), wAcctType VARCHAR(30), wAppliedBy NVARCHAR(30), wTitle NVARCHAR(30), wTitleOther NVARCHAR(30), wLastName NVARCHAR(30), wFirstName NVARCHAR(30), wPinyin NVARCHAR(30), 
+			wPhoneOthers NVARCHAR(30), wPhoneSameAsSms NVARCHAR(30), wSmsTested VARCHAR(10), wWeibo NVARCHAR(30), wQQ VARCHAR(30), wFacebook NVARCHAR(30), wOtherSocialMedia NVARCHAR(30), 
+			wPostalCode VARCHAR(50), wStaffReferral NVARCHAR(30), wSpokenLang VARCHAR(50), wSpokenOther NVARCHAR(50), wWrittenLang VARCHAR(50), wContactMethod VARCHAR(50), wHasNameCard BIT, 
+			wDtCrt DATETIME2, wDtApproved DATETIME2, wCountry NVARCHAR(50), wTempAppId INT, wPassptExpiry DATE, wApprovedby BIGINT, wCrtby BIGINT, wCanBeElite CHAR(1), wIsInterestedInGoft CHAR(1), 
+			wIsBindingMobileSunApps CHAR(1), wIsNameCardProvided CHAR(1), wOverseasVIPExp CHAR(1), wOverseasVIPExpDtl NVARCHAR(50), wAgentType VARCHAR(15), wLevelType VARCHAR(50), 
+			wHoldStoreCashChip NUMERIC(18, 4), wOperateAppsPwd VARCHAR(64), wFailCnt SMALLINT, wOperateAppsDeviceID VARCHAR(64), wTelSMS_OpIntroducer VARCHAR(200), wStoreNegativeAmt DECIMAL, 
+			wIVRPwd VARCHAR(64), wOccupation NVARCHAR(50), wAssetsReport NVARCHAR(100), wOverseasTimes VARCHAR(50), wOverseasArea NVARCHAR(200), wOverseasFrequency NVARCHAR(30), 
+			wOtherCageCredit NVARCHAR(50), wOtherCage NVARCHAR(200), wOtherCageType VARCHAR(50), wPost NVARCHAR(50), wAuShopping CHAR(1), wTelSMS_Foreign VARCHAR(200), wCounty NVARCHAR(50), 
+			wIOUContractNo NVARCHAR(50), wCashIOUContractNo NVARCHAR(50), wRelation NVARCHAR(50), wRelativeName NVARCHAR(30), wRelativeDepartment NVARCHAR(50), wAgentCreateAmt NVARCHAR(20), 
+			wOperateBidPwd VARCHAR(64), wPercentAgent NVARCHAR(20), wPercentPlayer NVARCHAR(20), wIsDirectCreditAcc CHAR(1), wNoIVR CHAR(10), wImportRid BIGINT, wFormNumber VARCHAR(20), 
+			wViewGrp VARCHAR(50), wWeChat NVARCHAR(30), wIDExpireDate DATE, wExpTerminate CHAR(1), wExpAutoTransfer CHAR(1), wSMS_Remark NVARCHAR(50), wWhatsapp VARCHAR(50), wLine VARCHAR(50), 
+			wExpireDatetime DATETIME2, wEliteMember VARCHAR(15), wOthersIDType NVARCHAR(50), wTelebetCurrCode varchar(3), wIsSysTelbPw char(1), wTelbCashType varchar(10), wLvl2CreditContractNo nvarchar(50)
+		)
+
+	SELECT
+    	@RowID = RowID, @wCompNo = wCompNo, @wCageCodeIn = wCageCodeIn, @wAgentCode = wAgentCode, @wSubCode = wSubCode, @wAgentCodeIn = wAgentCodeIn, @wCName = wCName, @wEName = wEName, @wNickName = wNickName, 
+		@wSex = wSex, @wBirthDate = wBirthDate, @wAddress = wAddress, @wTel = wTel, @wTelSMS = wTelSMS, @wTelSMS_Roll = wTelSMS_Roll, @wIDType = wIDType, @wIDNo = wIDNo, @wNationality = wNationality, 
+		@wProvince = wProvince, @wLang1 = wLang1, @wLang2 = wLang2, @wEmail = wEmail, @wRemark = wRemark, @wGroupRemark = wGroupRemark, @wWebPassword = wWebPassword, @wAgentLevel = wAgentLevel, 
+		@wUpLvlAgentCodeIn = wUpLvlAgentCodeIn, @wIntroducerCodeIn = wIntroducerCodeIn, @wIntroducerCodeIn2 = wIntroducerCodeIn2, @wIntroducerRemark = wIntroducerRemark, 
+		@wAllLevelAgentCodeIn = wAllLevelAgentCodeIn, @wMemberCardNo = wMemberCardNo, @wAuComm = wAuComm, @wAuStore = wAuStore, @wAuIOU = wAuIOU, @wAuRoom = wAuRoom, @wAuTicket = wAuTicket, 
+		@wAuExp = wAuExp, @wAuStoreBook = wAuStoreBook, @wAuOther = wAuOther, @wAuOtherRemark = wAuOtherRemark, @wRelateAgentCodeIn = wRelateAgentCodeIn, @wAccountType = wAccountType, 
+		@wAccountType1 = wAccountType1, @wCreateDate = wCreateDate, @wTerminateDate = wTerminateDate, @wLineGrp = wLineGrp, @wStatus = wStatus, @wCurAgentCodeIn = wCurAgentCodeIn, 
+		@wCurAgentCode = wCurAgentCode, @wType = wType, @wUpdBy = wUpdBy, @wUpdDt = wUpdDt, @wTelSMS_IOU = wTelSMS_IOU, @wStoreLock = wStoreLock, @wStoreNegative = wStoreNegative, 
+		@wSort1 = wSort1, @wSort2 = wSort2, @wSort3 = wSort3, @wShareJoinDate = wShareJoinDate, @wIsShareGrp = wIsShareGrp, @wShareLevel = wShareLevel, @wStoreAmt = wStoreAmt, 
+		@wStoreNoInt = wStoreNoInt, @wTelSMS_Exp = wTelSMS_Exp, @wSmsSingleRoom = wSmsSingleRoom, @wTelOther = wTelOther, @wIntroducerStaff = wIntroducerStaff, @wAuthIdentity = wAuthIdentity, 
+		@wCity = wCity, @wAuthBy = wAuthBy, @wInternalRemark = wInternalRemark, @wGroupNo = wGroupNo, @wAgentNo = wAgentNo, @wAgentCode_Src = wAgentCode_Src, @wAgentCode_Old = wAgentCode_Old, 
+		@wShareGrp = wShareGrp, @wAgentCode_Display = wAgentCode_Display, @wInternalUse = wInternalUse, @wAcctType = wAcctType, @wAppliedBy = wAppliedBy, @wTitle = wTitle, @wTitleOther = wTitleOther, 
+		@wLastName = wLastName, @wFirstName = wFirstName, @wPinyin = wPinyin, @wPhoneOthers = wPhoneOthers, @wPhoneSameAsSms = wPhoneSameAsSms, @wSmsTested = wSmsTested, @wWeibo = wWeibo, @wQQ = wQQ, 
+		@wFacebook = wFacebook, @wOtherSocialMedia = wOtherSocialMedia, @wPostalCode = wPostalCode, @wStaffReferral = wStaffReferral, @wSpokenLang = wSpokenLang, @wSpokenOther = wSpokenOther, 
+		@wWrittenLang = wWrittenLang, @wContactMethod = wContactMethod, @wHasNameCard = wHasNameCard, @wDtCrt = wDtCrt, @wDtApproved = wDtApproved, @wCountry = wCountry, @wTempAppId = wTempAppId, 
+		@wPassptExpiry = wPassptExpiry, @wApprovedby = wApprovedby, @wCrtby = wCrtby, @wCanBeElite = wCanBeElite, @wIsInterestedInGoft = wIsInterestedInGoft, @wIsBindingMobileSunApps = wIsBindingMobileSunApps, 
+		@wIsNameCardProvided = wIsNameCardProvided, @wOverseasVIPExp = wOverseasVIPExp, @wOverseasVIPExpDtl = wOverseasVIPExpDtl, @wAgentType = wAgentType, @wLevelType = wLevelType, 
+		@wHoldStoreCashChip = wHoldStoreCashChip, @wOperateAppsPwd = wOperateAppsPwd, @wFailCnt = wFailCnt, @wOperateAppsDeviceID = wOperateAppsDeviceID, @wTelSMS_OpIntroducer = wTelSMS_OpIntroducer, 
+		@wStoreNegativeAmt = wStoreNegativeAmt, @wIVRPwd = wIVRPwd, @wOccupation = wOccupation, @wAssetsReport = wAssetsReport, @wOverseasTimes = wOverseasTimes, @wOverseasArea = wOverseasArea, 
+		@wOverseasFrequency = wOverseasFrequency, @wOtherCageCredit = wOtherCageCredit, @wOtherCage = wOtherCage, @wOtherCageType = wOtherCageType, @wPost = wPost, @wAuShopping = wAuShopping, 
+		@wTelSMS_Foreign = wTelSMS_Foreign, @wCounty = wCounty, @wIOUContractNo = wIOUContractNo, @wCashIOUContractNo = wCashIOUContractNo, @wRelation = wRelation, @wRelativeName = wRelativeName, 
+		@wRelativeDepartment = wRelativeDepartment, @wAgentCreateAmt = wAgentCreateAmt, @wOperateBidPwd = wOperateBidPwd, @wPercentAgent = wPercentAgent, @wPercentPlayer = wPercentPlayer, 
+		@wIsDirectCreditAcc = wIsDirectCreditAcc, @wNoIVR = wNoIVR, @wImportRid = wImportRid, @wFormNumber = wFormNumber, @wViewGrp = wViewGrp, @wWeChat = wWeChat, @wIDExpireDate = wIDExpireDate, 
+		@wExpTerminate = wExpTerminate, @wExpAutoTransfer = wExpAutoTransfer, @wSMS_Remark = wSMS_Remark, @wWhatsapp = wWhatsapp, @wLine = wLine, @wExpireDatetime = wExpireDatetime, 
+		@wEliteMember = wEliteMember, @wOthersIDType = wOthersIDType, @wTelebetCurrCode = wTelebetCurrCode, @wIsSysTelbPw = wIsSysTelbPw, @wTelbCashType = wTelbCashType,  
+		@wLvl2CreditContractNo= wLvl2CreditContractNo
+    FROM
+    	#DataSet_Agent
+
+	EXEC sp_xml_removedocument @vDocHandle
+		
+
+    SET @wUpdDt = dbo.fnUTC8Now();
+    -- initial the columns value for mAgent record
+    SET @wSubCode = '';
+    --set @wLineGrp = left(@wAgentCode,1);
+
+	-- -reGetting the viewGrp (maybe change if shift line?)
+    SELECT
+		 @wViewGrp = m.wViewGrp
+    FROM
+		 mAgent m
+    WHERE m.wAgentCodeIn = @wUpLvlAgentCodeIn
+
+    -- Get Checking LineGrp
+    DECLARE @sAgentCode_SrcFormat NVARCHAR(50), @sAgentCode_DisplayFormat NVARCHAR(50), @sCheckLineGrp NVARCHAR(10), @sPrvAgentNo NVARCHAR(20)
+    SET @sCheckLineGrp = '';
+    IF (SELECT
+			COUNT(*)
+	   FROM mCompanyLineGrp
+	   WHERE wExpireYearMth = ''
+		AND wLineGrp = @wLineGrp) > 0
+	   BEGIN
+		  SET @sCheckLineGrp = @wLineGrp;
+	   END
+    --------------------------------------------------------------------------------------------------------
+    -- if Agent No changed,
+    -- **** For wAgentCode_Src *****	
+    SELECT
+		 @sPrvAgentNo = wGroupNo + wAgentNo
+    FROM mAgent
+    WHERE wAgentCodeIn = @wAgentCodeIn;
+    IF (@wType IN ('AGENT', 'STORE', 'STOREC')
+    AND @sPrvAgentNo <> @wGroupNo + @wAgentNo)
+	   BEGIN
+		  SELECT
+			    @sAgentCode_SrcFormat = wValue
+		  FROM mSysTable
+		  WHERE wType = 'COMP_CTRL'
+		    AND wItemCode IN ('AGENTCODE_FORMAT_SRC' + (CASE WHEN @sCheckLineGrp <> '' THEN '_' + @sCheckLineGrp ELSE '' END));
+		  IF (@sAgentCode_SrcFormat IS NULL
+		   OR @wType != 'AGENT')
+			 BEGIN
+				SET @sAgentCode_SrcFormat = '<wGroupNo><wAgentNo>'
+			 END
+		  SET @wAgentCode_Src = REPLACE(REPLACE(@sAgentCode_SrcFormat, '<wGroupNo>', @wGroupNo), '<wAgentNo>', @wAgentNo);
+	   END
+
+    -- **** For wAgentCode_Display [(<wShareGrp>) <wAgentCode>] *****	
+    IF (@wType IN ('AGENT', 'STORE', 'STOREC'))
+	   BEGIN
+		  SELECT
+			    @sAgentCode_DisplayFormat = wValue
+		  FROM mSysTable
+		  WHERE wType = 'COMP_CTRL'
+		    AND wItemCode IN ('AGENTCODE_FORMAT_DISPLAY' + (CASE WHEN @sCheckLineGrp <> '' THEN '_' + @sCheckLineGrp ELSE '' END));
+		  IF (@sAgentCode_DisplayFormat IS NULL
+		   OR @wType != 'AGENT'
+		   OR @wAgentLevel = 1)
+			 BEGIN
+				SET @sAgentCode_DisplayFormat = '<wAgentCode>'
+			 END
+		  SET @wAgentCode_Display = REPLACE(REPLACE(@sAgentCode_DisplayFormat, '<wShareGrp>', ISNULL(@wShareGrp, '')), '<wAgentCode>', @wAgentCode);
+	   END
+
+    --------------------------------------------------------------------------------------------------------
+    -- get Agent Sort1, Sort2, Sort3
+    SET @vSortCount = 0;
+    SET @vSortLen = LEN(@wAgentNo);
+    SET @vSortSwitch = 0;
+    SET @vSortCurType = 0;
+    SET @vSortGetType = 0;
+    SET @vSort1 = '';
+    SET @vSort2 = '';
+    SET @vSort3 = '';
+    SET @vPartChar = '';
+    --
+    IF (@wGroupNo != '')
+	   BEGIN
+		  -- SET @sSort1 = isnull(@sShareGrp,'') + @sGroupNo;  -- use after all report using wAgentCode_Display
+		  SET @vSort1 = @wGroupNo;
+		  SET @vSortSwitch = 1;
+	   END
+    -- Set Switch		
+    WHILE @vSortCount <= @vSortLen
+	   BEGIN
+		  SET @vSortCount = @vSortCount + 1;
+		  SET @vPartChar = SUBSTRING(@wAgentNo, @vSortCount, 1)
+		  -- Compare the Type Change
+		  SET @vSortCurType = (CASE WHEN @vPartChar BETWEEN 'a' AND 'z' THEN 1
+						   WHEN @vPartChar BETWEEN '0' AND '9' THEN 2 ELSE 3 END)
+		  IF @vSortGetType <> @vSortCurType
+			 BEGIN
+				SET @vSortGetType = @vSortCurType;
+				SET @vSortSwitch = @vSortSwitch + 1;
+			 END
+		  -- Base on Switch No to assign value to field
+		  IF (@vSortSwitch = 1)
+			 BEGIN
+				SET @vSort1 = @vSort1 + @vPartChar;
+			 END
+		  ELSE
+			 BEGIN IF (@vSortSwitch = 2)
+					 BEGIN
+						SET @vSort2 = @vSort2 + @vPartChar;
+					 END
+				  ELSE
+					 BEGIN IF (@vSortSwitch >= 3)
+							 BEGIN
+								SET @vSort3 = @vSort3 + @vPartChar;
+							 END
+					 END
+			 END
+	   END
+    SET @wSort1 = dbo.fnFillZero_Opt(@vSort1, 10, 'Y');
+    SET @wSort2 = dbo.fnFillZero_Opt(@vSort2, 10, 'Y');
+    SET @wSort3 = dbo.fnFillZero_Opt(@vSort3, 10, 'Y');
+	
+	IF @sBeginTranCount = 0 BEGIN
+	    BEGIN TRAN
+	END
+
+	
+		-- Get Original Data For TranLog	 
+		SET @sAgentXMLOrg =
+				(SELECT TOP 1 * 
+					FROM [dbo].[mAgent]
+					WHERE RowID = @RowID
+						FOR XML RAW('Record'), ROOT('DataSet'));
+		-- Update
+	   IF @pAction = 'U'
+	   BEGIN
+		  -- Get Original Data
+		  SELECT
+			    @vOrgAgentCode = wAgentCode,
+			    @vOrgAgentCName = wCName,
+			    @vOrgAgentEName = wEName,
+				@vOrgStoreNegativeAmt = isnull(wStoreNegativeAmt, 0)
+		  FROM mAgent
+		  WHERE RowID = @RowID;
+
+
+
+		  -- Update Data
+			UPDATE
+            	a
+            SET
+            	--RowID = tmp.RowID, 
+                wCompNo = tmp.wCompNo, wCageCodeIn = tmp.wCageCodeIn, wAgentCode = tmp.wAgentCode, wSubCode = tmp.wSubCode, wAgentCodeIn = tmp.wAgentCodeIn, wCName = tmp.wCName, wEName = tmp.wEName, 
+				wNickName = tmp.wNickName, wSex = tmp.wSex, wBirthDate = tmp.wBirthDate, wAddress = tmp.wAddress, wTel = tmp.wTel, wTelSMS = tmp.wTelSMS, wTelSMS_Roll = tmp.wTelSMS_Roll, wIDType = tmp.wIDType, 
+				wIDNo = tmp.wIDNo, wNationality = tmp.wNationality, wProvince = tmp.wProvince, wLang1 = tmp.wLang1, wLang2 = tmp.wLang2, wEmail = tmp.wEmail, wRemark = tmp.wRemark, wGroupRemark = tmp.wGroupRemark, 
+				wWebPassword = tmp.wWebPassword, wAgentLevel = tmp.wAgentLevel, wUpLvlAgentCodeIn = tmp.wUpLvlAgentCodeIn, wIntroducerCodeIn = tmp.wIntroducerCodeIn, wIntroducerCodeIn2 = tmp.wIntroducerCodeIn2, 
+				wIntroducerRemark = tmp.wIntroducerRemark, wAllLevelAgentCodeIn = tmp.wAllLevelAgentCodeIn, wMemberCardNo = tmp.wMemberCardNo, wAuComm = tmp.wAuComm, wAuStore = tmp.wAuStore, wAuIOU = tmp.wAuIOU, 
+				wAuRoom = tmp.wAuRoom, wAuTicket = tmp.wAuTicket, wAuExp = tmp.wAuExp, wAuStoreBook = tmp.wAuStoreBook, wAuOther = tmp.wAuOther, wAuOtherRemark = tmp.wAuOtherRemark, 
+				wRelateAgentCodeIn = tmp.wRelateAgentCodeIn, wAccountType = tmp.wAccountType, wAccountType1 = tmp.wAccountType1, wCreateDate = tmp.wCreateDate, wTerminateDate = tmp.wTerminateDate, 
+				wLineGrp = tmp.wLineGrp, wStatus = tmp.wStatus, wCurAgentCodeIn = tmp.wCurAgentCodeIn, wCurAgentCode = tmp.wCurAgentCode, wType = tmp.wType, wUpdBy = tmp.wUpdBy, wUpdDt = tmp.wUpdDt, 
+				wTelSMS_IOU = tmp.wTelSMS_IOU, wStoreLock = tmp.wStoreLock, wStoreNegative = tmp.wStoreNegative, wSort1 = tmp.wSort1, wSort2 = tmp.wSort2, wSort3 = tmp.wSort3, wShareJoinDate = tmp.wShareJoinDate, 
+				wIsShareGrp = tmp.wIsShareGrp, wShareLevel = tmp.wShareLevel, wStoreAmt = tmp.wStoreAmt, wStoreNoInt = tmp.wStoreNoInt, wTelSMS_Exp = tmp.wTelSMS_Exp, wSmsSingleRoom = tmp.wSmsSingleRoom, 
+				wTelOther = tmp.wTelOther, wIntroducerStaff = tmp.wIntroducerStaff, wAuthIdentity = tmp.wAuthIdentity, wCity = tmp.wCity, wAuthBy = tmp.wAuthBy, wInternalRemark = tmp.wInternalRemark, 
+				wGroupNo = tmp.wGroupNo, wAgentNo = tmp.wAgentNo, wAgentCode_Src = tmp.wAgentCode_Src, wAgentCode_Old = tmp.wAgentCode_Old, wShareGrp = tmp.wShareGrp, wAgentCode_Display = tmp.wAgentCode_Display, 
+				wInternalUse = tmp.wInternalUse, wAcctType = tmp.wAcctType, wAppliedBy = tmp.wAppliedBy, wTitle = tmp.wTitle, wTitleOther = tmp.wTitleOther, wLastName = tmp.wLastName, wFirstName = tmp.wFirstName, 
+				wPinyin = tmp.wPinyin, wPhoneOthers = tmp.wPhoneOthers, wPhoneSameAsSms = tmp.wPhoneSameAsSms, wSmsTested = tmp.wSmsTested, wWeibo = tmp.wWeibo, wQQ = tmp.wQQ, wFacebook = tmp.wFacebook, 
+				wOtherSocialMedia = tmp.wOtherSocialMedia, wPostalCode = tmp.wPostalCode, wStaffReferral = tmp.wStaffReferral, wSpokenLang = tmp.wSpokenLang, wSpokenOther = tmp.wSpokenOther, 
+				wWrittenLang = tmp.wWrittenLang, wContactMethod = tmp.wContactMethod, wHasNameCard = tmp.wHasNameCard, wDtCrt = tmp.wDtCrt, wDtApproved = tmp.wDtApproved, wCountry = tmp.wCountry, 
+				wTempAppId = tmp.wTempAppId, wPassptExpiry = tmp.wPassptExpiry, wApprovedby = tmp.wApprovedby, wCrtby = tmp.wCrtby, wCanBeElite = tmp.wCanBeElite, wIsInterestedInGoft = tmp.wIsInterestedInGoft, 
+				wIsBindingMobileSunApps = tmp.wIsBindingMobileSunApps, wIsNameCardProvided = tmp.wIsNameCardProvided, wOverseasVIPExp = tmp.wOverseasVIPExp, wOverseasVIPExpDtl = tmp.wOverseasVIPExpDtl, 
+				wAgentType = tmp.wAgentType, wLevelType = tmp.wLevelType, wHoldStoreCashChip = tmp.wHoldStoreCashChip, wOperateAppsPwd = tmp.wOperateAppsPwd, wFailCnt = tmp.wFailCnt, 
+				wOperateAppsDeviceID = tmp.wOperateAppsDeviceID, wTelSMS_OpIntroducer = tmp.wTelSMS_OpIntroducer, wStoreNegativeAmt = tmp.wStoreNegativeAmt, 
+                --wIVRPwd = tmp.wIVRPwd, 
+                wIVRPwd = CASE WHEN ISNULL(tmp.wIVRPwd, '') = '' THEN a.wIVRPwd ELSE tmp.wIVRPwd END,
+                wOccupation = tmp.wOccupation, wAssetsReport = tmp.wAssetsReport, wOverseasTimes = tmp.wOverseasTimes, wOverseasArea = tmp.wOverseasArea, wOverseasFrequency = tmp.wOverseasFrequency, 
+				wOtherCageCredit = tmp.wOtherCageCredit, wOtherCage = tmp.wOtherCage, wOtherCageType = tmp.wOtherCageType, wPost = tmp.wPost, wAuShopping = tmp.wAuShopping, wTelSMS_Foreign = tmp.wTelSMS_Foreign, 
+				wCounty = tmp.wCounty, wIOUContractNo = tmp.wIOUContractNo, wCashIOUContractNo = tmp.wCashIOUContractNo, wRelation = tmp.wRelation, wRelativeName = tmp.wRelativeName, 
+				wRelativeDepartment = tmp.wRelativeDepartment, wAgentCreateAmt = tmp.wAgentCreateAmt, wOperateBidPwd = tmp.wOperateBidPwd, wPercentAgent = tmp.wPercentAgent, wPercentPlayer = tmp.wPercentPlayer, 
+				wIsDirectCreditAcc = [dbo].[fnCheckIsDirectCreditAcc](tmp.wAgentCodeIn, tmp.wShareGrp, tmp.wShareLevel, tmp.wType, tmp.wAgentLevel, tmp.wIOUContractNo),
+				--(CASE WHEN ((tmp.wShareGrp IN ('AA', 'XX', 'ZZ', 'EO', 'JJ', 'XBD') AND tmp.wType = 'AGENT' AND tmp.wAgentLevel = 3) OR tmp.wIOUContractNo <> '') THEN 'Y' ELSE 'N' END), 
+				wNoIVR = tmp.wNoIVR, wImportRid = tmp.wImportRid, wFormNumber = tmp.wFormNumber, wViewGrp = tmp.wViewGrp, wWeChat = tmp.wWeChat, wIDExpireDate = tmp.wIDExpireDate, wExpTerminate = tmp.wExpTerminate, 
+				wExpAutoTransfer = tmp.wExpAutoTransfer, wSMS_Remark = tmp.wSMS_Remark, wWhatsapp = tmp.wWhatsapp, wLine = tmp.wLine, wExpireDatetime = tmp.wExpireDatetime, wEliteMember = tmp.wEliteMember, 
+				wOthersIDType = tmp.wOthersIDType, wTelebetCurrCode = tmp.wTelebetCurrCode, wIsSysTelbPw = tmp.wIsSysTelbPw, wTelbCashType = tmp.wTelbCashType, wLvl2CreditContractNo= tmp.wLvl2CreditContractNo
+            FROM
+            	mAgent a
+            INNER JOIN
+            	#DataSet_agent tmp ON a.wAgentCodeIn = tmp.wAgentCodeIn;
+
+		  IF @wType = 'agent'
+			 BEGIN
+				-- if agent account terminate, also terminate the agentCard
+				IF @wStatus = 'T'
+				    BEGIN
+					   UPDATE mAgentCard
+					   SET
+						  wStatus = 'T'
+					   WHERE
+						    wAgentCodeIn = @wAgentCodeIn
+				    END
+
+				-- update auth (wAgentCode, wGroupNo, wAgentNo, wAgentCode_Src, wAgentCode_Old)
+				UPDATE mAgent
+				SET
+				    wAgentCode = @wAgentCode,
+				    wGroupNo = @wGroupNo,
+				    wAgentNo = @wAgentNo,
+				    wAgentCode_Src = @wAgentCode_Src,
+				    wAgentCode_Old = @wAgentCode_Old,
+				    wAgentCode_Display = @wAgentCode_Display,
+				    wShareGrp = @wShareGrp
+				WHERE
+					 wType = 'AUTH'
+				  AND wUpLvlAgentCodeIn = @wAgentCodeIn
+			 END
+
+		/*************************************************/
+		/******* Sync to CRM API                         */
+		/************************************************/
+		IF @wType IN ('AGENT','AUTH') BEGIN
+			declare @dAgentCodeIn varchar(14)
+			declare @dSyncCRMUrl nvarchar(3000)
+			declare @dSyncUrl nvarchar(3000)		
+			declare @dXmlRowId bigint
+			declare @pErrCode int
+			declare @pErrMsg  nvarchar(200)
+			declare @pActionType varchar(1)
+			declare @dCurDt					AS datetime = GETDATE(),
+					@dCurYearMth			AS varchar(6),
+					@dSettleExcludeLineGrp	AS nvarchar(40),									
+					@dPushVerNo				AS nvarchar(100),
+					@dCRMLicKey				AS varchar(40) = '',
+					@dApiName				AS varchar(50) = 'CRM_API_',
+					@dDataXml				AS xml,								
+					@dDataStr				AS nvarchar(max) = ''
+			set @dXmlRowId=null
+			set @dSyncCRMUrl =null
+			set @pErrCode =0
+			set @pErrMsg =''
+			set @pActionType=@pAction
+			set @dSyncCRMUrl =null
+			set @dCRMLicKey  =null
+			SELECT TOP 1 @dSyncCRMUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL';
+			SELECT TOP 1 @dCRMLicKey = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY';
+			IF @dSyncCRMUrl IS NOT NULL	and @dCRMLicKey is not null
+			BEGIN					
+				if @wType='AUTH'
+				begin
+					Select Top 1 
+						@dAgentCodeIn = wAgentCodeIn,
+						@dXmlRowId = RowID 
+					from 
+						dbo.mAgent 
+					where wAgentCode =@wAgentCode 
+						and wType='AGENT' 
+						and wStatus ='A'
+				end				
+				else				
+					Select Top 1 @dAgentCodeIn=wAgentCodeIn, @dXmlRowId=RowID FROM #DataSet_Agent
+				--SELECT TOP 1 @dAgentCodeIn=wAgentCodeIn FROM dbo.mAgent WHERE RowID = @dXmlRowId
+			
+				SET @dSyncUrl = @dSyncCRMUrl + '/api/updateAgent'+'?key='+@dCRMLicKey	
+				SET @dApiName = @dApiName + 'Agent'
+				--SET @dDataStr = 'AgentId='+@dAgentCodeIn
+				SET @dDataStr = '{"AgentId":"'+@dAgentCodeIn+'"}'
+
+				EXEC [spa].[WriteApiLog] 
+					@pCompNo = @pRowCompNo,
+					@pApiName = @dApiName,
+					@pQueryStr = @dSyncUrl,
+					@pPostData = @dDataStr,
+					@pTranType = 'O',
+					@pSrc = 'MARY',
+					@pResponse = '',
+					@pFailCnt = 0,
+					@pReferRID = @dXmlRowId,
+					@pStatus = 'O',
+					@pActionDt = NULL,
+					@pType = 'SYNC',
+					@pRtnCode = @pErrCode OUTPUT,
+					@pErrMsg = @pErrMsg OUTPUT
+			END
+		END
+		/**********************************************************/
+
+		  /************************************************/
+		  -- send Email when agent info change
+		  DECLARE @sRecipients VARCHAR(MAX)
+		  DECLARE @sSubject NVARCHAR(100)
+		  DECLARE @sMessage NVARCHAR(200)
+		  BEGIN TRY			 
+			 -----------------------------------------------------------------------------
+			 -- agent code, name changed
+			 SELECT
+				   @sRecipients = wValue
+				FROM mSysTable
+				WHERE wItemCode = 'NOTIFY_AG_CHG' AND wType = 'EMAIL'
+			 
+			 IF @sRecipients != ''
+					AND ISNULL(@wAuthIdentity, '') != 'ASSISTANT'
+					AND ISNULL(@wAuthIdentity, '') != 'BOSS'
+					AND (@vOrgAgentCode <> @wAgentCode
+						  OR @vOrgAgentCName <> @wCName
+						  OR @vOrgAgentEName <> @wEName)
+			 BEGIN
+				SET @sSubject = N'戶口更改 ' + @vOrgAgentCode
+				SET @sMessage = (CASE WHEN @vOrgAgentCode <> @wAgentCode THEN N'戶口編號 : ' + @vOrgAgentCode + N' -> ' + @wAgentCode + CHAR(13) + CHAR(10) ELSE '' END) + 
+								(CASE WHEN @vOrgAgentCName <> @wCName THEN N'中文名稱 : ' + @vOrgAgentCName + N' -> ' + @wCName + CHAR(13) + CHAR(10) ELSE '' END) + 
+								(CASE WHEN @vOrgAgentEName <> @wEName THEN N'英文名稱 : ' + @vOrgAgentEName + N' -> ' + @wEName ELSE '' END) 			
+				--
+				EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients = @sRecipients,
+					@subject = @sSubject,
+				    @body = @sMessage,
+				    @body_format = 'TEXT';
+			 END
+
+			 -----------------------------------------------------------------------------
+			 -- agent code, name changed
+			 SELECT
+				   @sRecipients = wValue
+				FROM mSysTable
+				WHERE wItemCode = 'NOTIFY_AG_CR_CHG' AND wType = 'EMAIL'
+			 
+			 IF @sRecipients != ''
+					AND ISNULL(@wAuthIdentity, '') != 'ASSISTANT'
+					AND ISNULL(@wAuthIdentity, '') != 'BOSS'
+					AND (@vOrgStoreNegativeAmt <> ISNULL(@wStoreNegativeAmt,0))
+			 BEGIN
+				SET @sSubject = N'戶口可負數更改'
+				SET @sMessage = N'戶口編號 : ' + @wAgentCode + CHAR(13) + CHAR(10) +
+								N'戶口名稱 : ' + @wCName + CHAR(13) + CHAR(10) +
+								N'可負數額 : ' + dbo.FormatNumber(@vOrgStoreNegativeAmt, default, default) + 
+											 N' -> ' + dbo.FormatNumber(ISNULL(@wStoreNegativeAmt,0), default, default) + CHAR(13) + CHAR(10) +
+								N'經手人 : ' + isnull((select top 1 isnull(wCName,'') + ' (' + wUsrID + ')' from mUsr Where RowID= @wUpdBy),'') + CHAR(13) + CHAR(10) +
+								N'授權人 : ' + isnull((select top 1 isnull(wCName,'') + ' (' + wUsrID + ')' from mUsr Where RowID= @wAuthBy),'')			
+				--
+				EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients = @sRecipients,
+					@subject = @sSubject,
+				    @body = @sMessage,
+				    @body_format = 'TEXT';
+			 END
+			 ---------------------
+		  END TRY
+		  BEGIN CATCH
+		  END CATCH
+	   /************************************************/
+	   END
+
+
+	/* use in Rollsmary
+	IF (@pAction='U' AND @wType IN('AGENT','AUTH','STORE')) OR (@pAction='D' AND @wType IN('AGENT','AUTH')) AND @pIsSyncOthLineGrp = 1
+	BEGIN
+		EXEC spa.SynRecToOthLineGrp
+		--(
+			@pCompMainNo	 = @pRowCompNo,
+			@pTableName		 = 'mAgent',
+			@pRowId			 = @RowID,
+			@pActionType	 = @pAction, -- I/U/D
+			@pAgentLineGrp	 = @wLineGrp,
+			@pSyncType		 = 'AGENTONLY',  --'DEFAULT', 'PHOTOONLY', 'AGENTONLY'
+			@pIsPostNow		 = 0,
+			@pErrCode		 = @pRtnCode OUTPUT,
+			@pErrMsg		 = @pErrMessage OUTPUT
+		--)
+	END
+	IF @pRtnCode <> 0 RAISERROR (@pErrMessage, 16, 1);
+	*/
+
+    -- Delete    
+	IF @pAction = 'D' BEGIN
+				  SELECT
+					    @wAgentCodeIn = wAgentCodeIn,
+					    @wCompNo = wCompNo,
+					    @wCageCodeIn = wCageCodeIn,
+					    @wSubCode = wSubCode,
+					    @wCName = wCName,
+					    @wEName = wEName,
+					    @wType = wType,
+					    @wStatus = wStatus,
+					    @wIsShareGrp = wIsShareGrp,
+					    @wShareLevel = wShareLevel
+				  FROM mAgent
+				  WHERE RowID = @RowID
+				  DELETE FROM mAgentLevel
+				  WHERE
+					   wAgentCodeIn = @wAgentCodeIn
+				  DELETE FROM mAgent
+				  WHERE
+					   wAgentCodeIn = @wAgentCodeIn
+
+	END
+  
+	-- Update eUsrSMSTel     
+	EXEC spa.SetUsrSMSTel @pUsrSMSTel,@pRowCompNo,NULL,@pRtnCode OUTPUT,@pErrMessage OUTPUT, 'N'
+
+    -- Update eUsrSMSGroupSet             
+	EXEC spa.SetUsrSMSGroupSet @pUsrSMSGroupSet,@pRowCompNo,NULL,@pRtnCode OUTPUT,@pErrMessage OUTPUT, 'N'
+	  
+    --Tran Log
+	SELECT @sAgentXmlNew =
+				(SELECT TOP 1 * 
+					FROM [dbo].[mAgent]
+					WHERE RowID = @RowID
+						FOR XML RAW('Record'), ROOT('DataSet'));
+
+	EXEC [spa].[ProcessTranLog] 'mAgent', @RowID, @pAction, @sAgentXmlNew, @sAgentXMLOrg, @pRtnCode OUTPUT, @pErrMessage OUTPUT;
+	
+
+	IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+	    COMMIT
+	END
+    
+    set @pRtnCode = 0
+    set @pErrMessage = 'OK'
+	
+    
+    RETURN 0
+        
+end try
+
+begin CATCH
+
+	DECLARE 
+	    @sErrorNum INT, 
+	    @sCatchErrorMessage NVARCHAR(4000), 
+	    @xstate INT,
+	    @sProcedureName VARCHAR(100),
+	    @sRtnCodeLog INT,
+	    @sErrMessageLog NVARCHAR(4000)
+	        
+			 
+	Set @sErrorNum = ERROR_NUMBER()
+	Set @sCatchErrorMessage = ERROR_MESSAGE()
+	Set @xstate = XACT_STATE()
+	Set @sProcedureName = OBJECT_NAME(@@PROCID)
+			
+	IF ISNULL(@pErrCode, 0) = 0 BEGIN
+	    SET @pErrCode = 999;
+	END
+	SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+
+	PRINT @sErrorNum
+	PRINT @sCatchErrorMessage
+
+	IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
+		-- transaction created within this sp
+	    ROLLBACK;
+	END
+
+	declare @vLogInfo nvarchar(max)
+	set @vLogInfo = CAST(@pMAgent AS NVARCHAR(MAX))
+	        
+	-- Write Log
+	EXEC spa.WriteErrorLog @pRowCompNo, @pRowCompNo, @vLogInfo, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+	
+    RETURN -1
+
+END CATCH
+--ENDREGION
+GO

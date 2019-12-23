@@ -1,0 +1,149 @@
+--mFlowSet
+BEGIN TRAN
+	UPDATE fs
+	SET fs.wQueryForNew =
+	N'DECLARE @sAgentCodeIn VARCHAR(14),
+		@sCurrCode VARCHAR(3),
+		@sChipCode VARCHAR(10),
+		@sCompNo INT,
+		@sCageCodeIn VARCHAR(14),
+		@sCardCode VARCHAR(5)
+
+	IF EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = ''IS_ENABLE_SCMV3'' AND wValue = ''Y'')
+	   AND EXISTS(SELECT 1 FROM dbo.ePropsChipTran WHERE wChipCode = ''TB'' AND wType = ''TELEBET_CHIP'' AND RowID = @pPropsChipRowID)
+	BEGIN
+		SELECT @sAgentCodeIn = mst.wValue 
+		FROM dbo.mSysTable mst
+		WHERE mst.wItemCode = ''PROPS_CHIP_ACCT_SCMV3''
+	END
+	ELSE 
+	BEGIN
+		SELECT @sAgentCodeIn = mst.wValue 
+		FROM dbo.mSysTable mst
+		WHERE mst.wItemCode = ''PROPS_CHIP_ACCT''
+	END
+
+	SELECT @sCompNo = epct.wCompNo,
+	@sCageCodeIn = epct.wCageCodeIn,
+	@sCurrCode = epct.wCurrCode,
+	@sChipCode = epct.wChipCode
+	FROM dbo.ePropsChipTran epct
+	WHERE epct.RowID = @pPropsChipRowID
+
+	SELECT TOP 1 @sCardCode = ert.wCardCode 
+	FROM dbo.eRollTran ert
+	WHERE ert.wCompNo = @sCompNo
+	AND ert.wCageCodeIn = @sCageCodeIn
+	AND ert.wCurrCode = @sCurrCode
+	AND ert.wChipCode = @sChipCode
+	AND ert.wAgentCodeIn = @sAgentCodeIn
+	AND ert.wStatus = ''O''
+	ORDER BY ert.wInDateTime DESC 
+
+	SELECT wFunctionCd = ''COUNTERROLLING'',
+		@sAgentCodeIn AS bAgentCodeIn,
+		wAmount = epct.wAmount,
+		wChipCode = epct.wChipCode,
+		wCurrCode = epct.wCurrCode,
+		wPlayType = ''TEL'',
+		wEPlayType = epct.wEPlayType
+		wCompNo = epct.wCompNo,
+		wTranType = epct.wTranType,
+		wPropsChipRowID = epct.RowID,
+		@sCardCode AS wCardCode
+	FROM dbo.ePropsChipTran epct
+	WHERE epct.RowID = @pPropsChipRowID',
+	fs.wParamInField = 'bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wPlayType=wPlayType,wEPlayType=wEPlayType,wCompNo=wCompNo,wTranType=wTranType,wChipCode=wChipCode,wPropsChipRowID=wPropsChipRowID,wCardCode=wCardCode'
+	FROM RollsMary.dbo.mFlowSet  fs
+	WHERE fs.wFlowCd = 'PropsChip' AND fs.wFunctionCd = 'COUNTERROLLING'
+
+
+--- Update 2019-03-06 14:43:08
+	UPDATE fs
+	SET fs.wQueryForNew =
+	 N'DECLARE @sAgentCodeIn VARCHAR(14),
+			@sCurrCode VARCHAR(3),
+			@sChipCode VARCHAR(10),
+			@sCompNo INT,
+			@sCageCodeIn VARCHAR(14),
+			@sCardCode VARCHAR(5)
+
+		IF EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = ''IS_ENABLE_SCMV3'' AND wValue = ''Y'')
+		   AND EXISTS(SELECT 1 FROM dbo.ePropsChipTran WHERE wEPlayType = ''TB'' AND wType = ''TELEBET_CHIP'' AND RowID = @pPropsChipRowID)
+		BEGIN
+			SELECT @sAgentCodeIn = mst.wValue 
+			FROM dbo.mSysTable mst
+			WHERE mst.wItemCode = ''PROPS_CHIP_ACCT_SCMV3''
+		END
+		ELSE 
+		BEGIN
+			SELECT @sAgentCodeIn = mst.wValue 
+			FROM dbo.mSysTable mst
+			WHERE mst.wItemCode = ''PROPS_CHIP_ACCT''
+		END
+
+		SELECT @sCompNo = epct.wCompNo,
+		@sCageCodeIn = epct.wCageCodeIn,
+		@sCurrCode = epct.wCurrCode,
+		@sChipCode = epct.wChipCode
+		FROM dbo.ePropsChipTran epct
+		WHERE epct.RowID = @pPropsChipRowID
+
+		SELECT TOP 1 @sCardCode = ert.wCardCode 
+		FROM dbo.eRollTran ert
+		WHERE ert.wCompNo = @sCompNo
+		AND ert.wCageCodeIn = @sCageCodeIn
+		AND ert.wCurrCode = @sCurrCode
+		AND ert.wChipCode = @sChipCode
+		AND ert.wAgentCodeIn = @sAgentCodeIn
+		AND ert.wStatus = ''O''
+		ORDER BY ert.wInDateTime DESC 
+		SELECT wFunctionCd = ''COUNTERROLLING'',
+			@sAgentCodeIn AS bAgentCodeIn,
+			wAmount = epct.wAmount,
+			wChipCode = epct.wChipCode,
+			wCurrCode = epct.wCurrCode,
+			wPlayType = ''TEL'',
+			wEPlayType = epct.wEPlayType,
+			wCompNo = epct.wCompNo,
+			wTranType = epct.wTranType,
+			wPropsChipRowID = epct.RowID,
+			@sCardCode AS wCardCode
+		FROM dbo.ePropsChipTran epct
+		WHERE epct.RowID = @pPropsChipRowID' 																		   
+	  FROM RollsMary.dbo.mFlowSet  fs
+	  WHERE fs.wFlowCd = 'PropsChip' AND fs.wFunctionCd = 'COUNTERROLLING'
+
+
+	UPDATE fs
+	SET fs.wQueryForNew = 
+	N'DECLARE @sAgentCodeIn VARCHAR(14)
+
+	IF EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = ''IS_ENABLE_SCMV3'' AND wValue = ''Y'')
+	   AND EXISTS(SELECT 1 FROM dbo.ePropsChipTran WHERE wEPlayType = ''TB'' AND wType = ''TELEBET_CHIP'' AND RowID = @pPropsChipRowID)
+	BEGIN
+		SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+		WHERE mst.wItemCode = ''PROPS_CHIP_ACCT_SCMV3''
+	END
+	ELSE 
+	BEGIN
+		SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+		WHERE mst.wItemCode = ''PROPS_CHIP_ACCT''
+	END
+
+	SELECT wFunctionCd = ''FINANCIAL_CENTRE'',
+		@sAgentCodeIn AS bAgentCodeIn,
+		wAmount = epct.wAmount,
+		wChipCode = epct.wChipCode,
+		wCurrCode = epct.wCurrCode,
+		wPlayType = ''LIVE'',
+		wCompNo = epct.wCompNo,
+		wTranType = epct.wTranType,
+		wPropsChipRowID = epct.RowID
+	FROM dbo.ePropsChipTran epct
+	WHERE epct.RowID = @pPropsChipRowID' 
+ 	FROM RollsMary.dbo.mFlowSet  fs
+	  WHERE fs.wFlowCd = 'PropsChip' AND fs.wFunctionCd = 'FINANCIAL_CENTRE'
+COMMIT;
+
+	   

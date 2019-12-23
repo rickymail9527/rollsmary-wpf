@@ -1,0 +1,5 @@
+﻿[spq].[GetAgentFurtherInfoByAgentCode_UserControl]
+[spq].[GetAgentSummary]
+[spq].[GetRptHighDepositAgentLst]
+[spq].[GetHighDepositAgentLst]
+

@@ -1,0 +1,50 @@
+﻿DECLARE @sRuningIndex INT = 1,
+		@sRecCount INT = 0,
+		@sAgentCodeIn VARCHAR(14),
+		@sPostData NVARCHAR(MAX),
+		@pRtnCode INT,
+        @pErrMsg NVARCHAR(2000);
+
+DECLARE @sAgentCodeInTemp TABLE(
+	wRowNum INT IDENTITY(1,1),
+	wAgentCodeIn VARCHAR(14)
+) 
+
+INSERT INTO @sAgentCodeInTemp
+(
+    wAgentCodeIn
+)
+SELECT ma.wAgentCodeIn
+FROM RollsMary.dbo.mAgent ma
+WHERE ma.wAgentLevel = 3 AND
+	  ma.wType = 'AGENT' AND
+	  ma.wStatus IN ('A','I')
+
+ 
+SELECT @sRecCount = COUNT(1) FROM @sAgentCodeInTemp
+
+WHILE @sRuningIndex <= @sRecCount BEGIN
+	
+	SELECT @sAgentCodeIn = wAgentCodeIn
+	FROM @sAgentCodeInTemp
+	WHERE wRowNum = @sRuningIndex
+
+	SET @sPostData = CONCAT('{"userType":"AGENT","agentCodeIn":"',@sAgentCodeIn,'"}');
+
+	EXEC RollsMary.spa.WriteApiLog @pCompNo = 0,                       -- int
+                     @pApiName = 'SUNERP_API_SCMv3_ResetPassword',                     -- varchar(50)
+                     @pQueryStr = N'http://10.201.80.11:8914',                   -- nvarchar(max)
+                     @pPostData = @sPostData,                   -- nvarchar(max)
+                     @pTranType = 'O',                    -- varchar(1)
+                     @pSrc = 'SUNERP',                         -- varchar(10)
+                     @pResponse = N'',                   -- nvarchar(max)
+                     @pFailCnt = 0,                      -- int
+                     @pReferRID = 0,                     -- bigint
+                     @pStatus = 'O',                      -- varchar(1)
+                     @pActionDt = NULL, -- datetime2(7)
+                     @pType = '',                        -- varchar(10)
+                     @pRtnCode = @pRtnCode OUTPUT,      -- int
+                     @pErrMsg = @pErrMsg OUTPUT         -- nvarchar(2000)
+    SET @sRuningIndex = @sRuningIndex + 1;
+END   
+
