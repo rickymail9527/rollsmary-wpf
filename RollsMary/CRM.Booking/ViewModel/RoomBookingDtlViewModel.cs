@@ -2926,6 +2926,7 @@ namespace CRM.Booking.ViewModel {
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
+                case "ST-WC": // Sun Travel-WeChat
                     BookingRoomResult.wActualTotalAmount = TotalAmount;
                     break;
                 case "GC": //Gifts from company
