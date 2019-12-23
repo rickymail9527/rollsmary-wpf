@@ -584,18 +584,13 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomAllotmentDailyRecord")]
-        GetRoomAllotmentDailyRecordRp GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelAllotmentDailyLst")]
+        GetHotelAllotmentDailyLstRp GetHotelAllotmentDailyLst(GetHotelAllotmentDailyLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetRoomAllotmentDailyRecord")]
         SetRoomAllotmentDailyRecordRp SetRoomAllotmentDailyRecord(SetRoomAllotmentDailyRecordRt pRt, ActionType pType);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelAllotmentDailyRecord")]
-        GetHotelAllotmentDailyRecordRp GetHotelAllotmentDailyRecord(GetHotelAllotmentDailyRecordRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -610,7 +605,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRoomAllotmentNoServiceCounter")]
-        GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt);
+        GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentNoServiceCounterRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -796,8 +791,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetEventCalendarSummary")]
-        GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRoomEventLst")]
+        GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

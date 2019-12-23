@@ -1281,6 +1281,9 @@ namespace RollsMary.Core.CoreService {
         private string wDeptField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeskTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDomainField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1303,6 +1306,9 @@ namespace RollsMary.Core.CoreService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPassField;
@@ -1551,6 +1557,19 @@ namespace RollsMary.Core.CoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeskTel {
+            get {
+                return this.wDeskTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeskTelField, value) != true)) {
+                    this.wDeskTelField = value;
+                    this.RaisePropertyChanged("wDeskTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wDomain {
             get {
                 return this.wDomainField;
@@ -1650,6 +1669,19 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.wNameField, value) != true)) {
                     this.wNameField = value;
                     this.RaisePropertyChanged("wName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNickName {
+            get {
+                return this.wNickNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNickNameField, value) != true)) {
+                    this.wNickNameField = value;
+                    this.RaisePropertyChanged("wNickName");
                 }
             }
         }
@@ -10288,6 +10320,119 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSDisplayTypeListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetSMSDisplayTypeListRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Core.CoreService.GetSMSDisplayTypeListResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Core.CoreService.GetSMSDisplayTypeListResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSDisplayTypeListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.CoreContext")]
+    [System.SerializableAttribute()]
+    public partial class GetSMSDisplayTypeListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DisplayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char RecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TitleField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DisplayType {
+            get {
+                return this.DisplayTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DisplayTypeField, value) != true)) {
+                    this.DisplayTypeField = value;
+                    this.RaisePropertyChanged("DisplayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char RecStatus {
+            get {
+                return this.RecStatusField;
+            }
+            set {
+                if ((this.RecStatusField.Equals(value) != true)) {
+                    this.RecStatusField = value;
+                    this.RaisePropertyChanged("RecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Title {
+            get {
+                return this.TitleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TitleField, value) != true)) {
+                    this.TitleField = value;
+                    this.RaisePropertyChanged("Title");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetRoleFunctionList_OfflineRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
     [System.SerializableAttribute()]
     public partial class GetRoleFunctionList_OfflineRp : RollsMary.Base.BaseService.BaseListRp {
@@ -18222,6 +18367,12 @@ namespace RollsMary.Core.CoreService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetHoldChipTranCount", ReplyAction="http://tempuri.org/ICoreService/GetHoldChipTranCountResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetHoldChipTranCountRp> GetHoldChipTranCountAsync(RollsMary.Core.CoreService.GetHoldChipTranCountRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetSMSDisplayTypeList", ReplyAction="http://tempuri.org/ICoreService/GetSMSDisplayTypeListResponse")]
+        RollsMary.Core.CoreService.GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetSMSDisplayTypeList", ReplyAction="http://tempuri.org/ICoreService/GetSMSDisplayTypeListResponse")]
+        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetSMSDisplayTypeListRp> GetSMSDisplayTypeListAsync();
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -18753,6 +18904,14 @@ namespace RollsMary.Core.CoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetHoldChipTranCountRp> GetHoldChipTranCountAsync(RollsMary.Core.CoreService.GetHoldChipTranCountRt pRt) {
             return base.Channel.GetHoldChipTranCountAsync(pRt);
+        }
+        
+        public RollsMary.Core.CoreService.GetSMSDisplayTypeListRp GetSMSDisplayTypeList() {
+            return base.Channel.GetSMSDisplayTypeList();
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetSMSDisplayTypeListRp> GetSMSDisplayTypeListAsync() {
+            return base.Channel.GetSMSDisplayTypeListAsync();
         }
     }
 }

@@ -913,5 +913,18 @@ namespace RollsMary.Core.Service {
 
             return _rtn;
         }
+
+        public GetSMSDisplayTypeListRp GetSMSDisplayTypeList() {
+            GetSMSDisplayTypeListRp _rtn;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSDisplayTypeList();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

@@ -77,7 +77,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -293,6 +293,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="App_Start\WebApiValidatorFactory.cs" />
     <Compile Include="Controllers\V1\ApiAgentController.cs" />
+    <Compile Include="Controllers\V1\ApiNonStandardLossNoticeController.cs" />
     <Compile Include="Controllers\V1\ApiCreditApplicationController.cs" />
     <Compile Include="Controllers\V1\ApiGeneralController.cs" />
     <Compile Include="Controllers\V1\ApiSUNController.cs" />
@@ -353,10 +354,15 @@
     <Compile Include="DomainService\Agent\IAgentRepository.cs" />
     <Compile Include="DomainService\Agent\IAgentService.cs" />
     <Compile Include="DomainService\Base\BaseRepository.cs" />
+    <Compile Include="DomainService\NonStandardLossNotice\NonStandardLossNoticeRepository.cs" />
+    <Compile Include="DomainService\NonStandardLossNotice\NonStandardLossNoticeService.cs" />
+    <Compile Include="DomainService\NonStandardLossNotice\INonStandardLossNoticeRepository.cs" />
+    <Compile Include="DomainService\NonStandardLossNotice\INonStandardLossNoticeService.cs" />
     <Compile Include="DomainService\CreditApplication\CreditApplicationRepository.cs" />
     <Compile Include="DomainService\CreditApplication\CreditApplicationService.cs" />
     <Compile Include="DomainService\CreditApplication\ICreditApplicationRepository.cs" />
     <Compile Include="DomainService\CreditApplication\ICreditApplicationService.cs" />
+    <Compile Include="DomainService\OptionList\CompanyOptionRepository.cs" />
     <Compile Include="DomainService\OptionList\LoyalityRatingOptionRepository.cs" />
     <Compile Include="DomainService\OptionList\LookupOptionRepository.cs" />
     <Compile Include="DomainService\OptionList\AddressListOptionRepository.cs" />
@@ -383,6 +389,7 @@
     <Compile Include="Info\DataAccessObject.cs" />
     <Compile Include="Models\ApiAgent\FileInfoRt.cs" />
     <Compile Include="Models\ApiAgent\GetCageAndAgentMDInfo.cs" />
+    <Compile Include="Models\ApiCreditApplication\SetCreditApplicationResubmittedRt.cs" />
     <Compile Include="Models\ApiGeneral\GetDocumentByCategoryTypeRp.cs" />
     <Compile Include="Models\ApiGeneral\GetDocumentByRowIDRp.cs" />
     <Compile Include="Models\ApiGeneral\DownloadDocumentRt.cs" />
@@ -438,6 +445,20 @@
     <Compile Include="Models\ApiGeneral\GetOptionListRp.cs" />
     <Compile Include="Models\ApiGeneral\GetOptionListRt.cs" />
     <Compile Include="Models\ApiGeneral\OptionView.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeRt.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeTotalByStatusRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeListByStatusRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeListByStatusRt.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeTotalByStatusRt.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeTotalItemRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeBaseRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeListItemAgentLabel.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeListItemRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\SetNonStandardLossNotice.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\SetNonStandardLossNoticeBase.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\SetNonStandardLossNoticeRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\SetNonStandardLossNoticeRt.cs" />
     <Compile Include="Models\ApiSUN.cs" />
     <Compile Include="Models\ApiSUNCRM\setGift.cs" />
     <Compile Include="Models\ApiSUNCRM\SUNCRMApiBase.cs" />
@@ -449,13 +470,25 @@
     <Compile Include="Models\ApiSUNTrip\SetBookingHotel.cs" />
     <Compile Include="Models\ApiSUNTrip\SetHotelRequest.cs" />
     <Compile Include="Models\ApiSUNTrip\SUNTripApiBase.cs" />
+    <Compile Include="Models\ApiSUNTrip\UpdateHotelRequest.cs" />
     <Compile Include="Models\ApiSUNVIP\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />
     <Compile Include="Models\ApiSUNVIP\getDeptRoomRequestRecordList.cs" />
     <Compile Include="Models\ApiSUNVIP\GetRequestOrderList.cs" />
-    <Compile Include="Models\ApiSUN\GetAgentByAgentCode_UserControlRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetAgentByAgentCode_UserControlRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByNoticeGrpRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetTotalCreditApplicationsRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByRowIDRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetGroupContact_ByAgentCodeInRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\SetCreditControlNoticeRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetAgentInfoByQRRt.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByNoticeGrpRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByRowIDRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetGroupContact_ByAgentCodeInRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditNoticeGroupListRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\SetCreditControlNoticeRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetTotalCreditApplicationsRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetAgentInfoByQRRp.cs" />
     <Compile Include="Models\AutoMapper\AutoMapperBase.cs" />
     <Compile Include="Models\AutoMapper\IAutoMapper.cs" />
@@ -605,6 +638,12 @@
     <Compile Include="Validator\AgentMD\SetEAgentMDCompInfoValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDInfoBaseValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDRtValidator.cs" />
+    <Compile Include="Validator\NonStandardLossNotice\GetNonStandardLossNoticeListByStatusRtValidator.cs" />
+    <Compile Include="Validator\NonStandardLossNotice\GetNonStandardLossNoticeRtValidator.cs" />
+    <Compile Include="Validator\NonStandardLossNotice\GetNonStandardLossNoticeTotalByStatusRtValidator.cs" />
+    <Compile Include="Validator\NonStandardLossNotice\SetNonStandardLossNoticeRtValidator.cs" />
+    <Compile Include="Validator\NonStandardLossNotice\SetNonStandardLossNoticeValidator.cs" />
+    <Compile Include="Validator\CreditApplication\SetCreditApplicationResubmittedRtValidator.cs" />
     <Compile Include="Validator\General\DownloadDocumentRtValidator.cs" />
     <Compile Include="Validator\Agent\GetAgentDocumentListRtValidator.cs" />
     <Compile Include="Validator\Agent\SetDocumentsRtValidator.cs" />
@@ -657,7 +696,9 @@
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CRMReportService\" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="DataContext\SUNVIP.dbml.layout">
       <DependentUpon>SUNVIP.dbml</DependentUpon>
@@ -668,9 +709,7 @@
       <DependentUpon>SUNMDKPI.dbml</DependentUpon>
     </None>
   </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\CRMReportService\" />
-  </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

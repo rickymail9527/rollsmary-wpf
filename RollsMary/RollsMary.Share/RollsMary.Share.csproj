@@ -118,6 +118,9 @@
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
     <Compile Include="Global\Constants\DocumentStatus.cs" />
     <Compile Include="Global\Constants\CreditApplicationStatus.cs" />
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
@@ -177,11 +180,14 @@
     <Compile Include="Global\Constants\DocumentType.cs" />
     <Compile Include="Global\Constants\LookupType.cs" />
     <Compile Include="Global\Constants\IsNew.cs" />
+    <Compile Include="Global\Constants\NonStandardLossNotice.cs" />
     <Compile Include="Global\Constants\RecordStatus.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
     <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
+    <Compile Include="Global\OptionLst\HighDepositLvlOptLst.cs" />
+    <Compile Include="Global\OptionLst\HighLevelOptLst.cs" />
     <Compile Include="Global\OptionLst\MDYearLst.cs" />
     <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
     <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
@@ -193,6 +199,7 @@
     <Compile Include="Global\OptionLst\LogTypeBlackListOptLst.cs" />
     <Compile Include="Global\OptionLst\NationalityOptionLst.cs" />
     <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerCommAmtTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerTableTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
@@ -264,9 +271,13 @@
     <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
+    <Compile Include="Global\OptionLst\RollTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoveStoreTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoveTranTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\SeatNumberList.cs" />
+    <Compile Include="Global\OptionLst\SUNERPLookUpItem\LookUpItemRecStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />
@@ -1700,9 +1711,7 @@
     <Resource Include="Resources\Images\Calendar_Car.png" />
     <Resource Include="Resources\Images\Calendar_Complaints.png" />
     <Resource Include="Resources\Images\Calendar_Contact.png" />
-    <Resource Include="Resources\Images\Calendar_Flight.png" />
     <Resource Include="Resources\Images\Calendar_Gift.png" />
-    <Resource Include="Resources\Images\Calendar_Hotel.png" />
     <Resource Include="Resources\Images\Calendar_In.png" />
     <Resource Include="Resources\Images\Calendar_On.png" />
     <Resource Include="Resources\Images\Calendar_OnFloor.png" />
@@ -1851,6 +1860,59 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\IOU_Return_Mac.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\groupContact.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Card_A01.jpg" />
+    <Resource Include="Resources\Images\Card_A02.jpg" />
+    <Resource Include="Resources\Images\Card_A03.jpg" />
+    <Resource Include="Resources\Images\Card_A04.jpg" />
+    <Resource Include="Resources\Images\Card_G01.jpg" />
+    <Resource Include="Resources\Images\Card_G03.jpg" />
+    <Resource Include="Resources\Images\Card_G05.jpg" />
+    <Resource Include="Resources\Images\Card_G06.jpg" />
+    <Resource Include="Resources\Images\Card_N01.jpg" />
+    <Resource Include="Resources\Images\Card_S01.jpg" />
+    <Resource Include="Resources\Images\Card_S02.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-consume%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-consume%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-consume.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-down-arrow-light-blue.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-Dropdown-Blue.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Advice.png" />
+    <Resource Include="Resources\Images\Calendar_Ferry.png" />
+    <Resource Include="Resources\Images\Calendar_Gaming.png" />
+    <Resource Include="Resources\Images\Calendar_Helicopter.png" />
+    <Resource Include="Resources\Images\Calendar_Poker.png" />
+    <Resource Include="Resources\Images\Calendar_Request.png" />
+    <Resource Include="Resources\Images\Calendar_Restaurant.png" />
+    <Resource Include="Resources\Images\Calendar_Star.png" />
+    <Resource Include="Resources\Images\Calendar_Ticket.png" />
+    <Resource Include="Resources\Images\Calendar_Train.png" />
+    <Resource Include="Resources\Images\Calendar_Vip.png" />
+    <Resource Include="Resources\Images\Calendar_Yacht.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-inprogress-agent_activity_mark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-up-arrow-light-blue.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Card_G02.jpg" />
+    <Resource Include="Resources\Images\Card_G04.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Flight.png" />
+    <Resource Include="Resources\Images\Calendar_Hotel.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

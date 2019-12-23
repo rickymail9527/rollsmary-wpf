@@ -319,7 +319,6 @@ namespace CRM.Booking.Service {
         }
         #endregion
 
-
         #region 簽證
         public ActionBookingVisaRp ActionBookingVisa(ActionBookingVisaRt pRt, long pBookingRid, ActionType pType) {
             return this.Invoke(_client => _client.ActionBookingVisa(pRt, pBookingRid, pType));
@@ -487,16 +486,12 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetHotelChangeCheckInListByRoomBookingRid(pRt));
         }
 
-        public GetRoomAllotmentDailyRecordRp GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt pRt) {
-            return this.Invoke(_client => _client.GetRoomAllotmentDailyRecord(pRt));
+        public GetHotelAllotmentDailyLstRp GetHotelAllotmentDailyLst(GetHotelAllotmentDailyLstRt pRt) {
+            return this.Invoke(_client => _client.GetHotelAllotmentDailyLst(pRt));
         }
 
         public SetRoomAllotmentDailyRecordRp SetRoomAllotmentDailyRecord(SetRoomAllotmentDailyRecordRt pRt, ActionType pType) {
             return this.Invoke(_client => _client.SetRoomAllotmentDailyRecord(pRt, pType));
-        }
-
-        public GetHotelAllotmentDailyRecordRp GetHotelAllotmentDailyRecord(GetHotelAllotmentDailyRecordRt pRt) {
-            return this.Invoke(_client => _client.GetHotelAllotmentDailyRecord(pRt));
         }
 
         public GetRoomPricingDetailsByRoomIdAllotmentIdRp GetRoomPricingDetailsByRoomIdAllotmentId(GetRoomPricingDetailsByRoomIdAllotmentIdRt pRt) {
@@ -507,7 +502,7 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetHotelDailyCheckInRecordByRoombookingId(pRt));
         }
 
-        public GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt) {
+        public GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentNoServiceCounterRt pRt) {
             return this.Invoke(_client => _client.GetRoomAllotmentNoServiceCounter(pRt));
         }
 
@@ -657,10 +652,9 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetDeptRoomCalendarSummary(pRt));
         }
 
-        public GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt) {
-            return this.Invoke(_client => _client.GetEventCalendarSummary(pRt));
+        public GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRoomEventLst(pRt));
         }
-
 
         public GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt) {
             return this.Invoke(_client => _client.GetDeptRoomWeekCalendarSummary(pRt));

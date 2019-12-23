@@ -942,12 +942,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     ShowUpLvlShare = value.wUpLvCapitalAmt > 0;
                     ShowUpLvlShareInt = value.wUpLvMthInterestAmt > 0;
                     ShowUpLvlNew = System.DateTime.UtcNow.AddHours(8).Subtract((value.wUpLvCreateDate ?? DateTime.Now)).Days < 15;
-                    ShowUpLvlHighDeposit = (value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
+                    ShowUpLvlHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvlUpLv);  //(value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
                     ShowAccountType = !string.IsNullOrEmpty(value.wAccountType);
                     ShowShare = (value.wCapitalAmt > 0);
                     ShowShareInt = (value.wMthInterestAmt > 0);
                     ShowNew = (System.DateTime.UtcNow.AddHours(8).Subtract(value.wCreateDate).Days < 15);
-                    ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
+                    //ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
+                    ShowHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvl);//2019-10-24,OP#34362,查數易添加大額，高額，巨額 label
                     ShowMarketLevelType = (value.wMarketLevelType != "EMPTY");
                     ShowLevelType = (!string.IsNullOrEmpty(value.wLevelType));
                     ShowAgentType = (!string.IsNullOrEmpty(value.wAgentType));
@@ -1925,7 +1926,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     string _wMemberDateStr = string.Empty;
                     string _wLevelDateStr = string.Empty;
                     DateTime? _wMemberDate = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).Select(s => s.wMemberDate).FirstOrDefault();
-                    if (_wMemberDate != null) {
+                    if (_wMemberDate != null && AgentSummaryData.wAccountType != "S02") {
                         _wMemberDateStr = ((DateTime)_wMemberDate).ToString(ConstantString.STR_DATE);
                         if (_wMemberDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
                             ToShowMemberDate = Lang.txtMemberDate + ":" + Lang.DatePermanent;
@@ -1938,8 +1939,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     DateTime? _wLevelDate = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).Select(s => s.wLevelDate).FirstOrDefault();
                     if (_wLevelDate != null) {
                         _wLevelDateStr = ((DateTime)_wLevelDate).ToString(ConstantString.STR_DATE);
-                        //2019-05-17 需要顯示級別日期的是 : A02, A03, S01, S02, G02
-                        string[] showLevelDatewAccountType = { "A02", "A03", "S01", "S02", "G02" };
+                        //2019-09-30，OP#32175 加了新級別，都需要顯示級別日期
+                        string[] showLevelDatewAccountType = { "A02", "A03", "A04", "G02", "G03", "G04", "G05", "G06", "S02" };
                         if (showLevelDatewAccountType.Contains(AgentSummaryData.wAccountType)) {
                             if (_wLevelDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
                                 ToShowLevelDate = Lang.txtLevelDate + ":" + Lang.DatePermanent;
@@ -2145,7 +2146,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
 
         private void EditRemarkHisData(object pRecord) {
-            Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() {
+            Check_ActionCodeProcess("EDIT", new Base.Model.EditAgentRemarkHisMessage() {
                 RowId = ((GetAgentRemarkHisForAgentSummay_MDDResult)pRecord).RowID ?? 0,
                 pActionType = 'U',
                 bActionType = ActionType.EDIT
@@ -2160,7 +2161,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private void OnAddNewAgentRemarkHisCommand() {
             try {
                 if ((!string.IsNullOrEmpty(AgentSummaryData.wAgentCodeIn)) || AgentSummaryData.wAgentCodeIn != ".") {
-                    Check_ActionCodeProcess("INSERT", new EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentSummaryData.wAgentCodeIn }, ViewModelCode.AGENTREMARKHISLST);
+                    Check_ActionCodeProcess("INSERT", new Base.Model.EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentSummaryData.wAgentCodeIn }, ViewModelCode.AGENTREMARKHISLST);
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);

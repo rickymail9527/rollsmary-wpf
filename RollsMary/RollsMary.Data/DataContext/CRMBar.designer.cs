@@ -282,6 +282,22 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pType);
 			return ((ISingleResult<SUNCRM_GetAgentCommentResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSysTable")]
+		public ISingleResult<GetSysTableResult> GetSysTable()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetSysTableResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSuggestCompAmount")]
+		public ISingleResult<GetSuggestCompAmountResult> GetSuggestCompAmount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] ref System.Nullable<decimal> pCompAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] ref System.Nullable<decimal> pThisMthCompAmount)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth, pCompAmount, pThisMthCompAmount);
+			pCompAmount = ((System.Nullable<decimal>)(result.GetParameterValue(2)));
+			pThisMthCompAmount = ((System.Nullable<decimal>)(result.GetParameterValue(3)));
+			return ((ISingleResult<GetSuggestCompAmountResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNCRM_GetAgentCheckInResult
@@ -5747,6 +5763,166 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 				if ((this._wCrtCName != value))
 				{
 					this._wCrtCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSysTableResult
+	{
+		
+		private string _wItemCode;
+		
+		private string _wDesc;
+		
+		private string _wValue;
+		
+		private string _wType;
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private string _wLocationGrp;
+		
+		public GetSysTableResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wItemCode", DbType="VarChar(50)")]
+		public string wItemCode
+		{
+			get
+			{
+				return this._wItemCode;
+			}
+			set
+			{
+				if ((this._wItemCode != value))
+				{
+					this._wItemCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDesc", DbType="NVarChar(100)")]
+		public string wDesc
+		{
+			get
+			{
+				return this._wDesc;
+			}
+			set
+			{
+				if ((this._wDesc != value))
+				{
+					this._wDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="NVarChar(3000)")]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(10)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationGrp", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wLocationGrp
+		{
+			get
+			{
+				return this._wLocationGrp;
+			}
+			set
+			{
+				if ((this._wLocationGrp != value))
+				{
+					this._wLocationGrp = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSuggestCompAmountResult
+	{
+		
+		private System.Nullable<decimal> _CompAmount;
+		
+		private System.Nullable<decimal> _ThisMthCompAmount;
+		
+		public GetSuggestCompAmountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> CompAmount
+		{
+			get
+			{
+				return this._CompAmount;
+			}
+			set
+			{
+				if ((this._CompAmount != value))
+				{
+					this._CompAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ThisMthCompAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> ThisMthCompAmount
+		{
+			get
+			{
+				return this._ThisMthCompAmount;
+			}
+			set
+			{
+				if ((this._ThisMthCompAmount != value))
+				{
+					this._ThisMthCompAmount = value;
 				}
 			}
 		}

@@ -144,5 +144,7 @@ namespace RollsMary.Core.Service {
         Task<GetRemittanceTranExchangeCountRp> GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt);
 
         Task<GetHoldChipTranCountRp> GetHoldChipTranCount(GetHoldChipTranCountRt pRt);
+
+        GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
     }
 }

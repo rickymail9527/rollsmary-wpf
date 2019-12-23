@@ -331,7 +331,6 @@ namespace RollsMary.Settlement.ViewModel {
             LoadAgent(() => {
                 LoadAgentCommByDrinkGrp();
                 LoadSettleInstantInfo();
-                LoadSettleInstantRollingInfo();
                 LoadCurrFxRate();
             });
             LoadDeductExpenseOptLst();
@@ -579,11 +578,14 @@ namespace RollsMary.Settlement.ViewModel {
                 InstantBFExpCard = cRp.wLst.Where(c => c.wType == "BFEXP_CARD").FirstOrDefault();
 
                 IsEnableMthSettle = cRp.wLst.Where(c => c.wType == "MTH_INSTANT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
+                IsMonSettle = IsEnableMthSettle;
                 IsEnableHavePoint = false;
                 _isAgentHavePoint = cRp.wLst.Where(c => c.wType == "HAVE_POINT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
 
                 if (cRp.wLst.Where(c => c.wType == "INST_CARD" && c.wLevel > 0).Count() > 0)
                     AgentVM.wAgentCodeIn = cRp.wLst.Where(c => c.wType == "INST_CARD" && c.wLevel > 0).FirstOrDefault().wInstantCodeIn;
+
+                LoadSettleInstantRollingInfo();
             }
 
             Is_CardInfo_Busy = false;

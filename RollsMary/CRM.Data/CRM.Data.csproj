@@ -63,6 +63,9 @@
     <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
+    <Reference Include="StackExchange.Redis.StrongName, Version=1.2.6.0, Culture=neutral, PublicKeyToken=c219ff1ca8c2ce46, processorArchitecture=MSIL">
+      <HintPath>..\packages\StackExchange.Redis.StrongName.1.2.6\lib\net46\StackExchange.Redis.StrongName.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
@@ -217,6 +220,7 @@
     <Compile Include="Infos\Log\LogInfo.cs" />
     <Compile Include="Infos\Marketing\MarketingInfo.cs" />
     <Compile Include="Infos\Report\ExcelReport\CorpEventReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomProgressReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomRollingReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomSummaryReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\GiftReport.cs" />
@@ -344,7 +348,7 @@
     <Compile Include="RequestModels\Booking\GetDeptRoomOptionsRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomRequestHotelLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomWeekCalendarSummaryRt.cs" />
-    <Compile Include="RequestModels\Booking\GetEventCalendarSummaryRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomEventLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseSubtypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseTypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelCheckInLstByHotelChangeRidRt.cs" />
@@ -354,6 +358,7 @@
     <Compile Include="RequestModels\Booking\GetBookingRoomByBookingHotelRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomReportRt.cs" />
+    <Compile Include="RequestModels\Booking\GetRoomAllotmentNoServiceCounterRt.cs" />
     <Compile Include="RequestModels\Booking\GetSpaListRt.cs" />
     <Compile Include="RequestModels\Booking\GetTravelPackageTypeLstRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferDtlRt.cs" />
@@ -465,7 +470,6 @@
     <Compile Include="RequestModels\Booking\GetVoucherByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingFerryByTravelPkgRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHeliByTravelPkgRidRt.cs" />
-    <Compile Include="RequestModels\Booking\GetHotelAllotmentDailyRecordRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelBookingRequestRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelChangeByBookingRoomRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelChangeCheckInListRt.cs" />
@@ -480,7 +484,7 @@
     <Compile Include="RequestModels\Booking\GetPassengerDetailListByTypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetPassengerByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetPersonTravelDocListRt.cs" />
-    <Compile Include="RequestModels\Booking\GetRoomAllotmentDailyRecordRt.cs" />
+    <Compile Include="RequestModels\Booking\GetHotelAllotmentDailyLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingRoomByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomExpensesByRoomBookingIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetCasinoByPersonRt.cs" />
@@ -692,7 +696,6 @@
     <Compile Include="RequestModels\Master\GetAllotmentHotelDtlRt.cs" />
     <Compile Include="RequestModels\Share\GetRoomAllotment_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetAllotmentHotelRt.cs" />
-    <Compile Include="RequestModels\Share\GetHotelRoom_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetHotel_ShareRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirportListForBookingRt.cs" />
     <Compile Include="RequestModels\Master\ActionStrCounterSubRt.cs" />
@@ -834,9 +837,9 @@
       <LastGenOutput>Report.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
-    <None Include="DataContext\share.dbml">
+    <None Include="DataContext\Share.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>share.designer.cs</LastGenOutput>
+      <LastGenOutput>Share.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
     <None Include="DataContext\StaticSys.dbml">
@@ -905,8 +908,8 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="DataContext\share.dbml.layout">
-      <DependentUpon>share.dbml</DependentUpon>
+    <None Include="DataContext\Share.dbml.layout">
+      <DependentUpon>Share.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>

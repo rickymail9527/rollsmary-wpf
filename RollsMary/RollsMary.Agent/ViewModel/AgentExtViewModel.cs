@@ -780,20 +780,38 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private void UpdateAgentAccountType() {
-            //AgentSummaryData.wAgentCodeIn
-
-            try {
-                var _rp = __repository.DailyAgentAccountTypeUpDownV3(new DailyAgentAccountTypeUpDownV3Rt { pAgentCodeIn = AgentSummaryData.wAgentCodeIn, pDate = null, pIsUpdate = 'Y', pIsKeepLog = 'Y' });
-                if (_rp.msg == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                } else {
-                    ShowMessage(DialogType.Error, _rp.msg);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
-            }
+            Check_ActionCodeProcess("UPDATE", new ModelBase(), ViewModelCode.AGENTEXT);
         }
         #endregion
 
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pFunctionCd == ViewModelCode.AGENTEXT) {
+                try {
+                    //OP#34846  FEATURE [新會籍] 尊悅條件更新 
+                    ParamJsonModel pJson = new ParamJsonModel() {
+                        Data = DateTime.UtcNow.AddHours(8),
+                        TestModel = 0,
+                        UpdDataSource = "AgentExtViewModel",
+                        UpdDataAction = "MANUAL_RECAL",
+                        UpdDataTableName = "",
+                        UpdDataTableRid = 0,
+                        Remark = Lang.txtUpdateAccountType,
+                        SysRemark = "#RF106 手動計算會籍",
+                        UpdBy = base.UpdateUserRid ?? 0,
+                        ReturnResultSet = "Y"
+                    };
+                    var _rp = __repository.ImmediatelyAgentAccountTypeUpDownV4(new ImmediatelyAgentAccountTypeUpDownV4Rt { pAgentList = AgentSummaryData.wAgentCodeIn, pJsonData = pJson });
+                    if (_rp.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    } else {
+                        ShowMessage(DialogType.Error, _rp.msg);
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                }
+            }
+
+        }
     }
 }

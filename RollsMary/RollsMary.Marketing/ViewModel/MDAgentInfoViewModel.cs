@@ -416,13 +416,31 @@ namespace RollsMary.Marketing.ViewModel {
             GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pRecord;
             SearchStr = _model.RowID.ToString();
 
-            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at });
+            //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at });
+
+            //GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pRecord;
+            SearchStr = "";
+            MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
+                AgentCodeIn = _model.wAgentCodeIn,
+                AgentCode_Display = _model.wAgentCode_Display,
+                AgentCName = _model.wCName
+            };
+
+            CreatePopup(typeof(Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView), "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.NONE, true, false);
+
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pParam.bData;
             SearchStr = "";
-            CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+            MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
+                AgentCodeIn = _model.wAgentCodeIn,
+                AgentCode_Display = _model.wAgentCode_Display,
+                AgentCName = _model.wCName
+            };
+
+            CreatePopup(typeof(Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView), "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.NONE, true, false);
+            //CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
         }
 
         private async void LogUserEnquiry() {

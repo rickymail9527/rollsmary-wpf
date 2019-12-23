@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -31,7 +32,9 @@ namespace CRM.Master.ViewModel {
                 __ucPagerVM.Cleanup();
             }
 
-            SearchPanelVM.Cleanup();
+            if (__searchPanelVM != null) {
+                __searchPanelVM.Cleanup();
+            }
 
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -76,7 +79,7 @@ namespace CRM.Master.ViewModel {
         public UcPagerViewModel UcPagerVM {
             get {
                 if (__ucPagerVM == null) {
-                    __ucPagerVM = new UcPagerViewModel() { PageNum = 1 };
+                    __ucPagerVM = new UcPagerViewModel() { PageNum = 1, PageSize = 100 };
                     __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
 
@@ -189,7 +192,11 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bData = HotelLst, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.HOTELSETTINGDTL };
+            ModelBase _param = new ModelBase() {
+                bData = HotelLst,
+                bActionType = ActionType.INSERT,
+                bFunctionCd = ViewModelCode.HOTELSETTINGDTL
+            };
             CreatePopup(typeof(HotelSettingDtlView), string.Empty, _param, true, ActionType.INSERT);
 
             Run_Base_Command(CommandLst.SearchCommand);
@@ -277,11 +284,7 @@ namespace CRM.Master.ViewModel {
 
         private ObservableCollection<Option> LoadIsBase() {
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
-
-            if (CRMYesNoOptionLst.Options?.Count > 0) {
-                foreach (Option _result in CRMYesNoOptionLst.Options)
-                    _lst.Add(_result);
-            }
+            _lst.AddRange(CRMYesNoOptionLst.Options);
 
             return _lst;
         }
@@ -442,7 +445,7 @@ namespace CRM.Master.ViewModel {
 
                     var _rp = await Task.Run(() => __repository.SetHotel(_rt, ActionType.DELETE));
                     if (_rp.msg != "OK") {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel", ParamIn.bActionType.ToString(), _rp.msg));
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel", ActionType.DELETE.ToString(), _rp.msg));
                     } else {
                         CRM.Share.Global.OptionLst.HotelLst.Clear();//酒店設定有更改就要清空HotelLst,以便從新Load數據
 
@@ -575,7 +578,6 @@ namespace CRM.Master.ViewModel {
 
             return _spvm;
         }
-
         #endregion
 
         #region Custom Query

@@ -4,6 +4,7 @@ using RollsMary.WebAPI.POKER.Models;
 using RollsMary.WebAPI.POKER.Models.RequestModels;
 using RollsMary.WebAPI.POKER.Models.ResponseModels;
 using System.Collections.Generic;
+using System.Net.Http;
 using System.Web.Http;
 using System.Web.Http.Results;
 
@@ -296,7 +297,104 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
             return Json(_rp);
         }
 
+        //4.1
+        [ActionName("forgotPassword")]
+        [HttpPost]
+        public JsonResult<GetForgotPasswordRp> GetForgotPassword([FromBody] GetForgotPasswordRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetForgotPassword(pRt);
+            return Json(_rp);
+        }
 
+        //4.2
+        [ActionName("sendTPWD")]
+        [HttpPost]
+        public JsonResult<SetSendTPWDRp> SetSendTPWD([FromBody] SetSendTPWDRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetSendTPWD(pRt);
+            return Json(_rp);
+        }
 
+        //4.3
+        [ActionName("getVerificationCode")]
+        [HttpPost]
+        public JsonResult<SetSendTPWDRp> SetVerificationCode([FromBody] SetSendTPWDRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetVerificationCode(pRt);
+            return Json(_rp);
+        }
+
+        //4.4
+        [ActionName("validateTPWD")]
+        [HttpPost]
+        public JsonResult<ResetPasswordRp> ValidateTPWD([FromBody] ValidateTPWDRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.ValidateTPWD(pRt);
+            return Json(_rp);
+        }
+
+        //4.5
+        [ActionName("setPassword")]
+        [HttpPost]
+        public JsonResult<ResetPasswordRp> SetLoginPassword([FromBody] SetLoginPasswordRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetLoginPassword(pRt);
+            return Json(_rp);
+        }
+
+        //4.6
+        [ActionName("updatePassword")]
+        [HttpPost]
+        public JsonResult<ResetPasswordRp> SetNewLoginPassword([FromBody] SetNewLoginPasswordRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.SetNewLoginPassword(pRt);
+            return Json(_rp);
+        }
+
+        //5.1
+        [ActionName("encryptPW")]
+        [HttpPost]
+        public JsonResult<ResetPasswordRp> EncryptPW() {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.EncryptPW();
+            return Json(_rp);
+        }
+
+        //5.2
+        [ActionName("check_app_change")]
+        [HttpPost]
+        public JsonResult<CheckAppChangeRp> CheckAppChange() {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.CheckAppChange();
+            return Json(_rp);
+        }
+
+        //4.7
+        [ActionName("mobile")]
+        [HttpPost]
+        public JsonResult<GetPokerPlayerByTelRp> GetPokerPlayerByTel([FromBody] GetPokerPlayerByTelRt pRt, HttpRequestMessage request) {
+
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerPlayerByTel(pRt, request);
+            return Json(_rp);
+        }
+
+        //4.8
+        [ActionName("login")]
+        [HttpPost]
+        public JsonResult<GetPokerLoginAccountRp> GetPokerLoginAccount([FromBody] GetPokerLoginAccountRt pRt, HttpRequestMessage request) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerLoginAccount(pRt, request);
+            return Json(_rp);
+        }
+
+        //4.9
+        [ActionName("switchAccount")]
+        [HttpPost]
+        public JsonResult<GetPokerSwitchAccountInfoRp> GetPokerSwitchAccountInfo([FromBody] GetPokerSwitchAccountInfoRt pRt, HttpRequestMessage request) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerSwitchAccountInfo(pRt, request);
+            return Json(_rp);
+        }
     }
 }

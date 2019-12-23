@@ -1,4 +1,5 @@
 ﻿using CRM.Booking.BookingService;
+using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using RollsMary.Share.CRM.Controls;
@@ -131,7 +132,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.IsBusy = pIsBusy;
 
                 GetDeptRoomCalendarSummaryRp _roomSummaryRp = null;
-                GetEventCalendarSummaryRp _eventSummaryRp = null;
+                GetDeptRoomEventLstRp _eventSummaryRp = null;
 
                 var _startDate = this.CalendarDateLst.First().Date;
                 var _endDate = this.CalendarDateLst.Last().Date;
@@ -151,7 +152,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     () => {
                         Parallel.Invoke(
                             () => _roomSummaryRp = this.__isCalendarVisible ? this.LoadCalendarSummary(_filterLst) : null,
-                            () => _eventSummaryRp = this.__isCalendarVisible ? this.LoadEventLstForCalendar(this.__deptCd, _startDate, _endDate) : null
+                            () => _eventSummaryRp = this.__isCalendarVisible ? DeptRoomEventLst.Get(false) : null
                         );
                     },
                     () => {
@@ -171,6 +172,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(Dictionary<string, string> filterLst) {
             var _rt = new GetDeptRoomCalendarSummaryRt {
+                pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
                 pFilterXML = $"<Filter {string.Join(" ", filterLst.Where(item => !string.IsNullOrWhiteSpace(item.Value)).Select(item => $"{item.Key}=\"{item.Value}\""))} />",
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
@@ -179,18 +181,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             return this.__repository.GetDeptRoomCalendarSummary(_rt);
         }
 
-        private GetEventCalendarSummaryRp LoadEventLstForCalendar(string pDeptCd, DateTime pStartDate, DateTime pEndDate) {
-            var _rt = new GetEventCalendarSummaryRt {
-                pDeptCd = pDeptCd,
-                pStartDate = pStartDate,
-                pEndDate = pEndDate,
-                pType = "MD",
-                bIp = LoginInfo.wCurrentIp
-            };
-            return this.__repository.GetEventCalendarSummary(_rt);
-        }
-
-        private void LoadCalendarSummaryCallback(GetDeptRoomCalendarSummaryRp _roomSummaryRp, GetEventCalendarSummaryRp _eventSummaryRp) {
+        private void LoadCalendarSummaryCallback(GetDeptRoomCalendarSummaryRp _roomSummaryRp, GetDeptRoomEventLstRp _eventSummaryRp) {
             var _roomSummaryLst = _roomSummaryRp?.wLst;
             var _eventSummaryLst = _eventSummaryRp?.wLst;
 

@@ -27,13 +27,14 @@ namespace CRM.Master.ViewModel {
     public class RoomSellingPriceAndCostLstViewModel : ViewModelBase {
         #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
             if (__ucPagerVM != null) {
                 __ucPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
                 __ucPagerVM.Cleanup();
             }
 
-            SearchPanelVM.Cleanup();
+            if (__searchPanelVM != null) {
+                __searchPanelVM.Cleanup();
+            }
 
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -42,7 +43,7 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        #region private properties
+        #region PRIVATE FIELDS
         private IMasterRepository __repository;
 
         // 刷新操作是否已執行
@@ -78,7 +79,7 @@ namespace CRM.Master.ViewModel {
         public UcPagerViewModel UcPagerVM {
             get {
                 if (__ucPagerVM == null) {
-                    __ucPagerVM = new UcPagerViewModel { PageNum = 1 };
+                    __ucPagerVM = new UcPagerViewModel { PageNum = 1, PageSize = 100 };
                     __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
 
@@ -88,7 +89,7 @@ namespace CRM.Master.ViewModel {
 
         private ObservableCollection<GetHotelRoomPricingResult> __hotelRoomPriceLst;
         public ObservableCollection<GetHotelRoomPricingResult> HotelRoomPriceLst {
-            get { return __hotelRoomPriceLst; }
+            get { return __hotelRoomPriceLst ?? (__hotelRoomPriceLst = new ObservableCollection<GetHotelRoomPricingResult>()); }
             set { Set(() => HotelRoomPriceLst, ref __hotelRoomPriceLst, value); }
         }
 
@@ -267,7 +268,7 @@ namespace CRM.Master.ViewModel {
 
                 await Task.Run(() => {
                     Parallel.Invoke(
-                        () => Thread.Sleep(1000), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _hotelLst = this.LoadHotel(),
                         () => _roomLst = this.LoadRoom(),
                         () => _statusLst = this.LoadStatus(),
@@ -288,8 +289,8 @@ namespace CRM.Master.ViewModel {
         }
 
         private ObservableCollection<Option> LoadStatus() {
-            var _lst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
-            _lst.Insert(0, new Option() { Title = string.Empty, Key = " " });
+            var _lst = new ObservableCollection<Option> { new Option() { Title = string.Empty, Key = " " } };
+            _lst.AddRange(Helper.Utils.GetLookupList("COMMON_STATUS", false));
 
             return _lst;
         }
@@ -344,9 +345,7 @@ namespace CRM.Master.ViewModel {
 
             var _rp = __repository.GetHotelRoom(_rt);
             if (_rp?.msg == "OK") {
-                if (_rp.wLst?.Length > 0) {
-                    _lst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wHotelEname + " - " + item.wName, Key = item.RowID.ToString(), wDescr = item.wHotelRid.ToString() }));
-                }
+                _lst.AddRange(_rp.wLst?.Select(item => new Option { Title = item.wHotelEname + " - " + item.wName, Key = item.RowID.ToString(), wDescr = item.wHotelRid.ToString() }));
             } else {
                 if (_rp != null)
                     ShowMessage(DialogType.Error, _rp.msg);
@@ -381,12 +380,12 @@ namespace CRM.Master.ViewModel {
                 pCurrCode = __currCodeKey,
                 pStartDate = __startDateKey,
                 pEndDate = __endDateKey,
-                pwStatus = __statusKey,
+                pStatus = __statusKey,
                 pCrtDt = __crtDtKey,
                 pSort = SortedCustomQueryColumn,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
-                pwLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -472,7 +471,6 @@ namespace CRM.Master.ViewModel {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result });
             }
         }
-
 
         private async void OnDeleteHotelRoomPricing(GetHotelRoomPricingResult result) {
             try {
@@ -664,8 +662,8 @@ namespace CRM.Master.ViewModel {
                     pUcList_ShowType = UcListShowType.CheckBox
                 });
 
+            _spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
             _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
-
 
             return _spvm;
         }

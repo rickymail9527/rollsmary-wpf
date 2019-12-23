@@ -116,8 +116,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => IsReturnBusy, ref __isReturnBusy, value); }
         }
 
-        private ObservableCollection<GetRoomAllotmentDailyRecordResult> __RoomAllotmentDailyRecordResult;
-        public ObservableCollection<GetRoomAllotmentDailyRecordResult> RoomAllotmentDailyRecordResult {
+        private ObservableCollection<GetHotelAllotmentDailyLstResult> __RoomAllotmentDailyRecordResult;
+        public ObservableCollection<GetHotelAllotmentDailyLstResult> RoomAllotmentDailyRecordResult {
             get { return __RoomAllotmentDailyRecordResult; }
             set { Set(() => RoomAllotmentDailyRecordResult, ref __RoomAllotmentDailyRecordResult, value); }
         }
@@ -172,7 +172,7 @@ namespace CRM.Booking.ViewModel {
 
             var list = await this.LoadRoomAllotmentDailyRecordData(1, int.MaxValue);
             if (list?.Length >= 0)
-                ExportToExcel.ExportFromListView<GetRoomAllotmentDailyRecordResult>(pListView as ListView, list);
+                ExportToExcel.ExportFromListView<GetHotelAllotmentDailyLstResult>(pListView as ListView, list);
 
             base.Run_ListViewExportAllCommand(pListView);
 
@@ -210,7 +210,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetRoomAllotmentDailyRecordResult);
+            OnDeleteData(pParam.bData as GetHotelAllotmentDailyLstResult);
         }
         #endregion
 
@@ -243,18 +243,15 @@ namespace CRM.Booking.ViewModel {
 
         private List<Option> LoadHotel() {
             var _hotelLst = new List<Option>() { new Option { Title = string.Empty, Key = "" } };
+
             var _rt = new GetHotelListRt() {
-                pIsLoadBaseHotel = '1',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
+                pOnlyBaseHotel = 'Y',
+                pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
             var _rp = __repository.GetHotelList(_rt);
-            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                _hotelLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-            }
+            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _hotelLst;
         }
@@ -263,9 +260,7 @@ namespace CRM.Booking.ViewModel {
             var _roomLst = new List<Option>();
             var _rt = new GetHotelRoomRt() {
                 pStatus = ' ',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -276,7 +271,7 @@ namespace CRM.Booking.ViewModel {
         private async Task LoadRoomAllotmentDailyRecordData() {
             var list = await this.LoadRoomAllotmentDailyRecordData(UcPagerVM.PageNum, UcPagerVM.PageSize);
             if (list?.Length > 0) {
-                RoomAllotmentDailyRecordResult = new ObservableCollection<GetRoomAllotmentDailyRecordResult>(list);
+                RoomAllotmentDailyRecordResult = new ObservableCollection<GetHotelAllotmentDailyLstResult>(list);
                 UcPagerVM.RecordCount = RoomAllotmentDailyRecordResult.Select(item => item.wRecordCount).FirstOrDefault() ?? 0;
                 SearchPanelVM.ShowShortSearchPanel();
             } else {
@@ -285,8 +280,8 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async Task<GetRoomAllotmentDailyRecordResult[]> LoadRoomAllotmentDailyRecordData(int pageNum, int pageSize) {
-            var _rt = new GetRoomAllotmentDailyRecordRt() {
+        private async Task<GetHotelAllotmentDailyLstResult[]> LoadRoomAllotmentDailyRecordData(int pageNum, int pageSize) {
+            var _rt = new GetHotelAllotmentDailyLstRt() {
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
@@ -310,7 +305,7 @@ namespace CRM.Booking.ViewModel {
             _rt.pToDt = _rt.pToDate?.ToString(ConstantString.STR_DATETIME);
 
             try {
-                var _rp = await Task.Factory.StartNew(() => __repository.GetRoomAllotmentDailyRecord(_rt));
+                var _rp = await Task.Factory.StartNew(() => __repository.GetHotelAllotmentDailyLst(_rt));
                 if (_rp.msg == "OK") {
                     if (_rp.wLst?.Length > 0) {
                         var list = _rp.wLst;
@@ -428,10 +423,10 @@ namespace CRM.Booking.ViewModel {
             return null;
         }
 
-        private async void OnDeleteData(GetRoomAllotmentDailyRecordResult pRecord) {
+        private async void OnDeleteData(GetHotelAllotmentDailyLstResult pRecord) {
             try {
                 IsBusy = true;
-                GetRoomAllotmentDailyRecordResult result = pRecord;
+                GetHotelAllotmentDailyLstResult result = pRecord;
                 List<SetRoomAllotmentDailyRecordResult> list = new List<SetRoomAllotmentDailyRecordResult>();
                 list.Add(
                     new SetRoomAllotmentDailyRecordResult {
@@ -456,7 +451,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRoomAllotmentNameLst() {
             HotelRoomAllotmentLst?.Clear();
-            var _rt = new GetRoomAllotmentRt() {
+            var _rt = new GetRoomAllotmentNoServiceCounterRt() {
                 pStatus = ' ',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
@@ -547,7 +542,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void EditRoomAllotmentDailyRecord(object pRecord) {
-            var _result = pRecord as GetRoomAllotmentDailyRecordResult;
+            var _result = pRecord as GetHotelAllotmentDailyLstResult;
             ModelBase _param = new ModelBase() { bRowID = _result.RowId, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDDTL };
             CreatePopup(typeof(RoomAllotmentDailyRecordDtlView), "", _param, true, ActionType.UPDATE);
             this.IsBusy = true;

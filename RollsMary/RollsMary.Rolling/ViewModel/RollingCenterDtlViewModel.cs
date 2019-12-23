@@ -56,6 +56,7 @@ namespace RollsMary.Rolling.ViewModel {
         private string _CountyCode_Org = "";
         private string _CityCode_Org = "";
         private int CardSeq = 0;
+        private bool __bInputBtnClicked = true;
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -1566,6 +1567,17 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private decimal __TmpCashAmt = 0;
+
+        public bool IsShowBtn {
+            get {
+                if (ChipTranLst.Count() > 0 || IOULst.Count() > 0) {
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        }
+
         #endregion
 
         #region ICommand
@@ -1975,7 +1987,7 @@ namespace RollsMary.Rolling.ViewModel {
                             }
 
                             foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
-                                switch (item.CashFlow) {
+                                switch (item.RollType) {
                                     case "IOU":
                                         InputIOU = item.Amt;
                                         break;
@@ -1984,6 +1996,12 @@ namespace RollsMary.Rolling.ViewModel {
                                         break;
                                     case "CHIPB":
                                         InputChip = item.Amt;
+                                        break;
+                                    case "CHIPNN":
+                                        InputNNChip = item.Amt;
+                                        break;
+                                    case "CHIPC":
+                                        InputCashChip = item.Amt;
                                         break;
                                     case "CHIPI":
                                         break;
@@ -2207,7 +2225,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
             //資金來源 為空
-            if (wRollSourceAmt == 0 && wDrawPokerChipAmount == 0) {
+            if (wRollSourceAmt == 0 && RollingCentreRatio.Count() == 0 && wDrawPokerChipAmount == 0) {
                 ShowMessage(DialogType.Error, string.Concat(Lang.txtRollingRatio, Lang.global_txtInvalid));
                 return false;
             }
@@ -2233,6 +2251,11 @@ namespace RollsMary.Rolling.ViewModel {
 
             if (CardListData.Where(q => !string.IsNullOrEmpty(q.wTranType) && string.IsNullOrEmpty(q.wRefTranNo)).Count() > 0) {
                 ShowMessage(DialogType.Error, Lang.msgInfoInputMissing + " (" + Lang.txtOperateRefNo + ")");
+                return false;
+            }
+
+            if (!__bInputBtnClicked) {
+                ShowMessage(DialogType.Error, Lang.txtInputBtnNotClicked);
                 return false;
             }
 
@@ -2752,7 +2775,7 @@ namespace RollsMary.Rolling.ViewModel {
                     VisRtnPoker = GetRollingCenterSourceHistoryRst.Where(q => q.wType == "POKER" && q.wStatus == 'C').Count() > 0;
                 }
 
-
+                RaisePropertyChanged("IsShowBtn");
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + ex.Message);
             } finally {
@@ -3202,7 +3225,6 @@ namespace RollsMary.Rolling.ViewModel {
             wCIOUAmt = IOULst.Where(x => new string[] { "CIO", "POKER" }.Contains(x.wSourceType)).Select(x => x.wAmount).Sum();
 
             wMIOUAmt = IOULst.Where(x => x.wSourceType == "MTHINT").Select(x => x.wAmount).Sum();
-
             wSourceAmt = wCashAmt + wCapitalAmt + wIOUAmt + wCIOUAmt + wMIOUAmt;
 
             //Rolling Source
@@ -3213,6 +3235,7 @@ namespace RollsMary.Rolling.ViewModel {
             wRollCIOUAmt = wCIOUAmt;
             wRollMIOUAmt = wMIOUAmt;
             wRollSourceAmt = wSourceAmt;
+
 
             if (IOULst.Count() > 0 && string.IsNullOrEmpty(agentStaffName)) {
                 agentStaffName = IOULst.Select(x => x.wBorrower).FirstOrDefault();
@@ -3232,15 +3255,25 @@ namespace RollsMary.Rolling.ViewModel {
             decimal _NewwSourceAmt = _rounding != 0 ? Math.Floor(wRollSourceAmt / _rounding) * _rounding : wRollSourceAmt;
             decimal _SourceDiff = wRollSourceAmt - _NewwSourceAmt;
 
+            decimal _SumReminder = wRollCashAmt % _rounding + wRollCapitalAmt % _rounding + wRollIOUAmt % _rounding + wRollCIOUAmt % _rounding + wRollMIOUAmt % _rounding;
+
             //如果有DIFF 轉碼要調整
             if (_SourceDiff > 0) {
                 wRollSourceAmt = _NewwSourceAmt;
-
-                wRollMIOUAmt = TrimRollAmt(wRollMIOUAmt, ref _SourceDiff);
-                wRollCapitalAmt = TrimRollAmt(wRollCapitalAmt, ref _SourceDiff);
-                wRollCashAmt = TrimRollAmt(wRollCashAmt, ref _SourceDiff);
-                wRollCIOUAmt = TrimRollAmt(wRollCIOUAmt, ref _SourceDiff);
-                wRollIOUAmt = TrimRollAmt(wRollIOUAmt, ref _SourceDiff);
+                if (_SumReminder < _rounding && wSourceAmt > _rounding) {
+                    wRollMIOUAmt = Math.Floor(wRollMIOUAmt / _rounding) * _rounding;
+                    wRollCapitalAmt = Math.Floor(wRollCapitalAmt / _rounding) * _rounding;
+                    wRollCashAmt = Math.Floor(wRollCashAmt / _rounding) * _rounding;
+                    wRollCIOUAmt = Math.Floor(wRollCIOUAmt / _rounding) * _rounding;
+                    wRollIOUAmt = Math.Floor(wRollIOUAmt / _rounding) * _rounding;
+                } else {
+                    _SumReminder = Math.Floor(_SumReminder / _rounding) * _rounding;
+                    wRollIOUAmt = TrimRollAmtV2(wRollIOUAmt % _rounding, ref _SumReminder) + Math.Floor(wRollIOUAmt / _rounding) * _rounding;
+                    wRollCIOUAmt = TrimRollAmtV2(wRollCIOUAmt % _rounding, ref _SumReminder) + Math.Floor(wRollCIOUAmt / _rounding) * _rounding;
+                    wRollCashAmt = TrimRollAmtV2(wRollCashAmt % _rounding, ref _SumReminder) + Math.Floor(wRollCashAmt / _rounding) * _rounding;
+                    wRollCapitalAmt = TrimRollAmtV2(wRollCapitalAmt % _rounding, ref _SumReminder) + Math.Floor(wRollCapitalAmt / _rounding) * _rounding;
+                    wRollMIOUAmt = TrimRollAmtV2(wRollMIOUAmt % _rounding, ref _SumReminder) + Math.Floor(wRollMIOUAmt / _rounding) * _rounding;
+                }
             }
 
             //--------------------------------------------------//--------------------------------------------------//--------------------------------------------------//
@@ -3309,6 +3342,20 @@ namespace RollsMary.Rolling.ViewModel {
                 }
             }
 
+            return pRollAmt;
+        }
+
+        private decimal TrimRollAmtV2(decimal pRollAmt, ref decimal pSumReminder) {
+            if (pRollAmt > 0 && pSumReminder > 0) {
+                if (pSumReminder > pRollAmt) {
+                    pSumReminder = pSumReminder - pRollAmt;
+                } else {
+                    pRollAmt = pSumReminder;
+                    pSumReminder = 0;
+                }
+            } else {
+                pRollAmt = 0;
+            }
             return pRollAmt;
         }
 
@@ -3554,6 +3601,7 @@ namespace RollsMary.Rolling.ViewModel {
                 wCurrCode = pRecord.wCurrCode,
                 wCName = pRecord.wAgentCName,
                 wRateType = Convert.ToChar(RateType),
+                wChipCode = wChipCode
             }, true);
 
         }
@@ -3855,6 +3903,8 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnSwitchEditCommand() {
+            if (ParamIn.bActionType == ActionType.EDIT)
+                __bInputBtnClicked = false;
             VisCardDtl = Visibility.Collapsed;
             VisEditForm = Visibility.Visible;
             VisHistoryDtl = Visibility.Collapsed;
@@ -3878,7 +3928,6 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnInputSourceCommand() {
-
             //戶口必填
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                 ShowMessage(DialogType.Error, Lang.txtMsgInfoAgentRequired);
@@ -3899,6 +3948,8 @@ namespace RollsMary.Rolling.ViewModel {
                 ShowMessage(DialogType.Warning, Lang.msgRequireChipAndCurrCode);
                 return;
             }
+
+            __bInputBtnClicked = true;
 
             if (InputChip > 0) {
                 Call_FinancialCentre(InputChip);

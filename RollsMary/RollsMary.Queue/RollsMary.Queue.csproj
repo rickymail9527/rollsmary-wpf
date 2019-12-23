@@ -204,6 +204,7 @@
     <Compile Include="Extend\GetDelCompRIDLstResult.cs" />
     <Compile Include="Extend\GetPokerTran_ByRowIDResult.cs" />
     <Compile Include="Extend\GetQueProcsResult.cs" />
+    <Compile Include="Extend\GetSMSAgentAccountType_GResult.cs" />
     <Compile Include="Extend\GetSMSAirTicketBookingWait_ReminderResult.cs" />
     <Compile Include="Extend\GetSMSOperateTableHisResult.cs" />
     <Compile Include="Extend\GetSMSTourGuideBookingResult.cs" />
@@ -237,6 +238,7 @@
     <Compile Include="Model\Api\RequestModels\ZoneDayCutOffRt.cs" />
     <Compile Include="Model\Api\ResponseModels\PokerSyncEventIDRp.cs" />
     <Compile Include="Model\Api\ResponseModels\ZoneDayCutOffRp.cs" />
+    <Compile Include="Model\DailyExpModelV3.cs" />
     <Compile Include="Model\DailyFollowTipModel.cs" />
     <Compile Include="Model\DailyExpModel.cs" />
     <Compile Include="Model\GetSMSOperateShareTelLstRt.cs" />

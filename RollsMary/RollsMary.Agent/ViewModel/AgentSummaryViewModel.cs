@@ -46,6 +46,7 @@ namespace RollsMary.Agent.ViewModel {
         const string GetAgentCredit_AgentSummary_type_Credit = "CREDIT";
         const string GetAgentCredit_AgentSummary_type_CREDITCAPITAL = "CREDITCAPITAL";
         const string GetAgentCredit_AgentSummary_type_POKER = "POKER";
+        const string GetAgentCredit_AgentSummary_type_POKERPROS = "POKERPROS";
 
         const string GetAgentCredit_AgentSummary_type_CashLoan = "CASHLOAN";
 
@@ -640,6 +641,16 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => PlayMethod, ref __PlayMethod, value); }
         }
 
+
+        //2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額 
+        public string __ExpCreditTotalAmt;
+        public string ExpCreditTotalAmt {
+            get { return __ExpCreditTotalAmt; }
+            set {
+                Set(() => ExpCreditTotalAmt, ref __ExpCreditTotalAmt, value);
+            }
+        }
+
         private GetCreditControlAgentResult __CreditControlAgent;
         public GetCreditControlAgentResult CreditControlAgent {
             get { return __CreditControlAgent; }
@@ -690,13 +701,14 @@ namespace RollsMary.Agent.ViewModel {
                     ShowUpLvlShare = value.wUpLvCapitalAmt > 0;
                     ShowUpLvlShareInt = value.wUpLvMthInterestAmt > 0;
                     ShowUpLvlNew = System.DateTime.UtcNow.AddHours(8).Subtract((value.wUpLvCreateDate ?? DateTime.Now)).Days < 15;
-                    ShowUpLvlHighDeposit = (value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
+                    ShowUpLvlHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvlUpLv); //(value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
                     ShowAccountType = !string.IsNullOrEmpty(value.wAccountType);
                     ShowAccountType = BaseIsTelB ? false : ShowAccountType;
                     ShowShare = (value.wCapitalAmt > 0);
                     ShowShareInt = (value.wMthInterestAmt > 0);
                     ShowNew = (System.DateTime.UtcNow.AddHours(8).Subtract(value.wCreateDate).Days < 15);
-                    ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
+                    //ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
+                    ShowHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvl);  //2019-10-24,OP#34362,查數易添加大額，高額，巨額 label
                     ShowMarketLevelType = (value.wMarketLevelType != "EMPTY");
                     ShowLevelType = (!string.IsNullOrEmpty(value.wLevelType));
                     ShowAgentType = (!string.IsNullOrEmpty(value.wAgentType));
@@ -726,6 +738,18 @@ namespace RollsMary.Agent.ViewModel {
                 Set(() => AgentgentExpCreditData, ref __agentgentExpCreditData, value);
             }
         }
+
+
+        private GetAgentPointExpCreditResult _AgentPointExpCreditData;
+        public GetAgentPointExpCreditResult AgentPointExpCreditData {
+            get {
+                return _AgentPointExpCreditData;
+            }
+            set {
+                Set(() => AgentPointExpCreditData, ref _AgentPointExpCreditData, value);
+            }
+        }
+
 
         public List<GetAgentFollowGroupDetailResult> MainResponseStaffLst {
             get {
@@ -2485,7 +2509,9 @@ namespace RollsMary.Agent.ViewModel {
                         Load_AgentTypeRatioV2(_rtn.wAgentCodeIn);
 
 
-                        AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR" && q.wAuthIdentity != "MDBOSS").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
+                        AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR" && q.wAuthIdentity != "MDBOSS")
+                            .OrderBy(q => q.wAuthIdentity == "BOSS" ? 1 : q.wAuthIdentity == "OWNER" ? 2 : 3).ThenBy(q => !String.IsNullOrEmpty(q.wRoomAuTypeCode) ? 1 : q.wAuOther == 'Y' ? 2 : 3).ThenBy(q => q.wAuthIdentity));
+                        //.OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
                         //turn AuCode To Lang
                         foreach (var auth in AgentAuthByCodeInDataList) {
@@ -3905,6 +3931,21 @@ namespace RollsMary.Agent.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
             }
         }
+        //2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額 
+        private async void LoadAgentPointExpCredit() {
+            GetAgentPointExpCreditRt _rt = new GetAgentPointExpCreditRt() {
+                pAgentCodeIn = AgentCodeIn
+            };
+            GetAgentPointExpCreditRp _u = await __repository.GetAgentPointExpCredit(_rt);
+            if (_u.msg == "OK") {
+                if (_u.wRecordCount > 0) {
+                    AgentPointExpCreditData = _u.wLst.FirstOrDefault();
+                    ExpCreditTotalAmt = (AgentPointExpCreditData.ExpCreditTotalAmt ?? 0).ToString(ConstantString.STR_AMT_FORMAT) + " HKD";
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+            }
+        }
 
         private void LoadPointsStatus() {
             UcCreditDescVM.AgentCodeIn = AgentCodeIn;
@@ -4049,7 +4090,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void EditRemarkHisData(object pRecord) {
-            Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() {
+            Check_ActionCodeProcess("EDIT", new Base.Model.EditAgentRemarkHisMessage() {
                 RowId = ((GetAgentRemarkHisForAgentSummayResult)pRecord).RowID,
                 pActionType = 'U',
                 bActionType = ActionType.EDIT
@@ -4110,7 +4151,7 @@ namespace RollsMary.Agent.ViewModel {
         private void OnAddNewAgentRemarkHisCommand() {
             try {
                 if ((!string.IsNullOrEmpty(AgentSummaryData.wAgentCodeIn)) || AgentSummaryData.wAgentCodeIn != ".") {
-                    Check_ActionCodeProcess("INSERT", new EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentSummaryData.wAgentCodeIn }, ViewModelCode.AGENTREMARKHISLST);
+                    Check_ActionCodeProcess("INSERT", new Base.Model.EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentSummaryData.wAgentCodeIn }, ViewModelCode.AGENTREMARKHISLST);
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
@@ -4837,7 +4878,15 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.MDAGENTINFODTL:
-                    CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn });
+                    //CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn });
+
+                    MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
+                        AgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                        AgentCode_Display = AgentSummaryData.wAgentCode_Display,
+                        AgentCName = AgentSummaryData.wCName
+                    };
+
+                    CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView", "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.UPDATE, true, false);
                     break;
 
                 case ViewModelCode.AGENTSMSMESSAGE:
@@ -5255,6 +5304,7 @@ namespace RollsMary.Agent.ViewModel {
                     if (!IsShowPointsStatusDtl) {
                         LoadDLAgentExpCredit();
                         LoadAgentExpCredit();
+                        LoadAgentPointExpCredit();
                         LoadPointsStatus();
                     }
                     IsShowPointsStatusDtl = !IsShowPointsStatusDtl;
@@ -5754,6 +5804,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "PopCS_CI_CREDITAMT_Amount":
                 case "PopCS_CI_CREDITAMT_CapitalAmt":
                 case "PopCS_CI_POKER_Amt":
+                case "PopCS_CI_POKERPROS_Amt":
                 case "PopCS_CI_CashLoan_Amt":
                 case "Dev_PopCS_CI_Credit_Amount_Foreign":
                 case "Dev_PopCS_CI_Credit_Amount_Yellow":
@@ -6403,6 +6454,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "PopCS_CI_CREDITAMT_Amount":
                 case "PopCS_CI_CREDITAMT_CapitalAmt":
                 case "PopCS_CI_POKER_Amt":
+                case "PopCS_CI_POKERPROS_Amt":
                 case "PopCS_CI_CashLoan_Amt":
                 case "Dev_PopCS_CI_Credit_Amount_Foreign":
                 case "Dev_PopCS_CI_Credit_Amount_Yellow":
@@ -6414,6 +6466,8 @@ namespace RollsMary.Agent.ViewModel {
                         _type = GetAgentCredit_AgentSummary_type_CREDITCAPITAL; //U可簽額
                     if (_pPage == "PopCS_CI_POKER_Amt")
                         _type = GetAgentCredit_AgentSummary_type_POKER; //POKER額
+                    if (_pPage == "PopCS_CI_POKERPROS_Amt")
+                        _type = GetAgentCredit_AgentSummary_type_POKERPROS; //POKER柴額
                     if (_pPage == "PopCS_CI_CashLoan_Amt")
                         _type = GetAgentCredit_AgentSummary_type_CashLoan; //個人借貸
                     if (_pPage == "Dev_PopCS_CI_Credit_Amount_Foreign")
@@ -7308,7 +7362,8 @@ namespace RollsMary.Agent.ViewModel {
                                 pView = _GridView,
                                 pDataSet = new List<object>(_PopBAmountByCurrCodeRp.wLst),
                                 pHeaderSet = new List<object>(_PopBAmountByCurrCodeRp.wLst.GroupBy(x => new {
-                                    x.wLocation, x.wCurrCName
+                                    x.wLocation,
+                                    x.wCurrCName
                                 }).Select(a => new GetAgentSummary_BAmountByCurrCodeResult {
                                     wLocation = a.Key.wLocation,
                                     wCurrCName = a.Key.wCurrCName,

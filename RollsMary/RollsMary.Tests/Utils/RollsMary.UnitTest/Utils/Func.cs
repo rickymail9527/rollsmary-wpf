@@ -269,6 +269,7 @@ namespace RollsMary.UnitTest {
                 string _sErrMsg;
                 XElement pXML = null;
                 string _pXMLStr = Transform.ToXML<TestFlowResultDtlModel>(listTestResult).InnerXml;
+                _pXMLStr = _pXMLStr.Replace("&#xB;", "");   // \v
                 pXML = XElement.Parse(_pXMLStr);
 
                 TestInfoDtlModel _testInfoDtlRec;
@@ -661,32 +662,32 @@ namespace RollsMary.UnitTest {
             return _rtn;
         }
 
-        public static bool RecalTelebetWalletBal_ByAgentCodeIn(string pConnectionString, string pAgentCodeIn, ref object pRtnList, ref string pRtnMsg) {
-            bool _rtn = false;
-            try {
-                StringBuilder _sbOutput = new StringBuilder();
+        //public static bool RecalTelebetWalletBal_ByAgentCodeIn(string pConnectionString, string pAgentCodeIn, ref object pRtnList, ref string pRtnMsg) {
+        //    bool _rtn = false;
+        //    try {
+        //        StringBuilder _sbOutput = new StringBuilder();
 
-                SqlConnection _sqlConn = new SqlConnection(pConnectionString);
-                SqlCommand _sqlCmd = new SqlCommand("util.RecalTelebetWalletBal_ByAgentCodeIn", _sqlConn);
-                _sqlCmd.CommandType = CommandType.StoredProcedure;
-                _sqlCmd.Parameters.Clear();
-                _sqlCmd.Parameters.Add("@pAgentCodeIn", SqlDbType.VarChar).Value = pAgentCodeIn;
-                _sqlCmd.Parameters.Add("@pActionType", SqlDbType.VarChar).Value = "";
-                _sqlCmd.Parameters.Add("@pTestMode", SqlDbType.Int).Value = 0;
+        //        SqlConnection _sqlConn = new SqlConnection(pConnectionString);
+        //        SqlCommand _sqlCmd = new SqlCommand("util.RecalTelebetWalletBal_ByAgentCodeIn", _sqlConn);
+        //        _sqlCmd.CommandType = CommandType.StoredProcedure;
+        //        _sqlCmd.Parameters.Clear();
+        //        _sqlCmd.Parameters.Add("@pAgentCodeIn", SqlDbType.VarChar).Value = pAgentCodeIn;
+        //        _sqlCmd.Parameters.Add("@pActionType", SqlDbType.VarChar).Value = "";
+        //        _sqlCmd.Parameters.Add("@pTestMode", SqlDbType.Int).Value = 0;
 
-                _sqlConn.Open();
-                _sqlCmd.ExecuteNonQuery();
-                _sqlConn.Close();
-                _rtn = true;
-                pRtnList = "Deleted";
+        //        _sqlConn.Open();
+        //        _sqlCmd.ExecuteNonQuery();
+        //        _sqlConn.Close();
+        //        _rtn = true;
+        //        pRtnList = "Deleted";
 
-            } catch (Exception ex) {
-                _rtn = false;
-                pRtnMsg += " Exception:" + ex.Message;
-                throw;
-            }
-            return _rtn;
-        }
+        //    } catch (Exception ex) {
+        //        _rtn = false;
+        //        pRtnMsg += " Exception:" + ex.Message;
+        //        throw;
+        //    }
+        //    return _rtn;
+        //}
 
 
         //public static bool SetTestFlowTran_Del(string pBatchID, long pFlowRID, string sConnectionString, ref int pErrCode, ref string pErrMsg) {
@@ -898,8 +899,13 @@ namespace RollsMary.UnitTest {
                                 _testResult = "Pass";
                             }
                         } else {
-                            _testResult = "Fail";
-                            _sMessage = pRtnMsg;
+                            if (pRtnMsg != "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
+                                _sMessage = "Expected Case [Fail]: " + "Basic Test case is passed";
+                                _testResult = "Pass";
+                            } else {
+                                _testResult = "Fail";
+                                _sMessage = pRtnMsg;
+                            }
                         }
                     } else if (IsCompareUnitTestCase(pTestCase.wType)) {
                         // Result Compare Check Case
@@ -1068,11 +1074,12 @@ namespace RollsMary.UnitTest {
 
             //Save result to DB.
             if (pTestResultList != null) {
-                if (pTestResultList.Count >= 10) {
-                    if (Func.SaveTestFlowResult(null, pTestResultList, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, "", "") == true) {
-                        pTestResultList.Clear();
-                    }
+                // flow test need to write result at each step, otherwise can't know which step fail when write result cash at last
+                //if (pTestResultList.Count >= 10) {    
+                if (Func.SaveTestFlowResult(null, pTestResultList, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, "", "") == true) {
+                    pTestResultList.Clear();
                 }
+                //}
             }
 
             return _testResultDtlModel;

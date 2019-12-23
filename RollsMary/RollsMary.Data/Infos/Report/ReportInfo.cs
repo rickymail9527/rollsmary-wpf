@@ -731,6 +731,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //GetRptRoveTranDetailResult
+        public List<DataContext.SUNERP.ReportContext.GetRptRoveTranDetailResult> GetRptRoveTranDetail(string pAgentCodeIn, int pCompNo, string pCageCodeIn, DateTime? pFDate, DateTime? pTDate) {
+            List<DataContext.SUNERP.ReportContext.GetRptRoveTranDetailResult> _lst = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _lst = _dc.GetRptRoveTranDetail(pAgentCodeIn, pCompNo, pCageCodeIn, pFDate, pTDate).ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptRoveTranDetail", e);
+                throw new Exception(e.Message);
+            }
+        }
 
         //spqGetRptSettleInstantLstResult
         public List<GetRptSettleInstantLstResult> GetRptSettleInstantLst(int pCompNo, string pCompanies, string pAgentCodeIn, string pLineGrp,
@@ -2564,6 +2577,34 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //2019-10-10 OP#31166 Add 報表: MD報表->尊悅會升降級報表    
+        public List<GetRptAgentAccTypeGUpDownLevelResult> GetRptAgentAccTypeGUpDownLevel(string pYearMth) {
+            try {
+                List<GetRptAgentAccTypeGUpDownLevelResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptAgentAccTypeGUpDownLevel(pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //2019-11-19 OP#34955報表--MD報表->尊悅卡（內部條件）報表  
+        public List<DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult> GetRptAgentAccTypeGInternalCond(string pAgentCodeIn, string pSpecialAccountType) {
+            try {
+                List<DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult> _return = null;
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _return = _dc.GetRptAgentAccTypeGInternalCond(pAgentCodeIn, pSpecialAccountType).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAgentAccTypeGInternalCond", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetLookUpByTypeByActiveResult> GetLookUpByTypeByActive(string pType, string pCode) {
             try {
                 List<GetLookUpByTypeByActiveResult> _return = null;
@@ -2633,4 +2674,5 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
     }
+
 }

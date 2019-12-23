@@ -94,6 +94,11 @@ namespace RollsMary.WebAPI.TG.Models {
         [JsonProperty(PropertyName = "wLst")]
         public List<SUNTrip_GetAuthPermissionResult> pLst { get; set; }
     }
+
+    public class GetAgentCardCreditAmtRt {
+        [JsonProperty(PropertyName = "CardCodeIn")]
+        public string pCardCodeIn { get; set; }
+    }
     #endregion
 
     #region Response Models 
@@ -147,6 +152,11 @@ namespace RollsMary.WebAPI.TG.Models {
         [JsonProperty(PropertyName = "wAgentCodeInAuth ")]
         public string wAgentCodeInAuth { get; set; }
 
+    }
+
+    public class GetAgentCardCreditAmtRp : SunTripApiResponseBase {
+        [JsonProperty(PropertyName = "CreditAmt")]
+        public decimal wCreditAmt { get; set; }
     }
     #endregion
 

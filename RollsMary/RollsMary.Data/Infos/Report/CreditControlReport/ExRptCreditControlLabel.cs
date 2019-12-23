@@ -59,6 +59,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             AddLangDict("60NORETURN", _info.GetRptTranslatedCode(_langLst, pLangCode, "60NORETURN", Lang.txt60NoReturn, "rCreditControlLabel"));                                  //欠M60天無回數
             AddLangDict("IOU_OVER100DAYS", _info.GetRptTranslatedCode(_langLst, pLangCode, "IOU_OVER100DAYS", Lang.txt100NoReturn, "rCreditControlLabel"));                       //欠M100天或以上
 
+            AddLangDict("HOLDBENEFITSERVICE", _info.GetRptTranslatedCode(_langLst, pLangCode, "HOLDBENEFITSERVICE", Lang.txtHoldBenefitService, "rCreditControlLabel"));          //凍結禮遇服務
 
             AddLangDict("txtAgent", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAgent", Lang.global_txtAgent, "rCreditControlLabel"));                                  //戶口          
             AddLangDict("txtName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtName", Lang.global_txtName, "rCreditControlLabel"));                                     //姓名
@@ -832,6 +833,68 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                             _tempWS.Cells["L" + _tempCurrentRow].Value = DateTimeToStr(_100ReturnList[i].wFollowDateTime);
                             _tempWS.Cells["M" + _tempCurrentRow].Value = _100ReturnList[i].wResponse;
                             _tempWS.Cells["N" + _tempCurrentRow].Value = _100ReturnList[i].wRemark;
+
+                            _tempWS.Cells["E" + _tempCurrentRow].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
+                            _tempWS.Cells["F" + _tempCurrentRow].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
+                            _tempWS.Cells["G" + _tempCurrentRow].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
+                            _tempWS.Cells["H" + _tempCurrentRow].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
+                            _tempWS.Cells["I" + _tempCurrentRow].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
+                            _tempWS.Cells["J" + _tempCurrentRow].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
+
+                            _tempCurrentRow++;
+                        }
+                    } else {
+                        _tempWS.Cells["A" + _tempCurrentRow].Value = langDict["txtNoRecord"];
+                        _tempCurrentRow++;
+                    }
+
+                }
+
+                #endregion
+
+                #region HOLDBENEFITSERVICE
+
+                if (_labelList.Contains("HOLDBENEFITSERVICE")) {
+
+                    _tempWS.Cells["A" + _tempCurrentRow].Value = langDict["HOLDBENEFITSERVICE"];
+
+                    _tempWS.Cells["B" + _tempCurrentRow].Value = langDict["txtAgent"];
+                    _tempWS.Cells["C" + _tempCurrentRow].Value = langDict["txtName"];
+                    _tempWS.Cells["D" + _tempCurrentRow].Value = langDict["wCreditLimt"];
+                    _tempWS.Cells["E" + _tempCurrentRow].Value = langDict["wExpiredIOU"];
+                    _tempWS.Cells["F" + _tempCurrentRow].Value = langDict["wExpiredOperate"];
+                    _tempWS.Cells["G" + _tempCurrentRow].Value = langDict["wExpiredForeign"];
+                    _tempWS.Cells["H" + _tempCurrentRow].Value = langDict["txtFreezeAmt"];
+                    _tempWS.Cells["I" + _tempCurrentRow].Value = langDict["txtNetAmtNotFreeze"];
+                    _tempWS.Cells["J" + _tempCurrentRow].Value = langDict["wLstOverDueDay"];
+                    _tempWS.Cells["K" + _tempCurrentRow].Value = langDict["wSolution"];
+                    _tempWS.Cells["L" + _tempCurrentRow].Value = langDict["txtFollowDate"];
+                    _tempWS.Cells["M" + _tempCurrentRow].Value = langDict["wResponse"];
+                    _tempWS.Cells["N" + _tempCurrentRow].Value = langDict["global_txtRemark"];
+
+                    foreach (ExcelCell cell in _tempWS.Rows[_tempCurrentRow - 1].Cells)
+                        if (cell.Value != null)
+                            cell.Style.FillPattern.SetSolid(Color.FromArgb(216, 216, 216));
+
+                    _tempCurrentRow++;
+
+                    List<GetRptCreditControlLabelResult> _HoldBenefitService = _allLst.Where(x => x.wType.Equals("HOLDBENEFITSERVICE")).ToList();
+
+                    if (_HoldBenefitService.Count() > 0) {
+                        for (int i = 0; i < _HoldBenefitService.Count(); i++) {
+                            _tempWS.Cells["B" + _tempCurrentRow].Value = _HoldBenefitService[i].wAgentCode_Display;
+                            _tempWS.Cells["C" + _tempCurrentRow].Value = _HoldBenefitService[i].wCName;
+                            _tempWS.Cells["D" + _tempCurrentRow].Value = _HoldBenefitService[i].wCreditAmtHKD / _tenkBase;
+                            _tempWS.Cells["E" + _tempCurrentRow].Value = _HoldBenefitService[i].wIOUAmtHKD / _tenkBase;
+                            _tempWS.Cells["F" + _tempCurrentRow].Value = _HoldBenefitService[i].wOperateAmtHKD / _tenkBase;
+                            _tempWS.Cells["G" + _tempCurrentRow].Value = _HoldBenefitService[i].wForeignAmtHKD / _tenkBase;
+                            _tempWS.Cells["H" + _tempCurrentRow].Value = _HoldBenefitService[i].wFreezeAmtHKD / _tenkBase;
+                            _tempWS.Cells["I" + _tempCurrentRow].Value = _HoldBenefitService[i].wNetAmtHKD / _tenkBase;
+                            _tempWS.Cells["J" + _tempCurrentRow].Value = _HoldBenefitService[i].wDayPassed;
+                            _tempWS.Cells["K" + _tempCurrentRow].Value = _HoldBenefitService[i].wSolution;
+                            _tempWS.Cells["L" + _tempCurrentRow].Value = DateTimeToStr(_HoldBenefitService[i].wFollowDateTime);
+                            _tempWS.Cells["M" + _tempCurrentRow].Value = _HoldBenefitService[i].wResponse;
+                            _tempWS.Cells["N" + _tempCurrentRow].Value = _HoldBenefitService[i].wRemark;
 
                             _tempWS.Cells["E" + _tempCurrentRow].Style.NumberFormat = "#,##0.0000;-#,##0.0000";
                             _tempWS.Cells["F" + _tempCurrentRow].Style.NumberFormat = "#,##0.0000;-#,##0.0000";

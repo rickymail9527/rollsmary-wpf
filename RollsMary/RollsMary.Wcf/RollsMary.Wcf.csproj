@@ -443,6 +443,9 @@
     <Content Include="ExcelTemplate\RptRemittanceV2_Cage.xlsx" />
     <Content Include="ExcelTemplate\RptBlackListTranLog.xlsx" />
     <Content Include="ExcelTemplate\RptRollingCenterListTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptMDWinLossFormV5.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentAccTypeGInternalCond.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentAccTypeGUpDownLevel.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -519,8 +522,8 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
     <Compile Include="ResponseModels\Agent\CheckAgentIsCategoryInActiveWhiteListRp.cs" />
-    <Compile Include="ResponseModels\Agent\DailyAgentAccountTypeUpDownV3Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeLabelRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentPointExpCreditRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackList_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummaryProfileNotifyByAgentCodeInRp.cs" />
@@ -560,11 +563,15 @@
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCardRp.cs" />
     <Compile Include="ResponseModels\Agent\SetPokerAgentLevelRp.cs" />
+    <Compile Include="ResponseModels\Base\GetLookUpItemListByTypesRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByCategoryDocTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetExpTranCard_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSHistoryBySMSTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSLang_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSTemplateByTemplatePrefixRp.cs" />
+    <Compile Include="ResponseModels\Base\SUNCRM_GetAgentActivityCountRp.cs" />
+    <Compile Include="ResponseModels\Base\SUNCRM_GetAgentActivityListRp.cs" />
+    <Compile Include="ResponseModels\Base\SUNCRM_GetAgentCalendarRp.cs" />
     <Compile Include="ResponseModels\Base\GetTransferAllTran_PrintRp.cs" />
     <Compile Include="ResponseModels\Base\SetApiGoogleTranslateRp.cs" />
     <Compile Include="ResponseModels\BPlay\CheckCanBPlayMaxRatioRp.cs" />
@@ -578,6 +585,7 @@
     <Compile Include="ResponseModels\Core\GetHoldChipTranCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetRemittanceTranExchangeCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetPitRequestCountRp.cs" />
+    <Compile Include="ResponseModels\Core\GetSMSDisplayTypeListRp.cs" />
     <Compile Include="ResponseModels\Core\GetTelebetTranFundInRequestCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetPokerTranCentreCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetPokerCompanyLstRp.cs" />
@@ -587,6 +595,8 @@
     <Compile Include="ResponseModels\CreditControl\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetAgentFollowRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetTeamMemberList_CreditControlRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\BenefitToListRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\GetAgentSuggestCompAmountRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
     <Compile Include="ResponseModels\Expense\SetExpTranCardRp.cs" />
     <Compile Include="ResponseModels\IVR\GetApiLookUpRp.cs" />
@@ -892,6 +902,9 @@
     <Compile Include="ResponseModels\Core\GetSysTableTypeRp.cs" />
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Master\GetLookUpItemByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Master\GetEditableLookUpItemTypesRp.cs" />
+    <Compile Include="ResponseModels\Master\GetEditableLookUpItemRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDContactNotesByRefRIDRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPitTranCustList_PokerRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollManagementLstRp.cs" />
@@ -915,10 +928,12 @@
     <Compile Include="ResponseModels\Poker\GetPokerTranAgentLstForPlaceV2Rp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTranAgentLstWithProvisionalbyFilterRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerTranLstWithProvisionalRp.cs" />
+    <Compile Include="ResponseModels\Poker\SetPokerRollingCentreResponseRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerProvisionalAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerNewsRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetPitRequestListCountRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPokerAgentRollInfoRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerReserveLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollDtl_ByRowIDRp.cs" />

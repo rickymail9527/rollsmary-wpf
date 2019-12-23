@@ -30,6 +30,7 @@ namespace RollsMary.Data.Infos.Report {
             decimal _pCashLoan = 0;
             decimal _pYellowCredit = 0;
             decimal _pForeignCredit = 0;
+            decimal _pPokerCredit = 0;
             decimal _pForeignCapital = 0;
             string _pIncludeDownLine = String.Empty;
             string _pDirectCreditAcc = String.Empty;
@@ -52,6 +53,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (__valCollect["pCashLoan"] is string) if (!decimal.TryParse(__valCollect["pCashLoan"].ToString(), out _pCashLoan)) _pCashLoan = 0;
                 if (__valCollect["pYellowCredit"] is string) if (!decimal.TryParse(__valCollect["pYellowCredit"].ToString(), out _pYellowCredit)) _pYellowCredit = 0;
                 if (__valCollect["pForeignCredit"] is string) if (!decimal.TryParse(__valCollect["pForeignCredit"].ToString(), out _pForeignCredit)) _pForeignCredit = 0;
+                if (__valCollect["pPokerCredit"] is string) if (!decimal.TryParse(__valCollect["pPokerCredit"].ToString(), out _pPokerCredit)) _pPokerCredit = 0;
                 if (__valCollect["pCompNo"] is string) if (!Int32.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo)) pCompNo = -1;
                 if (__valCollect["pType"] is string) pType = __valCollect["pType"].ToString();
                 if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
@@ -84,7 +86,7 @@ namespace RollsMary.Data.Infos.Report {
                 __compGroupName = _info.GetSysValueByItemCode("COMPANY_GROUP");
 
                 List<GetRptCreditTranResult> _creditTranReportLst = _info.GetCreditTranReport(pAgentCodeIn, _pIncludeAll, _puCredit, _puCreditShare, _pShareCredit, _pMthInt, pCompNo,
-                    pType, pLineGrp, _pCashLoan, _pYellowCredit, _pForeignCredit, _pIncludeDownLine, _pDirectCreditAcc, _pIsLvl2Credit, _pSearchType, pFDate, pTDate, _pForeignCapital,
+                    pType, pLineGrp, _pCashLoan, _pYellowCredit, _pForeignCredit, _pPokerCredit, _pIncludeDownLine, _pDirectCreditAcc, _pIsLvl2Credit, _pSearchType, pFDate, pTDate, _pForeignCapital,
                     pDisplayInactiveAccount, pDeductFreezeM, pNoBadDebts);
                 if (!__isMacauTime && _creditTranReportLst.Count > 0) {
                     foreach (GetRptCreditTranResult _rec in _creditTranReportLst) {
@@ -153,23 +155,25 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["V" + _rowNumStr].Value = _i.wCreditAmtYellowDiff / _rate;
                                 _ws.Cells["W" + _rowNumStr].Value = _i.wCreditAmtForeign / _rate;
                                 _ws.Cells["X" + _rowNumStr].Value = _i.wCreditAmtForeignDiff / _rate;
-                                _ws.Cells["Y" + _rowNumStr].Value = _i.CreateDate;
-                                _ws.Cells["Z" + _rowNumStr].Value = _i.wCreditDay;
-                                _ws.Cells["AA" + _rowNumStr].Value = _i.wStatus;
-                                _ws.Cells["AB" + _rowNumStr].Value = _i.wRemark;
+                                _ws.Cells["Y" + _rowNumStr].Value = _i.wPokerCreditAmt / _rate;
+                                _ws.Cells["Z" + _rowNumStr].Value = _i.wPokerCreditAmtDiff / _rate;
+                                _ws.Cells["AA" + _rowNumStr].Value = _i.CreateDate;
+                                _ws.Cells["AB" + _rowNumStr].Value = _i.wCreditDay;
+                                _ws.Cells["AC" + _rowNumStr].Value = _i.wStatus;
+                                _ws.Cells["AD" + _rowNumStr].Value = _i.wRemark;
 
                                 if (_i.wURemark == "PAUSE") {
-                                    _ws.Cells["AC" + _rowNumStr].Value = Lang.wURemarkOptPause;
+                                    _ws.Cells["AE" + _rowNumStr].Value = Lang.wURemarkOptPause;
                                 } else if (_i.wURemark == "CIOU") {
-                                    _ws.Cells["AC" + _rowNumStr].Value = Lang.wURemarkOptCIOU;
+                                    _ws.Cells["AE" + _rowNumStr].Value = Lang.wURemarkOptCIOU;
                                 } else if (_i.wURemark == "PAUSE,CIOU") {
-                                    _ws.Cells["AC" + _rowNumStr].Value = Lang.wURemarkOptPause + ", " + Lang.wURemarkOptCIOU;
+                                    _ws.Cells["AE" + _rowNumStr].Value = Lang.wURemarkOptPause + ", " + Lang.wURemarkOptCIOU;
                                 } else {
-                                    _ws.Cells["AC" + _rowNumStr].Value = _i.wURemark;
+                                    _ws.Cells["AE" + _rowNumStr].Value = _i.wURemark;
                                 }
 
-                                _ws.Cells["AD" + _rowNumStr].Value = pShowUsrId ? _i.wUsrId : _i.wUpdateUser;
-                                _ws.Cells["AE" + _rowNumStr].Value = _i.wUpdDt != null ? _i.wUpdDt.Value.ToString(ConstantString.STR_DATEMINUTE) : "";
+                                _ws.Cells["AF" + _rowNumStr].Value = pShowUsrId ? _i.wUsrId : _i.wUpdateUser;
+                                _ws.Cells["AG" + _rowNumStr].Value = _i.wUpdDt != null ? _i.wUpdDt.Value.ToString(ConstantString.STR_DATEMINUTE) : "";
 
                                 _rowNum++;
                                 _rowNumStr = _rowNum.ToString();

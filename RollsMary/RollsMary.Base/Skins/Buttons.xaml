@@ -4501,4 +4501,55 @@
 
     </Style>
 
+    <Style
+        x:Key="GridGroupContactButton"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_groupContact}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image
+                        Width="20"
+                        HorizontalAlignment="Center"
+                        Source="/RollsMary.Share;Component/Resources/images/groupContact.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <Image
+                                Width="20"
+                                HorizontalAlignment="Center"
+                                Source="/RollsMary.Share;Component/Resources/images/groupContact.png" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <Image
+                                Width="20"
+                                HorizontalAlignment="Center"
+                                Source="/RollsMary.Share;Component/Resources/images/groupContact.png" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
 </ResourceDictionary>

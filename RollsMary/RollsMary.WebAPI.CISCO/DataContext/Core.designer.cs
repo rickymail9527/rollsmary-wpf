@@ -3960,11 +3960,13 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 		
 		private string _wIsHighlyValued;
 		
+		private string _wIsAuCar;
+		
 		public SC_GetCallerInfoResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
 		public string wType
 		{
 			get
@@ -4140,7 +4142,7 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountType", DbType="VarChar(10)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountType", DbType="VarChar(20)")]
 		public string wAccountType
 		{
 			get
@@ -4156,7 +4158,7 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeName", DbType="NVarChar(50)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
 		public string wAccountTypeName
 		{
 			get
@@ -4184,6 +4186,22 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 				if ((this._wIsHighlyValued != value))
 				{
 					this._wIsHighlyValued = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAuCar", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsAuCar
+		{
+			get
+			{
+				return this._wIsAuCar;
+			}
+			set
+			{
+				if ((this._wIsAuCar != value))
+				{
+					this._wIsAuCar = value;
 				}
 			}
 		}

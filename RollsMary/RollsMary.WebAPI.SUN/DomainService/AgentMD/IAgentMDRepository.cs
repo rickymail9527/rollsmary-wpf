@@ -1,21 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using System.Xml.Linq;
-using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
-using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 
-namespace RollsMary.WebAPI.SUN.DomainService.AgentMD
-{
-    public interface IAgentMDRepository
-    {
+namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
+    public interface IAgentMDRepository {
         GetEAgentMDResult RetrieveEAgentMD(string pRefNo, string pAgentCodeIn, string pAgentCName, long pTeamRid, long pUserRid, string pIDNo, string pIsAgent);
 
-        GetEAgentMDCompInfoListRp RetrieveEAgentMDCompInfo(string pAgentCodeIn, long pUserID);
+        GetEAgentMDCompInfoListRp RetrieveEAgentMDCompInfo(string pAgentCodeIn);
 
-        GetEAgentMDOtherInfoListRp RetrieveEAgentMDOtherInfo(string pAgentCodeIn, long pUserID);
+        GetEAgentMDOtherInfoListRp RetrieveEAgentMDOtherInfo(string pAgentCodeIn);
 
-        GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIDNo, string pIsNew, long pUserID);
+        GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIDNo, string pIsNew);
 
         SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, XElement pAgentMDInfoXML, XElement pAgentMDCompInfoXML, XElement pAgentMDOtherInfoXML, XElement pAgentMDTelXML, char? pActionType, long? pUpdBy, int pMainCompNo, string pNonceToken);
 

@@ -1,4 +1,5 @@
 ﻿using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.Report_SUNERPDataContext;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.RequestModels.Report;
 using RollsMary.Share;
@@ -88,13 +89,13 @@ namespace RollsMary.Data.Infos {
         }
 
         public List<GetRptCreditTranResult> GetCreditTranReport(string pAgentCodeIn, string pIncludeAll, decimal? puCredit, decimal? puCreditShare, decimal? pShareCredit, decimal? pMthInt,
-                         int pCompNo, string pType, string pLineGrp, decimal? pCashLoan, decimal? pYellowCredit, decimal? pForeignCredit, string pIncludeDownLine, string pDirectCreditAcc,
+                         int pCompNo, string pType, string pLineGrp, decimal? pCashLoan, decimal? pYellowCredit, decimal? pForeignCredit, decimal? pPokerCredit, string pIncludeDownLine, string pDirectCreditAcc,
                          string pIsLvl2Credit, string pSearchType, DateTime? pFDate, DateTime? pTDate, decimal? pForeignCapital, string pDisplayInactiveAccount, string pDeductFreezeM, string pNoBadDebts) {
             try {
                 List<GetRptCreditTranResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptCreditTran(pAgentCodeIn, pIncludeAll, puCredit, puCreditShare, pShareCredit, pMthInt, pCompNo, pType, pLineGrp, pCashLoan,
-                                 pYellowCredit, pForeignCredit, pIncludeDownLine, pDirectCreditAcc, pIsLvl2Credit, pSearchType, pFDate, pTDate, pForeignCapital, pDisplayInactiveAccount, pDeductFreezeM, pNoBadDebts).ToList();
+                                 pYellowCredit, pForeignCredit, pPokerCredit, pIncludeDownLine, pDirectCreditAcc, pIsLvl2Credit, pSearchType, pFDate, pTDate, pForeignCapital, pDisplayInactiveAccount, pDeductFreezeM, pNoBadDebts).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -273,6 +274,34 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //GetRptMembershipResult 會籍部報表        
+        public List<GetRptMembershipResult> GetRptMembership(string pAgentCodeIn, string pMembershipCard, string pInlucdeAgentType_Company, string pInlucdeAgentType_Oversea, string pInlucdeAgentType_Sleep_A, string pInlucdeAgentType_Sleep_G, string pInlucdeAgentType_Notype, string pInlucdeAgentType_Expense, string pHighDeposit, DateTime? pCreateDateFm, DateTime? pCreateDateTo, string pLineGrp) {
+            try {
+                List<GetRptMembershipResult> _return = null;
+                using (Report_SUNERPDataContext _db = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
+                    _db.CommandTimeout = 10 * 60;
+                    _return = _db.GetRptMembership(pAgentCodeIn, pMembershipCard, pInlucdeAgentType_Company, pInlucdeAgentType_Oversea, pInlucdeAgentType_Sleep_A, pInlucdeAgentType_Sleep_G, pInlucdeAgentType_Notype, pInlucdeAgentType_Expense, pHighDeposit, pCreateDateFm, pCreateDateTo, pLineGrp).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        //GetRptMonthTotalPointResult 月結總積分        
+        public List<GetRptMonthTotalPointResult> GetRptMonthTotalPoint(string pYearMth) {
+            try {
+                List<GetRptMonthTotalPointResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _db.CommandTimeout = 10 * 60;
+                    _return = _db.GetRptMonthTotalPoint(pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
 
         //spqGetHaveStoreChipNotRollingByHourResult
         public List<GetHaveStoreChipNotRollingByHourResult> GetHaveStoreChipNotRollingByHour(int pCompNo, string bCageCodeIn, string pFAgentCode, string pTAgentCode, int pHour, string pLineGrp) {
@@ -476,6 +505,20 @@ namespace RollsMary.Data.Infos {
                 List<GetMthAccTypeUpDnResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetMthAccTypeUpDn(pFAgentCode, pTAgentCode, pFDate, pTDate, pStatus, pLineGrp, pIncludeInactiveAccount).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        //spqGetGetRptHighDepositAgentLstResult
+        public List<GetRptHighDepositAgentLstResult> GetRptHighDepositAgentLst(string pAgentCodeIn) {
+            try {
+                List<GetRptHighDepositAgentLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptHighDepositAgentLst(pAgentCodeIn).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

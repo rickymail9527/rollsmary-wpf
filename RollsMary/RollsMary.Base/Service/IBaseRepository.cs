@@ -336,6 +336,18 @@ namespace RollsMary.Base.Service {
         Task<SetDocumentRp> SetDocumentSUNERPAsync(SetDocumentRt pSetDocumentRt);
 
         SetDocumentRp SetDocumentSUNERP(SetDocumentRt pSetDocumentRt);
+
+        Task<GetAgentSuggestCompAmountRp> GetSuggestCompAmountAsync(GetSuggestCompAmountRt pRt);
+
+        GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt);
         #endregion  "SUNERP"
+
+        #region "SUNERP Warehouse"
+        Task<SUNCRM_GetAgentCalendarRp> SUNCRM_GetAgentCalendarAsync(SUNCRM_GetAgentCalendarRt pRt);
+
+        SUNCRM_GetAgentActivityListRp SUNCRM_GetAgentActivityList(SUNCRM_GetAgentActivityListRt pRt);
+
+        SUNCRM_GetAgentActivityCountRp SUNCRM_GetAgentActivityCount(SUNCRM_GetAgentActivityCountRt pRt);
+        #endregion "SUNERP Warehouse"
     }
 }

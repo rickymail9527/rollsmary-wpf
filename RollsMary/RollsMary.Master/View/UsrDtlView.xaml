@@ -267,6 +267,12 @@
                             MaxLength="40"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding wADAccount, Mode=TwoWay}" />
+                        <!--  枱頭電話  DeskTel -->
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDeskTel}" />
+                        <TextBox
+                            MaxLength="10"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding wDeskTel, Mode=TwoWay}" />
                     </StackPanel>
 
                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">

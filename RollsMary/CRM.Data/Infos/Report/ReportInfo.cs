@@ -51,7 +51,7 @@ namespace CRM.Data.Infos.Report {
             try {
                 using (var dc = new ReportDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetHotel_Report(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetHotel_Report(pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return list;
@@ -316,6 +316,15 @@ namespace CRM.Data.Infos.Report {
             return result.Item2;
         }
 
+        public byte[] GetDeptRequestRoomProgressReport(DateTime pDate, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pDate", $"{pDate}");
+            @params.Add("pLangCd", $"{pLangCd}");
+            var result = this.ExportToExcel<DeptRequestRoomReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
         /// <summary>
         /// try to export to excel
         /// </summary>
@@ -358,6 +367,8 @@ namespace CRM.Data.Infos.Report {
                     return this.ExportToExcel<DeptRequestRoomRollingReport>(@params);
                 case "SUNCRM_GETDEPTROOMSUMMARYRPT":
                     return this.ExportToExcel<SUNCRM_DeptRoomSummaryReport>(@params);
+                case "DEPTREQUESTROOMPROGRESSRPT":
+                    return this.ExportToExcel<DeptRequestRoomProgressReport>(@params);
                 default:
                     return new Tuple<string, byte[]>($"Invalid Report Type \'{pReportName}\'", null);
             }

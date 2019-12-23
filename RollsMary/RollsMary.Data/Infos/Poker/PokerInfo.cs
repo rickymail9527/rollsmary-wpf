@@ -672,7 +672,8 @@ namespace RollsMary.Data.Infos.Poker {
                         string _pXMLtableChipAmtLst = Transform.ToXML<AmtItem>(pRt.pTableChipAmtList).InnerXml;
                         pXMLTableChipAmtLst = XElement.Parse(_pXMLtableChipAmtLst);
                     }
-                    _dc.SetProcessPokerTranAgent(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.pTableRID, pRt.pRecStage, pXMLAgentLst, pXMLChipAmtLst, pXMLTableChipAmtLst, pRt.bMainCompNo, 0, ref pErrCode, ref pMsg);
+
+                    _dc.SetProcessPokerTranAgent(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.pTableRID, pRt.pRecStage, pXMLAgentLst, pXMLChipAmtLst, pXMLTableChipAmtLst, null, pRt.bMainCompNo, 0, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1273,6 +1274,23 @@ namespace RollsMary.Data.Infos.Poker {
                 return _rtnList;
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GenPokerCommRate", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetPokerRollingCentreResponse(SetPokerRollingCentreResponseRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetPokerRollingCentreResponse(pRt.BatchGuid, pRt.UUID, pRt.RecType, pRt.Amount, pRt.IsCheckOut, pRt.UpdBy, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPokerRollingCentreResponse", _ex);
                 throw new Exception(_ex.Message);
             }
         }

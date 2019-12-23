@@ -553,18 +553,6 @@ namespace CRM.Master.Service {
             return _rtn;
         }
 
-        public async Task<GetHotelRp> GetHotelAsync(GetHotelRt GetHotelRt) {
-            GetHotelRp _rtn = new GetHotelRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetHotelAsync(GetHotelRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
         public GetHotelRp GetHotel(GetHotelRt GetHotelRt) {
             GetHotelRp _rtn = new GetHotelRp();
             using (var _client = CreateClient()) {
@@ -584,18 +572,6 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.ActionRoomAllotment(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetRoomAllotmentRp> GetRoomAllotmentAsync(GetRoomAllotmentRt GetRoomAllotmentRt) {
-            GetRoomAllotmentRp _rtn = new GetRoomAllotmentRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetRoomAllotmentAsync(GetRoomAllotmentRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -1094,16 +1070,10 @@ namespace CRM.Master.Service {
 
         #region RoomAllotmentServiceCounter
 
-        public async Task<GetRoomAllotmentServiceCounterRp> GetRoomAllotmentServiceCounterAsync(GetRoomAllotmentServiceCounterRt GetRoomAllotmentServiceCounterRt) {
-            GetRoomAllotmentServiceCounterRp _rtn = new GetRoomAllotmentServiceCounterRp();
+        public GetRoomAllotmentServiceCounterRp GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt GetRoomAllotmentServiceCounterRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetRoomAllotmentServiceCounterAsync(GetRoomAllotmentServiceCounterRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt);
             }
-            return _rtn;
         }
         #endregion
 

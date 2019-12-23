@@ -182,6 +182,11 @@ namespace RollsMary.WebAPI.POKER.Models {
         [JsonProperty(PropertyName = "cage_code_in")]
         public string CageCodeIn { get; set; }
 
+
+        [JsonProperty(PropertyName = "rx_table_id")]
+        public long TableID { get; set; }
+
+
         [JsonProperty(PropertyName = "table_name")]
         public string TableCName { get; set; }
 

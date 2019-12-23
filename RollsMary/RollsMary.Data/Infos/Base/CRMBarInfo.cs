@@ -1,5 +1,8 @@
-﻿using RollsMary.Data.DataContext.CRMBarContext;
+﻿using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
+using RollsMary.Data.DataContext.CRMBarContext;
 using RollsMary.Data.RequestModels.CRMBar;
+using RollsMary.Share;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -387,6 +390,28 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+        //2019-10-24 OP#34366 [新會籍] 查數易介面內新增禮遇清單 call api 
+        public List<BenefitToList_Data> GetAgentBenefitToList(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
+            List<BenefitToList_Data> _rtnResult = null;
+            try {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+
+                    string _BenefitToList = _dc.GetSysTable().Where(w => w.wItemCode == "BENEFITTOLIST_URL").Select(s => s.wValue).FirstOrDefault();
+                    BenefitToListRt _rt = new BenefitToListRt();
+                    _rt.agent_code_in = pRt.AgentCodeIn;
+                    try {
+                        _rtnResult = Utils.CallApi<List<BenefitToList_Data>>(_BenefitToList, "/benefits/withAgentCodeIn", _rt, 5000, Utils.CallApiMethod.POST);
+                    } catch (Exception _apiEx) {
+                        pMsg = "Call Api operationMonitorTable Failed;" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                    }
+                }
+                return _rtnResult;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentBenefitToList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         public List<SUNCRM_GetAgentScheduleByDateResult> SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt, ref string pMsg) {
             List<SUNCRM_GetAgentScheduleByDateResult> _rtn = null;
@@ -446,6 +471,22 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAgentPreferenceAndInterestV2_Details", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void GetSuggestCompAmount(GetSuggestCompAmountRt pRt, ref string pMsg, out decimal? pCompAmount, out decimal? pThisMthCompAmount) {
+            try {
+                decimal? sCompAmount = null, sThisMthCompAmount = null;
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = 18000;
+                    _dc.GetSuggestCompAmount(pRt.AgentCodeIn, pRt.YearMth, ref sCompAmount, ref sThisMthCompAmount).FirstOrDefault();
+                }
+                pCompAmount = sCompAmount;
+                pThisMthCompAmount = sThisMthCompAmount;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSuggestCompAmount", _ex);
                 throw new Exception(_ex.Message);
             }
         }

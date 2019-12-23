@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using RollsMary.Data.Api.RequestModels;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.RequestModels.Base;
+using RollsMary.Data.ResultModels.Base;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -34,6 +35,8 @@ namespace RollsMary.Data.Infos.Base {
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
         private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string connectionString_sunerpRpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
+        private string connectionString_sunerp_warehouse = RollsMary.Data.Properties.Settings.Default.SUNERPWarehouseConnectionString;
+        private string connectionString_sunerp_warehouseRpt = RollsMary.Data.Properties.Settings.Default.SUNERPWarehouseRptConnectionString;
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -564,7 +567,7 @@ namespace RollsMary.Data.Infos.Base {
 
                     string[] _fileExt = { "JPG", "JPEG", "PNG" };
                     if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
-                        _rtnLst2 = _dc.SetDocumentWithThumbnail(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pByteFile, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 75), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                        _rtnLst2 = _dc.SetDocumentWithThumbnail(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pByteFile, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 30), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
                         if (_rtnLst2 != null && _rtnLst2.Count > 0)
                             _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();
@@ -1694,6 +1697,7 @@ namespace RollsMary.Data.Infos.Base {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).ToList();
+                    //_rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3_Alex(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).Select(s => s.CastWithPropertyNames<GetAgentSummaryCredit_UpLvl_V3Result>()).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -3447,7 +3451,115 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public Dictionary<string, List<GetLookUpItemListByTypesResult>> GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt, ref string pMsg) {
+            Dictionary<string, List<GetLookUpItemListByTypesResult>> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp)) {
+                    _rtnList = _dc.GetLookUpItemListByTypes(pRt.pRecTypes).GroupBy(r => r.RecType).ToDictionary(r => r.Key, r => r.ToList());
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
 
+        public List<SUNCRM_GetAgentCalendarResult> SUNCRM_GetAgentCalendar(SUNCRM_GetAgentCalendarRt pRt, ref string pMsg) {
+            List<SUNCRM_GetAgentCalendarResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp_warehouseRpt)) {
+                    _rtnList = _dc.SUNCRM_GetAgentCalendar(pRt.pAgentCodeIn, pRt.pDateFrom, pRt.pDateTo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public Dictionary<string, SUNCRM_GetAgentActivityCountResult> SUNCRM_GetAgentActivityCount(SUNCRM_GetAgentActivityCountRt pRt, ref string pMsg) {
+            List<SUNCRM_GetAgentActivityListResult> rtnList;
+            Dictionary<string, SUNCRM_GetAgentActivityCountResult> _rtnCount = new Dictionary<string, SUNCRM_GetAgentActivityCountResult>();
+            Dictionary<string, List<SUNCRM_GetAgentActivityListResult>> resultListInMap = new Dictionary<string, List<SUNCRM_GetAgentActivityListResult>>();
+            SUNCRM_GetAgentActivityCountResult countResult;
+            List<SUNCRM_GetAgentActivityListResult> resultList;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp_warehouseRpt)) {
+                    rtnList = _dc.SUNCRM_GetAgentActivityList(pRt.pAgentCodeIn, pRt.pEndDate, pRt.pActivityType, pRt.pInterval, pRt.pUserID).ToList();
+                }
+
+                foreach (var type in CRM_Schedule_Type.TYPE_LIST) {
+                    _rtnCount.Add(type, new SUNCRM_GetAgentActivityCountResult());
+                    resultListInMap.Add(type, new List<SUNCRM_GetAgentActivityListResult>());
+                }
+                bool bGaming;
+                foreach (var r in rtnList) {
+                    countResult = _rtnCount[r.ActivityType];
+                    resultList = resultListInMap[r.ActivityType];
+                    if (countResult != null) {
+                        countResult.Total++;
+                        bGaming = r.ActivityType.Equals(CRM_Schedule_Type.GAMING);
+                        if ((bGaming && !CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_GAMING_CLOSED_STATUS.Equals(r.ShowStatus)) ||
+                               (!bGaming && !CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_CLOSED_STATUS.Equals(r.ShowStatus))) {
+                            countResult.InProgressTotal++;
+                        }
+                        resultList.Add(r);
+                    }
+                }
+
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+
+            if (!string.IsNullOrEmpty(RedisConnectionString)) {
+                try {
+                    using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                        IDatabase _redisDB = _redis.GetDatabase(1);
+
+                        TimeSpan _redisExpiryTime = new TimeSpan(0, 0, 5, 0);
+                        foreach (var key in _rtnCount.Keys) {
+                            countResult = _rtnCount[key];
+                            resultList = resultListInMap[key];
+                            countResult.SearchKey = string.Format("GETAGENTACTIVITY_{0}", Guid.NewGuid());
+                            _redisDB.StringSet(countResult.SearchKey, JsonConvert.SerializeObject(resultList), _redisExpiryTime);
+                        }
+                        _redis.Dispose();
+                    }
+                } catch (Exception _ex) {
+                    pMsg = _ex.Message;
+                    AcsUtils.WriteEvtLog("REDIS", _ex);
+                    throw new Exception(_ex.Message);
+                }
+            }
+            pMsg = "OK";
+            return _rtnCount;
+        }
+
+        public List<SUNCRM_GetAgentActivityListResult> SUNCRM_GetAgentActivityList(SUNCRM_GetAgentActivityListRt pRt, ref string pMsg, out bool pKeyExist) {
+            pKeyExist = false;
+            List<SUNCRM_GetAgentActivityListResult> _rtnList = null;
+            if (!string.IsNullOrEmpty(RedisConnectionString)) {
+                //Redis - check cache
+                try {
+                    using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                        IDatabase _redisDB = _redis.GetDatabase(1);
+                        if (_redisDB.KeyExists(pRt.pSearchKey)) {
+                            _rtnList = JsonConvert.DeserializeObject<List<SUNCRM_GetAgentActivityListResult>>(_redisDB.StringGet(pRt.pSearchKey)).Skip(pRt.pPageNum * pRt.pPageSize).Take(pRt.pPageSize).ToList();
+                            pKeyExist = true;
+                        }
+                        _redis.Dispose();
+                    }
+                    pMsg = "OK";
+                } catch (Exception _ex) {
+                    pMsg = _ex.Message;
+                    AcsUtils.WriteEvtLog("REDIS", _ex);
+                }
+            }
+            return _rtnList;
+        }
     }
 
 }

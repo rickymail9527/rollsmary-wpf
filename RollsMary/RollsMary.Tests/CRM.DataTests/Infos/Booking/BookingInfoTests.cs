@@ -6083,10 +6083,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetRoomAllotmentDailyRecordResult> _rtnList = null;
+                    List<GetHotelAllotmentDailyLstResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetRoomAllotmentDailyRecord(JsonConvert.DeserializeObject<GetRoomAllotmentDailyRecordRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetHotelAllotmentDailyLst(JsonConvert.DeserializeObject<GetHotelAllotmentDailyLstRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRoomAllotmentDailyRecordResult), __testresultlist);
 
@@ -6175,50 +6175,6 @@ namespace CRM.Data.Infos.Booking.Tests {
                 } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
-                Assert.Fail(msg);
-            }
-        }
-
-        [Test]
-        public void GetHotelAllotmentDailyRecordTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetHotelAllotmentDailyRecord")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetHotelAllotmentDailyRecord").ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetHotelAllotmentDailyRecordResult> _rtnList = null;
-                    try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetHotelAllotmentDailyRecord(JsonConvert.DeserializeObject<GetHotelAllotmentDailyRecordRt>(_t.wInputJson), ref _rtnMsg);
-
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetHotelAllotmentDailyRecordResult), __testresultlist);
-
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-                        TestResult = "Fail";
-                        rtnMsg = _testResultDtlModel.wTestResultMessage;
-                    }
-                    iTestCaseSeqNo++;
-                }
-
-                if (TestResult == "Fail") {
-                    Assert.Fail(rtnMsg);
-                } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                }
-
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
@@ -6330,7 +6286,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                     List<GetRoomAllotmentNotServiceCounter_BookingResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetRoomAllotmentNoServiceCounter(JsonConvert.DeserializeObject<GetRoomAllotmentRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetRoomAllotmentNoServiceCounter(JsonConvert.DeserializeObject<GetRoomAllotmentNoServiceCounterRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRoomAllotmentNotServiceCounter_BookingResult), __testresultlist);
 
@@ -8002,9 +7958,9 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         [Test]
-        public void GetEventCalendarSummaryTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetEventCalendarSummary")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetEventCalendarSummary").ToList();
+        public void GetDeptRoomEventLstTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetDeptRoomEventLst")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDeptRoomEventLst").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";
@@ -8012,12 +7968,12 @@ namespace CRM.Data.Infos.Booking.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetEventCalendarSummaryResult> _rtnList = null;
+                    List<GetDeptRoomEventLstResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetEventCalendarSummary(JsonConvert.DeserializeObject<GetEventCalendarSummaryRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetDeptRoomEventLst(JsonConvert.DeserializeObject<GetDeptRoomEventLstRt>(_t.wInputJson), ref _rtnMsg);
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetEventCalendarSummaryResult), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetDeptRoomEventLstResult), __testresultlist);
 
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
