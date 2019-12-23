@@ -233,7 +233,7 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> LoadHotelDataCallback(GetHotel_ShareRp _rp) {
             var _lst = new ObservableCollection<Option> { new Option { Key = "0", Title = string.Empty } };
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                _lst.AddRange(_rp.wLst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString(), wDescr = result.wRegionCode }));
+                _lst.AddRange(_rp.wLst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString(), wDescr = result.wRegion }));
             }
 
             return _lst;

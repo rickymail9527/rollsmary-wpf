@@ -96,6 +96,10 @@ namespace RollsMary.BPlay.ViewModel {
             Load_Settle_Data();
             Load_InOut_Data();
 
+            if (!string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
+                UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+            }
+
             base.Preload();
         }
 

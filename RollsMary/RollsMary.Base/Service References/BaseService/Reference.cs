@@ -1532,6 +1532,115 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CallModifyBenefitsRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class CallModifyBenefitsRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUsrRIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pId {
+            get {
+                return this.pIdField;
+            }
+            set {
+                if ((this.pIdField.Equals(value) != true)) {
+                    this.pIdField = value;
+                    this.RaisePropertyChanged("pId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRemark {
+            get {
+                return this.pRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRemarkField, value) != true)) {
+                    this.pRemarkField = value;
+                    this.RaisePropertyChanged("pRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUsrRID {
+            get {
+                return this.pUsrRIDField;
+            }
+            set {
+                if ((this.pUsrRIDField.Equals(value) != true)) {
+                    this.pUsrRIDField = value;
+                    this.RaisePropertyChanged("pUsrRID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetDocumentRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
     [System.SerializableAttribute()]
     public partial class SetDocumentRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -15726,6 +15835,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_MasterRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_DetailsRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetApiGoogleTranslateRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.CallModifyBenefitsRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetPrintoutAlignLstRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetPrintoutAlignRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetUserRp))]
@@ -16648,6 +16758,13 @@ namespace RollsMary.Base.BaseService {
                 }
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CallModifyBenefitsRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class CallModifyBenefitsRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -72981,6 +73098,12 @@ namespace RollsMary.Base.BaseService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetSuggestCompAmount", ReplyAction="http://tempuri.org/IBaseService/GetSuggestCompAmountResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentSuggestCompAmountRp> GetSuggestCompAmountAsync(RollsMary.Base.BaseService.GetSuggestCompAmountRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/CallModifyBenefits", ReplyAction="http://tempuri.org/IBaseService/CallModifyBenefitsResponse")]
+        RollsMary.Base.BaseService.CallModifyBenefitsRp CallModifyBenefits(RollsMary.Base.BaseService.CallModifyBenefitsRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/CallModifyBenefits", ReplyAction="http://tempuri.org/IBaseService/CallModifyBenefitsResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.CallModifyBenefitsRp> CallModifyBenefitsAsync(RollsMary.Base.BaseService.CallModifyBenefitsRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetDocumentByCategoryDocType", ReplyAction="http://tempuri.org/IBaseService/GetDocumentByCategoryDocTypeResponse")]
         RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRt pRt);
         
@@ -74121,6 +74244,14 @@ namespace RollsMary.Base.BaseService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentSuggestCompAmountRp> GetSuggestCompAmountAsync(RollsMary.Base.BaseService.GetSuggestCompAmountRt pRt) {
             return base.Channel.GetSuggestCompAmountAsync(pRt);
+        }
+        
+        public RollsMary.Base.BaseService.CallModifyBenefitsRp CallModifyBenefits(RollsMary.Base.BaseService.CallModifyBenefitsRt pRt) {
+            return base.Channel.CallModifyBenefits(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.CallModifyBenefitsRp> CallModifyBenefitsAsync(RollsMary.Base.BaseService.CallModifyBenefitsRt pRt) {
+            return base.Channel.CallModifyBenefitsAsync(pRt);
         }
         
         public RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRt pRt) {

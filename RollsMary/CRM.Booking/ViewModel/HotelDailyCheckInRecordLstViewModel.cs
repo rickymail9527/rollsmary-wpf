@@ -339,18 +339,16 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadHotel() {
+            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
+
             var _rt = new GetHotelListRt() {
-                pIsLoadBaseHotel = '1',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pOnlyBaseHotel = 'Y',
+                pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
             var _rp = __repository.GetHotelList(_rt);
-
-            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            _lst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _lst;
         }
@@ -358,16 +356,14 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<GetHotelRoom_BookingResult> LoadHotelRoom() {
             var request = new GetHotelRoomRt() {
                 pStatus = ' ',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
             var _rp = __repository.GetHotelRoom(request);
 
             var _lst = new ObservableCollection<GetHotelRoom_BookingResult>();
-            _lst.AddRange(_rp?.wLst);
+            _lst.AddRange(_rp?.wLst.Where(item => item.wStatus == 'A'));
 
             return _lst;
         }
@@ -393,7 +389,7 @@ namespace CRM.Booking.ViewModel {
 
             // 酒店
             if ((SearchPanelVM.UcList1VM?.Key).IsNull("0") != "0") {
-                var _rt = new GetRoomAllotmentRt() {
+                var _rt = new GetRoomAllotmentNoServiceCounterRt() {
                     pStatus = ' ',
                     bPageNum = 1,
                     bPageSize = int.MaxValue,
@@ -404,7 +400,7 @@ namespace CRM.Booking.ViewModel {
                 var _rp = await Task.Run(() => __repository.GetRoomAllotmentNoServiceCounter(_rt));
                 HotelRoomAllotmentLst.AddRange(_rp?.wLst);
 
-                _roomAllotmentLst.AddRange(HotelRoomAllotmentLst.Select(item => new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() }).Distinct());
+                _roomAllotmentLst.AddRange(HotelRoomAllotmentLst.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() }).Distinct());
             }
 
             SearchPanelVM.UcList3VM.ItemList = _roomAllotmentLst;

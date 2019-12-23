@@ -184,6 +184,7 @@
     <Compile Include="Global\Constants\RecordStatus.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
     <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
     <Compile Include="Global\OptionLst\HighDepositLvlOptLst.cs" />
@@ -271,6 +272,7 @@
     <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
+    <Compile Include="Global\OptionLst\RollTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RoveStoreTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RoveTranTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
@@ -1906,8 +1908,15 @@
     <Resource Include="Resources\Images\CRMBarImage\icn-up-arrow-light-blue.png" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Resources\Images\Card_G02.jpg" />
+    <Resource Include="Resources\Images\Card_G04.jpg" />
+  </ItemGroup>
+  <ItemGroup>
     <Resource Include="Resources\Images\Calendar_Flight.png" />
     <Resource Include="Resources\Images\Calendar_Hotel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\ChipReceipt2.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

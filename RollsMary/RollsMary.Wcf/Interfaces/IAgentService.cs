@@ -1280,8 +1280,8 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/DailyAgentAccountTypeUpDownV4")]
-        DailyAgentAccountTypeUpDownV4Rp DailyAgentAccountTypeUpDownV4(DailyAgentAccountTypeUpDownV4Rt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/ImmediatelyAgentAccountTypeUpDownV4")]
+        ResponseModels.SetBaseRp ImmediatelyAgentAccountTypeUpDownV4(ImmediatelyAgentAccountTypeUpDownV4Rt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

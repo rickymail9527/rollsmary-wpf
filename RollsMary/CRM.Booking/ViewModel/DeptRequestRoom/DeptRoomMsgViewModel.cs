@@ -276,7 +276,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private ObservableCollection<Option> LoadHotelRoomLst() {
             var _lst = Helper.OptionLst.HotelRoomLst.Get();
             var _hotelRoomLst = new ObservableCollection<Option>();
-            _hotelRoomLst.AddRange(_lst?.Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
+            _hotelRoomLst.AddRange(_lst?.Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName, IsEnabled = item.wStatus == 'A' }));
 
             return _hotelRoomLst;
         }

@@ -153,7 +153,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 var _Task_CreditControlInfo = Task.Run(() => _info.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList());
                 var _Task_CreditControlLabel = Task.Run(() => _info.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList());
-                var _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptCreditControlExtSummary(pAgentCodeIn).ToList());
+                var _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
 
 
                 var _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());

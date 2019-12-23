@@ -371,16 +371,13 @@ namespace CRM.Booking.ViewModel {
             var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
 
             var _rt = new GetHotelListRt {
-                pIsLoadBaseHotel = '0',
-                pBookingRid = null,
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pOnlyBaseHotel = 'Y',
+                pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
             var _rp = __repository.GetHotelList(_rt);
-            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _hotelLst;
         }
@@ -390,9 +387,7 @@ namespace CRM.Booking.ViewModel {
 
             var _rt = new GetHotelRoomRt() {
                 pStatus = 'A',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

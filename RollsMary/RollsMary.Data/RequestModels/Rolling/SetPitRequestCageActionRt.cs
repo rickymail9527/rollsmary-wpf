@@ -23,5 +23,11 @@ namespace RollsMary.Data.RequestModels.Rolling {
 
         [DataMember]
         public long pUpdBy { get; set; }
+
+        [DataMember]
+        public string pTel { get; set; }
+
+        [DataMember]
+        public string pRecStatus { get; set; }
     }
 }

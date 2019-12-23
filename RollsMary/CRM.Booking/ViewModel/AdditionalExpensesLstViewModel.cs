@@ -540,7 +540,7 @@ namespace CRM.Booking.ViewModel {
         private void SendSMS(GetAdditionalExpenseLstResult result) {
             try {
                 CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
-                    bPageActionType = SMSTemplateType.SMS_CRM_ADDITIONALEXPENSESBOOKING,
+                    bPageActionType = result.wBookingStatus == "RF" ? SMSTemplateType.SMS_CRM_ADDITIONALEXPENSESBOOKING_REFUND : SMSTemplateType.SMS_CRM_ADDITIONALEXPENSESBOOKING,
                     bRowID = result.wBookingRefRid,
                     bMsg = result.wRoomBookingRid.ToString(),
                     bRefNo = "SMS_CRM_ADDITIONALEXPENSESBOOKING"

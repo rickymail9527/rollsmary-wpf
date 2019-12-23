@@ -99,15 +99,12 @@ namespace CRM.Master.Service {
         Task<GetHotelRoomRp> GetHotelRoomAsync(GetHotelRoomRt GetHotelRoomRt);
         GetHotelRoomRp GetHotelRoom(GetHotelRoomRt GetHotelRoomRt);
 
-        Task<GetHotelRp> GetHotelAsync(GetHotelRt GetHotelRt);
-
         GetHotelRp GetHotel(GetHotelRt GetHotelRt);
 
         #endregion
 
         #region RoomAllotment      
         ActionRoomAllotRp ActionRoomAllotment(ActionRoomAllotRt ActionRoomAllotRt, ActionType type);
-        Task<GetRoomAllotmentRp> GetRoomAllotmentAsync(GetRoomAllotmentRt GetRoomAllotmentRt);
         GetRoomAllotmentRp GetRoomAllotment(GetRoomAllotmentRt GetRoomAllotmentRt);
         #endregion
 
@@ -195,7 +192,7 @@ namespace CRM.Master.Service {
         #endregion
 
         #region RoomAllotmentServiceCounter
-        Task<GetRoomAllotmentServiceCounterRp> GetRoomAllotmentServiceCounterAsync(GetRoomAllotmentServiceCounterRt GetRoomAllotmentServiceCounterRt);
+        GetRoomAllotmentServiceCounterRp GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt GetRoomAllotmentServiceCounterRt);
         #endregion 
 
         #region RoomAllotmentQuantity

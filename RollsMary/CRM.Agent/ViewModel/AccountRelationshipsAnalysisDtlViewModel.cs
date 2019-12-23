@@ -170,6 +170,54 @@ namespace CRM.Agent.ViewModel {
             set {
                 Set(() => BirthdayMealPresentArrangement, ref __birthdayMealPresentArrangement, value);
                 RaisePropertyChanged("BirthdayMealPresentArrangement");
+                BirthdayMealPresentArrangement_ET = BirthdayMealPresentArrangement.Contains("ET") ? true : false;
+                BirthdayMealPresentArrangement_Owner = BirthdayMealPresentArrangement.Contains("OWNER") ? true : false;
+                BirthdayMealPresentArrangement_Agent = BirthdayMealPresentArrangement.Contains("AGENT") ? true : false;
+                BirthdayMealPresentArrangement_No = BirthdayMealPresentArrangement.Contains("NO") ? true : false;
+            }
+        }
+
+        private bool __birthdayMealPresentArrangement_ET;
+        public bool BirthdayMealPresentArrangement_ET {
+            get { return this.__birthdayMealPresentArrangement_ET; }
+            set {
+                Set(() => BirthdayMealPresentArrangement_ET, ref __birthdayMealPresentArrangement_ET, value);
+                if (BirthdayMealPresentArrangement_ET) {
+                    BirthdayMealPresentArrangement_No = false;
+                }
+            }
+        }
+
+        private bool __birthdayMealPresentArrangement_Owner;
+        public bool BirthdayMealPresentArrangement_Owner {
+            get { return this.__birthdayMealPresentArrangement_Owner; }
+            set {
+                Set(() => BirthdayMealPresentArrangement_Owner, ref __birthdayMealPresentArrangement_Owner, value);
+                if (BirthdayMealPresentArrangement_Owner) {
+                    BirthdayMealPresentArrangement_No = false;
+                }
+            }
+        }
+
+        private bool __birthdayMealPresentArrangement_Agent;
+        public bool BirthdayMealPresentArrangement_Agent {
+            get { return this.__birthdayMealPresentArrangement_Agent; }
+            set {
+                Set(() => BirthdayMealPresentArrangement_Agent, ref __birthdayMealPresentArrangement_Agent, value);
+                if (BirthdayMealPresentArrangement_Agent) {
+                    BirthdayMealPresentArrangement_No = false;
+                }
+            }
+        }
+
+        private bool __birthdayMealPresentArrangement_No;
+        public bool BirthdayMealPresentArrangement_No {
+            get { return this.__birthdayMealPresentArrangement_No; }
+            set {
+                Set(() => BirthdayMealPresentArrangement_No, ref __birthdayMealPresentArrangement_No, value);
+                if (BirthdayMealPresentArrangement_No) {
+                    BirthdayMealPresentArrangement_ET = BirthdayMealPresentArrangement_Owner = BirthdayMealPresentArrangement_Agent = false;
+                }
             }
         }
 
@@ -179,8 +227,57 @@ namespace CRM.Agent.ViewModel {
             set {
                 Set(() => TargetAchievedGift, ref __targetAchievedGift, value);
                 RaisePropertyChanged("TargetAchievedGift");
+                TargetAchievedGift_ET = TargetAchievedGift.Contains("ET") ? true : false;
+                TargetAchievedGift_Owner = TargetAchievedGift.Contains("OWNER") ? true : false;
+                TargetAchievedGift_Agent = TargetAchievedGift.Contains("AGENT") ? true : false;
+                TargetAchievedGift_No = TargetAchievedGift.Contains("NO") ? true : false;
             }
         }
+
+        private bool __targetAchievedGift_ET;
+        public bool TargetAchievedGift_ET {
+            get { return this.__targetAchievedGift_ET; }
+            set {
+                Set(() => TargetAchievedGift_ET, ref __targetAchievedGift_ET, value);
+                if (TargetAchievedGift_ET) {
+                    TargetAchievedGift_No = false;
+                }
+            }
+        }
+
+        private bool __targetAchievedGift_Owner;
+        public bool TargetAchievedGift_Owner {
+            get { return this.__targetAchievedGift_Owner; }
+            set {
+                Set(() => TargetAchievedGift_Owner, ref __targetAchievedGift_Owner, value);
+                if (TargetAchievedGift_Owner) {
+                    TargetAchievedGift_No = false;
+                }
+            }
+        }
+
+        private bool __targetAchievedGift_Agent;
+        public bool TargetAchievedGift_Agent {
+            get { return this.__targetAchievedGift_Agent; }
+            set {
+                Set(() => TargetAchievedGift_Agent, ref __targetAchievedGift_Agent, value);
+                if (TargetAchievedGift_Agent) {
+                    TargetAchievedGift_No = false;
+                }
+            }
+        }
+
+        private bool __targetAchievedGift_No;
+        public bool TargetAchievedGift_No {
+            get { return this.__targetAchievedGift_No; }
+            set {
+                Set(() => TargetAchievedGift_No, ref __targetAchievedGift_No, value);
+                if (TargetAchievedGift_No) {
+                    TargetAchievedGift_ET = TargetAchievedGift_Owner = TargetAchievedGift_Agent = false;
+                }
+            }
+        }
+
 
         private string __eventInvitation;
         public string EventInvitation {
@@ -188,6 +285,54 @@ namespace CRM.Agent.ViewModel {
             set {
                 Set(() => EventInvitation, ref __eventInvitation, value);
                 RaisePropertyChanged("EventInvitation");
+                EventInvitation_ET = EventInvitation.Contains("ET") ? true : false;
+                EventInvitation_Owner = EventInvitation.Contains("OWNER") ? true : false;
+                EventInvitation_Agent = EventInvitation.Contains("AGENT") ? true : false;
+                EventInvitation_No = EventInvitation.Contains("NO") ? true : false;
+            }
+        }
+
+        private bool __eventInvitation_ET;
+        public bool EventInvitation_ET {
+            get { return this.__eventInvitation_ET; }
+            set {
+                Set(() => EventInvitation_ET, ref __eventInvitation_ET, value);
+                if (EventInvitation_ET) {
+                    EventInvitation_No = false;
+                }
+            }
+        }
+
+        private bool __eventInvitation_Owner;
+        public bool EventInvitation_Owner {
+            get { return this.__eventInvitation_Owner; }
+            set {
+                Set(() => EventInvitation_Owner, ref __eventInvitation_Owner, value);
+                if (EventInvitation_Owner) {
+                    EventInvitation_No = false;
+                }
+            }
+        }
+
+        private bool __eventInvitation_Agent;
+        public bool EventInvitation_Agent {
+            get { return this.__eventInvitation_Agent; }
+            set {
+                Set(() => EventInvitation_Agent, ref __eventInvitation_Agent, value);
+                if (EventInvitation_Agent) {
+                    EventInvitation_No = false;
+                }
+            }
+        }
+
+        private bool __eventInvitation_No;
+        public bool EventInvitation_No {
+            get { return this.__eventInvitation_No; }
+            set {
+                Set(() => EventInvitation_No, ref __eventInvitation_No, value);
+                if (EventInvitation_No) {
+                    EventInvitation_ET = EventInvitation_Owner = EventInvitation_Agent = false;
+                }
             }
         }
 
@@ -206,6 +351,26 @@ namespace CRM.Agent.ViewModel {
             set {
                 Set(() => IsResponsibleForExpenses, ref __isResponsibleForExpenses, value);
                 RaisePropertyChanged("IsResponsibleForExpenses");
+            }
+        }
+
+
+        private string __isContactInBarrierLanRegion;
+        public string IsContactInBarrierLanRegion {
+            get { return this.__isContactInBarrierLanRegion; }
+            set {
+                Set(() => IsContactInBarrierLanRegion, ref __isContactInBarrierLanRegion, value);
+                RaisePropertyChanged("IsContactInBarrierLanRegion");
+            }
+        }
+
+
+        private string __isNotContactInWorld;
+        public string IsNotContactInWorld {
+            get { return this.__isNotContactInWorld; }
+            set {
+                Set(() => IsNotContactInWorld, ref __isNotContactInWorld, value);
+                RaisePropertyChanged("IsNotContactInWorld");
             }
         }
 
@@ -270,6 +435,54 @@ namespace CRM.Agent.ViewModel {
             set {
                 Set(() => BirthdayMealPresentArrangementUpliner, ref __birthdayMealPresentArrangementUpliner, value);
                 RaisePropertyChanged("BirthdayMealPresentArrangementUpliner");
+                BirthdayMealPresentArrangementUpliner_ET = BirthdayMealPresentArrangementUpliner.Contains("ET") ? true : false;
+                BirthdayMealPresentArrangementUpliner_Owner = BirthdayMealPresentArrangementUpliner.Contains("OWNER") ? true : false;
+                BirthdayMealPresentArrangementUpliner_Agent = BirthdayMealPresentArrangementUpliner.Contains("AGENT") ? true : false;
+                BirthdayMealPresentArrangementUpliner_No = BirthdayMealPresentArrangementUpliner.Contains("NO") ? true : false;
+            }
+        }
+
+        private bool __birthdayMealPresentArrangementUpliner_ET;
+        public bool BirthdayMealPresentArrangementUpliner_ET {
+            get { return this.__birthdayMealPresentArrangementUpliner_ET; }
+            set {
+                Set(() => BirthdayMealPresentArrangementUpliner_ET, ref __birthdayMealPresentArrangementUpliner_ET, value);
+                if (BirthdayMealPresentArrangementUpliner_ET) {
+                    BirthdayMealPresentArrangementUpliner_No = false;
+                }
+            }
+        }
+
+        private bool __birthdayMealPresentArrangementUpliner_Owner;
+        public bool BirthdayMealPresentArrangementUpliner_Owner {
+            get { return this.__birthdayMealPresentArrangementUpliner_Owner; }
+            set {
+                Set(() => BirthdayMealPresentArrangementUpliner_Owner, ref __birthdayMealPresentArrangementUpliner_Owner, value);
+                if (BirthdayMealPresentArrangementUpliner_Owner) {
+                    BirthdayMealPresentArrangementUpliner_No = false;
+                }
+            }
+        }
+
+        private bool __birthdayMealPresentArrangementUpliner_Agent;
+        public bool BirthdayMealPresentArrangementUpliner_Agent {
+            get { return this.__birthdayMealPresentArrangementUpliner_Agent; }
+            set {
+                Set(() => BirthdayMealPresentArrangementUpliner_Agent, ref __birthdayMealPresentArrangementUpliner_Agent, value);
+                if (BirthdayMealPresentArrangementUpliner_Agent) {
+                    BirthdayMealPresentArrangementUpliner_No = false;
+                }
+            }
+        }
+
+        private bool __birthdayMealPresentArrangementUpliner_No;
+        public bool BirthdayMealPresentArrangementUpliner_No {
+            get { return this.__birthdayMealPresentArrangementUpliner_No; }
+            set {
+                Set(() => BirthdayMealPresentArrangementUpliner_No, ref __birthdayMealPresentArrangementUpliner_No, value);
+                if (BirthdayMealPresentArrangementUpliner_No) {
+                    BirthdayMealPresentArrangementUpliner_ET = BirthdayMealPresentArrangementUpliner_Owner = BirthdayMealPresentArrangementUpliner_Agent = false;
+                }
             }
         }
 
@@ -279,6 +492,54 @@ namespace CRM.Agent.ViewModel {
             set {
                 Set(() => TargetAchievedGiftUpliner, ref __targetAchievedGiftUpliner, value);
                 RaisePropertyChanged("TargetAchievedGiftUpliner");
+                TargetAchievedGiftUpliner_ET = TargetAchievedGiftUpliner.Contains("ET") ? true : false;
+                TargetAchievedGiftUpliner_Owner = TargetAchievedGiftUpliner.Contains("OWNER") ? true : false;
+                TargetAchievedGiftUpliner_Agent = TargetAchievedGiftUpliner.Contains("AGENT") ? true : false;
+                TargetAchievedGiftUpliner_No = TargetAchievedGiftUpliner.Contains("NO") ? true : false;
+            }
+        }
+
+        private bool __targetAchievedGiftUpliner_ET;
+        public bool TargetAchievedGiftUpliner_ET {
+            get { return this.__targetAchievedGiftUpliner_ET; }
+            set {
+                Set(() => TargetAchievedGiftUpliner_ET, ref __targetAchievedGiftUpliner_ET, value);
+                if (TargetAchievedGiftUpliner_ET) {
+                    TargetAchievedGiftUpliner_No = false;
+                }
+            }
+        }
+
+        private bool __targetAchievedGiftUpliner_Owner;
+        public bool TargetAchievedGiftUpliner_Owner {
+            get { return this.__targetAchievedGiftUpliner_Owner; }
+            set {
+                Set(() => TargetAchievedGiftUpliner_Owner, ref __targetAchievedGiftUpliner_Owner, value);
+                if (TargetAchievedGiftUpliner_Owner) {
+                    TargetAchievedGiftUpliner_No = false;
+                }
+            }
+        }
+
+        private bool __targetAchievedGiftUpliner_Agent;
+        public bool TargetAchievedGiftUpliner_Agent {
+            get { return this.__targetAchievedGiftUpliner_Agent; }
+            set {
+                Set(() => TargetAchievedGiftUpliner_Agent, ref __targetAchievedGiftUpliner_Agent, value);
+                if (TargetAchievedGiftUpliner_Agent) {
+                    TargetAchievedGiftUpliner_No = false;
+                }
+            }
+        }
+
+        private bool __targetAchievedGiftUpliner_No;
+        public bool TargetAchievedGiftUpliner_No {
+            get { return this.__targetAchievedGiftUpliner_No; }
+            set {
+                Set(() => TargetAchievedGiftUpliner_No, ref __targetAchievedGiftUpliner_No, value);
+                if (TargetAchievedGiftUpliner_No) {
+                    TargetAchievedGiftUpliner_ET = TargetAchievedGiftUpliner_Owner = TargetAchievedGiftUpliner_Agent = false;
+                }
             }
         }
 
@@ -288,6 +549,54 @@ namespace CRM.Agent.ViewModel {
             set {
                 Set(() => EventInvitationUpliner, ref __eventInvitationUpliner, value);
                 RaisePropertyChanged("EventInvitationUpliner");
+                EventInvitationUpliner_ET = EventInvitationUpliner.Contains("ET") ? true : false;
+                EventInvitationUpliner_Owner = EventInvitationUpliner.Contains("OWNER") ? true : false;
+                EventInvitationUpliner_Agent = EventInvitationUpliner.Contains("AGENT") ? true : false;
+                EventInvitationUpliner_No = EventInvitationUpliner.Contains("NO") ? true : false;
+            }
+        }
+
+        private bool __eventInvitationUpliner_ET;
+        public bool EventInvitationUpliner_ET {
+            get { return this.__eventInvitationUpliner_ET; }
+            set {
+                Set(() => EventInvitationUpliner_ET, ref __eventInvitationUpliner_ET, value);
+                if (EventInvitationUpliner_ET) {
+                    EventInvitationUpliner_No = false;
+                }
+            }
+        }
+
+        private bool __eventInvitationUpliner_Owner;
+        public bool EventInvitationUpliner_Owner {
+            get { return this.__eventInvitationUpliner_Owner; }
+            set {
+                Set(() => EventInvitationUpliner_Owner, ref __eventInvitationUpliner_Owner, value);
+                if (EventInvitationUpliner_Owner) {
+                    EventInvitationUpliner_No = false;
+                }
+            }
+        }
+
+        private bool __eventInvitationUpliner_Agent;
+        public bool EventInvitationUpliner_Agent {
+            get { return this.__eventInvitationUpliner_Agent; }
+            set {
+                Set(() => EventInvitationUpliner_Agent, ref __eventInvitationUpliner_Agent, value);
+                if (EventInvitationUpliner_Agent) {
+                    EventInvitationUpliner_No = false;
+                }
+            }
+        }
+
+        private bool __eventInvitationUpliner_No;
+        public bool EventInvitationUpliner_No {
+            get { return this.__eventInvitationUpliner_No; }
+            set {
+                Set(() => EventInvitationUpliner_No, ref __eventInvitationUpliner_No, value);
+                if (EventInvitationUpliner_No) {
+                    EventInvitationUpliner_ET = EventInvitationUpliner_Owner = EventInvitationUpliner_Agent = false;
+                }
             }
         }
 
@@ -1053,6 +1362,8 @@ namespace CRM.Agent.ViewModel {
                     EventInvitation = DefaultValueForDownliner.wEventInvitation;
                     WaytoRemind = DefaultValueForDownliner.wWaytoRemind;
                     IsResponsibleForExpenses = DefaultValueForDownliner.wIsResponsibleForExpenses;
+                    IsContactInBarrierLanRegion = DefaultValueForDownliner.wIsContactInBarrierLanRegion;
+                    IsNotContactInWorld = DefaultValueForDownliner.wIsNotContactInWorld;
 
                 } else {
                     DefaultValueForDownliner = new GetDownlineSettingsResult();
@@ -1067,6 +1378,8 @@ namespace CRM.Agent.ViewModel {
                     EventInvitation = string.Empty;
                     WaytoRemind = string.Empty;
                     IsResponsibleForExpenses = string.Empty;
+                    IsContactInBarrierLanRegion = string.Empty;
+                    IsNotContactInWorld = string.Empty;
                 }
             }
         }
@@ -1204,6 +1517,19 @@ namespace CRM.Agent.ViewModel {
             return base.Before_SaveCommand();
         }
 
+        private string ConvertMultiBoolToString(bool ET, bool Owner, bool Agent, bool NoNeed) {
+            string _rtn = string.Empty;
+            string[] _rtnArray = new string[3] { ET ? "ET" : "", Owner ? "OWNER" : "", Agent ? "AGENT" : "" };
+            if (NoNeed) {
+                _rtn = "NO";
+            } else if (ET || Owner || Agent) {
+                _rtn = String.Join(",", _rtnArray.Where(s => !string.IsNullOrEmpty(s)));
+            } else {
+                _rtn = "";
+            }
+            return _rtn;
+        }
+
         public override void Run_SaveCommand() {
             ActionAccountRelationshipsAnalysisRt rt = new ActionAccountRelationshipsAnalysisRt { bIp = LoginInfo.wCurrentIp };
             rt.pResult = new ActionAccountRelationshipsAnalysisSubResult();
@@ -1218,13 +1544,18 @@ namespace CRM.Agent.ViewModel {
                     wIsInvitationReminder = string.IsNullOrWhiteSpace(IsInvitationReminder) ? string.Empty : IsInvitationReminder,
                     wIsBirthdayReminder = string.IsNullOrWhiteSpace(IsBirthdayReminder) ? string.Empty : IsBirthdayReminder,
                     wIsProvideRepaymentStatus = string.IsNullOrWhiteSpace(IsProvideRepaymentStatus) ? string.Empty : IsProvideRepaymentStatus,
-                    wBirthdayMealPresentArrangement = string.IsNullOrWhiteSpace(BirthdayMealPresentArrangement) ? string.Empty : BirthdayMealPresentArrangement,
-                    wTargetAchievedGift = string.IsNullOrWhiteSpace(TargetAchievedGift) ? string.Empty : TargetAchievedGift,
-                    wEventInvitation = string.IsNullOrWhiteSpace(EventInvitation) ? string.Empty : EventInvitation,
+                    //wBirthdayMealPresentArrangement = string.IsNullOrWhiteSpace(BirthdayMealPresentArrangement) ? string.Empty : BirthdayMealPresentArrangement,
+                    //wTargetAchievedGift = string.IsNullOrWhiteSpace(TargetAchievedGift) ? string.Empty : TargetAchievedGift,
+                    //wEventInvitation = string.IsNullOrWhiteSpace(EventInvitation) ? string.Empty : EventInvitation,
+                    wBirthdayMealPresentArrangement = ConvertMultiBoolToString(BirthdayMealPresentArrangement_ET, BirthdayMealPresentArrangement_Owner, BirthdayMealPresentArrangement_Agent, BirthdayMealPresentArrangement_No),
+                    wTargetAchievedGift = ConvertMultiBoolToString(TargetAchievedGift_ET, TargetAchievedGift_Owner, TargetAchievedGift_Agent, TargetAchievedGift_No),
+                    wEventInvitation = ConvertMultiBoolToString(EventInvitation_ET, EventInvitation_Owner, EventInvitation_Agent, EventInvitation_No),
                     wWaytoRemind = string.IsNullOrWhiteSpace(WaytoRemind) ? string.Empty : WaytoRemind,
                     wWaytoRemindRemarks = string.IsNullOrWhiteSpace(DefaultValueForDownliner.wWaytoRemindRemarks) ? string.Empty : DefaultValueForDownliner.wWaytoRemindRemarks,
                     wIsResponsibleForExpenses = string.IsNullOrWhiteSpace(IsResponsibleForExpenses) ? string.Empty : IsResponsibleForExpenses,
                     wUplineSettingsType = "DEF",
+                    wIsContactInBarrierLanRegion = string.IsNullOrWhiteSpace(IsContactInBarrierLanRegion) ? string.Empty : IsContactInBarrierLanRegion,
+                    wIsNotContactInWorld = string.IsNullOrWhiteSpace(IsNotContactInWorld) ? string.Empty : IsNotContactInWorld,
                     wAgentCodeIn = __agentCodeIn,
                     wDownlineAgentCodeIn = null,
                     wCrtBy = (DefaultValueForDownliner.RowID > 0) ? DefaultValueForDownliner.wCrtBy : (long)LoginInfo.wUserRid,
@@ -1242,13 +1573,18 @@ namespace CRM.Agent.ViewModel {
                     wIsInvitationReminder = string.IsNullOrWhiteSpace(IsInvitationReminderUpliner) ? string.Empty : IsInvitationReminderUpliner,
                     wIsBirthdayReminder = string.IsNullOrWhiteSpace(IsBirthdayReminderUpliner) ? string.Empty : IsBirthdayReminderUpliner,
                     wIsProvideRepaymentStatus = string.IsNullOrWhiteSpace(IsProvideRepaymentStatusUpliner) ? string.Empty : IsProvideRepaymentStatusUpliner,
-                    wBirthdayMealPresentArrangement = string.IsNullOrWhiteSpace(BirthdayMealPresentArrangementUpliner) ? string.Empty : BirthdayMealPresentArrangementUpliner,
-                    wTargetAchievedGift = string.IsNullOrWhiteSpace(TargetAchievedGiftUpliner) ? string.Empty : TargetAchievedGiftUpliner,
-                    wEventInvitation = string.IsNullOrWhiteSpace(EventInvitationUpliner) ? string.Empty : EventInvitationUpliner,
+                    wBirthdayMealPresentArrangement = ConvertMultiBoolToString(BirthdayMealPresentArrangementUpliner_ET, BirthdayMealPresentArrangementUpliner_Owner, BirthdayMealPresentArrangementUpliner_Agent, BirthdayMealPresentArrangementUpliner_No),
+                    wTargetAchievedGift = ConvertMultiBoolToString(TargetAchievedGiftUpliner_ET, TargetAchievedGiftUpliner_Owner, TargetAchievedGiftUpliner_Agent, TargetAchievedGiftUpliner_No),
+                    wEventInvitation = ConvertMultiBoolToString(EventInvitationUpliner_ET, EventInvitationUpliner_Owner, EventInvitationUpliner_Agent, EventInvitationUpliner_No),
+                    // wBirthdayMealPresentArrangement = string.IsNullOrWhiteSpace(BirthdayMealPresentArrangementUpliner) ? string.Empty : BirthdayMealPresentArrangementUpliner,
+                    // wTargetAchievedGift = string.IsNullOrWhiteSpace(TargetAchievedGiftUpliner) ? string.Empty : TargetAchievedGiftUpliner,
+                    // wEventInvitation = string.IsNullOrWhiteSpace(EventInvitationUpliner) ? string.Empty : EventInvitationUpliner,
                     wWaytoRemind = string.IsNullOrWhiteSpace(WaytoRemindUpliner) ? string.Empty : WaytoRemindUpliner,
                     wWaytoRemindRemarks = string.IsNullOrWhiteSpace(DefaultValueFromUpliners.wWaytoRemindRemarks) ? string.Empty : DefaultValueFromUpliners.wWaytoRemindRemarks,
                     wIsResponsibleForExpenses = string.IsNullOrWhiteSpace(IsResponsibleForExpensesUpliner) ? string.Empty : IsResponsibleForExpensesUpliner,
                     wUplineSettingsType = string.IsNullOrWhiteSpace(DownlineSettingsType) ? string.Empty : DownlineSettingsType,
+                    wIsContactInBarrierLanRegion = "",
+                    wIsNotContactInWorld = "",
                     wAgentCodeIn = (DefaultValueFromUpliners.RowID > 0) ? DefaultValueFromUpliners.wAgentCodeIn : __agentCodeIn, // "4000025393",//"1000010182",// will get the upline agent from the list view data
                     wDownlineAgentCodeIn = __agentCodeIn,
                     wCrtBy = (DefaultValueFromUpliners.RowID > 0) ? DefaultValueFromUpliners.wCrtBy : (long)LoginInfo.wUserRid,
@@ -1295,6 +1631,8 @@ namespace CRM.Agent.ViewModel {
             }
             base.Run_SaveCommand();
         }
-        #endregion     
     }
+
+    #endregion
+
 }
