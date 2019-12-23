@@ -167,6 +167,10 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string AccountTypeSubName { get; set; }
             public char? IsAuthFreeCar { get; set; }
             public char? IsAuthChargedCar { get; set; }
+            public char? DeFreezeGift { get; set; }
+            public char? DeFreezeService { get; set; }
+            public char? FreezeGift { get; set; }
+            public char? FreezeService { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {

@@ -348,6 +348,10 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 IsAuthFreeCar = _item.wIsAuthFreeCar,
                                 IsAuthChargedCar = _item.wIsAuthChargedCar,
 
+                                DeFreezeGift = _item.wDeFreezeGift,
+                                DeFreezeService = _item.wDeFreezeService,
+                                FreezeGift = _item.wFreezeGift,
+                                FreezeService = _item.wFreezeService,
                                 RemarkHistoryList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.RemarkHistory>(),
                                 TelList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.TelModel>()
                             };
