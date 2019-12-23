@@ -141,11 +141,11 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["M" + _rowNumStr].Value = item.rLast1TreeAmt;
                         _ws.Cells["N" + _rowNumStr].Value = item.rLast2TreeAmt;
                         _ws.Cells["O" + _rowNumStr].Value = item.rLast3TreeAmt;
-                        _ws.Cells["P" + _rowNumStr].Value = item.wTel;
+                        //_ws.Cells["P" + _rowNumStr].Value = item.wTel;
                         //_ws.Cells["M" + _rowNumStr].Style.WrapText = true;
-                        _ws.Cells["Q" + _rowNumStr].Value = item.wBonusPoint;
-                        _ws.Cells["R" + _rowNumStr].Value = item.wBonusHotel;
-                        _ws.Cells["S" + _rowNumStr].Value = item.wLang1;
+                        _ws.Cells["P" + _rowNumStr].Value = item.wBonusPoint;
+                        _ws.Cells["Q" + _rowNumStr].Value = item.wBonusHotel;
+                        _ws.Cells["R" + _rowNumStr].Value = item.wLang1;
 
                         char[] _ALChars = "HIJKLMNO".ToCharArray();
                         foreach (char _c in _ALChars) {
@@ -153,7 +153,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_c + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                         }
 
-                        char[] _ALCharsALL = "ABCDEFGHIJKLMNOPQRS".ToCharArray();
+                        char[] _ALCharsALL = "ABCDEFGHIJKLMNOPQR".ToCharArray();
                         foreach (char _c in _ALCharsALL) {
                             _ws.Cells[_c + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         }
