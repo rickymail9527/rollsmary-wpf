@@ -33227,4 +33227,16 @@
   <data name="msgErrorNotInitialFollower" xml:space="preserve">
     <value>經手人與原經手人不同</value>
   </data>
+  <data name="action_SHOWCAPITAL_type" xml:space="preserve">
+    <value>顯示本金</value>
+  </data>
+  <data name="action_SHOWROLLING_type" xml:space="preserve">
+    <value>顯示轉碼數</value>
+  </data>
+  <data name="action_SHOWTBCHECKOUT_type" xml:space="preserve">
+    <value>顯示離枱數</value>
+  </data>
+  <data name="action_SHOWWINLOSS_type" xml:space="preserve">
+    <value>顯示上下數</value>
+  </data>
 </root>

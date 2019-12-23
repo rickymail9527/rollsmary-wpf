@@ -1006,11 +1006,47 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示本金.
+        /// </summary>
+        public static string action_SHOWCAPITAL_type {
+            get {
+                return ResourceManager.GetString("action_SHOWCAPITAL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示酒店房數列表.
         /// </summary>
         public static string action_SHOWEEKCALENDAR_type {
             get {
                 return ResourceManager.GetString("action_SHOWEEKCALENDAR_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示轉碼數.
+        /// </summary>
+        public static string action_SHOWROLLING_type {
+            get {
+                return ResourceManager.GetString("action_SHOWROLLING_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示離枱數.
+        /// </summary>
+        public static string action_SHOWTBCHECKOUT_type {
+            get {
+                return ResourceManager.GetString("action_SHOWTBCHECKOUT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示上下數.
+        /// </summary>
+        public static string action_SHOWWINLOSS_type {
+            get {
+                return ResourceManager.GetString("action_SHOWWINLOSS_type", resourceCulture);
             }
         }
         
