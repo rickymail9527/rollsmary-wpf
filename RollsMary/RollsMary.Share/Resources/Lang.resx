@@ -33092,9 +33092,6 @@
   <data name="SMS_IOU_OVER_OUTSTANDING_HALF" xml:space="preserve">
     <value>出M超批額一半通知</value>
   </data>
-  <data name="txtHoldBenefitService" xml:space="preserve">
-    <value>凍結禮遇服務</value>
-  </data>
   <data name="txtSpecialAccountType" xml:space="preserve">
     <value>特批身份</value>
   </data>
@@ -33253,5 +33250,11 @@
   </data>
   <data name="global_btnGoBack" xml:space="preserve">
     <value>返回</value>
+  </data>
+  <data name="txtHoldGift" xml:space="preserve">
+    <value>凍結禮遇</value>
+  </data>
+  <data name="txtHoldService" xml:space="preserve">
+    <value>凍結服務</value>
   </data>
 </root>
