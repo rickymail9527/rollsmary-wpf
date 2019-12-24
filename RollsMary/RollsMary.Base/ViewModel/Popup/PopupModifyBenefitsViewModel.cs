@@ -136,7 +136,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private void OnCompleteExchangeCommand() {
-            Check_ActionCodeProcess("EDIT", new ModelBase() { bType = "complete" }, ViewModelCode.POPUPMODIFYBENEFITS);
+            Check_ActionCodeProcess("EDIT", new ModelBase() { bType = "exchange" }, ViewModelCode.POPUPMODIFYBENEFITS);
         }
 
         private void OnCancelExchangeCommand() {
