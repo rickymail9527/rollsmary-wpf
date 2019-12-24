@@ -289,6 +289,15 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<GetSysTableResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSuggestCompAmount")]
+		public ISingleResult<GetSuggestCompAmountResult> GetSuggestCompAmount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] ref System.Nullable<decimal> pCompAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] ref System.Nullable<decimal> pThisMthCompAmount)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth, pCompAmount, pThisMthCompAmount);
+			pCompAmount = ((System.Nullable<decimal>)(result.GetParameterValue(2)));
+			pThisMthCompAmount = ((System.Nullable<decimal>)(result.GetParameterValue(3)));
+			return ((ISingleResult<GetSuggestCompAmountResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNCRM_GetAgentCheckInResult
@@ -5870,6 +5879,50 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 				if ((this._wLocationGrp != value))
 				{
 					this._wLocationGrp = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSuggestCompAmountResult
+	{
+		
+		private System.Nullable<decimal> _CompAmount;
+		
+		private System.Nullable<decimal> _ThisMthCompAmount;
+		
+		public GetSuggestCompAmountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> CompAmount
+		{
+			get
+			{
+				return this._CompAmount;
+			}
+			set
+			{
+				if ((this._CompAmount != value))
+				{
+					this._CompAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ThisMthCompAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> ThisMthCompAmount
+		{
+			get
+			{
+				return this._ThisMthCompAmount;
+			}
+			set
+			{
+				if ((this._ThisMthCompAmount != value))
+				{
+					this._ThisMthCompAmount = value;
 				}
 			}
 		}

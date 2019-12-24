@@ -1594,7 +1594,7 @@ namespace RollsMary.Rolling.ViewModel {
         public ICommand PrintRollDtlLstCommand {
             get {
                 if (_PrintRollDtlLstCommand == null) {
-                    _PrintRollDtlLstCommand = new RelayCommand(() => SetSlipMulti(RollingTranDtlData));
+                    _PrintRollDtlLstCommand = new RelayCommand(() => SetSlipMulti(RollingTranDtlData, false));
                 }
                 return _PrintRollDtlLstCommand;
             }
@@ -1987,7 +1987,7 @@ namespace RollsMary.Rolling.ViewModel {
                             }
 
                             foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
-                                switch (item.CashFlow) {
+                                switch (item.RollType) {
                                     case "IOU":
                                         InputIOU = item.Amt;
                                         break;
@@ -1996,6 +1996,12 @@ namespace RollsMary.Rolling.ViewModel {
                                         break;
                                     case "CHIPB":
                                         InputChip = item.Amt;
+                                        break;
+                                    case "CHIPNN":
+                                        InputNNChip = item.Amt;
+                                        break;
+                                    case "CHIPC":
+                                        InputCashChip = item.Amt;
                                         break;
                                     case "CHIPI":
                                         break;
@@ -2097,9 +2103,10 @@ namespace RollsMary.Rolling.ViewModel {
         #endregion
 
         #region Private function
-        private void SetSlipMulti(ObservableCollection<GetRollTranDtlByTranNoResult> AllRollingTranDtlData) {
+        private void SetSlipMulti(ObservableCollection<GetRollTranDtlByTranNoResult> AllRollingTranDtlData, bool IsBySection) {
             if (AllRollingTranDtlData != null) {
 
+                int _tmpSeqNo = AllRollingTranDtlData.Count();
                 DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
                 List<GetRollTranDtlByTranNoResult> RollDtlLst = AllRollingTranDtlData.ToList();
                 string richTextData = "";
@@ -2110,11 +2117,20 @@ namespace RollsMary.Rolling.ViewModel {
                 richTextData += Lang.txtRollingSummaryPrintTableHeader + "\r\n";
 
                 foreach (GetRollTranDtlByTranNoResult rollDtlData in AllRollingTranDtlData) {
-                    richTextData += rollDtlData.wSeqNo.ToString("000") + "     " +
-                        ((DateTime)_localDatetimeConverter.Convert(rollDtlData.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATE_HOURMIN) + " " +
-                        ShowNumberInString(rollDtlData.wRolling) +
-                        ShowNumberInString(rollDtlData.wRollTranRolling ?? 0) +
-                        ShowNumberInString(rollDtlData.wDailyBal) + "\r\n";
+                    if (!IsBySection) {
+                        richTextData += rollDtlData.wSeqNo.ToString("000") + "     " +
+                            ((DateTime)_localDatetimeConverter.Convert(rollDtlData.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATE_HOURMIN) + " " +
+                            ShowNumberInString(rollDtlData.wRolling) +
+                            ShowNumberInString(rollDtlData.wRollTranRolling ?? 0) +
+                            ShowNumberInString(rollDtlData.wDailyBal) + "\r\n";
+                    } else {
+                        richTextData += _tmpSeqNo.ToString("000") + "     " +
+                            ((DateTime)_localDatetimeConverter.Convert(rollDtlData.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATE_HOURMIN) + " " +
+                            ShowNumberInString(rollDtlData.wRolling) +
+                            ShowNumberInString(AllRollingTranDtlData.Where(x => x.wRollDateTime <= rollDtlData.wRollDateTime).Sum(x => x.wRolling)) +
+                            ShowNumberInString(rollDtlData.wDailyBal) + "\r\n";
+                        _tmpSeqNo--;
+                    }
                     if (!string.IsNullOrEmpty(rollDtlData.wRemark)) {
                         richTextData += Lang.wRemark + ": " + rollDtlData.wRemark + "\r\n";
                     }
@@ -4130,7 +4146,7 @@ namespace RollsMary.Rolling.ViewModel {
             foreach (var item in _rtn.Items) {
                 RollDtlLstBySection.Add(item as GetRollTranDtlByTranNoResult);
             }
-            SetSlipMulti(RollDtlLstBySection);
+            SetSlipMulti(RollDtlLstBySection, true);
         }
 
         #endregion

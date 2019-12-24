@@ -47,89 +47,91 @@
             <StackPanel Margin="10" IsEnabled="{Binding Source={StaticResource IsActiveProxy}, Path=Value}">
                 <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeHOTELDTL_Core}" />
                 <DockPanel>
-                    <StackPanel DockPanel.Dock="Right" Margin="20,4,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wHotelCode}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox
+                                IsReadOnly="{Binding HotelResult.RowID, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}"
+                                Style="{StaticResource TextBoxDerivedStyle}"
+                                Text="{Binding HotelResult.wHotelCode}"
+                                TextBoxProxy.IsChineseEnabled="False"
+                                TextBoxProxy.Regex="^[A-Za-z_0-9-]+$" />
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wSeqNo}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding SequenceNo, Mode=TwoWay, TargetNullValue=''}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wName}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox Width="220" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wName}" />
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtwEname}" />
+                            <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wHotelEname}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wDebitServiceCounter}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <editors:AutoCompleteTextBox
+                                Width="220"
+                                Height="26"
+                                CharacterCasing="Upper"
+                                DisplayMember="Title"
+                                ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                Provider="{Binding ServiceCounterLst, Converter={OptionSuggestionProvider OptionType=Title}}"
+                                SelectedItem="{Binding SelectedDebitCounter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wJname}" />
+                            <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wJname,StringFormat='#,#'.}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wLocation}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <ComboBox
+                                Width="220"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding RegionLst, Mode=OneWay}"
+                                SelectedValue="{Binding HotelResult.wLocation, Mode=TwoWay}"
+                                SelectedValuePath="Key">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding Path=RegionSelectionChangedCommand}" CommandParameter="{Binding HotelResult.wLocation}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </ComboBox>
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wThname}" />
+                            <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wThname,StringFormat='#,#'.}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDistrictCd}" />
+                            <ComboBox
+                                Width="220"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding DistrictLst, Mode=OneWay}"
+                                SelectedValue="{Binding HotelResult.wDistrictCd, Mode=TwoWay}"
+                                SelectedValuePath="Key" />
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wKname}" />
+                            <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wKname,StringFormat='#,#'.}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHasAllotment}" />
+                            <CheckBox Width="220" VerticalAlignment="Center" IsChecked="{Binding IsAllotment}" />
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtHasWIFI}" />
+                            <CheckBox Width="220" VerticalAlignment="Center" IsChecked="{Binding HotelResult.wHasWIFI, Converter={StaticResource YNBoolConverter}}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Margin="20,4,0,0">
                         <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wCreateDate}" />
                         <Rectangle Height="2" Fill="Black" />
                         <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
-                    </StackPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}">
-                            <Run Text="{x:Static lang:Lang.wHotelCode}" />
-                            <Run Foreground="Red" Text="*" />
-                        </TextBlock>
-                        <TextBox
-                            IsReadOnly="{Binding HotelResult.RowID, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}"
-                            Style="{StaticResource TextBoxDerivedStyle}"
-                            Text="{Binding HotelResult.wHotelCode}"
-                            TextBoxProxy.IsChineseEnabled="False"
-                            TextBoxProxy.Regex="^[A-Za-z_0-9-]+$" />
-                        <TextBlock Style="{StaticResource LabelStyle}">
-                            <Run Text="{x:Static lang:Lang.wSeqNo}" />
-                            <Run Foreground="Red" Text="*" />
-                        </TextBlock>
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding SequenceNo, Mode=TwoWay, TargetNullValue=''}" />
-                    </StackPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}">
-                            <Run Text="{x:Static lang:Lang.wName}" />
-                            <Run Foreground="Red" Text="*" />
-                        </TextBlock>
-                        <TextBox Width="220" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wName}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtwEname}" />
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wHotelEname}" />
-                    </StackPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}">
-                            <Run Text="{x:Static lang:Lang.wDebitServiceCounter}" />
-                            <Run Foreground="Red" Text="*" />
-                        </TextBlock>
-                        <editors:AutoCompleteTextBox
-                            Width="220"
-                            Height="26"
-                            CharacterCasing="Upper"
-                            DisplayMember="Title"
-                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                            Provider="{Binding ServiceCounterLst, Converter={OptionSuggestionProvider OptionType=Title}}"
-                            SelectedItem="{Binding SelectedDebitCounter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wJname}" />
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wJname,StringFormat='#,#'.}" />
-                    </StackPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}">
-                            <Run Text="{x:Static lang:Lang.wLocation}" />
-                            <Run Foreground="Red" Text="*" />
-                        </TextBlock>
-                        <ComboBox
-                            Width="220"
-                            DisplayMemberPath="Title"
-                            ItemsSource="{Binding RegionLst, Mode=OneWay}"
-                            SelectedValue="{Binding HotelResult.wLocation, Mode=TwoWay}"
-                            SelectedValuePath="Key">
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="SelectionChanged">
-                                    <i:InvokeCommandAction Command="{Binding Path=RegionSelectionChangedCommand}" CommandParameter="{Binding HotelResult.wLocation}" />
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                        </ComboBox>
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wThname}" />
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wThname,StringFormat='#,#'.}" />
-                    </StackPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDistrictCd}" />
-                        <ComboBox
-                            Width="220"
-                            DisplayMemberPath="Title"
-                            ItemsSource="{Binding DistrictLst, Mode=OneWay}"
-                            SelectedValue="{Binding HotelResult.wDistrictCd, Mode=TwoWay}"
-                            SelectedValuePath="Key" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wKname}" />
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wKname,StringFormat='#,#'.}" />
-                    </StackPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHasAllotment}" />
-                        <CheckBox Width="220" VerticalAlignment="Center" IsChecked="{Binding IsAllotment}" />
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtHasWIFI}" />
-                        <CheckBox Width="220" VerticalAlignment="Center" IsChecked="{Binding HotelResult.wHasWIFI, Converter={StaticResource YNBoolConverter}}" />
                     </StackPanel>
                 </DockPanel>
                 <StackPanel Orientation="Horizontal">
@@ -154,7 +156,7 @@
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAddress}" />
                             <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wAddress,StringFormat='#,#'.}" />
                         </StackPanel>
-                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                        <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsSunTrip}" />
                             <ComboBox
                                 Width="220"
@@ -163,7 +165,7 @@
                                 SelectedValue="{Binding HotelResult.wIsSunTrip, Mode=TwoWay}"
                                 SelectedValuePath="Key" />
                         </StackPanel>
-                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                        <StackPanel Orientation="Horizontal">
                             <TextBlock Grid.Row="2" Style="{StaticResource LabelStyle}">
                                 <Run Text="{x:Static lang:Lang.wStatus}" />
                                 <Run Foreground="Red" Text="*" />
@@ -174,6 +176,10 @@
                                 ItemsSource="{Binding StatusLst, Mode=OneWay}"
                                 SelectedValue="{Binding HotelResult.wStatus, Mode=TwoWay}"
                                 SelectedValuePath="Key" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomQtyOfPerID}" />
+                            <TextBox TextBoxProxy.IsNumberOnly="True" TextBoxProxy.TargetNullValue="0" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResult.wRoomQtyOfPerID}" />
                         </StackPanel>
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -245,7 +251,12 @@
                     <CheckBox Width="100" FontSize="16" Content="{x:Static lang:Lang.wNeedPassengerName}" IsChecked="{Binding HotelResult.wNeedPassengerName, Converter={StaticResource YNBoolConverter}}" />
                     <CheckBox Width="100" FontSize="16" Content="{x:Static lang:Lang.wNeedPassengerID}" IsChecked="{Binding HotelResult.wNeedPassengerID, Converter={StaticResource YNBoolConverter}}" />
                     <CheckBox Width="100" FontSize="16" Content="{x:Static lang:Lang.wNeedPassengerBirthday}" IsChecked="{Binding HotelResult.wNeedPassengerBirthday, Converter={StaticResource YNBoolConverter}}" />
-                    <CheckBox Name="wNeedUploadID" Width="100" FontSize="16" Content="{x:Static lang:Lang.wNeedUploadID}" IsChecked="{Binding HotelResult.wNeedUploadID, Converter={StaticResource YNBoolConverter}}" >
+                    <CheckBox
+                        Name="wNeedUploadID"
+                        Width="100"
+                        FontSize="16"
+                        Content="{x:Static lang:Lang.wNeedUploadID}"
+                        IsChecked="{Binding HotelResult.wNeedUploadID, Converter={StaticResource YNBoolConverter}}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
                                 <i:Interaction.Behaviors>
@@ -259,14 +270,24 @@
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </CheckBox>
-                    <RadioButton DockPanel.Dock="Top" FontSize="16" Content="{x:Static lang:Lang.wUploadIDType_Immediately}" IsEnabled="{Binding ElementName=wNeedUploadID, Path=IsChecked}" IsChecked="{Binding HotelResult.wUploadIDType, Converter={Comparison}, ConverterParameter='1', Mode=OneWay}">
+                    <RadioButton
+                        DockPanel.Dock="Top"
+                        FontSize="16"
+                        Content="{x:Static lang:Lang.wUploadIDType_Immediately}"
+                        IsEnabled="{Binding ElementName=wNeedUploadID, Path=IsChecked}"
+                        IsChecked="{Binding HotelResult.wUploadIDType, Converter={Comparison}, ConverterParameter='1', Mode=OneWay}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Checked">
                                 <ei:ChangePropertyAction TargetObject="{Binding HotelResult}" PropertyName="wUploadIDType" Value="1" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </RadioButton>
-                    <RadioButton DockPanel.Dock="Bottom" FontSize="16" Content="{x:Static lang:Lang.wUploadIDType_Later}" IsEnabled="{Binding ElementName=wNeedUploadID, Path=IsChecked}" IsChecked="{Binding HotelResult.wUploadIDType, Converter={Comparison}, ConverterParameter='2', Mode=OneWay}">
+                    <RadioButton
+                        DockPanel.Dock="Bottom"
+                        FontSize="16"
+                        Content="{x:Static lang:Lang.wUploadIDType_Later}"
+                        IsEnabled="{Binding ElementName=wNeedUploadID, Path=IsChecked}"
+                        IsChecked="{Binding HotelResult.wUploadIDType, Converter={Comparison}, ConverterParameter='2', Mode=OneWay}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Checked">
                                 <ei:ChangePropertyAction TargetObject="{Binding HotelResult}" PropertyName="wUploadIDType" Value="2" />

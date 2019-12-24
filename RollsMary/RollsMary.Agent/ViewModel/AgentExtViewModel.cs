@@ -788,6 +788,7 @@ namespace RollsMary.Agent.ViewModel {
 
             if (pFunctionCd == ViewModelCode.AGENTEXT) {
                 try {
+                    //OP#34846  FEATURE [新會籍] 尊悅條件更新 
                     ParamJsonModel pJson = new ParamJsonModel() {
                         pDate = DateTime.UtcNow.AddHours(8),
                         TestModel = 0,
@@ -796,7 +797,7 @@ namespace RollsMary.Agent.ViewModel {
                         UpdDataTableName = "",
                         UpdDataTableRid = 0,
                         Remark = Lang.txtUpdateAccountType,
-                        SysRemark = "#RF106 手動計算會籍 ",
+                        SysRemark = "#RF106 手動計算會籍",
                         UpdBy = base.UpdateUserRid ?? 0,
                         ReturnResultSet = "Y"
                     };

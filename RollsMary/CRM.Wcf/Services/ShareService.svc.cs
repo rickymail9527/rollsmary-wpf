@@ -193,27 +193,6 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        #region HotelRoom
-        public GetHotelRoom_ShareRp GetHotelRoom(GetHotelRoom_ShareRt pRt) {
-            GetHotelRoom_ShareRp _rp = new GetHotelRoom_ShareRp();
-
-            string _msg = String.Empty;
-
-            try {
-                ShareInfo _info = new ShareInfo();
-                _rp.wLst = _info.GetHotelRoom(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
         #region RoomAllotment
         public GetRoomAllotment_ShareRp GetRoomAllotment(GetRoomAllotment_ShareRt pRt) {
             GetRoomAllotment_ShareRp _rp = new GetRoomAllotment_ShareRp();

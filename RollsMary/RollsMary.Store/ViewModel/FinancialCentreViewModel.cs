@@ -5389,12 +5389,14 @@ namespace RollsMary.Store.ViewModel {
 
             if (!string.IsNullOrEmpty(UcAmountVM.wCurrCode) &&
                 !string.IsNullOrEmpty(UcAmountVM_To.wCurrCode) &&
-                UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode) {
+                UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode &&
+                AreaType == "O") {
                 _exchangeRateRemark = string.Concat("(", UcAmountVM.wCurrCodeCName.First(), Lang.txtExchangeSimple, UcAmountVM_To.wCurrCodeCName.First(), "@", wExchangeFxRate.ToString(), ")");
             }
 
+
             if (!string.IsNullOrEmpty(_exchangeRateRemark)) {
-                wSysRemark = string.Concat(wSysRemark, _exchangeRateRemark);
+                //wSysRemark = string.Concat(wSysRemark, _exchangeRateRemark);
                 wSysRemark_Org = string.Concat(wSysRemark_Org, _exchangeRateRemark);
             }
 

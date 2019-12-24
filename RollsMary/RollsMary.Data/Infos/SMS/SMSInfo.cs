@@ -273,11 +273,15 @@ namespace RollsMary.Data.Infos.SMS {
                     _agent = _dc.GetAgent_ByKey(pAgentCodeIn).FirstOrDefault();
                 }
 
+                if (_agent == null) {
+                    _agent = new GetAgent_ByKeyResult();
+                    _agent.wWrittenLang = "HKG";
+                }
                 APISMSModel _APISMS = new APISMSModel();
                 if (_agent.wWrittenLang == "CHN" || _agent.wWrittenLang == "HKG") {
                     _APISMS.wDialCode = pDialCode;
                     _APISMS.wTel = pTel;
-                    _APISMS.wRequestID = pRequestID;
+                    _APISMS.wRequestID = Int64.Parse(DateTime.UtcNow.AddHours(8).ToString("yyyyMMddHHmmssfff"));
                     _APISMS.wSystem = "rollsmary";
                     _APISMS.wGroup = "";
                     _APISMS.wService = "sunfinance";

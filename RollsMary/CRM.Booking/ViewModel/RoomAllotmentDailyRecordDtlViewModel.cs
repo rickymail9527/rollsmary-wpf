@@ -28,7 +28,7 @@ namespace CRM.Booking.ViewModel {
         }
         #region private properties
         private IBookingRepository __repository;
-        private GetRoomAllotmentDailyRecordResult _oldRoomAllotmentDailyRecordResult;
+        private GetHotelAllotmentDailyLstResult __oldRoomAllotmentDailyRecordResult;
         #endregion private properties
 
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
@@ -79,10 +79,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => dailyAllotmentDate, ref __dailyAllotmentDate, value); }
         }
 
-        private GetRoomAllotmentDailyRecordResult _RoomAllotmentDailyRecordResult;
-        public GetRoomAllotmentDailyRecordResult RoomAllotmentDailyRecordResult {
-            get { return _RoomAllotmentDailyRecordResult; }
-            set { Set(() => RoomAllotmentDailyRecordResult, ref _RoomAllotmentDailyRecordResult, value); }
+        private GetHotelAllotmentDailyLstResult __roomAllotmentDailyRecordResult;
+        public GetHotelAllotmentDailyLstResult RoomAllotmentDailyRecordResult {
+            get { return __roomAllotmentDailyRecordResult; }
+            set { Set(() => RoomAllotmentDailyRecordResult, ref __roomAllotmentDailyRecordResult, value); }
         }
 
         private bool __isDetailEnable = true;
@@ -113,13 +113,13 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
-            RoomAllotmentDailyRecordResult = new GetRoomAllotmentDailyRecordResult();
-            _oldRoomAllotmentDailyRecordResult = new GetRoomAllotmentDailyRecordResult();
+            RoomAllotmentDailyRecordResult = new GetHotelAllotmentDailyLstResult();
+            __oldRoomAllotmentDailyRecordResult = new GetHotelAllotmentDailyLstResult();
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                _oldRoomAllotmentDailyRecordResult = (GetRoomAllotmentDailyRecordResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
+                __oldRoomAllotmentDailyRecordResult = (GetHotelAllotmentDailyLstResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
                 IsEnableEdit = false;
 
-                var _result = ParamIn.bData as GetRoomAllotmentDailyRecordResult;
+                var _result = ParamIn.bData as GetHotelAllotmentDailyLstResult;
 
                 RoomAllotmentDailyRecordResult.RowId = _result.RowId;
                 RoomAllotmentDailyRecordResult.wHotelName = _result.wHotelName;
@@ -180,9 +180,9 @@ namespace CRM.Booking.ViewModel {
 
         private bool CompareRoomAllotmentDtl() {
             char isEdited = wIsCustomized == true ? 'Y' : 'N';
-            if (RoomAllotmentDailyRecordResult.wAllotmentQty != _oldRoomAllotmentDailyRecordResult.wAllotmentQty)
+            if (RoomAllotmentDailyRecordResult.wAllotmentQty != __oldRoomAllotmentDailyRecordResult.wAllotmentQty)
                 return true;
-            else if (isEdited != _oldRoomAllotmentDailyRecordResult.wIsCustomized)
+            else if (isEdited != __oldRoomAllotmentDailyRecordResult.wIsCustomized)
                 return true;
 
             return false;
@@ -191,8 +191,8 @@ namespace CRM.Booking.ViewModel {
         public override async void Run_SaveCommand() {
             try {
                 IsBusy = true;
-                if (_oldRoomAllotmentDailyRecordResult != null) {
-                    if (RoomAllotmentDailyRecordResult.wAllotmentQty != _oldRoomAllotmentDailyRecordResult.wAllotmentQty) {
+                if (__oldRoomAllotmentDailyRecordResult != null) {
+                    if (RoomAllotmentDailyRecordResult.wAllotmentQty != __oldRoomAllotmentDailyRecordResult.wAllotmentQty) {
                         wIsCustomized = true;
                     }
                 }
@@ -237,7 +237,7 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_DelCommand() {
             try {
-                GetRoomAllotmentDailyRecordResult result = _oldRoomAllotmentDailyRecordResult;
+                GetHotelAllotmentDailyLstResult result = __oldRoomAllotmentDailyRecordResult;
                 List<SetRoomAllotmentDailyRecordResult> list = new List<SetRoomAllotmentDailyRecordResult>();
                 list.Add(
                     new SetRoomAllotmentDailyRecordResult {

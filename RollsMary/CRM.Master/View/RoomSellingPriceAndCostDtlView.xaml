@@ -14,8 +14,8 @@
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
         <convert:CRMStatusConverter x:Key="StatusConverter" />
+        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
 
         <DataTemplate x:Key="AutoTemplate">
@@ -61,15 +61,11 @@
                         <Run Text="{x:Static lang:Lang.wStatus}" />
                         <Run Text="{Binding HotelRoomPricingResult.wStatus, Converter={StaticResource StatusConverter}}" />
                     </TextBlock>
-                    <TextBlock
-                        Width="Auto"
-                        FontWeight="Bold"
-                        Style="{StaticResource LabelStyle}"
-                        Text="{Binding TitleName, Mode=OneWay}" />
+                    <!--<TextBlock Width="Auto" FontWeight="Bold" Style="{StaticResource LabelStyle}" Text="{Binding TitleName, Mode=OneWay}" />-->
                 </DockPanel>
                 <DockPanel DockPanel.Dock="Top" IsEnabled="{Binding IsActive}">
                     <StackPanel>
-                        <StackPanel Orientation="Horizontal">
+                        <StackPanel Orientation="Horizontal">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
                             <TextBlock Style="{StaticResource LabelStyle}">
                                 <Run Text="{x:Static lang:Lang.txtHotelName}" />
                                 <Run Foreground="Red" Text="*" />
@@ -108,11 +104,7 @@
                                 <Run Text="{x:Static lang:Lang.txtStartdate}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
-                            <TextBox
-                                Width="220"
-                                IsEnabled="{Binding IsEditEnable}"
-                                Style="{StaticResource TextBoxStyle}"
-                                Text="{Binding wStartDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                            <TextBox Width="220" IsEnabled="{Binding IsEditEnable}" Style="{StaticResource TextBoxStyle}" Text="{Binding wStartDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                 <i:Interaction.Behaviors>
                                     <behavior:ClickSelectAllBehavior />
                                 </i:Interaction.Behaviors>
@@ -123,11 +115,7 @@
                                 <Run Text="{x:Static lang:Lang.txtEnddate}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
-                            <TextBox
-                                Width="220"
-                                IsEnabled="{Binding IsEditEnable}"
-                                Style="{StaticResource TextBoxStyle}"
-                                Text="{Binding wEndDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                            <TextBox Width="220" IsEnabled="{Binding IsEditEnable}" Style="{StaticResource TextBoxStyle}" Text="{Binding wEndDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                 <i:Interaction.Behaviors>
                                     <behavior:ClickSelectAllBehavior />
                                 </i:Interaction.Behaviors>
@@ -172,7 +160,7 @@
                             Style="{StaticResource TextStyle_Data}"
                             Text="{x:Static lang:Lang.wCreateDate}" />
                         <Rectangle DockPanel.Dock="Top" Fill="Black" Height="2" />
-                        <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
+                        <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedByVM, Mode=OneWay}" />
                     </DockPanel>
                 </DockPanel>
                 <TextBlock
@@ -184,11 +172,7 @@
                 <Rectangle DockPanel.Dock="Top" Fill="Black" Height="2" />
                 <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                     <StackPanel>
-                        <TextBlock
-                            HorizontalAlignment="Left"
-                            TextAlignment="Right"
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.wSellingPrice}" />
+                        <TextBlock HorizontalAlignment="Left" TextAlignment="Right" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSellingPrice}" />
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Width="130" Text="{x:Static lang:Lang.wMonday}" />
                             <TextBlock Style="{StaticResource LabelStyleForCurrency}" Text="{Binding HotelRoomPricingResult.wCurrCode}" />
@@ -226,11 +210,7 @@
                         </StackPanel>
                     </StackPanel>
                     <StackPanel>
-                        <TextBlock
-                            HorizontalAlignment="Left"
-                            TextAlignment="Right"
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.wBreakfastPrice}" />
+                        <TextBlock HorizontalAlignment="Left" TextAlignment="Right" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBreakfastPrice}" />
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Width="130" Text="{x:Static lang:Lang.wMonday}" />
                             <TextBlock Style="{StaticResource LabelStyleForCurrency}" Text="{Binding HotelRoomPricingResult.wCurrCode}" />
@@ -268,11 +248,7 @@
                         </StackPanel>
                     </StackPanel>
                     <StackPanel>
-                        <TextBlock
-                            HorizontalAlignment="Left"
-                            TextAlignment="Right"
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.wCost}" />
+                        <TextBlock HorizontalAlignment="Left" TextAlignment="Right" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCost}" />
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Width="130" Text="{x:Static lang:Lang.wMonday}" />
                             <TextBlock Style="{StaticResource LabelStyleForCurrency}" Text="{Binding HotelRoomPricingResult.wCurrCode}" />
@@ -310,11 +286,7 @@
                         </StackPanel>
                     </StackPanel>
                     <StackPanel Orientation="Vertical">
-                        <TextBlock
-                            HorizontalAlignment="Left"
-                            TextAlignment="Right"
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.txtExtraBedPrice}" />
+                        <TextBlock HorizontalAlignment="Left" TextAlignment="Right" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtExtraBedPrice}" />
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Width="130" Text="{x:Static lang:Lang.wMonday}" />
                             <TextBlock Style="{StaticResource LabelStyleForCurrency}" Text="{Binding HotelRoomPricingResult.wCurrCode}" />

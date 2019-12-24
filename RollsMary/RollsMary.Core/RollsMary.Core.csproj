@@ -367,9 +367,6 @@
     <None Include="Service References\CoreService\CoreService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\CoreService\CoreService123.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\CoreService\CoreService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -533,6 +530,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetServiceCounterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetSMSDisplayTypeListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetSysTableRp.datasource">

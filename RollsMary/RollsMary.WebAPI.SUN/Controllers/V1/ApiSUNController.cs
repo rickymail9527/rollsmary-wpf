@@ -1,12 +1,12 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using RollsMary.Data;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
@@ -40,6 +40,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         public static string __cs_rpt = ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"].ConnectionString;
         public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+        public static string __cs_sunerp = ConfigurationManager.ConnectionStrings["SUNERPConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPConnectionString"].ConnectionString;
         public static string __cs_api_sunerp = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
         public static string __cs_rpt_sunerp = ConfigurationManager.ConnectionStrings["SUNERPRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPRptConnectionString"].ConnectionString;
         //private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
@@ -51,6 +52,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public SUNDataContext _dc_api_sunerp = new SUNDataContext(__cs_api_sunerp);
         public SUNDataContext _dc_rpt_sunerp = new SUNDataContext(__cs_rpt_sunerp);
 
+        public SUN_SUNERPDataContext _dc_sun_sunerp = new SUN_SUNERPDataContext(__cs_sunerp);
         public SUN_SUNERPDataContext _dc_api_sun_sunerp = new SUN_SUNERPDataContext(__cs_api_sunerp);
         public SUN_SUNERPDataContext _dc_rpt_sun_sunerp = new SUN_SUNERPDataContext(__cs_rpt_sunerp);
 
@@ -1358,57 +1360,118 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //        tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? ""    //去掉Tel后面的","號
                     //    });
                     //}
+                    //2019-11-11 OP#34700, FEATURE [新會籍] apiSUN/V1 API 需要update
+                    //2019-11-25 OP#34700, FEATURE [新會籍] apiSUN/V1 API  Update 獲取跟進人sp轉[apiGet].[SUN_GetAgentFollower]
+                    string _pAgentList = string.Empty;
+                    List<AgentFollowerList> agentFollowerList = new List<AgentFollowerList>();
+                    foreach (SUN_GetAgentResult _r in _resultLst) {
+                        agentFollowerList.Add(new AgentFollowerList() {
+                            wAgentCodeIn = _r.wAgentCodeIn
+                        });
+                    }
+                    _pAgentList = JsonConvert.SerializeObject(agentFollowerList);
+                    List<SUN_GetAgentFollowerResult> _AgentFollowerLst = _dc_api.SUN_GetAgentFollower(_pAgentList).ToList();
 
-                    _list = _resultLst.Select(_m => new AgentInfo() {
-                        acsid = _m.wAgentCodeIn,
-                        agent_type = _m.wType,
-                        agent_code_in = _m.wAgentCodeIn,
-                        old_agent_code = _m.wAgentCode_Old,
-                        account_type_code = _m.wAccountType,
-                        agent_code = _m.wAgentCode,
-                        agent_cn_name = _m.wCName,
-                        agent_en_name = _m.wEName,
-                        sex = _m.wSex.ToString(),
-                        account_type_name = _m.wAccountTypeName,//AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
-                        account_subtype_name = _m.wAccountSubTypeName,
-                        highly_valued = _m.wHighlyValued ?? 'N',
-                        card_no = _m.wCardNo,
-                        nationality = _m.wNationality,
-                        birth_date = _m.wBirthDate,
-                        id_card_no = _m.wIDNo,
-                        id_card_type = _m.wIDType,
-                        // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
-                        tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
-                        tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
-                        bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
-                        sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
-                        status = _m.wStatus.ToString(),
-                        location = _m.wLocation,
-                        company_no = _m.wCompNo ?? 0,
-                        company_name = _m.wCompCName,
-                        agent_tiers = _m.wAgentTiers,
-                        is_activate_poker = _m.wIsActivatePoker ?? 'N',
-                        mthend_account_type_name = _m.wMthEnd_AccountTypeName,
-                        mthend_account_subtype_name = _m.wMthEnd_AccountSubTypeName,
-                        mthend_account_type_code = _m.wMthEnd_AccountTypeCode,
-                        arrears_100_days = _m.wArrears_100_days,
-                        membership_due_dateTime = _m.wmembership_due_dateTime,
-                        membership_level_dueDateTime = _m.wmembership_level_dueDateTime,
-                        bigPlayer_1000 = _m.wBigPlayer_1000,
-                        bigPlayer_3000 = _m.wBigPlayer_3000,
-                        bigPlayer_5000 = _m.wBigPlayer_5000
-
-                    }).ToList();
-
-                    _rtn.data = _list;
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg = "";
+                    foreach (SUN_GetAgentResult _m in _resultLst) {
+                        List<MdMainFollowerGroup> mdMainFollowerGroup = new List<MdMainFollowerGroup>();
+                        List<VipMainFollowerGroup> vipMainFollowerGroup = new List<VipMainFollowerGroup>();
+                        if (_AgentFollowerLst != null || _AgentFollowerLst.Count() > 0) {
+                            _AgentFollowerLst.Where(s => s.wMainFollowerGroup == "MD" && s.wAgentCodeIn == _m.wAgentCodeIn).ToList().ForEach(s =>
+                                                    mdMainFollowerGroup.Add(new MdMainFollowerGroup() {
+                                                        mdMainFollwer = s.wMainFollower
+                                                    }));
+                            _AgentFollowerLst.Where(s => s.wMainFollowerGroup == "VIP" && s.wAgentCodeIn == _m.wAgentCodeIn).ToList().ForEach(s =>
+                                           vipMainFollowerGroup.Add(new VipMainFollowerGroup() {
+                                               vipMainFollwer = s.wMainFollower
+                                           }));
+                        }
+                        _list.Add(new AgentInfo() {
+                            acsid = _m.wAgentCodeIn,
+                            agent_type = _m.wType,
+                            agent_code_in = _m.wAgentCodeIn,
+                            old_agent_code = _m.wAgentCode_Old,
+                            account_type_code = _m.wAccountType,
+                            agent_code = _m.wAgentCode,
+                            agent_cn_name = _m.wCName,
+                            agent_en_name = _m.wEName,
+                            sex = _m.wSex.ToString(),
+                            account_type_name = _m.wAccountTypeName,//AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
+                            account_subtype_name = _m.wAccountSubTypeName,
+                            highly_valued = _m.wHighlyValued ?? 'N',
+                            card_no = _m.wCardNo,
+                            nationality = _m.wNationality,
+                            birth_date = _m.wBirthDate,
+                            id_card_no = _m.wIDNo,
+                            id_card_type = _m.wIDType,
+                            // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
+                            tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
+                            tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
+                            bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
+                            sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
+                            status = _m.wStatus.ToString(),
+                            location = _m.wLocation,
+                            company_no = _m.wCompNo ?? 0,
+                            company_name = _m.wCompCName,
+                            agent_tiers = _m.wAgentTiers,
+                            is_activate_poker = _m.wIsActivatePoker ?? 'N',
+                            mthend_account_type_name = _m.wMthEnd_AccountTypeName,
+                            mthend_account_subtype_name = _m.wMthEnd_AccountSubTypeName,
+                            mthend_account_type_code = _m.wMthEnd_AccountTypeCode,
+                            arrears_100_days = _m.wArrears_100_days,
+                            membership_due_dateTime = _m.wmembership_due_dateTime,
+                            membership_level_dueDateTime = _m.wmembership_level_dueDateTime,
+                            bigPlayer_1000 = _m.wBigPlayer_1000,
+                            bigPlayer_3000 = _m.wBigPlayer_3000,
+                            bigPlayer_5000 = _m.wBigPlayer_5000,
+                            agentFollower = new List<AgentFollower>() {
+                                    new AgentFollower(){
+                                        mdMainFollowerGroup =mdMainFollowerGroup,
+                                        vipMainFollowerGroup=vipMainFollowerGroup
+                                    }
+                        }
+                        });
+                    }
                 }
+
+                _rtn.data = _list;
+                _rtn.wSuccess = true;
+                _rtn.wMsg = "";
 
             } catch (Exception ex) {
                 _rtn.ThrowException(ex);
             }
 
+            return _rtn;
+        }
+        //2019-12-13 OP#35685,一熊API特批會籍解凍狀態sync過mary
+        //1.1.1 Sync Account Status(一熊戶口同步特批會籍解凍狀態)
+        [HttpPost]
+        public RequestRtn SyncAccountStatus(string pData) {
+            RequestRtn _rtn = new RequestRtn();
+            string __errMsg = String.Empty;
+            int? __errCode = 0;
+            string _pBaseJson = string.Empty;
+            bool _isValid = true;
+            try {
+                if (_isValid) {
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = "",
+                        NonceToken = "",
+                        LastUpdDT = ""
+                    };
+                    _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                    _dc_api.SUN_SyncAccountStatus(_pBaseJson, pData, 'N', ref __errCode, ref __errMsg);
+                    if (__errCode != 0) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += __errMsg;
+                    } else {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg = "";
+                    }
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
             return _rtn;
         }
 
@@ -3338,7 +3401,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return _rtn;
         }
-    //    */
+        //    */
 
         //8.3 Commission from sub agent (下線收益, 共通積分, 永利積分) 
         [HttpPost]
@@ -4236,7 +4299,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //----------------------------------------------------------------------------------------------------------------------------------------
 
         //12.1   Get Credit Control Notice By RowID 
-        [HttpPost]        
+        [HttpPost]
         public GetCreditControlNotice_ByRowIDRp GetCreditControlNotice_ByRowID(GetCreditControlNotice_ByRowIDRt _rt) {
             GetCreditControlNotice_ByRowIDRp _rtn = new GetCreditControlNotice_ByRowIDRp();
             bool _isValid = true;
@@ -4296,7 +4359,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMessage = "Status not find";
                     }
-                        
+
                     if (_rt.UsrID == 0) {
                         _isValid = false;
                         _rtn.wSuccess = false;
@@ -4319,7 +4382,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rtn.wSuccess = false;
                             _rtn.wMessage = "Exception " + _ex.Message;
                         }
-                    } 
+                    }
                 }
             } catch (Exception ex) {
                 WriteEvtLog("SUN_GetCreditControlNotice_ByNoticeGrp", ex);
@@ -4340,7 +4403,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             int? ErrCode = 0;
             try {
 
-      
+
                 //checking parameters
                 if (_rt != null) {
                     if (!Enum.IsDefined(typeof(CreditApplicationStatus), _rt.ApprovalStatusKey)) {
@@ -4361,7 +4424,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         try {
 
-                            _rtn.result = _dc_api_sun_sunerp.SUN_SetCreditControlNotice("{}", json, 10, 'Y', ref ErrCode, ref pMsg).ToList();
+                            _rtn.result = _dc_sun_sunerp.SUN_SetCreditControlNotice("{}", json, 10, 'Y', ref ErrCode, ref pMsg).ToList();
 
 
                             if (ErrCode == 0) {
@@ -4385,7 +4448,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rtn.wMessage = pMsg;
                         }
 
-                    } 
+                    }
                 }
             } catch (Exception ex) {
                 pMsg = ex.Message;

@@ -1087,7 +1087,7 @@ namespace RollsMary.Queue.Infos {
                                                            SMSTemplateType.SMS_AGENTACCOUNTTYPE_G,
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT, SMSTemplateType.SMS_CUSTWINLOSS_OPEN,
-                                                          SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
+                                                          SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW, SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
                                                           SMSTemplateType.SMS_IOURTN_FOREIGN, SMSTemplateType.SMS_IOURTN_OPERATE,//R#55392
                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT,
                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT,
@@ -2708,7 +2708,9 @@ namespace RollsMary.Queue.Infos {
                                     _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "HOUSEKEEPER", "Y").ToList();//發給VIP主跟進人
                                 } else {
                                     _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "DEVELOP", "Y").ToList();//發給MD主跟進人
-                                    ManageSMSTypeList.Add(_smsType);//發給GROUPID
+                                    if (!string.IsNullOrEmpty(_agentAccountType_G.wMDFollowStaffCName)) {//如果沒有的話，不需要發給GROUPID:=bw6d3
+                                        ManageSMSTypeList.Add(_smsType);//發給GROUPID
+                                    }
                                 }
 
                                 _smsEbolaKey = "AgentAccountType";

@@ -175,9 +175,52 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             }
         }
 
+        private bool _wIsShowCaptical = false;
+        [DataMember]
+        public bool wIsShowCaptical {
+            get {
+                if (wStatus == 'O') {
+                    _wIsShowCaptical = true;
+                } else if (wStatus == 'C') {
+                    _wIsShowCaptical = false;
+                }
+                return _wIsShowCaptical;
+            }
+            set {
+                _wIsShowCaptical = value;
+            }
+        }
 
+        private bool _wIsShowRolling = false;
+        [DataMember]
+        public bool wIsShowRolling {
+            get {
+                if (wStatus == 'O') {
+                    _wIsShowRolling = true;
+                } else if (wStatus == 'C') {
+                    _wIsShowRolling = false;
+                }
+                return _wIsShowRolling;
+            }
+            set {
+                _wIsShowRolling = value;
+            }
+        }
 
-
-
+        private bool _wIsShowWinLoss = false;
+        [DataMember]
+        public bool wIsShowWinLoss {
+            get {
+                if (wStatus == 'O') {
+                    _wIsShowWinLoss = true;
+                } else if (wStatus == 'C') {
+                    _wIsShowWinLoss = false;
+                }
+                return _wIsShowWinLoss;
+            }
+            set {
+                _wIsShowWinLoss = value;
+            }
+        }
     }
 }

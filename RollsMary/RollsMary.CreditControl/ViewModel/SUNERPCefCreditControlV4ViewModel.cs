@@ -48,7 +48,8 @@ namespace RollsMary.CreditControl.ViewModel {
                 }
                 if (_winFormsBrowser == null) {
                     _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
-                    _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
+                    //_winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser("http://localhost:3000/" + __function_url);
+                    _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);                    
                     _winFormsBrowser.MenuHandler = new MenuHandler();
                     _winFormsBrowser.DownloadHandler = new DownloadHandler();
                     _winFormsBrowser.FrameLoadEnd += (sender, args) => {
@@ -89,18 +90,18 @@ namespace RollsMary.CreditControl.ViewModel {
         }
 
         private void RegisterMessage() {
-            Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
+            //Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
 
-            Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
+            //Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
 
-            Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
+            //Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
         }
 
-        private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
-            if (pMsg.Type == SignalRCode.CounterRolling) {
-                ExecuteReactFunction("app2maryBridge.refresh()");
-            }
-        }
+        //private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
+        //    if (pMsg.Type == SignalRCode.CounterRolling) {
+        //        ExecuteReactFunction("app2maryBridge.refresh()");
+        //    }
+        //}
 
 
         public override void Run_SaveCommand() {

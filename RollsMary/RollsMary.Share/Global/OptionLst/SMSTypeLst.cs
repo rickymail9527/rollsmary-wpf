@@ -69,7 +69,6 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BONUSPOINTS_EXPIRE.ToString(), Title = Lang.txtSMSBounsPointsExpire });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BFEXPTRAN.ToString(), Title = Lang.txtBfExpTranExpire });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_EXPDAILY_COMPLEX.ToString(), Title = Lang.SMS_EXPDAILY_COMPLEX });
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_EXPDAILY_V3.ToString(), Title = Lang.SMS_EXPDAILY_V3 });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_OUTSTORE_LIMIT.ToString(), Title = Lang.SMS_OUTSTORE_LIMIT });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_ONETIME_PW.ToString(), Title = Lang.SMS_ONETIME_PW });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_STORE_NEGATIVE.ToString(), Title = Lang.SMS_STORE_NEGATIVE });
@@ -105,34 +104,9 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW.ToString(), Title = Lang.SMS_BIRTHDAY_REMINDER_FOLLOW });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_EXPENSE.ToString(), Title = Lang.SMS_EXPENSE });
 
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENTACCOUNTTYPE_G.ToString(), Title = Lang.txtSMSAgentAccountType_G });
-
             //SUNERP SMS
-            _lst.Add(new Option() { Key = SMSTemplateType.MD_TRIP.ToString(), Title = "SUNERP" + Lang.txtMD_TripSMS });
-            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKIN.ToString(), Title = "SUNERP" + Lang.txtOpenSMS });
-            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKOUT.ToString(), Title = "SUNERP" + Lang.txtOutSMS });
-            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_TRIP.ToString(), Title = "SUNERP" + Lang.txtSMS_TRIP });
-            _lst.Add(new Option() { Key = SMSTemplateType.TABLEROLL.ToString(), Title = "SUNERP" + Lang.txtRollWinLoss });
-
-            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_RELATED_AGENT.ToString(), Title = Lang.SMS_PITTRAN_RELATED_AGENT });
-            _lst.Add(new Option() { Key = SMSTemplateType.REMITTANCETRAN.ToString(), Title = Lang.SMS_REMITTANCETRAN });
-
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECREDITSET.ToString(), Title = Lang.txtSMSAgentProfileCreditSet });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY.ToString(), Title = Lang.txtSMSAgentProfileConditionSet_MarkerReturnDay });
-            _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKIN.ToString(), Title = Lang.txtPokerCheckIn });
-            _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
-            _lst.Add(new Option() { Key = SMSTemplateType.POKERTRAN_CHECKIN.ToString(), Title = Lang.txtPokerCheckIn });
-            _lst.Add(new Option() { Key = SMSTemplateType.POKERTRAN_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
-
-            _lst.Add(new Option() { Key = SMSTemplateType.ACCOUNTTYPE_UP.ToString(), Title = Lang.txtAccountTypeUp });
-            _lst.Add(new Option() { Key = SMSTemplateType.ACCOUNTTYPE_KEEP.ToString(), Title = Lang.txtAccountTypeKeep });
-            _lst.Add(new Option() { Key = SMSTemplateType.ACCOUNTTYPE_REMIND.ToString(), Title = Lang.txtAccountTypeRemind });
-            _lst.Add(new Option() { Key = SMSTemplateType.ACCOUNTTYPE_UP_COMP.ToString(), Title = Lang.txtAccountTypeUpComp });
-            _lst.Add(new Option() { Key = SMSTemplateType.ROLLINGDAILY_V3.ToString(), Title = Lang.txtSMS_ROLLINGDAILY_V3 });
-            _lst.Add(new Option() { Key = SMSTemplateType.IOU_OVER_OUTSTANDING_HALF.ToString(), Title = Lang.SMS_IOU_OVER_OUTSTANDING_HALF });
-            _lst.Add(new Option() { Key = SMSTemplateType.CREDIT_CONTROL_CONTACT_RESPONSE.ToString(), Title = Lang.SMS_CREDIT_CONTROL_CONTACT_RESPONSE });
-            _lst.Add(new Option() { Key = SMSTemplateType.CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL.ToString(), Title = Lang.SMS_CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL });
-            _lst.Add(new Option() { Key = SMSTemplateType.CREDIT_CONTROL_NOTICE.ToString(), Title = Lang.SMS_CREDIT_CONTROL_NOTICE });
 
 
 

@@ -10,7 +10,8 @@ namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
             { OptionListKey.ENTERPRISETYPE, LookupType.ENTERPRISETYPE }, {OptionListKey.JOBCATEGORY, LookupType.JOBCATEGORY }, {OptionListKey.JOBTYPE, LookupType.JOBTYPE },
             { OptionListKey.TURNOVER, LookupType.TURNOVER }, {OptionListKey.HASPROOFASSETS, LookupType.HASNOT }, {OptionListKey.DOC_TYPE_AGENTMD, LookupType.DOC_TYPE_AGENTMD },
             { OptionListKey.CREDITTYPE, LookupType.CREDIT_APP_CREDIT_TYPE }, { OptionListKey.MDCOMP, LookupType.MDCOMP },
-            { OptionListKey.MD_GAMBLING_TYPE, LookupType.MD_GAMBLING_TYPE }
+            { OptionListKey.MD_GAMBLING_TYPE, LookupType.MD_GAMBLING_TYPE }, { OptionListKey.NSLN_REC_TYPE, LookupType.NSLN_REC_TYPE },
+            { OptionListKey.NSLN_REC_STATUS, LookupType.NSLN_REC_STATUS }
         };
 
         private static readonly Dictionary<OptionListKey, OptionListRepository> FactoryKeyMap = new Dictionary<OptionListKey, OptionListRepository>()
@@ -24,7 +25,8 @@ namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
             {OptionListKey.COUNTY, new CountryDtlOptionRepository(ConstantString.COUNTY_LEVEL) },
             {OptionListKey.COUNTRYDTL, new CountryDtlOptionRepository(null) },
             {OptionListKey.COUNTRYDIALCODE, new CountryDialOptionRepository() },
-            {OptionListKey.LOYALITYRATING, new LoyalityRatingOptionRepository() }
+            {OptionListKey.LOYALITYRATING, new LoyalityRatingOptionRepository() },
+            {OptionListKey.COMPANY, new CompanyOptionRepository() }
         };
 
         public Dictionary<OptionListKey, List<OptionView>> GetOptionListBy<T>(List<OptionListKey> pKeys, params T[] param) {

@@ -208,32 +208,6 @@ namespace CRM.Share.Service {
         }
         #endregion
 
-        #region HotelRoom
-        public async Task<GetHotelRoom_ShareRp> GetHotelRoomAsync(GetHotelRoom_ShareRt GetHotelRoomRt) {
-            GetHotelRoom_ShareRp _rtn = new GetHotelRoom_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetHotelRoomAsync(GetHotelRoomRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetHotelRoom_ShareRp GetHotelRoom(GetHotelRoom_ShareRt GetHotelRoomRt) {
-            GetHotelRoom_ShareRp _rtn = new GetHotelRoom_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetHotelRoom(GetHotelRoomRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        #endregion
-
         #region RoomAllotment
         public async Task<GetRoomAllotment_ShareRp> GetRoomAllotmentAsync(GetRoomAllotment_ShareRt GetRoomAllotmentRt) {
             GetRoomAllotment_ShareRp _rtn = new GetRoomAllotment_ShareRp();

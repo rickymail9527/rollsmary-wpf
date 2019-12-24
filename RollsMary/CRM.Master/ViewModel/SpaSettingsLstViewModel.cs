@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -281,22 +282,20 @@ namespace CRM.Master.ViewModel {
         }
 
         private void LoadHotel() {
-            try {
-                DataList<Option> _hotelLst = new DataList<Option>();
+            var _hotelLst = new DataList<Option>();
 
-                GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
+            var _rt = new GetHotelRt {
+                pStatus = 'A',
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
 
-                if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
-                    foreach (GetHotel_MasterResult _result in _u.wLst) {
-                        _hotelLst.Add(new Option { Title = _result.wHotelCode + " - " + _result.wName, Key = _result.RowID.ToString() });
-                    }
-                }
+            var _rp = __repository.GetHotel(_rt);
+            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Title));
 
-                HotelLst = _hotelLst;
-
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
-            }
+            HotelLst = _hotelLst;
         }
 
         private void GetFilterResult(bool pIsInit) {
