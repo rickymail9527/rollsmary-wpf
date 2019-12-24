@@ -19,6 +19,7 @@
 
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
+            <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
             <BindingProxy x:Key="CalendarTypeProxy" Value="{Binding RelativeSource={RelativeSource AncestorType=local:WeekCalendarView}, Path=WeekCalendarType, Mode=OneWay}" />
             <BindingProxy x:Key="ExpandProxy" Value="{Binding RelativeSource={RelativeSource AncestorType=local:WeekCalendarView}, Path=IsWeekCalendarVisible, Mode=TwoWay}" />
             <BindingProxy x:Key="PopupProxy" Value="{Binding ElementName=WeekCalendar, Path=(PopupProxy.IsOpened), Mode=OneWayToSource}" />
@@ -323,7 +324,16 @@
                         <RowDefinition Height="*" />
                         <RowDefinition Height="1" />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Column="0" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding AllotmentQty, Mode=OneWay}" />
+                    <TextBlock x:Name="AllotmentQty" Grid.Column="0" VerticalAlignment="Center" TextAlignment="Center" >
+                        <Hyperlink Foreground="{TemplateBinding Foreground}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:CallMethodAction MethodName="Test" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <Run Text="{Binding AllotmentQty, Mode=OneWay}"/>
+                        </Hyperlink>
+                    </TextBlock>
                     <TextBlock Grid.Column="1" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding BookedQty, Mode=OneWay}" />
                     <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding BalanceQty, Mode=OneWay}">
                         <TextBlock.Style>
@@ -356,6 +366,15 @@
                     <TextBlock Grid.Column="3" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding PendingQty, Mode=OneWay}" />
                     <Rectangle Grid.Row="1" Grid.ColumnSpan="5" Fill="{TemplateBinding BorderBrush}" />
                 </Grid>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="Name" Value="Summary">
+                        <Setter Property="Text" TargetName="AllotmentQty">
+                            <Setter.Value>
+                                <Binding Path="AllotmentQty" />
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </ControlTemplate.Triggers>
             </ControlTemplate>
 
             <!--  總額數據模板  -->
@@ -414,9 +433,16 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
                             <ListBox x:Name="ScheduleItems" Background="{TemplateBinding Background}" Style="{StaticResource BodyItemListBoxStyle}" ItemsSource="{Binding ScheduleItems, Mode=OneWay}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <ei:ChangePropertyAction PropertyName="IsSelected" Value="True" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseRightButtonDown">
+                                        <ei:ChangePropertyAction PropertyName="IsSelected" Value="True" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
                                 <ListBox.ItemContainerStyle>
                                     <Style TargetType="{x:Type ListBoxItem}">
-                                        <Setter Property="IsHitTestVisible" Value="False" />
                                         <Setter Property="Height" Value="40" />
                                         <Setter Property="BorderThickness" Value="0,0,0,1" />
                                         <Setter Property="BorderBrush" Value="{StaticResource ItemBorderBrush}" />
@@ -528,7 +554,7 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                            <ContentControl DataContext="{Binding Summary}" Background="{TemplateBinding Background}" Template="{StaticResource RoomTemplate}" />
+                            <ContentControl Name="Summary" DataContext="{Binding Summary}" Background="{TemplateBinding Background}" Template="{StaticResource RoomTemplate}" />
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
