@@ -66030,6 +66030,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 酒店會員.
+        /// </summary>
+        public static string txtVIPCompany {
+            get {
+                return ResourceManager.GetString("txtVIPCompany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to VIP接觸.
         /// </summary>
         public static string txtVIPMeetUp {

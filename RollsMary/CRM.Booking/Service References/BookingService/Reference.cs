@@ -3709,6 +3709,12 @@ namespace CRM.Booking.BookingService {
         private char wUseUpAllotmentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wVIPCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wVIPNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wVoucherNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4513,6 +4519,32 @@ namespace CRM.Booking.BookingService {
                 if ((this.wUseUpAllotmentField.Equals(value) != true)) {
                     this.wUseUpAllotmentField = value;
                     this.RaisePropertyChanged("wUseUpAllotment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wVIPCompNo {
+            get {
+                return this.wVIPCompNoField;
+            }
+            set {
+                if ((this.wVIPCompNoField.Equals(value) != true)) {
+                    this.wVIPCompNoField = value;
+                    this.RaisePropertyChanged("wVIPCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wVIPNo {
+            get {
+                return this.wVIPNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wVIPNoField, value) != true)) {
+                    this.wVIPNoField = value;
+                    this.RaisePropertyChanged("wVIPNo");
                 }
             }
         }
@@ -42381,6 +42413,12 @@ namespace CRM.Booking.BookingService {
         private char wUseUpAllotmentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wVIPCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wVIPNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wVoucherNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -43718,6 +43756,32 @@ namespace CRM.Booking.BookingService {
                 if ((this.wUseUpAllotmentField.Equals(value) != true)) {
                     this.wUseUpAllotmentField = value;
                     this.RaisePropertyChanged("wUseUpAllotment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wVIPCompNo {
+            get {
+                return this.wVIPCompNoField;
+            }
+            set {
+                if ((this.wVIPCompNoField.Equals(value) != true)) {
+                    this.wVIPCompNoField = value;
+                    this.RaisePropertyChanged("wVIPCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wVIPNo {
+            get {
+                return this.wVIPNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wVIPNoField, value) != true)) {
+                    this.wVIPNoField = value;
+                    this.RaisePropertyChanged("wVIPNo");
                 }
             }
         }

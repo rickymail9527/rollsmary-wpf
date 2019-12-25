@@ -33233,4 +33233,7 @@
   <data name="action_FOLLOWSUMMARY_type" xml:space="preserve">
     <value>分配率</value>
   </data>
+  <data name="txtVIPCompany" xml:space="preserve">
+    <value>酒店會員</value>
+  </data>
 </root>

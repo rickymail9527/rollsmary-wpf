@@ -232,6 +232,12 @@ namespace CRM.Booking.ViewModel {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
+        private ObservableCollection<Option> __companyLst;
+        public ObservableCollection<Option> CompanyLst {
+            get { return __companyLst; }
+            set { Set(() => CompanyLst, ref __companyLst, value); }
+        }
+
         private ObservableCollection<Option> __paymentMethodLst;
         public ObservableCollection<Option> PaymentMethodLst {
             get { return __paymentMethodLst; }
@@ -287,6 +293,21 @@ namespace CRM.Booking.ViewModel {
         public ObservableCollection<Option> KeyCollectionMethodLst {
             get { return __keyCollectionMethodLst; }
             set { Set(() => KeyCollectionMethodLst, ref __keyCollectionMethodLst, value); }
+        }
+
+        private Option __selectedVIPCompany;
+        public Option SelectedVIPCompany {
+            get { return __selectedVIPCompany; }
+            set {
+                Set(() => SelectedVIPCompany, ref __selectedVIPCompany, value);
+                BookingRoomResult.wVIPCompNo = (value?.Key).TryParse<int>();
+            }
+        }
+
+        private string __vipCompanyName;
+        public string VIPCompanyName {
+            get { return __vipCompanyName; }
+            set { Set(() => VIPCompanyName, ref __vipCompanyName, value); }
         }
 
         private Option __selectedSupplier;
@@ -821,6 +842,7 @@ namespace CRM.Booking.ViewModel {
             this.SelectedAllotmentRoom = AllotmentRoomLst.FirstOrDefault(item => item.Key == AllotmentGroupRid.ToString());
             this.SelectedRoom = RoomLst.FirstOrDefault(item => item.Key == BookingRoomResult.wHotelRoomRid.ToString());
             this.SelectedSupplier = SupplierLst?.FirstOrDefault(item => item.Key == BookingRoomResult.wTravelAgencyRid.ToString());
+            this.SelectedVIPCompany = CompanyLst?.FirstOrDefault(item => item.Key == BookingRoomResult.wVIPCompNo.ToString());
 
             if (ParamIn != null) {
                 this.PageActionType = ParamIn.bActionType;
@@ -1253,10 +1275,12 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _giftReasonLst = null;
                 ObservableCollection<Option> _travelAgencyLst = null;
                 ObservableCollection<Option> _roomExpenseStateLst = null;
+                ObservableCollection<Option> _companyLst = null;
 
                 await Task.Run(() => {
                     Parallel.Invoke(
                         // () => HotelRoomLst.Get(),
+                        () => _companyLst = this.LoadCompany(),
                         () => _travelAgencyLst = this.LoadTravelAgency(),
                         () => _bedTypeLst = Utils.GetLookupList("BED_TYPE"),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE_HOTEL"),
@@ -1265,6 +1289,7 @@ namespace CRM.Booking.ViewModel {
                         () => _giftReasonLst = Utils.GetLookupList(Share.Global.Constants.CRMConstant.GiftReason));
                 });
 
+                CompanyLst = _companyLst;
                 SupplierLst = _travelAgencyLst;
                 BedTypeLst = _bedTypeLst;
                 PaymentMethodLst = _paymentMethodLst;
@@ -1274,6 +1299,10 @@ namespace CRM.Booking.ViewModel {
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingRoom, ParamIn.bActionType.ToString(), e.Message));
             }
+        }
+
+        private ObservableCollection<Option> LoadCompany() {
+            return new ObservableCollection<Option>(SysInfo.UcCompany.Where(item => item.wCompNo > 0).GroupBy(item => new { item.wCompNo, item.wEName, item.wCName }).Select(item => new Option { Key = item.Key.wCompNo.ToString(), Title = string.Compare(LoginInfo.wUsrSysLang, "en-GB", true) == 0 ? item.Key.wEName : item.Key.wCName }).OrderBy(item => item.Title));
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
@@ -2159,6 +2188,8 @@ namespace CRM.Booking.ViewModel {
                 wUseAgencyAllotment = UseAgencyAllotment ? 'Y' : 'N',
                 wUnqualifiedRid = BookingRoomResult.wUnqualifiedRid,
                 wCounterRid = BookingRoomResult.wCounterRid,
+                wVIPCompNo = BookingRoomResult.wVIPCompNo,
+                wVIPNo = BookingRoomResult.wVIPNo,
                 wStatus = BookingRoomResult.wStatus == 'T' ? 'T' : 'A',
                 wBookingStatus = pBookingStatus,
                 wOldBookingStatus = this.__oldBookingStatus, // 返回此值用来判断订单是否被其他用户做了状态转换操作（确认消费等）
@@ -3744,6 +3775,17 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
             }
+
+            // 酒店會員
+            if (SelectedVIPCompany == null && !string.IsNullOrWhiteSpace(VIPCompanyName)) {
+                SelectedVIPCompany = CompanyLst?.Where(item => item.IsEnabled).FirstOrDefault(item => item.Title == VIPCompanyName);
+                //if (SelectedVIPCompany == null) {
+                //    VIPCompanyName = string.Empty;
+                //    ShowMessage(DialogType.Warning, Lang.txtVIPCompany);
+                //    return false;
+                //}
+            }
+
             return true;
         }
         #endregion
