@@ -1850,6 +1850,17 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt) {
+            var _rp = new GetDeptReqRoomFollowSummaryRp();
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.GetDeptReqRoomFollowSummary(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.wLst = _lst;
+
+            return _rp;
+        }
         #endregion
 
         #region Cash Transfer

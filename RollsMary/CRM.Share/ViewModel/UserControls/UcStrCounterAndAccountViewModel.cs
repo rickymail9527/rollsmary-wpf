@@ -276,6 +276,12 @@ namespace CRM.Share.ViewModel.UserControls {
             set { Set(() => IsVisibleDebitSerCounter, ref __isVisibleDebitSerCounter, value); }
         }
 
+        private bool __isAutoCompleteCoordinator = false;
+        public bool IsAutoCompleteCoordinator {
+            get { return __isAutoCompleteCoordinator; }
+            set { Set(() => IsAutoCompleteCoordinator, ref __isAutoCompleteCoordinator, value); }
+        }
+
         private decimal __wDepositAmt;
         public decimal wDepositAmt {
             get { return __wDepositAmt; }
@@ -352,6 +358,11 @@ namespace CRM.Share.ViewModel.UserControls {
                 wStaffRequested = value?.KeyID.ToString() ?? "0";
 
                 StaffReqID = value?.Key != null ? value.wDescr : string.Empty;
+
+                //OP#32969，自動填入要求客人
+                if (!this.IsInitState && this.IsAutoCompleteCoordinator) {
+                    this.wCoordinator = (value?.Title).IsNull(wCoordinator);
+                }
 
                 // OP#25327 Booking SMS 抬頭優化
                 if (!this.IsInitState && !this.__isMDAgent && this.__isMDFollow && (wDepartmentRequested == "DEVELOP" || wDepartmentRequested == "HOUSEKEEPER" || wDepartmentRequested == "FRONT"))

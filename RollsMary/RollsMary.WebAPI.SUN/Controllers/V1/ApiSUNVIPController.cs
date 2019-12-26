@@ -2067,6 +2067,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             var isSuccess = await xmpp.Login(userId, XMPPHelper.LoginKey);
             if (!isSuccess) {
                 await XMPPHelper.CreateUser(userId, XMPPHelper.LoginKey);
+                xmpp = XMPPChatService.GetSingleton();
                 isSuccess = await xmpp.Login(userId, XMPPHelper.LoginKey);
             }
 

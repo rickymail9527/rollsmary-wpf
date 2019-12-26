@@ -115,6 +115,9 @@ namespace RollsMary.Share.IM.ViewModel {
         }
 
         public void Window_Closed(object sender, EventArgs e) {
+            __xmpp.NewGroupChatMessage -= Xmpp_NewGroupChatMessage;
+            __xmpp.UserDisconnected -= Xmpp_UserDisconnected;
+            __xmpp.UserConnected -= Xmpp_UserConnected;
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister(this);
         }
 
