@@ -63,7 +63,7 @@ namespace CRM.Booking.ViewModel {
         public UcStrCounterAndAccountViewModel UcStrCounterAndAccountVM {
             get {
                 if (__ucStrCounterAndAccountVM == null) {
-                    __ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false) { IsShowDepositAmt = false };
+                    __ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false) { IsShowDepositAmt = false, IsAutoCompleteCoordinator = true };
                     __ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged += UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
                 }
 
