@@ -161,12 +161,16 @@
     <Compile Include="RequestModels\IM\SetChatFilesRt.cs" />
     <Compile Include="RequestModels\IM\setDeptRoomResponeStatusRt.cs" />
     <Compile Include="RequestModels\API\sendGroupMessageRt.cs" />
+    <Compile Include="RequestModels\IM\SetDeptRoomSunPeopleIMMessageRt.cs" />
     <Compile Include="RequestModels\IM\SetUserReadMessageByRoomIdRt.cs" />
     <Compile Include="RequestModels\IM\SetUserReadMessageRt.cs" />
     <Compile Include="RequestModels\IM\SetXmppLogRt.cs" />
     <Compile Include="ResponseModels\IMWebApiResponseBase.cs" />
     <Compile Include="ResponseModels\sendGroupMessageRp.cs" />
+    <Compile Include="ResponseModels\SetDeptRoomSunPeopleIMMessageRp.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
+    <Compile Include="Utils\Http.cs" />
+    <Compile Include="Utils\WebAPI.cs" />
     <Compile Include="WebServices\IMChatService.asmx.cs">
       <DependentUpon>IMChatService.asmx</DependentUpon>
       <SubType>Component</SubType>

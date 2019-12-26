@@ -3,11 +3,6 @@ using IM.WebAPI.IMService;
 using IM.WebAPI.RequestModels.API;
 using IM.WebAPI.ResponseModels;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Results;
 
@@ -26,7 +21,7 @@ namespace IM.WebAPI.Controllers.V1 {
             if (!ModelState.IsValid) {
                 _rp.wSuccess = false;
                 foreach (var value in ModelState.Values) {
-                    if(value.Errors.Count > 0) {
+                    if (value.Errors.Count > 0) {
                         _rp.wMessage += (value.Errors[0].ErrorMessage + " ");
                     }
                 }
@@ -42,7 +37,7 @@ namespace IM.WebAPI.Controllers.V1 {
                 SendMessage(pRt.pRequestNo, pRt.pDeptCd_CRM, pRt.pUserId, pRt.pUserName, pRt.pMessage, pRt.pImageData, pRt.pImageExt, pRt.pImageName);
 
             }
-            
+
             return Json(_rp);
         }
 
@@ -70,11 +65,13 @@ namespace IM.WebAPI.Controllers.V1 {
                 } else {
                     isSuccess = await xmpp.SendGroupChatMessage(message);
                 }
-                
+
                 xmpp.Logout();
             }
 
-            //return isSuccess;
+            if (isSuccess) {
+                Utils.WebAPI.SendSunPeopleIMMessage(requestNo, userId);
+            }
         }
     }
 }

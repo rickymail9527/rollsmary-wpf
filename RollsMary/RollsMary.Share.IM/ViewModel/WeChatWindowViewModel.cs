@@ -31,7 +31,7 @@ namespace RollsMary.Share.IM.ViewModel {
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<Tuple<string, string>>(this, "WeChat_Title", false, (req) => {
                 __requestNo = req.Item1;
                 __initTitle = req.Item2;
-                if(__xmpp != null && __xmpp.IsOnline) {
+                if (__xmpp != null && __xmpp.IsOnline) {
                     Title = String.Format("{0} ({1})", __initTitle, Lang.txtOnline);
                     TitleColor = Brushes.White;
                     ReconnectButtonVisibility = Visibility.Hidden;
@@ -40,7 +40,7 @@ namespace RollsMary.Share.IM.ViewModel {
                     TitleColor = Brushes.Red;
                     ReconnectButtonVisibility = Visibility.Visible;
                 }
-                
+
             });
 
 
@@ -126,7 +126,7 @@ namespace RollsMary.Share.IM.ViewModel {
 
             __assemblyName = this.GetType().Assembly.GetName().Name;
 
-            
+
 
             __xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
             __xmpp.UserDisconnected += Xmpp_UserDisconnected;
@@ -159,10 +159,10 @@ namespace RollsMary.Share.IM.ViewModel {
                     Title = String.Format(Lang.reconnectTimes, __initTitle, reconnectCount + 1);
                     TitleColor = Brushes.Yellow;
                 }));
-                System.Threading.Thread.Sleep((3+ reconnectCount) * 1000);
+                System.Threading.Thread.Sleep((3 + reconnectCount) * 1000);
                 result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
                 reconnectCount++;
-                
+
             }
             while (!result && reconnectCount < reconnectMax);
 
@@ -342,6 +342,8 @@ namespace RollsMary.Share.IM.ViewModel {
             } else {
                 __xmpp.SendGroupChatMessage(message, XMPPHelper.RoomId_Prefix + __requestNo);
             }
+
+            new IMChatRepository().SetDeptRoomSunPeopleIMMessage(new SetDeptRoomSunPeopleIMMessageRt { pRequestNo = __requestNo, pSender = LoginInfo.wUserId });
         }
 
         //public IEnumerable<System.Windows.Controls.Image> GetImages(FlowDocument doc) {
