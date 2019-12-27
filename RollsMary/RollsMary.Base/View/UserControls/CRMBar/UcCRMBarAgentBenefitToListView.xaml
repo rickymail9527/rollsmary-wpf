@@ -9,6 +9,7 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uccrm="clr-namespace:RollsMary.Base.View.UserControls.CRMBar">
     <DockPanel>
         <DockPanel.Resources>
@@ -49,31 +50,6 @@
                 Style="{StaticResource ToggleButtonStyle_ShowDetail}" />
 
             <StackPanel Margin="0,0,0,5" Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}">
-
-                <StackPanel
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Center"
-                    Orientation="Horizontal">
-                    <TextBlock
-                        Margin="10,0,0,0"
-                        HorizontalAlignment="Left"
-                        FontSize="14"
-                        Style="{StaticResource ScTable_LeftTextBlockStyle}"
-                        Text="{x:Static lang:Lang.txtBenefitName}" />
-                    <TextBlock
-                        Margin="100,0,0,0"
-                        HorizontalAlignment="Left"
-                        FontSize="14"
-                        Style="{StaticResource ScTable_LeftTextBlockStyle}"
-                        Text="{x:Static lang:Lang.txtBenefitExchangingCount}" />
-                    <TextBlock
-                        Margin="30,0,0,0"
-                        HorizontalAlignment="Left"
-                        FontSize="14"
-                        Style="{StaticResource ScTable_LeftTextBlockStyle}"
-                        Text="{x:Static lang:Lang.txtBenefitLeftCount}" />
-                </StackPanel>
-
                 <StackPanel
                     Grid.Row="1"
                     Grid.Column="0"
@@ -88,50 +64,88 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <StackPanel>
-                                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                                        <TextBlock
-                                            Width="170"
-                                            Margin="5,0,0,0"
-                                            FontSize="14"
-                                            Style="{StaticResource ScTable_LeftTextBlockStyle}"
-                                            Text="{Binding benefit_type_name}" />
-                                        <TextBlock
-                                            Width="75"
-                                            FontSize="14"
-                                            IsEnabled="{Binding count_exchanging, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='0'}"
-                                            Style="{StaticResource ScTable_ClickLeftTextBlockStyle}"
-                                            Text="{Binding count_exchanging}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
-                                                    <MouseBinding.CommandParameter>
-                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                            <Binding Source="count_exchanging" />
-                                                            <Binding />
-                                                        </MultiBinding>
-                                                    </MouseBinding.CommandParameter>
-                                                </MouseBinding>
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                        <TextBlock
-                                            Width="40"
-                                            FontSize="14"
-                                            IsEnabled="{Binding count_unused, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='0'}"
-                                            Style="{StaticResource ScTable_ClickLeftTextBlockStyle}"
-                                            Text="{Binding count_unused}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
-                                                    <MouseBinding.CommandParameter>
-                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                            <Binding Source="count_unused" />
-                                                            <Binding />
-                                                        </MultiBinding>
-                                                    </MouseBinding.CommandParameter>
-                                                </MouseBinding>
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
+                                <Border BorderThickness="0,0,0,1" BorderBrush="LightGray" Margin="0,5,0,0" Padding="5">
+                                    <StackPanel Width="300">
+                                        <DockPanel>
+                                            <DockPanel.Resources>
+                                                <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
+                                                    <Setter Property="BorderThickness" Value="1" />
+                                                    <Setter Property="CornerRadius" Value="3" />
+                                                    <Setter Property="Padding" Value="3" />
+                                                    <Setter Property="Margin" Value="2,0" />
+                                                </Style>
+                                            </DockPanel.Resources>
+                                            <Border Margin="5,0,0,0" DockPanel.Dock="Left">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Offset="0"  Color="{Binding user_condition_value, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
+                                                        <GradientStop Offset="0.5"  Color="{Binding user_condition_value, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                                <TextBlock FontSize="14" Text="{Binding user_condition_value, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Benefit}}" 
+                                                           Foreground="{Binding user_condition_value, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}"/>
+                                            </Border>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                                                <TextBlock
+                                                    FontSize="12"
+                                                    Style="{StaticResource ScTable_LeftTextBlockStyle}"
+                                                    Text="{x:Static lang:Lang.txtBenefitExchangingCount}" />
+                                                <TextBlock
+                                                    FontSize="12"
+                                                    Style="{StaticResource ScTable_LeftTextBlockStyle}"
+                                                    Text="|" />
+                                                <TextBlock
+                                                    FontSize="12"
+                                                    Style="{StaticResource ScTable_LeftTextBlockStyle}"
+                                                    Text="{x:Static lang:Lang.txtBenefitLeftCount}" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                        <DockPanel VerticalAlignment="Center"  Margin="0,5,0,0">
+                                            <TextBlock
+                                                DockPanel.Dock="Left"
+                                                Width="195"
+                                                FontSize="14"
+                                                TextWrapping="WrapWithOverflow"
+                                                Style="{StaticResource ScTable_LeftTextBlockStyle}"
+                                                Text="{Binding benefit_type_name}" />
+                                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                                                    <TextBlock
+                                                        FontSize="14"
+                                                        IsEnabled="{Binding count_exchanging, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='0'}"
+                                                        Style="{StaticResource ScTable_ClickLeftTextBlockStyle}"
+                                                        Text="{Binding count_exchanging}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="count_exchanging" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock IsEnabled="False"  Style="{StaticResource ScTable_ClickLeftTextBlockStyle}" Text="|" />
+                                                    <TextBlock
+                                                        FontSize="14"
+                                                        IsEnabled="{Binding count_unused, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='0'}"
+                                                        Style="{StaticResource ScTable_ClickLeftTextBlockStyle}"
+                                                        Text="{Binding count_unused}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="count_unused" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                        </DockPanel>
                                     </StackPanel>
-                                </StackPanel>
+                                </Border>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
