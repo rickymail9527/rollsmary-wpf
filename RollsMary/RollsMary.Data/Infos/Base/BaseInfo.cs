@@ -1,6 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.RequestModels.Base;
 using RollsMary.Data.ResultModels.Base;
@@ -1697,6 +1698,7 @@ namespace RollsMary.Data.Infos.Base {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).ToList();
+                    //_rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3_Alex(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).Select(s => s.CastWithPropertyNames<GetAgentSummaryCredit_UpLvl_V3Result>()).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -3558,6 +3560,59 @@ namespace RollsMary.Data.Infos.Base {
                 }
             }
             return _rtnList;
+        }
+
+        public void CallModifyBenefits(CallModifyBenefitsRt pRt, ref int? pErrCode, ref string pMsg) {
+            string _apiMsg = string.Empty;
+            bool _apiSuccess = false;
+            string _endPoint = string.Empty;
+            string _email = string.Empty;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    List<GetUsrInfo_ByRowIDResult> _lst = new List<GetUsrInfo_ByRowIDResult>();
+                    _lst = _dc.GetUsrInfo_ByRowID(pRt.pUsrRID).ToList();
+                    if (_lst != null && _lst.Any()) {
+                        _email = _lst.Select(s => s.wEmail).FirstOrDefault() ?? string.Empty;
+                    }
+
+                    _endPoint = _dc.GetSysTable_ByItemCode_Base("BENEFITTOLIST_URL").Select(s => s.wValue).FirstOrDefault();
+
+                    ModifyBenefitsRt _rt = new ModifyBenefitsRt();
+                    _rt.agent_code_in = pRt.pAgentCodeIn;
+                    _rt.id = pRt.pId;
+                    _rt.status = pRt.pStatus;
+                    _rt.email = _email;
+                    _rt.remark = pRt.pRemark;
+
+                    try {
+                        ModifyBenefitsRp _apiRtn = Utils.CallApi<ModifyBenefitsRp>(_endPoint, "/benefits/changeBenefitStatus", _rt);
+                        if (_apiRtn != null && (_apiRtn.code != 0 || _apiRtn.status_code != 200)) {
+                            if(_apiRtn.code != 0) {
+                                _apiMsg = "Call Api changeBenefitStatus Failed:" + "code:" + _apiRtn.code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? (",message:" + _apiRtn.message) : string.Empty);
+                            }else if(_apiRtn.status_code != 200) {
+                                _apiMsg = "Call Api changeBenefitStatus Failed:" + "status_code:" + _apiRtn.status_code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? (",message:" + _apiRtn.message) : string.Empty);
+                            }
+                            
+                        } else {
+                            _apiSuccess = true;
+                        }
+                    } catch (Exception _apiEx) {
+                        _apiMsg = "Call Api modifyBenefits Failed:" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                    }
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    if (_apiSuccess) {
+                        pMsg = "OK";
+                    } else {
+                        pMsg = _apiMsg;
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CallModifyBenefits", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 

@@ -347,7 +347,7 @@
                                                                 Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
                                                                 CommandParameter="{Binding}"
                                                                 Content="{x:Static lang:Lang.txtQueryIsRejected}"
-                                                                IsEnabled="{Binding isEnabledReject}"
+                                                                IsEnabled="{Binding IsEnabledReject}"
                                                                 Style="{StaticResource UnEnabledButtonStyle}" />
                                                         </StackPanel>
                                                     </DataTemplate>

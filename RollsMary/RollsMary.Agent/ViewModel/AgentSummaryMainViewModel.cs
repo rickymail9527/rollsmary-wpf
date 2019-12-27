@@ -358,6 +358,7 @@ namespace RollsMary.Agent.ViewModel {
                     LoadAgentSummaryMain();
                 }
             }
+            ShowCRMTopBar = ShowCRMRightBar = false;
 
         }
         public override void Run_SaveCommand() {

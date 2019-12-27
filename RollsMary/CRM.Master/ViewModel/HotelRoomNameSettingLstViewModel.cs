@@ -31,7 +31,9 @@ namespace CRM.Master.ViewModel {
                 __ucPagerVM.Cleanup();
             }
 
-            SearchPanelVM.Cleanup();
+            if (__searchPanelVM != null) {
+                SearchPanelVM.Cleanup();
+            }
 
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -40,7 +42,7 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        #region PRIVATE VARIABLES
+        #region PRIVATE FIELDS
         private IMasterRepository __repository;
 
         // 刷新操作是否已執行
@@ -73,7 +75,7 @@ namespace CRM.Master.ViewModel {
         public UcPagerViewModel UcPagerVM {
             get {
                 if (__ucPagerVM == null) {
-                    __ucPagerVM = new UcPagerViewModel { PageNum = 1 };
+                    __ucPagerVM = new UcPagerViewModel { PageNum = 1, PageSize = 100 };
                     __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
 
@@ -83,7 +85,7 @@ namespace CRM.Master.ViewModel {
 
         private ObservableCollection<GetHotelRoom_MasterResult> __hotelRoomLst;
         public ObservableCollection<GetHotelRoom_MasterResult> HotelRoomLst {
-            get { return __hotelRoomLst; }
+            get { return __hotelRoomLst ?? (__hotelRoomLst = new ObservableCollection<GetHotelRoom_MasterResult>()); }
             set { Set(() => HotelRoomLst, ref __hotelRoomLst, value); }
         }
 
@@ -254,22 +256,16 @@ namespace CRM.Master.ViewModel {
         private ObservableCollection<Option> LoadHotel() {
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
 
-            try {
-                var _rt = new GetHotelRt {
-                    pStatus = 'A',
-                    bPageNum = 1,
-                    bPageSize = int.MaxValue,
-                    bIp = LoginInfo.wCurrentIp,
-                    bLangCd = LoginInfo.wUsrSysLang,
-                };
+            var _rt = new GetHotelRt {
+                pStatus = 'A',
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp,
+                bLangCd = LoginInfo.wUsrSysLang,
+            };
 
-                var _rp = __repository.GetHotel(_rt);
-
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
-                    _lst.AddRange(_rp.wLst.OrderBy(item => item.wHotelCode).Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() }));
-            } catch (Exception e) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
-            }
+            var _rp = __repository.GetHotel(_rt);
+            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Title));
 
             return _lst;
         }

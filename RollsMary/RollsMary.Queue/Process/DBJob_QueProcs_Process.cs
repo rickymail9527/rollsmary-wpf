@@ -1748,9 +1748,9 @@ namespace RollsMary.Queue {
             }
         }
 
-        public void ProcessAgentAccountType_GSMS(long pRowID) {
+        public void ProcessAgentAccountType_GSMS(long pRowID,string pIsSendVIPFollow) {
             try {
-                __info.SetAgentAccountType_GSMS(pRowID);
+                __info.SetAgentAccountType_GSMS(pRowID, pIsSendVIPFollow);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw new Exception(_ex.Message);

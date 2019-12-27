@@ -9,6 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
         private static List<Option> __lstImage = new List<Option>();
         private static List<Option> _lstAll = new List<Option>();
+        private static List<Option> _lstBenefit = new List<Option>();
 
         private static List<Option> __normallst = new List<Option>();
         private static List<Option> __gamblerslst = new List<Option>();
@@ -40,9 +41,9 @@ namespace RollsMary.Share.Global.OptionLst {
             // OP#25342 尊華會
             __lstImage.Add(new Option() { Key = "N01", Title = "/RollsMary.Share;Component/Resources/images/Card_N01.jpg" });
             __lstImage.Add(new Option() { Key = "G01", Title = "/RollsMary.Share;Component/Resources/images/Card_G01.jpg" });
-            __lstImage.Add(new Option() { Key = "G02", Title = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
+            __lstImage.Add(new Option() { Key = "G02", Title = "/RollsMary.Share;Component/Resources/images/Card_G02.jpg" });
             __lstImage.Add(new Option() { Key = "G03", Title = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
-            __lstImage.Add(new Option() { Key = "G04", Title = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
+            __lstImage.Add(new Option() { Key = "G04", Title = "/RollsMary.Share;Component/Resources/images/Card_G04.jpg" });
             __lstImage.Add(new Option() { Key = "G05", Title = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
             __lstImage.Add(new Option() { Key = "G06", Title = "/RollsMary.Share;Component/Resources/images/Card_G06.jpg" });
             __lstImage.Add(new Option() { Key = "A01", Title = "/RollsMary.Share;Component/Resources/images/Card_A01.jpg" });
@@ -56,9 +57,9 @@ namespace RollsMary.Share.Global.OptionLst {
             __normallst.Add(new Option() { Key = "N01", Title = Lang.global_txtAgentAccountType_N01, Icon = "/RollsMary.Share;Component/Resources/images/Card_N01.jpg" });
 
             __gamblerslst.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G01, Icon = "/RollsMary.Share;Component/Resources/images/Card_G01.jpg" });
-            __gamblerslst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02, Icon = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
+            __gamblerslst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02, Icon = "/RollsMary.Share;Component/Resources/images/Card_G02.jpg" });
             __gamblerslst.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G03, Icon = "/RollsMary.Share;Component/Resources/images/Card_G03.jpg" });
-            __gamblerslst.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G04, Icon = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
+            __gamblerslst.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G04, Icon = "/RollsMary.Share;Component/Resources/images/Card_G04.jpg" });
             __gamblerslst.Add(new Option() { Key = "G05", Title = Lang.global_txtAgentAccountType_G05, Icon = "/RollsMary.Share;Component/Resources/images/Card_G05.jpg" });
             __gamblerslst.Add(new Option() { Key = "G06", Title = Lang.global_txtAgentAccountType_G06, Icon = "/RollsMary.Share;Component/Resources/images/Card_G06.jpg" });
 
@@ -114,6 +115,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstAll.AddRange(__gamblerslst);
             _lstAll.AddRange(__agentlst);
             _lstAll.AddRange(__sharelst);
+            _lstAll.ForEach(f => _lstBenefit.Add(new Option { Key = f.Key, Title = f.Title.Replace("-", " | "), Color = f.Color }));
             //2019-05-27 update 會員級別
             __AccountTypeAll.AddRange(__normallst);
             __AccountTypeAll.AddRange(__gamblerslst);
@@ -140,6 +142,12 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<Option> Options_All {
             get {
                 return _lstAll;
+            }
+        }
+
+        public static List<Option> Options_Benefit {
+            get {
+                return _lstBenefit;
             }
         }
         //2019-05-27 update 會員級別

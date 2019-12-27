@@ -161,7 +161,7 @@
     <Compile Include="Service\IPlaceRepository.cs" />
     <Compile Include="ViewModel\CefTableFollowManagementViewModel.cs" />
     <Compile Include="ViewModel\PitSupportCefViewModel.cs" />
-    <Compile Include="ViewModel\CefSharpViewModel.cs" />
+    <Compile Include="ViewModel\PitCefViewModel.cs" />
     <Compile Include="ViewModel\CefPitRegisterViewModel.cs" />
     <Compile Include="ViewModel\CustWinLossTableStaffLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossTranRatioDtlViewModel.cs" />
@@ -303,8 +303,8 @@
     <Compile Include="View\TableTranView.xaml.cs">
       <DependentUpon>TableTranView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\CefSharpTestView.xaml.cs">
-      <DependentUpon>CefSharpTestView.xaml</DependentUpon>
+    <Compile Include="View\PitCefView.xaml.cs">
+      <DependentUpon>PitCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcCaptialRollDtlView.xaml.cs">
       <DependentUpon>UcCaptialRollDtlView.xaml</DependentUpon>
@@ -888,7 +888,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\CefSharpTestView.xaml">
+    <Page Include="View\PitCefView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

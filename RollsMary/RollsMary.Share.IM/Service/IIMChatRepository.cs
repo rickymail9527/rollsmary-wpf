@@ -27,5 +27,7 @@ namespace RollsMary.Share.IM.Service {
         bool SetChatFiles(SetChatFilesRt pRt);
 
         Task<bool> SetXmppLog(SetXmppLogRt pRt);
+
+        SetDeptRoomSunPeopleIMMessageRp SetDeptRoomSunPeopleIMMessage(SetDeptRoomSunPeopleIMMessageRt pRt);
     }
 }

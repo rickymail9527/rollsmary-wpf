@@ -38,16 +38,16 @@ namespace CRM.Master.MasterService {
         private System.Nullable<char> pIsSpecialDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pSortField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pStartDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pwLangCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> pwStatusField;
+        private System.Nullable<char> pStatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> pCrtDt {
@@ -110,6 +110,16 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                this.pLangCdField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pSort {
             get {
                 return this.pSortField;
@@ -130,22 +140,12 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pwLangCd {
+        public System.Nullable<char> pStatus {
             get {
-                return this.pwLangCdField;
+                return this.pStatusField;
             }
             set {
-                this.pwLangCdField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> pwStatus {
-            get {
-                return this.pwStatusField;
-            }
-            set {
-                this.pwStatusField = value;
+                this.pStatusField = value;
             }
         }
     }
@@ -1241,13 +1241,13 @@ namespace CRM.Master.MasterService {
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRollexCompNoField;
+        private int wRollexCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wSeqNoField;
+        private int wSeqNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wSmsRoomIDField;
+        private int wSmsRoomIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
@@ -1412,7 +1412,7 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRollexCompNo {
+        public int wRollexCompNo {
             get {
                 return this.wRollexCompNoField;
             }
@@ -1425,7 +1425,7 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wSeqNo {
+        public int wSeqNo {
             get {
                 return this.wSeqNoField;
             }
@@ -1438,7 +1438,7 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wSmsRoomID {
+        public int wSmsRoomID {
             get {
                 return this.wSmsRoomIDField;
             }
@@ -8629,6 +8629,9 @@ namespace CRM.Master.MasterService {
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wRoomQtyOfPerIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoomServiceDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9001,6 +9004,19 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wRoomQtyOfPerID {
+            get {
+                return this.wRoomQtyOfPerIDField;
+            }
+            set {
+                if ((this.wRoomQtyOfPerIDField.Equals(value) != true)) {
+                    this.wRoomQtyOfPerIDField = value;
+                    this.RaisePropertyChanged("wRoomQtyOfPerID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRoomServiceDesc {
             get {
                 return this.wRoomServiceDescField;
@@ -9356,9 +9372,6 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wRoomAreaField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wRoomQtyOfPerIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
@@ -9776,19 +9789,6 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wRoomQtyOfPerID {
-            get {
-                return this.wRoomQtyOfPerIDField;
-            }
-            set {
-                if ((this.wRoomQtyOfPerIDField.Equals(value) != true)) {
-                    this.wRoomQtyOfPerIDField = value;
-                    this.RaisePropertyChanged("wRoomQtyOfPerID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public int wSeqNo {
             get {
                 return this.wSeqNoField;
@@ -9958,19 +9958,13 @@ namespace CRM.Master.MasterService {
         private string pCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char pStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pwHotelRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pwLangCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pwServiceCounterRidField;
+        private string pStatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pCode {
@@ -9979,6 +9973,16 @@ namespace CRM.Master.MasterService {
             }
             set {
                 this.pCodeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                this.pLangCdField = value;
             }
         }
         
@@ -9993,42 +9997,12 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char pStatus {
+        public string pStatus {
             get {
                 return this.pStatusField;
             }
             set {
                 this.pStatusField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pwHotelRid {
-            get {
-                return this.pwHotelRidField;
-            }
-            set {
-                this.pwHotelRidField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pwLangCd {
-            get {
-                return this.pwLangCdField;
-            }
-            set {
-                this.pwLangCdField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pwServiceCounterRid {
-            get {
-                return this.pwServiceCounterRidField;
-            }
-            set {
-                this.pwServiceCounterRidField = value;
             }
         }
     }
@@ -16307,7 +16281,7 @@ namespace CRM.Master.MasterService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRecordCountField;
+        private long RowIDField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -16320,14 +16294,14 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRecordCount {
+        public long RowID {
             get {
-                return this.wRecordCountField;
+                return this.RowIDField;
             }
             set {
-                if ((this.wRecordCountField.Equals(value) != true)) {
-                    this.wRecordCountField = value;
-                    this.RaisePropertyChanged("wRecordCount");
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
                 }
             }
         }
@@ -16385,7 +16359,7 @@ namespace CRM.Master.MasterService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRecordCountField;
+        private long RowIDField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -16398,14 +16372,14 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRecordCount {
+        public long RowID {
             get {
-                return this.wRecordCountField;
+                return this.RowIDField;
             }
             set {
-                if ((this.wRecordCountField.Equals(value) != true)) {
-                    this.wRecordCountField = value;
-                    this.RaisePropertyChanged("wRecordCount");
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
                 }
             }
         }
@@ -22523,16 +22497,7 @@ namespace CRM.Master.MasterService {
         private string wHotelEnameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wIsAgentHotelField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<bool> wIsAllowedForDeleteField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsBaseField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<bool> wIsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsSunTripField;
@@ -22565,13 +22530,13 @@ namespace CRM.Master.MasterService {
         private char wNeedUploadIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wPriorityField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wRoomQtyOfPerIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoomServiceDescField;
@@ -22806,32 +22771,6 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wIsAgentHotel {
-            get {
-                return this.wIsAgentHotelField;
-            }
-            set {
-                if ((this.wIsAgentHotelField.Equals(value) != true)) {
-                    this.wIsAgentHotelField = value;
-                    this.RaisePropertyChanged("wIsAgentHotel");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<bool> wIsAllowedForDelete {
-            get {
-                return this.wIsAllowedForDeleteField;
-            }
-            set {
-                if ((this.wIsAllowedForDeleteField.Equals(value) != true)) {
-                    this.wIsAllowedForDeleteField = value;
-                    this.RaisePropertyChanged("wIsAllowedForDelete");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsBase {
             get {
                 return this.wIsBaseField;
@@ -22840,19 +22779,6 @@ namespace CRM.Master.MasterService {
                 if ((this.wIsBaseField.Equals(value) != true)) {
                     this.wIsBaseField = value;
                     this.RaisePropertyChanged("wIsBase");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<bool> wIsSelected {
-            get {
-                return this.wIsSelectedField;
-            }
-            set {
-                if ((this.wIsSelectedField.Equals(value) != true)) {
-                    this.wIsSelectedField = value;
-                    this.RaisePropertyChanged("wIsSelected");
                 }
             }
         }
@@ -22988,19 +22914,6 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wPriority {
-            get {
-                return this.wPriorityField;
-            }
-            set {
-                if ((this.wPriorityField.Equals(value) != true)) {
-                    this.wPriorityField = value;
-                    this.RaisePropertyChanged("wPriority");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wRecordCount {
             get {
                 return this.wRecordCountField;
@@ -23022,6 +22935,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
                     this.wRemarkField = value;
                     this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wRoomQtyOfPerID {
+            get {
+                return this.wRoomQtyOfPerIDField;
+            }
+            set {
+                if ((this.wRoomQtyOfPerIDField.Equals(value) != true)) {
+                    this.wRoomQtyOfPerIDField = value;
+                    this.RaisePropertyChanged("wRoomQtyOfPerID");
                 }
             }
         }
@@ -23303,9 +23229,6 @@ namespace CRM.Master.MasterService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoomNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wRoomQtyOfPerIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
@@ -23778,19 +23701,6 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wRoomQtyOfPerID {
-            get {
-                return this.wRoomQtyOfPerIDField;
-            }
-            set {
-                if ((this.wRoomQtyOfPerIDField.Equals(value) != true)) {
-                    this.wRoomQtyOfPerIDField = value;
-                    this.RaisePropertyChanged("wRoomQtyOfPerID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public int wSeqNo {
             get {
                 return this.wSeqNoField;
@@ -23935,7 +23845,7 @@ namespace CRM.Master.MasterService {
         private string wRemarksField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wRoomRidField;
+        private System.Nullable<long> wRoomRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
@@ -24080,7 +23990,7 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wRoomRid {
+        public System.Nullable<long> wRoomRid {
             get {
                 return this.wRoomRidField;
             }

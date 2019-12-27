@@ -9,12 +9,12 @@ namespace CRM.Booking.View {
     public partial class RoomAllotmentDailyRecordDtlView : BaseCore {
 
         public RoomAllotmentDailyRecordDtlView() {
-            this.DataContext = ViewModelLocator.RoomAllotmentDailyRecordDtlViewMain(null);
+            this.DataContext = ViewModelLocator.RoomAllotmentDailyDtlViewMain(null);
             InitializeComponent();
         }
 
         public RoomAllotmentDailyRecordDtlView(string pKey = null) {
-            this.DataContext = ViewModelLocator.RoomAllotmentDailyRecordDtlViewMain(pKey);
+            this.DataContext = ViewModelLocator.RoomAllotmentDailyDtlViewMain(pKey);
             InitializeComponent();
         }
     }

@@ -153,7 +153,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 var _Task_CreditControlInfo = Task.Run(() => _info.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList());
                 var _Task_CreditControlLabel = Task.Run(() => _info.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList());
-                var _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptCreditControlExtSummary(pAgentCodeIn).ToList());
+                var _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
 
 
                 var _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());
@@ -13727,7 +13727,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["G" + (CurrRow + 1)].Value = Convert.ToString(CreditControlExtSummary__PENALTY.Cnt + CreditControlExtSummary__PENALTY_lvl.Cnt);
 
             if (CreditControlExtSummary__PENALTY.InputDate != null && CreditControlExtSummary__PENALTY_lvl.InputDate != null) {
-                _ws.Cells["K" + (CurrRow + 1)].Value = (CreditControlExtSummary__PENALTY.InputDate > CreditControlExtSummary__PENALTY_lvl.InputDate) ? ((DateTime)(CreditControlExtSummary__SPECCOMM.InputDate)).ToString("yyyy-MM-dd") : ((DateTime)(CreditControlExtSummary__SPECCOMM_Lvl.InputDate)).ToString("yyyy-MM-dd");
+                _ws.Cells["K" + (CurrRow + 1)].Value = (CreditControlExtSummary__PENALTY.InputDate > CreditControlExtSummary__PENALTY_lvl.InputDate) ? ((DateTime)(CreditControlExtSummary__PENALTY.InputDate)).ToString("yyyy-MM-dd") : ((DateTime)(CreditControlExtSummary__PENALTY_lvl.InputDate)).ToString("yyyy-MM-dd");
                 _ws.Cells["O" + (CurrRow + 1)].Value = (CreditControlExtSummary__PENALTY.InputDate > CreditControlExtSummary__PENALTY_lvl.InputDate) ?
                  FormatAgentInfoAmount((decimal)CreditControlExtSummary__PENALTY.LatestAmt, ConstantString.STR_AMT_FORMAT_SHORT) : FormatAgentInfoAmount((decimal)CreditControlExtSummary__PENALTY_lvl.TotalAmt, ConstantString.STR_AMT_FORMAT_SHORT);
                 ;

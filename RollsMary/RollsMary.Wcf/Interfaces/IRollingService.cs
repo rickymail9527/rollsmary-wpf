@@ -463,10 +463,21 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestList")]
         GetPitRequestListRp GetPitRequestList(GetPitRequestListRt rt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestListCount")]
+        GetPitRequestListCountRp GetPitRequestListCount(GetPitRequestListCountRt rt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetPitRequestCageAction")]
         string SetPitRequestCageAction(SetPitRequestCageActionRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPitRequestCageIVR")]
+        string SetPitRequestCageIVR(SetPitRequestCageIVRRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

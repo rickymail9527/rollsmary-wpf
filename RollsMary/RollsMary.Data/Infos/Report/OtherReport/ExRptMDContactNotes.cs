@@ -63,11 +63,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["O" + _rowNumStr].Value = item.wHasOnSiteContactBy;
                         _tempWS.Cells["P" + _rowNumStr].Value = item.wOnSiteContactDt;
                         _tempWS.Cells["Q" + _rowNumStr].Value = item.wOnSiteContactInputType;
-                        _tempWS.Cells["R" + _rowNumStr].Value = item.wContactRemark;
+                        _tempWS.Cells["R" + _rowNumStr].Value = item.wOnSiteRemark;
                         _tempWS.Cells["S" + _rowNumStr].Value = item.wHasFollowBy;
                         _tempWS.Cells["T" + _rowNumStr].Value = item.wFollowDt;
                         _tempWS.Cells["U" + _rowNumStr].Value = item.wFollowInputType;
-                        _tempWS.Cells["V" + _rowNumStr].Value = item.wOnSiteRemark;
+                        _tempWS.Cells["V" + _rowNumStr].Value = item.wContactRemark;
                         _tempWS.Cells["W" + _rowNumStr].Value = item.wOnSiteContactByCName;
                         _tempWS.Cells["X" + _rowNumStr].Value = item.wMDTranFollowTitle;
                         _tempWS.Cells["Y" + _rowNumStr].Value = item.wFollowByTeamName;

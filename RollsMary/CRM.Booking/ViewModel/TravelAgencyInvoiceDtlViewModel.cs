@@ -44,7 +44,6 @@ namespace CRM.Booking.ViewModel {
         #region FIELD
         private IBookingRepository __repository;
         private GetTravelAgencyInvoiceResult __travelAgencyInvoiceOldData;
-        private ObservableCollection<Option> __hotelAllLst;
         #endregion
 
         #region PROPERTY
@@ -470,11 +469,8 @@ namespace CRM.Booking.ViewModel {
 
         private GetHotelListRp LoadHotel() {
             var _rt = new GetHotelListRt() {
-                pIsLoadBaseHotel = '0',
-                bLangCd = LoginInfo.wUsrSysLang,
+                pOnlyBaseHotel = 'N',
                 pBookingRid = TravelAgencyInvoiceResult.wBookingRid,
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -484,16 +480,11 @@ namespace CRM.Booking.ViewModel {
         private void LoadHotelCallback(GetHotelListRp _rp) {
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "-1" } };
-                var _hotelAllLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "-1" } };
-
-                _hotelLst.AddRange(_rp.wLst.Where(obj => obj.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-                _hotelAllLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+                _hotelLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
                 HotelLst = _hotelLst;
-                __hotelAllLst = _hotelAllLst;
 
-                if (__hotelAllLst?.Count > 0 && TravelAgencyInvoiceResult?.wHotelRid > 0)
-                    SelectedHotel = __hotelAllLst.FirstOrDefault(item => item.Key == TravelAgencyInvoiceResult.wHotelRid.ToString());
+                SelectedHotel = _hotelLst.FirstOrDefault(item => item.Key == TravelAgencyInvoiceResult.wHotelRid.ToString());
             }
         }
 

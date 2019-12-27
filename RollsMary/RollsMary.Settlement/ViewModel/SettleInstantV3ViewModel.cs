@@ -331,7 +331,6 @@ namespace RollsMary.Settlement.ViewModel {
             LoadAgent(() => {
                 LoadAgentCommByDrinkGrp();
                 LoadSettleInstantInfo();
-                LoadSettleInstantRollingInfo();
                 LoadCurrFxRate();
             });
             LoadDeductExpenseOptLst();
@@ -585,6 +584,8 @@ namespace RollsMary.Settlement.ViewModel {
 
                 if (cRp.wLst.Where(c => c.wType == "INST_CARD" && c.wLevel > 0).Count() > 0)
                     AgentVM.wAgentCodeIn = cRp.wLst.Where(c => c.wType == "INST_CARD" && c.wLevel > 0).FirstOrDefault().wInstantCodeIn;
+
+                LoadSettleInstantRollingInfo();
             }
 
             Is_CardInfo_Busy = false;

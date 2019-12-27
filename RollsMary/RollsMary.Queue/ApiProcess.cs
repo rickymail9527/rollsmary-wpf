@@ -95,17 +95,19 @@ namespace RollsMary.Queue {
                 CallApi_SunFace(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.NOTIFYURL) {
                 CallApi_NotifyUrl(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.MaryOther) {
+                CallApi_MaryOther(pData, ref _isFind);
             }
 
-            //如果沒找到，再從所有的function 找.
-            //if (!_isFind) {
-            //    CallAllApi(pData, ref _isFind);
-            //    //如果都沒找到，則Call RestApi
-            //    if (!_isFind) {
-            //        ProcessRestApi(pData);
-            //    }
-            //}
-        }
+                //如果沒找到，再從所有的function 找.
+                //if (!_isFind) {
+                //    CallAllApi(pData, ref _isFind);
+                //    //如果都沒找到，則Call RestApi
+                //    if (!_isFind) {
+                //        ProcessRestApi(pData);
+                //    }
+                //}
+            }
 
         public void CallExeProcs(GetQueProcsResult pData) {
             if (QueueInfo.QueProcsDoneList.Contains(pData.RowID)) {
@@ -1681,13 +1683,15 @@ namespace RollsMary.Queue {
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
                             spParamLst = pData.wSpParam.Split(',');
 
-                            string _pCreditStatus = string.Empty;
+                            string _pIsSendVIPFollow = string.Empty;
                             foreach (string spParam in spParamLst) {
                                 if (spParam.StartsWith("@pRowID")) {
                                     pRowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                } else if (spParam.StartsWith("@pIsSendVIPFollow")) {
+                                    _pIsSendVIPFollow = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                                 }
                             }
-                            ProcessAgentAccountType_GSMS(pRowID);
+                            ProcessAgentAccountType_GSMS(pRowID, _pIsSendVIPFollow);
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                         } catch (Exception _ex) {
@@ -2016,6 +2020,11 @@ namespace RollsMary.Queue {
                 pIsFind = true;
                 ProcessRestApi(pData);
             }
+        }
+
+        private void CallApi_MaryOther(GetApiLogQueueResult pData, ref bool pIsFind) {
+                pIsFind = true;
+                ProcessMaryOtherApi(pData);
         }
 
         private void CallApi_ApiLogDbJob(GetApiLogQueueResult pData, ref bool pIsFind) {

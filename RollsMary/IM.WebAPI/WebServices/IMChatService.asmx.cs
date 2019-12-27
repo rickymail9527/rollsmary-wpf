@@ -1,6 +1,7 @@
 ﻿using IM.Data.Infos;
 using IM.WebAPI.DataContext;
 using IM.WebAPI.RequestModels;
+using IM.WebAPI.ResponseModels;
 using System.Collections.Generic;
 using System.Web.Script.Services;
 using System.Web.Services;
@@ -157,6 +158,14 @@ namespace IM.WebAPI.WebServices {
             }
             IMInfo _imInfo = new IMInfo();
             _imInfo.SetXmppLog(pRt);
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public SetDeptRoomSunPeopleIMMessageRp SetDeptRoomSunPeopleIMMessage(SetDeptRoomSunPeopleIMMessageRt pRt) {
+            Utils.WebAPI.SendSunPeopleIMMessage(pRt?.pRequestNo, pRt?.pSender);
+
+            return new SetDeptRoomSunPeopleIMMessageRp { wMsg = "OK" };
         }
     }
 }
