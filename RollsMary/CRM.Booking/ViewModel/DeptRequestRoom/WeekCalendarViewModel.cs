@@ -2,6 +2,8 @@
 using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model.DeptRequestRoom;
 using CRM.Booking.Service;
+using CRM.Booking.View;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Share.CRM.Controls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -16,6 +18,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public class WeekCalendarViewModel : DeptRoomBase {
@@ -47,6 +50,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public long SelectedEventRid {
             get { return __selectedEventRid; }
             set { this.SetValue(ref __selectedEventRid, value); }
+        }
+
+        private DateTime __selectedWeekDay;
+        public DateTime SelectedWeekDay {
+            get { return __selectedWeekDay; }
+            set { this.SetValue(ref __selectedWeekDay, value); }
         }
 
         // 房數列表一個禮拜（8列數據，第一列行頭，7列日期）
@@ -236,6 +245,34 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                 this.LoadData();
             }
+        }
+
+        public void RoomAllotmentConnect(HotelRoomModel room) {
+            if (this.IsRoomAllotmentConnectEnable) {
+                var _rt = new GetHotelAllotmentDailyLstRt() {
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                _rt.pHotelRid = (this.RoomFilterVM["Hotel"] as AutoCompleteTextBoxFilterItem).SelectedItem.KeyID;
+                _rt.pRoomRid = room.RowID;
+                _rt.pFromDate = this.SelectedWeekDay;
+                _rt.pToDate = this.SelectedWeekDay;
+
+                ModelBase _param = new ModelBase() { bData = _rt, bActionType = ActionType.SEARCH, bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDLST };
+                CreatePopup(typeof(RoomAllotmentDailyRecordLstView), typeof(RoomAllotmentDailyRecordLstView).Name, _param, true, ActionType.SEARCH);
+            }
+        }
+
+        #endregion
+
+        #region Command
+        private ICommand __weekDaySelectionChangedCommand;
+        public ICommand WeekDaySelectionChangedCommand {
+            get { return __weekDaySelectionChangedCommand ?? (__weekDaySelectionChangedCommand = new RelayCommand<DateTime>(SetWeekDay)); }
+        }
+
+        private void SetWeekDay(DateTime date) {
+            this.SelectedWeekDay = date;
         }
         #endregion
 

@@ -109,6 +109,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set { this.SetValue(ref __isFollowSummaryVisible, value); }
         }
 
+        private static bool __isRoomAllotmentConnectVisible;
+        public bool IsRoomAllotmentConnectEnable {
+            get { return __isRoomAllotmentConnectVisible; }
+            set { this.SetValue(ref __isRoomAllotmentConnectVisible, value); }
+        }
+
+
         // 允許添加訂房（同時勾選新增、保存權限）
         public bool IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) && this.CheckCommand_Enable(CommandLst.SaveCommand);
         // 允許保存訂房
