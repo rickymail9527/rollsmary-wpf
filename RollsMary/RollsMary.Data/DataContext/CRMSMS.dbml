@@ -1470,12 +1470,13 @@
       <Column Name="wAssBookerTel" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="wUseTravelAgency" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wTravelAgencyRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCoordinator" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCoordinator" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="wUser" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wIsUser" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wReqByName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="wReqAgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wReqAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDebitAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wDebitAgentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wDebitAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wApprovalName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
