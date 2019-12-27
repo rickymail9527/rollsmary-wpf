@@ -26,7 +26,5 @@ namespace RollsMary.Data.Api.ResponseModels {
         public int count_exchanging { get; set; }
         [JsonProperty(PropertyName = "count_exchanged")]
         public int count_exchanged { get; set; }
-        [JsonProperty(PropertyName = "count_cancelled")]
-        public int count_cancelled { get; set; }
     }
 }

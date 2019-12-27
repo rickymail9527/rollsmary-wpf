@@ -65,5 +65,53 @@ namespace RollsMary.Data.DataContext.PlaceContext {
 
 
         }
+
+        private bool _wIsShowCaptical = false;
+        [DataMember]
+        public bool wIsShowCaptical {
+            get {
+                if (wStatus == 'A') {
+                    _wIsShowCaptical = true;
+                } else if (wStatus == 'T') {
+                    _wIsShowCaptical = false;
+                }
+                return _wIsShowCaptical;
+            }
+            set {
+                _wIsShowCaptical = value;
+            }
+        }
+
+        private bool _wIsShowTableCheckOut = false;
+        [DataMember]
+        public bool wIsShowTableCheckOut {
+            get {
+                if (wStatus == 'A') {
+                    _wIsShowTableCheckOut = true;
+                } else if (wStatus == 'T') {
+                    _wIsShowTableCheckOut = false;
+                }
+                return _wIsShowTableCheckOut;
+            }
+            set {
+                _wIsShowTableCheckOut = value;
+            }
+        }
+
+        private bool _wIsShowWinLoss = false;
+        [DataMember]
+        public bool wIsShowWinLoss {
+            get {
+                if (wStatus == 'A') {
+                    _wIsShowWinLoss = true;
+                } else if (wStatus == 'T') {
+                    _wIsShowWinLoss = false;
+                }
+                return _wIsShowWinLoss;
+            }
+            set {
+                _wIsShowWinLoss = value;
+            }
+        }
     }
 }

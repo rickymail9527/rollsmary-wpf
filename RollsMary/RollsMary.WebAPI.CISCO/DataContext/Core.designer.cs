@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.CISCO.DataContext
     #endregion
 		
 		public CoreDataContext() : 
-				base(global::RollsMary.WebAPI.CISCO.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -3962,6 +3962,8 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 		
 		private string _wIsAuCar;
 		
+		private string _wIsFreezeService;
+		
 		public SC_GetCallerInfoResult()
 		{
 		}
@@ -4202,6 +4204,22 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 				if ((this._wIsAuCar != value))
 				{
 					this._wIsAuCar = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsFreezeService", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsFreezeService
+		{
+			get
+			{
+				return this._wIsFreezeService;
+			}
+			set
+			{
+				if ((this._wIsFreezeService != value))
+				{
+					this._wIsFreezeService = value;
 				}
 			}
 		}

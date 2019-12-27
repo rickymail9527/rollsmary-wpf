@@ -2479,6 +2479,19 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+
+        public async Task<CallModifyBenefitsRp> CallModifyBenefitsAsync(CallModifyBenefitsRt pRt) {
+            CallModifyBenefitsRp _rtn = new CallModifyBenefitsRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.CallModifyBenefitsAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public async Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt) {
             GetDocumentByCategoryDocTypeRp _rtn = new GetDocumentByCategoryDocTypeRp();

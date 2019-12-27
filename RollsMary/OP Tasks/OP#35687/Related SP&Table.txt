@@ -1,0 +1,40 @@
+﻿1.[RollsMary].[spq].[GetUsrInfo_ByRowID]
+2.insert data into RollsMary.dbo.mFunction
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'POPUPMODIFYBENEFITS')
+BEGIN
+	INSERT INTO Rollsmary.dbo.mFunction
+	(
+		wFunctionCd,
+		wParentCd,
+		wNamespace,
+		wActionType,
+		wStatus,
+		wDllName,
+		wSort,
+		wChkStaffCard,
+		wChkActionCode,
+		wChkAuthStaffCard,
+		wChkAuthActionCode,
+		wChkIVR,
+		wIsKeepLog,
+		wReqAgentLock,
+		wDesc
+	)
+	VALUES
+	(   'POPUPMODIFYBENEFITS', -- wFunctionCd - varchar(40)
+		'BENEFITTOLIST', -- wParentCd - varchar(40)
+		'RollsMary.Base.View.Popup.PopupModifyBenefitsView', -- wNamespace - varchar(100)
+		'EDIT', -- wActionType - varchar(15)
+		'A', -- wStatus - char(1)
+		'RollsMary.Base.dll', -- wDllName - varchar(30)
+		1,  -- wSort - int
+		'Y', -- wChkStaffCard - char(1)
+		'N', -- wChkActionCode - char(1)
+		'N', -- wChkAuthStaffCard - char(1)
+		'N', -- wChkAuthActionCode - char(1)
+		'N', -- wChkIVR - char(1)
+		'N', -- wIsKeepLog - char(1)
+		'N', -- wReqAgentLock - char(1)
+		N'修改禮遇' -- wDesc - nvarchar(50)
+		)
+END

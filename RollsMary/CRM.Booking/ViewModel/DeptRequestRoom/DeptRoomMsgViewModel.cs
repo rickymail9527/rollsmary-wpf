@@ -8,6 +8,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper;
 using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.IMChatService;
 using RollsMary.Share.IM.Service;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -153,6 +154,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 } else {
                     if (!string.IsNullOrWhiteSpace(this.Content) && this.DeptReqRoomResult != null) {
                         _xmpp.SendGroupChatMessage(this.Content, XMPPHelper.RoomId_Prefix + this.DeptReqRoomResult.wRequestNo);
+
+                        new IMChatRepository().SetDeptRoomSunPeopleIMMessage(new SetDeptRoomSunPeopleIMMessageRt { pRequestNo = this.DeptReqRoomResult.wRequestNo, pSender = LoginInfo.wUserId });
                     }
                 }
             }
