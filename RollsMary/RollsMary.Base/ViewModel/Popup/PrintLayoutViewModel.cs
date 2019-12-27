@@ -100,7 +100,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Height = 394;
             } else if (Msg.wTableName == "Marker_Return_Wynn") {//OP#32727
                 //PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Return_Wynn.jpg")));
-                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Return_Mac.png")));
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Return_Mac.jpg")));
                 Width = 680;
                 Height = 394;
             } else if (Msg.wTableName == "Marker_Return_Mac") {//OP#32727
