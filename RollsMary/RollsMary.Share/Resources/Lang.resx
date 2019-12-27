@@ -33266,4 +33266,7 @@
   <data name="txtVIPCompany" xml:space="preserve">
     <value>酒店會員</value>
   </data>
+  <data name="txtHavePokerRollOnly" xml:space="preserve">
+    <value>本月有出碼</value>
+  </data>
 </root>

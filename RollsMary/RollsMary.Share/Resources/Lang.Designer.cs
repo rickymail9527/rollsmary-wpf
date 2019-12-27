@@ -35763,6 +35763,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本月有出碼.
+        /// </summary>
+        public static string txtHavePokerRollOnly {
+            get {
+                return ResourceManager.GetString("txtHavePokerRollOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 有轉碼.
         /// </summary>
         public static string txtHaveRolling {
