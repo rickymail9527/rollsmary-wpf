@@ -109,10 +109,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set { this.SetValue(ref __isFollowSummaryVisible, value); }
         }
 
-        private static bool __isRoomAllotmentConnectVisible;
-        public bool IsRoomAllotmentConnectEnable {
-            get { return __isRoomAllotmentConnectVisible; }
-            set { this.SetValue(ref __isRoomAllotmentConnectVisible, value); }
+        private static bool __isRoomAllotmentLinkVisible;
+        public bool IsRoomAllotmentLinkVisible {
+            get { return __isRoomAllotmentLinkVisible; }
+            set { this.SetValue(ref __isRoomAllotmentLinkVisible, value); }
         }
 
 

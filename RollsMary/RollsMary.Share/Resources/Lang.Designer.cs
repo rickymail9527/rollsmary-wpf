@@ -925,7 +925,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 房額配置連接.
+        ///   Looks up a localized string similar to 房額配置.
         /// </summary>
         public static string action_ROOMALLOTMENT_type {
             get {

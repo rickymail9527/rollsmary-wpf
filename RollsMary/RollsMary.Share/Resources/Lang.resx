@@ -33234,6 +33234,6 @@
     <value>分配率</value>
   </data>
   <data name="action_ROOMALLOTMENT_type" xml:space="preserve">
-    <value>房額配置連接</value>
+    <value>房額配置</value>
   </data>
 </root>

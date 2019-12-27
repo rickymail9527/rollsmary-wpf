@@ -3,7 +3,6 @@ using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model.DeptRequestRoom;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using GalaSoft.MvvmLight.Command;
 using RollsMary.Share.CRM.Controls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -18,7 +17,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public class WeekCalendarViewModel : DeptRoomBase {
@@ -50,12 +48,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public long SelectedEventRid {
             get { return __selectedEventRid; }
             set { this.SetValue(ref __selectedEventRid, value); }
-        }
-
-        private DateTime __selectedWeekDay;
-        public DateTime SelectedWeekDay {
-            get { return __selectedWeekDay; }
-            set { this.SetValue(ref __selectedWeekDay, value); }
         }
 
         // 房數列表一個禮拜（8列數據，第一列行頭，7列日期）
@@ -247,33 +239,24 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        public void RoomAllotmentConnect(HotelRoomModel room) {
-            if (this.IsRoomAllotmentConnectEnable) {
-                var _rt = new GetHotelAllotmentDailyLstRt() {
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                _rt.pHotelRid = (this.RoomFilterVM["Hotel"] as AutoCompleteTextBoxFilterItem).SelectedItem.KeyID;
-                _rt.pRoomRid = room.RowID;
-                _rt.pFromDate = this.SelectedWeekDay;
-                _rt.pToDate = this.SelectedWeekDay;
+        public void SetRoomAllotment(HotelRoomModel room, DateTime date) {
+            var _rt = new GetHotelAllotmentDailyLstRt() {
+                pHotelRid = room.HotelRID,
+                pRoomRid = room.RowID,
+                pFromDate = date,
+                pToDate = date,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
 
-                ModelBase _param = new ModelBase() { bData = _rt, bActionType = ActionType.SEARCH, bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDLST };
-                CreatePopup(typeof(RoomAllotmentDailyRecordLstView), typeof(RoomAllotmentDailyRecordLstView).Name, _param, true, ActionType.SEARCH);
-            }
+            var _param = new ModelBase() {
+                bData = _rt,
+                bActionType = ActionType.SEARCH,
+                bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDLST
+            };
+            CreatePopup(typeof(RoomAllotmentDailyRecordLstView), string.Empty, _param, true, ActionType.SEARCH);
         }
 
-        #endregion
-
-        #region Command
-        private ICommand __weekDaySelectionChangedCommand;
-        public ICommand WeekDaySelectionChangedCommand {
-            get { return __weekDaySelectionChangedCommand ?? (__weekDaySelectionChangedCommand = new RelayCommand<DateTime>(SetWeekDay)); }
-        }
-
-        private void SetWeekDay(DateTime date) {
-            this.SelectedWeekDay = date;
-        }
         #endregion
 
         private void SetRoomWeekDay(DateTime startDate) {
@@ -398,9 +381,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void LoadDeptRoomWeekCalendarSummaryDataCallback(GetDeptRoomWeekCalendarSummaryRp rp) {
             if (rp?.wLst?.Length > 0) {
+                var _hotelRID = (this.RoomFilterVM["Hotel"] as AutoCompleteTextBoxFilterItem).SelectedItem?.KeyID ?? 0;
+
                 this.RoomWeekDateLst.Foreach(item => {
                     // 房數列表
                     var _lst = rp.wLst.Where(x => x.wType == "HotelRoom" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
+                        HotelRID = _hotelRID,
                         RowID = x.RowID,
                         Code = x.wCode,
                         Name = x.wName,
