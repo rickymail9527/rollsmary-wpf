@@ -802,7 +802,9 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetSpaDetail(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                pMsg = "OK";
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -840,7 +842,9 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetShiftDetails(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                pMsg = "OK";
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
