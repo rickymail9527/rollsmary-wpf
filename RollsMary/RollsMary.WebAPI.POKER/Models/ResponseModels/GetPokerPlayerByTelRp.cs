@@ -37,6 +37,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "active_code")]
         public string ActiveCode { get; set; }
 
+        [JsonProperty(PropertyName = "captcha_type")]
+        public string CaptchaType { get; set; }
+
     }
     public class UserItem {
         [JsonProperty(PropertyName = "id")]

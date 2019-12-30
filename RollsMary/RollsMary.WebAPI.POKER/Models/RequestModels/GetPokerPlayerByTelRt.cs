@@ -8,6 +8,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "tel")]
         public string Tel { get; set; }
 
+        [JsonProperty(PropertyName = "captcha")]
+        public string Captcha { get; set; }
+
         [JsonProperty(PropertyName = "source")]
         public int Source { get; set; }
     }
