@@ -1,0 +1,17 @@
+﻿@model RollexSupportTools.Models.RegisterModel.RegisterViewModel
+@{
+    ViewBag.Title = "Register";
+}
+
+
+<h2>Register</h2>
+
+@using (Html.BeginForm()) {
+    <div class="form-group">
+        @Html.LabelFor(m => m.wUsrId, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.wUsrId, new { @class = "form-control" })
+        </div>
+    </div>
+
+}

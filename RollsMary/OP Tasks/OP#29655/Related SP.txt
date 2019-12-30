@@ -1,0 +1,4 @@
+1.[SUNERP].[apiSet].[SCM_ActionTelebetExit]
+2.[SUNERP].[spa].[SetTelebetChangeZone]
+3.[SUNERP].[util].[RecalSCMv3TelebetPitTran]
+4.[SUNERP].[util].[RecalSCMv3TelebetPitTranCapitalWithTips]

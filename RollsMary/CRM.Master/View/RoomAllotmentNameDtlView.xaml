@@ -1,0 +1,131 @@
+﻿<local:BaseCore
+    x:Class="CRM.Master.View.RoomAllotmentNameDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+        <Style x:Key="TextBoxDerivedStyle" BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
+            <Setter Property="MinWidth" Value="220" />
+        </Style>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,5,0" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="Width" Value="160" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </local:BaseCore.Resources>
+
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <StackPanel Margin="10" IsEnabled="{Binding IsActive}">
+                <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeROOMALLOTMENTNAMEDTL_Core}" />
+                <DockPanel>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wDept}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <ComboBox
+                                Width="220"
+                                DisplayMemberPath="Title"
+                                SelectedValuePath="Key"
+                                SelectedValue="{Binding RoomAllotmentResult.wDept, Mode=TwoWay}"
+                                ItemsSource="{Binding DepartmentLst, Mode=OneWay}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.txtRoomAllotmentName}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding RoomAllotmentResult.wName}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wCode}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding RoomAllotmentResult.wCode,StringFormat='#,#'.}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
+                            <TextBox
+                                Width="220"
+                                Height="120"
+                                AcceptsReturn="True"
+                                TextWrapping="Wrap"
+                                VerticalScrollBarVisibility="Visible"
+                                Style="{StaticResource TextBoxMultiple}"
+                                Text="{Binding RoomAllotmentResult.wRemarks, Mode=TwoWay}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wSeqNo}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <b:TextBoxEx RegularText="[0-9]" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding SequenceNo, Mode=TwoWay, TargetNullValue=''}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wStatus}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <ComboBox
+                                Width="220"
+                                DisplayMemberPath="Title"
+                                SelectedValuePath="Key"
+                                SelectedValue="{Binding RoomAllotmentResult.wStatus, Mode=TwoWay}"
+                                ItemsSource="{Binding StatusLst, Mode=OneWay}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Margin="10,0">
+                        <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wCreateDate}" />
+                        <Rectangle Margin="0,5" Height="2" Fill="Black" />
+                        <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedByVM, Mode=OneWay}" />
+                    </StackPanel>
+                </DockPanel>
+                <StackPanel Margin="0,10,0,0">
+                    <Grid>
+                        <TextBlock HorizontalAlignment="Left" FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtROOMALLOTMENTSERVICECOUNTER}" />
+                        <Button HorizontalAlignment="Right" Command="{Binding AddRoomAllotmentServiceCounterCommand}" Style="{StaticResource GridAddButton}" />
+                    </Grid>
+                    <Rectangle Margin="0,5" Fill="Black" Height="2" />
+                    <b:ListViewEx ItemsSource="{Binding Path=RoomAllotmentServiceCounterLst, Mode=OneWay}">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Command="{Binding Path=DataContext.RemoveRoomAllotmentServiceCounterCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn b:GridViewSort.PropertyName="wName" DisplayMemberBinding="{Binding wName}" Header="{x:Static lang:Lang.wName}" />
+                                <GridViewColumn b:GridViewSort.PropertyName="wCode" DisplayMemberBinding="{Binding wCode}" Header="{x:Static lang:Lang.wServiceCounter}" />
+                                <GridViewColumn b:GridViewSort.PropertyName="wSmsRoomID" DisplayMemberBinding="{Binding wSmsRoomID}" Header="{x:Static lang:Lang.wSmsRoomID}" />
+                                <GridViewColumn b:GridViewSort.PropertyName="wRollexCompNo" DisplayMemberBinding="{Binding wRollexCompNo}" Header="{x:Static lang:Lang.wRollexCompNo}" />
+                                <GridViewColumn b:GridViewSort.PropertyName="wRegion" DisplayMemberBinding="{Binding wRegion}" Header="{x:Static lang:Lang.wRegion}" />
+                                <GridViewColumn b:GridViewSort.PropertyName="wDefaultHotelCode" DisplayMemberBinding="{Binding wDefaultHotelCode}" Header="{x:Static lang:Lang.wDefaultHotelCode}" />
+                                <GridViewColumn b:GridViewSort.PropertyName="wCurrCode" DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrCode}" />
+                                <GridViewColumn Width="180" b:GridViewSort.PropertyName="wRemark" DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+    </AdornerDecorator>
+</local:BaseCore>
