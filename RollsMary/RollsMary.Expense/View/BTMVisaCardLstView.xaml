@@ -66,20 +66,20 @@
                                                     CellTemplate="{StaticResource Template_AgentCode}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" 
                                                     Header="{x:Static lang:Lang.wCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCardCodeIn}" 
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wCardCodeIn}" 
                                                     Header="{x:Static lang:Lang.wCardCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wHolderCName}" 
                                                     Header="{x:Static lang:Lang.txtHolderCName}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wBirthDay,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
-                                                    Header="{x:Static lang:Lang.global_txtBirthDay}" />
+                                                    Header="{x:Static lang:Lang.global_txtBirthDay}" />-->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.global_txtTypeCode}" />-->
-                        <GridViewColumn DisplayMemberBinding="{Binding wIdNo}" 
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wIdNo}" 
                                                     Header="{x:Static lang:Lang.wIDNo}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wTelCountryCode}" 
                                                     Header="{x:Static lang:Lang.txtCountryCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wTelNo}" 
-                                                    Header="{x:Static lang:Lang.global_txtTelNo}" />
+                                                    Header="{x:Static lang:Lang.global_txtTelNo}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                     Header="{x:Static lang:Lang.txtCreditAmt}" />
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wTempCreditAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 

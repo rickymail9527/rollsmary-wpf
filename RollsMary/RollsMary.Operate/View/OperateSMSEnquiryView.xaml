@@ -148,8 +148,8 @@
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wSMSDateTime}"
                                                         DisplayMemberBinding="{Binding wSendDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wTel}"
-                                                        DisplayMemberBinding="{Binding wTel}"/>
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.wTel}"
+                                                        DisplayMemberBinding="{Binding wTel}"/>-->
                             <GridViewColumn Header="{x:Static lang:Lang.txtSMSLang}"
                                                         DisplayMemberBinding="{Binding wLang, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SMSLangLst.Options}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wStatus}"

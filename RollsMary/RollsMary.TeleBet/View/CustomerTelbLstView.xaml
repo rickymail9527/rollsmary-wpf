@@ -314,7 +314,7 @@
                                                     Header="{x:Static lang:Lang.wEName}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wNickName}"
                                                     Header="{x:Static lang:Lang.wNickName}"/>-->
-                                <GridViewColumn DisplayMemberBinding="{Binding wTelbSMS}" Header="{x:Static lang:Lang.wTelbSMS}" />
+                                <!--<GridViewColumn DisplayMemberBinding="{Binding wTelbSMS}" Header="{x:Static lang:Lang.wTelbSMS}" />-->
                                 <GridViewColumn DisplayMemberBinding="{Binding wTelbCashTypeStr}" Header="{x:Static lang:Lang.wTelbCreditType}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wTelbCurrCode}" Header="{x:Static lang:Lang.global_txtCurrency}" />
                                 <!--<GridViewColumn DisplayMemberBinding="{Binding wTelbCredit,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"

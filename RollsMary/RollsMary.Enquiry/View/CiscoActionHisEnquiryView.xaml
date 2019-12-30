@@ -68,8 +68,8 @@
                         <GridViewColumn Header="{x:Static lang:Lang.mAgent}"  DisplayMemberBinding="{Binding wAgentCName}" />
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wAgentCode}" 
                                                     Header="{x:Static lang:Lang.typeAGENT_Core}"/>-->
-                        <GridViewColumn DisplayMemberBinding="{Binding wTelNo}"
-                                                    Header="{x:Static lang:Lang.wTel}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wTelNo}"
+                                                    Header="{x:Static lang:Lang.wTel}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CiscoActionStatusLst.Options}}" 
                                                     Header="{x:Static lang:Lang.txtStatus}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wTelExt_In}" 
