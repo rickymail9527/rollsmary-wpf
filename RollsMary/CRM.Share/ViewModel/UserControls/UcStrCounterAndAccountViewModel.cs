@@ -360,8 +360,8 @@ namespace CRM.Share.ViewModel.UserControls {
                 StaffReqID = value?.Key != null ? value.wDescr : string.Empty;
 
                 //OP#32969，自動填入要求客人
-                if (!this.IsInitState && this.IsAutoCompleteCoordinator) {
-                    this.wCoordinator = (value?.Title).IsNull(wCoordinator);
+                if (!this.IsInitState && this.IsAutoCompleteCoordinator && (this.SelectedDepartment.Key != "ROOM")) {
+                    this.wCoordinator = value?.Title ?? string.Empty;
                 }
 
                 // OP#25327 Booking SMS 抬頭優化

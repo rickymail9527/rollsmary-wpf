@@ -33266,4 +33266,7 @@
   <data name="txtVIPCompany" xml:space="preserve">
     <value>酒店會員</value>
   </data>
+  <data name="action_ROOMALLOTMENT_type" xml:space="preserve">
+    <value>房額配置</value>
+  </data>
 </root>

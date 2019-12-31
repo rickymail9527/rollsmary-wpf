@@ -2,6 +2,7 @@
 using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model.DeptRequestRoom;
 using CRM.Booking.Service;
+using CRM.Booking.View;
 using RollsMary.Share.CRM.Controls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -237,6 +238,25 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.LoadData();
             }
         }
+
+        public void SetRoomAllotment(HotelRoomModel room, DateTime date) {
+            var _rt = new GetHotelAllotmentDailyLstRt() {
+                pHotelRid = room.HotelRID,
+                pRoomRid = room.RowID,
+                pFromDate = date,
+                pToDate = date,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _param = new ModelBase() {
+                bData = _rt,
+                bActionType = ActionType.SEARCH,
+                bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDLST
+            };
+            CreatePopup(typeof(RoomAllotmentDailyRecordLstView), string.Empty, _param, true, ActionType.SEARCH);
+        }
+
         #endregion
 
         private void SetRoomWeekDay(DateTime startDate) {
@@ -361,9 +381,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void LoadDeptRoomWeekCalendarSummaryDataCallback(GetDeptRoomWeekCalendarSummaryRp rp) {
             if (rp?.wLst?.Length > 0) {
+                var _hotelRID = (this.RoomFilterVM["Hotel"] as AutoCompleteTextBoxFilterItem).SelectedItem?.KeyID ?? 0;
+
                 this.RoomWeekDateLst.Foreach(item => {
                     // 房數列表
                     var _lst = rp.wLst.Where(x => x.wType == "HotelRoom" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
+                        HotelRID = _hotelRID,
                         RowID = x.RowID,
                         Code = x.wCode,
                         Name = x.wName,

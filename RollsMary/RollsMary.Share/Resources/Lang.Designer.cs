@@ -925,6 +925,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 房額配置.
+        /// </summary>
+        public static string action_ROOMALLOTMENT_type {
+            get {
+                return ResourceManager.GetString("action_ROOMALLOTMENT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 無戶口限制.
         /// </summary>
         public static string action_RPT_CHECK_AGENT_type {
