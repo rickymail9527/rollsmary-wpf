@@ -86,11 +86,16 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["D" + _startRowNum].Value = item.CrtTimestamp;
                         _ws.Cells["E" + _startRowNum].Value = item.AgentCodeDisplay;
                         _ws.Cells["F" + _startRowNum].Value = item.CustName;
-                        _ws.Cells["G" + _startRowNum].Value = item.LabelName;
-                        _ws.Cells["H" + _startRowNum].Value = item.CapitalDisplay;
-                        _ws.Cells["I" + _startRowNum].Value = item.ContactCodeDisplay;
-                        _ws.Cells["J" + _startRowNum].Value = item.ContactDetail;
-                        _ws.Cells["K" + _startRowNum].Value = item.UpdByCName;
+                        _ws.Cells["G" + _startRowNum].Value = item.PitAuthType + (item.PitAuthType == "" ? "" : "/") + item.ContactCustName;
+                        _ws.Cells["H" + _startRowNum].Value = item.LabelName;
+                        _ws.Cells["I" + _startRowNum].Value = item.CapitalDisplay;
+                        _ws.Cells["J" + _startRowNum].Value = item.ContactCodeDisplay;
+                        _ws.Cells["K" + _startRowNum].Value = (item.PrimaryContact == 'N' ? "" : "Y");
+                        _ws.Cells["L" + _startRowNum].Value = item.ContactDetail;
+                        _ws.Cells["M" + _startRowNum].Value = item.UpdByCName;
+
+
+
 
                         _startRowNum++;
 
