@@ -9,7 +9,7 @@ namespace RollsMary.Queue {
         public void ProcessMaryOtherApi(object data) {
             GetApiLogQueueResult _apiLog = data as GetApiLogQueueResult;
             string __res = string.Empty;
-            __res = PostDataToRESTSimple(_apiLog.wQueryStr, _apiLog.wPostData,false,"");
+            __res = PostDataToRESTSimple(_apiLog.wQueryStr, _apiLog.wPostData,false,QueueType.MaryOther);
             _apiLog.wResponse = __res;
 
             XmlDocument _xml = new XmlDocument();
