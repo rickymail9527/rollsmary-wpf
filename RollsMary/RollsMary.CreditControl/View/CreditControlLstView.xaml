@@ -369,6 +369,7 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.wCName}" DisplayMemberBinding="{Binding wCName}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wIdentity}" DisplayMemberBinding="{Binding wAuthIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtPreferLang}" DisplayMemberBinding="{Binding wLang1}" />
+                                    <!-- OP#35914 [Mary] 介面欄位調整 -->
                                     <!--<GridViewColumn Header="{x:Static lang:Lang.wTel}" DisplayMemberBinding="{Binding wTel}" />-->
                                     <GridViewColumn Header="{x:Static lang:Lang.wPhoto}">
                                         <GridViewColumn.CellTemplate>

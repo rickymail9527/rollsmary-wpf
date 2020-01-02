@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Rollsmary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
 	public partial class EnquiryDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -258,9 +258,9 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCiscoActionHistory_Enquiry")]
-		public ISingleResult<GetCiscoActionHistory_EnquiryResult> GetCiscoActionHistory_Enquiry([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pTelExt_In, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsSuccess, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDateFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDateTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pTelNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		public ISingleResult<GetCiscoActionHistory_EnquiryResult> GetCiscoActionHistory_Enquiry([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pTelExt_In, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsSuccess, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDateFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDateTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pTelNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pGuid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pTelExt_In, pIsSuccess, pDateFrom, pDateTo, pCompNo, pTelNo, pType, pGuid, pLineGrp, pSort, pPageNum, pPageSize);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pTelExt_In, pIsSuccess, pDateFrom, pDateTo, pTelNo, pType, pGuid, pLineGrp, pSort, pPageNum, pPageSize);
 			return ((ISingleResult<GetCiscoActionHistory_EnquiryResult>)(result.ReturnValue));
 		}
 	}

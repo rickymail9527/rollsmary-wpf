@@ -85,6 +85,7 @@
                                                     CellTemplate="{StaticResource Template_AgentCode}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" 
                                                     Header="{x:Static lang:Lang.wCName}" />
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wCardNo}" 
                                                     Header="{x:Static lang:Lang.wCardCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wHolderCName}" 
@@ -93,6 +94,7 @@
                                                     Header="{x:Static lang:Lang.global_txtBirthDay}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.global_txtTypeCode}" />
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wIdNo}" 
                                                     Header="{x:Static lang:Lang.wIDNo}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wTelCountryCode}" 

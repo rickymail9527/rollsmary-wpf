@@ -92,6 +92,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCName}"
                                                 DisplayMemberBinding="{Binding wAgentCName,Mode=TwoWay}"/>
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn Header="{x:Static lang:Lang.txtExtraNumber}"
                                                 DisplayMemberBinding="{Binding wTelSMS,Mode=TwoWay}"/>-->
                         <GridViewColumn Header="{x:Static lang:Lang.txtSMSContent}">

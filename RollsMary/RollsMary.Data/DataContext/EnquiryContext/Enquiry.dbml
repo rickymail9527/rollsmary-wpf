@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="Rollsmary" Class="EnquiryDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="EnquiryDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetIOEnquiry" Method="GetIOEnquiry">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(5)" />
@@ -439,7 +439,6 @@
     <Parameter Name="pIsSuccess" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pDateFrom" Type="System.DateTime" DbType="Date" />
     <Parameter Name="pDateTo" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pTelNo" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pType" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pGuid" Type="System.String" DbType="VarChar(200)" />

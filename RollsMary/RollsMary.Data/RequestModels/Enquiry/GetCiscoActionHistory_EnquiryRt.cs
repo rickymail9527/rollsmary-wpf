@@ -28,8 +28,8 @@ namespace RollsMary.Data.RequestModels.Enquiry {
         public string pGuid { get; set; }
         [DataMember]
         public string pLineGrp { get; set; }
-        [DataMember]
-        public int pCompNo { get; set; }
+        //[DataMember]
+        //public int pCompNo { get; set; }
 
     }
 }

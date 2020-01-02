@@ -70,11 +70,11 @@ namespace RollsMary.Enquiry.ViewModel {
                         pDatePeriod_IsShowTime = false,
                         pParentPanel = ParentPanel.NormalPanel
                     });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 4, pText_Text = Lang.wComp, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pCompIsShowCurrCode = false });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 5, pText_Text = Lang.wTel, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 6, pText_Text = Lang.wTelExt_In, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 7, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.CiscoActionStatusLst.OptionsAll, pUcList_ItemListName = Lang.wStatus });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.SuccessFailLst.OptionsAll, pUcList_ItemListName = Lang.wIs_Success });
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 4, pText_Text = Lang.wComp, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pCompIsShowCurrCode = false });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 4, pText_Text = Lang.wTel, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 5, pText_Text = Lang.wTelExt_In, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 6, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.CiscoActionStatusLst.OptionsAll, pUcList_ItemListName = Lang.wStatus });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 7, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.SuccessFailLst.OptionsAll, pUcList_ItemListName = Lang.wIs_Success });
 
                     _spvm.UcDateTimePeriodVM.IsShowDateShift = _spvm.UcDateTimePeriodVM.IsShowTime = false;
                     SetInitSearchPanel();
@@ -180,7 +180,7 @@ namespace RollsMary.Enquiry.ViewModel {
             pRt.pGuid = _spvm.wText2;
             pRt.pIsSuccess = _spvm.UcList2VM.SelectedItem.Key;
             pRt.pTelExt_In = _spvm.wText3;
-            pRt.pCompNo = _spvm.UcCompanyVM.wCompNo;
+            //pRt.pCompNo = _spvm.UcCompanyVM.wCompNo;
 
             return pRt;
         }

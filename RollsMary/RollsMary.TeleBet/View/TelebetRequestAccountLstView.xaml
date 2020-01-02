@@ -47,10 +47,12 @@
                                                     Header="{x:Static lang:Lang.txtFirstNameTel}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding LastName}" 
                                                     Header="{x:Static lang:Lang.txtLastNameTel}"/>
+                            <!-- OP#35914 [Mary] 介面欄位調整 -->
                             <!--<GridViewColumn DisplayMemberBinding="{Binding Address}" 
                                                     Header="{x:Static lang:Lang.txtAddress}"/>-->
                             <GridViewColumn DisplayMemberBinding="{Binding TelbDisplayName}" 
                                                     Header="{x:Static lang:Lang.txtTelbDisplayName}"/>
+                            <!-- OP#35914 [Mary] 介面欄位調整 -->
                             <!--<GridViewColumn Header="{x:Static lang:Lang.txtTelbTel}">
                                 <GridViewColumn.CellTemplate >
                                     <DataTemplate>
@@ -70,10 +72,12 @@
                                                 Header="{x:Static lang:Lang.txtCreditAmountTelb}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding IsReadyRemittance,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:YesNoOptLst.Options}}" 
                                                     Header="{x:Static lang:Lang.txtIsReadyRemittance}"/>
+                            <!-- OP#35914 [Mary] 介面欄位調整 -->
                             <!--<GridViewColumn DisplayMemberBinding="{Binding ContactIM}" 
                                                     Header="{x:Static lang:Lang.txtContactIM}"/>-->
                             <GridViewColumn DisplayMemberBinding="{Binding Remark}" 
                                                     Header="{x:Static lang:Lang.txtRemarkTelb}"/>
+                            <!-- OP#35914 [Mary] 介面欄位調整 -->
                             <!--<GridViewColumn Header="{x:Static lang:Lang.txtUploadID2}">
                                 <GridViewColumn.CellTemplate >
                                     <DataTemplate>

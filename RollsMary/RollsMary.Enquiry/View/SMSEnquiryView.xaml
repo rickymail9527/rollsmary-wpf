@@ -148,6 +148,7 @@
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wSMSDateTime}"
                                                         DisplayMemberBinding="{Binding wSendDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                            <!-- OP#35914 [Mary] 介面欄位調整 -->
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wTel}"
                                                         DisplayMemberBinding="{Binding wTel}"/>-->
                             <GridViewColumn Header="{x:Static lang:Lang.txtSMSLang}"

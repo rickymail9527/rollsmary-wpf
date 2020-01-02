@@ -242,7 +242,7 @@ namespace RollsMary.Data.Infos.Enquiry {
             try {
                 using (EnquiryDataContext _dc = new EnquiryDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetCiscoActionHistory_Enquiry(pRt.pAgentCodeIn, pRt.pTelExt_In, pRt.pIsSuccess, pRt.pDateFrom, pRt.pDateTo, pRt.pCompNo, pRt.pTelNo, pRt.pType, pRt.pGuid, pRt.pLineGrp, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetCiscoActionHistory_Enquiry(pRt.pAgentCodeIn, pRt.pTelExt_In, pRt.pIsSuccess, pRt.pDateFrom, pRt.pDateTo, pRt.pTelNo, pRt.pType, pRt.pGuid, pRt.pLineGrp, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
 
                 }
                 pMsg = "OK";

@@ -66,6 +66,7 @@
                                                     CellTemplate="{StaticResource Template_AgentCode}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" 
                                                     Header="{x:Static lang:Lang.wCName}" />
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wCardCodeIn}" 
                                                     Header="{x:Static lang:Lang.wCardCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wHolderCName}" 

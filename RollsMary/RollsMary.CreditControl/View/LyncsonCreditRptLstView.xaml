@@ -81,6 +81,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LyncsonCreditRpTypeLst.Options}}" Header="{x:Static lang:Lang.txtType}" />
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wProvince, Converter={StaticResource LookupConverter}, ConverterParameter='PROVI'}" Header="{x:Static lang:Lang.txtProvince}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCity}" Header="{x:Static lang:Lang.txtCity}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wPersonID}" Header="{x:Static lang:Lang.txtIdentifyIDNo}" />-->

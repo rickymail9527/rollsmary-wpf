@@ -68,6 +68,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.mAgent}"  DisplayMemberBinding="{Binding wAgentCName}" />
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wAgentCode}" 
                                                     Header="{x:Static lang:Lang.typeAGENT_Core}"/>-->
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wTelNo}"
                                                     Header="{x:Static lang:Lang.wTel}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CiscoActionStatusLst.Options}}" 

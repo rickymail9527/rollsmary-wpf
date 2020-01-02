@@ -82,6 +82,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.global_AuthIdentityOWNER}"
                                                 DisplayMemberBinding="{Binding wAgentCName}"
                                                 />
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn Header="{x:Static lang:Lang.wTelSMS}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

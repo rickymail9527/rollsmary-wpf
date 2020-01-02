@@ -76,9 +76,11 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Width="150"  Header="{x:Static lang:Lang.global_txtName}" DisplayMemberBinding="{Binding wCustCName}" />
+                                <!-- OP#35914 [Mary] 介面欄位調整 -->
                                 <!--<GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtTel}" DisplayMemberBinding="{Binding wCName}" />-->
                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtLanguage}" DisplayMemberBinding="{Binding wCName}" />
                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtSex}" DisplayMemberBinding="{Binding wSex}" />
+                                <!-- OP#35914 [Mary] 介面欄位調整 -->
                                 <!--<GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtDateOfBirth}" DisplayMemberBinding="{Binding wBirthDate}" />
                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtIDNo}" DisplayMemberBinding="{Binding wIDNo}" />
                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtEffectYearMth}" DisplayMemberBinding="{Binding wUpdDt}" />-->
