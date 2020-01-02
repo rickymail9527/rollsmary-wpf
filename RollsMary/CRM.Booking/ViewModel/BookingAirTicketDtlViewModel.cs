@@ -2710,7 +2710,7 @@ namespace CRM.Booking.ViewModel {
                 });
 
                 // 如果狀態是【處理中】，小單航線要跟著大單一起修改
-                if (__originalBookingStatus == "P") {
+                if (__oldBookingStatus.IsNull("P") == "P") {
                     foreach (var num in __passengerRouteLst.GroupBy(x => x.wTypeRid)) {
                         var _passengerRoute = __passengerRouteLst.FindAll(x => x.wTypeRid == num.Key);
                         foreach (var item in UcRouteVM.AirRouteLst) {
@@ -3285,6 +3285,7 @@ namespace CRM.Booking.ViewModel {
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
+                case "ST-WC": // Sun Travel-WeChat
                     BookingAirTicketResult.wExpAmt = TotalAmount;
                     break;
                 case "GC": //Gifts from company

@@ -184,6 +184,7 @@
     <Compile Include="Global\Constants\RecordStatus.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
     <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
     <Compile Include="Global\OptionLst\HighDepositLvlOptLst.cs" />
@@ -1711,9 +1712,7 @@
     <Resource Include="Resources\Images\Calendar_Car.png" />
     <Resource Include="Resources\Images\Calendar_Complaints.png" />
     <Resource Include="Resources\Images\Calendar_Contact.png" />
-    <Resource Include="Resources\Images\Calendar_Flight.png" />
     <Resource Include="Resources\Images\Calendar_Gift.png" />
-    <Resource Include="Resources\Images\Calendar_Hotel.png" />
     <Resource Include="Resources\Images\Calendar_In.png" />
     <Resource Include="Resources\Images\Calendar_On.png" />
     <Resource Include="Resources\Images\Calendar_OnFloor.png" />
@@ -1911,6 +1910,13 @@
   <ItemGroup>
     <Resource Include="Resources\Images\Card_G02.jpg" />
     <Resource Include="Resources\Images\Card_G04.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Flight.png" />
+    <Resource Include="Resources\Images\Calendar_Hotel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\ChipReceipt2.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

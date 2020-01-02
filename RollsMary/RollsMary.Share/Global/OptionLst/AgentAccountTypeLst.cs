@@ -9,6 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
         private static List<Option> __lstImage = new List<Option>();
         private static List<Option> _lstAll = new List<Option>();
+        private static List<Option> _lstBenefit = new List<Option>();
 
         private static List<Option> __normallst = new List<Option>();
         private static List<Option> __gamblerslst = new List<Option>();
@@ -114,6 +115,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstAll.AddRange(__gamblerslst);
             _lstAll.AddRange(__agentlst);
             _lstAll.AddRange(__sharelst);
+            _lstAll.ForEach(f => _lstBenefit.Add(new Option { Key = f.Key, Title = f.Title.Replace("-", " | "), Color = f.Color }));
             //2019-05-27 update 會員級別
             __AccountTypeAll.AddRange(__normallst);
             __AccountTypeAll.AddRange(__gamblerslst);
@@ -140,6 +142,12 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<Option> Options_All {
             get {
                 return _lstAll;
+            }
+        }
+
+        public static List<Option> Options_Benefit {
+            get {
+                return _lstBenefit;
             }
         }
         //2019-05-27 update 會員級別

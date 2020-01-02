@@ -2723,6 +2723,14 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 		
 		private System.Nullable<char> _wIsAuthChargedCar;
 		
+		private System.Nullable<char> _wDeFreezeGift;
+		
+		private System.Nullable<char> _wDeFreezeService;
+		
+		private System.Nullable<char> _wFreezeGift;
+		
+		private System.Nullable<char> _wFreezeService;
+		
 		public LIMO_GetCustomerProfileResult()
 		{
 		}
@@ -3510,6 +3518,70 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeFreezeGift", DbType="Char(1)")]
+		public System.Nullable<char> wDeFreezeGift
+		{
+			get
+			{
+				return this._wDeFreezeGift;
+			}
+			set
+			{
+				if ((this._wDeFreezeGift != value))
+				{
+					this._wDeFreezeGift = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeFreezeService", DbType="Char(1)")]
+		public System.Nullable<char> wDeFreezeService
+		{
+			get
+			{
+				return this._wDeFreezeService;
+			}
+			set
+			{
+				if ((this._wDeFreezeService != value))
+				{
+					this._wDeFreezeService = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeGift", DbType="Char(1)")]
+		public System.Nullable<char> wFreezeGift
+		{
+			get
+			{
+				return this._wFreezeGift;
+			}
+			set
+			{
+				if ((this._wFreezeGift != value))
+				{
+					this._wFreezeGift = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeService", DbType="Char(1)")]
+		public System.Nullable<char> wFreezeService
+		{
+			get
+			{
+				return this._wFreezeService;
+			}
+			set
+			{
+				if ((this._wFreezeService != value))
+				{
+					this._wFreezeService = value;
+				}
+			}
+		}
 	}
 	
 	public partial class LIMO_GetCustomerProfileByAgentCodeInResult
@@ -3612,6 +3684,14 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 		private System.Nullable<char> _wIsAuthFreeCar;
 		
 		private System.Nullable<char> _wIsAuthChargedCar;
+		
+		private System.Nullable<char> _wDeFreezeGift;
+		
+		private System.Nullable<char> _wDeFreezeService;
+		
+		private System.Nullable<char> _wFreezeGift;
+		
+		private System.Nullable<char> _wFreezeService;
 		
 		public LIMO_GetCustomerProfileByAgentCodeInResult()
 		{
@@ -4397,6 +4477,70 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 				if ((this._wIsAuthChargedCar != value))
 				{
 					this._wIsAuthChargedCar = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeFreezeGift", DbType="Char(1)")]
+		public System.Nullable<char> wDeFreezeGift
+		{
+			get
+			{
+				return this._wDeFreezeGift;
+			}
+			set
+			{
+				if ((this._wDeFreezeGift != value))
+				{
+					this._wDeFreezeGift = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeFreezeService", DbType="Char(1)")]
+		public System.Nullable<char> wDeFreezeService
+		{
+			get
+			{
+				return this._wDeFreezeService;
+			}
+			set
+			{
+				if ((this._wDeFreezeService != value))
+				{
+					this._wDeFreezeService = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeGift", DbType="Char(1)")]
+		public System.Nullable<char> wFreezeGift
+		{
+			get
+			{
+				return this._wFreezeGift;
+			}
+			set
+			{
+				if ((this._wFreezeGift != value))
+				{
+					this._wFreezeGift = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeService", DbType="Char(1)")]
+		public System.Nullable<char> wFreezeService
+		{
+			get
+			{
+				return this._wFreezeService;
+			}
+			set
+			{
+				if ((this._wFreezeService != value))
+				{
+					this._wFreezeService = value;
 				}
 			}
 		}

@@ -662,7 +662,7 @@ namespace RollsMary.Rolling.ViewModel {
                     if (pParam.bType == "ONPROGRESS") {
 
 
-                        Save_Data(_rt);
+                        //Save_Data(_rt);
 
                         switch (_pitReqData.ShowType) {
                             //case "DEPOSIT":
@@ -674,11 +674,10 @@ namespace RollsMary.Rolling.ViewModel {
 
                             case "A":
                                 // Call 一條龍
-                                if (_pitReqData.RollType == "CHIPI") {
-                                    Call_CounterRolling(_pitReqData.RowID ?? 0, _pitReqData.RollTranNo ?? "", _pitReqData.Amt ?? 0);
+                                if (!string.IsNullOrEmpty(_pitReqData.ATARefNo)) {
+                                    Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.EDIT, _pitReqData.ATARefNo);
                                 } else {
-
-                                    Call_RollingCentre(_pitReqData.RowID ?? 0);
+                                    Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.INSERT, _pitReqData.ATARefNo);
                                 }
                                 break;
                             case "B":
@@ -703,11 +702,12 @@ namespace RollsMary.Rolling.ViewModel {
 
                     } else if (pParam.bType == "ONAROLLING") {
                         Save_Data(_rt);
-                        if (_pitReqData.RollType == "CHIPI") {
-                            Call_CounterRolling(_pitReqData.RowID ?? 0, _pitReqData.RollTranNo ?? "", _pitReqData.Amt ?? 0);
+                        if (!string.IsNullOrEmpty(_pitReqData.ATARefNo)) {
+                            Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.EDIT, _pitReqData.ATARefNo);
                         } else {
-                            Call_RollingCentre(_pitReqData.RowID ?? 0);
+                            Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.INSERT, _pitReqData.ATARefNo);
                         }
+
                     } else if (pParam.bType == "ONBROLLING") {
                         Save_Data(_rt);
                         CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = _pitReqData.AgentCodeIn, wCapital = _pitReqData.Amt ?? 0, wCurrCode = _pitReqData.CurrCode }, ActionType.INSERT);
@@ -739,6 +739,10 @@ namespace RollsMary.Rolling.ViewModel {
                 SetPitRequestCageIVRRt _rt = new SetPitRequestCageIVRRt();
 
                 GetPitRequestLst_WorkStart.Where(w => w.RowID == RedoIVRRequestedRID).ToList().ForEach(i => i.CanConfirmIVR = false);
+            } else if (pFunctionCd == "ROLLCENTERDTL") {
+                LoadData();
+            } else if (pFunctionCd == "BPLAY_DTL") {
+                LoadData();
             }
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
@@ -839,20 +843,39 @@ namespace RollsMary.Rolling.ViewModel {
         private void OnAction(object pData) {
             if (pData != null) {
                 //SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
-                //GetPitRequestListResult _pitReqData = new GetPitRequestListResult();
+                GetPitRequestListResult _pitReqData = new GetPitRequestListResult();
 
-                //_pitReqData = (GetPitRequestListResult)pData;
+                _pitReqData = (GetPitRequestListResult)pData;
 
-                Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                    bActionType = ActionType.INSERT,
-                    bData = pData,
-                    bType = "ONPROGRESS"
-                });
+                if (_pitReqData.RecStatus == 'W') {
+                    SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+
+                    _rt.pCompNo = LoginInfo.wCompNo;
+                    _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                    _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                    _rt.pAction = "I";
+                    _rt.pSettleUUID = "";
+                    _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
+                    _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
 
 
-
+                    Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                        bActionType = ActionType.UPDATE,
+                        bData = _rt
+                    });
+                    LoadData();
+                } else {
+                    Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                        bActionType = ActionType.INSERT,
+                        bData = pData,
+                        bType = "ONPROGRESS"
+                    });
+                }
 
             }
+
+
+
         }
 
         private void OnFinish(object pData) {
@@ -904,19 +927,14 @@ namespace RollsMary.Rolling.ViewModel {
             if (MessageBox.Show(Lang.msgIVRAccessRightNotMatchShowType, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                 return;
             } else {
-                SetPitRequestCageIVRRt _rt = new SetPitRequestCageIVRRt();
-                IsIVR = ((GetPitRequestListResult)pData).IsIVR ?? 'N';
-                _rt.pCompNo = LoginInfo.wCompNo;
-                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
-                _rt.pIVR = "Y";
-                _rt.pSettleUUID = "";
-                if (((GetPitRequestListResult)pData).RecStatus == 'W') {
-                    _rt.pUpdBy = base.UpdateUserRid ?? 0;
-                } else {
-                    _rt.pUpdBy = ((GetPitRequestListResult)pData).UpdBy ?? 0;
-                }
-                Save_IVR(_rt);
+                SysInfo.IVR = new IVRModel();
+                SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
+                SysInfo.IVR.wAgentCodeIn = ((GetPitRequestListResult)pData).AgentCodeIn;
+                SysInfo.IVR.wCheckAgentCodeIn = ((GetPitRequestListResult)pData).AuthAgentCodeIn;
+                SysInfo.IVR.wIVRpw = ((GetPitRequestListResult)pData).IVRPwd;
+                SysInfo.IVR.wAgentCode_Display = ((GetPitRequestListResult)pData).AuthAgentCodeInDisplay;
             }
+
         }
 
         private void OnRedoIVR(object pData) {
@@ -1004,15 +1022,32 @@ namespace RollsMary.Rolling.ViewModel {
         //    }
         //}
 
-        private async void Call_RollingCentre(long pRowID) {
+        private async void Call_RollingCentre(long pRowID, ActionType action, string ATARefNo) {
 
             GetPitRequestDtlRt _rt = new GetPitRequestDtlRt() { pPitTranRequestRID = pRowID };
             GetPitRequestDtlRp _rp = await _repository.GetPitRequestDtl(_rt);
             if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
-                CreatePage(typeof(RollingCenterDtlView).Module.Name
-                    , typeof(RollingCenterDtlView).FullName
-                    , ViewModelCode.ROLLCENTERDTL
-                    , new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bAgentCodeIn = _rp.wLst.FirstOrDefault().AgentCodeIn, bData = _rp }, ActionType.INSERT);
+
+                if (action == ActionType.INSERT) {
+                    CreatePage(typeof(RollingCenterDtlView).Module.Name
+                        , typeof(RollingCenterDtlView).FullName
+                        , ViewModelCode.ROLLCENTERDTL
+                        , new ModelBase() {
+                            bActionType = ActionType.INSERT,
+                            bRowID = 0,
+                            bFunctionCd = FunctionCd,
+                            bAgentCodeIn = _rp.wLst.FirstOrDefault().AgentCodeIn,
+                            bData = _rp
+                        }, ActionType.INSERT);
+                } else {
+                    CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL,
+                         new ModelBase() {
+                             bActionType = ActionType.EDIT,
+                             bAgentCodeIn = _rp.wLst.FirstOrDefault().AgentCodeIn,
+                             bGuid = _rp.wLst.FirstOrDefault().wBatchGuid,
+                             bRefNo = ATARefNo
+                         }, ActionType.EDIT);
+                }
             }
 
         }

@@ -113,8 +113,8 @@ namespace RollsMary.Data.Infos.Report {
                     } else {
                         //_ws.Cells["M" + (_rowNum - 1).ToString()].Style.NumberFormat = "#,###.0;-#,###.0";
                         //_ws.Cells["M" + (_rowNum - 1).ToString()].Value = _agentExpTotal;
-                        _ws.Cells["U" + (_rowNum - 1).ToString()].Style.NumberFormat = "#,###.0;-#,###.0";
-                        _ws.Cells["U" + (_rowNum - 1).ToString()].Value = _agentExpTotal;
+                        _ws.Cells["T" + (_rowNum - 1).ToString()].Style.NumberFormat = "#,###.0;-#,###.0";
+                        _ws.Cells["T" + (_rowNum - 1).ToString()].Value = _agentExpTotal;
                         _agentExpTotal = (item.wAmount ?? 0);
                         _currentAgent = item.wAgentCodeIn;
                     }
@@ -158,6 +158,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["M" + _rowNumStr].Style.NumberFormat = "#,###.0;-#,###.0";
 
                     _ws.Cells["N" + _rowNumStr].Value = item.wCurCode;
+                    //OP#35370 消費管理報表刪除折算港幣欄位
                     //_ws.Cells["O" + _rowNumStr].Value = item.wAmount * (item.wFxRateHKD ?? 1);
 
                     _ws.Cells["O" + _rowNumStr].Value = (item.wVoucherDt == null) ? "" : ((DateTime)item.wVoucherDt).ToString(ConstantString.STR_DATE);

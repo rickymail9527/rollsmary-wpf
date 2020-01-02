@@ -84,7 +84,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     //_ws.Rows.InsertCopy(_row++, _ws.Rows[_mainHeaderRow]);
                     this.InsertCopy(_ws, _mainHeaderRow, _row, 0, 27);
                     // 合併【狀態】單元格
-                    _ws.Cells.GetSubrangeAbsolute(_row, 21, _row, 22).Merged = true;
+                    _ws.Cells.GetSubrangeAbsolute(_row, 19, _row, 20).Merged = true;
 
                     _row++;
                     // main record
@@ -128,24 +128,24 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     // 跟進人
                     _ws.Cells[_row, 17].Value = req.wFollowedUser;
                     // 跟進人電話
-                    _ws.Cells[_row, 18].Value = req.wFollowedUserTel;
+                    // _ws.Cells[_row, 18].Value = req.wFollowedUserTel;
                     // 要求人
-                    _ws.Cells[_row, 19].Value = req.wApplyUser;
+                    _ws.Cells[_row, 18].Value = req.wApplyUser;
                     // 要求人電話
-                    _ws.Cells[_row, 20].Value = req.wApplyUserTel;
+                    // _ws.Cells[_row, 20].Value = req.wApplyUserTel;
                     // 狀態
-                    _ws.Cells[_row, 21].Value = req.wReqStatus;
+                    _ws.Cells[_row, 19].Value = req.wReqStatus;
                     // 完成/批核/需求數量
-                    _ws.Cells[_row, 22].Value = $"{req.wUnCompletedRoomQty}/{req.wCancelledRoomQty}/{req.wCompletedNotReqRoomQty}/{req.wCompletedReqRoomQty}/{req.wCompletedRoomQty}";
+                    _ws.Cells[_row, 20].Value = $"{req.wUnCompletedRoomQty}/{req.wCancelledRoomQty}/{req.wCompletedNotReqRoomQty}/{req.wCompletedReqRoomQty}/{req.wCompletedRoomQty}";
                     // 金額
-                    _ws.Cells[_row, 23].Value = req.wTotalAmt.ToString("#,##0.##");
+                    _ws.Cells[_row, 21].Value = req.wTotalAmt.ToString("#,##0.##");
                     // 最後修改人
-                    _ws.Cells[_row, 24].Value = req.wUpdUser;
+                    _ws.Cells[_row, 22].Value = req.wUpdUser;
                     // 最後修改日期
-                    _ws.Cells[_row, 25].Value = req.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
+                    _ws.Cells[_row, 23].Value = req.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
                     // 訂房對話
-                    _ws.Cells[_row, 26].Value = req.wChatMessage;
-                    _ws.Cells[_row, 26].Style.WrapText = true;
+                    _ws.Cells[_row, 24].Value = req.wChatMessage;
+                    _ws.Cells[_row, 24].Style.WrapText = true;
 
                     _row++;
 
@@ -153,14 +153,14 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     if (repLst?.Any(rep => rep.wRequestNo == req.wRequestNo) == true) {
                         // sub record header
                         this.InsertCopy(_ws, _subHeaderRow, _row, 4, 26);
-                        _ws.Cells.GetSubrangeAbsolute(_row, 21, _row, 22).Merged = true;
+                        _ws.Cells.GetSubrangeAbsolute(_row, 19, _row, 20).Merged = true;
 
                         _row++;
 
                         foreach (var rep in repLst.Where(rep => rep.wRequestNo == req.wRequestNo)) {
                             // main record
                             this.InsertCopy(_ws, _subRow, _row, 4, 26);
-                            _ws.Cells.GetSubrangeAbsolute(_row, 21, _row, 22).Merged = true;
+                            _ws.Cells.GetSubrangeAbsolute(_row, 19, _row, 20).Merged = true;
 
                             // 酒店名稱
                             _ws.Cells[_row, 4].Value = rep.wHotelName;
@@ -192,19 +192,19 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                             // 跟進人
                             _ws.Cells[_row, 17].Value = rep.wFollowedUser;
                             // 跟進人電話
-                            _ws.Cells[_row, 18].Value = rep.wFollowedUserTel;
+                            // _ws.Cells[_row, 18].Value = rep.wFollowedUserTel;
                             // 要求人
-                            _ws.Cells[_row, 19].Value = rep.wApplyUser;
+                            _ws.Cells[_row, 18].Value = rep.wApplyUser;
                             // 要求人電話
-                            _ws.Cells[_row, 20].Value = rep.wApplyUserTel;
+                            // _ws.Cells[_row, 20].Value = rep.wApplyUserTel;
                             // 狀態
-                            _ws.Cells[_row, 21].Value = rep.wRepStatus;
+                            _ws.Cells[_row, 19].Value = rep.wRepStatus;
                             // 金額
-                            _ws.Cells[_row, 23].Value = rep.wTotalAmount.ToString("#,##0.##");
+                            _ws.Cells[_row, 21].Value = rep.wTotalAmount.ToString("#,##0.##");
                             // 已批核
-                            _ws.Cells[_row, 24].Value = rep.wIsApproved;
+                            _ws.Cells[_row, 22].Value = rep.wIsApproved;
                             // 部門狀態
-                            _ws.Cells[_row, 25].Value = rep.wDeptStatus;
+                            _ws.Cells[_row, 23].Value = rep.wDeptStatus;
 
                             _row++;
                         }
@@ -263,21 +263,21 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     // 跟進人
                     _ws.Cells[_row, 18].Value = item.wFollowedUser;
                     // 跟進人電話
-                    _ws.Cells[_row, 19].Value = item.wFollowedUserTel;
+                    // _ws.Cells[_row, 19].Value = item.wFollowedUserTel;
                     // 要求人
-                    _ws.Cells[_row, 20].Value = item.wApplyUser;
+                    _ws.Cells[_row, 19].Value = item.wApplyUser;
                     // 要求電話
-                    _ws.Cells[_row, 21].Value = item.wApplyUserTel;
+                    // _ws.Cells[_row, 21].Value = item.wApplyUserTel;
                     // 狀態
-                    _ws.Cells[_row, 22].Value = item.wReqStatus;
+                    _ws.Cells[_row, 20].Value = item.wReqStatus;
                     // 完成/批核/需求數量
-                    _ws.Cells[_row, 23].Value = $"{item.wUnCompletedRoomQty}/{item.wCancelledRoomQty}/{item.wCompletedNotReqRoomQty}/{item.wCompletedReqRoomQty}/{item.wRequestRoomQty}";
+                    _ws.Cells[_row, 21].Value = $"{item.wUnCompletedRoomQty}/{item.wCancelledRoomQty}/{item.wCompletedNotReqRoomQty}/{item.wCompletedReqRoomQty}/{item.wRequestRoomQty}";
                     // 金額
-                    _ws.Cells[_row, 24].Value = item.wTotalAmt.ToString("#,##0.##");
+                    _ws.Cells[_row, 22].Value = item.wTotalAmt.ToString("#,##0.##");
                     // 最後修改人
-                    _ws.Cells[_row, 25].Value = item.wUpdUser;
+                    _ws.Cells[_row, 23].Value = item.wUpdUser;
                     // 最後修改日期
-                    _ws.Cells[_row, 26].Value = item.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
+                    _ws.Cells[_row, 24].Value = item.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
 
                     _row++;
                 }
@@ -330,21 +330,21 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     // 跟進人
                     _ws.Cells[_row, 18].Value = item.wFollowedUser;
                     // 跟進人電話
-                    _ws.Cells[_row, 19].Value = item.wFollowedUserTel;
+                    // _ws.Cells[_row, 19].Value = item.wFollowedUserTel;
                     // 要求人
-                    _ws.Cells[_row, 20].Value = item.wApplyUser;
+                    _ws.Cells[_row, 19].Value = item.wApplyUser;
                     // 要求人電話
-                    _ws.Cells[_row, 21].Value = item.wApplyUserTel;
+                    // _ws.Cells[_row, 21].Value = item.wApplyUserTel;
                     // 狀態
-                    _ws.Cells[_row, 22].Value = item.wRepStatus;
+                    _ws.Cells[_row, 20].Value = item.wRepStatus;
                     // 金額
-                    _ws.Cells[_row, 23].Value = item.wTotalAmount.ToString("#,##0.##");
+                    _ws.Cells[_row, 21].Value = item.wTotalAmount.ToString("#,##0.##");
                     // 已批核
-                    _ws.Cells[_row, 24].Value = item.wIsApproved;
+                    _ws.Cells[_row, 22].Value = item.wIsApproved;
                     // 部門狀態
-                    _ws.Cells[_row, 25].Value = item.wDeptStatus;
+                    _ws.Cells[_row, 23].Value = item.wDeptStatus;
                     //最後修改時間
-                    _ws.Cells[_row, 26].Value = item.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
+                    _ws.Cells[_row, 24].Value = item.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
 
                     _row++;
                 }

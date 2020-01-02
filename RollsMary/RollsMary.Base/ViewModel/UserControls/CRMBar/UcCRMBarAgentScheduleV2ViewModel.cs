@@ -770,7 +770,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                         } else {
                             recordEndDate = r.EndDate;
                         }
-                        var bOnlyStartDate = r.ActivityType.Equals(CRM_Schedule_Type.COMPLAIN) || (r.ActivityType.Equals(CRM_Schedule_Type.BOOKING) && !bBeforeEndDate); return (bOnlyStartDate && DateTime.Compare(r.StartDate, scheduleTable.wDate) == 0) || (!bOnlyStartDate && r.StartDate <= scheduleTable.wDate && ((recordEndDate == null && scheduleTable.wDate <= today) || (recordEndDate != null && recordEndDate >= scheduleTable.wDate)));
+                        var bOnlyStartDate = r.ActivityType.Equals(CRM_Schedule_Type.CONTACT) || r.ActivityType.Equals(CRM_Schedule_Type.COMPLAIN) || (r.ActivityType.Equals(CRM_Schedule_Type.BOOKING) && !bBeforeEndDate); return (bOnlyStartDate && DateTime.Compare(r.StartDate, scheduleTable.wDate) == 0) || (!bOnlyStartDate && r.StartDate <= scheduleTable.wDate && ((recordEndDate == null && scheduleTable.wDate <= today) || (recordEndDate != null && recordEndDate >= scheduleTable.wDate)));
                     }).GroupBy(r => new { r.ActivityType, r.SubType }).Select(r => r.First()).ToList();
                     foreach (var r in relatedResultList) {
                         switch (r.ActivityType) {
@@ -791,6 +791,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                     case CRM_Schedule_SubType.CONTACT_PIT:
                                     case CRM_Schedule_SubType.CONTACT_CREDIT:
                                     case CRM_Schedule_SubType.CONTACT_OTHER:
+                                    case CRM_Schedule_SubType.CONTACT_MEETUP:
                                         scheduleTable.wIsContact = true;
                                         break;
                                 }
@@ -1002,14 +1003,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                             foreach (var item in agentScheduleLst) {
                                 sRecStatus = item.ShowStatus;
                                 isGaming = item.ActivityType.Equals(CRM_Schedule_Type.GAMING);
-                                isInProgress = (isGaming && !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_GAMING_CLOSED_STATUS)) ||
-                                (!isGaming && !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_CLOSED_STATUS));
+                                isInProgress = ((isGaming && !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_GAMING_CLOSED_STATUS)) ||
+                                (!isGaming && !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_CLOSED_STATUS))) &&
+                                !sRecStatus.Equals(CRM_Schedule_RecStatus.AGENT_ACTIVITY_REC_STATUS_CANCEL_STATUS);
                                 _lst.Add(new CRMBarScheduleLst {
                                     wStartDate = item.StartTimestamp.ToString(ConstantString.STR_DATE_MONTH_AND_DAY),
                                     wStartTime = item.StartTimestamp.ToString(ConstantString.STR_DATE_HOURMIN),
-                                    wEndDate = item.EndTimestamp == null ? "" : item.EndTimestamp.Value.ToString(ConstantString.STR_DATE_MONTH_AND_DAY),
-                                    wEndTime = item.EndTimestamp == null ? "" : item.EndTimestamp.Value.ToString(ConstantString.STR_DATE_HOURMIN),
-                                    wNoEndTime = (item.EndTimestamp == null),
+                                    wEndDate = item.EndTimestamp == null ? string.Empty : item.EndTimestamp.Value.ToString(ConstantString.STR_DATE_MONTH_AND_DAY),
+                                    wEndTime = item.EndTimestamp == null ? string.Empty : item.EndTimestamp.Value.ToString(ConstantString.STR_DATE_HOURMIN),
+                                    wIsShowEndDateTime = !item.ActivityType.Equals(CRM_Schedule_Type.CONTACT),
                                     wIsPast = ((item.StartTimestamp == null && item.EndTimestamp == null) || DateTime.Now > item.StartTimestamp),
                                     wType = item.SubType,
                                     wTypeImage = GetImg(item.ActivityType, item.SubType),
@@ -1197,6 +1199,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                         case CRM_Schedule_SubType.CONTACT_PIT:
                         case CRM_Schedule_SubType.CONTACT_CREDIT:
                         case CRM_Schedule_SubType.CONTACT_OTHER:
+                        case CRM_Schedule_SubType.CONTACT_MEETUP:
                             _rtn = ImgPath + "Calendar_Contact.png";
                             break;
                     }

@@ -381,18 +381,30 @@
                                                         <Style TargetType="{x:Type TextBlock}">
                                                             <Setter Property="Visibility" Value="Hidden" />
                                                             <Style.Triggers>
-                                                                <Trigger Property="Text" Value="CS">
-                                                                    <Setter Property="Visibility" Value="Visible" />
-                                                                    <Setter Property="Background" Value="{StaticResource Faded_Dept_CS}" />
-                                                                </Trigger>
-                                                                <Trigger Property="Text" Value="MD">
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding wFollowDept}" Value="MD"/>
+                                                                        <Condition Binding="{Binding wFollowedUsr, Converter={IsNullOrWhiteSpace}}" Value="False" />
+                                                                    </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
                                                                     <Setter Property="Background" Value="{StaticResource Faded_Dept_MD}" />
-                                                                </Trigger>
-                                                                <Trigger Property="Text" Value="VIP">
+                                                                </MultiDataTrigger>
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding wFollowDept}" Value="CS"/>
+                                                                        <Condition Binding="{Binding wFollowedUsr, Converter={IsNullOrWhiteSpace}}" Value="False" />
+                                                                    </MultiDataTrigger.Conditions>
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                    <Setter Property="Background" Value="{StaticResource Faded_Dept_CS}" />
+                                                                </MultiDataTrigger>
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding wFollowDept}" Value="VIP"/>
+                                                                        <Condition Binding="{Binding wFollowedUsr, Converter={IsNullOrWhiteSpace}}" Value="False" />
+                                                                    </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
                                                                     <Setter Property="Background" Value="{StaticResource Faded_Dept_VIP}" />
-                                                                </Trigger>
+                                                                </MultiDataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
                                                     </TextBlock.Resources>
@@ -457,6 +469,7 @@
                                         Padding="16,0,0,0"
                                         HorizontalContentAlignment="Left"
                                         IsHitTestVisible="False"
+                                        SortBehavior.SortProperty="RemarkDate"
                                         Content="{x:Static lang:Lang.txtRemarkDateTitle}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>

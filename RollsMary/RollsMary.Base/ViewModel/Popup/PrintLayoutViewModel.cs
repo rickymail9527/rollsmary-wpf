@@ -51,9 +51,18 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Width = 680;
                 Height = 442;
             } else if (Msg.wTableName == "ChipTranReceipt") {
-                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipReceipt.jpg")));
-                Width = 680;
-                Height = 452;
+
+                if (LoginInfo.wCompLocationGrp == "mac01") {
+                    //OP#35446 匯出存卡樣本變更
+                    PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/ChipReceipt2.png")));
+                    Width = 680;
+                    Height = 394;
+                } else {
+                    PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipReceipt.jpg")));
+                    Width = 680;
+                    Height = 452;
+                }              
+             
                 BalanceVisibility = Visibility.Visible;
             } else if (Msg.wTableName == "CapitalTran") {
                 PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipDeposit.jpg")));
@@ -72,8 +81,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                 PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Cage.png")));
                 Width = 680;
                 Height = 394;
-            } else if (Msg.wTableName == "Marker_Wynn") {//OP#32559
-                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_WynnJoli.png")));
+            } else if (Msg.wTableName == "Marker_Wynn") {//OP#32559 > OP#35446
+                //PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_WynnJoli.png")));
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Cage.png")));
                 Width = 680;
                 Height = 394;
             } else if (Msg.wTableName == "Marker_OCHO") {//OP#32559
@@ -89,7 +99,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Width = 680;
                 Height = 394;
             } else if (Msg.wTableName == "Marker_Return_Wynn") {//OP#32727
-                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Return_Wynn.jpg")));
+                //PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Return_Wynn.jpg")));
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Return_Mac.jpg")));
                 Width = 680;
                 Height = 394;
             } else if (Msg.wTableName == "Marker_Return_Mac") {//OP#32727

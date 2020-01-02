@@ -245,6 +245,7 @@
     <Compile Include="Model\OpsCurrencyPeriodParamModel.cs" />
     <Compile Include="Model\OpsTotalWinLossRollingDateParamModel.cs" />
     <Compile Include="Model\MDAgentFollowUpdModel.cs" />
+    <Compile Include="Process\API_MaryOther_Process.cs" />
     <Compile Include="Process\API_SCSMS_Process.cs" />
     <Compile Include="Process\API_SUNERP_SCMv3_Process.cs" />
     <Compile Include="Process\API_SunFace_Process.cs" />

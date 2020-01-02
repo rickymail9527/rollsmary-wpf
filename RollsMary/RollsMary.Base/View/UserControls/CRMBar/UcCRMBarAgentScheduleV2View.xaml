@@ -905,6 +905,7 @@
                                                     Margin="0,2,0,0"
                                                     Foreground="#555658"
                                                     Style="{StaticResource ScTable_LeftTextBlockStyle}"
+                                                    Visibility="{Binding wIsShowEndDateTime, Converter={StaticResource BoolToVisibilityConverter}}"
                                                     Text="~" />
                                                 <TextBlock
                                                     Margin="0,2,0,0"
@@ -967,6 +968,7 @@
                                             <TextBlock
                                                 MaxWidth="180"
                                                 Margin="2"
+                                                Padding="0,0,5,0"
                                                 HorizontalAlignment="Left"
                                                 Foreground="#afa8a8"
                                                 Style="{StaticResource ScTable_LeftTextBlockStyle}"
@@ -976,6 +978,7 @@
                                             <TextBlock
                                                 MaxWidth="180"
                                                 Margin="2"
+                                                Padding="0,0,5,0"
                                                 HorizontalAlignment="Left"
                                                 Foreground="#afa8a8"
                                                 Style="{StaticResource ScTable_LeftTextBlockStyle}"
