@@ -1,0 +1,46 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.Popup.PopupOpSmsDemoView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"     
+        xmlns:ignore="http://www.galasoft.ch/ignore"
+        mc:Ignorable="d ignore"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <DockPanel>
+        <Grid Margin="100">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="300" />
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"   Grid.Row="0" Margin="0,0,65,0">
+                    <TextBlock  Text="SMS Type:" FontWeight="Bold" Margin="5"/>
+                    <ComboBox ItemsSource="{Binding SmsTypeList}" DisplayMemberPath="Title" SelectedValue="{Binding StatusOperate,Mode=TwoWay}" SelectedValuePath="Key" MinWidth="150" Margin="5"/>
+                    <TextBox  Text="{Binding StatusOperate,Mode=TwoWay,NotifyOnTargetUpdated=True}" IsReadOnly="True" Width="60" Height="30" Margin="5"/>
+
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"   Grid.Row="0" Margin="0,0,65,0">
+                    <TextBlock  Text="OperateTranDtlRID:" FontWeight="Bold" Margin="5"/>
+                    <TextBox Text="{Binding OperateTranDtlRID,Mode=TwoWay}" Width="100" Height="30" Margin="5"></TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"   Grid.Row="0" Margin="0,0,65,0">
+                    <TextBlock  Text="SectionNo:" FontWeight="Bold" Margin="5"/>
+                    <TextBox Text="{Binding SectionNo,Mode=TwoWay}" Width="100" Height="30" Margin="5"></TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"   Grid.Row="0" Margin="0,0,65,0">
+                    <TextBlock  Text="IsUpdateRatio:" FontWeight="Bold" Margin="5"/>
+                    <CheckBox IsChecked="{Binding IsUpdateRatio}" Margin="5"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel HorizontalAlignment="Left"  Orientation="Horizontal" Margin="0,5,0,0" Grid.Row="1">
+                <Button x:Name="btnConfirm" Command="{Binding OpSMSCommand}" 
+                        Content="{x:Static lang:Lang.btnConfirm}" IsEnabled="{Binding IsEnabledConfirm}" MinWidth="100" Margin="0,0,5,0" />
+                <Button x:Name="btnCancel" Command="{Binding CancelCommand}" Content="{x:Static lang:Lang.global_btnCancel}"  MinWidth="100" Margin="0,0,5,0" />
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</local:BaseCore>

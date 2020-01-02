@@ -1,0 +1,21 @@
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
+
+namespace RollsMary.Data.RequestModels.Base {
+
+    [DataContract]
+    public class GetAgentInfoForRollingUCRt : BaseRt {
+
+        [DataMember]
+        public string pAgentCodeIn { get; set; }
+
+        [DataMember]
+        public int pCompNo { get; set; }
+
+        [DataMember]
+        public string pCageCodeIn { get; set; }
+
+        [DataMember]
+        public string pCardCode { get; set; }
+    }
+}

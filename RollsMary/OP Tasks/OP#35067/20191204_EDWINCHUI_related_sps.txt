@@ -1,0 +1,2 @@
+[apiGet].[SUNCRM_GetAgentCalendar]
+[apiGet].[SUNCRM_GetAgentActivityList]

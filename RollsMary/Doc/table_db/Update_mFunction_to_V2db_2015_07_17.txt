@@ -1,0 +1,158 @@
+﻿/*
+Run this script on:
+
+192.168.0.149.RollsMary    -  This database will be modified
+
+to synchronize it with:
+
+gz-sql08r2\SQL2012.RollsMary
+
+You are recommended to back up your database before running this script
+
+Script created by SQL Data Compare version 10.2.3 from Red Gate Software Ltd at 2015/7/17 12:30:51
+
+*/
+		
+SET NUMERIC_ROUNDABORT OFF
+GO
+SET ANSI_PADDING, ANSI_WARNINGS, CONCAT_NULL_YIELDS_NULL, ARITHABORT, QUOTED_IDENTIFIER, ANSI_NULLS, NOCOUNT ON
+GO
+SET DATEFORMAT YMD
+GO
+SET XACT_ABORT ON
+GO
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE
+GO
+BEGIN TRANSACTION
+-- Pointer used for text / image updates. This might not be needed, but is declared here just in case
+DECLARE @pv binary(16)
+
+-- Update rows in [dbo].[mFunction]
+
+--wStatus='T'
+UPDATE [dbo].[mFunction] SET [wStatus]='T' WHERE [wFunctionCd]='BUYCHIPCURRMTH' AND [wActionType]='EXPORT' --OK
+UPDATE [dbo].[mFunction] SET [wStatus]='T' WHERE [wFunctionCd]='COUNTERBAL' AND [wActionType]='EXPORT' --OK
+
+--UPDATE / UPDATEPRINT
+
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='BUYCHIPDTL' AND [wActionType]='UPDATE' --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='CREDITDTL' AND [wActionType]='UPDATE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='CUSTOMERTELBDTL' AND [wActionType]='UPDATE' --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='DRINKBFLST' AND [wActionType]='UPDATE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='IOUBONUSLST' AND [wActionType]='UPDATE' --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='IOUPENALTYADJDTL_F' AND [wActionType]='UPDATE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='IOUPENALTYADJDTL_IOU' AND [wActionType]='UPDATE' --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='IOUPENALTYADJDTL_Y' AND [wActionType]='UPDATE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='IOUPENALTYSETDTL' AND [wActionType]='UPDATE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='IOUPENALTYSETUPD' AND [wActionType]='UPDATE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='POPUPSMSPREVIEW' AND [wActionType]='UPDATE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='ROLLINGMONTHLYADJUSTLST' AND [wActionType]='UPDATE' --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='SETTLEITEMSETDRINKLST' AND [wActionType]='UPDATE' --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='SETTLEITEMSETLST' AND [wActionType]='UPDATE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='SETTLEITEMSETOTHERDTL' AND [wActionType]='UPDATE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='TABLETRANDTL' AND [wActionType]='UPDATE'  --ok
+
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='MARKERDTL' AND [wActionType]='UPDATEPRINT'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='MARKERDTL_C' AND [wActionType]='UPDATEPRINT' --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='SPECIALMARKERDTL_F' AND [wActionType]='UPDATEPRINT' --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='SPECIALMARKERDTL_Y' AND [wActionType]='UPDATEPRINT' --ok
+
+--DELETE
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='BUYCHIPDTL' AND [wActionType]='DELETE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='IOUPENALTYADJDTL_F' AND [wActionType]='DELETE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='IOUPENALTYADJDTL_IOU' AND [wActionType]='DELETE' --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='IOUPENALTYADJDTL_Y' AND [wActionType]='DELETE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='IOUPENALTYSETDTL' AND [wActionType]='DELETE'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='SETTLEITEMSETOTHERDTL' AND [wActionType]='DELETE'  --ok
+
+
+
+--SEARCH
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='TELBSMSENQUIRY' AND [wActionType]='SEARCH'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='SMSENQUIRY' AND [wActionType]='SEARCH'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='OPERATESMSENQUIRY' AND [wActionType]='SEARCH'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='FOREIGNSMSENQUIRY' AND [wActionType]='SEARCH'  --ok
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='BPLAYSMSENQUIRY' AND [wActionType]='SEARCH'  --ok
+
+--sms
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='OPERATETRANSMSLST' AND [wActionType]='SMS'  --ok
+
+--授權人
+UPDATE [dbo].[mFunction] SET [wChkAuthStaffCard]='Y' WHERE [wFunctionCd]='SETTLETRANLST' AND [wActionType]='SEARCH'  --ok
+
+--PRINT
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='CHIPSTORE1RPT' AND [wActionType]='PRINT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='CHIPSTORE2RPT' AND [wActionType]='PRINT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RMARKERRPT' AND [wActionType]='PRINT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='ROLLING2RPT' AND [wActionType]='PRINT'
+
+--EXPORT
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='CHIPSTORE2RPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RMARKERTRANRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RMARKRETTYFLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RMARKRETTYLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RMARKRETTYOLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RNEWAGECREDROLRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RNOMARKERLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='ROLLING1RPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='CHIPSTORE1RPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='ROPERATEEXTERNALRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RPTCREDITTRANRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RRANKTWINLOSSRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RREMITTANCERPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RREMOTEOPERATIONRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RROLLINGDAILYRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RROLLINGLISTDTLRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RROVETRANRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RRPTMTHINTERESTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RSETTTRANINSLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RSMSTYPERPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RSPECIALMARKERRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RSPECIALMARKERRPT' AND [wActionType]='PRINT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RSPECMARKLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RSPECMARKTRANRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RSUGTRANSTATRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RTOPVIPROLLTREERPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RUSERENQUIRYLOGRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RVIPINOUTTIMERPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RVIPUSAGERPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RAGBOOKINGPRORPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RAGCREOV1KROLUNRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RAGECHIBOMTHMARRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RAGECREDAMOURPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RAGENTINFORPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RAGENTLEVELLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RAGENTLOCKRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RAGEXWITHOUTROLLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RAGFIRCHECKININRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RAGWLYEARMTHRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RBONUSGIFTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RCHIPTRANRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RCOUNTERBALAUDITRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RCREDANDROLLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RCREDITCONTROL_STATUS_LIST_RPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RCREDITCONTROLRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RCUSTSTAYINFORPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RCUSTWINLOSSRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RDISPLAYOV1MRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='REPORTSUMMARY' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='REPORTSUMMARY' AND [wActionType]='PRINT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='REXPENSEBFRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='REXPENSEBFSUMRPT' AND [wActionType]='PRINT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RFOLZZSACCRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RFOODDRINKBFRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RFORSPECIALMARKERRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RFORSPECIALMARKERRPT' AND [wActionType]='PRINT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RFORSPECMARKLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RFORSPECMARKTRANRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RGAMINGCOMMISRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RIOUPENALTYSTARPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RIOUPENASETTLERPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RLA30DFIRMARKRACCRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RMARKERLSTRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RMARKERLSTTRANRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='RMARKERRPT' AND [wActionType]='EXPORT'
+UPDATE [dbo].[mFunction] SET [wChkStaffCard]='Y' WHERE [wFunctionCd]='MONTHENDADJUST' AND [wActionType]='EXPORT'
+-- Operation applied to 115 rows out of 115
+COMMIT TRANSACTION
+GO
