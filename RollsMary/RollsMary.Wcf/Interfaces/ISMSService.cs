@@ -68,5 +68,20 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetOneTimePassword")]
         string SetOneTimePassword(SetOneTimePWRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetManualPendingSMSList")]
+        GetManualPendingSMSListRp GetManualPendingSMSList(GetManualPendingSMSListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSQueProcsByRowID")]
+        GetSMSQueProcsByRowIDRp GetSMSQueProcsByRowID(GetSMSQueProcsByRowIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSUNERPSMSQueProcs")]
+        SetSUNERPSMSQueProcsRp SetSUNERPSMSQueProcs(SetSUNERPSMSQueProcsRt pRt);
     }
 }

@@ -171,6 +171,15 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			pErrMsg = ((string)(result.GetParameterValue(10)));
 			return ((ISingleResult<SetPokerTranCentreResponseResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetSMSQueProcs")]
+		public ISingleResult<SetSMSQueProcsResult> SetSMSQueProcs([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsReturnRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pActionType, pMainCompNo, pTestMode, pIsReturnRID, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((ISingleResult<SetSMSQueProcsResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetDocumentByCategoryDocTypeResult
@@ -1693,6 +1702,32 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		private System.Nullable<long> _RowID;
 		
 		public SetPokerTranCentreResponseResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetSMSQueProcsResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetSMSQueProcsResult()
 		{
 		}
 		

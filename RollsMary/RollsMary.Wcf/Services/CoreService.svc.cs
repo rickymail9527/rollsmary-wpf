@@ -1598,11 +1598,11 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 CoreInfo _info = new CoreInfo();
-                _rp.wLst = _info.GetSMSDisplayTypeList(ref _msg);
+                _rp.wResult = _info.GetSMSDisplayTypeList(ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
+                _rp.wResult = null;
             }
 
             return _rp;

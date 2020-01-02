@@ -1,0 +1,4 @@
+[SUNERP].[spq].[GetAgentListByAgentCodeIns]
+[SUNERP].[spq].[spq.GetSMSQueProcsByRowID]
+[SUNERP].[spq].[GetManualPendingSMSList]
+[SUNERP].[spq].[SetSMSQueProcs]

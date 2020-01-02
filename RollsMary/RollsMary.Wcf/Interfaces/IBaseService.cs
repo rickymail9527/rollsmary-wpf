@@ -931,6 +931,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentListByAgentCodeIns")]
+        GetAgentListByAgentCodeInsRp GetAgentListByAgentCodeIns(GetAgentListByAgentCodeInsRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SUNCRM_GetAgentCalendar")]
         SUNCRM_GetAgentCalendarRp SUNCRM_GetAgentCalendar(SUNCRM_GetAgentCalendarRt pRt);
 

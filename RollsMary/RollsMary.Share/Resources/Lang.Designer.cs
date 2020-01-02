@@ -1033,6 +1033,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 手動預設SMS排隊列表.
+        /// </summary>
+        public static string action_SMS_MANUAL_LIST_type {
+            get {
+                return ResourceManager.GetString("action_SMS_MANUAL_LIST_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 手動SMS.
         /// </summary>
         public static string action_SMS_MANUAL_type {
@@ -30712,6 +30721,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 刪除失敗.
+        /// </summary>
+        public static string txtDeleteSMSFail {
+            get {
+                return ResourceManager.GetString("txtDeleteSMSFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 刪除成功.
+        /// </summary>
+        public static string txtDeleteSMSSuccess {
+            get {
+                return ResourceManager.GetString("txtDeleteSMSSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 刪除備註.
         /// </summary>
         public static string txtDelRemark {
@@ -40286,6 +40313,42 @@ namespace RollsMary.Share.Resources {
         public static string txtManualFilterTitle {
             get {
                 return ResourceManager.GetString("txtManualFilterTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 預設發送必須大過現在時間。.
+        /// </summary>
+        public static string txtManualScheduleSMSSendDateNotFuture {
+            get {
+                return ResourceManager.GetString("txtManualScheduleSMSSendDateNotFuture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請輸入預設發送。.
+        /// </summary>
+        public static string txtManualScheduleSMSSendMissingDate {
+            get {
+                return ResourceManager.GetString("txtManualScheduleSMSSendMissingDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請輸入短訊內容。.
+        /// </summary>
+        public static string txtManuaSMSSendMissingMessage {
+            get {
+                return ResourceManager.GetString("txtManuaSMSSendMissingMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請輸入戶口/短訊號碼。.
+        /// </summary>
+        public static string txtManuaSMSSendMissingRecipients {
+            get {
+                return ResourceManager.GetString("txtManuaSMSSendMissingRecipients", resourceCulture);
             }
         }
         
@@ -50193,6 +50256,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 手動預設SMS排隊列表.
+        /// </summary>
+        public static string txtPopupSMSManualPendingListTitle {
+            get {
+                return ResourceManager.GetString("txtPopupSMSManualPendingListTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 發送短訊預覽.
         /// </summary>
         public static string txtPopupSMSPreview {
@@ -56963,6 +57035,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 預設發送.
+        /// </summary>
+        public static string txtScheduleSend {
+            get {
+                return ResourceManager.GetString("txtScheduleSend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SCM客人概況.
         /// </summary>
         public static string txtSCMCustStatus {
@@ -59281,6 +59362,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSMSOperateUpRatio {
             get {
                 return ResourceManager.GetString("txtSMSOperateUpRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 排隊中的手動SMS.
+        /// </summary>
+        public static string txtSMSPendingManual {
+            get {
+                return ResourceManager.GetString("txtSMSPendingManual", resourceCulture);
             }
         }
         
@@ -65369,6 +65459,24 @@ namespace RollsMary.Share.Resources {
         public static string txtUpdateScope {
             get {
                 return ResourceManager.GetString("txtUpdateScope", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 更新失敗.
+        /// </summary>
+        public static string txtUpdateSMSFail {
+            get {
+                return ResourceManager.GetString("txtUpdateSMSFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 更新成功.
+        /// </summary>
+        public static string txtUpdateSMSSuccess {
+            get {
+                return ResourceManager.GetString("txtUpdateSMSSuccess", resourceCulture);
             }
         }
         
@@ -76646,6 +76754,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPSCMV3TELEBETTRANPLAYTYPEINFO_Core {
             get {
                 return ResourceManager.GetString("typePOPUPSCMV3TELEBETTRANPLAYTYPEINFO_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 手動預設SMS排隊列表.
+        /// </summary>
+        public static string typePOPUPSMSPENDINGLIST_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPSMSPENDINGLIST_Core", resourceCulture);
             }
         }
         

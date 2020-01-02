@@ -564,12 +564,14 @@
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCardRp.cs" />
     <Compile Include="ResponseModels\Agent\SetPokerAgentLevelRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentListByAgentCodeInsRp.cs" />
     <Compile Include="ResponseModels\Base\GetLookUpItemListByTypesRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByCategoryDocTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetExpTranCard_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSHistoryBySMSTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSLang_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSTemplateByTemplatePrefixRp.cs" />
+    <Compile Include="ResponseModels\SMS\SetSUNERPSMSQueProcsRp.cs" />
     <Compile Include="ResponseModels\Base\SUNCRM_GetAgentActivityCountRp.cs" />
     <Compile Include="ResponseModels\Base\SUNCRM_GetAgentActivityListRp.cs" />
     <Compile Include="ResponseModels\Base\SUNCRM_GetAgentCalendarRp.cs" />
@@ -1742,6 +1744,8 @@
     <Compile Include="ResponseModels\SMSOperateDb\SetTransferSMSRp.cs" />
     <Compile Include="ResponseModels\SMS\BaseSMSListRp.cs" />
     <Compile Include="ResponseModels\SMS\BaseSMSRp.cs" />
+    <Compile Include="ResponseModels\SMS\GetSMSQueProcsByRowIDRp.cs" />
+    <Compile Include="ResponseModels\SMS\GetManualPendingSMSListRp.cs" />
     <Compile Include="ResponseModels\SMS\GetDataTableRp.cs" />
     <Compile Include="ResponseModels\SMS\GetListStringRp.cs" />
     <Compile Include="ResponseModels\SMS\SetTransferSMSRp.cs" />

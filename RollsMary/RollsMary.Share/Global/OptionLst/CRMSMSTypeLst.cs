@@ -1,6 +1,4 @@
-﻿using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
-using RollsMary.Share.Resources;
+﻿using RollsMary.Share.Models;
 using System.Collections.Generic;
 
 namespace RollsMary.Share.Global.OptionLst {
@@ -9,7 +7,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> _lst = new List<Option>();
 
         static CRMSMSTypeLst() {
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_ADDITIONALEXPENSESBOOKING.ToString(), Title = Lang.SMS_CRM_ADDITIONALEXPENSESBOOKING });
+            /*_lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_ADDITIONALEXPENSESBOOKING.ToString(), Title = Lang.SMS_CRM_ADDITIONALEXPENSESBOOKING });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_ADDITIONALEXPENSESBOOKING_REFUND.ToString(), Title = Lang.SMS_CRM_ADDITIONALEXPENSESBOOKING_REFUND });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING.ToString(), Title = Lang.SMS_CRM_AIRTICKETBOOKING });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING_CANCEL.ToString(), Title = Lang.SMS_CRM_AIRTICKETBOOKING_CANCEL });
@@ -67,7 +65,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN.ToString(), Title = Lang.SMS_CRM_INV_CUSTWINLOSS_OPEN });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER.ToString(), Title = Lang.SMS_STORE_CRM_CASHTRANSFER });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER.ToString(), Title = Lang.SMS_CRM_PURCHASE_REMINDER });
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_DEPTRESPROOM.ToString(), Title = Lang.SMS_CRM_DEPTRESPROOM });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_DEPTRESPROOM.ToString(), Title = Lang.SMS_CRM_DEPTRESPROOM });*/
         }
 
         public static List<Option> Options {

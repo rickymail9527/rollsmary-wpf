@@ -419,5 +419,17 @@ namespace RollsMary.SMS.ViewModel {
 
             await __repository.SetOneTimePassword(pRt);
         }
+
+        public async Task<GetManualPendingSMSListRp> GetManualPendingSMSListAsync(GetManualPendingSMSListRt pRt) {
+            return await __repository.GetManualPendingSMSListAsync(pRt);
+        }
+
+        public async Task<GetSMSQueProcsByRowIDRp> GetSMSQueProcsByRowIDAsync(GetSMSQueProcsByRowIDRt pRt) {
+            return await __repository.GetSMSQueProcsByRowIDAsync(pRt);
+        }
+
+        public async Task<SetSUNERPSMSQueProcsRp> SetSUNERPSMSQueProcsAsync(SetSUNERPSMSQueProcsRt pRt) {
+            return await __repository.SetSUNERPSMSQueProcsAsync(pRt);
+        }
     }
 }

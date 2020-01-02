@@ -200,5 +200,52 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtnList;
         }
+
+        public GetManualPendingSMSListRp GetManualPendingSMSList(GetManualPendingSMSListRt pRt) {
+            GetManualPendingSMSListRp _rp = new GetManualPendingSMSListRp();
+
+            try {
+                SMSInfo _info = new SMSInfo();
+                _rp.wLst = _info.GetManualPendingSMSList(pRt);
+                _rp.msg = "OK";
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? string.Empty);
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetSMSQueProcsByRowIDRp GetSMSQueProcsByRowID(GetSMSQueProcsByRowIDRt pRt) {
+            GetSMSQueProcsByRowIDRp _rp = new GetSMSQueProcsByRowIDRp();
+            string _msg = String.Empty;
+
+            try {
+                SMSInfo _info = new SMSInfo();
+                _rp.wResult = _info.GetSMSQueProcsByRowID(pRt);
+                _rp.msg = "OK";
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+
+            return _rp;
+        }
+
+        public SetSUNERPSMSQueProcsRp SetSUNERPSMSQueProcs(SetSUNERPSMSQueProcsRt pRt) {
+            SetSUNERPSMSQueProcsRp _rp = new SetSUNERPSMSQueProcsRp();
+            string _msg = null;
+            int? _ErrCode = null;
+            try {
+                SMSInfo _info = new SMSInfo();
+                _info.SetSUNERPSMSQueProcs(pRt, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
     }
 }

@@ -50,7 +50,7 @@ namespace RollsMary.Enquiry.ViewModel {
             SearchSMSSeqNoCommand = new RelayCommand(OnSearchSMSData);
             ResendSMSCommand = new RelayCommand<GetSMSDtlResult>(OnResendSMS);
             SMSCommand = new RelayCommand(OnSendSMS);
-
+            PendingSMSCommand = new RelayCommand(OnPendingSendSMS);
             __searchSeqNo = false;
             wYearMax = wYear = DateTime.UtcNow.AddHours(8).Year;
             wMonth = DateTime.UtcNow.AddHours(8).Month;
@@ -182,7 +182,8 @@ namespace RollsMary.Enquiry.ViewModel {
             set { Set(() => IsEnableSMSManual, ref _IsEnableSMSManual, value); }
         }
 
-
+        private Visibility _VisScheduleSend = Visibility.Visible;
+        public Visibility VisScheduleSend { get { return _VisScheduleSend; } set { Set(() => VisScheduleSend, ref _VisScheduleSend, value); } }
         #region 訊息唯一碼
 
         private UcCompanyViewModel _UcCompanyVM;
@@ -245,6 +246,8 @@ namespace RollsMary.Enquiry.ViewModel {
 
         public ICommand SMSCommand { get; set; }
 
+        public ICommand PendingSMSCommand { get; set; }
+
         public ICommand ResendSMSCommand { get; set; }
 
         #endregion
@@ -287,7 +290,9 @@ namespace RollsMary.Enquiry.ViewModel {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == "SMS_MANUAL") {
-                CreatePopup(typeof(PopupSMSPreviewView), SMSTemplateType.SMS_MANUAL.ToString(), new ModelBase() { });
+                CreatePopup(typeof(PopupSMSPreviewView), SMSTemplateType.SMS_MANUAL, new ModelBase() { });
+            } else if (pActionType == "SMS_MANUAL_LIST") {
+                CreatePopup(typeof(PopupSMSPendingListView), SMSTemplateType.SMS_MANUAL, new ModelBase() { }, true);
             } else {
                 if (__searchSeqNo == false) {
                     SaveLog(false);
@@ -372,6 +377,7 @@ namespace RollsMary.Enquiry.ViewModel {
                 base.TitleName = Lang.typeOPERATESMSENQUIRY_Core;
                 TitleName = Lang.typeOPERATESMSENQUIRY_Core;
                 FunctionCd = ViewModelCode.OPERATESMSENQUIRY;
+                VisScheduleSend = Visibility.Collapsed;
                 _spvm.UcList1VM.ItemList = OperateSMSTypeLst.Options;
             }
             //SMS查詢(海外)
@@ -646,6 +652,10 @@ namespace RollsMary.Enquiry.ViewModel {
             Check_ActionCodeProcess("SMS_MANUAL", new ModelBase() { }, this.FunctionCd);
         }
 
+        private void OnPendingSendSMS() {
+            //CreatePopup(typeof(PopupSMSPreviewView), SMSTemplateType.SMS_MANUAL.ToString(), new ModelBase() { });
+            Check_ActionCodeProcess("SMS_MANUAL_LIST", new ModelBase() { }, this.FunctionCd);
+        }
         #endregion
     }
 }

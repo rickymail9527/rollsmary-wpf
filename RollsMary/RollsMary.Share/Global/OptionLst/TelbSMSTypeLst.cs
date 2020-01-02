@@ -1,6 +1,4 @@
-﻿using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
-using RollsMary.Share.Resources;
+﻿using RollsMary.Share.Models;
 using System.Collections.Generic;
 
 namespace RollsMary.Share.Global.OptionLst {
@@ -9,7 +7,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> _lst = new List<Option>();
 
         static TelbSMSTypeLst() {
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_NEWCUSTOMER.ToString(), Title = Lang.global_btnNewWinLossTran });
+            /*_lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_NEWCUSTOMER.ToString(), Title = Lang.global_btnNewWinLossTran });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_RESETPW.ToString(), Title = Lang.txtResetPwd });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_RESENDPW.ToString(), Title = Lang.txtResendPwd });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_OTBUYCHIP.ToString(), Title = Lang.txtOneTimeBuyChip });
@@ -26,7 +24,7 @@ namespace RollsMary.Share.Global.OptionLst {
             //OP#20113 電投戶口錢包 
             //電投戶口錢包(好E投買點)
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT.ToString(), Title = Lang.txtTelbWalletAgentAssignPoint });
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT.ToString(), Title = Lang.txtTelbWalletCustFundOut });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT.ToString(), Title = Lang.txtTelbWalletCustFundOut });*/
         }
 
         public static List<Option> Options {

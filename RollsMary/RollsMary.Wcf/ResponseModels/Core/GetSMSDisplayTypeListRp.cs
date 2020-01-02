@@ -6,6 +6,6 @@ namespace RollsMary.Wcf.ResponseModels.Core {
     public class GetSMSDisplayTypeListRp : BaseRp {
 
         [DataMember]
-        public List<GetSMSDisplayTypeListResult> wLst { get; set; }
+        public Dictionary<string, List<GetSMSDisplayTypeListResult>> wResult { get; set; }
     }
 }

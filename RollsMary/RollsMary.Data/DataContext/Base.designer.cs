@@ -1240,6 +1240,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetUsrInfo_ByRowIDResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentListByAgentCodeIns")]
+		public ISingleResult<GetAgentListByAgentCodeInsResult> GetAgentListByAgentCodeIns([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4000)")] string pAgentCodeIns)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIns);
+			return ((ISingleResult<GetAgentListByAgentCodeInsResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentByAgentCodeResult
@@ -61203,6 +61210,140 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wEmail != value))
 				{
 					this._wEmail = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentListByAgentCodeInsResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _WrittenLang;
+		
+		private int _AgentLevel;
+		
+		private string _LineGrp;
+		
+		private string _AgentCName;
+		
+		private string _AgentEName;
+		
+		private string _AgentCode;
+		
+		public GetAgentListByAgentCodeInsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WrittenLang", DbType="VarChar(50)")]
+		public string WrittenLang
+		{
+			get
+			{
+				return this._WrittenLang;
+			}
+			set
+			{
+				if ((this._WrittenLang != value))
+				{
+					this._WrittenLang = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentLevel", DbType="Int NOT NULL")]
+		public int AgentLevel
+		{
+			get
+			{
+				return this._AgentLevel;
+			}
+			set
+			{
+				if ((this._AgentLevel != value))
+				{
+					this._AgentLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LineGrp", DbType="NVarChar(10)")]
+		public string LineGrp
+		{
+			get
+			{
+				return this._LineGrp;
+			}
+			set
+			{
+				if ((this._LineGrp != value))
+				{
+					this._LineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentEName", DbType="NVarChar(40)")]
+		public string AgentEName
+		{
+			get
+			{
+				return this._AgentEName;
+			}
+			set
+			{
+				if ((this._AgentEName != value))
+				{
+					this._AgentEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string AgentCode
+		{
+			get
+			{
+				return this._AgentCode;
+			}
+			set
+			{
+				if ((this._AgentCode != value))
+				{
+					this._AgentCode = value;
 				}
 			}
 		}

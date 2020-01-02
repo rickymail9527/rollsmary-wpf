@@ -30288,7 +30288,7 @@
     <value>現金</value>
   </data>
   <data name="txtFollowAction" xml:space="preserve">
-    <value>跟進動作</value>
+    <value>跟進行動</value>
   </data>
   <data name="txtReturnLastMonthRolling" xml:space="preserve">
     <value>退上月碼</value>
@@ -33215,9 +33215,6 @@
   <data name="txtRollType" xml:space="preserve">
     <value>本金類型</value>
   </data>
-  <data name="txtFollowAction" xml:space="preserve">
-    <value>跟進行動</value>
-  </data>
   <data name="typeCRMBAR_CONSUMPTION_Core" xml:space="preserve">
     <value>可禮遇數</value>
   </data>
@@ -33265,5 +33262,44 @@
   </data>
   <data name="txtVIPCompany" xml:space="preserve">
     <value>酒店會員</value>
+  </data>
+  <data name="txtScheduleSend" xml:space="preserve">
+    <value>預設發送</value>
+  </data>
+  <data name="txtSMSPendingManual" xml:space="preserve">
+    <value>排隊中的手動SMS</value>
+  </data>
+  <data name="txtPopupSMSManualPendingListTitle" xml:space="preserve">
+    <value>手動預設SMS排隊列表</value>
+  </data>
+  <data name="txtDeleteSMSFail" xml:space="preserve">
+    <value>刪除失敗</value>
+  </data>
+  <data name="txtDeleteSMSSuccess" xml:space="preserve">
+    <value>刪除成功</value>
+  </data>
+  <data name="txtUpdateSMSFail" xml:space="preserve">
+    <value>更新失敗</value>
+  </data>
+  <data name="txtUpdateSMSSuccess" xml:space="preserve">
+    <value>更新成功</value>
+  </data>
+  <data name="txtManualScheduleSMSSendDateNotFuture" xml:space="preserve">
+    <value>預設發送必須大過現在時間。</value>
+  </data>
+  <data name="txtManualScheduleSMSSendMissingDate" xml:space="preserve">
+    <value>請輸入預設發送。</value>
+  </data>
+  <data name="txtManuaSMSSendMissingMessage" xml:space="preserve">
+    <value>請輸入短訊內容。</value>
+  </data>
+  <data name="txtManuaSMSSendMissingRecipients" xml:space="preserve">
+    <value>請輸入戶口/短訊號碼。</value>
+  </data>
+  <data name="action_SMS_MANUAL_LIST_type" xml:space="preserve">
+    <value>手動預設SMS排隊列表</value>
+  </data>
+  <data name="typePOPUPSMSPENDINGLIST_Core" xml:space="preserve">
+    <value>手動預設SMS排隊列表</value>
   </data>
 </root>

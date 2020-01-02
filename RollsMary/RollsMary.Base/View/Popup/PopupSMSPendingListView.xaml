@@ -1,0 +1,81 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.Popup.PopupSMSPendingListView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:c="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+        mc:Ignorable="d ignore">
+
+    <DockPanel HorizontalAlignment="Stretch">
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyLst"/>
+            <uc:UcBusyCtrl x:Key="BusyDtl"/>
+            <uc:UcBusyCtrl x:Key="BusyMsg" />
+        </DockPanel.Resources>
+        <DockPanel DockPanel.Dock="Top" LastChildFill="False">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </DockPanel>
+        <StackPanel Orientation="Vertical">
+            <AdornerDecorator>
+                
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Bottom">
+                        <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+                    </DockPanel>
+                    <AdornerDecorator>
+                        <b:ListViewEx x:Name="lvSMSList" ItemsSource="{Binding SMSLst}"                                       
+                            SelectionMode="Single" SelectedItem="{Binding SMSResult}"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                            ScrollViewer.VerticalScrollBarVisibility="Visible" Tag="GetSMSResult"
+                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                            b:AdornerBehaviour.Control="{StaticResource BusyLst}">
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button
+                                                Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wSMSDateTime}"
+                                                        DisplayMemberBinding="{Binding ActionDT, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtSMSContent}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="3">
+                                                    <TextBox MaxHeight="250" Width="300" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto">
+                                                        <TextBox.Text>
+                                                            <MultiBinding StringFormat="{}{0}&#x0d;&#x0a;{1}">
+                                                                <Binding Path="Message"/>
+                                                                <Binding Path="Remark"/>
+                                                            </MultiBinding>
+                                                        </TextBox.Text>
+                                                    </TextBox>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </AdornerDecorator>
+                </DockPanel>
+            </AdornerDecorator>
+        </StackPanel>
+    </DockPanel>
+</local:BaseCore>

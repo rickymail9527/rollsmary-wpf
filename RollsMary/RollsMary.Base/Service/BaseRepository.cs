@@ -2636,6 +2636,17 @@ namespace RollsMary.Base.Service {
                 }
             }
         }
+
+        public async Task<GetAgentListByAgentCodeInsRp> GetAgentListByAgentCodeInsAsync(GetAgentListByAgentCodeInsRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.GetAgentListByAgentCodeInsAsync(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
         #endregion
 
         #region "SUNERP Warehouse"

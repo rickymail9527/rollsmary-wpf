@@ -1220,12 +1220,11 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
-        public List<GetSMSDisplayTypeListResult> GetSMSDisplayTypeList(ref string pMsg) {
-            List<GetSMSDisplayTypeListResult> _rtnList = null;
+        public Dictionary<string, List<GetSMSDisplayTypeListResult>> GetSMSDisplayTypeList(ref string pMsg) {
+            Dictionary<string, List<GetSMSDisplayTypeListResult>> _rtnList = null;
             try {
                 using (CoreDataContext _dc = new CoreDataContext(SUNERPRptConnectionString)) {
-                    //pRt.pToCurrCode = (string.IsNullOrEmpty(pRt.pToCurrCode)) ? "HKD" : (pRt.pToCurrCode == "*") ? "" : pRt.pToCurrCode;
-                    _rtnList = _dc.GetSMSDisplayTypeList().ToList();
+                    _rtnList = _dc.GetSMSDisplayTypeList().GroupBy(r => r.Category).ToDictionary(r => r.Key, r => r.ToList());
                 }
                 pMsg = "OK";
                 return _rtnList;

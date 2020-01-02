@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.SMS {
         private string opDbConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMary_OperateConnectionString;
         private string crmDbConnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string SUNERPRptConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
         private int? __roomId;
         private struct __SMSUserType {
             public const string Agent = "AGENT";
@@ -7483,6 +7484,50 @@ namespace RollsMary.Data.Infos.SMS {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetSMSRecovery", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetManualPendingSMSListResult> GetManualPendingSMSList(GetManualPendingSMSListRt pRt) {
+            try {
+                using (SMSDataContext _dc = new SMSDataContext(SUNERPRptConnectionString)) {
+
+                    return _dc.GetManualPendingSMSList(pRt.pStartDateTime, pRt.pEndDateTime, pRt.pPage, pRt.pPageSize).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetManualPendingSMSList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetSMSQueProcsByRowIDResult GetSMSQueProcsByRowID(GetSMSQueProcsByRowIDRt pRt) {
+            try {
+                using (SMSDataContext _dc = new SMSDataContext(SUNERPRptConnectionString)) {
+                    return _dc.GetSMSQueProcsByRowID(pRt.pRowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetSMSQueProcsByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetSUNERPSMSQueProcs(SetSUNERPSMSQueProcsRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (SMSDataContext _dc = new SMSDataContext(SUNERPRptConnectionString)) {
+                    XElement pXMLHdr = null;
+                    string _pXMLHdrStr = Transform.ToXML<SetSUNERPSMSQueProcsXML>(pRt.pXML).InnerXml;
+                    pXMLHdr = XElement.Parse(_pXMLHdrStr);
+
+
+                    _dc.SetSMSQueProcs(pXMLHdr, pRt.bActionType, pRt.bMainCompNo, 0, 'N', "", ref pErrCode, ref pMsg).Any();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetSUNERPSMSQueProcs", _ex);
                 throw new Exception(_ex.Message);
             }
         }

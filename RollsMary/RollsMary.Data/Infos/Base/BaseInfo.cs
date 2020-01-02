@@ -3452,13 +3452,27 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
-        public Dictionary<string, List<GetLookUpItemListByTypesResult>> GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt, ref string pMsg) {
+        public Dictionary<string, List<GetLookUpItemListByTypesResult>> GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt, out string pMsg) {
             Dictionary<string, List<GetLookUpItemListByTypesResult>> _rtnList = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerpRpt)) {
                     _rtnList = _dc.GetLookUpItemListByTypes(pRt.pRecTypes).GroupBy(r => r.RecType).ToDictionary(r => r.Key, r => r.ToList());
                 }
-                pMsg = "OK";
+                pMsg = null;
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentListByAgentCodeInsResult> GetAgentListByAgentCodeIns(GetAgentListByAgentCodeInsRt pRt, out string pMsg) {
+            List<GetAgentListByAgentCodeInsResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerpRpt)) {
+                    _rtnList = _dc.GetAgentListByAgentCodeIns(pRt.pAgentCodeIns).ToList();
+                }
+                pMsg = null;
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -3587,12 +3601,12 @@ namespace RollsMary.Data.Infos.Base {
                     try {
                         ModifyBenefitsRp _apiRtn = Utils.CallApi<ModifyBenefitsRp>(_endPoint, "/benefits/changeBenefitStatus", _rt);
                         if (_apiRtn != null && (_apiRtn.code != 0 || _apiRtn.status_code != 200)) {
-                            if(_apiRtn.code != 0) {
+                            if (_apiRtn.code != 0) {
                                 _apiMsg = "Call Api changeBenefitStatus Failed:" + "code:" + _apiRtn.code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? (",message:" + _apiRtn.message) : string.Empty);
-                            }else if(_apiRtn.status_code != 200) {
+                            } else if (_apiRtn.status_code != 200) {
                                 _apiMsg = "Call Api changeBenefitStatus Failed:" + "status_code:" + _apiRtn.status_code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? (",message:" + _apiRtn.message) : string.Empty);
                             }
-                            
+
                         } else {
                             _apiSuccess = true;
                         }

@@ -182,6 +182,10 @@
     <Compile Include="Global\Constants\IsNew.cs" />
     <Compile Include="Global\Constants\NonStandardLossNotice.cs" />
     <Compile Include="Global\Constants\RecordStatus.cs" />
+    <Compile Include="Global\Constants\SMSDisplayTypeCategory.cs" />
+    <Compile Include="Global\Constants\SUNERPSMSQueueProcsActionType.cs" />
+    <Compile Include="Global\Constants\SUNERPSMSQueueProcsRecStatus.cs" />
+    <Compile Include="Global\Constants\SUNERPSMSType.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
@@ -1077,9 +1081,12 @@
     <Compile Include="Models\DualMonDataModel.cs" />
     <Compile Include="Models\SMS\APISMSModel.cs" />
     <Compile Include="Models\SMS\CustWinLossRemarkModel.cs" />
+    <Compile Include="Models\SMS\GetManualPendingSMSListDomainResult.cs" />
     <Compile Include="Models\SMS\GetOperateTranDtl_PLACEModel.cs" />
     <Compile Include="Models\SMS\SetSMSCentreModel.cs" />
     <Compile Include="Models\SMS\SetSMSPreviewModel.cs" />
+    <Compile Include="Models\SMS\SetSUNERPManualScheduleJsonRequest.cs" />
+    <Compile Include="Models\SMS\SetSUNERPSMSQueProcsJsonRequest.cs" />
     <Compile Include="Models\SMS\SMSAccountTypeUpDownV2Model.cs" />
     <Compile Include="Models\SMS\SMSAgentAuthModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowModel.cs" />
@@ -1106,6 +1113,7 @@
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />
     <Compile Include="Models\SMS\SMSIOURejectModel.cs" />
     <Compile Include="Models\SMS\SMSIOUWarnOneDayToOverdueModel.cs" />
+    <Compile Include="Models\SMS\SMSManualDomainModel.cs" />
     <Compile Include="Models\SMS\SMSMDMonitorLstDinnerMeetingModel.cs" />
     <Compile Include="Models\SMS\SMSMDMonitorLstModel.cs" />
     <Compile Include="Models\SMS\SMSMDMonitorLstNotStandardContactModel.cs" />

@@ -22,6 +22,7 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopUpMDCustomerTargetViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSMSPreviewViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupSMSPendingListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupTransferCentreViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupUploadFileViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupCRMUploadFileViewModel>();
@@ -69,6 +70,7 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupIVRDirectCallViewModel>();
                 SimpleIoc.Default.Register<Popup.PopUpMDCustomerTargetViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSMSPreviewViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupSMSPendingListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupTransferCentreViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupUploadFileViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupCRMUploadFileViewModel>();
@@ -175,6 +177,13 @@ namespace RollsMary.Base.ViewModel {
         public static Popup.PopupSMSPreviewViewModel PopupSMSPreview(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupSMSPreviewViewModel>(pKey);
             Popup.PopupSMSPreviewViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupSMSPreviewViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupSMSPendingListViewModel PopupSMSPendingList(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupSMSPendingListViewModel>(pKey);
+            Popup.PopupSMSPendingListViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupSMSPendingListViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -389,6 +398,7 @@ namespace RollsMary.Base.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupListViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopUpMDCustomerTargetViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupSMSPreviewViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupSMSPendingListViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupTransferCentreViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupUploadFileViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupCRMUploadFileViewModel>();

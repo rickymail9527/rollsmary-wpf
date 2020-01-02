@@ -421,6 +421,7 @@
     <Compile Include="ViewModel\Popup\PopupNameCardViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRemarkViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupScheduleInfoViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupSMSPendingListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSMSPreviewViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupTeamMemberListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupTransferAllTranViewModel.cs" />
@@ -479,6 +480,9 @@
     <Compile Include="ViewModel\UserControls\CRM\UcDateRangeViewModel.cs" />
     <Compile Include="View\Popup\PopupModifyBenefitsView.xaml.cs">
       <DependentUpon>PopupModifyBenefitsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupSMSPendingListView.xaml.cs">
+      <DependentUpon>PopupSMSPendingListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\General\UcBadgeView.xaml.cs">
       <DependentUpon>UcBadgeView.xaml</DependentUpon>
@@ -705,6 +709,10 @@
     <Page Include="View\Popup\PopupModifyBenefitsView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupSMSPendingListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\General\UcBadgeView.xaml">
       <SubType>Designer</SubType>
@@ -1949,12 +1957,6 @@
     <None Include="Service References\BaseService\BaseService23.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService231.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService232.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BaseService\BaseService24.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -2076,6 +2078,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLastActivityRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentListByAgentCodeInsRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLock_ByAgentActionRp.datasource">

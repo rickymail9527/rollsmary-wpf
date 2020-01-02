@@ -14,7 +14,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
 
 
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_TRANSFER_CENTRE.ToString(), Title = Lang.txtTransferCentre });
+            /*_lst.Add(new Option() { Key = SMSTemplateType.SMS_TRANSFER_CENTRE.ToString(), Title = Lang.txtTransferCentre });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOU.ToString(), Title = Lang.global_txtIOU });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOURTN.ToString(), Title = Lang.txtIOURtn });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOU_HOLDCARD.ToString(), Title = Lang.global_txtHoldChipAmt + Lang.global_txtIOU });
@@ -106,7 +106,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             //SUNERP SMS
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECREDITSET.ToString(), Title = Lang.txtSMSAgentProfileCreditSet });
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY.ToString(), Title = Lang.txtSMSAgentProfileConditionSet_MarkerReturnDay });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY.ToString(), Title = Lang.txtSMSAgentProfileConditionSet_MarkerReturnDay });*/
 
 
 

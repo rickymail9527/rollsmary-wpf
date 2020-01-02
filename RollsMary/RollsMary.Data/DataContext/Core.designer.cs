@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.CoreContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
 	public partial class CoreDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -31,12 +31,6 @@ namespace RollsMary.Data.DataContext.CoreContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
-		
-		public CoreDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
-		{
-			OnCreated();
-		}
 		
 		public CoreDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -2780,7 +2774,7 @@ namespace RollsMary.Data.DataContext.CoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -13754,6 +13748,8 @@ namespace RollsMary.Data.DataContext.CoreContext
 		
 		private string _Title;
 		
+		private string _Category;
+		
 		private char _RecStatus;
 		
 		public GetSMSDisplayTypeListResult()
@@ -13804,6 +13800,22 @@ namespace RollsMary.Data.DataContext.CoreContext
 				if ((this._Title != value))
 				{
 					this._Title = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Category", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string Category
+		{
+			get
+			{
+				return this._Category;
+			}
+			set
+			{
+				if ((this._Category != value))
+				{
+					this._Category = value;
 				}
 			}
 		}

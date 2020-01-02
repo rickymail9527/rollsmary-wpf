@@ -3294,15 +3294,31 @@ namespace RollsMary.Wcf.Services {
 
         public GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt) {
             GetLookUpItemListByTypesRp _rp = new GetLookUpItemListByTypesRp();
-            string _msg = string.Empty;
+            string _msg = null;
             try {
                 BaseInfo _info = new BaseInfo();
-                _rp.wResult = _info.GetLookUpItemListByTypes(pRt, ref _msg);
+                _rp.wResult = _info.GetLookUpItemListByTypes(pRt, out _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wResult.Sum(r => r.Value.Count);
             } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? string.Empty);
                 _rp.wResult = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetAgentListByAgentCodeInsRp GetAgentListByAgentCodeIns(GetAgentListByAgentCodeInsRt pRt) {
+            GetAgentListByAgentCodeInsRp _rp = new GetAgentListByAgentCodeInsRp();
+            string _msg = null;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentListByAgentCodeIns(pRt, out _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
             return _rp;

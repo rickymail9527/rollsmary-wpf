@@ -148,6 +148,9 @@
     <None Include="Service References\SMSService\RollsMary.SMS.SMSService.GetDataTableRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SMSService\RollsMary.SMS.SMSService.GetManualPendingSMSListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SMSService\RollsMary.SMS.SMSService.GetSMSLvl1TemplateRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -155,6 +158,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SMSService\RollsMary.SMS.SMSService.GetSMSLvl3TemplateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SMSService\RollsMary.SMS.SMSService.GetSMSQueProcsByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SMSService\RollsMary.SMS.SMSService.SetSUNERPSMSQueProcsRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SMSService\RollsMary.SMS.SMSService.SetTransferSMSRp.datasource">
@@ -192,15 +201,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SMSService\SMSService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SMSService\SMSService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SMSService\SMSService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SMSService\SMSService93.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>

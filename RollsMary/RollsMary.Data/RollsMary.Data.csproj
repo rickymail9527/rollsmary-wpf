@@ -1966,6 +1966,8 @@
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentListByAgentCodeInsRt.cs" />
+    <Compile Include="RequestModels\SMS\SetSUNERPSMSQueProcsRt.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityCountRt.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityListRt.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentCalendarRt.cs" />
@@ -2210,6 +2212,8 @@
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Settlement\GetWynnPointByAgentRt.cs" />
     <Compile Include="RequestModels\Settlement\SetProcessAgentWynnPointSpecialSetRt.cs" />
+    <Compile Include="RequestModels\SMS\GetSMSQueProcsByRowIDRt.cs" />
+    <Compile Include="RequestModels\SMS\GetManualPendingSMSListRt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSPurchase_ReminderRt.cs" />
     <Compile Include="RequestModels\SMS\SetOneTimePWRt.cs" />
     <Compile Include="RequestModels\SMS\SetSMSRecoveryRt.cs" />

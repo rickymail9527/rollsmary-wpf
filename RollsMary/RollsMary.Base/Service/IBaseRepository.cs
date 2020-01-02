@@ -342,6 +342,8 @@ namespace RollsMary.Base.Service {
         Task<GetAgentSuggestCompAmountRp> GetSuggestCompAmountAsync(GetSuggestCompAmountRt pRt);
 
         GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt);
+
+        Task<GetAgentListByAgentCodeInsRp> GetAgentListByAgentCodeInsAsync(GetAgentListByAgentCodeInsRt pRt);
         #endregion  "SUNERP"
 
         #region "SUNERP Warehouse"

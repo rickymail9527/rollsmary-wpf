@@ -11,6 +11,8 @@
         xmlns:c="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
         mc:Ignorable="d ignore">
 
     <Grid>
@@ -45,12 +47,36 @@
                         <TextBlock x:Name="tbMessageUpLv" Text="" VerticalAlignment="Center" />
                     </StackPanel>
                     <b:ListViewEx/>
-
+                    <StackPanel Orientation="Horizontal" Margin="0,3,0,0" Visibility="{Binding VisScheduleSend}">
+                        <CheckBox
+                                IsChecked="{Binding IsEnabledScheduleSend}"
+                                IsEnabled="{Binding IsEnabledScheduleSendCheckBox}"
+                                    HorizontalAlignment="Center"
+                                    Margin="5,5,0,5">
+                        </CheckBox>
+                        <TextBlock Text="{x:Static lang:Lang.txtScheduleSend}" MinWidth="0" Margin="0,5,10,5" Style="{StaticResource LabelStyle}"/>
+                        <DatePicker
+                            MinWidth="109"
+                            IsEnabled="{Binding IsEnabledScheduleSend}"
+                            SelectedDate="{Binding ActionDate}"
+                            Style="{StaticResource DatePickerStyle}"
+                            Margin="0,5,0,5" />
+                        <inputTookkit:TimePicker
+                            x:Name="tpFm"
+                            Width="100"
+                            Format="{Binding TimeFormat}"
+                            FormatString="{Binding TimeFormatString}"
+                            IsEnabled="{Binding IsEnabledScheduleSend}"
+                            UpdateValueOnEnterKey="True"
+                            Value="{Binding ActionTime}">
+                        </inputTookkit:TimePicker>
+                    </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="30,5">
                         <Button x:Name="btnSend" Content="{x:Static lang:Lang.global_btnSend}" Command="{Binding SendCommand}" IsEnabled="{Binding IsSendEnable}"/>
                         <Button x:Name="btnHold" Content="{x:Static lang:Lang.global_btnHold}"  Command="{Binding HoldCommand}" Margin="3,0,0,0" IsEnabled="{Binding IsHoldEnable}" Visibility="{Binding VisHold}" />
                         <Button x:Name="btnDontSend" Content="{x:Static lang:Lang.txtNeedNotSend}" Command="{Binding DontSendCommand}" Margin="3,0,0,0" Visibility="Collapsed" />
                         <Button x:Name="btnCancel" Content="{x:Static lang:Lang.global_btnCancel}"  Command="{Binding CancelCommand}" Margin="3,0,0,0" />
+                        <Button x:Name="btnDelete" Content="{x:Static lang:Lang.global_btnDelete}"  Command="{Binding DeleteCommand}" Margin="3,0,0,0" Visibility="{Binding VisDelete}" />
                     </StackPanel>
                 </StackPanel>
             </AdornerDecorator>

@@ -127,5 +127,38 @@ namespace RollsMary.SMS.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetManualPendingSMSListRp> GetManualPendingSMSListAsync(GetManualPendingSMSListRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.GetManualPendingSMSListAsync(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
+        public async Task<GetSMSQueProcsByRowIDRp> GetSMSQueProcsByRowIDAsync(GetSMSQueProcsByRowIDRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.GetSMSQueProcsByRowIDAsync(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
+        public async Task<SetSUNERPSMSQueProcsRp> SetSUNERPSMSQueProcsAsync(SetSUNERPSMSQueProcsRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SetSUNERPSMSQueProcsAsync(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
     }
 }

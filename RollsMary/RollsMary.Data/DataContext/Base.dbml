@@ -4536,4 +4536,16 @@
       <Column Name="wEmail" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentListByAgentCodeIns" Method="GetAgentListByAgentCodeIns">
+    <Parameter Name="pAgentCodeIns" Type="System.String" DbType="VarChar(4000)" />
+    <ElementType Name="GetAgentListByAgentCodeInsResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="WrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="LineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>
