@@ -638,7 +638,7 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 		
 		private string _AgentCodeDisplay;
 		
-		private string _CustName;
+		private string _AgentCName;
 		
 		private string _CapitalDisplay;
 		
@@ -790,18 +790,18 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustName", DbType="NVarChar(1000)")]
-		public string CustName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(1000)")]
+		public string AgentCName
 		{
 			get
 			{
-				return this._CustName;
+				return this._AgentCName;
 			}
 			set
 			{
-				if ((this._CustName != value))
+				if ((this._AgentCName != value))
 				{
-					this._CustName = value;
+					this._AgentCName = value;
 				}
 			}
 		}

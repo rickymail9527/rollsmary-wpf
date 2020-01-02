@@ -51,7 +51,7 @@
       <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CustName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="CapitalDisplay" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
       <Column Name="ContactCodeDisplay" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="ContactDetail" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />

@@ -85,7 +85,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["C" + _startRowNum].Value = item.CheckOutDT;
                         _ws.Cells["D" + _startRowNum].Value = item.CrtTimestamp;
                         _ws.Cells["E" + _startRowNum].Value = item.AgentCodeDisplay;
-                        _ws.Cells["F" + _startRowNum].Value = item.CustName;
+                        _ws.Cells["F" + _startRowNum].Value = item.AgentCName;
                         _ws.Cells["G" + _startRowNum].Value = item.PitAuthType + (item.PitAuthType == "" ? "" : "/") + item.ContactCustName;
                         _ws.Cells["H" + _startRowNum].Value = item.LabelName;
                         _ws.Cells["I" + _startRowNum].Value = item.CapitalDisplay;
