@@ -281,17 +281,11 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private void HoldData(string type) {
-            if (type == "Send") __action = "Q";
-            if (type == "Hold") __action = "H";
-            if (type == "DontSend") __action = "C";
+            if (ValidateBeforeSendSMS()) {
+                if (type == "Send") __action = "Q";
+                if (type == "Hold") __action = "H";
+                if (type == "DontSend") __action = "C";
 
-            if (!__SmsTemplateType.ToString().StartsWith("SMS_OPERATE_") && (!UcAgentListVM.AgentList.Any() && string.IsNullOrEmpty(wExtraNumber))) {
-                ShowMessage(DialogType.Error, Lang.global_msgInfoAgentNotFound);
-            } else if (string.IsNullOrEmpty(wMessage)) {
-                ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
-            } else if (__SmsTemplateType == SMSTemplateType.SMS_TABLEROLL && (wMessage.Contains(Lang.txtIOUReturn))) {
-                ShowMessage(DialogType.Error, Lang.txtMsgInfoNoCombineMessage);
-            } else {
                 IsBusy = true;
                 IsSendEnable = IsHoldEnable = false;
                 Check_ActionCodeProcess("UPDATE", new ModelBase() { });
@@ -319,11 +313,14 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private bool ValidateBeforeSendSMS() {
-            if (!UcAgentListVM.AgentList.Any() && string.IsNullOrEmpty(wExtraNumber)) {
+            if (string.IsNullOrEmpty(wMessage)) {
+                ShowMessage(DialogType.Error, Lang.txtManuaSMSSendMissingMessage);
+                return false;
+            } else if (!__SmsTemplateType.ToString().StartsWith("SMS_OPERATE_") && (!UcAgentListVM.AgentList.Any() && string.IsNullOrEmpty(wExtraNumber))) {
                 ShowMessage(DialogType.Error, Lang.txtManuaSMSSendMissingRecipients);
                 return false;
-            } else if (string.IsNullOrEmpty(wMessage)) {
-                ShowMessage(DialogType.Error, Lang.txtManuaSMSSendMissingMessage);
+            } else if (__SmsTemplateType == SMSTemplateType.SMS_TABLEROLL && (wMessage.Contains(Lang.txtIOUReturn))) {
+                ShowMessage(DialogType.Error, Lang.txtMsgInfoNoCombineMessage);
                 return false;
             } else if (IsEnabledScheduleSend) {
                 if (ActionDT == null) {
@@ -340,148 +337,145 @@ namespace RollsMary.Base.ViewModel.Popup {
             return true;
         }
         private async void SendSMS() {
-            if (ValidateBeforeSendSMS()) {
-                string[] wAgentLst = null;
-                string[] extraNumberLst = null;
-                if (UcAgentListVM.AgentList.Any()) {
-                    wAgentLst = UcAgentListVM.AgentList.Select(e => e.wAgentCodeIn).ToArray();
-                }
-                if (!string.IsNullOrEmpty(wExtraNumber)) {
-                    extraNumberLst = wExtraNumber.Split(',');
-                }
+            string[] wAgentLst = null;
+            string[] extraNumberLst = null;
+            if (UcAgentListVM.AgentList.Any()) {
+                wAgentLst = UcAgentListVM.AgentList.Select(e => e.wAgentCodeIn).ToArray();
+            }
+            if (!string.IsNullOrEmpty(wExtraNumber)) {
+                extraNumberLst = wExtraNumber.Split(',');
+            }
 
-                if (__SmsTemplateType == SMSTemplateType.SMS_MANUAL_OPERATE || !IsEnabledScheduleSend) {
-                    IsBusy = true;
-                    string _sendGrp = string.Empty;
-                    string _smsStatus = string.Empty;
-                    string _smsStatusBase = string.Empty;
-                    string _smsMessage = string.Empty;
-                    long? _pUpdateUserRid = base.UpdateUserRid ?? 0;
-                    char? _smsSingleRoom = 'N';
-                    _smsMessage = wMessage;
-                    _smsStatusBase = _smsStatus = __action;
-                    List<Share.Models.SMS.eSMSTelDtl> _agentTelList = new List<Share.Models.SMS.eSMSTelDtl>();
-                    if (wAgentLst.Any()) {
-                        GetUsrSMSTel_BASERt _usrTelRt = new GetUsrSMSTel_BASERt();
-                        GetUsrSMSTel_BASERp _usrTelRp = new GetUsrSMSTel_BASERp();
-                        foreach (string _agentCodeIn in wAgentLst) {
-                            _usrTelRt = new GetUsrSMSTel_BASERt() { pAgentCodeIn = _agentCodeIn, pCustomerRid = 0, pSMSType = SMSTemplateType.SMS_STORE.ToString(), pType = "AGENT", pUserLineGrp = "" };
+            if (__SmsTemplateType == SMSTemplateType.SMS_MANUAL_OPERATE || !IsEnabledScheduleSend) {
+                string _sendGrp = string.Empty;
+                string _smsStatus = string.Empty;
+                string _smsStatusBase = string.Empty;
+                string _smsMessage = string.Empty;
+                long? _pUpdateUserRid = base.UpdateUserRid ?? 0;
+                char? _smsSingleRoom = 'N';
+                _smsMessage = wMessage;
+                _smsStatusBase = _smsStatus = __action;
+                List<Share.Models.SMS.eSMSTelDtl> _agentTelList = new List<Share.Models.SMS.eSMSTelDtl>();
+                if (wAgentLst.Any()) {
+                    GetUsrSMSTel_BASERt _usrTelRt = new GetUsrSMSTel_BASERt();
+                    GetUsrSMSTel_BASERp _usrTelRp = new GetUsrSMSTel_BASERp();
+                    foreach (string _agentCodeIn in wAgentLst) {
+                        _usrTelRt = new GetUsrSMSTel_BASERt() { pAgentCodeIn = _agentCodeIn, pCustomerRid = 0, pSMSType = SMSTemplateType.SMS_STORE.ToString(), pType = "AGENT", pUserLineGrp = "" };
+                        _usrTelRp = __repository.GetUsrSMSTel_BASE(_usrTelRt);
+                        if (_usrTelRp.wRecordCount > 0) {
+                            foreach (GetUsrSMSTel_BASEResult _telRecord in _usrTelRp.wLst) {
+                                _agentTelList.Add(new Share.Models.SMS.eSMSTelDtl() { wTelNo = _telRecord.wTel, wAgentCodeIn = _telRecord.wAgentCodeIn });
+                                //_SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = _telRecord.wTel });
+                            }
+                        } else {
+                            _usrTelRt = new GetUsrSMSTel_BASERt() { pAgentCodeIn = _agentCodeIn, pCustomerRid = 0, pSMSType = "", pType = "AGENT", pUserLineGrp = "" };
                             _usrTelRp = __repository.GetUsrSMSTel_BASE(_usrTelRt);
                             if (_usrTelRp.wRecordCount > 0) {
-                                foreach (GetUsrSMSTel_BASEResult _telRecord in _usrTelRp.wLst) {
-                                    _agentTelList.Add(new Share.Models.SMS.eSMSTelDtl() { wTelNo = _telRecord.wTel, wAgentCodeIn = _telRecord.wAgentCodeIn });
-                                    //_SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = _telRecord.wTel });
-                                }
-                            } else {
-                                _usrTelRt = new GetUsrSMSTel_BASERt() { pAgentCodeIn = _agentCodeIn, pCustomerRid = 0, pSMSType = "", pType = "AGENT", pUserLineGrp = "" };
-                                _usrTelRp = __repository.GetUsrSMSTel_BASE(_usrTelRt);
-                                if (_usrTelRp.wRecordCount > 0) {
-                                    GetUsrSMSTel_BASEResult _telRecordFirst = _usrTelRp.wLst.FirstOrDefault();
-                                    _agentTelList.Add(new Share.Models.SMS.eSMSTelDtl() { wTelNo = _telRecordFirst.wTel, wAgentCodeIn = _telRecordFirst.wAgentCodeIn });
-                                }
+                                GetUsrSMSTel_BASEResult _telRecordFirst = _usrTelRp.wLst.FirstOrDefault();
+                                _agentTelList.Add(new Share.Models.SMS.eSMSTelDtl() { wTelNo = _telRecordFirst.wTel, wAgentCodeIn = _telRecordFirst.wAgentCodeIn });
                             }
                         }
+                    }
 
-                        _sendGrp = string.Join(";", wAgentLst);
-                        _smsSingleRoom = UcAgentListVM.AgentList.FirstOrDefault().wSmsSingleRoom;
-                    }
-                    if (extraNumberLst != null) {
-                        foreach (string number in extraNumberLst) {
-                            _agentTelList.Add(new Share.Models.SMS.eSMSTelDtl() { wTelNo = number, wAgentCodeIn = wExtraNumber });
-                        }
-                        if (!string.IsNullOrEmpty(_sendGrp))
-                            _sendGrp += ";";
-                        _sendGrp += wExtraNumber;
-                    }
-                    string _u = string.Empty;
-                    _sendGrp += ";";
-                    Share.Models.SMS.eSMSExten _data = new Share.Models.SMS.eSMSExten() {
-                        wCompNo = LoginInfo.wCompNo,
-                        wCageCodeIn = LoginInfo.wCageCodeIn,
-                        wLineGrp = LoginInfo.wLineGrp,
-                        wDate = DateTime.UtcNow.AddHours(8),
-                        wCurDateTime = DateTime.UtcNow.AddHours(8),
-                        wMessage = wMessage + GetSMSRemark(),
-                        wSendGrp = _sendGrp ?? string.Empty,
-                        wRelatedAgentCodeIn = string.Empty,
-                        wSendDateTime = DateTime.UtcNow.AddHours(8),
-                        wShift = LoginInfo.wInputShift,
-                        wType = __SmsTemplateType.ToString(),
-                        wStatus = _smsStatusBase,
-                        wRoomId = null,
-                        wIsSentUpLvl = 'N',
-                        wBatchNo = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_TRAN_BATCHNO),
-                        wReferRid = __ReferRid,
-                        wUpdBy = base.UpdateUserRid ?? 0,
-                        wUpdDt = DateTime.UtcNow.AddHours(8),
-                        wSendType = "MANUAL"
-                    };
-
-                    char[] _langSeparators = new char[] { '|' };
-                    string[] _lang = __langStr.Split(_langSeparators, StringSplitOptions.None);
-                    string _hotLineScript = "";
-                    List<Share.Models.SMS.eSMSTelDtl> _eSMSTelDtlLst = new List<Share.Models.SMS.eSMSTelDtl>();
-                    foreach (string _l in _lang) {
-                        if (__SmsTemplateType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && __SmsTemplateType != SMSTemplateType.SMS_CUSTWINLOSS_EXIT &&
-                            __SmsTemplateType != SMSTemplateType.SMS_ROLLDAILYSHARE && __SmsTemplateType != SMSTemplateType.SMS_ROLLDAILY && __SmsTemplateType != SMSTemplateType.SMS_BECOMESHAREHOLDER
-                            && __SmsTemplateType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2) {
-                            _hotLineScript = appendHotlineScript(_smsSingleRoom.ToString(), translateCHN(_l));
-                        } else {
-                            _hotLineScript = "";
-                        }
-                        Share.Models.SMS.eSMSMessage _msg = new Share.Models.SMS.eSMSMessage {
-                            wLang = _l,
-                            wRefRowID = __eSMSLst.Count,
-                            wMessage = wMessage + GetSMSRemark()
-                        };
-                        __smsMsgLst.Add(_msg);
-
-                        foreach (Share.Models.SMS.eSMSTelDtl _agentTel in _agentTelList) {
-                            _agentTel.wLang = _l;
-                            _eSMSTelDtlLst.Add(_agentTel);
-                        }
-                    }
-                    __eSMSLst.Add(_data);
-                    Share.Models.SMS.SetProcessSMSModel _rt = new Share.Models.SMS.SetProcessSMSModel() {
-                        pDataSMS = __eSMSLst,
-                        pDataSMSMsg = __smsMsgLst,
-                        pMainCompNo = LoginInfo.wCompNo,
-                        pDataSMSTelDtl = _eSMSTelDtlLst
-                    };
-
-                    if (__SmsTemplateType == SMSTemplateType.SMS_MANUAL_OPERATE) {
-                        //營運手動SMS               
-                        _u = await smsDomainService.SendSMSOperate(_rt);
-                    } else {
-                        _u = await smsDomainService.SendSMS(_rt);
-                    }
-                    if (_u == "OK") {
-                        ShowMessage(DialogType.Information, Lang.txtSendSMSSuccess);
-                        base.PopupClose(true);
-                    } else {
-                        ShowMessage(DialogType.Error, Lang.txtSendSMSFail + "\n" + smsDomainService.SendSMS(_rt));
-                    }
-                    IsBusy = false;
-                } else {
-                    SUNERPSMSQueueProcsActionType actionType;
-                    string successfulMsg, failMsg;
-                    if (updatedPendingManualSMSXML == null) {
-                        actionType = SUNERPSMSQueueProcsActionType.INSERT;
-                        successfulMsg = Lang.txtSendSMSSuccess;
-                        failMsg = Lang.txtSendSMSFail;
-                    } else {
-                        actionType = SUNERPSMSQueueProcsActionType.UPDATE;
-                        successfulMsg = Lang.txtUpdateSMSSuccess;
-                        failMsg = Lang.txtUpdateSMSFail;
-                    }
-                    SetSUNERPManualScheduleJsonRequest jsonRequest = new SetSUNERPManualScheduleJsonRequest(LoginInfo.wCompNo, LoginInfo.wUserRid ?? 0, wMessage, wRemark, wAgentLst, extraNumberLst);
-                    UpdateSMSToDB(JsonConvert.SerializeObject(jsonRequest), string.Empty, SUNERPSMSQueueProcsRecStatus.PENDING, ActionDT.Value,
-                         actionType, successfulMsg, failMsg);
+                    _sendGrp = string.Join(";", wAgentLst);
+                    _smsSingleRoom = UcAgentListVM.AgentList.FirstOrDefault().wSmsSingleRoom;
                 }
+                if (extraNumberLst != null) {
+                    foreach (string number in extraNumberLst) {
+                        _agentTelList.Add(new Share.Models.SMS.eSMSTelDtl() { wTelNo = number, wAgentCodeIn = wExtraNumber });
+                    }
+                    if (!string.IsNullOrEmpty(_sendGrp))
+                        _sendGrp += ";";
+                    _sendGrp += wExtraNumber;
+                }
+                string _u = string.Empty;
+                _sendGrp += ";";
+                Share.Models.SMS.eSMSExten _data = new Share.Models.SMS.eSMSExten() {
+                    wCompNo = LoginInfo.wCompNo,
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wLineGrp = LoginInfo.wLineGrp,
+                    wDate = DateTime.UtcNow.AddHours(8),
+                    wCurDateTime = DateTime.UtcNow.AddHours(8),
+                    wMessage = wMessage + GetSMSRemark(),
+                    wSendGrp = _sendGrp ?? string.Empty,
+                    wRelatedAgentCodeIn = string.Empty,
+                    wSendDateTime = DateTime.UtcNow.AddHours(8),
+                    wShift = LoginInfo.wInputShift,
+                    wType = __SmsTemplateType.ToString(),
+                    wStatus = _smsStatusBase,
+                    wRoomId = null,
+                    wIsSentUpLvl = 'N',
+                    wBatchNo = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_TRAN_BATCHNO),
+                    wReferRid = __ReferRid,
+                    wUpdBy = base.UpdateUserRid ?? 0,
+                    wUpdDt = DateTime.UtcNow.AddHours(8),
+                    wSendType = "MANUAL"
+                };
 
+                char[] _langSeparators = new char[] { '|' };
+                string[] _lang = __langStr.Split(_langSeparators, StringSplitOptions.None);
+                string _hotLineScript = "";
+                List<Share.Models.SMS.eSMSTelDtl> _eSMSTelDtlLst = new List<Share.Models.SMS.eSMSTelDtl>();
+                foreach (string _l in _lang) {
+                    if (__SmsTemplateType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && __SmsTemplateType != SMSTemplateType.SMS_CUSTWINLOSS_EXIT &&
+                        __SmsTemplateType != SMSTemplateType.SMS_ROLLDAILYSHARE && __SmsTemplateType != SMSTemplateType.SMS_ROLLDAILY && __SmsTemplateType != SMSTemplateType.SMS_BECOMESHAREHOLDER
+                        && __SmsTemplateType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2) {
+                        _hotLineScript = appendHotlineScript(_smsSingleRoom.ToString(), translateCHN(_l));
+                    } else {
+                        _hotLineScript = "";
+                    }
+                    Share.Models.SMS.eSMSMessage _msg = new Share.Models.SMS.eSMSMessage {
+                        wLang = _l,
+                        wRefRowID = __eSMSLst.Count,
+                        wMessage = wMessage + GetSMSRemark()
+                    };
+                    __smsMsgLst.Add(_msg);
 
-                IsSendEnable = IsHoldEnable = true;
+                    foreach (Share.Models.SMS.eSMSTelDtl _agentTel in _agentTelList) {
+                        _agentTel.wLang = _l;
+                        _eSMSTelDtlLst.Add(_agentTel);
+                    }
+                }
+                __eSMSLst.Add(_data);
+                Share.Models.SMS.SetProcessSMSModel _rt = new Share.Models.SMS.SetProcessSMSModel() {
+                    pDataSMS = __eSMSLst,
+                    pDataSMSMsg = __smsMsgLst,
+                    pMainCompNo = LoginInfo.wCompNo,
+                    pDataSMSTelDtl = _eSMSTelDtlLst
+                };
+
+                if (__SmsTemplateType == SMSTemplateType.SMS_MANUAL_OPERATE) {
+                    //營運手動SMS               
+                    _u = await smsDomainService.SendSMSOperate(_rt);
+                } else {
+                    _u = await smsDomainService.SendSMS(_rt);
+                }
+                if (_u == "OK") {
+                    ShowMessage(DialogType.Information, Lang.txtSendSMSSuccess);
+                    base.PopupClose(true);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.txtSendSMSFail + "\n" + smsDomainService.SendSMS(_rt));
+                }
+                IsBusy = false;
+            } else {
+                SUNERPSMSQueueProcsActionType actionType;
+                string successfulMsg, failMsg;
+                if (updatedPendingManualSMSXML == null) {
+                    actionType = SUNERPSMSQueueProcsActionType.INSERT;
+                    successfulMsg = Lang.txtSendSMSSuccess;
+                    failMsg = Lang.txtSendSMSFail;
+                } else {
+                    actionType = SUNERPSMSQueueProcsActionType.UPDATE;
+                    successfulMsg = Lang.txtUpdateSMSSuccess;
+                    failMsg = Lang.txtUpdateSMSFail;
+                }
+                SetSUNERPManualScheduleJsonRequest jsonRequest = new SetSUNERPManualScheduleJsonRequest(LoginInfo.wCompNo, LoginInfo.wUserRid ?? 0, wMessage, wRemark, wAgentLst, extraNumberLst);
+                UpdateSMSToDB(JsonConvert.SerializeObject(jsonRequest), string.Empty, SUNERPSMSQueueProcsRecStatus.PENDING, ActionDT.Value,
+                     actionType, successfulMsg, failMsg);
             }
+
+
+            IsSendEnable = IsHoldEnable = true;
         }
 
         private void DeleteSMS() {
@@ -489,23 +483,21 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private async void UpdateSMSToDB(string pJsonRequest, string pResponse, SUNERPSMSQueueProcsRecStatus pRecStatus, DateTime pActionDT, SUNERPSMSQueueProcsActionType pActionType, string pSuccessMsg, string pFailMsg) {
-            IsBusy = true;
-            {
-                DateTime currentTime = DateTime.Now;
-                long userRID = LoginInfo.wUserRid ?? 0;
-                DateTime crtDT;
-                long crtBy;
-                long rowID;
-                if (pActionType == SUNERPSMSQueueProcsActionType.INSERT) {
-                    rowID = 0;
-                    crtDT = currentTime;
-                    crtBy = userRID;
-                } else {
-                    rowID = updatedPendingManualSMSXML.RowID;
-                    crtDT = updatedPendingManualSMSXML.CrtDT;
-                    crtBy = updatedPendingManualSMSXML.CrtBy;
-                }
-                SetSUNERPSMSQueProcsXML[] requestInXML = new SetSUNERPSMSQueProcsXML[1] {
+            DateTime currentTime = DateTime.Now;
+            long userRID = LoginInfo.wUserRid ?? 0;
+            DateTime crtDT;
+            long crtBy;
+            long rowID;
+            if (pActionType == SUNERPSMSQueueProcsActionType.INSERT) {
+                rowID = 0;
+                crtDT = currentTime;
+                crtBy = userRID;
+            } else {
+                rowID = updatedPendingManualSMSXML.RowID;
+                crtDT = updatedPendingManualSMSXML.CrtDT;
+                crtBy = updatedPendingManualSMSXML.CrtBy;
+            }
+            SetSUNERPSMSQueProcsXML[] requestInXML = new SetSUNERPSMSQueProcsXML[1] {
                     new SetSUNERPSMSQueProcsXML(){
                         RowID = rowID,
                         CompNo = LoginInfo.wCompNo,
@@ -524,17 +516,16 @@ namespace RollsMary.Base.ViewModel.Popup {
                         ActionDT = pActionDT
                     }
                 };
-                SetSUNERPSMSQueProcsRt _rt = new SetSUNERPSMSQueProcsRt() {
-                    pXML = requestInXML,
-                    bActionType = (char)pActionType
-                };
-                var rp = await smsDomainService.SetSUNERPSMSQueProcsAsync(_rt);
-                if (rp.msg == "OK") {
-                    ShowMessage(DialogType.Information, pSuccessMsg);
-                    base.PopupClose(true);
-                } else {
-                    ShowMessage(DialogType.Error, pFailMsg);
-                }
+            SetSUNERPSMSQueProcsRt _rt = new SetSUNERPSMSQueProcsRt() {
+                pXML = requestInXML,
+                bActionType = (char)pActionType
+            };
+            var rp = await smsDomainService.SetSUNERPSMSQueProcsAsync(_rt);
+            if (rp.msg == "OK") {
+                ShowMessage(DialogType.Information, pSuccessMsg);
+                base.PopupClose(true);
+            } else {
+                ShowMessage(DialogType.Error, pFailMsg);
             }
 
             IsBusy = false;
