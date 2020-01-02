@@ -330,15 +330,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			return ((ISingleResult<GetPokerAgentByRowIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerTranAgent")]
-		public ISingleResult<SetProcessPokerTranAgentResult> SetProcessPokerTranAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pRecStage, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPokerTranAgentXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pChipAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pLeaveAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pContactLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerTranRID, pPokaiAppRID, pTableRID, pRecStage, pPokerTranAgentXML, pChipAmtLstXML, pLeaveAmtLstXML, pContactLstXML, pMainCompNo, pTestMode, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(10)));
-			pErrMsg = ((string)(result.GetParameterValue(11)));
-			return ((ISingleResult<SetProcessPokerTranAgentResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerOTPByPokerAgentRID")]
 		public ISingleResult<GetPokerOTPByPokerAgentRIDResult> GetPokerOTPByPokerAgentRID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerAgentRID)
 		{
@@ -369,6 +360,15 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTel, pPassword);
 			return ((ISingleResult<GetPokerLoginAccountLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerTranAgent")]
+		public ISingleResult<SetProcessPokerTranAgentResult> SetProcessPokerTranAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pNewTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pRecStage, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPokerTranAgentXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pChipAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pLeaveAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pContactLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerTranRID, pPokaiAppRID, pTableRID, pNewTableRID, pRecStage, pPokerTranAgentXML, pChipAmtLstXML, pLeaveAmtLstXML, pContactLstXML, pMainCompNo, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(11)));
+			pErrMsg = ((string)(result.GetParameterValue(12)));
+			return ((ISingleResult<SetProcessPokerTranAgentResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -6926,32 +6926,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		}
 	}
 	
-	public partial class SetProcessPokerTranAgentResult
-	{
-		
-		private int _RowID;
-		
-		public SetProcessPokerTranAgentResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
-		public int RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetPokerOTPByPokerAgentRIDResult
 	{
 		
@@ -7285,6 +7259,32 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._ActiveStatus != value))
 				{
 					this._ActiveStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessPokerTranAgentResult
+	{
+		
+		private int _RowID;
+		
+		public SetProcessPokerTranAgentResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
+		public int RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

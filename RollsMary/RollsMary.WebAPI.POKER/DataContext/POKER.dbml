@@ -644,23 +644,6 @@
       <Column Name="Password" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetProcessPokerTranAgent" Method="SetProcessPokerTranAgent">
-    <Parameter Name="pPokerTranRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pPokaiAppRID" Type="System.String" DbType="VarChar(36)" />
-    <Parameter Name="pTableRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRecStage" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pPokerTranAgentXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pChipAmtLstXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pLeaveAmtLstXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pContactLstXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetProcessPokerTranAgentResult">
-      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetPokerOTPByPokerAgentRID" Method="GetPokerOTPByPokerAgentRID">
     <Parameter Name="pPokerAgentRID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetPokerOTPByPokerAgentRIDResult">
@@ -709,6 +692,24 @@
       <Column Name="AccountTypeName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="Active" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="ActiveStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessPokerTranAgent" Method="SetProcessPokerTranAgent">
+    <Parameter Name="pPokerTranRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pPokaiAppRID" Type="System.String" DbType="VarChar(36)" />
+    <Parameter Name="pTableRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pNewTableRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRecStage" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pPokerTranAgentXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pChipAmtLstXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLeaveAmtLstXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pContactLstXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetProcessPokerTranAgentResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

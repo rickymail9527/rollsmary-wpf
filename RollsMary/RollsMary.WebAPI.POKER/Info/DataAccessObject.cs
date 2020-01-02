@@ -1306,7 +1306,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         }
 
                         List<SetProcessPokerTranAgentResult> _lst = new List<SetProcessPokerTranAgentResult>();
-                        _lst = _dc.SetProcessPokerTranAgent(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.TableRID, __RecStage, __pXMLPokerTranAgent, __pXMLChipAmt, __pXMLTableChipAmt, __pXMLContact, 0, 0, ref _errCode, ref _errMsg).ToList();
+                        _lst = _dc.SetProcessPokerTranAgent(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.TableRID, pRt.NewTableRID, __RecStage, __pXMLPokerTranAgent, __pXMLChipAmt, __pXMLTableChipAmt, __pXMLContact, 0, 0, ref _errCode, ref _errMsg).ToList();
                         _rp.code = _errCode.ToString();
                         _rp.msg = _errMsg;
                     }
