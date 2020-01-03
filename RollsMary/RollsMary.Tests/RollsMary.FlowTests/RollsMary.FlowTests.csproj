@@ -169,24 +169,12 @@
     <None Include="DBConfigForAllUAT_UE.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Features\SetCustomerFundIn.feature">
-      <LastGenOutput>Features\SetCustomerFundIn.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\SetCustomerFundInEasyBet.feature">
-      <LastGenOutput>Features\SetCustomerFundInEasyBet.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\SetCustomerFundInWallet.feature">
-      <LastGenOutput>Features\SetCustomerFundInWallet.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\SetCustomerFundInWalletEasyBet.feature">
-      <LastGenOutput>Features\SetCustomerFundInWalletEasyBet.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\SetProcessPokerTran.feature">
-      <LastGenOutput>Features\SetProcessPokerTran.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\SetSmsIOUTran.feature">
-      <LastGenOutput>Features\SetSmsIOUTran.feature.cs</LastGenOutput>
-    </None>
+    <None Include="Features\SetCustomerFundIn.feature" />
+    <None Include="Features\SetCustomerFundInEasyBet.feature" />
+    <None Include="Features\SetCustomerFundInWallet.feature" />
+    <None Include="Features\SetCustomerFundInWalletEasyBet.feature" />
+    <None Include="Features\SetProcessPokerTran.feature" />
+    <None Include="Features\SetSmsIOUTran.feature" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup />

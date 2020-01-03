@@ -179,21 +179,11 @@
     <None Include="DBConfigForAllUAT.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Features\ActionAccountRelationshipsAnalysis.feature">
-      <LastGenOutput>Features\ActionAccountRelationshipsAnalysis.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\ActionAllotmentHotel.feature">
-      <LastGenOutput>Features\ActionAllotmentHotel.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\ActionBookingAdditionalExpenses.feature">
-      <LastGenOutput>Features\ActionBookingAdditionalExpenses.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\ActionBookingAirTicket.feature">
-      <LastGenOutput>Features\ActionBookingAirTicket.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\SetCorpEventProcess.feature">
-      <LastGenOutput>Features\SetCorpEventProcess.feature.cs</LastGenOutput>
-    </None>
+    <None Include="Features\ActionAccountRelationshipsAnalysis.feature" />
+    <None Include="Features\ActionAllotmentHotel.feature" />
+    <None Include="Features\ActionBookingAdditionalExpenses.feature" />
+    <None Include="Features\ActionBookingAirTicket.feature" />
+    <None Include="Features\SetCorpEventProcess.feature" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
