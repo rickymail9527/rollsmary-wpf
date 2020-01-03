@@ -1,6 +1,6 @@
 ﻿using CefSharp;
 using GalaSoft.MvvmLight.Messaging;
-//using RollsMary.Base.Model;
+using RollsMary.Base.Model;
 using RollsMary.Place.Helper;
 using RollsMary.Place.Service;
 using RollsMary.Share.Global;
@@ -90,18 +90,18 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void RegisterMessage() {
-            //Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
+            Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
 
-            //Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
+            Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
 
-            //Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
+            Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
         }
 
-        //private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
-        //    if (pMsg.Type == SignalRCode.CounterRolling) {
-        //        ExecuteReactFunction("app2maryBridge.refresh()");
-        //    }
-        //}
+        private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
+            if (pMsg.Type == SignalRCode.CounterRolling) {
+                ExecuteReactFunction("app2maryBridge.refresh()");
+            }
+        }
 
 
         public override void Run_SaveCommand() {
