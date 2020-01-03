@@ -117,27 +117,27 @@
     <Compile Include="Features\ActionAccountRelationshipsAnalysis.feature.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Features\ActionAccountRelationshipsAnalysis.feature</DependentUpon>
+      <DependentUpon>ActionAccountRelationshipsAnalysis.feature</DependentUpon>
     </Compile>
     <Compile Include="Features\ActionAllotmentHotel.feature.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Features\ActionAllotmentHotel.feature</DependentUpon>
+      <DependentUpon>ActionAllotmentHotel.feature</DependentUpon>
     </Compile>
     <Compile Include="Features\ActionBookingAdditionalExpenses.feature.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Features\ActionBookingAdditionalExpenses.feature</DependentUpon>
+      <DependentUpon>ActionBookingAdditionalExpenses.feature</DependentUpon>
     </Compile>
     <Compile Include="Features\ActionBookingAirTicket.feature.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Features\ActionBookingAirTicket.feature</DependentUpon>
+      <DependentUpon>ActionBookingAirTicket.feature</DependentUpon>
     </Compile>
     <Compile Include="Features\SetCorpEventProcess.feature.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Features\SetCorpEventProcess.feature</DependentUpon>
+      <DependentUpon>SetCorpEventProcess.feature</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -179,11 +179,21 @@
     <None Include="DBConfigForAllUAT.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Features\ActionAccountRelationshipsAnalysis.feature" />
-    <None Include="Features\ActionAllotmentHotel.feature" />
-    <None Include="Features\ActionBookingAdditionalExpenses.feature" />
-    <None Include="Features\ActionBookingAirTicket.feature" />
-    <None Include="Features\SetCorpEventProcess.feature" />
+    <None Include="Features\ActionAccountRelationshipsAnalysis.feature">
+      <LastGenOutput>Features\ActionAccountRelationshipsAnalysis.feature.cs</LastGenOutput>
+    </None>
+    <None Include="Features\ActionAllotmentHotel.feature">
+      <LastGenOutput>Features\ActionAllotmentHotel.feature.cs</LastGenOutput>
+    </None>
+    <None Include="Features\ActionBookingAdditionalExpenses.feature">
+      <LastGenOutput>Features\ActionBookingAdditionalExpenses.feature.cs</LastGenOutput>
+    </None>
+    <None Include="Features\ActionBookingAirTicket.feature">
+      <LastGenOutput>Features\ActionBookingAirTicket.feature.cs</LastGenOutput>
+    </None>
+    <None Include="Features\SetCorpEventProcess.feature">
+      <LastGenOutput>Features\SetCorpEventProcess.feature.cs</LastGenOutput>
+    </None>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
