@@ -114,6 +114,31 @@
     <Compile Include="StepDefinitions\ActionBookingAdditionalExpensesSteps.cs" />
     <Compile Include="StepDefinitions\ActionBookingAirTicketSteps.cs" />
     <Compile Include="StepDefinitions\MarketingSteps.cs" />
+    <Compile Include="Features\ActionAccountRelationshipsAnalysis.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Features\ActionAccountRelationshipsAnalysis.feature</DependentUpon>
+    </Compile>
+    <Compile Include="Features\ActionAllotmentHotel.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Features\ActionAllotmentHotel.feature</DependentUpon>
+    </Compile>
+    <Compile Include="Features\ActionBookingAdditionalExpenses.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Features\ActionBookingAdditionalExpenses.feature</DependentUpon>
+    </Compile>
+    <Compile Include="Features\ActionBookingAirTicket.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Features\ActionBookingAirTicket.feature</DependentUpon>
+    </Compile>
+    <Compile Include="Features\SetCorpEventProcess.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Features\SetCorpEventProcess.feature</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\CRM.Data\CRM.Data.csproj">

@@ -189,6 +189,7 @@ namespace RollsMary.Data.FlowTests {
 
             //  If testing feature steps only
             //  return true;
+            return true;
 
             try {
                 if (keyUq == "Set:DataCompare".ToLower()) {
