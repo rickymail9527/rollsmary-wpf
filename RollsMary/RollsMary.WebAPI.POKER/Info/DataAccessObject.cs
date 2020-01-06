@@ -339,7 +339,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 UpdDT = item.UpdDT,
                                 AgentCodeIn = item.AgentCodeIn,
                                 AgentRecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.AgentRecStage, "PokerTranAgent")),
-                                TableType = item.TableType
+                                TableType = item.TableType,
+                                GameType = item.GameType
                             });
                         }
                     }
@@ -548,6 +549,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                             _rtn.UpdByCName = String.IsNullOrEmpty(_result.UpdByCName) ? "" : _result.UpdByCName;
                             _rtn.UpdDT = _result.UpdDT;
                             _rtn.TableType = _result.TableType;
+                            _rtn.GameType = _result.GameType;
                         }
                         if (_resultLst.Count() > 0) {
                             foreach (GetPokerTranAgentLstResult item in _resultLst) {
@@ -654,6 +656,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
+            long? _returnPokerTranRID = 0;
             if (string.IsNullOrEmpty(pRt.CageCodeIn) /*|| pRt.TableRID == 0*/) {
                 _rp.code = "994";
                 _rp.msg = __errorLst.GetErrorMsgByCode(_rp.code);
@@ -697,7 +700,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                             pXMLPlayer = XElement.Parse(_pXMLPlayerStr);
                         }
                         List<SetProcessPokerTranResult> _lst = new List<SetProcessPokerTranResult>();
-                        _lst = _dc.SetProcessPokerTran(pXMLPoker, pXMLPlayer, 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                        _lst = _dc.SetProcessPokerTran(pXMLPoker, pXMLPlayer, 0, 0, null, ref _errCode, ref _errMsg, ref _returnPokerTranRID).ToList();
                         _rp.code = _errCode.ToString();
                         _rp.msg = _errMsg;
                     }
