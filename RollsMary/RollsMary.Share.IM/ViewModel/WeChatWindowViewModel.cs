@@ -540,50 +540,53 @@ namespace RollsMary.Share.IM.ViewModel {
         //}
         //private int index = 0;
         private void Xmpp_NewGroupChatMessage(User user, string roomid, string message, string[] fileIDs, DateTime stamp) {
-            //使用agsXMPP类库后需要调用UI线程
+            //判断是不是同一房间
+            if ((XMPPHelper.RoomId_Prefix + __requestNo).ToLower() == roomid) {
+                //使用agsXMPP类库后需要调用UI线程
+                DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
 
-            DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
+                    var msg = new MessageModel(user.UserID, Model.MessageType.Text) {
+                        Message = message,
+                        PhotoIDs = fileIDs,
+                        DeptCd = user.Dept,
+                        UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{DeptLst.SupportDept(user.Dept).ToLower()}-people-icon.png",
+                        DeptName = user.Dept,
+                        DeptColor = DeptLst.GetDeptColor(user.Dept),
+                        UserName = user.Name,
+                        BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(user.UserID == LoginInfo.wUserId ? "#FFBEE2F8" : "#FFFFFF")),
+                        MessageDateTime = stamp
+                    };
+                    this.MessageLst.Add(msg);
 
-                var msg = new MessageModel(user.UserID, Model.MessageType.Text) {
-                    Message = message,
-                    PhotoIDs = fileIDs,
-                    DeptCd = user.Dept,
-                    UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{DeptLst.SupportDept(user.Dept).ToLower()}-people-icon.png",
-                    DeptName = user.Dept,
-                    DeptColor = DeptLst.GetDeptColor(user.Dept),
-                    UserName = user.Name,
-                    BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(user.UserID == LoginInfo.wUserId ? "#FFBEE2F8" : "#FFFFFF")),
-                    MessageDateTime = stamp
-                };
-                this.MessageLst.Add(msg);
+                    if (fileIDs != null) {
+                        Task.Factory.StartNew(() => {
+                            var files = __xmpp.GetChatFiles(fileIDs);
+                            if (files != null && files.Count() > 0) {
+                                byte[] binaryData = files.FirstOrDefault().wFileData;
+                                msg.Files = files;
+                                using (var mem = new MemoryStream(binaryData)) {
+                                    BitmapImage bi = new BitmapImage();
+                                    bi.BeginInit();
+                                    bi.CreateOptions = BitmapCreateOptions.None;
+                                    bi.CacheOption = BitmapCacheOption.OnLoad;
+                                    bi.StreamSource = mem;
+                                    bi.EndInit();
+                                    //BitmapImage is DependencyObject so it does matter on which thread it has been created 
+                                    //because you cannot access DependencyProperty of an object 
+                                    //created on another thread unless it's a Freezable object and you can Freeze it.
+                                    bi.Freeze();
 
-                if (fileIDs != null) {
-                    Task.Factory.StartNew(() => {
-                        var files = __xmpp.GetChatFiles(fileIDs);
-                        if (files != null && files.Count() > 0) {
-                            byte[] binaryData = files.FirstOrDefault().wFileData;
-                            msg.Files = files;
-                            using (var mem = new MemoryStream(binaryData)) {
-                                BitmapImage bi = new BitmapImage();
-                                bi.BeginInit();
-                                bi.CreateOptions = BitmapCreateOptions.None;
-                                bi.CacheOption = BitmapCacheOption.OnLoad;
-                                bi.StreamSource = mem;
-                                bi.EndInit();
-                                //BitmapImage is DependencyObject so it does matter on which thread it has been created 
-                                //because you cannot access DependencyProperty of an object 
-                                //created on another thread unless it's a Freezable object and you can Freeze it.
-                                bi.Freeze();
+                                    DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
+                                        msg.Image = bi;
 
-                                DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
-                                    msg.Image = bi;
-
-                                }), null);
+                                    }), null);
+                                }
                             }
-                        }
-                    });
-                }
-            }), null);
+                        });
+                    }
+                }), null);
+            }
+
 
 
         }

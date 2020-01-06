@@ -92,6 +92,36 @@
     <Compile Include="StepDefinitions\SCMv3Steps.cs" />
     <Compile Include="StepDefinitions\PokerSteps.cs" />
     <Compile Include="StepDefinitions\SMSSteps.cs" />
+    <Compile Include="Features\SetCustomerFundIn.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SetCustomerFundIn.feature</DependentUpon>
+    </Compile>
+    <Compile Include="Features\SetCustomerFundInEasyBet.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SetCustomerFundInEasyBet.feature</DependentUpon>
+    </Compile>
+    <Compile Include="Features\SetCustomerFundInWallet.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SetCustomerFundInWallet.feature</DependentUpon>
+    </Compile>
+    <Compile Include="Features\SetCustomerFundInWalletEasyBet.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SetCustomerFundInWalletEasyBet.feature</DependentUpon>
+    </Compile>
+    <Compile Include="Features\SetProcessPokerTran.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SetProcessPokerTran.feature</DependentUpon>
+    </Compile>
+    <Compile Include="Features\SetSmsIOUTran.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SetSmsIOUTran.feature</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\AcsFabric.Data\AcsFabric.Data.csproj">
