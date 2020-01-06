@@ -67,6 +67,20 @@ namespace CRM.Master.ViewModel {
             }
         }
 
+        private Option __selectedSupplier;
+        public Option SelectedSupplier {
+            get { return __selectedSupplier; }
+            set {
+                Set(() => SelectedSupplier, ref __selectedSupplier, value);
+            }
+        }
+        private string __supplierName;
+        public string SupplierName {
+            get { return __supplierName; }
+            set { Set(() => SupplierName, ref __supplierName, value); }
+        }
+
+
         #region Constructor
         public ShowTicketDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
@@ -321,6 +335,11 @@ namespace CRM.Master.ViewModel {
                (string.Equals(ShowResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
                string.Equals(ShowResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
 
+            if (ShowResultData.wSupplier > 0) {
+                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(includeTerminate: true);
+                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == ShowResultData.wSupplier.ToString());
+            }
+
             this.PageActionType = ParamIn.bActionType;
             base.Preload();
         }
@@ -407,6 +426,8 @@ namespace CRM.Master.ViewModel {
         #endregion
         #region before_Save
         public override bool Before_SaveCommand() {
+            if (!ValiAutoCompleteData()) return false;
+
             if ((string.IsNullOrEmpty(ShowResultData.wShowName))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShow, " " + Lang.wName)));
                 return false;
@@ -425,6 +446,7 @@ namespace CRM.Master.ViewModel {
             }
             return base.Before_SaveCommand();
         }
+
         #endregion
 
         #region CloseCommand
@@ -653,6 +675,27 @@ namespace CRM.Master.ViewModel {
             };
             return result;
         }
+
+        private bool ValiAutoCompleteData() {
+            //供應商
+            if (SelectedSupplier == null) {
+                if (!string.IsNullOrWhiteSpace(SupplierName) && TravelAgencyLst != null && TravelAgencyLst.Count > 0) {
+                    if (TravelAgencyLst.Where(obj => obj.Title == SupplierName).ToList().Count == 0) {
+                        SupplierName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                        return false;
+                    } else {
+                        SelectedSupplier = TravelAgencyLst.Where(dl => dl.Title == SupplierName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(SupplierName) && (TravelAgencyLst == null || TravelAgencyLst.Count == 0)) {
+                    SupplierName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                    return false;
+                }
+            }
+            return true;
+        }
+
         #endregion
 
         #region ResetCommand

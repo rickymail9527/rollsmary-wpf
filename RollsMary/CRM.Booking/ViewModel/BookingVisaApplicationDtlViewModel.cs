@@ -1174,8 +1174,10 @@ namespace CRM.Booking.ViewModel {
             if (_rp?.wLst?.Length > 0) {
                 VisaCollectionResult = _rp.wLst.First();
 
-                if (!string.IsNullOrWhiteSpace(VisaCollectionResult.wTicCollPoint))
-                    SelectedCollPoint = CollectionPointLst?.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
+                if (!string.IsNullOrWhiteSpace(VisaCollectionResult.wTicCollPoint)) {
+                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst(isIncludeTerminate: true);
+                    SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
+                }
 
                 VisaCollectionResult.wCollDate = VisaCollectionResult.wCollDateTime.TryParse<DateTime>(VisaCollectionResult.wCollDate.GetValueOrDefault());
 
@@ -2007,8 +2009,11 @@ namespace CRM.Booking.ViewModel {
             Quantity = BookingVisaResult.wQuantity;
             ReceiptNo = BookingVisaResult.wReceiptNo;
 
-            if (BookingVisaResult.wTravelAgencyRid > 0 && SupplierLst?.Count > 0)
-                SelectedSupplier = SupplierLst.FirstOrDefault(x => x.Key == BookingVisaResult.wTravelAgencyRid.ToString());
+            if (BookingVisaResult.wTravelAgencyRid > 0) {
+                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(includeTerminate: true);
+                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingVisaResult.wTravelAgencyRid.ToString());
+            }
+
 
             if (!string.IsNullOrWhiteSpace(BookingVisaResult.wPlaceOfIssue) && PlaceOfIssueLst?.Count > 0)
                 SelectedPlaceOfIssue = PlaceOfIssueLst.FirstOrDefault(x => x.Key == BookingVisaResult.wPlaceOfIssue);

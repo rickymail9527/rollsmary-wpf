@@ -142,14 +142,23 @@
                             IsChecked="{Binding IsUseTravelAgency, Mode=TwoWay}"
                             Visibility="{Binding ElementName=UseAgentHotel, Path=IsChecked, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSupplier}" Visibility="{Binding ElementName=UseTravelAgency, Path=IsChecked, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
-                        <ComboBox
+                        <editors:AutoCompleteTextBox
+                            Width="220"
+                            Height="26"
+                            CharacterCasing="Upper"
+                            DisplayMember="Title"
+                            Text="{Binding TravelAgencyName, Mode=TwoWay}"
+                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                            Provider="{Binding TravelAgencyLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=KeyOrTitle}}"
+                            SelectedItem="{Binding SelectedTravelAgency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                        <!--<ComboBox
                             Margin="5,0,0,0"
                             Width="220"
                             DisplayMemberPath="Title"
-                            SelectedValuePath="Key"
-                            SelectedValue="{Binding TravelAgencyRid, Mode=TwoWay}"
+                            SelectedItem="{Binding SelectedTravelAgency, Mode=TwoWay}"
                             ItemsSource="{Binding TravelAgencyLst, Mode=OneWay}"
-                            Visibility="{Binding ElementName=UseTravelAgency, Path=IsChecked, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
+                            Visibility="{Binding ElementName=UseTravelAgency, Path=IsChecked, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />-->
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">

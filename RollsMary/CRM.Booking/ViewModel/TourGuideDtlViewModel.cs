@@ -2010,8 +2010,10 @@ namespace CRM.Booking.ViewModel {
             if (!string.IsNullOrEmpty(BookingTourResult.wRegion) && RegionLst?.Count > 0)
                 SelectedRegion = RegionLst.FirstOrDefault(item => item.Key == BookingTourResult.wRegion);
 
-            if (!string.IsNullOrEmpty(BookingTourResult.wTravelAgencyRid.ToString()) && SupplierLst?.Count > 0)
-                SelectedSupplier = SupplierLst.FirstOrDefault(item => item.Key == BookingTourResult.wTravelAgencyRid.ToString());
+            if (!string.IsNullOrEmpty(BookingTourResult.wTravelAgencyRid.ToString())) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(true);
+                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingTourResult.wTravelAgencyRid.ToString());
+            }
 
             TotalAmount = BookingTourResult.wTotalAmt;
             PaymentMethod = BookingTourResult.wPaymentMethod;

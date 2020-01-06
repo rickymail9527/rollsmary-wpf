@@ -1208,9 +1208,10 @@ namespace CRM.Booking.ViewModel {
             if (_rp?.wLst?.Length > 0) {
                 TicketCollectionResult = _rp.wLst.FirstOrDefault();
 
-                if (!string.IsNullOrWhiteSpace(TicketCollectionResult?.wTicCollPoint))
-                    SelectedCollPoint = TicketCollectionPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
-
+                if (!string.IsNullOrWhiteSpace(TicketCollectionResult?.wTicCollPoint)) {
+                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst(isIncludeTerminate: true);
+                    SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                }
                 TicketCollectionResult.wCollDate = TicketCollectionResult.wCollDateTime.TryParse<DateTime>(TicketCollectionResult.wCollDate.GetValueOrDefault());
             }
         }

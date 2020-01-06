@@ -11,11 +11,17 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    xmlns:editors="http://wpfcontrols.com/">
     <local:BaseCore.Resources>
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <Color x:Key="LowlightColor">#FF4D4D4D</Color>
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <OptionSuggestionProvider x:Key="OptionSuggestionProvider" />
+        <DataTemplate x:Key="AutoTemplate">
+            <TextBlock Text="{Binding Path=Title}" />
+        </DataTemplate>
+
         <SolidColorBrush
             x:Key="LowlightBrush"
             Options:Freeze="True"
@@ -194,14 +200,17 @@
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wSupplier}" />
                                 </TextBlock>
-                                <ComboBox
-                                    Width="220"
-                                    Margin="5,0,0,0"
-                                    VerticalAlignment="Top"
-                                    DisplayMemberPath="Title"
-                                    ItemsSource="{Binding TravelAgencyLst}"
-                                    SelectedValue="{Binding ShowResultData.wSupplier, Mode=TwoWay}"
-                                    SelectedValuePath="Key" />
+                                <editors:AutoCompleteTextBox
+                                        Width="220"
+                                        Height="26"
+                                        Margin="5,5,0,0"
+                                        VerticalAlignment="Top"
+                                        CharacterCasing="Upper"
+                                        DisplayMember="Title"
+                                        Text="{Binding SupplierName, Mode=TwoWay}"
+                                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                        Provider="{Binding TravelAgencyLst, Converter={StaticResource OptionSuggestionProvider}, Mode=OneWay}"
+                                        SelectedItem="{Binding SelectedSupplier, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" RenderTransformOrigin="0.5,-0.731" />
                             </StackPanel>
                         </StackPanel>
                         <!--  Updated By User Control  -->

@@ -1298,8 +1298,9 @@ namespace CRM.Booking.ViewModel {
         private void LoadTicketCollectionDataCallback(GetTicketCollectionByBookingRidRp _rp) {
             if (_rp?.wLst?.Length > 0) {
                 TicketCollectionResult = _rp.wLst.First();
-                if (!string.IsNullOrWhiteSpace(TicketCollectionResult.wTicCollPoint) && TicketCollectionPointLst?.Count > 0) {
-                    SelectedCollPoint = TicketCollectionPointLst.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                if (!string.IsNullOrWhiteSpace(TicketCollectionResult.wTicCollPoint)) {
+                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst(isIncludeTerminate: true);
+                    SelectedCollPoint = _collPointLst.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
                 }
                 IsCollected = TicketCollectionResult.wIsCollected == "true" ? true : false;
 
