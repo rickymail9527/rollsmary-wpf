@@ -179,7 +179,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
             if (IsShowTab) {
 
-                IsBusy = true;
+                //IsBusy = true;
                 GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
                     AgentCodeIn = pAgentCodeIn,
                     ShowLang = "zh-TW"
@@ -222,7 +222,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);
                 } finally {
-                    IsBusy = false;
+                    //IsBusy = false;
                 }
             }
         }
