@@ -12,7 +12,7 @@ CREATE PROCEDURE [util].[RecalAgentBalWithLineGrp]
 AS
 BEGIN
 	SET NOCOUNT ON;
-    SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+    --SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 	----------------------------------------------------------------------------------------
 	-- Skip all trigger
 	declare @sContext_info varbinary(128), @sNow datetime2
@@ -237,9 +237,9 @@ BEGIN
 		--wLineGrp = (fa.wLineGrp),
 		wChip_Store = ISNULL(ct.wChip_S_Cash,0)
 						+ ISNULL(ct.wChip_S_CashChip,0)
-						+ ISNULL(ct.wChip_S_Cheque,0),
-		wChip_Win = ISNULL(ct.wChip_W_Remittance,0)
-						+ ISNULL(ct.wChip_W_Comm,0)
+						+ ISNULL(ct.wChip_S_Cheque,0)
+						+ ISNULL(ct.wChip_W_Remittance,0),
+		wChip_Win = ISNULL(ct.wChip_W_Comm,0)
 						+ ISNULL(ct.wChip_W_Win,0),
 		wLineGrp = (fa.wLineGrp),
 		wChip_S_Cash = ISNULL(ct.wChip_S_Cash,0),
@@ -256,7 +256,9 @@ BEGIN
     	cteChipI cti ON fa.wAgentCodeIn = cti.wAgentCodeIn AND fa.wCompNo = cti.wCompNo AND fa.wCageCodeIn = cti.wCageCodeIn AND fa.wCounter = cti.wCounter AND fa.wCurrCode = cti.wCurrCode AND ISNULL(fa.wLineGrp,'') = ISNULL(cti.wLineGrp,'')
     FULL OUTER JOIN
     	cteCapital cap ON fa.wAgentCodeIn = cap.wAgentCodeIn AND fa.wCompNo = cap.wCompNo AND fa.wCageCodeIn = cap.wCageCodeIn AND fa.wCounter = cap.wCounter AND fa.wCurrCode = cap.wCurrCode AND ISNULL(fa.wLineGrp,'') = ISNULL(cap.wLineGrp,'')
-			
+	WHERE 
+		fa.wAgentCodeIn IS NOT NULL
+
 	--SELECT * FROM #sCalAgentBal scab
 	--/*
 	SELECT 
@@ -450,49 +452,137 @@ BEGIN
 		END
   
         
-		/*
-		BEGIN TRY
-			BEGIN TRAN
-        		SET NOCOUNT OFF;
-				PRINT CONCAT('Start Update Time : ',FORMAT(GETDATE(),'yyyy-MM-dd HH:mm:ss:ffffff'))
+		
+		--BEGIN TRY
+		--	BEGIN TRAN
+  --      		SET NOCOUNT OFF;
+		--		PRINT CONCAT('Start Update Time : ',FORMAT(GETDATE(),'yyyy-MM-dd HH:mm:ss:ffffff'))
 				
-                DELETE 
-                	ab 
-                FROM 
-                	mAgentBal ab 
-                LEFT JOIN 
-                	#sCalAgentBal cal ON ab.wAgentCodeIn = cal.wAgentCodeIn AND ab.wCompNo = cal.wCompNo AND ab.wCurrCode = cal.wCurrCode AND ISNULL(ab.wLineGrp,'') = ISNULL(cal.wLineGrp,'')
-                WHERE
-                	cal.wAgentCodeIn IS NULL
-                    
-                INSERT 
-                	mAgentBal (wAgentCodeIn, wCompNo, wCurrCode, wStoreCashChip, wMthInterestAmt, wCapitalAmt, wForeignCapitalAmt, wFreezeAmt, wYellowAmt, wOperateAmt, wHoldChipAmt, wStoreChip, wChip_Store, wChip_Win, wLineGrp)
-				SELECT
-                	cal.wAgentCodeIn, cal.wCompNo, cal.wCurrCode, cal.wStoreCashChip, cal.wMthInterestAmt, cal.wCapitalAmt, cal.wForeignCapitalAmt, cal.wFreezeAmt, cal.wYellowAmt, cal.wOperateAmt, cal.wHoldChipAmt, cal.wStoreChip, cal.wChip_Store, cal.wChip_Win, cal.wLineGrp
-                FROM
-                	#sCalAgentBal cal
-                LEFT JOIN
-                	mAgentBal ab ON ab.wAgentCodeIn = cal.wAgentCodeIn AND ab.wCompNo = cal.wCompNo AND ab.wCurrCode = cal.wCurrCode AND ab.wLineGrp = cal.wLineGrp
-                WHERE
-                	ab.wAgentCodeIn IS NULL
-                    
-                UPDATE
-                	ab
-                SET
-                	wStoreCashChip = cal.wStoreCashChip, wMthInterestAmt = cal.wMthInterestAmt, wCapitalAmt = cal.wCapitalAmt, wForeignCapitalAmt = cal.wForeignCapitalAmt, wFreezeAmt = cal.wFreezeAmt, wYellowAmt = cal.wYellowAmt, wOperateAmt = cal.wOperateAmt, wHoldChipAmt = cal.wHoldChipAmt, wStoreChip = cal.wStoreChip, wChip_Store = cal.wChip_Store, wChip_Win = cal.wChip_Win
-                FROM 
-                	mAgentBal ab 
-                INNER JOIN 
-                	#sCalAgentBal cal ON ab.wAgentCodeIn = cal.wAgentCodeIn AND ab.wCompNo = cal.wCompNo AND ab.wCurrCode = cal.wCurrCode AND ab.wLineGrp = cal.wLineGrp
-                WHERE
-					ab.wStoreCashChip != cal.wStoreCashChip OR ab.wMthInterestAmt != cal.wMthInterestAmt OR ab.wCapitalAmt != cal.wCapitalAmt OR ab.wForeignCapitalAmt != cal.wForeignCapitalAmt OR ab.wFreezeAmt != cal.wFreezeAmt OR ab.wYellowAmt != cal.wYellowAmt OR ab.wOperateAmt != cal.wOperateAmt OR ab.wHoldChipAmt != cal.wHoldChipAmt OR ab.wStoreChip != cal.wStoreChip OR ab.wChip_Store != cal.wChip_Store OR ab.wChip_Win != cal.wChip_Win
-				PRINT CONCAT('End Update Time : ',FORMAT(GETDATE(),'yyyy-MM-dd HH:mm:ss:ffffff'))
-			COMMIT
-		END TRY
-		BEGIN CATCH			
-			ROLLBACK
-		END CATCH						
-		*/  				
+		--		DELETE ab
+		--		FROM dbo.mAgentBal ab
+		--		LEFT JOIN #sCalAgentBal cal
+		--			ON ab.wAgentCodeIn = cal.wAgentCodeIn
+		--				AND ab.wCompNo = cal.wCompNo
+		--				AND ab.wCageCodeIn = cal.wCageCodeIn
+		--				AND ab.wCounter = cal.wCounter
+		--				AND ab.wCurrCode = cal.wCurrCode
+		--				AND ISNULL(ab.wLineGrp, '') = ISNULL(cal.wLineGrp, '')
+		--		WHERE cal.wAgentCodeIn IS NULL
+
+		--		INSERT dbo.mAgentBal (
+		--			wAgentCodeIn,
+		--			wCompNo,
+		--			wCageCodeIn,
+		--			wCounter,
+		--			wCurrCode,
+		--			wStoreCashChip,
+		--			wMthInterestAmt,
+		--			wCapitalAmt,
+		--			wForeignCapitalAmt,
+		--			wFreezeAmt,
+		--			wYellowAmt,
+		--			wOperateAmt,
+		--			wHoldChipAmt,
+		--			wGroupMarkerAmt,
+		--			wStoreChip,
+		--			wChip_Store,
+		--			wChip_Win,
+		--			wLineGrp,
+		--			wChip_S_Cash,
+		--			wChip_S_CashChip,
+		--			wChip_S_Cheque,
+		--			wChip_W_Remittance,
+		--			wChip_W_Comm,
+		--			wChip_W_Win
+		--			)
+		--		SELECT cal.wAgentCodeIn,
+		--			cal.wCompNo,
+		--			cal.wCageCodeIn,
+		--			cal.wCounter,
+		--			cal.wCurrCode,
+		--			cal.wStoreCashChip,
+		--			cal.wMthInterestAmt,
+		--			cal.wCapitalAmt,
+		--			cal.wForeignCapitalAmt,
+		--			cal.wFreezeAmt,
+		--			cal.wYellowAmt,
+		--			cal.wOperateAmt,
+		--			cal.wHoldChipAmt,
+		--			cal.wGroupMarkerAmt,
+		--			cal.wStoreChip,
+		--			cal.wChip_Store,
+		--			cal.wChip_Win,
+		--			cal.wLineGrp,
+		--			cal.wChip_S_Cash,
+		--			cal.wChip_S_CashChip,
+		--			cal.wChip_S_Cheque,
+		--			cal.wChip_W_Remittance,
+		--			cal.wChip_W_Comm,
+		--			cal.wChip_W_Win
+		--		FROM #sCalAgentBal cal
+		--		LEFT JOIN dbo.mAgentBal ab
+		--			ON ab.wAgentCodeIn = cal.wAgentCodeIn
+		--				AND ab.wCompNo = cal.wCompNo
+		--				AND ab.wCageCodeIn = cal.wCageCodeIn
+		--				AND ab.wCounter = cal.wCounter
+		--				AND ab.wCurrCode = cal.wCurrCode
+		--				AND ab.wLineGrp = cal.wLineGrp
+		--		WHERE ab.wAgentCodeIn IS NULL
+
+		--		UPDATE ab
+		--		SET ab.wStoreCashChip = cal.wStoreCashChip,
+		--			ab.wMthInterestAmt = cal.wMthInterestAmt,
+		--			ab.wCapitalAmt = cal.wCapitalAmt,
+		--			ab.wForeignCapitalAmt = cal.wForeignCapitalAmt,
+		--			ab.wFreezeAmt = cal.wFreezeAmt,
+		--			ab.wYellowAmt = cal.wYellowAmt,
+		--			ab.wOperateAmt = cal.wOperateAmt,
+		--			ab.wHoldChipAmt = cal.wHoldChipAmt,
+		--			ab.wGroupMarkerAmt = cal.wGroupMarkerAmt,
+		--			ab.wStoreChip = cal.wStoreChip,
+		--			ab.wChip_Store = cal.wChip_Store,
+		--			ab.wChip_Win = cal.wChip_Win,
+		--			ab.wChip_S_Cash = cal.wChip_S_Cash,
+		--			ab.wChip_S_CashChip = cal.wChip_S_CashChip,
+		--			ab.wChip_S_Cheque = cal.wChip_S_Cheque,
+		--			ab.wChip_W_Remittance = cal.wChip_W_Remittance,
+		--			ab.wChip_W_Comm = cal.wChip_W_Comm,
+		--			ab.wChip_W_Win = cal.wChip_W_Win
+		--		FROM dbo.mAgentBal ab
+		--		INNER JOIN #sCalAgentBal cal
+		--			ON ab.wAgentCodeIn = cal.wAgentCodeIn
+		--				AND ab.wCompNo = cal.wCompNo
+		--				AND ab.wCageCodeIn = cal.wCageCodeIn
+		--				AND ab.wCounter = cal.wCounter
+		--				AND ab.wCurrCode = cal.wCurrCode
+		--				AND ab.wLineGrp = cal.wLineGrp
+		--		WHERE ab.wStoreCashChip != cal.wStoreCashChip
+		--			OR ab.wMthInterestAmt != cal.wMthInterestAmt
+		--			OR ab.wCapitalAmt != cal.wCapitalAmt
+		--			OR ab.wForeignCapitalAmt != cal.wForeignCapitalAmt
+		--			OR ab.wFreezeAmt != cal.wFreezeAmt
+		--			OR ab.wYellowAmt != cal.wYellowAmt
+		--			OR ab.wOperateAmt != cal.wOperateAmt
+		--			OR ab.wHoldChipAmt != cal.wHoldChipAmt
+		--			OR ab.wGroupMarkerAmt != cal.wGroupMarkerAmt
+		--			OR ab.wStoreChip != cal.wStoreChip
+		--			OR ab.wChip_Store != cal.wChip_Store
+		--			OR ab.wChip_Win != cal.wChip_Win
+		--			OR ab.wChip_S_Cash <> cal.wChip_S_Cash
+		--			OR ab.wChip_S_CashChip <> cal.wChip_S_CashChip
+		--			OR ab.wChip_S_Cheque <> cal.wChip_S_Cheque
+		--			OR ab.wChip_W_Remittance <> cal.wChip_W_Remittance
+		--			OR ab.wChip_W_Comm <> cal.wChip_W_Comm
+		--			OR ab.wChip_W_Win <> cal.wChip_W_Win
+					
+		--		PRINT CONCAT('End Update Time : ',FORMAT(GETDATE(),'yyyy-MM-dd HH:mm:ss:ffffff'))
+		--	COMMIT
+		--END TRY
+		--BEGIN CATCH			
+		--	ROLLBACK
+		--	PRINT 'rollback'
+		--END CATCH						
+						
 	END
     
 	IF OBJECT_ID('tempdb..#sCalAgent') IS NOT NULL
@@ -501,5 +591,10 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCalAgentBal') IS NOT NULL
     DROP TABLE #sCalAgentBal
 END
+
+
+
+
+
 
 GO

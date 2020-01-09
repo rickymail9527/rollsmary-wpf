@@ -876,6 +876,185 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+        public GetIVRActionVerifyRequestDtlByRid_StoreRp GetIVRActionVerifyRequestDtlByRid_Store(GetIVRActionVerifyRequestDtlByRid_StoreRt pRt) {
+            GetIVRActionVerifyRequestDtlByRid_StoreRp _rp = new GetIVRActionVerifyRequestDtlByRid_StoreRp();
 
+            string _msg = String.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetIVRActionVerifyRequestDtlByRid_Store(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        public SetIVRActionVerifyRequestDtlRp SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt) {
+            SetIVRActionVerifyRequestDtlRp _rp = new SetIVRActionVerifyRequestDtlRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.RowId = _info.SetIVRActionVerifyRequestDtl(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.RowId = -1;
+            }
+            return _rp;
+        }
+
+        public GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt) {
+            GetAgentIsCreateQualifiedRp _rp = new GetAgentIsCreateQualifiedRp();
+            string _msg = string.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wResult = _info.GetAgentIsCreateQualified(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+            return _rp;
+        }
+
+        public ResponseModels.SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt) {
+            ResponseModels.SetBaseRp _rp = new ResponseModels.SetBaseRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _info.CheckAgentIsCreateQualified(pRt, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public GetBPlayTranDtl_StoreRp GetBPlayTranDtl_Store(GetBPlayTranDtl_StoreRt pRt) {
+            GetBPlayTranDtl_StoreRp _rp = new GetBPlayTranDtl_StoreRp();
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetBPlayTranDtl_Store(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
+            GetBlackListInfoByMatchKeyRp _rp = new GetBlackListInfoByMatchKeyRp();
+
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetBlackListInfoByMatchKey(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        #region "SUNERP"
+
+        public SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt) {
+            SendOpTeleBetMonitoringSMSRp _rp = new SendOpTeleBetMonitoringSMSRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _info.SendOpTeleBetMonitoringSMS(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rp = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
+            string _msg = String.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetAgentProfileHoldChipTranListRp GetAgentProfileHoldChipTranList(GetAgentProfileHoldChipTranListRt pRt) {
+            GetAgentProfileHoldChipTranListRp _rp = new GetAgentProfileHoldChipTranListRp();
+            string _msg = String.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetAgentProfileHoldChipTranList(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetTelebetPropsChipTranByRowIdRp SetTelebetPropsChipTranByRowId(SetTelebetPropsChipTranByRowIdRt pRt) {
+            SetTelebetPropsChipTranByRowIdRp _rp = new SetTelebetPropsChipTranByRowIdRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _info.SetTelebetPropsChipTranByRowId(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public GetTelebetPropsChipTranListByRowIDRp GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt) {
+            GetTelebetPropsChipTranListByRowIDRp _rp = new GetTelebetPropsChipTranListByRowIDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetTelebetPropsChipTranListByRowID(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        #endregion "SUNERP"
     }
 }

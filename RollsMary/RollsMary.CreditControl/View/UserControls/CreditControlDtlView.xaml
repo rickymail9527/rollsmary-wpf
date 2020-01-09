@@ -719,7 +719,7 @@
                                             Style="{StaticResource BorderStyle_LeftTop}">
                                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wShareDate}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wShareDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                                                 </StackPanel>
                                             </Border>
                                         </Border>
@@ -762,7 +762,25 @@
                                             Style="{StaticResource BorderStyle_LeftTop}">
                                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button
+                                                    <ItemsControl Grid.IsSharedSizeScope="False" ItemsSource="{Binding AgentFollowVMList}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <WrapPanel />
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel HorizontalAlignment="Left">
+
+
+                                                                    <ccctl:UcAgentFollowView DataContext="{Binding UcAgentFollowVM}" />
+
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+
+                                                    </ItemsControl>
+                                                    <!--   <Button
                                                         x:Name="btnPopupFollowGroup1"
                                                         MinWidth="50"
                                                         HorizontalAlignment="Left"
@@ -959,11 +977,28 @@
                                                                 </b:ListViewEx>
                                                             </StackPanel>
                                                         </Border>
-                                                    </Popup>
+                                                    </Popup>-->
                                                 </StackPanel>
                                             </Border>
                                         </Border>
-
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="7"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtCreditControlFollower}" />
+                                            </Border>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="8"
+                                            Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgentFollower}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
                                         <!--  Row 3  -->
                                         <Border
                                             Grid.Row="3"
@@ -1325,9 +1360,8 @@
                             DockPanel.Dock="Top">
 
                             <DockPanel
-                                Width="700"
+                                Width="450"
                                 HorizontalAlignment="Left"
-                                DockPanel.Dock="Left"
                                 Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <AdornerDecorator>
                                     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="{Binding ReturnScrollVis}">
@@ -1335,19 +1369,26 @@
                                     </ScrollViewer>
                                 </AdornerDecorator>
                             </DockPanel>
+
                             <DockPanel
-                                Width="100"
+                                Width="450"
                                 HorizontalAlignment="Left"
-                                DockPanel.Dock="Left"
-                                Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}" />
-                            <DockPanel
-                                Width="700"
-                                HorizontalAlignment="Left"
-                                DockPanel.Dock="Right"
                                 Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <AdornerDecorator>
                                     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="{Binding ReturnScrollVis}">
                                         <ccctl:CreditTabItemView DataContext="{Binding UcCreditTabItemVM_MarkerM}" />
+                                    </ScrollViewer>
+                                </AdornerDecorator>
+
+                            </DockPanel>
+
+                            <DockPanel
+                                Width="450"
+                                HorizontalAlignment="Left"
+                                Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <AdornerDecorator>
+                                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="{Binding ReturnScrollVis}">
+                                        <ccctl:CreditTabItemView DataContext="{Binding UcCreditTabItemVM_MarkerT}" />
                                     </ScrollViewer>
                                 </AdornerDecorator>
 
@@ -1941,7 +1982,7 @@
                                             <DockPanel>
                                                 <StackPanel DockPanel.Dock="Left">
                                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                                        <!--2018-05-23  OP#18517-->
+                                                        <!--  2018-05-23  OP#18517  -->
                                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNextFollowDateTime}" />
                                                         <DatePicker SelectedDate="{Binding wFollowDateTime}" Style="{StaticResource DatePickerStyle}" />
                                                         <CheckBox
@@ -2140,7 +2181,7 @@
                                         Tag="GetCreditControlAgentRollingResult">
                                         <b:ListViewEx.View>
                                             <GridView>
-                                                <!--  wTitle  -->
+                                                <!--  地區  -->
                                                 <GridViewColumn
                                                     Width="150"
                                                     DisplayMemberBinding="{Binding wTitle}"
@@ -2150,11 +2191,28 @@
                                                     Width="150"
                                                     DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                     Header="{x:Static lang:Lang.txtCurrency}" />
-                                                <!--  wBAmount  存卡  -->
+                                                <!--  wRolling  轉碼  -->
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.wRolling}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <!--  wTotBasicRateAmount  -->
+                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.wTotBasicRateAmount}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wTotBasicRateAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  wTotIOURateDiffAmount  -->
+                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.wTotIOURateDiffAmount}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wTotIOURateDiffAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -3537,6 +3595,3 @@
 
     </DockPanel>
 </base:BaseCore>
-
-
-

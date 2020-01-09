@@ -4,16 +4,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
-    mc:Ignorable="d"
-    d:DesignHeight="1080"
-    d:DesignWidth="1920"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     Background="sc#0.7,1,1,1"
-    SnapsToDevicePixels="True"
-    UseLayoutRounding="True"
     TextBlock.FontSize="14">
     <UserControl.Resources>
         <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
@@ -28,17 +21,17 @@
                 <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
             </Rectangle.Effect>
         </Rectangle>
-        <DockPanel BorderClip.RadiusX="8" BorderClip.RadiusY="8">
+        <DockPanel BorderProxy.RadiusX="8" BorderProxy.RadiusY="8">
             <Grid DockPanel.Dock="Top" Height="46">
                 <TextBlock
-                    Text="{x:Static lang:Lang.txtUploadImage}"
                     Foreground="White"
                     HorizontalAlignment="Center"
-                    VerticalAlignment="Center" />
-                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource ColseButtonStyle}">
+                    VerticalAlignment="Center"
+                    Text="{x:Static lang:Lang.txtUploadImage}" />
+                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource CloseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
-                            <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{x:False}"/>
+                            <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{x:False}" />
                         </i:EventTrigger>
                         <i:EventTrigger EventName="Click">
                             <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:GiftImgView}}" />
@@ -52,21 +45,39 @@
                         <i:EventAction Handle="True" />
                     </i:EventTrigger>
                 </i:Interaction.Triggers>
-                <Border
-                    Width="300"
-                    Height="300"
-                    Margin="37,0"
-                    Padding="8"
-                    BorderThickness="1"
-                    BorderBrush="{StaticResource Faded_Grade_FFE0E0E0}">
-                    <Image Name="Thumbnail">
+                <Grid Width="300" Height="300" Margin="32,0">
+                    <Rectangle StrokeThickness="1" Stroke="{StaticResource Faded_Grade_FFE0E0E0}" />
+                    <Image Name="Thumbnail" Margin="8">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Loaded">
                                 <ei:CallMethodAction MethodName="Image_Loaded" TargetObject="{Binding}" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </Image>
-                </Border>
+                    <Button
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Content="&#xF00B;"
+                        Opacity="0.8"
+                        FontSize="32"
+                        Foreground="LightGray"
+                        FontFamily="{IconFontFamily}"
+                        Style="{StaticResource StandardButtonStyle}"
+                        Visibility="{Binding ImageData, Converter={ValueToVisibility Operator=NotEqual}, ConverterParameter={x:Null}}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <i:CallMethodAction MethodName="RemoveImage" TargetObject="{Binding}">
+                                    <i:CallMethodAction.Parameter>
+                                        <i:ParameterCollection>
+                                            <i:Parameter Key="Thumbnail" Value="{Binding ElementName=Thumbnail}" />
+                                            <i:Parameter Key="FileName" Value="{Binding ElementName=FileName}" />
+                                        </i:ParameterCollection>
+                                    </i:CallMethodAction.Parameter>
+                                </i:CallMethodAction>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Button>
+                </Grid>
                 <DockPanel LastChildFill="False" Margin="0,0,37,0" VerticalAlignment="Center">
                     <TextBlock DockPanel.Dock="Top" FontSize="14" Foreground="{StaticResource Faded_Blue_FF347BCC}">
                         <Run Text="{x:Static lang:Lang.txtUploadImage}" /><Run Text="：" />
@@ -81,9 +92,9 @@
                         <DockPanel>
                             <Button
                                 DockPanel.Dock="Right"
+                                Content="&#xF706;"
                                 Width="32"
                                 Height="32"
-                                Content="&#xF706;"
                                 FontSize="20"
                                 FontFamily="{IconFontFamily}"
                                 Foreground="{StaticResource Faded_Blue_FF347BCC}"
@@ -93,7 +104,7 @@
                                         <i:CallMethodAction MethodName="SelectImage" TargetObject="{Binding}">
                                             <i:CallMethodAction.Parameter>
                                                 <i:ParameterCollection>
-                                                    <i:Parameter Key="Owner" Value="{Binding RelativeSource={RelativeSource AncestorType=Window, Mode=FindAncestor}}"/>
+                                                    <i:Parameter Key="Owner" Value="{Binding RelativeSource={RelativeSource AncestorType=Window, Mode=FindAncestor}}" />
                                                     <i:Parameter Key="Thumbnail" Value="{Binding ElementName=Thumbnail}" />
                                                     <i:Parameter Key="FileName" Value="{Binding ElementName=FileName}" />
                                                 </i:ParameterCollection>
@@ -120,6 +131,20 @@
                         </DockPanel>
                     </Border>
                     <Button
+                        DockPanel.Dock="Left"
+                        Width="200"
+                        Height="45"
+                        Content="{x:Static lang:Lang.global_btnDownload}"
+                        Background="{StaticResource Faded_FF2CA4DE_FF347BCC}"
+                        Style="{StaticResource ConfirmButtonStyle}"
+                        Visibility="{Binding ImageData, Converter={ValueToVisibility Operator=NotEqual}, ConverterParameter={x:Null}}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <ei:CallMethodAction MethodName="OpenImage" TargetObject="{Binding}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Button>
+                    <Button
                         DockPanel.Dock="Right"
                         Width="200"
                         Height="45"
@@ -128,7 +153,7 @@
                         Style="{StaticResource ConfirmButtonStyle}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
-                                <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{x:True}"/>
+                                <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{x:True}" />
                             </i:EventTrigger>
                             <i:EventTrigger EventName="Click">
                                 <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:GiftImgView}}" />

@@ -11,6 +11,7 @@
         MCHECKLIST,
         DATEPICKER,
         TEXTBOX,
+        AC_TEXTBOX,
         /// <summary>
         /// 公司組件 多選   UcCompanyView.xaml
         /// </summary>
@@ -73,6 +74,10 @@
         UC_DATE_PD,
         /// <summary>
         /// 搜尋類型, 月息單 UcDepositSearchView.xaml 帶有月息日的輸入
+        /// </summary>
+        UC_DATE_SD,
+        /// <summary>
+        /// 搜尋類型，用 UcDateShiftView.xaml 來進行搜尋
         /// </summary>
         UC_DEPS_D,
         /// <summary>

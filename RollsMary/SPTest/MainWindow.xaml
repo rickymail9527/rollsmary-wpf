@@ -22,10 +22,10 @@
                             Width="110"
                             Margin="5,0"
                             Text="List Name" />
-                        <TextBox
+                        <ComboBox
                             x:Name="list_name"
                             Width="150"
-                            Text="" />
+                            IsEditable="True" />
                         <TextBlock
                             Width="100"
                             Margin="5,0"
@@ -113,10 +113,10 @@
                             Width="100"
                             Margin="5,0"
                             Text="List Name" />
-                        <TextBox
+                        <ComboBox
                             x:Name="list_name_in_case"
                             Width="150"
-                            Text="" />
+                            IsEditable="True" />
 
                         <TextBlock
                             Width="100"
@@ -294,10 +294,11 @@
                             Width="100"
                             Margin="5,0"
                             Text="Case Name" />
-                        <TextBox
+                        <ComboBox
                             x:Name="case_name_in_run"
                             Width="150"
-                            Text="" />
+                            IsEditable="True" />
+
                         <TextBlock
                             Width="100"
                             Margin="5,0"
@@ -306,6 +307,7 @@
                             x:Name="save_row"
                             Width="50"
                             Text="10" />
+
                         <TextBlock
                             Width="60"
                             Margin="5,0"
@@ -315,6 +317,7 @@
                             Width="150"
                             IsReadOnly="True"
                             Text="0/0" />
+
                         <TextBlock
                             Width="80"
                             Margin="5,0"
@@ -397,10 +400,7 @@
                         </Button>
                     </StackPanel>
 
-                    <TabControl
-                        x:Name="tab_control_run"
-                        DockPanel.Dock="Top"
-                        SelectionChanged="TabControl_SelectionChanged" />
+                    <TabControl x:Name="tab_control_run" DockPanel.Dock="Top" />
 
                 </DockPanel>
             </TabItem>
@@ -414,19 +414,19 @@
                             Width="100"
                             Margin="5,0"
                             Text="Table 1" />
-                        <TextBox
+                        <ComboBox
                             x:Name="table1_in_compare"
                             Width="150"
-                            Text="" />
+                            IsEditable="True" />
 
                         <TextBlock
                             Width="100"
                             Margin="5,0"
                             Text="Table 2" />
-                        <TextBox
+                        <ComboBox
                             x:Name="table2_in_compare"
                             Width="150"
-                            Text="" />
+                            IsEditable="True" />
 
                         <TextBlock
                             Width="100"
@@ -440,7 +440,7 @@
                         <TextBlock
                             Width="150"
                             Margin="5,0"
-                            Text="Time Spent Diff (In Sec.)" />
+                            Text="Time Spent Diff (In MS.)" />
                         <ComboBox x:Name="tsd_symbol" SelectedIndex="0">
                             <ComboBoxItem Content="" IsSelected="True" />
                             <ComboBoxItem Content="&lt;" />
@@ -503,13 +503,21 @@
                     </StackPanel>
 
                     <DockPanel>
-                        <ListView
+                        <DataGrid
                             x:Name="CompareTableResult"
+                            AutoGenerateColumns="False"
+                            CanUserAddRows="False"
+                            CanUserDeleteRows="False"
+                            CanUserResizeColumns="True"
+                            CanUserResizeRows="False"
+                            EnableColumnVirtualization="True"
+                            EnableRowVirtualization="True"
                             ScrollViewer.CanContentScroll="True"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                            ScrollViewer.VerticalScrollBarVisibility="Auto">
-                            <ListView.ItemContainerStyle>
-                                <Style TargetType="ListViewItem">
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            Sorting="Compare_Table_Sorting">
+                            <DataGrid.ItemContainerStyle>
+                                <Style TargetType="DataGridRow">
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding wSameResponse}" Value="N">
                                             <Setter Property="Background" Value="LightPink" />
@@ -519,82 +527,134 @@
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
-                            </ListView.ItemContainerStyle>
-                            <ListView.View>
-                                <GridView>
-                                    <GridViewColumn>
-                                        <GridViewColumn.HeaderTemplate>
-                                            <DataTemplate>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <CheckBox
-                                                        HorizontalAlignment="Center"
-                                                        VerticalAlignment="Center"
-                                                        IsChecked="{Binding IsSelectedAllTable, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
-                                                    <Button
-                                                        Margin="5,0,0,0"
-                                                        Click="Export_In_Compare_Click"
-                                                        Content="Export" />
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </GridViewColumn.HeaderTemplate>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsSelected}" />
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                    <GridViewColumn
-                                        Width="50"
-                                        DisplayMemberBinding="{Binding RowID}"
-                                        Header="RowID" />
-                                    <GridViewColumn
-                                        Width="250"
-                                        DisplayMemberBinding="{Binding wSPName}"
-                                        Header="wSPName" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wTimeSpentDiff}"
-                                        Header="wTimeSpentDiff (In Sec.)" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wSameResponse}"
-                                        Header="wSameResponse" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wCurrentDBName}"
-                                        Header="Database 1" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wCurrentSpentTime}"
-                                        Header="wDB1SpentTime" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wCurrentParams}"
-                                        Header="wDB1Params" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wCurrentResponse}"
-                                        Header="wDB1Response" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wNewDBName}"
-                                        Header="Database 2" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wNewSpentTime}"
-                                        Header="wDB2SpentTime" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wNewParams}"
-                                        Header="wDB2Params" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wNewResponse}"
-                                        Header="wDB2Response" />
-                                </GridView>
-                            </ListView.View>
-                        </ListView>
+                            </DataGrid.ItemContainerStyle>
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn>
+                                    <DataGridTemplateColumn.HeaderTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <CheckBox
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    IsChecked="{Binding IsSelectedAllTable, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
+                                                <Button
+                                                    Margin="5,0,0,0"
+                                                    Click="Export_In_Compare_Click"
+                                                    Content="Export" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.HeaderTemplate>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsSelected}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn
+                                    Width="50"
+                                    Binding="{Binding RowID}"
+                                    Header="RowID" />
+                                <DataGridTextColumn
+                                    Width="250"
+                                    Binding="{Binding wSPName}"
+                                    Header="wSPName" />
+                                <DataGridTextColumn
+                                    Width="150"
+                                    Binding="{Binding wTimeSpentDiff}"
+                                    Header="wTimeSpentDiff (In MS.)" />
+                                <DataGridTextColumn
+                                    Width="150"
+                                    Binding="{Binding wTimeSpentDiffPercent, StringFormat={}{0:P2}}"
+                                    Header="wTimeSpentDiff (In %)" />
+                                <DataGridTextColumn
+                                    Width="150"
+                                    Binding="{Binding wSameResponse}"
+                                    Header="wSameResponse" />
+                                <DataGridTextColumn
+                                    Width="150"
+                                    Binding="{Binding wCurrentDBName}"
+                                    Header="Database 1" />
+                                <DataGridTextColumn
+                                    Width="150"
+                                    Binding="{Binding wCurrentSpentTime}"
+                                    Header="wDB1SpentTime" />
+                                <DataGridTextColumn
+                                    Width="500"
+                                    Binding="{Binding wCurrentParams}"
+                                    Header="wDB1Params">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style>
+                                            <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn
+                                    Width="500"
+                                    Binding="{Binding wCurrentResponse}"
+                                    Header="wDB1Response">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style>
+                                            <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn
+                                    Width="150"
+                                    Binding="{Binding wNewDBName}"
+                                    Header="Database 2" />
+                                <DataGridTextColumn
+                                    Width="150"
+                                    Binding="{Binding wNewSpentTime}"
+                                    Header="wDB2SpentTime" />
+                                <DataGridTextColumn
+                                    Width="500"
+                                    Binding="{Binding wNewParams}"
+                                    Header="wDB2Params">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style>
+                                            <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn
+                                    Width="500"
+                                    Binding="{Binding wNewResponse}"
+                                    Header="wDB2Response">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style>
+                                            <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
                     </DockPanel>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="Other">
+                <DockPanel>
+                    <StackPanel
+                        Margin="5"
+                        VerticalAlignment="Top"
+                        DockPanel.Dock="Top"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="100"
+                            Margin="5,0"
+                            Text="Table" />
+                        <ComboBox
+                            x:Name="table_in_other"
+                            Width="250"
+                            IsEditable="True" />
+
+                        <Button
+                            x:Name="drop_table"
+                            Width="150"
+                            Margin="5,0"
+                            Click="Drop_Table_Click">
+                            Drop Table
+                        </Button>
+                    </StackPanel>
                 </DockPanel>
             </TabItem>
         </TabControl>

@@ -315,7 +315,7 @@ BEGIN
 			inner join #sTmpLevelList v on v.wAgentCodeIn=e.wAgentCodeIn
 		Where 
 			Convert(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) > @pDate
-			And e.wTranType IN ('SR','IR','CIR') 
+			And e.wTranType IN ('SR','IR','CIR','PR') 
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn
 --Select * from #sAfterRtnList order by wRefNo
@@ -427,7 +427,7 @@ BEGIN
 					inner join mAgent ag on ag.wAgentCodeIn = v.wAgentCodeInGrp
 					Left join mAgent ag2 on ag2.wAgentCodeIn = v.wLvlAgentCodeIn 
 				Where p.wDayPenalty > 0
-					  And (i.wTranType In ('IO','CIO') or  
+					  And (i.wTranType In ('IO','CIO','PO') or  
 						  (i.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)	
 				Group by v.wLvlAgentCodeIn 	
 --Select * from #sIOUPenalty_CurDate					  
@@ -472,9 +472,9 @@ BEGIN
 		Where 
 			(@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 			And (@pShowLineGrp='' or ag2.wLineGrp=@pShowLineGrp)
-			And (iou.wTranType In ('IO','CIO') or  
+			And (iou.wTranType In ('IO','CIO','PO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
-			AND iou.wTranType IN ('SO','IO','CIO')
+			AND iou.wTranType IN ('SO','IO','CIO','PO')
 			AND (@pTranType = 'C' or  (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pDate))	
 			AND Convert(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
@@ -551,9 +551,9 @@ BEGIN
 		WHERE 
 			(@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 			And (@pShowLineGrp='' or ag2.wLineGrp=@pShowLineGrp)
-			And (iou.wTranType In ('IO','CIO') or  
+			And (iou.wTranType In ('IO','CIO','PO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
-			AND iou.wTranType IN ('SO','IO','CIO')
+			AND iou.wTranType IN ('SO','IO','CIO','PO')
 			AND (@pTranType = 'C' or  (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pDate))	
 			AND Convert(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @pDate
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
@@ -1033,6 +1033,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sIOUPenaltyDtl') IS NOT NULL
 		DROP TABLE #sIOUPenaltyDtl
 END
+
 
 
 

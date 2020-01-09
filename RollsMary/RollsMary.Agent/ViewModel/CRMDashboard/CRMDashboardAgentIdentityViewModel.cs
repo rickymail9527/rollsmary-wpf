@@ -12,6 +12,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -119,6 +120,16 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private ICommand _TranslateCommand;
+
+        public ICommand TranslateCommand {
+            get {
+                if (_TranslateCommand == null) {
+                    _TranslateCommand = new RelayCommand<object>((param) => TranslateData(param));
+                }
+                return _TranslateCommand;
+            }
+        }
         #endregion commands
 
         #region getters and setters
@@ -931,12 +942,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     ShowUpLvlShare = value.wUpLvCapitalAmt > 0;
                     ShowUpLvlShareInt = value.wUpLvMthInterestAmt > 0;
                     ShowUpLvlNew = System.DateTime.UtcNow.AddHours(8).Subtract((value.wUpLvCreateDate ?? DateTime.Now)).Days < 15;
-                    ShowUpLvlHighDeposit = (value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
+                    ShowUpLvlHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvlUpLv);  //(value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
                     ShowAccountType = !string.IsNullOrEmpty(value.wAccountType);
                     ShowShare = (value.wCapitalAmt > 0);
                     ShowShareInt = (value.wMthInterestAmt > 0);
                     ShowNew = (System.DateTime.UtcNow.AddHours(8).Subtract(value.wCreateDate).Days < 15);
-                    ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
+                    //ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
+                    ShowHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvl);//2019-10-24,OP#34362,查數易添加大額，高額，巨額 label
                     ShowMarketLevelType = (value.wMarketLevelType != "EMPTY");
                     ShowLevelType = (!string.IsNullOrEmpty(value.wLevelType));
                     ShowAgentType = (!string.IsNullOrEmpty(value.wAgentType));
@@ -1027,7 +1039,15 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-
+        private ObservableCollection<GetAgentTypeLabelEliteResult> __GetAgentTypeLabelEliteList = new ObservableCollection<GetAgentTypeLabelEliteResult>();
+        public ObservableCollection<GetAgentTypeLabelEliteResult> GetAgentTypeLabelEliteList {
+            get {
+                return __GetAgentTypeLabelEliteList;
+            }
+            private set {
+                Set(() => GetAgentTypeLabelEliteList, ref __GetAgentTypeLabelEliteList, value);
+            }
+        }
 
         private ObservableCollection<GetAgentSummary_AgentAuthResult> __agentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>();
         public ObservableCollection<GetAgentSummary_AgentAuthResult> AgentAuthByCodeInDataList {
@@ -1205,12 +1225,41 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-        private string __wKeepExpireTxt;
+        //private string __wKeepExpireTxt;
 
-        public string wKeepExpireTxt {
-            get { return __wKeepExpireTxt; }
+        //public string wKeepExpireTxt {
+        //    get { return __wKeepExpireTxt; }
+        //    set {
+        //        Set(() => wKeepExpireTxt, ref __wKeepExpireTxt, value);
+        //    }
+        //}
+        //2019-05-17 添加會籍日期  級別日期
+        private string __ToShowMemberDate;
+
+        public string ToShowMemberDate {
+            get { return __ToShowMemberDate; }
             set {
-                Set(() => wKeepExpireTxt, ref __wKeepExpireTxt, value);
+                Set(() => ToShowMemberDate, ref __ToShowMemberDate, value);
+            }
+        }
+
+        private string __ToShowLevelDate;
+
+        public string ToShowLevelDate {
+            get { return __ToShowLevelDate; }
+            set {
+                Set(() => ToShowLevelDate, ref __ToShowLevelDate, value);
+            }
+        }
+        //2019-05-23 是否顯示會籍日期 級別日期
+        public Visibility VisMemberDate { get { return ToShowMemberDate == "" ? Visibility.Collapsed : Visibility.Visible; } }
+        public Visibility VisLevelDate { get { return ToShowLevelDate == "" ? Visibility.Collapsed : Visibility.Visible; } }
+
+        private bool __IsShowAgentLabel;
+        public bool IsShowAgentLabel {
+            get { return __IsShowAgentLabel; }
+            set {
+                Set(() => IsShowAgentLabel, ref __IsShowAgentLabel, value);
             }
         }
 
@@ -1292,7 +1341,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 case ViewModelCode.AGENTLST:
-                    CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    if (base.BaseIsTelB) {
+                        CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    } else {
+                        CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    }
                     break;
 
                 case ViewModelCode.AGENTREMARKHISLST:
@@ -1326,7 +1379,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                     break;
                 case "AGENTDTL":
-                    CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    if (base.BaseIsTelB) {
+                        CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    } else {
+                        CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    }
                     break;
             }
         }
@@ -1424,7 +1481,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                         Load_AgentLevel();
                         UcPagerVM.PageNum = 1;
-
+                        LoadAgentTypeLabelElite();
 
                         wAgentTypeV2 = AgentSummaryData.wAgentType;
 
@@ -1637,6 +1694,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     return RollsMary.Share.Resources.Lang.txtAu_Yacht;
                 case "AU_SUN_TRIP":
                     return RollsMary.Share.Resources.Lang.txtAu_Sun_Trip;
+                case "AU_WALLET":
+                    return RollsMary.Share.Resources.Lang.txtAu_Wallet;
+                case "AU_CHECK_POINT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Check_Point;
                 default:
                     return code;
             }
@@ -1714,7 +1775,31 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         }
 
+        private async void TranslateData(object pRecord) {
+            if (pRecord != null && pRecord is GetAgentRemarkHisForAgentSummay_MDDResult) {
+                GetAgentRemarkHisForAgentSummay_MDDResult _model = (GetAgentRemarkHisForAgentSummay_MDDResult)pRecord;
+                _model.wIsShowTranslate = !_model.wIsShowTranslate;
+                if (_model.wIsShowTranslate) {
+                    if (string.IsNullOrEmpty(_model.wTranslateRemark) && !string.IsNullOrEmpty(_model.wRemark)) {//翻譯過就不需要重新翻譯了
+                        try {
+                            SetApiGoogleTranslateRt _rt = new SetApiGoogleTranslateRt() { pSourceStr = _model.wRemark, pTargeLang = GoogleTranslateLang.English };
+                            SetApiGoogleTranslateRp _rp = await __repository.SetApiGoogleTranslate(_rt);
+                            if (_rp.msg == "OK") {
+                                _model.wTranslateRemark = _rp.wTargetStr;
+                            } else {
+                                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                            }
+                        } catch (Exception _ex) {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+                        } finally {
 
+                        }
+                    }
+                }
+
+            }
+
+        }
 
 
 
@@ -1833,12 +1918,68 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             if (_v2rp.msg == "OK" && _v2rp.wRecordCount > 0) {
                 this.GetAgentAccountTypeTranV2List = _v2rp.wLst.ToList();
                 _UcPagerVM.PageSize = 4;
-                _UcPagerVM.RecordCount = _v2rp.wLst.FirstOrDefault().wRecordCount ?? 0;
+                _UcPagerVM.RecordCount = _v2rp.wLst.FirstOrDefault().wRecordCount;
 
                 if (_UcPagerVM.PageNum == 1) {
-                    wKeepExpireTxt = Lang.txtExpireTo + _v2rp.wLst.OrderByDescending(l => l.wUpdDt).First().wValidDate.ToString(ConstantString.STR_DATE);
+                    //wKeepExpireTxt = Lang.txtExpireTo + _v2rp.wLst.OrderByDescending(l => l.wUpdDt).First().wValidDate.ToString(ConstantString.STR_DATE);
+                    //2019-05-17 尊華會 OP#28415, (新會籍) 新查數易介面)  判斷會籍日期 級別日期是否為2099-12-31,若是 顯示永久
+                    string _wMemberDateStr = string.Empty;
+                    string _wLevelDateStr = string.Empty;
+                    DateTime? _wMemberDate = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).Select(s => s.wMemberDate).FirstOrDefault();
+                    if (_wMemberDate != null && AgentSummaryData.wAccountType != "S02") {
+                        _wMemberDateStr = ((DateTime)_wMemberDate).ToString(ConstantString.STR_DATE);
+                        if (_wMemberDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
+                            ToShowMemberDate = Lang.txtMemberDate + ":" + Lang.DatePermanent;
+                        } else
+                            ToShowMemberDate = Lang.txtMemberDate + ":" + _wMemberDateStr;
+                    } else {
+                        ToShowMemberDate = "";
+                        RaisePropertyChanged("VisMemberDate");
+                    }
+                    DateTime? _wLevelDate = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).Select(s => s.wLevelDate).FirstOrDefault();
+                    if (_wLevelDate != null) {
+                        _wLevelDateStr = ((DateTime)_wLevelDate).ToString(ConstantString.STR_DATE);
+                        //2019-09-30，OP#32175 加了新級別，都需要顯示級別日期
+                        string[] showLevelDatewAccountType = { "A02", "A03", "A04", "G02", "G03", "G04", "G05", "G06", "S02" };
+                        if (showLevelDatewAccountType.Contains(AgentSummaryData.wAccountType)) {
+                            if (_wLevelDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
+                                ToShowLevelDate = Lang.txtLevelDate + ":" + Lang.DatePermanent;
+                            } else {
+                                ToShowLevelDate = Lang.txtLevelDate + ":" + _wLevelDateStr;
+                            }
+                        }
+                    } else {
+                        ToShowLevelDate = "";
+                        RaisePropertyChanged("VisLevelDate");
+                    }
+
+                    //N01 時才顯示類別 2019-08-19
+                    //var _lastLvlResult = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).FirstOrDefault();
+                    //if (_lastLvlResult != null && _lastLvlResult.wAccountTypeFm == "N01") {
+                    //    IsShowAgentLabel = true;
+                    //}
                 }
 
+            }
+        }
+
+        //2019-07-18,OP#25379, [新會藉]尊華會系統更改Rollsmary: 界面顯示需求
+        public async void LoadAgentTypeLabelElite() {
+            if (AgentSummaryData.wAccountType == "N01") {
+                IsShowAgentLabel = true;
+            }
+
+            GetAgentTypeLabelEliteRp _rp = await __repository.GetAgentTypeLabelElite(new GetAgentTypeLabelEliteRt { pAgentCodeIn = AgentSummaryData.wAgentCodeIn });
+
+            if (_rp.msg == "OK") {
+                if (_rp.wRecordCount > 0) {
+                    GetAgentTypeLabelEliteList = new ObservableCollection<GetAgentTypeLabelEliteResult>(_rp.wLst);
+                } else {
+                    GetAgentTypeLabelEliteList = new ObservableCollection<GetAgentTypeLabelEliteResult>();
+                }
+            } else {
+                GetAgentTypeLabelEliteList = new ObservableCollection<GetAgentTypeLabelEliteResult>();
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
             }
         }
 
@@ -2005,7 +2146,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
 
         private void EditRemarkHisData(object pRecord) {
-            Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() {
+            Check_ActionCodeProcess("EDIT", new Base.Model.EditAgentRemarkHisMessage() {
                 RowId = ((GetAgentRemarkHisForAgentSummay_MDDResult)pRecord).RowID ?? 0,
                 pActionType = 'U',
                 bActionType = ActionType.EDIT
@@ -2020,7 +2161,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private void OnAddNewAgentRemarkHisCommand() {
             try {
                 if ((!string.IsNullOrEmpty(AgentSummaryData.wAgentCodeIn)) || AgentSummaryData.wAgentCodeIn != ".") {
-                    Check_ActionCodeProcess("INSERT", new EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentSummaryData.wAgentCodeIn }, ViewModelCode.AGENTREMARKHISLST);
+                    Check_ActionCodeProcess("INSERT", new Base.Model.EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentSummaryData.wAgentCodeIn }, ViewModelCode.AGENTREMARKHISLST);
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);

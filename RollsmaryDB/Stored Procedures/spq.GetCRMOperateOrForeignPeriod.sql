@@ -20,9 +20,18 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFYearMth)
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFYearMth)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheForeignTran VARCHAR(1);
+
+	SET @sTable = 'eForeignTran';
+	SET @sDateTime = @pFYearMth ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheForeignTran OUTPUT;
+							
 	DECLARE 
     	@sCountMonth			AS NUMERIC(18, 4),
         @sPlaceCount			AS INT
@@ -51,7 +60,7 @@ BEGIN
     	;WITH cteAllForeignTran AS (
 		  SELECT eft.RowID, eft.wCurDateTime, eft.wRefNo, eft.wCapital, eft.wRolling, eft.wWinLoss, eft.wPeriodCodeIn, eft.wAgentCodeIn FROM dbo.eForeignTran AS eft
 		  UNION ALL
-		  SELECT vft.RowID, vft.wCurDateTime, vft.wRefNo, vft.wCapital, vft.wRolling, vft.wWinLoss, vft.wPeriodCodeIn, vft.wAgentCodeIn FROM arch.vwForeignTran AS vft WHERE @sUseArch = 'Y'
+		  SELECT vft.RowID, vft.wCurDateTime, vft.wRefNo, vft.wCapital, vft.wRolling, vft.wWinLoss, vft.wPeriodCodeIn, vft.wAgentCodeIn FROM arch.vwForeignTran AS vft WHERE @sUseArcheForeignTran = 'Y'
 	   ),
 	   cteAllForeignTranDtl AS (
 		  SELECT eftd.RowID, eftd.wForeignTranRID FROM dbo.eForeignTranDtl AS eftd

@@ -172,6 +172,25 @@ AS
                         AND @roomUnQualified > 0
                         SET @sStatus = 'UQ';
 
+                    -- 2019-04-28：OP#27921，"酒店預訂"訂單狀態顯示為完成, 需求狀態的才顯示為完成, 其他狀態都顯示為處理中
+                    -------------------------------------------------------------------------------
+                    DECLARE @vXML XML;
+
+                    SET @vXML = (
+                        SELECT RowID,
+                               wNewBookingStatus = @sStatus,
+                               wOldBookingStatus = wBookingStatus
+                        FROM dbo.eBookingHotel 
+                        WHERE RowID = @pHotelBookingRid
+                        FOR XML RAW('Record'), ROOT('DataSet')
+                    );
+
+                    EXEC spa.SetDeptRoomRepStatus @pXML         = @vXML,
+                                                  @pMainCompNo  = 10,
+                                                  @pErrCode     = @pErrCode OUTPUT,
+                                                  @pErrMsg      = @pErrMsg OUTPUT;
+                    -------------------------------------------------------------------------------
+
                     UPDATE  HTB
                     SET     HTB.wBookingStatus = @sStatus ,
                             wUpdBy = CASE WHEN @pUpdatedBy IS NOT NULL AND @pUpdatedBy > 0 THEN @pUpdatedBy ELSE wUpdBy END,

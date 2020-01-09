@@ -227,7 +227,9 @@ namespace RollsMary.Store.ViewModel {
 
         public Visibility IsVisBtnWithdraw {
             get {
-                return Type == "B" || (ChipTranResult != null && ChipTranResult.wTranType == "CR") ? Visibility.Collapsed : Visibility.Visible;
+
+                //存卡 / 提單 / 一條龍 / B數存單 不能直接提取
+                return Type == "B" || (ChipTranResult != null && (ChipTranResult.wTranType == "CR" || ChipTranResult.wCanWithdraw == "N")) ? Visibility.Collapsed : Visibility.Visible;
             }
         }
 
@@ -690,5 +692,6 @@ namespace RollsMary.Store.ViewModel {
             //                new ModelBase() { bData = printObj });
             //}
         }
+
     }
 }

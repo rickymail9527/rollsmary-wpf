@@ -2,12 +2,15 @@
 using CRM.Data.Helpers;
 using CRM.Data.RequestModels.Report;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 
 namespace CRM.Data.Infos.Report.ExcelReport {
-    class ExcelReportInfo {
+    public class ExcelReportInfo {
         private string crmRptConnectionString = Properties.Settings.Default.CRMRptConnectionString;
+        private string imRptConnectionString = Properties.Settings.Default.IMConnectionString;
         private ReportDataContext ReportDataContext => new ReportDataContext(crmRptConnectionString);
 
         public GetRptAdditionalExpensesResult[] GetRptAdditionalExpenses(GetRptAdditionalExpensesRt pRt, ref string pMsg) {
@@ -132,20 +135,35 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         }
 
         public GetRptCheckBookingExpenseResult[] GetRptCheckBookingExpense(GetRptCheckBookingExpenseRt pRt, ref string pMsg) {
-            GetRptCheckBookingExpenseResult[] list = null;
+            var list = new List<GetRptCheckBookingExpenseResult[]>();
             try {
-                using (var dc = this.ReportDataContext) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    //list = dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
-                    // 暫時用住 distinct 先, 飛機, 直昇機要諗下個結構實質上要點做
-                    list = dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pBookingType, pRt.pFDate, pRt.pTDate, pRt.pLangCd, ref pMsg).Distinct().ToArray();
+                // 匯出所有預訂
+                if (string.IsNullOrWhiteSpace(pRt.pBookingType)) {
+                    using (var _dc = this.ReportDataContext) {
+                        _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                        list.Add(_dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pBookingType, pRt.pFDate, pRt.pTDate, pRt.pLangCd).ToArray());
+                    }
+                } else {
+                    // 多線程分開匯出指定預訂
+                    Parallel.Invoke(pRt.pBookingType.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(bookingType => new Action(() => {
+                        using (var _dc = this.ReportDataContext) {
+                            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                            list.Add(_dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, bookingType, pRt.pFDate, pRt.pTDate, pRt.pLangCd).ToArray());
+                        }
+                    })).ToArray());
                 }
+
+                //wBookingTypeCode, 
+                //wRefNo, 
+                //wDebitDt, 
+                //wCurDateTime
+                return list.SelectMany(lst => lst, (lst, item) => item).OrderBy(item => item.wRefNo).ThenBy(item => item.wDebitDt).ToArray();
             } catch (Exception e) {
                 pMsg = e.Message;
                 AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptCheckBookingExpense", e);
             }
 
-            return list;
+            return null;
         }
 
         public GetRptCheckFlightBookingExpenseResult[] GetRptChecFlightkBookingExpense(GetRptCheckFlightBookingExpenseRt pRt, ref string pMsg) {
@@ -225,9 +243,25 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
         public GetRptDeptRequestRoomResult[] GetRptDeptRequestRoom(string pXMLFilter, string pLangCd, ref string pMsg) {
             GetRptDeptRequestRoomResult[] list = null;
+            GetRptDeptRequestRoomChatMessageResult[] msgLst = null;
             try {
                 using (var dc = this.ReportDataContext) {
                     list = dc.GetRptDeptRequestRoom(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+
+                if (list?.Length > 0) {
+                    var _xmlDeptReqRoom = $"<DataSet>{string.Join("", list.Select(item => $"<DeptReqRoom RowID=\"{item.RowID}\" wRequestNo=\"{item.wRequestNo}\"/>"))}</DataSet>";
+
+                    using (var dc = new ReportDataContext(imRptConnectionString)) {
+                        msgLst = dc.GetRptDeptRequestRoomChatMessage(XElement.Parse(_xmlDeptReqRoom)).ToArray();
+                    }
+                }
+
+                // 2019-01-02： CRM_IM的db部署在另外一台服務器，不可以直接這樣取數據，要在code再call CRM_IM的sp取數據
+                if (list?.Length > 0 && msgLst?.Length > 0) {
+                    foreach (var item in list) {
+                        item.wChatMessage = msgLst.FirstOrDefault(x => x.RowID == item.RowID)?.wChatMessage ?? string.Empty;
+                    }
                 }
             } catch (Exception e) {
                 pMsg = e.Message;
@@ -254,5 +288,407 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             return list;
         }
+
+        /// <summary>
+        /// 特別事件派房報表
+        /// </summary>
+        /// <param name="pEventRid"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public GetRptDeptRequestRoomSummaryResult[] GetRptDeptRequestRoomSummary(long? pEventRid, string pLangCd, ref string pMsg) {
+            GetRptDeptRequestRoomSummaryResult[] _lst = null;
+
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptDeptRequestRoomSummary(pEventRid, pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pMsg = _errMsg ?? "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptRequestRoomSummary", e);
+            }
+
+            return _lst;
+        }
+
+        /// <summary>
+        /// 部門酒店訂房入住期間轉碼報表
+        /// </summary>
+        /// <param name="pFilterXML"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pErrMsg"></param>
+        /// <returns></returns>
+        public GetRptDeptRequestRoomRollingResult[] GetRptDeptRequestRoomRolling(string pFilterXML, string pLangCd, ref string pErrMsg) {
+            GetRptDeptRequestRoomRollingResult[] list = null;
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptDeptRequestRoomRolling(XElement.Parse(pFilterXML), pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pErrMsg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+            } catch (Exception e) {
+                pErrMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptRequestRoomRolling", e);
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// OP#32072，部门酒店房額報表
+        /// </summary>
+        /// <param name="pFilterXML"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pErrMsg"></param>
+        /// <returns></returns>
+        public SUNCRM_GetRptDeptRoomSummaryResult[] SUNCRM_GetRptDeptRoomSummary(string pFilterXML, string pLangCd, ref string pErrMsg) {
+            SUNCRM_GetRptDeptRoomSummaryResult[] _lst = null;
+
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.SUNCRM_GetRptDeptRoomSummary(XElement.Parse(pFilterXML), pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pErrMsg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+            } catch (Exception e) {
+                pErrMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.SUNCRM_GetRptDeptRoomSummary", e);
+            }
+
+            return _lst;
+        }
+
+        public GetRptPurchaseResult[] GetRptPurchase(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptPurchaseResult[] list = null;
+            try {
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptPurchase(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptPurchase", e);
+            }
+
+            return list;
+        }
+
+        public GetRptStockAdjustmentResult[] GetRptStockAdjustment(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptStockAdjustmentResult[] list = null;
+            try {
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptStockAdjustment(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptStockAdjustment", e);
+            }
+
+            return list;
+        }
+
+        public GetRptStockSalesResult[] GetRptStockSales(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptStockSalesResult[] list = null;
+            try {
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptStockSales(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptStockSales", e);
+            }
+
+            return list;
+        }
+
+        public GetRptStockMovementResult[] GetRptStockMovement(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptStockMovementResult[] list = null;
+            try {
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptStockMovement(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptStockMovement", e);
+            }
+
+            return list;
+        }
+
+        public GetRptTaskSheetResult[] GetRptTaskSheet(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptTaskSheetResult[] _lst = null;
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pDeptCd = _xmlFilter.Attribute("pDeptCd").Value;
+                var pCounterRid = _xmlFilter.Attribute("pCounterRid").Value;
+                var pFromDate = _xmlFilter.Attribute("pFromDate").Value;
+                var pToDate = _xmlFilter.Attribute("pToDate").Value;
+                var pTaskSheetStatus = _xmlFilter.Attribute("pTaskSheetStatus").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptTaskSheet(
+                        pAgentCodeIn,
+                        pDeptCd,
+                        pCounterRid,
+                        pFromDate.TryParse(default(DateTime?)),
+                        pToDate.TryParse(default(DateTime?)),
+                        pTaskSheetStatus,
+                        pLangCd
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptTaskSheet", e);
+            }
+
+            return _lst;
+        }
+
+        public GetRptGiftResult[] GetRptGift(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptGiftResult[] _lst = null;
+
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pDateFrom = _xmlFilter.Attribute("pDateFrom").Value;
+                var pDateTo = _xmlFilter.Attribute("pDateTo").Value;
+                var pReqCounterRid = _xmlFilter.Attribute("pReqCounterRid").Value;
+                var pType = _xmlFilter.Attribute("pType").Value;
+                var pDeptCd = _xmlFilter.Attribute("pDeptCd").Value;
+                var pReasonCd = _xmlFilter.Attribute("pReasonCd").Value;
+                var pIsReceived = _xmlFilter.Attribute("pIsReceived").Value;
+                var pStatus = _xmlFilter.Attribute("pStatus").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptGift(
+                        pAgentCodeIn,
+                        pDateFrom.TryParse(default(DateTime?)),
+                        pDateTo.TryParse(default(DateTime?)),
+                        pReqCounterRid.TryParse(default(long?)),
+                        pType,
+                        pDeptCd,
+                        pReasonCd,
+                        pIsReceived?.FirstOrDefault(),
+                        pStatus?.FirstOrDefault(),
+                        pLangCd
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptGift", e);
+            }
+
+            return _lst;
+        }
+
+        public GetRptComplaintResult[] GetRptComplaint(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptComplaintResult[] _lst = null;
+
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pRefNo = _xmlFilter.Attribute("pRefNo").Value;
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pFromDate = _xmlFilter.Attribute("pFromDate").Value;
+                var pToDate = _xmlFilter.Attribute("pToDate").Value;
+                var pComplaintStatus = _xmlFilter.Attribute("pComplaintStatus").Value;
+                var pStatus = _xmlFilter.Attribute("pStatus").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptComplaint(
+                        pRefNo,
+                        pAgentCodeIn,
+                        pFromDate.TryParse(default(DateTime?)),
+                        pToDate.TryParse(default(DateTime?)),
+                        pComplaintStatus,
+                        pStatus?.FirstOrDefault(),
+                        pLangCd
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptComplaint", e);
+            }
+
+            return _lst;
+        }
+
+        public GetRptAdviceResult[] GetRptAdvice(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptAdviceResult[] _lst = null;
+
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pDeptCd = _xmlFilter.Attribute("pDeptCd").Value;
+                var pFromDate = _xmlFilter.Attribute("pFromDate").Value;
+                var pToDate = _xmlFilter.Attribute("pToDate").Value;
+                var pAdviceStatus = _xmlFilter.Attribute("pAdviceStatus").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptAdvice(
+                        pDeptCd,
+                        pFromDate.TryParse(default(DateTime?)),
+                        pToDate.TryParse(default(DateTime?)),
+                        pAdviceStatus,
+                        pLangCd
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptAdvice", e);
+            }
+
+            return _lst;
+        }
+
+        /// <summary>
+        /// 積分買賣記錄
+        /// </summary>
+        /// <param name="pXMLFilter"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public GetRptPointsTradingResult[] GetRptPointsTrading(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptPointsTradingResult[] _lst = null;
+
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pTradingStatus = _xmlFilter.Attribute("pTradingStatus").Value;
+                var pTradingType = _xmlFilter.Attribute("pTradingType").Value;
+                var pFromDateTime = _xmlFilter.Attribute("pFromDateTime").Value;
+                var pToDateTime = _xmlFilter.Attribute("pToDateTime").Value;
+                var pStatus = _xmlFilter.Attribute("pStatus").Value;
+                var pPageSize = _xmlFilter.Attribute("pPageSize").Value;
+                var pPageNum = _xmlFilter.Attribute("pPageNum").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptPointsTrading(
+                        pAgentCodeIn,
+                        pTradingStatus,
+                        pTradingType,
+                        pFromDateTime.TryParse(default(DateTime?)),
+                        pToDateTime.TryParse(default(DateTime?)),
+                        pLangCd,
+                        pStatus?.FirstOrDefault(),
+                        pPageSize.TryParse(default(int?)),
+                        pPageNum.TryParse(default(int?))
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptPointsTrading", e);
+                return null;
+            }
+
+            return _lst;
+        }
+
+        /// <summary>
+        /// 成交記錄
+        /// </summary>
+        /// <param name="pXMLFilter"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public GetRptPointsTradingHistoryResult[] GetRptPointsTradingHistory(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptPointsTradingHistoryResult[] _lst = null;
+
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pTradingStatus = _xmlFilter.Attribute("pTradingStatus").Value;
+                var pTradingType = _xmlFilter.Attribute("pTradingType").Value;
+                var pFromDateTime = _xmlFilter.Attribute("pFromDateTime").Value;
+                var pToDateTime = _xmlFilter.Attribute("pToDateTime").Value;
+                var pStatus = _xmlFilter.Attribute("pStatus").Value;
+                var pPageSize = _xmlFilter.Attribute("pPageSize").Value;
+                var pPageNum = _xmlFilter.Attribute("pPageNum").Value;
+
+                using (var dc = this.ReportDataContext) {
+                    _lst = dc.GetRptPointsTradingHistory(
+                        pAgentCodeIn,
+                        pTradingStatus,
+                        pTradingType,
+                        pFromDateTime.TryParse(default(DateTime?)),
+                        pToDateTime.TryParse(default(DateTime?)),
+                        pLangCd,
+                        pStatus?.FirstOrDefault(),
+                        pPageSize.TryParse(default(int?)),
+                        pPageNum.TryParse(default(int?))
+                    ).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptPointsTradingHistory", e);
+            }
+
+            return _lst;
+        }
+
+        /// <summary>
+        /// 節目管理報表
+        /// </summary>
+        /// <param name="pXMLFilter"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public GetRptCorpEventResult[] GetRptCorpEvent(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptCorpEventResult[] list = null;
+            try {
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptCorpEvent(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptCorpEvent", e);
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// 滿足度報表
+        /// </summary>
+        /// <param name="pFilterXML"></param>
+        /// <param name="pLangCd"></param>
+        /// <param name="pErrMsg"></param>
+        /// <returns></returns>
+        public GetRptDeptRequestRoomProgressResult[] GetRptDeptRequestRoomProgress(string pFilterXML, string pLangCd, ref string pErrMsg) {
+            GetRptDeptRequestRoomProgressResult[] list = null;
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptDeptRequestRoomProgress(XElement.Parse(pFilterXML), pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pErrMsg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+            } catch (Exception e) {
+                pErrMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptRequestRoomProgress", e);
+            }
+
+            return list;
+        }
+
     }
+
+
 }

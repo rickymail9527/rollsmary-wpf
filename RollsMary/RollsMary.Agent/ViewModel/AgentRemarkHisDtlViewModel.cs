@@ -7,6 +7,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -44,6 +45,7 @@ namespace RollsMary.Agent.ViewModel {
 
             LoadDeptLst();
             LoadData();
+            RaisePropertyChanged("IsVisableAutoOp");
             base.Preload();
         }
 
@@ -77,6 +79,63 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public List<OptionItem> DeptSelectedLst = new List<OptionItem>();
+
+        private List<OptionItem> _IsIncludeSubLevel;
+        public List<OptionItem> IsIncludeSubLevel {
+            get { return _IsIncludeSubLevel; }
+            set { Set(() => IsIncludeSubLevel, ref _IsIncludeSubLevel, value); }
+        }
+
+        private bool _IsVisableAutoOp;
+        public bool IsVisableAutoOp {
+            get {
+                if (ParamIn != null) {
+                    if (base.BaseIsTelB) {
+                        _IsVisableAutoOp = false;
+                    } else {
+                        _IsVisableAutoOp = ((Base.Model.EditAgentRemarkHisMessage)ParamIn).pActionType == 'I' ? true : false;
+                    }
+                }
+                return _IsVisableAutoOp;
+            }
+            set {
+                Set(() => IsVisableAutoOp, ref _IsVisableAutoOp, value);
+            }
+        }
+
+        private List<mLookupModel> _AutoOpLst;
+        public List<mLookupModel> AutoOpLst {
+            get {
+                if (_AutoOpLst == null) {
+                    _AutoOpLst = SysInfo.mLookup.Where(w => w.wType == "REMARK_AUTO_OP").OrderBy(o => o.wSeqNo).ToList();
+                }
+                return _AutoOpLst;
+            }
+        }
+
+        private mLookupModel _AutoOp;
+        public mLookupModel AutoOp {
+            get { return _AutoOp; }
+            set {
+                Set(() => AutoOp, ref _AutoOp, value);
+
+                //2018-10-19 OP#21811, 新增戶口備註內加入自動剔選功能
+                mLookupModel _OpRemark = SysInfo.mLookup.Where(w => w.wType == "REMARK_AUTO_OP2" && w.wCode == value.wCode).FirstOrDefault();
+                string[] _AutoDept = value.wDescr.Split(',');
+                string[] _AutoRemark = (_OpRemark == null ? "" : _OpRemark.wDescr).Split(',');
+                long _Importance = _OpRemark == null ? -1 : _OpRemark.wSeqNo;
+                DeptMutilLst.ForEach(f => f.wIsSelected = (value.wDescr.ToUpper() == "ALL" || _AutoDept.Contains(f.wKey)) ? true : false);
+                DeptSelectedLst.Clear();
+                DeptSelectedLst.AddRange(DeptMutilLst.Where(w => w.wIsSelected));
+                RemarkMutilLst.ForEach(f => f.wIsSelected = (_AutoRemark[0].ToUpper() == "ALL" || _AutoRemark.Contains(f.wKey)) ? true : false);
+                if (_Importance > 0) {
+                    if (ImportanceLst.Options.Where(w => w.Key == _Importance.ToString()).Count() > 0) {
+                        AgentRemarkResult.wImportance = (short)_Importance;
+                    }
+                }
+
+            }
+        }
 
 
         #region Commands
@@ -248,7 +307,10 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private async void LoadData() {
-            var param = ((EditAgentRemarkHisMessage)ParamIn);
+            var param = ((Base.Model.EditAgentRemarkHisMessage)ParamIn);
+            if (base.BaseIsTelB) {
+                OnSelectAllCommand("P");
+            }
             if (param.pActionType == 'U' || param.bActionType == ActionType.EDIT) {
                 UcAgentCdVM.wIsEnabled = false;
                 GetAgentRemark_ByRowIDRp _c = await _repository.GetAgentRemark_ByRowId((param == null) ? -1 : param.RowId);
@@ -257,9 +319,9 @@ namespace RollsMary.Agent.ViewModel {
                     //AgentRemarkResult.wLocationStr 修改為 AgentRemarkResult.wLocation
                     /*wLocationStr =
                       SELECT      ',' + lu.wTitle
-			FROM      (SELECT wCode, wTitle FROM mLookUp WHERE wType='DEPT' and wUserLineGrp = arh.wUserLineGrp) AS lu
-			WHERE      ',' + arh.wLocation + ',' LIKE '%,' + lu.wCode + ',%'
-			FOR XML PATH('')), 1, 1, '')
+            FROM      (SELECT wCode, wTitle FROM mLookUp WHERE wType='DEPT' and wUserLineGrp = arh.wUserLineGrp) AS lu
+            WHERE      ',' + arh.wLocation + ',' LIKE '%,' + lu.wCode + ',%'
+            FOR XML PATH('')), 1, 1, '')
                      * */
                     if (string.IsNullOrEmpty(AgentRemarkResult.wLocation)) {
                         OnSelectAllCommand("P");
@@ -295,6 +357,7 @@ namespace RollsMary.Agent.ViewModel {
                     wLocation = "",
                     wUserLineGrp = LoginInfo.wLineGrp,
                     wExpireDatetime = null,
+                    wIsIncludeSubLevel = 'N'
                 };
             }
 
@@ -305,7 +368,7 @@ namespace RollsMary.Agent.ViewModel {
         }
         private async void SaveData() {
             //AgentRemarkResult.wAgentCodeIn = UcAgentCdVM.wAgentCodeIn;
-            var param = (EditAgentRemarkHisMessage)ParamIn;
+            var param = (Base.Model.EditAgentRemarkHisMessage)ParamIn;
             AgentRemarkResult.wUpdBy = base.UpdateUserRid ?? 0;
             AgentRemarkResult.wUpdDt = Utils.Now;
             if (param.pActionType == 'I') {

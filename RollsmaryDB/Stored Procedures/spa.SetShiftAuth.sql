@@ -70,38 +70,25 @@ GO
 				--END    		        
 				
 				-- MAIN Logic here, example here is inserting dataset to eShiftAuth
-				declare @sLoopCount int = 0;
-				WHILE @sLoopCount < @pDateCount
-				BEGIN
-					
-					set @sRecCount = 0;
-					select @sRecCount = count(*) from eShiftAuth es
-					inner join #sDataSet ds
-						on ds.wCompNo = es.wCompNo
+						INSERT INTO 
+							[dbo].[eShiftAuth](wCompNo,wCageCodeIn,wLineGrp,wAuthCompNo,wAuthCageCodeIn,
+								wDate,wShift,wUserRID,wUpdBy,wUpdDt)
+						SELECT
+	            			-- Can use dbo.fnGetAllFieldNameInTable('eShiftAuth','','N','N','N','') to get below string
+							ds.wCompNo,ds.wCageCodeIn,ds.wLineGrp,ds.wAuthCompNo,ds.wAuthCageCodeIn,
+								ds.wDate,ds.wShift,ds.wUserRID,ds.wUpdBy,ds.wUpdDt
+						FROM
+							#sDataSet ds
+						LEFT JOIN dbo.eShiftAuth es
+						ON ds.wCompNo = es.wCompNo
 							and ds.wAuthCompNo = es.wAuthCompNo
 							AND ds.wAuthCageCodeIn = es.wAuthCageCodeIn
 							and ds.wCageCodeIn = es.wCageCodeIn
 							and ds.wLineGrp = es.wLineGrp
 							and ds.wShift = es.wShift
 							and ds.wUserRID = es.wUserRID
-					where es.wDate = DATEADD(day,@sLoopCount,ds.wDate)
-					 
-					if (@sRecCount = 0)
-					begin
-						INSERT INTO 
-							[dbo].[eShiftAuth](wCompNo,wCageCodeIn,wLineGrp,wAuthCompNo,wAuthCageCodeIn,
-								wDate,wShift,wUserRID,wUpdBy,wUpdDt)
-						SELECT
-	            			-- Can use dbo.fnGetAllFieldNameInTable('eShiftAuth','','N','N','N','') to get below string
-							wCompNo,wCageCodeIn,wLineGrp,wAuthCompNo,wAuthCageCodeIn,
-								DATEADD(day,@sLoopCount,wDate),wShift,wUserRID,wUpdBy,wUpdDt
-						FROM
-							#sDataSet
-					end
-
-					set @sLoopCount = @sLoopCount + 1
-				END
-				
+							AND ds.wDate = es.wDate
+						WHERE es.RowID IS NULL;
 	        END
 	        ELSE IF @pActionType = 'U' BEGIN
 	        	-- Comment field(s) not allow to update

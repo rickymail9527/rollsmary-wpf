@@ -286,7 +286,7 @@
                                 CharacterCasing="Upper"
                                 DisplayMember="Title"
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                Provider="{Binding PersonProvider, Mode=OneWay, IsAsync=True}"
+                                Provider="{Binding PersonOptionLst, Mode=OneWay, Converter={OptionSuggestionProvider}}"
                                 Text="{Binding PersonText, Mode=TwoWay}"
                                 SelectedItem="{Binding SelectedPerson, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                             <Button

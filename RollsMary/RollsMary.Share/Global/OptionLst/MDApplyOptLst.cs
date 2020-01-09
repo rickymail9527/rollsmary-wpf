@@ -42,6 +42,10 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = "txtDCMBCASH", Title = Lang.txtDiscountMBCash });
             _lst.Add(new Option() { Key = "txtDCSIGNCASH", Title = Lang.txtDiscountSignCash });
             _lst.Add(new Option() { Key = "txtDCSIGNSHARE", Title = Lang.txtDiscountSignShare });
+            _lst.Add(new Option() { Key = "OTHERBUSCOOP", Title = Lang.txtOtherBusinessCoop });
+            _lst.Add(new Option() { Key = "SPECIALGIFT", Title = Lang.txtSpecialGift });
+            _lst.Add(new Option() { Key = "ADJACCTLABEL", Title = Lang.txtAdjAccountLabel });
+
         }
 
         public static List<Option> Options {
@@ -51,4 +55,3 @@ namespace RollsMary.Share.Global.OptionLst {
         }
     }
 }
-

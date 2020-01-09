@@ -1,13 +1,13 @@
-﻿using System;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.DataContext.StaticSysContext;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Data.DataContext.StaticSysContext;
-using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -33,6 +33,8 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pShowLineGrp"] is string) pShowLineGrp = __valCollect["pShowLineGrp"].ToString();
             if (__valCollect["pPenaltyType"] is string) pPenaltyType = __valCollect["pPenaltyType"].ToString();
             if (__valCollect["pShowSubLevel"] is string) pShowSubLevel = __valCollect["pShowSubLevel"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptIOUPenaltyStatus.xlsx";
             //wcf start
@@ -41,13 +43,12 @@ namespace RollsMary.Data.Infos.Report {
             List<GetRptIOUPenaltyStatusResult> _lst = new List<GetRptIOUPenaltyStatusResult>();
             //List<spqGetRptMLookUpResult> _countryName = __wcf.GetMLookUp().Where(q => q.wType == "COUNTRY").ToList();
             List<GetRptLookUpResult> _countryName = rpt.GetRptLookUpList("", "COUNTRY", "", "");
-            
+
             string _year = pYearMth.Substring(0, 4);
             string _month = pYearMth.Substring(4, 2);
-            _tmplst = rpt.GetIOUPenaltyStatus(pAgentCodeIn, _year, _month, pShowReturn, pLineGrp, pShowLineGrp, pPenaltyType, pShowSubLevel);
+            _tmplst = rpt.GetIOUPenaltyStatus(pAgentCodeIn, _year, _month, pShowReturn, pLineGrp, pShowLineGrp, pPenaltyType, pShowSubLevel, pIncludeInactiveAccount);
             if (_tmplst.Count() > 0) {
-                foreach (GetRptIOUPenaltyStatusResult _rec in _tmplst)
-                {
+                foreach (GetRptIOUPenaltyStatusResult _rec in _tmplst) {
                     if (!__isMacauTime && _rec.wSettleDate != null) {
                         _rec.wSettleDate = ((DateTime)_rec.wSettleDate).AddHours(-8).AddHours(__timeZoneDiff);
                         ((DateTime)_rec.wSettleDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wSettleDate)) ? 1 : 0);
@@ -65,8 +66,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     if (_excelSheet > 0) {
                         _ws = __excel.Worksheets.AddCopy(_sheetName, _ws);
-                    }
-                    else {
+                    } else {
                         _ws.Name = _sheetName;
                     }
                     _excelSheet++;
@@ -199,8 +199,7 @@ namespace RollsMary.Data.Infos.Report {
                     }
                     _excelSheet++;
                 }
-            }
-            else {
+            } else {
                 _ws = __excel.Worksheets[0];
                 //M息現況報表
                 _ws.Cells["A1"].Value = __compGroupName;

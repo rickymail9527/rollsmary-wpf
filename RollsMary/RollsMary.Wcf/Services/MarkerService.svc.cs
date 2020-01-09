@@ -8,6 +8,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Marker;
+using SwaggerWcf.Attributes;
 using System;
 using System.Linq;
 using System.ServiceModel;
@@ -17,8 +18,12 @@ namespace RollsMary.Wcf.Services {
     // NOTE: You can use the "Rename" command on the "Refactor" menu to change the class name "MarkerService" in code, svc and config file together.
     // NOTE: In order to launch WCF Test Client for testing this service, please select MarkerService.svc or MarkerService.svc.cs at the Solution Explorer and start debugging.
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
+    [SwaggerWcf("/MarkerService.svc")]
+    [SwaggerWcfTag("MarkerService")]
+
     public class MarkerService : IMarkerService {
 
+        [SwaggerWcfTag("MarkerService")]
         public GetAgentCreditRp GetAgentCredit(GetAgentCreditRt pRt) {
             GetAgentCreditRp _rp = new GetAgentCreditRp();
 
@@ -37,6 +42,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        [SwaggerWcfTag("MarkerService")]
         public GetAgentCredit_ByFilterRp GetAgentCredit_ByFilter(GetAgentCredit_ByFilterRt pRt) {
             GetAgentCredit_ByFilterRp _rp = new GetAgentCredit_ByFilterRp();
 
@@ -1280,5 +1286,149 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public CheckAgentIsCanCancelCreditRp CheckAgentIsCanCancelCredit(CheckAgentIsCanCancelCreditRt pRt) {
+            CheckAgentIsCanCancelCreditRp _rp = new CheckAgentIsCanCancelCreditRp();
+            string _msg = string.Empty;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.CheckAgentIsCanCancelCredit(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetIVRActionVerifyRequestDtlByRidRp GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt) {
+            GetIVRActionVerifyRequestDtlByRidRp _rp = new GetIVRActionVerifyRequestDtlByRidRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetIVRActionVerifyRequestDtlByRid(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetIVRActionVerifyRequestDtlRp SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt) {
+            SetIVRActionVerifyRequestDtlRp _rp = new SetIVRActionVerifyRequestDtlRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.RowID = _info.SetIVRActionVerifyRequestDtl(pRt, ref _msg, ref _errCode);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetBPlayTranDtl_MarkerRp GetBPlayTranDtl_Marker(GetBPlayTranDtl_MarkerRt pRt) {
+            GetBPlayTranDtl_MarkerRp _rp = new GetBPlayTranDtl_MarkerRp();
+            string _msg = String.Empty;
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetBPlayTranDtl_Marker(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
+            GetBlackListInfoByMatchKeyRp _rp = new GetBlackListInfoByMatchKeyRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetBlackListInfoByMatchKey(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        #region "SUNERP"
+        /// <summary>
+        ///  2018-11-14 R#52752  SCM V3 
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+
+        public GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
+            GetTelebetWalletTranByRowIDRp _rp = new GetTelebetWalletTranByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetTelebetWalletTranByRowID(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        /// <summary>
+        /// 2018-11-14 R#52752  SCM V3 
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetProcessTelebetWalletTranRp SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt) {
+            SetProcessTelebetWalletTranRp _rp = new SetProcessTelebetWalletTranRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.ReturnRowID = _info.SetProcessTelebetWalletTran(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.ReturnRowID = -1;
+            }
+            return _rp;
+        }
+
+        public GetAgentOverdueMarkerSummaryByAgentCodeInRp GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rp = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        #endregion "SUNERP"
     }
 }

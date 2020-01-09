@@ -5,16 +5,19 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 
 namespace CRM.Booking.View.DeptRequestRoom {
     [TemplatePart(Name = "PART_ContentHost", Type = typeof(TextBox))]
     [TemplatePart(Name = "PART_SearchButton", Type = typeof(Button))]
+    [TemplatePart(Name = "PATH_Hyperlink", Type = typeof(Hyperlink))]
     public class AgentTextBox : Control {
-        private static IBookingRepository __repositoty;
+        private static IBookingRepository __repositoty = new BookingRepository();
 
-        private Button searchButton = null;
-        private TextBox contentHost = null;
+        private Button __searchButton = null;
+        private TextBox __contentHost = null;
+        private Hyperlink __hyperlink = null;
 
         public static readonly DependencyProperty IsReadOnlyProperty = DependencyProperty.Register("IsReadOnly", typeof(bool), typeof(AgentTextBox));
         public bool IsReadOnly {
@@ -58,51 +61,68 @@ namespace CRM.Booking.View.DeptRequestRoom {
             set { this.SetValue(AgentIdentityProperty, value); }
         }
 
+        public static readonly DependencyProperty IsHyperlinkProperty = DependencyProperty.Register("IsHyperlink", typeof(bool), typeof(AgentTextBox), new FrameworkPropertyMetadata { BindsTwoWayByDefault = true });
+        public bool IsHyperlink {
+            get { return (bool)this.GetValue(IsHyperlinkProperty); }
+            set { this.SetValue(IsHyperlinkProperty, value); }
+        }
+
+        public static readonly RoutedEvent ClickEvent = EventManager.RegisterRoutedEvent("Click", RoutingStrategy.Direct, typeof(RoutedEventHandler), typeof(AgentTextBox));
+        public event RoutedEventHandler Click {
+            add { this.AddHandler(ClickEvent, value); }
+            remove { this.RemoveHandler(ClickEvent, value); }
+        }
+
         static AgentTextBox() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(AgentTextBox), new FrameworkPropertyMetadata(typeof(AgentTextBox)));
-
-            __repositoty = new BookingRepository();
         }
 
         public override void OnApplyTemplate() {
             base.OnApplyTemplate();
 
-            this.searchButton = this.GetTemplateChild("PART_SearchButton") as Button;
-            this.contentHost = this.GetTemplateChild("PART_ContentHost") as TextBox;
+            this.__searchButton = this.GetTemplateChild("PART_SearchButton") as Button;
+            this.__contentHost = this.GetTemplateChild("PART_ContentHost") as TextBox;
+            this.__hyperlink = this.GetTemplateChild("PATH_Hyperlink") as Hyperlink;
 
-            if (this.searchButton != null) {
-                this.searchButton.Click += (sender, e) => {
+            if (this.__searchButton != null) {
+                this.__searchButton.Click += (sender, e) => {
                     this.GetAgentIdentity(this.AgentCode, () => {
-                        if (this.contentHost != null)
-                            this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                        if (this.__contentHost != null)
+                            this.__contentHost.SelectionStart = this.__contentHost.Text.Length;
                     });
                 };
             }
 
             // 用一個臨時變量保存上一次Search的AgentCode，防止Usr按了Enter后，LostFocus再去Seach一次
-            if (this.contentHost != null) {
-                string oldAgentCode = null;
-                this.contentHost.LostFocus += (sender, e) => {
-                    if (oldAgentCode != this.AgentCode) {
-                        oldAgentCode = this.AgentCode;
+            if (this.__contentHost != null) {
+                string _oldAgentCode = null;
+                this.__contentHost.LostFocus += (sender, e) => {
+                    if (_oldAgentCode != this.AgentCode) {
+                        _oldAgentCode = this.AgentCode;
                         this.GetAgentIdentity(this.AgentCode, () => {
-                            this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                            if (this.__contentHost != null)
+                                this.__contentHost.SelectionStart = this.__contentHost.Text.Length;
                         });
                     }
                 };
-                this.contentHost.KeyUp += (sender, e) => {
-                    if (oldAgentCode != this.AgentCode && e.Key == Key.Enter) {
-                        oldAgentCode = this.AgentCode;
+                this.__contentHost.KeyUp += (sender, e) => {
+                    if (_oldAgentCode != this.AgentCode && e.Key == Key.Enter) {
+                        _oldAgentCode = this.AgentCode;
                         this.GetAgentIdentity(this.AgentCode, () => {
-                            this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                            if (this.__contentHost != null)
+                                this.__contentHost.SelectionStart = this.__contentHost.Text.Length;
                         });
                     }
                 };
             }
+
+            if (this.__hyperlink != null) {
+                this.__hyperlink.Click += (semder, e) => this.RaiseEvent(new RoutedEventArgs(ClickEvent, this));
+            }
         }
 
         public async void GetAgentIdentity(string inputText, Action callback) {
-            var agentData = await Task.Factory.StartNew(() => this.LoadAgentIdentity(inputText));
+            var agentData = await Task.Run(() => this.LoadAgentIdentity(inputText));
             this.AgentCode = agentData?.wAgentCode_Display;
             this.AgentCodeIn = agentData?.wAgentCodeIn;
             this.AgentDisplay = agentData?.wAgentCode_Display;

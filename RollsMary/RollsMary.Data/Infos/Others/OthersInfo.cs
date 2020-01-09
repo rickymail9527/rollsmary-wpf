@@ -173,7 +173,7 @@ namespace RollsMary.Data.Infos.Others {
             try {
                 using (OthersDataContext _dc = new OthersDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRemittanceTranList(pRt.pCompNo, pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pFromDate, pRt.pToDate, pRt.pTranType, pRt.pRefNo, pRt.pExchangeStatus,
+                    _rtnList = _dc.GetRemittanceTranList(pRt.pLocation, pRt.pCompNo, pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pFromDate, pRt.pToDate, pRt.pTranType, pRt.pRefNo, pRt.pExchangeStatus,
                         pRt.pLineGrp, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
                 }
@@ -217,7 +217,12 @@ namespace RollsMary.Data.Infos.Others {
             try {
                 using (OthersDataContext _dc = new OthersDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _resultList = _dc.SetRemittanceExchange(pRt.bMainCompNo, pRt.pCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.bCageCodeIn, pRt.pRowID, pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, ref pErrCode, ref pMsg).ToList();
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<Share.Models.SUNERP_EX.GetRemittanceTranExchangeModel>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _resultList = _dc.SetRemittanceExchange(pRt.bMainCompNo, pRt.pCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.bCageCodeIn, pXML, pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, pRt.pIsCancel, pRt.pIsReserved, ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

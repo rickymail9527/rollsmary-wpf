@@ -102,7 +102,7 @@ namespace RollsMary.Master.ViewModel {
 
         private void EditData(object pRecord) {
             GetTeamListResult team = pRecord as GetTeamListResult;
-            ModelBase _param = new ModelBase() { bData = team, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TEAMMEMBERDTL, bRowID = team.RowID };
+            ModelBase _param = new ModelBase() { bData = team, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TEAMMEMBERDTL, bRowID = team.RowID.GetValueOrDefault() };
 
             CreatePage(typeof(TeamMemberDtlView).Module.Name, typeof(TeamMemberDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
 
@@ -244,7 +244,7 @@ namespace RollsMary.Master.ViewModel {
             try {
 
 
-                GetTeamMemberListRp _u = await _repository.GetTeamMemberListAsync(new GetTeamMemberListRt { pTeamRid = Team.RowID });
+                GetTeamMemberListRp _u = await _repository.GetTeamMemberListAsync(new GetTeamMemberListRt { pTeamRid = Team.RowID.GetValueOrDefault() });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
 

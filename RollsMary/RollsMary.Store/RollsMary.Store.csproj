@@ -72,6 +72,8 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Model\Extend\GetAgentChipsByCageResult.cs" />
+    <Compile Include="Model\Extend\GetAgentProfileHoldChipTranListResult.cs" />
     <Compile Include="Model\GetChipIIOURefNo_ByAgentAllResult.cs" />
     <Compile Include="Model\GetChipIIOURefNo_ByAgentResult.cs" />
     <Compile Include="Model\GetGroupMarkerInfo_ByAgentResult.cs" />
@@ -93,6 +95,7 @@
     </Compile>
     <Compile Include="Service\IStoreRepository.cs" />
     <Compile Include="Service\StoreRepository.cs" />
+    <Compile Include="ViewModel\AgentProfileHoldChipTranLstViewModel.cs" />
     <Compile Include="ViewModel\ChipTranLst_DICJViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerInfoViewModel.cs" />
     <Compile Include="ViewModel\CapitalTranIOURefLstViewModel.cs" />
@@ -113,6 +116,9 @@
     <Compile Include="ViewModel\Popup\PrintPreviewChipTranViewModel.cs" />
     <Compile Include="ViewModel\Popup\PrintPreviewChipTran_JYHViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\AgentProfileHoldChipTranLstView.xaml.cs">
+      <DependentUpon>AgentProfileHoldChipTranLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\ChipTranBLst_DICJView.xaml.cs">
       <DependentUpon>ChipTranBLst_DICJView.xaml</DependentUpon>
     </Compile>
@@ -205,6 +211,9 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="app.config" />
+    <None Include="Properties\DataSources\RollsMary.Rolling.RollingService.GenAccessTokenRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Rolling.RollingService.GetExcelExportRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Rolling.RollingService.SetBaseRp.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -223,6 +232,27 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentHoldAmount_ByCurrCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentOverdueMarkerSummaryByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileAppsSettingRp2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileHoldChipTranListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileOthers_ByAgentCodeInRp2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetBPlayTranDtl_StoreRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTranWithSameRefNoRp.datasource">
@@ -282,6 +312,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCreditTranCapitalAmtRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCustBlackInfoByIDNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -306,6 +339,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetIOU_OSListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetIVRActionVerifyRequestDtlByRid_StoreRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetMonthlyInterestWorkListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -321,16 +357,28 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetAgentWalletTranByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetPropsChipTranListByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetWinLossDtlForGroupMarkerInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetChipTranDtlTelebetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetChipTranMappingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetIVRActionVerifyRequestDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetProcessMonthlyInterestRp.datasource">
@@ -340,6 +388,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetPropsChipTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetTelebetPropsChipTranByRowIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetTelebetTranDtlRp.datasource">
@@ -356,6 +407,15 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService121.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService123.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService2.xsd">
@@ -405,6 +465,10 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\AgentProfileHoldChipTranLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\ChipTranBLst_DICJView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

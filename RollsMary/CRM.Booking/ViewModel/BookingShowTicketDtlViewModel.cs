@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingReceipt;
 using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
-using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
@@ -236,6 +235,12 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => IsEnableShow, ref __isEnableShow, value); }
         }
 
+        private bool __isShowDtValid = true;
+        public bool IsShowDtValid {
+            get { return __isShowDtValid; }
+            set { Set(() => IsShowDtValid, ref __isShowDtValid, value); }
+        }
+
         private bool __isEnableTotalQuantity = true;
         public bool IsEnableTotalQuantity {
             get { return __isEnableTotalQuantity; }
@@ -397,49 +402,22 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => PaymentMethodLst, ref __paymentMethodLst, value); }
         }
 
-        private ShowSuggestionProvider __showProvider;
-        public ShowSuggestionProvider ShowProvider {
-            get { return __showProvider; }
-            set { Set(() => ShowProvider, ref __showProvider, value); }
-        }
-
         private ObservableCollection<Option> __showLst;
         public ObservableCollection<Option> ShowLst {
             get { return __showLst; }
-            set {
-                Set(() => ShowLst, ref __showLst, value);
-                this.ShowProvider = new ShowSuggestionProvider(value);
-            }
-        }
-
-        private ShowTicketCollPointSuggestionProvider __tCPSuggestionProvider;
-        public ShowTicketCollPointSuggestionProvider TCPSuggestionProvider {
-            get { return __tCPSuggestionProvider; }
-            set { Set(() => TCPSuggestionProvider, ref __tCPSuggestionProvider, value); }
+            set { Set(() => ShowLst, ref __showLst, value); }
         }
 
         private ObservableCollection<Option> __ticketCollectionPointLst;
         public ObservableCollection<Option> TicketCollectionPointLst {
             get { return __ticketCollectionPointLst; }
-            set {
-                Set(() => TicketCollectionPointLst, ref __ticketCollectionPointLst, value);
-                this.TCPSuggestionProvider = new ShowTicketCollPointSuggestionProvider(value);
-            }
-        }
-
-        private ShowTicketSupplierSuggestionProvider __supplierSuggestionProvider;
-        public ShowTicketSupplierSuggestionProvider SupplierSuggestionProvider {
-            get { return __supplierSuggestionProvider; }
-            set { Set(() => SupplierSuggestionProvider, ref __supplierSuggestionProvider, value); }
+            set { Set(() => TicketCollectionPointLst, ref __ticketCollectionPointLst, value); }
         }
 
         private ObservableCollection<Option> __travelAgencyLst;
         public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
-            set {
-                Set(() => TravelAgencyLst, ref __travelAgencyLst, value);
-                this.SupplierSuggestionProvider = new ShowTicketSupplierSuggestionProvider(value);
-            }
+            set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
         }
 
         // 取票地點
@@ -516,14 +494,15 @@ namespace CRM.Booking.ViewModel {
             get { return __paymentMethod; }
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
-                BookingShowResult.wPaymentMethod = PaymentMethod;
-                SetTotalExpenseAmt();
+                SetExpAmt();
 
                 switch (PaymentMethod) {
                     case "GC":
+                    case "GC0":
                         IsVisPaymentMethod_GC = Visibility.Visible;
                         IsVisPaymentMethod_DC = Visibility.Collapsed;
                         break;
+                    case "DA":
                     case "DC":
                         IsVisPaymentMethod_DC = Visibility.Visible;
                         IsVisPaymentMethod_GC = Visibility.Collapsed;
@@ -531,7 +510,9 @@ namespace CRM.Booking.ViewModel {
                     default:
                         IsVisPaymentMethod_GC = Visibility.Collapsed;
                         IsVisPaymentMethod_DC = Visibility.Collapsed;
-                        BookingResult.wGiftReasonCd = "";
+
+                        if (!this.IsInitState)
+                            BookingResult.wGiftReasonCd = string.Empty;
                         break;
                 }
             }
@@ -676,13 +657,16 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.wExpenseDateTime = DateTime.Now;
 
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                UcStrCounterAndAccountVM.IsEnable = true;
-
-                PaymentMethod = BookingShowResult.wPaymentMethod;
-                BookingResult.wGiftReasonCd = BookingResult.wGiftReasonCd;
+                //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
+                if (BookingResult.wDepositAmt == 0 && BookingShowResult.wBookingStatus == "P") {
+                    BookingResult.wDepositDebitDt = DateTime.Now.Date;
+                    UcStrCounterAndAccountVM.wDepositDebitDate = DateTime.Now.Date;
+                }
 
                 await UpdateBookingData();
                 UpdateBookingShowData();
+
+                PaymentMethod = BookingShowResult.wPaymentMethod;
 
                 GetDocumentByRefTableRt.pRefTable = "eBooking";
                 GetDocumentByRefTableRt.pRefRID = BookingShowResult.wBookingRid;
@@ -698,12 +682,6 @@ namespace CRM.Booking.ViewModel {
 
                 UcCashTransferVM.BookingRid = BookingShowResult.wBookingRid;
                 await UcCashTransferVM.LoadData();
-
-                //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
-                if (BookingResult.wDepositAmt == 0 && BookingShowResult.wBookingStatus == "P") {
-                    BookingResult.wDepositDebitDt = DateTime.Now.Date;
-                    UcStrCounterAndAccountVM.wDepositDebitDate = DateTime.Now.Date;
-                }
 
             } else if (ParamIn.bActionType.Equals(ActionType.COPY)) {
                 UcStrCounterAndAccountVM.IsEnable = true;
@@ -1383,6 +1361,7 @@ namespace CRM.Booking.ViewModel {
                         wRemarks = item.wRemark,
                         wSeqNo = item.wSeqNo,
                         wAgentCode_Display = item.wDebitAccount,
+                        wAgentCodeIn = item.wAgentCodeIn,
                         wCreatedByCName = item.wCreatedByCName,
                         wUpdByCName = item.wUpdByCName,
                         wSpaRid = item.wSpaRid <= 0 ? -1 : item.wSpaRid,
@@ -1699,7 +1678,7 @@ namespace CRM.Booking.ViewModel {
                     hasError = false;
                 }
             } catch (Exception e) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingAirTicket, ParamIn.bActionType.ToString(), e.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeBOOKINGSHOWTICKETDTL_Core, ParamIn.bActionType.ToString(), e.Message));
             } finally {
                 this.IsBusy = false;
             }
@@ -2270,8 +2249,10 @@ namespace CRM.Booking.ViewModel {
 
                     ShowTicketPriceLst = _lst;
                 } else {
-                    ShowTicketPriceLst.Clear();
+
                 }
+            } else {
+                ShowTicketPriceLst.Clear();
             }
         }
 
@@ -2279,39 +2260,30 @@ namespace CRM.Booking.ViewModel {
             BookingShowResult.wTotalAmt = ShowTicketPriceLst.Sum(item => item.wAmount * item.wQuantity);
             BookingShowResult.wTotalCost = ShowTicketPriceLst.Sum(item => item.wCost * item.wQuantity);
             BookingShowResult.wTotalQuantity = ShowTicketPriceLst.Sum(item => item.wQuantity);
-            BookingShowResult.wExpenseAmt = 0;
-            if (BookingShowResult.wPaymentMethod == "DA" ||
-                BookingShowResult.wPaymentMethod == "GC" ||
-                BookingShowResult.wPaymentMethod == "ST-CASH" ||
-                BookingShowResult.wPaymentMethod == "ST-AP" ||
-                BookingShowResult.wPaymentMethod == "ST-BT" ||
-                BookingShowResult.wPaymentMethod == "ST-CC") {
-                BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
-            }
+            this.SetExpAmt();
+            //BookingShowResult.wExpenseAmt = 0;
+            //if (BookingShowResult.wPaymentMethod == "DA" ||
+            //    BookingShowResult.wPaymentMethod == "ST-CASH" ||
+            //    BookingShowResult.wPaymentMethod == "ST-AP" ||
+            //    BookingShowResult.wPaymentMethod == "ST-BT" ||
+            //    BookingShowResult.wPaymentMethod == "ST-CC") {
+            //    BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
+            //}
         }
 
-        private void SetTotalExpenseAmt() {
+        private void SetExpAmt() {
             switch (PaymentMethod) {
-                case "DC":
-                case "CASH":
-                case "BT":
-                case "AP": //Alipay
-                case "OS": //Oversea
-                    BookingShowResult.wExpenseAmt = 0;
-                    break;
-
                 case "DA":
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
+                case "ST-WC": // Sun Travel-WeChat
                     BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
                     break;
-
-                case "GC":
+                case "GC": //Gifts from company
                     BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
                     break;
-
                 default:
                     BookingShowResult.wExpenseAmt = 0;
                     break;
@@ -2756,7 +2728,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (BookingShowResult?.wBookingStatus == "C" && PaymentMethod == "GC" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+            if (BookingShowResult?.wBookingStatus == "C" && (PaymentMethod == "GC" || PaymentMethod == "GC0") && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.wStaffReqForBooking)));
                 return false;
             }
@@ -2769,6 +2741,9 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if (UcDebitDateVM.wDebitDate == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.txtDebitDate)));
+                    return false;
+                } else if (string.IsNullOrWhiteSpace(PaymentMethod)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
                     return false;
                 }
 
@@ -2785,7 +2760,7 @@ namespace CRM.Booking.ViewModel {
                     TicketCollectionResult.wIsCollected = "true";
                     TicketCollectionResult.wCollDate = DateTime.Now;
                 }
-                if (BookingShowResult.wHaveTicket == 'Y' && (BookingShowResult.wGetTicketTime == null || BookingShowResult.wGetTicketTime == DateTime.MinValue)) {
+                if (wHaveTicket == 'Y' && (BookingShowResult.wGetTicketTime == null || BookingShowResult.wGetTicketTime == DateTime.MinValue)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.ShowTicketBookingDetails, " " + Lang.wGetTicketTime)));
                     return false;
                 }
@@ -2827,7 +2802,7 @@ namespace CRM.Booking.ViewModel {
                 } else if (BookingShowResult.wShowRid <= 0) {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.ShowTicketBookingDetails, " " + Lang.msgShowError)));
                     return false;
-                } else if (BookingShowResult.wShowDt == null) {
+                } else if (!IsShowDtValid) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.ShowTicketBookingDetails, " " + Lang.txtShowDateTime)));
                     return false;
                 } else if (BookingShowResult.wTotalQuantity <= 0) {

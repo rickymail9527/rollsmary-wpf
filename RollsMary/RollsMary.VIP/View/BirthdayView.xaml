@@ -5,19 +5,23 @@
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
-    d:DesignHeight="1080"
-    d:DesignWidth="1920"
-    mc:Ignorable="d"
     FontSize="14"
     Background="White"
-    SnapsToDevicePixels="True">
+    SnapsToDevicePixels="True"
+    TextOptions.TextRenderingMode="ClearType">
     <UserControl.Resources>
-        <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <converter:InverseBoolConverter x:Key="InverseBooleanConverter" />
+            <converter:CalculationConverter x:Key="MinusCalculationConverter" OperatorType="Minus" />
+        </ResourceDictionary>
     </UserControl.Resources>
 
     <AdornerDecorator>
@@ -30,11 +34,11 @@
                 <StackPanel Height="64" VerticalAlignment="Top" Panel.ZIndex="1">
                     <DockPanel LastChildFill="False" Height="32" Margin="6,0,26,0">
                         <TextBlock
+                            VerticalAlignment="Center"
                             FontSize="16"
                             FontWeight="Bold"
                             Foreground="{StaticResource Faded_Blue_FF347BCC}"
-                            Text="{x:Static lang:Lang.typeVIPBIRTHDAY_Core}"
-                            VerticalAlignment="Center" />
+                            Text="{x:Static lang:Lang.typeVIPBIRTHDAY_Core}" />
                         <Button
                             DockPanel.Dock="Right"
                             Width="90"
@@ -43,7 +47,7 @@
                             Style="{StaticResource StandardButtonStyle}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="Click">
-                                    <ei:CallMethodAction MethodName="ReLoadData" TargetObject="{Binding}" />
+                                    <ei:CallMethodAction MethodName="RefreshDataButton_Click" TargetObject="{Binding}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                             <TextBlock Padding="0,0,0,2">
@@ -55,13 +59,18 @@
                     <Rectangle Height="2" Margin="0,15,27,15" Fill="{StaticResource Faded_Blue_FF347BCC}" />
                 </StackPanel>
                 <ScrollViewer
+                    Name="BodyViewer"
+                    Padding="0,64,10,16"
                     HorizontalScrollBarVisibility="Disabled"
-                    Padding="0,64,10,0"
-                    Background="{x:Null}"
-                    Panel.ZIndex="0">
+                    ScrollViewerProxy.CanScroll="True">
                     <DockPanel>
                         <local:CalendarView DockPanel.Dock="Top" DataContext="{Binding CalendarVM, Mode=OneTime}" />
-                        <local:BirthdayLstView x:Name="BirthdayLst" Margin="0,16,0,0" DataContext="{Binding BirthdayLstVM, Mode=OneTime}" />
+                        <local:BirthdayLstView
+                            x:Name="BirthdayLst"
+                            Margin="0,16,0,0"
+                            DataContext="{Binding BirthdayLstVM, Mode=OneTime}"
+                            Height="{Binding ElementName=BodyViewer, Path=ActualHeight, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=64}"
+                            PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
                     </DockPanel>
                 </ScrollViewer>
                 <ScrollBar

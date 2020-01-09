@@ -1,5 +1,4 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary_Operate" Class="SMSOperateDbDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-
   <Function Name="spq.GetOperateCompNo" Method="GetOperateCompNo">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <ElementType Name="GetOperateCompNoResult">
@@ -30,6 +29,50 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
+  <Function Name="spq.GetOpSMSShareTotalAmt" Method="GetOpSMSShareTotalAmt">
+    <Parameter Name="pTemplateType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pOperateTranDtlRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCurrentSectionNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pIsUpdateRatio" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="GetOpSMSShareTotalAmtResult">
+      <Column Name="wOperateTranCompRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRollingHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLossHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSOperateShareTelLst" Method="GetSMSOperateShareTelLst">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSectionNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pXMLDelCompRIDLst" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetSMSOperateShareTelLstResult">
+      <Column Name="rowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wOperateCompRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wShareCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wSMSLanguage" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIsSMSShowAllRatio" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsSMSShowAgent" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsManagement" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCompPortionStr" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wOperateAgent" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCustomerCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsNewOpen" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wNewSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessOperateSMSToOpsMan" Method="SetProcessOperateSMSToOpsMan">
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
   <Function Name="spq.GetSMSOperateCustStatus" Method="GetSMSOperateCustStatus">
     <Parameter Name="pTemplateType" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pOperateTranDtlRID" Type="System.Int64" DbType="BigInt" />
@@ -45,6 +88,7 @@
       <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wGameSite" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wTableName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSeatID" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wCapitalCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wCapitalFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
@@ -128,6 +172,7 @@
       <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wGameSite" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wTableName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSeatID" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wCapitalCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wCapitalFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
@@ -196,26 +241,10 @@
       <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetOpSMSShareTotalAmt" Method="GetOpSMSShareTotalAmt">
-    <Parameter Name="pTemplateType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pOperateTranDtlRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCurrentSectionNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pIsUpdateRatio" Type="System.Boolean" DbType="Bit" />
-    <ElementType Name="GetOpSMSShareTotalAmtResult">
-      <Column Name="wOperateTranCompRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalRollingHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalWinLossHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetSMSOperateShareTelLst" Method="GetSMSOperateShareTelLst">
+  <Function Name="spq.GetSMSOperateManageTelLst" Method="GetSMSOperateManageTelLst">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pSectionNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pXMLDelCompRIDLst" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <ElementType Name="GetSMSOperateShareTelLstResult">
+    <ElementType Name="GetSMSOperateManageTelLstResult">
       <Column Name="rowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wOperateCompRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wCompCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
@@ -234,10 +263,5 @@
       <Column Name="wIsNewOpen" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wNewSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
-  </Function>
-  <Function Name="spa.SetProcessOperateSMSToOpsMan" Method="SetProcessOperateSMSToOpsMan">
-    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="System.Int32" />
   </Function>
 </Database>

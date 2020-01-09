@@ -606,13 +606,13 @@ BEGIN
 			wIntroAgentCode01, wIntroAgentCode02, 
 			wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10,
 			wLineGrp, wAgentCode_Display,
-			sd.wCurrCode, wFxRate, wSettleCurrCode, wUpdCName, wRemark
+			sd.wCurrCode, wFxRate, sd.wSettleCurrCode, wUpdCName, wRemark
 		From #sSettleItemSetDtl sd
 			LEFT JOIN dbo.mCompany mc ON sd.wCompNo = mc.wCompNo		
 			INNER JOIN 
 			dbo.mRollCombo mrc ON mc.wLocationGrp = mrc.wLocationGrp
 			AND  mrc.wChipCode=sd.wChipCode And sd.wCurrCode=mrc.wCurrCode AND mrc.wPlayType = ISNULL(sd.wPlayTypeCode,'')
-		WHERE mrc.wShowType = ''
+		WHERE mrc.wShowType IN ('', 'E')
 
 	--------------------------------------------------------------------------------------------------------	
 

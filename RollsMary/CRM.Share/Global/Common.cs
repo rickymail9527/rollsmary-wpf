@@ -139,14 +139,13 @@ namespace CRM.Share.Global {
 
                 var _rt = new GetHotel_ShareRt() {
                     pStatus = 'A',
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bPageSize = int.MaxValue,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
                 var _repository = new ShareRepository();
                 var _rp = _repository.GetHotel(_rt);
                 if (_rp?.wLst?.Length > 0) {
-                    __hotelList.AddRange(_rp.wLst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegionCode }));
+                    __hotelList.AddRange(_rp.wLst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegion }));
                 }
             }
             if (wRegionCode != "ALL") {

@@ -12,7 +12,8 @@ AS
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
 	
         SELECT  otdm_t.RowID ,
-                otdm_t.wTranDtlRID ,
+                otdm_t.wHeadTranDtlRID ,
+				otdm_t.wTailTranDtlRID ,
                 otdm_t.wTableName ,
                 otdm_t.wOfflineRID ,
                 otdm_t.wMappingStr ,

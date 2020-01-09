@@ -29,6 +29,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             string pIsInternal = "N";
             string pIsInternalUse = "N";
             bool pShowUsrId = true;
+            string pIsSysTran = "";
 
             if (__valCollect["pSelectAgentCName"] is string) pAgentCName = __valCollect["pSelectAgentCName"].ToString();
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
@@ -46,7 +47,8 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pIsInternal"] is string) pIsInternal = __valCollect["pIsInternal"].ToString();
             if (__valCollect["pIsInternalUse"] is string) pIsInternalUse = __valCollect["pIsInternalUse"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
-
+            if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             string _templatePath = __currDirectory + "ExcelTemplate\\RptCapitalTranB.xlsx";
             ReportInfo _info = new ReportInfo();
             try {
@@ -58,7 +60,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                         pCompaniesStr = _companiesStr;
                     }
                 }
-                List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CH", 0, pLocation, pLocationGrp, pIsInternal, "", pIsInternalUse);
+                List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CH", 0, pLocation, pLocationGrp, pIsInternal, "", pIsInternalUse, pIsSysTran, pIncludeInactiveAccount);
 
                 if (!__isMacauTime && _lstMain.Count() > 0) {
                     foreach (GetRptChipCapitalTranByTypeResult _rec in _lstMain) {
@@ -110,9 +112,9 @@ namespace RollsMary.Data.Infos.Report.Store {
                 foreach (var _Curr in _Currlst) {
                     _ws = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _ws = __excel.Worksheets.AddCopy(_Curr.Key.wCurrCode, _ws);
+                        _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode, _ws);
                     } else {
-                        _ws.Name = _Curr.Key.wCurrCode;
+                        _ws.Name = string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode;
                     }
 
                     _ws.Cells["E2"].Value = _info.GetCurrencyCode(pLocation);

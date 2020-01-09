@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext" Class="SUNMDDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="WebSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SUNMD_GetAgentFollowList" Method="SUNMD_GetAgentFollowList">
     <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(30)" />
     <ElementType Name="SUNMD_GetAgentFollowListResult">
@@ -600,15 +600,6 @@
       <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiSet.SUNMD_SetProcessMDContactNotesV2" Method="SUNMD_SetProcessMDContactNotesV2">
-    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pDtlXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SUNMD_SetProcessMDContactNotesV2Result">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.SUNMD_SetAgentDatingProcess" Method="SUNMD_SetAgentDatingProcess">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pPXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -983,36 +974,6 @@
       <Column Name="wParentCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2" Method="SUNMD_GetCurActiveRollTranV2">
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pIPAddress" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(11,6)" />
-    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(11,6)" />
-    <ElementType Name="SUNMD_GetCurActiveRollTranV2Result">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
-      <Column Name="wHasOnsiteRecord" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wHasFollowRecord" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wAgentLevelBgColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentLevelTxtColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2_Location" Method="SUNMD_GetCurActiveRollTranV2_Location">
     <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -1029,6 +990,112 @@
       <Column Name="wCustName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_CheckAccessRightByUser" Method="SUNMD_CheckAccessRightByUser">
+    <Parameter Name="pUsrID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pAgentListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_CheckAccessRightByUserResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wHasAccessRight" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2" Method="SUNMD_GetCurActiveRollTranV2">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIPAddress" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <ElementType Name="SUNMD_GetCurActiveRollTranV2Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wHasOnsiteRecord" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wHasFollowRecord" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wAgentLevelBgColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentLevelTxtColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetComplaintRequestList" Method="SUNMD_GetComplaintRequestList">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_GetComplaintRequestListResult">
+      <Column Name="wValue" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAssistantMonitorSummary" Method="SUNMD_GetAssistantMonitorSummary">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pFigureXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_GetAssistantMonitorSummaryResult">
+      <Column Name="wFunction" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetComplaintRequestListV2" Method="SUNMD_GetComplaintRequestListV2">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pIncludeReaded" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_GetComplaintRequestListV2Result">
+      <Column Name="wValue" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAssistantMonitorSummaryV2" Method="SUNMD_GetAssistantMonitorSummaryV2">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pFigureXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_GetAssistantMonitorSummaryV2Result">
+      <Column Name="wFunction" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetAssistantMonitorReadRecordV2" Method="SUNMD_SetAssistantMonitorReadRecordV2">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pReadAll" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetAssistantMonitorReadRecordV2Result">
+      <Column Name="" Member="Column1" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetComplaintRequestListV3" Method="SUNMD_GetComplaintRequestListV3">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_GetComplaintRequestListV3Result">
+      <Column Name="wValue" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetProcessMDContactNotesV2" Method="SUNMD_SetProcessMDContactNotesV2">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pDtlXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetProcessMDContactNotesV2Result">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -29,7 +29,8 @@ namespace CRM.Marketing.Service {
         #endregion
 
         #region 節目管理
-        Task<GetCorpEventLstRp> GetCorpEventLstAsync(GetCorpEventLstRt pRt);
+        GetCorpEventLstRp GetCorpEventLst(GetCorpEventLstRt pRt);
+
         Task<GetCorpEventRp> GetCorpEventAsync(GetCorpEventRt pRt);
         Task<GetCorpEventAgentLstRp> GetCorpEventAgentLstAsync(GetCorpEventAgentLstRt pRt);
         Task<GetCorpEventGuestLstRp> GetCorpEventGuestLstAsync(GetCorpEventGuestLstRt pRt);
@@ -42,6 +43,8 @@ namespace CRM.Marketing.Service {
         GetAgentLstByAngentCodeLstRp GetAgentLstByAngentCodeLst(GetAgentLstByAngentCodeLstRt pRt);
 
         SetCorpEventImportRp SetCorpEventImport(SetCorpEventImportRt pRt);
+
+        GetCorpEventReportRp GetCorpEventReport(GetCorpEventReportRt pRt);
         #endregion
 
         #region "送禮/特批"
@@ -49,7 +52,7 @@ namespace CRM.Marketing.Service {
         Task<GetGiftLstRp> GetGiftLstAsync(GetGiftLstRt pRt);
         GetGiftRp GetGift(GetGiftRt pRt);
         Task<GetGiftRp> GetGiftAsync(GetGiftRt pRt);
-        GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt GetBookingRoomByBookingRidRt);
+        GetRoomBookingRefNoForMarketingRp GetRoomBookingRefNoForMarketing(GetRoomBookingRefNoForMarketingRt pRt);
         SetGiftRp SetGift(SetGiftRt pRt);
         Task<SetGiftRp> SetGiftAsync(SetGiftRt pRt);
         GetRptGiftRp GetRptGift(GetRptGiftRt pRt);

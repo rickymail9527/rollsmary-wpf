@@ -2,6 +2,7 @@
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Base.Service;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
@@ -63,7 +64,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 AgentLabelList = null;
 
                 if (_u.wRecordCount > 0) {
-                    AgentLabelList = new ObservableCollection<GetAgentLabelResult>(_u.wLst);
+                    if (LoginInfo.wDept == "HOUSEKEEPER") {
+                        AgentLabelList = new ObservableCollection<GetAgentLabelResult>(_u.wLst);
+                    } else {
+                        AgentLabelList = new ObservableCollection<GetAgentLabelResult>(_u.wLst.Where(s => s.wLabel != "DENY_CONTACT"));
+                    }
                 } else {
                     AgentLabelList = null;
                 }

@@ -113,5 +113,7 @@ namespace RollsMary.Others.Service {
         GetShiftUserLstRp GetShiftUserLst(GetShiftUserLstRt pRt);
 
         SetShiftUserLstRp SetShiftUserLst(SetShiftUserLstRt pRt);
+
+        GetRemittanceTranExchangeRp GetRemittanceTranExchange(GetRemittanceTranExchangeRt pRt);
     }
 }

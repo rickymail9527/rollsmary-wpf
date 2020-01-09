@@ -161,6 +161,7 @@ namespace RollsMary.Others.ViewModel {
             get { return _SelectedTranType; }
             set {
                 Set(() => SelectedTranType, ref _SelectedTranType, value);
+                SetHandlingRateByCurrency();
                 CalAmount();
             }
         }
@@ -321,6 +322,41 @@ namespace RollsMary.Others.ViewModel {
         }
 
         private bool __AllowUCAmountHandling = false;
+
+        private string __wMoneyChanger = "";
+
+        public string wMoneyChanger {
+            get {
+                return __wMoneyChanger;
+            }
+            set {
+                Set(() => wMoneyChanger, ref __wMoneyChanger, value);
+                if (value == "OTHER") {
+                    wMoneyChangerValue = "";
+                } else {
+                    wMoneyChangerValue = value;
+                }
+                RaisePropertyChanged("VisMoneyChangerValue");
+            }
+        }
+
+        private string __wMoneyChangerValue = "";
+
+        public string wMoneyChangerValue {
+            get {
+                return __wMoneyChangerValue;
+            }
+            set {
+                Set(() => wMoneyChangerValue, ref __wMoneyChangerValue, value);
+            }
+        }
+
+        public bool VisMoneyChangerValue {
+            get {
+                return wMoneyChanger == "OTHER"; 
+            }    
+        }
+
         #endregion
 
         #region command function
@@ -430,20 +466,20 @@ namespace RollsMary.Others.ViewModel {
                 bFunctionCd = ParamIn.bFunctionCd,
                 bData = new { HideCol = ParamIn.bFunctionCd == "REMITTANCETRAN_EXLST" ? false : true }
             };
-            //GetCurrencyRateRp _u = await _repository.GetCurrencyRate("", "", DateTime.UtcNow.AddHours(8).Date, "", "", "", int.MaxValue, 1);
-            //if (_u.msg == "OK") {
-            //    if (_u.wRecordCount > 0) {
-            //        CurrencyRateDataList = new ObservableCollection<GetCurrencyRateResult>(_u.wLst);
-            //    }
-            //} else {
-            //    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-            //}
-            Editable = ((EditRemittanceTranMessage)ParamIn).Editable;
-            UcDeptCommunicationVM.pRefRid = (ParamIn == null) ? -1 : ((EditRemittanceTranMessage)ParamIn).RowId;
+
+            long _tmpRowID = -1;
+            if (ParamIn is EditRemittanceTranMessage ) {
+                Editable = ((EditRemittanceTranMessage)ParamIn).Editable;
+                UcDeptCommunicationVM.pRefRid = _tmpRowID = ((EditRemittanceTranMessage)ParamIn).RowId;
+            } else {
+                Editable = false;
+                UcDeptCommunicationVM.pRefRid = _tmpRowID = ParamIn.bRowID;
+            }
+
 
             CurrencyRateDataList = new ObservableCollection<CurrencyModel>(SysInfo.CurrencyList);
 
-            GetRemittanceTran_ByRowIDRp _c = await _repository.GetRemittanceTran_ByRowId((ParamIn == null) ? -1 : ((EditRemittanceTranMessage)ParamIn).RowId);
+            GetRemittanceTran_ByRowIDRp _c = await _repository.GetRemittanceTran_ByRowId(_tmpRowID);
             RemittanceTranResult = _c.wLst;
             if (RemittanceTranResult != null) {
                 var _tmpRate = RemittanceTranResult.wHandlingRate;
@@ -467,7 +503,14 @@ namespace RollsMary.Others.ViewModel {
                 SelectedTranType = RemittanceTranResult.wTranType;
                 wInputDate = RemittanceTranResult.wInputDate;
 
-                wStore = RemittanceTranResult.wStore;
+                wStore = RemittanceTranResult.wStore;               
+
+                if (Share.Global.OptionLst.RemittanceMoneyChangerLst.OptionsAll.Where(q => q.Key == RemittanceTranResult.wMoneyChanger).Count() > 0) {
+                    wMoneyChanger = RemittanceTranResult.wMoneyChanger;
+                } else {
+                    wMoneyChanger = "OTHER";
+                }
+                wMoneyChangerValue = RemittanceTranResult.wMoneyChanger;
 
                 RemittanceTranResult.wHandlingRate = _tmpRate;
 
@@ -492,8 +535,13 @@ namespace RollsMary.Others.ViewModel {
                     wIsVoid = 'N',
                     wExchangeStatus = 'N'
                 };
-                FromCurrCode = "";
-                ToCurrCode = "";
+                FromCurrCode = "CNY";
+                ToCurrCode = "CNY";
+
+                if (Share.Global.OptionLst.RemittanceStoreLst.Options.Where(q => q.Title == "馬5").Count() > 0) {
+                    wStore = Share.Global.OptionLst.RemittanceStoreLst.Options.Where(q => q.Title == "馬5").FirstOrDefault().Key;
+                }
+               
                 Set_CommandEnable(CommandLst.DelCommand, false);//新增的时候删除按钮不可用
             }
 
@@ -518,6 +566,7 @@ namespace RollsMary.Others.ViewModel {
             RemittanceTranResult.wSysRemark = wSysRemark;
             RemittanceTranResult.wRemark = wRemark;
             RemittanceTranResult.wHandlingAmt = (HandlingAmt <= 0) ? 0 : HandlingAmt;
+            RemittanceTranResult.wMoneyChanger = wMoneyChangerValue;
 
             SetBaseRp _rtn = await _repository.SetRemittanceTran(new List<GetRemittanceTran_ByRowIDResult>() { RemittanceTranResult }, _ActionType);
             if (_rtn.msg == "OK") {
@@ -608,12 +657,12 @@ namespace RollsMary.Others.ViewModel {
 
         private void SetHandlingRateByCurrency() {
             if (RemittanceTranResult != null) {
-                if (ToCurrCode == FromCurrCode) {
-                    RemittanceTranResult.wHandlingRate = (decimal)0.2;
+                if (ToCurrCode == FromCurrCode && SelectedTranType == "CR") {
+                    RemittanceTranResult.wHandlingRate = (decimal)0.3;
 
-                    if (ToCurrCode == "CNY" && FromCurrCode == "CNY") {
-                        RemittanceTranResult.wHandlingRate = (decimal)0.3;
-                    }
+                    //if (ToCurrCode == "CNY" && FromCurrCode == "CNY") {
+                    //    RemittanceTranResult.wHandlingRate = (decimal)0.3;
+                    //}
 
                     HandlingAmt = (decimal)(RemittanceTranResult.wHandlingRate / (decimal)100.0 * TrasferredAmtNoFee);
                     HandlingFeeEnable = true;

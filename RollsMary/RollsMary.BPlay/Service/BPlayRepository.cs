@@ -346,6 +346,52 @@ namespace RollsMary.BPlay.Service {
             return _rtn;
         }
 
+        public async Task<GetBPlayTranCommRateHistoryLstRp> GetBPlayTranCommRateHistoryLstAsync(GetBPlayTranCommRateHistoryLstRt pRt) {
+            GetBPlayTranCommRateHistoryLstRp _rtn = new GetBPlayTranCommRateHistoryLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranCommRateHistoryLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
 
+        public async Task<GetBPlayTranCommRateHistoryRp> GetBPlayTranCommRateHistoryAsync(GetBPlayTranCommRateHistoryRt pRt) {
+            GetBPlayTranCommRateHistoryRp _rtn = new GetBPlayTranCommRateHistoryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranCommRateHistoryAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBPlayTranCommRateHistoryRp> SetBPlayTranCommRateHistoryAsync(SetBPlayTranCommRateHistoryRt pRt) {
+            SetBPlayTranCommRateHistoryRp _rtn = new SetBPlayTranCommRateHistoryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetBPlayTranCommRateHistoryAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public CheckCanBPlayMaxRatioRp CheckCanBPlayMaxRatio(CheckCanBPlayMaxRatioRt pRt) {
+            CheckCanBPlayMaxRatioRp _rtn = new CheckCanBPlayMaxRatioRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CheckCanBPlayMaxRatio(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

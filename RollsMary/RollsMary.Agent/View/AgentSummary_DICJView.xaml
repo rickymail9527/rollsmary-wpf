@@ -612,7 +612,13 @@
                 <!--<Button Visibility="{Binding ShowAddNewCash, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnNewChipTranCash}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />
                     <Button Visibility="{Binding ShowAddNewBook, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnNewChipTranBook}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />
                     <Button Visibility="{Binding ShowStoreCTransferTo, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnStoreCTransferTo}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />-->
-
+                <Button
+                    Width="110"
+                    Margin="2,0,0,0"
+                    Command="{Binding EditAccountTypeCommand}"
+                    Content="{x:Static lang:Lang.typePOPUPAGENTACCOUNTTYPEDTL_Core}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisEditAgent, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=POPUPAGENTACCOUNTTYPEDTL|VIEW}" />
                 <Button
                     Margin="2,0,0,0"
                     Command="{Binding CreateLIMOBookingCommand}"
@@ -1261,7 +1267,7 @@
                                                     <GradientStop Offset="0.5" Color="#E19400" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
+                                            <TextBlock Text="{Binding AgentSummaryData.wHighDepositLvlUpLv, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:HighDepositLvlOptLst.Options}}" />
                                         </Border>
                                     </StackPanel>
                                 </Border>
@@ -1520,11 +1526,10 @@
                                         <Border Visibility="{Binding ShowAccountType, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Offset="0" Color="#E51400" />
-                                                    <GradientStop Offset="0.5" Color="#D61300" />
+                                                    <GradientStop Offset="0.5" Color="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
+                                            <TextBlock Foreground="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
                                         </Border>
                                         <Border Visibility="{Binding ShowShareInt, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
@@ -1560,7 +1565,7 @@
                                                     <GradientStop Offset="0.5" Color="#E19400" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
+                                            <TextBlock Text="{Binding AgentSummaryData.wHighDepositLvl, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:HighDepositLvlOptLst.Options}}" />
                                         </Border>
                                         <Border Visibility="{Binding ShowMarketLevelType, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
@@ -1606,7 +1611,7 @@
                                             </Border.Background>
                                             <TextBlock Text="{x:Static lang:Lang.wIsSpecialAccount}" />
                                         </Border>
-                                        <Border Background="#222222" Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <Border Background="#222222" Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}" ToolTip="{Binding HighlyValuedRemark}">
                                             <TextBlock Foreground="#FABB28" Text="{x:Static lang:Lang.wIsHighlyValued}" />
                                         </Border>
                                     </StackPanel>
@@ -1960,7 +1965,7 @@
                                         </GridViewColumn>
                                         <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtDateOfBirth}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtEffectYearMth}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wEffectYearMth}" />
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>
@@ -2145,7 +2150,7 @@
                     </StackPanel>
                 </DockPanel>
 
-                <StackPanel Margin="10,0,0,10" Orientation="Horizontal">
+                <StackPanel Margin="10,0,0,10" Orientation="Horizontal" Visibility="{Binding IsShowAgentRelate_OtherData, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListBoxEx
                         HorizontalAlignment="Left"
                         DisplayMemberPath="Title"
@@ -2249,21 +2254,60 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.txtRemarkContent}">
+                                            <GridViewColumn Header="">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <Rectangle
-                                                                Width="5"
-                                                                Margin="0,0,5,0"
-                                                                HorizontalAlignment="Center"
-                                                                Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
-                                                            <TextBlock
-                                                                MinWidth="500"
-                                                                MaxWidth="500"
-                                                                Foreground="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}"
-                                                                Text="{Binding wRemark}"
-                                                                TextWrapping="Wrap" />
+                                                        <Button
+                                                            Command="{Binding Path=DataContext.TranslateCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource ButtonStyle_TranslateThToEn}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="680" Header="{x:Static lang:Lang.txtRemarkContent}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Vertical">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Rectangle
+                                                                    Width="5"
+                                                                    Margin="0,0,5,0"
+                                                                    HorizontalAlignment="Center"
+                                                                    Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
+                                                                <TextBlock
+                                                                    MinWidth="500"
+                                                                    MaxWidth="500"
+                                                                    Foreground="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}"
+                                                                    Text="{Binding wRemark}"
+                                                                    TextWrapping="Wrap" />
+                                                            </StackPanel>
+                                                            <DockPanel Visibility="{Binding wIsShowTranslate, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                <DockPanel DockPanel.Dock="Right">
+                                                                    <StackPanel
+                                                                        Height="22"
+                                                                        MinWidth="50"
+                                                                        VerticalAlignment="Top"
+                                                                        DockPanel.Dock="Top"
+                                                                        Orientation="Horizontal">
+                                                                        <Image Source="/RollsMary.Share;Component/Resources/Images/icoCheckedDisEnable.png" Stretch="None" />
+                                                                        <TextBlock Text="{x:Static lang:Lang.txtGoogleTranslate}" />
+                                                                    </StackPanel>
+                                                                </DockPanel>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Rectangle
+                                                                        Width="5"
+                                                                        Margin="0,0,5,0"
+                                                                        HorizontalAlignment="Center"
+                                                                        Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
+                                                                    <TextBlock
+                                                                        MinWidth="500"
+                                                                        MaxWidth="500"
+                                                                        Foreground="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}"
+                                                                        Text="{Binding wTranslateRemark}"
+                                                                        TextWrapping="Wrap" />
+
+                                                                </StackPanel>
+                                                            </DockPanel>
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
@@ -2410,7 +2454,12 @@
                             </StackPanel>
                         </Border>
                         <StackPanel Visibility="{Binding IsShowCompAllStatusDtl, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
+                            <StackPanel Orientation="Horizontal">
+                                <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
+                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                            </StackPanel>
                             <b:ListViewEx
                                 x:Name="lvAgentSummaryComp"
                                 b:GridViewSort.DataSort="True"
@@ -2800,6 +2849,60 @@
                                         </MultiBinding>
                                     </Button.CommandParameter>
                                 </Button>
+
+                                <!--  月結按尊華會卡  -->
+                                <!--  2019-06-05 只需要顯示尊悅尊盈，不需要顯示尊華會  -->
+                                <!--<Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelN, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeN}" />
+                                </Border>-->
+                                <!--  月結按尊悅卡  -->
+                                <Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelG, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeG}" />
+                                </Border>
+                                <!--  月結按尊盈卡  -->
+                                <Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelA, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeA}" />
+                                </Border>
+                                <!--  月結按尊皇卡  -->
+                                <!--<Border
+                                    Margin="5,6,0,2"
+                                    VerticalAlignment="Top"
+                                    Visibility="{Binding IsShowAccLabelS, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#e5b857" />
+                                            <GradientStop Offset="0.5" Color="#e5b857" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentAccTypeS}" />
+                                </Border>-->
                             </StackPanel>
                             <StackPanel>
                                 <uc:UcCreditDescView DataContext="{Binding UcCreditDescVM}" />
@@ -4656,6 +4759,7 @@
                                         </Button.InputBindings>
                                     </Button>
                                 </StackPanel>
+                                <TextBlock Text="{x:Static lang:Lang.txtCallBeforeIOU}" Visibility="{Binding IsReturnIOUNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
@@ -4692,7 +4796,8 @@
                                         </i:Interaction.Triggers>
                                     </TextBlock>
                                 </Border>
-
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveWithdrawa}" Visibility="{Binding IsChipBNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.txtApproveRolling}" Visibility="{Binding IsBeforeMarkerNotify, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource TextStyle_Data}" Foreground="Red" Margin="30,0,0,0"/>
                             </StackPanel>
 
                             <dxg:GridControl

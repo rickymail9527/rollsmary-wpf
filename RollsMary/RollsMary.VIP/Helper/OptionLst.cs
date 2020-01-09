@@ -1,5 +1,4 @@
 ﻿using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -17,26 +16,22 @@ namespace RollsMary.VIP.Helper {
 
             if (SysInfo.mCRMDBLookup?.Count > 0) {
                 foreach (var item in SysInfo.mCRMDBLookup.Where(x => x.wType == pType && x.wStatus == 'A').OrderBy(item => item.wSeqNo))
-                    _lst.Add(new Option { Title = pShowCodeTitle ? (item.wCode + " - " + item.wTitle) : item.wTitle, Key = item.wCode });
+                    _lst.Add(new Option { Title = pShowCodeTitle ? (item.wCode + " - " + item.wTitle) : item.wTitle, Key = item.wCode, IsEnabled = item.wCanSelect == 'Y' });
             }
 
             return _lst;
         }
 
-        public static ReadOnlyCollection<Option> LoadAuthIdentity() {
-            return new ReadOnlyCollection<Option>(new[] {
-                new Option { Key = AUTH_IDENTITY.AUTH, Title = Lang.AuthIdentityAUTH },
-                new Option { Key = AUTH_IDENTITY.BOSS, Title = Lang.AuthIdentityBOSS },
-                new Option { Key = AUTH_IDENTITY.CLIENT, Title = Lang.AuthIdentityCLIENT },
-                new Option { Key = AUTH_IDENTITY.FAMILY, Title = Lang.AuthIdentityFAMILY },
-                new Option { Key = AUTH_IDENTITY.OWNER, Title = Lang.AuthIdentityOWNER },
-                new Option { Key = AUTH_IDENTITY.PARTNER, Title = Lang.AuthIdentityPARTNER },
-                new Option { Key = AUTH_IDENTITY.STAFF, Title = Lang.AuthIdentitySTAFF },
-                new Option { Key = AUTH_IDENTITY.WARRANTOR, Title = Lang.AuthIdentityWARRANTOR },
-                new Option { Key = AUTH_IDENTITY.ASSISTANT, Title = Lang.AuthIdentityASSISTANT },
-                new Option { Key = AUTH_IDENTITY.MARKETNG, Title = Lang.AuthIdentityMARKETING },
-                new Option { Key = AUTH_IDENTITY.DIRECTOR, Title = Lang.AuthIdentityDIRECTOR }
-            });
+        public static ReadOnlyCollection<Option> LoadAuthIdentity(bool pEmptyOption = false) {
+            // R#55422，OP#25148，[VIP生日系統] 隱藏舊身份
+            var _lst = new List<Option>(RollsMary.Share.Global.OptionLst.AuthIdentityLst.Options.Where(item => item.Key != "ASSISTANT" && item.Key != "DIRECTOR" && item.Key != "MARKETNG"));
+
+            _lst.Insert(0, new Option { Key = "RM_AGENT", Title = Lang.txtRM_AgentCode });
+
+            if (pEmptyOption)
+                _lst.Insert(0, new Option { Key = string.Empty, Title = string.Empty });
+
+            return new ReadOnlyCollection<Option>(_lst);
         }
 
         public static ReadOnlyCollection<Option> LoadCalendarType(bool pEmptyOption = false) {
@@ -114,6 +109,7 @@ namespace RollsMary.VIP.Helper {
         public static ReadOnlyCollection<Option> LoadApprovedStatus(bool pEmptyOption) {
             var _lst = new List<Option>{
                 new Option { Key = "N", Title = Lang.txtNotApprove, wDescr = "#FFD0021B" },
+                new Option { Key = "NA", Title = Lang.txtNotApproved, wDescr = "#FFD0021B" },
                 new Option { Key = "Y", Title = Lang.txtIsApprove, wDescr = "#FF347BCC" }
             };
 
@@ -179,15 +175,15 @@ namespace RollsMary.VIP.Helper {
             return new ReadOnlyCollection<Option>(OptionLst.GetCRMLookup("COMMON_STATUS", pEmptyOption, false));
         }
 
-        public static ObservableCollection<Option> LoadBirthdayReport() {
-            return new ObservableCollection<Option>(new[] {
-                new Option { Key = "rBirthdayRpt", Title = Lang.txtBirthdayRpt }, //生日名單
-                new Option { Key = "rMFMBirthdayApprovalRpt", Title = Lang.txtMFMBirthdayApprovalRpt }, //批核表（澳門）
-                new Option { Key = "rMNLBirthdayApprovalRpt", Title = Lang.txtMNLBirthdayApprovalRpt },//批核表（馬尼拉）
-                new Option { Key = "rStarBirthdayApprovalRpt", Title = Lang.txtStarBirthdayApprovalRpt },//批核表 （星級及玩家）
-                new Option { Key = "rBirthdayRpt002", Title = Lang.txtBirthdayRpt002 },//禮品卡名單（轉碼少於一億）
-                new Option { Key = "rMFMBirthdayRefundRpt", Title = Lang.txtMFMBirthdayRefundRpt },//退款表（澳門）
-                new Option { Key = "rMNLBirthdayRefundRpt", Title = Lang.txtMNLBirthdayRefundRpt }//退款表（馬尼拉）
+        public static ReadOnlyCollection<Option> LoadBirthdayReportType() {
+            return new ReadOnlyCollection<Option>(new[] {
+                new Option { Key = "BirthdayMDPersonRpt", Title = $"{Lang.txtBirthdayPersonRpt}（MD）" },
+                new Option { Key = "BirthdayVIPPersonRpt", Title = $"{Lang.txtBirthdayPersonRpt}（VIP）" },
+                new Option { Key = "BirthdayApprovalForMFMRpt", Title = $"{Lang.txtBirthdayApprovalRpt}（{Lang.txtMacau}）" },
+                new Option { Key = "BirthdayRefundForMFMRpt", Title = $"{Lang.txtBirthdayRefundRpt}（{Lang.txtMacau}）" },
+                new Option { Key = "BirthdayApprovalForMNLRpt", Title = $"{Lang.txtBirthdayApprovalRpt}（{Lang.txtManila}）" },
+                new Option { Key = "BirthdayRefundForMNLRpt", Title = $"{Lang.txtBirthdayRefundRpt}（{Lang.txtManila}）" },
+                new Option { Key = "BirthdayApprovalForMDRpt", Title = $"{Lang.txtBirthdayApprovalRpt}（{Lang.txtMDBirthdayRpt}）" },
             });
         }
     }

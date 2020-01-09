@@ -12,7 +12,7 @@ using RollsMary.Share.Global.Constants;
 namespace RollsMary.Data.Infos.Report {
 
     /// <summary>
-    /// 7.月結派息總報表 （月結-存款回贈）
+    /// 7.月結派息總報表 （月結-回贈）
     /// Export7RptInterestRate
     /// </summary>
     public class ExRptInterestRate : BaseExcelReport, IExcelReport {
@@ -70,7 +70,7 @@ namespace RollsMary.Data.Infos.Report {
                                 orderby e.wRowId
                                 select e).ToList();
                         if (_excelSheet + 1 != _excelSheetCount) {
-                            __excel.Worksheets.AddCopy(_header.wCurrCode, __excel.Worksheets[_excelSheet]);
+                            __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_header.wCurrCode) ? "NIL" : _header.wCurrCode, __excel.Worksheets[_excelSheet]);
                         } else {//總表
                             __excel.Worksheets.AddCopy("ALL", __excel.Worksheets[_excelSheet]);
                         }

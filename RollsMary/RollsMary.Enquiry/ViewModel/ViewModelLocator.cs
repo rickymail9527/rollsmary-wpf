@@ -19,6 +19,7 @@ namespace RollsMary.Enquiry.ViewModel {
                 SimpleIoc.Default.Register<TranLogEnquiryViewModel>();
                 SimpleIoc.Default.Register<SettleCommisionEnquiryViewModel>();
                 SimpleIoc.Default.Register<CiscoActionHisEnquiryViewModel>();
+                SimpleIoc.Default.Register<CiscoActionHisEnquiryDtlViewModel>();
                 SimpleIoc.Default.Register<ApiAuthTranEnquiryViewModel>();
 
             } else {
@@ -30,6 +31,7 @@ namespace RollsMary.Enquiry.ViewModel {
                 SimpleIoc.Default.Register<SMSEnquiryViewModel>();
                 SimpleIoc.Default.Register<TranLogEnquiryViewModel>();
                 SimpleIoc.Default.Register<SettleCommisionEnquiryViewModel>();
+                SimpleIoc.Default.Register<CiscoActionHisEnquiryDtlViewModel>();
                 SimpleIoc.Default.Register<CiscoActionHisEnquiryViewModel>();
                 SimpleIoc.Default.Register<ApiAuthTranEnquiryViewModel>();
             }
@@ -86,6 +88,13 @@ namespace RollsMary.Enquiry.ViewModel {
             return _vm;
         }
 
+        public static CiscoActionHisEnquiryDtlViewModel CiscoActionHisEnquiryDtl(string pKey) {
+            string _key = Func.Get_RealKey<CiscoActionHisEnquiryViewModel>(pKey);
+            CiscoActionHisEnquiryDtlViewModel _vm = ServiceLocator.Current.GetInstance<CiscoActionHisEnquiryDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static ApiAuthTranEnquiryViewModel ApiAuthTranEnquiry(string pKey) {
             string _key = Func.Get_RealKey<ApiAuthTranEnquiryViewModel>(pKey);
             ApiAuthTranEnquiryViewModel _vm = ServiceLocator.Current.GetInstance<ApiAuthTranEnquiryViewModel>(_key);
@@ -101,6 +110,7 @@ namespace RollsMary.Enquiry.ViewModel {
             SimpleIoc.Default.Unregister<TranLogEnquiryViewModel>();
             SimpleIoc.Default.Unregister<SettleCommisionEnquiryViewModel>();
             SimpleIoc.Default.Unregister<CiscoActionHisEnquiryViewModel>();
+            SimpleIoc.Default.Unregister<CiscoActionHisEnquiryDtlViewModel>();
             SimpleIoc.Default.Unregister<ApiAuthTranEnquiryViewModel>();
         }
     }

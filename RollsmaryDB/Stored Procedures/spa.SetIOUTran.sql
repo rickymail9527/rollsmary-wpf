@@ -187,7 +187,7 @@ BEGIN
 						FROM #sDataSet_SetIOUTran Data
 						INNER JOIN eIOUTran IOU
 							ON Data.wRefNo = IOU.wRefNo
-								AND IOU.wTranType IN ('CIO', 'IO', 'SO')
+								AND IOU.wTranType IN ('CIO', 'IO', 'SO','PO')
 						) > 0
 					)
 			BEGIN
@@ -203,7 +203,7 @@ BEGIN
 				FROM #sDataSet_SetIOUTran Data
 				INNER JOIN eIOUTran IOU
 					ON Data.wRefNo = IOU.wRefNo
-						AND IOU.wTranType IN ('CIO', 'IO', 'SO');
+						AND IOU.wTranType IN ('CIO', 'IO', 'SO','PO');
 
 				SET @pErrCode = 10003001;
 				--SET @pErrMsg = CONCAT('Settle Amount more than IOU Amount','  wAmount = ',@sAmount,'  TotSetAmt = ',@sTotSetAmt,'  IOUAmount = ',@sIOUAmount)
@@ -231,7 +231,7 @@ BEGIN
 			IF (
 					SELECT COUNT(*)
 					FROM #sDataSet_SetIOUTran
-					WHERE wTranType IN ('CIR', 'IR', 'SR')
+					WHERE wTranType IN ('CIR', 'IR', 'SR','PR')
 					) > 0
 			BEGIN
 				UPDATE Data
@@ -248,14 +248,14 @@ BEGIN
 				FROM #sDataSet_SetIOUTran Data
 				INNER JOIN eIOUTran IOU
 					ON Data.wRefNo = IOU.wRefNo
-				WHERE IOU.wTranType IN ('CIO', 'IO', 'SO');
+				WHERE IOU.wTranType IN ('CIO', 'IO', 'SO','PO');
 
 				IF (
 						SELECT COUNT(*)
 						FROM #sDataSet_SetIOUTran Data
 						INNER JOIN eIOUTran IOU
 							ON Data.wRefNo = IOU.wRefNo
-								AND IOU.wTranType IN ('CIO', 'IO', 'SO')
+								AND IOU.wTranType IN ('CIO', 'IO', 'SO','PO')
 								AND Data.wCurrCode = IOU.wCurrCode
 						) = 0
 				BEGIN
@@ -285,7 +285,7 @@ BEGIN
 			IF (
 					SELECT COUNT(*)
 					FROM #sDataSet_SetIOUTran
-					WHERE wTranType IN ('CIO', 'IO', 'SO')
+					WHERE wTranType IN ('CIO', 'IO', 'SO','PO')
 					) > 0
 			BEGIN
 				SELECT @sRecCount = COUNT(*),
@@ -298,7 +298,7 @@ BEGIN
 							SELECT COUNT(*)
 							FROM #sDataSet_SetIOUTran
 							WHERE wRowNum = @sRuningIndex
-								AND wTranType IN ('CIO', 'IO', 'SO')
+								AND wTranType IN ('CIO', 'IO', 'SO','PO')
 							) > 0
 					BEGIN
 						SELECT @sLocationGrp = mc.wLocationGrp,
@@ -713,7 +713,7 @@ BEGIN
 			IF (
 				SELECT COUNT(*)
 				FROM #sDataSet_SetIOUTran
-				WHERE wTranType IN ('CIR', 'IR', 'SR')
+				WHERE wTranType IN ('CIR', 'IR', 'SR','PR')
 				AND wAmount > 0
 				) > 0
 			BEGIN
@@ -871,7 +871,7 @@ BEGIN
 			IF EXISTS (
 					SELECT 1
 					FROM #sDataSet_SetIOUTran
-					WHERE wTranType IN ('CIR', 'IR', 'SR')
+					WHERE wTranType IN ('CIR', 'IR', 'SR','PR')
 					)
 			BEGIN
 					
@@ -884,7 +884,7 @@ BEGIN
 					FROM eIOUTran iou(NOLOCK)
 					INNER JOIN #sDataSet_SetIOUTran tmp
 						ON tmp.wRefNo = iou.wRefNo
-					WHERE iou.wTranType IN ('CIR', 'IR', 'SR')
+					WHERE iou.wTranType IN ('CIR', 'IR', 'SR','PR')
 					GROUP BY iou.wRefNo
 					)
 				UPDATE IOU
@@ -898,7 +898,7 @@ BEGIN
 					ON Data.wRefNo = IOU.wRefNo
 				LEFT JOIN cteIOUR r
 					ON IOU.wRefNo = r.wRefNo
-				WHERE IOU.wTranType IN ('CIO', 'IO', 'SO');
+				WHERE IOU.wTranType IN ('CIO', 'IO', 'SO','PO');
 			END
 
 			--/*******************************************Cal Rove*********************************************/
@@ -914,7 +914,7 @@ BEGIN
 			IF (
 					SELECT COUNT(*)
 					FROM #sDataSet_SetIOUTran
-					WHERE wTranType IN ('CIO', 'IO', 'SO')
+					WHERE wTranType IN ('CIO', 'IO', 'SO','PO')
 					) > 0
 			BEGIN
 				--Check Update IOUSource----------------------------------------------------------------------------------------------------------------------------------------
@@ -1112,7 +1112,7 @@ BEGIN
 			IF (
 					SELECT COUNT(*)
 					FROM #sDataSet_SetIOUTran
-					WHERE wTranType IN ('CIO', 'IO', 'SO')
+					WHERE wTranType IN ('CIO', 'IO', 'SO','PO')
 					) > 0
 			BEGIN
 				IF ((SELECT COUNT(1)
@@ -1178,7 +1178,7 @@ BEGIN
 			END;
 
 			-- 還單------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-			IF (SELECT COUNT(*) FROM #sDataSet_SetIOUTran WHERE wTranType IN ('CIR', 'IR', 'SR')) > 0
+			IF (SELECT COUNT(*) FROM #sDataSet_SetIOUTran WHERE wTranType IN ('CIR', 'IR', 'SR','PR')) > 0
 			BEGIN
 				INSERT INTO eIOUTran (
 					RowID,
@@ -1606,7 +1606,7 @@ BEGIN
 				FROM eIOUTran iou(NOLOCK)
 				INNER JOIN #sDataSet_SetIOUTran tmp
 					ON tmp.wRefNo = iou.wRefNo
-				WHERE iou.wTranType IN ('CIR', 'IR', 'SR')
+				WHERE iou.wTranType IN ('CIR', 'IR', 'SR','PR')
 				GROUP BY iou.wRefNo
 				)
 			UPDATE IOU
@@ -1619,7 +1619,7 @@ BEGIN
 				ON Data.wRefNo = IOU.wRefNo
 			LEFT JOIN cteIOUR r
 				ON IOU.wRefNo = r.wRefNo
-			WHERE IOU.wTranType IN ('CIO', 'IO', 'SO');
+			WHERE IOU.wTranType IN ('CIO', 'IO', 'SO','PO');
 				
 			--------------------------------------------------------------------------------------------------
 		END;
@@ -1640,7 +1640,7 @@ BEGIN
 			WHILE @sRuningIndex <= @sRecCount
 			BEGIN
 				SELECT @sAgentCodeIn = ds.wAgentCodeIn, @sCurDateTime = ds.wCurDateTime, 
-					   @sAmountHKD = IIF(ds.wTranType IN ('CIO', 'IO', 'SO'),ISNULL(ds.wAmountHKD,0),IIF(ds.wTranType IN ('CIR', 'IR', 'SR'),ISNULL(ds.wAmountHKD,0) * (-1),0))
+					   @sAmountHKD = IIF(ds.wTranType IN ('CIO', 'IO', 'SO', 'PO'),ISNULL(ds.wAmountHKD,0),IIF(ds.wTranType IN ('CIR', 'IR', 'SR','PR'),ISNULL(ds.wAmountHKD,0) * (-1),0))
 				FROM #sDataSet_SetIOUTran ds
 				WHERE ds.wRowNum = @sRuningIndex
 
@@ -1941,6 +1941,10 @@ BEGIN
      IF OBJECT_ID('tempdb..#sIOUTranOA') IS NOT NULL
 	     DROP TABLE #sIOUTranOA
 END;
+
+
+
+
 
 
 

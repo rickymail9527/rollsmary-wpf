@@ -89,6 +89,6 @@ AS
                 LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                 LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
                 LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
-		        LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
+		        LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS' AND scc.wDepartmentCode = 'ROOM'
         WHERE   b.RowID = @pBookingRid;
     END;

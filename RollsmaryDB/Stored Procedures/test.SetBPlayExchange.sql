@@ -24,10 +24,10 @@ CREATE PROCEDURE [test].[SetBPlayExchange]
 	@pRtnCode int output,
 	@pErrMessage nvarchar(2000) OUTPUT,
 	@pGuid VARCHAR(30) = '' OUTPUT,
-    @pIsRtnTable CHAR(1) = 'Y' OUTPUT,
-    @pRtnTable XML = '' OUTPUT,
+  @pIsRtnTable CHAR(1) = 'Y' OUTPUT,
+  @pRtnTable XML = '' OUTPUT,
 	@pTelebetRtnAmt NUMERIC(18,4) = 0 OUTPUT
-    
+  
 
 	/*
 		-- for Preview
@@ -39,7 +39,7 @@ CREATE PROCEDURE [test].[SetBPlayExchange]
 
 		-- for insert
 		Declare @sRtnCode int, @sErrMessage nvarchar(2000)
-		exec [spa].[SetBPlayExchange]  10,'117',1000000124,'Y',@sRtnCode output,@sErrMessage output
+		exec [spa].[SetBPlayExchange] 10,'117',1000000124,'Y',@sRtnCode output,@sErrMessage output
 		IF @sRtnCode != 0
 		Select @sRtnCode,@sErrMessage
 
@@ -74,7 +74,7 @@ BEGIN
 	*/
 
 --FOR EDMX
---declare  @ResulteChipTran as TABLE
+--declare @ResulteChipTran as TABLE
 --(
 --	RowID int primary key
 --	,wTranType varchar(2)
@@ -82,7 +82,7 @@ BEGIN
 --	,wCashChip numeric(18,9)
 --	,wRemark nvarchar(1000)
 --	,wAgentCode nvarchar(20)
---	,wCName nvarchar(30)
+--	,wCName nvarchar(50)
 --	,wCurrCode VARCHAR(3)
 --	,wGUID	VARCHAR(30)
 --);
@@ -108,7 +108,7 @@ CREATE TABLE #ResulteChipTran
 	,wCashChip numeric(18,4)
 	,wRemark nvarchar(1000)
 	,wAgentCode nvarchar(20)
-	,wCName nvarchar(30)
+	,wCName nvarchar(50)
 	,wCurrCode VARCHAR(3)
 	,wGUID	VARCHAR(30)
 );
@@ -177,8 +177,8 @@ BEGIN
 			,wRemark
 			,wAgentCode
 			,wCName
-			,wCurrCode      
-			,wGuidGen AS  wGUID
+			,wCurrCode   
+			,wGuidGen AS wGUID
 		FROM eBPlayExchangeLog
 		WHERE wBPlayRefNo = (SELECT tOP 1 wRefNo FROM eBPlayTran WHERE RowID = @pBPlayTranRID)
 		AND wStatus = 'A'
@@ -195,8 +195,8 @@ BEGIN
 				,wRemark
 				,wAgentCode
 				,wCName
-				,wCurrCode      
-				,wGuidGen AS  wGUID
+				,wCurrCode   
+				,wGuidGen AS wGUID
 			FROM eBPlayExchangeLog
 			WHERE wBPlayRefNo = (SELECT tOP 1 wRefNo FROM eBPlayTran WHERE RowID = @pBPlayTranRID)
 			AND wStatus = 'A' FOR XML RAW('Record'), TYPE)
@@ -310,7 +310,7 @@ END
 --*** 客下 TO > FM ***--
 ------------------------
 Create table #ExchangeMapping 
-    (
+  (
 		wRowId int ,
 		wLocation VARCHAR(100) DEFAULT 'macau,korea,philippines,vietnam,australia,cambodia',		-- Special Check 不同地區不同存卡
 		wLineGrp NVARCHAR(10) DEFAULT '',
@@ -325,7 +325,7 @@ Create table #ExchangeMapping
 		wRole VARCHAR(20),																-- AGENT / PARTICIPANT / COMP
 		wType VARCHAR(20),																-- CAPITAL / COMMISSION / FREE_COMM
 		wFmTo CHAR(1),																	-- From / To		
-		wCapitalType VARCHAR(20) DEFAULT ',C,I,CM,S,M,',								-- C = CASH,I = MARKER, CM = 現金M      ----M = 月息, S = 股本
+		wCapitalType VARCHAR(20) DEFAULT ',C,I,CM,S,M,',								-- C = CASH,I = MARKER, CM = 現金M   ----M = 月息, S = 股本
 		wSpecialAgentCode VARCHAR(50) DEFAULT '',										--Special Agent AA840 - 9000013335
 		wSpecialAgentCodeIn VARCHAR(14) DEFAULT '',										--Special Agent AA840 - 9000013335
 		wSpecialParticipantCode VARCHAR(50) DEFAULT '',									--Special Participant ZU5 
@@ -338,8 +338,8 @@ Create table #ExchangeMapping
 	
 
 DECLARE 
-@sMthCommCompNo varchar(50) = (Select convert(varchar(5),wCompNo)+',' as 'data()' FROM  dbo.fnGetCompRollMode() WHERE wBPlayMthComm = '1' FOR XML PATH(''))		--Manila CompNo
-,@sIsCheckChipCurrCompNo varchar(50) = (Select convert(varchar(5),wCompNo)+',' as 'data()' FROM  dbo.fnGetCompRollMode() WHERE wBPlayCheckChipCurr = '1' FOR XML PATH(''))
+@sMthCommCompNo varchar(50) = (Select convert(varchar(5),wCompNo)+',' as 'data()' FROM dbo.fnGetCompRollMode() WHERE wBPlayMthComm = '1' FOR XML PATH(''))		--Manila CompNo
+,@sIsCheckChipCurrCompNo varchar(50) = (Select convert(varchar(5),wCompNo)+',' as 'data()' FROM dbo.fnGetCompRollMode() WHERE wBPlayCheckChipCurr = '1' FOR XML PATH(''))
 ,@sAgentCodeIn VARCHAR(14) = ''																											--原AGENT
 ,@sAgentCode NVARCHAR(20) = ''																											--原AGENT Code
 ,@sAgentCName NVARCHAR(100) = ''																										--原AGENT Name
@@ -360,50 +360,60 @@ DECLARE
 ,@sAgentCodeIn10_KoreaExChange VARCHAR(14) = (Select top 1 wValue from mSysTable where wItemCode = 'BPLAY_EXCHANGE_K_CARD10')					--韓國10
 ,@sAgentCodeIn11_KoreaExChange VARCHAR(14) = (Select top 1 wValue from mSysTable where wItemCode = 'BPLAY_EXCHANGE_K_CARD11')					--韓國11
 ,@sAgentCodeIn1_AustraliaExChange VARCHAR(14) = (Select top 1 wValue from mSysTable where wItemCode = 'BPLAY_EXCHANGE_AUS_CARD1')				--墨1
+,@sAgentCodeIn2_AustraliaExChange VARCHAR(14) = (Select top 1 wValue from mSysTable where wItemCode = 'BPLAY_EXCHANGE_AUS_CARD2')				--墨2
+,@sAgentCodeIn3_AustraliaExChange VARCHAR(14) = (Select top 1 wValue from mSysTable where wItemCode = 'BPLAY_EXCHANGE_AUS_CARD3')				--墨3
 ,@sAgentCodeInB_Comm VARCHAR(14) = (Select top 1 wValue from mSysTable where wItemCode = 'BPLAY_EXCHANGE_CARD_BCOMM')							--偷食B佣
 ,@sAgentCodeIn_ExChangeDiff VARCHAR(14) = (Select top 1 wValue from mSysTable where wItemCode = 'BPLAY_EXCHANGE_CARD_EXDIFF')					--海匯1
-,@sAgentCodeIn_AA840 VARCHAR(14) = (Select top 1 wAgentCodeIn from mAgent where (wAgentCode = 'AA840' or wAgentCode_Src = 'AA840' or wAgentCode_Old = 'AA840') and wType = 'AGENT')  
+,@sAgentCodeIn_AA840 VARCHAR(14) = (Select top 1 wAgentCodeIn from mAgent where (wAgentCode = 'AA840' or wAgentCode_Src = 'AA840' or wAgentCode_Old = 'AA840') and wType = 'AGENT') 
 ,@sAgentCodeIn_ZU5 VARCHAR(14) = (Select top 1 wAgentCodeIn from mAgent where (wAgentCode = 'ZU5' or wAgentCode_Src = 'ZU5' or wAgentCode_Old = 'ZU5') and wType = 'AGENT')
-,@sAgentCodeIn_ZZZF24471 VARCHAR(14) = (Select top 1 wAgentCodeIn from mAgent where (wAgentCode = 'ZZZF24471' or wAgentCode_Src = 'ZZZF24471' or wAgentCode_Old = 'ZZZF24471') and wType = 'AGENT')  
-,@sAgentCodeIn_VV68 VARCHAR(14) = (Select top 1 wAgentCodeIn from mAgent where (wAgentCode = 'VV68' or wAgentCode_Src = 'VV68' or wAgentCode_Old = 'VV68') and wType = 'AGENT')  
+,@sAgentCodeIn_ZZZF24471 VARCHAR(14) = (Select top 1 wAgentCodeIn from mAgent where (wAgentCode = 'ZZZF24471' or wAgentCode_Src = 'ZZZF24471' or wAgentCode_Old = 'ZZZF24471') and wType = 'AGENT') 
+,@sAgentCodeIn_VV68 VARCHAR(14) = (Select top 1 wAgentCodeIn from mAgent where (wAgentCode = 'VV68' or wAgentCode_Src = 'VV68' or wAgentCode_Old = 'VV68') and wType = 'AGENT') 
 ,@sBPoint VARCHAR(14) = (Select top 1 wValue from mSysTable where wItemCode = 'BPLAY_POINTS_CARD')
 
 
 ,@sRefNo VARCHAR(20)
-,@pSettleRealWinLoss NUMERIC(18,4)			-- Agent win loss
-,@pCapitalRealWinLoss NUMERIC(18,4)			-- 上下數
-,@sCapital NUMERIC(18,4)					-- 本金
-,@sStoreLocal_org NUMERIC(18,4) = 0			-- 回存金額
-,@sStoreLocal NUMERIC(18,4) = 0				-- 回存金額
-,@sCapitalFxRate NUMERIC(12,6) = 1			-- 本金匯率-乘
-,@sCapitalFxRateDiv NUMERIC(12,6) = 1		-- 本金匯率-除
-,@swIsMaxIOU Char(1) = 'N'					-- 柴
-,@sRtnM NUMERIC(18,4) = 0					-- 最大回M金額
-,@sRtnCurrCode VARCHAR(3) = ''				-- 回M貨幣
-,@sIOUCount NUMERIC(18,4) = 0				-- 回M金額
-,@sLocalExChangeRate NUMERIC(18,4) = 0		-- 本地匯率
-,@sExChangeDiff NUMERIC(18,4) = 0			-- 匯差率
-,@sExChangeDiffAmt NUMERIC(18,4) = 0		-- 匯差金額
-,@sIsRetruenHold int                        -- > 1 = YES
-,@sLocalCompNo INT							-- 本地COMPNO
-,@sLocalCageCodeIn VARCHAR(14)				-- 本地CAGE 
-,@sLocalCounter VARCHAR(2)					-- 本地COUNTER
-,@sIsStoreLocal Char(1) = 'N'				-- 存本地
-,@sCapitalCurrCode VARCHAR(3) = ''			-- 本金貨幣
-,@sSettleCurrCode VARCHAR(3) = ''			-- 結算貨幣
-,@sGameSite BIGINT = '0'					-- GAME SITE
-,@sRolling NUMERIC (18,4) = 0				-- 轉碼數
-,@sTmpsCommDiff int							-- 計數用
-,@sPaySettle Char(1) = 'N'					-- Manila 股東支付月結佣金
-,@sIsSecretPlay Char(1) = 'N'				-- CHECK 偷食
-,@sCustomerCName NVARCHAR(100) = ''			-- 客人名稱
-,@sCustomerRid	BIGINT = -1					-- 客人ID
-,@sLocation	VARCHAR(50)						-- 地區
-,@sExchangeCurrCode VARCHAR(3)				-- 存回澳門貨幣
-,@sIOURtnDigit INT							-- 回M 致幾多個位
-,@sIsDiffRate CHAR(1) = 'N'					-- 股東佣差 唔落B佣
-,@sIsEasyBetBPlay CHAR(1) = 'N'				-- 是否好易投B單
-,@sRateType CHAR(1) = 'D'					-- 日月RATE
+,@pSettleRealWinLoss NUMERIC(18,4)								-- Agent win loss
+,@pCapitalRealWinLoss NUMERIC(18,4)								-- 上下數
+,@sCapital NUMERIC(18,4)										-- 本金
+,@sStoreLocal_org NUMERIC(18,4) = 0								-- 回存金額
+,@sStoreLocal NUMERIC(18,4) = 0									-- 回存金額
+,@sCapitalFxRate NUMERIC(12,6) = 1								-- 本金匯率-乘
+,@sCapitalFxRateDiv NUMERIC(12,6) = 1							-- 本金匯率-除
+,@swIsMaxIOU Char(1) = 'N'										-- 柴
+,@sRtnM NUMERIC(18,4) = 0										-- 最大回M金額
+,@sRtnCurrCode VARCHAR(3) = ''									-- 回M貨幣
+,@sIOUCount NUMERIC(18,4) = 0									-- 回M金額
+,@sLocalExChangeRate NUMERIC(18,4) = 0							-- 本地匯率
+,@sExChangeDiff NUMERIC(18,4) = 0								-- 匯差率
+,@sExChangeDiffAmt NUMERIC(18,4) = 0							-- 匯差金額
+,@sIsRetruenHold int											-- Check HOLD -- 是否有凍結存款 綁定B數 > 0 = Yes
+,@sLocalCompNo INT												-- 本地COMPNO
+,@sLocalCageCodeIn VARCHAR(14)									-- 本地CAGE 
+,@sLocalCounter VARCHAR(2)										-- 本地COUNTER
+,@sIsStoreLocal Char(1) = 'N'									-- 存本地
+,@sCapitalCurrCode VARCHAR(3) = ''								-- 本金貨幣
+,@sSettleCurrCode VARCHAR(3) = ''								-- 結算貨幣
+,@sGameSite BIGINT = '0'										-- GAME SITE
+,@sRolling NUMERIC (18,4) = 0									-- 轉碼數
+,@sTmpsCommDiff int												-- 計數用
+,@sPaySettle Char(1) = 'N'										-- Manila 股東支付月結佣金
+,@sIsSecretPlay Char(1) = 'N'									-- CHECK 偷食
+,@sCustomerCName NVARCHAR(100) = ''								-- 客人名稱
+,@sCustomerRid	BIGINT = -1										-- 客人ID
+,@sLocation	VARCHAR(50)											-- 地區
+,@sExchangeCurrCode VARCHAR(3)									-- 存回澳門貨幣
+,@sIOURtnDigit INT												-- 回M 致幾多個位
+,@sIsDiffRate CHAR(1) = 'N'										-- 股東佣差 唔落B佣
+,@sIsEasyBetBPlay CHAR(1) = 'N'									-- 是否好易投B單
+,@sRateType CHAR(1) = 'D'										-- 日月RATE
+,@sSourceCurrCode VARCHAR(3)									-- 月匯貨幣
+,@sSourceFxRate DECIMAL(12,6)									-- 月匯率
+,@sSourceFxRateHKD DECIMAL(12,6)								-- 月匯率轉港幣
+,@sMthRateSecretPlayTranferBackAmt DECIMAL(18,6) = 0			-- 月匯偷食要轉回澳門
+,@sIsHoldStoreMarker CHAR(1) = 'N'								-- HOLD卡出M
+,@sIsParticipantRtn CHAR(1) = 'N'								-- 股東佣
+,@sIsParticipantHoldMarker CHAR(1) = 'N'						-- 股東凍結
+
 
 -- #1 Set @sAgentCodeIn, @sAgentCodeInAgent 做原AGENT
 -- 如果係馬尼拉, update @sAgentCodeInAgent 做B佣卡
@@ -412,7 +422,7 @@ SELECT
 @sAgentCodeIn = bpa.wAgentCodeIn, --原AGENT
 @sAgentCodeInAgent = bpa.wAgentCodeIn
 FROM vwBPlayTranDtl bpd 
-INNER JOIN eBPlayTranAgent bpa  
+INNER JOIN eBPlayTranAgent bpa 
 ON bpd.wBPlayTranRID = bpa.wBPlayTranRID
 AND bpd.wAgentCodeIn = bpa.wAgentCodeIn
 INNER JOIN mAgent ma ON bpa.wAgentCodeIn = ma.wAgentCodeIn
@@ -453,9 +463,10 @@ SELECT
 @sExchangeCurrCode = bpd.wExchangeCurrCode,
 @sIOURtnDigit = bpd.wIOURtnDigit,
 @sIsDiffRate = bpd.wIsDiffRate,
-@sRateType = bpd.wRateType
+@sRateType = bpd.wRateType,
+@sSourceCurrCode = bpd.wSourceCurrCode
 FROM vwBPlayTranDtl bpd 
-INNER JOIN eBPlayTranAgent bpa  
+INNER JOIN eBPlayTranAgent bpa 
 ON bpd.wBPlayTranRID = bpa.wBPlayTranRID
 AND bpd.wAgentCodeIn = bpa.wAgentCodeIn
 INNER JOIN mAgent ma ON bpa.wAgentCodeIn = ma.wAgentCodeIn
@@ -465,8 +476,9 @@ WHERE bpd.wBPlayTranRID = @pBPlayTranRID
 ----------------------股東--------------------------------
 SELECT 
 @sAgentCodeInAgentParticipant = bpa.wAgentCodeIn
+,@sIsParticipantRtn = 'Y'
 FROM vwBPlayTranDtl bpd 
-INNER JOIN eBPlayTranAgent bpa  
+INNER JOIN eBPlayTranAgent bpa 
 ON bpd.wBPlayTranRID = bpa.wBPlayTranRID
 AND bpd.wAgentCodeIn != bpa.wAgentCodeIn
 AND bpa.wParticipantName not in (N'公司',N'營運')
@@ -490,6 +502,7 @@ eBPlayTran bt
 INNER JOIN eBPlayTranDtl ebtd ON bt.RowID = ebtd.wBPlayTranRID AND ebtd.wSeqNo = bt.wLastSeqNo
 INNER JOIN #sCurrList Cur ON ebtd.wCustCurrCode = Cur.wCurr AND Cur.wToCurr = 'HKD'
 WHERE bt.wRefNo = @sRefNo AND isnull(bt.wLocalFxRate,0) > 0
+
 
 --------------------------- #4 Get Chip I to store local ---------------------------
 INSERT INTO #TmpChipI_Lst ( RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wCurrCode, wAmount, wDepositor, wCustomerRid )
@@ -567,7 +580,7 @@ ELSE (Select top 1 wAgentCodeIn from mAgent where (wAgentCode = wSpecialParticip
 FROM dbo.mBPlayExchangeMapping
 
 ---------------------------Special Replace 公司>營運-------------------------
-IF ((Select Count(*) from eBPlayTranAgent where wBPlayTranRID= @pBPlayTranRID and ((wRatio + wShareRatio) > 0) and wParticipantType = 'Operate' AND @sLocation = 'korea')  > 0)
+IF ((Select Count(*) from eBPlayTranAgent where wBPlayTranRID= @pBPlayTranRID and ((wRatio + wShareRatio) > 0) and wParticipantType = 'Operate' AND @sLocation = 'korea') > 0)
 BEGIN
 
 	SET @sIsDiffRate = 'N'
@@ -589,7 +602,7 @@ BEGIN
 	WHERE wTranAgentCode = 'BPLAY_EXCHANGE_CARD05' OR wRecAgentCode = 'BPLAY_EXCHANGE_CARD05'
 	
 END
-ELSE IF ((Select Count(*) from eBPlayTranAgent where wBPlayTranRID= @pBPlayTranRID and ((wRatio + wShareRatio) > 0) and wParticipantType = 'Operate' AND @sLocation IN ('macau','manila','philippines','vietnam','australia','cambodia'))  > 0)
+ELSE IF ((Select Count(*) from eBPlayTranAgent where wBPlayTranRID= @pBPlayTranRID and ((wRatio + wShareRatio) > 0) and wParticipantType = 'Operate' AND @sLocation IN ('macau','manila','philippines','vietnam','australia','cambodia')) > 0)
 BEGIN
 	SET @sIsDiffRate = 'N'
 	UPDATE #ExchangeMapping SET wTranAgentCode = 'BPLAY_EXCHANGE_CARD02' WHERE wTranAgentCode = 'BPLAY_EXCHANGE_CARD06'
@@ -611,6 +624,19 @@ BEGIN
 
 END
 
+--股東佔成時公司佣直落B佣
+IF @sIsParticipantRtn = 'Y'
+BEGIN
+	UPDATE #ExchangeMapping set wTranAgentCodeIn = CASE 
+		WHEN wTranAgentCode = '@AgentCodeIn_Comm' THEN @sAgentCodeInB_Comm 
+		ELSE wTranAgentCodeIn END
+		,wRecAgentCodeIn = CASE 
+		WHEN wRecAgentCode = '@AgentCodeIn_Comm' THEN @sAgentCodeInB_Comm
+		ELSE wRecAgentCodeIn END
+	WHERE wRole = 'COMP' AND wType = 'COMMISSION' 
+
+END
+
 
 -- For Return M
 DECLARE @sMissingAmt NUMERIC(18,4),@sMissingAmt_org NUMERIC(18,4), @sConvertAmtList_NewOrder INT = 0
@@ -620,7 +646,7 @@ Create table #sConvertAmtList
 	wAgentCodeIn VARCHAR(14),
 	wCurrCode VARCHAR(3),
 	wStoreType NVARCHAR(20),
-	wFxRate NUMERIC(12,6),
+	wFxRate NUMERIC(30,10),
 	wConvertAmt NUMERIC(18,4),
 	wRealConvertAmt NUMERIC(18,4)	
 );
@@ -660,8 +686,8 @@ BEGIN
 		SET @pRtnCode = 3
 		SET @pErrMessage = 'Tran Agnet not Exists'
 	END
-  
-  	IF EXISTS (SELECT *
+ 
+ 	IF EXISTS (SELECT *
 	FROM #ExchangeMapping em
 	INNER JOIN dbo.mAgent ag1
 		ON em.wRecAgentCodeIn = ag1.wAgentCodeIn
@@ -670,7 +696,7 @@ BEGIN
 	BEGIN
 		SET @pRtnCode = 3
 		SET @pErrMessage = 'Rec Agnet not Exists'
-	END  
+	END 
 
 	IF EXISTS (SELECT *
 	FROM #ExchangeMapping em
@@ -713,30 +739,32 @@ SELECT bp.wRefNo
 	,bps.wSettleRealWinLoss 
 	,bps.wSettleDrink
 	-- Cal it with out commission
-	,bps.wSettleRealWinLoss + CASE WHEN  bp.wAgentCodeIn = bps.wBPlayAgentCodeIn THEN bps.wSettleCommission * -1 ELSE bps.wSettleCommission END AS wReal_WL		
+	,bps.wSettleRealWinLoss + CASE WHEN bp.wAgentCodeIn = bps.wBPlayAgentCodeIn THEN bps.wSettleCommission * -1 ELSE bps.wSettleCommission END AS wReal_WL		
 	
 	-- Cal for Ratio Part win loss								
-	,(bps.wSettleRealWinLoss + CASE WHEN  bp.wAgentCodeIn = bps.wBPlayAgentCodeIn THEN bps.wSettleCommission * -1 ELSE bps.wSettleCommission END) * CASE WHEN bpa.wRatio = 0 THEN 0 ELSE (bpa.wRatio / bps.wRatio) END AS wRatio_WL		
+	,(bps.wSettleRealWinLoss + CASE WHEN bp.wAgentCodeIn = bps.wBPlayAgentCodeIn THEN bps.wSettleCommission * -1 ELSE bps.wSettleCommission END) * CASE WHEN bpa.wRatio = 0 THEN 0 ELSE (bpa.wRatio / bps.wRatio) END AS wRatio_WL		
 	
 	-- Cal for Share Part win loss
-	,(bps.wSettleRealWinLoss + CASE WHEN  bp.wAgentCodeIn = bps.wBPlayAgentCodeIn THEN bps.wSettleCommission * -1 ELSE bps.wSettleCommission END) * CASE WHEN bpa.wShareRatio = 0 THEN 0 ELSE (bpa.wShareRatio / bps.wRatio) END AS wShare_WL	
+	,(bps.wSettleRealWinLoss + CASE WHEN bp.wAgentCodeIn = bps.wBPlayAgentCodeIn THEN bps.wSettleCommission * -1 ELSE bps.wSettleCommission END) * CASE WHEN bpa.wShareRatio = 0 THEN 0 ELSE (bpa.wShareRatio / bps.wRatio) END AS wShare_WL	
 	
 	,bps.wCustCurrCode
 	,bps.wFxRate
-	,CASE WHEN  bp.wAgentCodeIn = bps.wBPlayAgentCodeIn THEN 'AGENT' WHEN bps.wParticipantName in (N'公司',N'營運') THEN 'COMP' ELSE 'PARTICIPANT'  END AS wRole
+	,CASE WHEN bp.wAgentCodeIn = bps.wBPlayAgentCodeIn THEN 'AGENT' WHEN bps.wParticipantName in (N'公司',N'營運') THEN 'COMP' ELSE 'PARTICIPANT' END AS wRole
 	,bps.wDate
 	,CONVERT(VARCHAR(2),MONTH(bps.wDate)) AS wSettleMonth
 	,ISNULL((SELECT TOP 1 wLineGrp FROM mAgent where wAgentCodeIn = @sAgentCodeIn),'') AS wLineGrp
 	,CASE WHEN @swIsMaxIOU = 'Y' THEN 'I' ELSE bp.wCapitalType END AS wCapitalType 
 	, mc.wLocation as wLocation
-	, CASE WHEN @sAgentCodeIn = @sAgentCodeIn_AA840 and mc.wLocation = 'korea' THEN @sAgentCodeIn_AA840
-	  WHEN @sAgentCodeIn = @sAgentCodeIn_ZU5 THEN @sAgentCodeIn_ZU5 
-	  WHEN @sAgentCodeIn = @sAgentCodeIn_ZZZF24471 THEN @sAgentCodeIn_ZZZF24471
-	  WHEN @sAgentCodeIn = @sAgentCodeIn_VV68 THEN @sAgentCodeIn_VV68
-	  ELSE '' END AS wSpecialAgentCodeIn
+	, CASE 
+	 --OP#22400 OFF
+	 --WHEN @sAgentCodeIn = @sAgentCodeIn_AA840 and mc.wLocation = 'korea' THEN @sAgentCodeIn_AA840
+	 WHEN @sAgentCodeIn = @sAgentCodeIn_ZU5 THEN @sAgentCodeIn_ZU5 
+	 WHEN @sAgentCodeIn = @sAgentCodeIn_ZZZF24471 THEN @sAgentCodeIn_ZZZF24471
+	 WHEN @sAgentCodeIn = @sAgentCodeIn_VV68 THEN @sAgentCodeIn_VV68
+	 ELSE '' END AS wSpecialAgentCodeIn
 	, CASE WHEN @sAgentCodeInAgentParticipant = @sAgentCodeIn_ZU5 THEN @sAgentCodeIn_ZU5 
-	  WHEN @sAgentCodeInAgentParticipant = @sAgentCodeIn_ZZZF24471 THEN @sAgentCodeIn_ZZZF24471	 
-	  ELSE '' END AS wSpecialParticipantCodeIn
+	 WHEN @sAgentCodeInAgentParticipant = @sAgentCodeIn_ZZZF24471 THEN @sAgentCodeIn_ZZZF24471	 
+	 ELSE '' END AS wSpecialParticipantCodeIn
 	, CASE WHEN @pSettleRealWinLoss < 0 THEN 'L' ELSE 'W' END wWinLossCheck
 	, bp.wPlayType
 	, bp.wChipCode
@@ -800,15 +828,15 @@ SELECT
 	WHEN em.wType = 'COMMISSION' THEN sd.wSettleCommission * CASE WHEN em.wFmTo = 'F' THEN -1 ELSE 1 END 
 	WHEN em.wType = 'CAPITAL' THEN ABS(sd.wRatio_WL) * 
 		CASE WHEN sd.wRatio_WL > 0 THEN 
-			CASE WHEN  em.wFmTo = 'F' THEN 1 ELSE -1 END 
+			CASE WHEN em.wFmTo = 'F' THEN 1 ELSE -1 END 
 			ELSE
-			CASE WHEN  em.wFmTo = 'F' THEN -1 ELSE 1 END
+			CASE WHEN em.wFmTo = 'F' THEN -1 ELSE 1 END
 		END 
 	WHEN em.wType = 'FREE_COMM' THEN ABS(sd.wShare_WL) * 
 		CASE WHEN sd.wShare_WL > 0 THEN 
-			CASE WHEN  em.wFmTo = 'F' THEN 1 ELSE -1 END 
+			CASE WHEN em.wFmTo = 'F' THEN 1 ELSE -1 END 
 			ELSE
-			CASE WHEN  em.wFmTo = 'F' THEN -1 ELSE 1 END
+			CASE WHEN em.wFmTo = 'F' THEN -1 ELSE 1 END
 		END 
 	END AS wTranAmt
 	, sd.wPlayType
@@ -835,13 +863,13 @@ INNER JOIN mAgent AS ag2
 ON em.wRecAgentCodeIn = ag2.wAgentCodeIn
 
 -- Filter Month
-WHERE em.wMonth LIKE '%,' + sd.wSettleMonth  + ',%'
+WHERE em.wMonth LIKE '%,' + sd.wSettleMonth + ',%'
 -- Filter CapitalType
-AND em.wCapitalType LIKE '%,' + sd.wCapitalType + ',%'  
+AND em.wCapitalType LIKE '%,' + sd.wCapitalType + ',%' 
 -- Filter Location
-AND em.wLocation LIKE '%' + sd.wLocation + '%'  
+AND em.wLocation LIKE '%' + sd.wLocation + '%' 
 -- Filter WinLoss
-AND em.wWinLossCheck LIKE '%' + sd.wWinLossCheck + '%'  
+AND em.wWinLossCheck LIKE '%' + sd.wWinLossCheck + '%' 
 -- Filter Commission
 AND ((em.wType = 'COMMISSION' AND sd.wSettleCommission > 0 AND @sIsDiffRate = 'N')
 -- Filter Capital
@@ -886,11 +914,11 @@ SELECT
 	wSettleMonth,
 	wLineGrp,
 	wCapitalType,
-	CASE WHEN wTranAgentCodeIn =  @sAgentCodeInB_Comm THEN @sBPoint ELSE wTranAgentCodeIn END AS wTranAgentCodeIn,
-	CASE WHEN wTranAgentCodeIn =  @sAgentCodeInB_Comm THEN N'B分' ELSE wTranAgentCode END AS wTranAgentCode,
-	CASE WHEN wTranAgentCodeIn =  @sAgentCodeInB_Comm THEN N'B分' ELSE wCName END AS wCName,
-	CASE WHEN wRecAgentCodeIn =  @sAgentCodeInB_Comm THEN @sBPoint ELSE wRecAgentCodeIn END AS wRecAgentCodeIn,
-	CASE WHEN wRecAgentCodeIn =  @sAgentCodeInB_Comm THEN N'B分' ELSE wRecAgentCode END AS wRecAgentCode,
+	CASE WHEN wTranAgentCodeIn = @sAgentCodeInB_Comm THEN @sBPoint ELSE wTranAgentCodeIn END AS wTranAgentCodeIn,
+	CASE WHEN wTranAgentCodeIn = @sAgentCodeInB_Comm THEN N'B分' ELSE wTranAgentCode END AS wTranAgentCode,
+	CASE WHEN wTranAgentCodeIn = @sAgentCodeInB_Comm THEN N'B分' ELSE wCName END AS wCName,
+	CASE WHEN wRecAgentCodeIn = @sAgentCodeInB_Comm THEN @sBPoint ELSE wRecAgentCodeIn END AS wRecAgentCodeIn,
+	CASE WHEN wRecAgentCodeIn = @sAgentCodeInB_Comm THEN N'B分' ELSE wRecAgentCode END AS wRecAgentCode,
 	wMonth ,
 	'POINTS' AS wType ,
 	wFmTo ,
@@ -915,6 +943,20 @@ SELECT * INTO #sIOUTran_refno
 FROM eIOUTran WITH (NOLOCK) WHERE 
 wBPlayRefNo = @sRefNo
 
+SELECT @sIsHoldStoreMarker = 'Y' FROM #sIOUTran_refno WHERE wRollSource = 'HOLD_STORE'
+
+-------------------------------------------------------------------------------------------------------------------------------
+--Get Source FxRate
+IF ((SELECT COUNT(DISTINCT wSourceFxRate) FROM #sIOUTran_refno ) > 1 )
+BEGIN
+	SET @pRtnCode = 5
+	SET @pErrMessage = N'借貸單月匯率不一'
+END
+ELSE
+BEGIN
+	SELECT TOP 1 @sSourceFxRate = wSourceFxRate FROM #sIOUTran_refno GROUP BY wSourceFxRate
+	SELECT TOP 1 @sSourceFxRateHKD = wFxRate FROM #sCurrList scl WHERE scl.wCurr = @sSourceCurrCode AND scl.wToCurr = 'HKD' 
+END
 -------------------------------------------------------------------------------------------------------------------------------
 
 --SELECT * FROM #TmpSettleData 
@@ -932,7 +974,7 @@ SELECT @sIsRetruenHold = COUNT(*) FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo 
 
 DECLARE @sDiffDigit int = 0 , @sDiffBase int = 0
 DECLARE @sCommDiff numeric(18,4),@sCommDiffAgent numeric(18,4) = 0,@sCommDiffParticipant numeric(18,4) = 0
---SELECT @sDiffDigit = wDiffDigit, @sDiffBase = wDiffBase FROM  fnGetBPlayDiffDigit (@sGameSite)
+--SELECT @sDiffDigit = wDiffDigit, @sDiffBase = wDiffBase FROM fnGetBPlayDiffDigit (@sGameSite)
 
 -------------------------------------------------------------------------------------------------------------
 --Special for commission 百位數轉入 DIFF_CARD AGENT
@@ -1022,7 +1064,7 @@ BEGIN
 		-- Check 如果公司沒有佔成
 		DECLARE @sTmpRole NVARCHAR(20) = 'COMP'
 
-		IF  ((SELECT COUNT(*) FROM #TmpSettleData
+		IF ((SELECT COUNT(*) FROM #TmpSettleData
 		WHERE wAgentCodeIn = wTranAgentCodeIn 
 			AND wType = 'COMMISSION' 
 			AND wRole = @sTmpRole) = 0 )
@@ -1272,7 +1314,7 @@ BEGIN
 			WHERE ts.wType = 'COMMISSION'
 		END		
 
-  		--Set Value
+ 		--Set Value
 		DECLARE @sLoopCount INT = (SELECT COUNT(*) FROM #TmpSettleData t)
 				,@sLoopStart INT = 0
 				,@sCurDate DATETIME2 = DATEADD(HOUR,8,GETUTCDATE())
@@ -1284,6 +1326,7 @@ BEGIN
 				,@sYearMth varchar(6)
 				,@sLoopCount_StoreChip INT = 0
 				,@sLoopStart_StoreChip INT = 0
+				,@sTranAmt NUMERIC(18,4);
 
 
 		-- 實際做INSERT
@@ -1297,8 +1340,8 @@ BEGIN
 			UPDATE eBPlayExchangeLog SET wGuidGen = @sGuid WHERE wBPlayRefNo = @sRefNo AND wStatus = 'A'
 			
 			--Update 即差
-			UPDATE eBPlayTranSettle SET wDiff = @sCommDiffAgent WHERE wBPlayTranRID = @pBPlayTranRID AND  wType = 'COMP' AND  wBPlayAgentCodeIn = @sAgentCodeIn
-			UPDATE eBPlayTranSettle SET wDiff = @sCommDiffParticipant WHERE wBPlayTranRID = @pBPlayTranRID AND  wType = 'COMP' AND  wBPlayAgentCodeIn = @sAgentCodeInAgentParticipant
+			UPDATE eBPlayTranSettle SET wDiff = @sCommDiffAgent WHERE wBPlayTranRID = @pBPlayTranRID AND wType = 'COMP' AND wBPlayAgentCodeIn = @sAgentCodeIn
+			UPDATE eBPlayTranSettle SET wDiff = @sCommDiffParticipant WHERE wBPlayTranRID = @pBPlayTranRID AND wType = 'COMP' AND wBPlayAgentCodeIn = @sAgentCodeInAgentParticipant
 
 		END
 	
@@ -1329,7 +1372,7 @@ BEGIN
 				,ag.wCName
 				,st.wCustCurrCode
 				,''
-			FROM eBPlayTranSettle  st
+			FROM eBPlayTranSettle st
 			INNER JOIN mAgent ag ON
 			st.wBPlayAgentCodeIn = ag.wAgentCodeIn
 			WHERE wBPlayTranRID = @pBPlayTranRID 
@@ -1339,8 +1382,695 @@ BEGIN
 				
 		END
 
-		--SELECT * FROM #TmpSettleData
+		--SELECT wFmTo,wTranAgentCodeIn,wRecAgentCodeIn,* FROM #TmpSettleData
 		----------------------------------------------------------------------------------------------------------------------------------------
+
+		--股東 月匯上下數佣金處理
+		SET @sMthRateSecretPlayTranferBackAmt = (SELECT isnull(SUM(wTranAmt),0) FROM #TmpSettleData WHERE wType IN ('CAPITAL','COMMISSION','POINTS','FREE_COMM') AND wTranAgentCodeIn = @sAgentCodeInAgentParticipant)
+		
+		--股東偷食月匯..上下數/佣金要 扣澳門
+		IF (@sRateType = 'M' AND @sMthRateSecretPlayTranferBackAmt < 0)	
+		BEGIN
+			IF	(@pRunInsert ='Y')
+			BEGIN
+				--韓國 -扣澳門
+				IF (@sGameSite in ('35','42'))
+				BEGIN
+
+					----------------------------------扣澳門---------------------------------------------
+													 --VS--
+					----------------------------------存澳門---------------------------------------------
+					
+					SET @sXMLStr = '';
+																																																																											
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter				
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModel'), TYPE) ,
+				
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeInAgentParticipant
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '0'
+					,wCageCodeIn = ''
+					,wCounter = ''
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate
+					,wCurrCode = @sSourceCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' + CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sSourceCurrCode 
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' + CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sSourceCurrCode 
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn11_KoreaExChange 
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '95'
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate
+					,wCurrCode = @sSourceCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11 存入 '
+					,wRemark = N'' -- By Alfred, #OP19109
+					+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sSourceCurrCode  
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11 存入 ' 
+					+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sSourceCurrCode 
+
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
+
+					FOR XML PATH('DataSet'))
+
+					IF	(@sTestTransferCentre = 'Y')
+					BEGIN
+						SELECT N'月匯處理1', @sXMLStr
+					END   
+				
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯處理1',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))  
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 月匯處理1',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
+
+
+					------------------------------------------------------------------------------------------------------------------------
+									
+					----------------------------------扣當地---------------------------------------------
+													 --VS--
+					----------------------------------存當地----------------------------------------------
+
+					SET @sXMLStr = '';
+																																																																											
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter	
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn 
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModel'), TYPE) ,
+				
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn11_KoreaExChange 
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt)
+					,wCurrCode = @sSettleCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRate * @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11' + N' 轉出 ' 
+					--+ CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109					
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11' + N' 轉出 ' 
+					+ CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+									
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeInAgentParticipant
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt)
+					,wCurrCode = @sSettleCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRate * @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' 
+					--+ CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' 
+					+ CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
+
+					FOR XML PATH('DataSet'))
+
+					IF	(@sTestTransferCentre = 'Y')
+					BEGIN
+						SELECT N'月匯處理2', @sXMLStr
+					END     
+
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯處理2',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11)) 
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 月匯處理2',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 				
+									
+				END	
+
+				--澳洲 -扣澳門
+				IF (@sGameSite IN ('31','53'))
+				BEGIN
+														
+					----------------------------------扣澳門---------------------------------------------
+													 --VS--
+					----------------------------------存澳門---------------------------------------------
+
+					SET @sXMLStr = '';
+																																																																											
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModel'), TYPE) ,
+				
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeInAgentParticipant
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '0'	
+					,wCageCodeIn = ''
+					,wCounter = ''
+					,wAmount = (ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) 
+					,wCurrCode = @sExchangeCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' 
+					--+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) 
+					--+ N'萬 ' + @sExchangeCurrCode 
+					,wRemark = N'' -- By Alfred, #OP19109					
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' 
+					+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) 
+					+ N'萬 ' + @sExchangeCurrCode
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn1_AustraliaExChange
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wAmount = (ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) 
+					,wCurrCode = @sExchangeCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1 存入 ' 
+					--+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) 
+					--+ N'萬 ' + @sExchangeCurrCode  
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1 存入 ' 
+					+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) 
+					+ N'萬 ' + @sExchangeCurrCode 										 
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
+
+					FOR XML PATH('DataSet'))
+
+					IF	(@sTestTransferCentre = 'Y')
+					BEGIN
+						SELECT N'月匯處理1', @sXMLStr
+					END   
+				
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯處理1',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))  
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 月匯處理1',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
+
+
+					------------------------------------------------------------------------------------------------------------------------
+				
+					----------------------------------扣當地---------------------------------------------
+													 --VS--
+					----------------------------------存當地----------------------------------------------
+
+					SET @sXMLStr = '';
+																																																																											
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter 	
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModel'), TYPE) ,
+				
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn1_AustraliaExChange
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt)
+					,wCurrCode = @sSettleCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRate * @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1 轉出 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1 轉出 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeInAgentParticipant 
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt)
+					,wCurrCode = @sSettleCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRate * @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE),
+
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
+
+					FOR XML PATH('DataSet'))
+
+					IF	(@sTestTransferCentre = 'Y')
+					BEGIN
+						SELECT N'月匯處理2', @sXMLStr
+					END     
+
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯處理2',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11)) 
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 月匯處理2',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
+								
+				END
+			END 
+			ELSE
+			BEGIN 
+				--韓國 -扣澳門
+				IF (@sGameSite in ('35','42'))
+				BEGIN
+
+					----------------------------------扣澳門---------------------------------------------
+				
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					-7004
+					,'CR'
+					,@sAgentCodeInAgentParticipant
+					,ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate
+					,N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' 
+					+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
+					,ma.wAgentCode
+					,ma.wCName
+					,@sExchangeCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					-7003
+					,'CS'
+					,@sAgentCodeIn11_KoreaExChange
+					,ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate
+					,N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11' 
+					+ N' 存入 ' + CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' 
+					+ @sExchangeCurrCode 
+
+					,N'韓國11' 
+					,N'韓國11'
+					,@sExchangeCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					----------------------------------存當地---------------------------------------------
+						
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					-7002
+					,'CR'
+					,@sAgentCodeIn11_KoreaExChange 
+					,ABS(@sMthRateSecretPlayTranferBackAmt)
+					,N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11' 
+					+ N' 轉出 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,N'韓國11'
+					,N'韓國11' 
+					,@sSettleCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					-7001
+					,'CS'
+					,@sAgentCodeInAgentParticipant
+					,ABS(@sMthRateSecretPlayTranferBackAmt)
+					,N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,ma.wAgentCode
+					,ma.wCName
+					,@sSettleCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+				END 
+
+				--澳洲 -扣澳門
+				IF (@sGameSite IN ('31','53'))
+				BEGIN
+
+					----------------------------------扣澳門---------------------------------------------
+				
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					-7004
+					,'CR'
+					,@sAgentCodeInAgentParticipant
+					,ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate
+					,N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' 
+					+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
+					,ma.wAgentCode
+					,ma.wCName
+					,@sExchangeCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					-7003
+					,'CS'
+					,@sAgentCodeIn1_AustraliaExChange 
+					,ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate
+					,N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1' 
+					+ N' 存入 ' + CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' 
+					+ @sExchangeCurrCode 
+
+					,N'墨1'
+					,N'墨1' 
+					,@sExchangeCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					----------------------------------存當地---------------------------------------------
+						
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					-7002
+					,'CR'
+					,@sAgentCodeIn1_AustraliaExChange
+					,ABS(@sMthRateSecretPlayTranferBackAmt)
+					,N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1' 
+					+ N' 轉出 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,N'墨1' 
+					,N'墨1' 
+					,@sSettleCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					-7001
+					,'CS'
+					,@sAgentCodeInAgentParticipant
+					,ABS(@sMthRateSecretPlayTranferBackAmt)
+					,N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,ma.wAgentCode
+					,ma.wCName
+					,@sSettleCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+				END 
+			END 
+		END
+
+
+		----------------------------------------------------------------------------------------------------------------------------------------
+
 		--Start Insert
 	
 		-- Get last SeqNo For insert eChipTran
@@ -1350,7 +2080,7 @@ BEGIN
 		-- 存回金額
 		IF	(@pRunInsert ='Y')
 		BEGIN
-  
+ 
 			--本地存款 (澳門沒有強制, 海外必需要存回本地, 另韓國可經用韓11 存回澳門)
 			--如果存回大過本金,要分兩次存入,第二次為WIN @sStoreLocal, @sCapital
 			IF (@sStoreLocal > 0)
@@ -1401,8 +2131,9 @@ BEGIN
 					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = tcil.wCurrCode AND cl.wToCurr = 'HKD'),'1')
 					,wRefNo = tcil.wRefNo
 
-					,wRemark = CASE WHEN  @sIsSecretPlay = 'Y' THEN N'提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬'
-					ELSE N'B數單 '+@sRefNo+' - ' + N' 提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬' END
+					--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬'
+					--ELSE N'B數單 '+@sRefNo+' - ' + N' 提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬' END
+					,wRemark = N'' -- By Alfred, #OP19109
 					,wSysRemark = N'B數單 '+@sRefNo+' - ' + N' 提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬'
 
 					FROM #TmpChipI_Lst tcil
@@ -1427,8 +2158,9 @@ BEGIN
 					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = tcil.wCurrCode AND cl.wToCurr = 'HKD'),1)
 					,wRefNo = wRefNo
 
-					,wRemark = CASE WHEN  @sIsSecretPlay = 'Y' THEN N'提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬'
-					ELSE N'B數單 '+@sRefNo+' - ' + N' 提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬' END
+					--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬'
+					--ELSE N'B數單 '+@sRefNo+' - ' + N' 提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬' END
+					,wRemark = N'' -- By Alfred, #OP19109
 					,wSysRemark = N'B數單 '+@sRefNo+' - ' + N' 提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬'
 
 					FROM #TmpChipI_Lst tcil
@@ -1447,19 +2179,19 @@ BEGIN
 					IF	(@sTestTransferCentre = 'Y')
 					BEGIN
 						SELECT N'提取存單', @sXMLStr
-					END         
+					END     
 
 					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'提取存單',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
 
 					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
+ 
 					IF @pRtnCode > 0 BEGIN
-                
+        
 						IF	(@sTestTransferCentreError = 'Y')
 						BEGIN
 							SELECT N'Error 提取存單',@sXMLStr
 						END 
-                
+        
 						RAISERROR (@pErrMessage, 16, 1);
 					END
 
@@ -1515,8 +2247,9 @@ BEGIN
 				,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
 				,wRefNo = wRefNo
 
-				,wRemark = CASE WHEN  @sIsSecretPlay = 'Y' THEN N'完場存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬' 
-				ELSE N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) ' END
+				--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'完場存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬' 
+				--ELSE N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) ' END
+				,wRemark = N'' -- By Alfred, #OP19109
 				,wSysRemark = N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) '
 
 				FROM dbo.eBPlayTran bt
@@ -1545,8 +2278,9 @@ BEGIN
 				,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),1)
 				,wRefNo = wRefNo
 
-				,wRemark = CASE WHEN  @sIsSecretPlay = 'Y' THEN N'完場存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬' 
-				ELSE N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) ' END
+				--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'完場存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬' 
+				--ELSE N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) ' END
+				,wRemark = N'' -- By Alfred, #OP19109
 				,wSysRemark = N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) '
 
 				FROM dbo.eBPlayTran bt
@@ -1566,24 +2300,24 @@ BEGIN
 				IF	(@sTestTransferCentre = 'Y')
 				BEGIN
 					SELECT N'本地存款', @sXMLStr
-				END         
+				END     
 
 				SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'本地存款 Store',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
 
 				exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
+ 
 				IF @pRtnCode > 0 BEGIN
-                
+        
 					IF	(@sTestTransferCentreError = 'Y')
 					BEGIN
 						SELECT N'Error 本地存款',@sXMLStr
 					END 
-                
+        
 					RAISERROR (@pErrMessage, 16, 1);
 				END 
-  
+ 
 				--存入WIN-----------------------------------------------------------------------------------------------------------------------------------------------------
-				     
+				   
 				IF (@sStoreLocal_WIN > 0)
 				BEGIN
 
@@ -1630,8 +2364,9 @@ BEGIN
 					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
 					,wRefNo = wRefNo
 
-					,wRemark = CASE WHEN  @sIsSecretPlay = 'Y' THEN N'完場存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬' 
-					ELSE N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) ' END
+					--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'完場存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬' 
+					--ELSE N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) ' END
+					,wRemark = N'' -- By Alfred, #OP19109
 					,wSysRemark = N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) '
 
 					FROM dbo.eBPlayTran bt
@@ -1660,8 +2395,9 @@ BEGIN
 					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),1)
 					,wRefNo = wRefNo
 
-					,wRemark = CASE WHEN  @sIsSecretPlay = 'Y' THEN N'完場存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬' 
-					ELSE N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) ' END
+					--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'完場存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬' 
+					--ELSE N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) ' END
+					,wRemark = N'' -- By Alfred, #OP19109
 					,wSysRemark = N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) '
 
 					FROM dbo.eBPlayTran bt
@@ -1681,29 +2417,28 @@ BEGIN
 					IF	(@sTestTransferCentre = 'Y')
 					BEGIN
 						SELECT N'本地存款', @sXMLStr
-					END         
+					END     
 
 					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'本地存款 Win',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
 
 					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
+ 
 					IF @pRtnCode > 0 BEGIN
-                
+        
 						IF	(@sTestTransferCentreError = 'Y')
 						BEGIN
 							SELECT N'Error 本地存款',@sXMLStr
 						END 
-                
+        
 						RAISERROR (@pErrMessage, 16, 1);
 					END 
 				
-				END         
+				END     
 
 			END
-		END     
+		END   
 		ELSE
-		BEGIN
-  
+		BEGIN 
 			--本地存款
 			IF (@sStoreLocal > 0)
 			BEGIN
@@ -1722,7 +2457,7 @@ BEGIN
 				,'CR'
 				,@sAgentCodeIn
 				,tcil.wAmount
-				,CASE WHEN  @sIsSecretPlay = 'Y' THEN N'提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬'
+				,CASE WHEN @sIsSecretPlay = 'Y' THEN N'提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬'
 				ELSE N'B數單 '+@sRefNo+' - ' + N' 提取存單編號 ' + tcil.wRefNo + ' ' + CAST(CONVERT(real,tcil.wAmount/10000) AS VARCHAR(50)) + N'萬' END
 				,@sAgentCode
 				,@sAgentCName
@@ -1746,28 +2481,30 @@ BEGIN
 				,'CS'
 				,@sAgentCodeIn
 				,@sStoreLocal
-				,CASE WHEN  @sIsSecretPlay = 'Y' THEN N'完場存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬' 
+				,CASE WHEN @sIsSecretPlay = 'Y' THEN N'完場存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬' 
 				ELSE N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存入' + CAST(CONVERT(real,@sStoreLocal/10000) AS VARCHAR(50)) + N'萬 (存本地) ' END
 				,@sAgentCode
 				,@sAgentCName
 				,@sSettleCurrCode
 				,''
-			END        
+			END    
 		END 
 
 		-- Loop and insert data -上下數
+		-- 如果月匯+B佣...要轉用月匯處理
 		WHILE (@sLoopStart < @sLoopCount)
 		BEGIN	
 
 			IF	(@pRunInsert ='Y')
 			BEGIN
-
+			
 				--本身BPlay Exchange 會自己制造一PAIR RECORD, 而transfer center 亦會制造一PAIR, 所以只執行F 即可
-				IF ((SELECT wFmTo FROM #TmpSettleData WHERE ID = @sLoopStart + 1) = 'F')
+				IF ((SELECT wFmTo FROM #TmpSettleData WHERE ID = @sLoopStart + 1 
+				AND (@sRateType = 'D' OR (wTranAgentCodeIn != @sAgentCodeInB_Comm AND wRecAgentCodeIn != @sAgentCodeInB_Comm))) = 'F')
 				BEGIN
 				
 					--如果SOTRE CARD 分開TRAN 同指定館
-					DECLARE  @sSpecialTran int = 1;
+					DECLARE @sSpecialTran int = 1;
 
 					SELECT @sSpecialTran = CASE WHEN ag.wType = 'STORE' THEN 2 ELSE 1 END
 					FROM #TmpSettleData tsd
@@ -1775,7 +2512,7 @@ BEGIN
 					ON ag.wAgentCodeIn = CASE WHEN wTranAmt > 0 THEN wRecAgentCodeIn ELSE wTranAgentCodeIn END
 					WHERE ID = @sLoopStart + 1 AND wFmTo = 'F'
 
-					--進行交易  (上下數, 佣金)
+					--進行交易 (上下數, 佣金)
 					SET @sXMLStr = '';
 																																																																											
 					SET @sXMLStr = (SELECT																																																																											 
@@ -1817,17 +2554,18 @@ BEGIN
 					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
 					,wRefNo = wRefNo
 
-					,wRemark = N'B數單 ' + wRefNo + ' - ' + 
-					CASE WHEN wType = 'POINTS' THEN N'積分' WHEN wType = 'COMMISSION' THEN N'佣金' WHEN wType = 'CAPITAL' THEN N'上下數' WHEN wType = 'FREE_COMM' THEN N'免佣上下數' ELSE '' END +
-					CASE WHEN wTranAmt > 0 THEN wRecAgentCode ELSE wTranAgentCode END  + N' 轉出,致 ' 
-					+ CASE WHEN wTranAmt > 0 THEN wTranAgentCode ELSE wRecAgentCode END + N' 金額: ' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(wTranAmt) / 10000)) + N' 萬'
-					+ CASE WHEN @sAgentCodeInB_Comm = wTranAgentCodeIn THEN N' 轉碼' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(@sRolling) / 10000)) + N' 萬' ELSE '' END
-  
+					--,wRemark = N'B數單 ' + wRefNo + ' - ' + 
+					--CASE WHEN wType = 'POINTS' THEN N'積分' WHEN wType = 'COMMISSION' THEN N'佣金' WHEN wType = 'CAPITAL' THEN N'上下數' WHEN wType = 'FREE_COMM' THEN N'免佣上下數' ELSE '' END +
+					--CASE WHEN wTranAmt > 0 THEN wRecAgentCode ELSE wTranAgentCode END + N' 轉出,致 ' 
+					--+ CASE WHEN wTranAmt > 0 THEN wTranAgentCode ELSE wRecAgentCode END + N' 金額: ' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(wTranAmt) / 10000)) + N' 萬'
+					--+ CASE WHEN @sAgentCodeInB_Comm = wTranAgentCodeIn THEN N' 轉碼' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(@sRolling) / 10000)) + N' 萬' ELSE '' END
+					,wRemark = N'' -- By Alfred, #OP19109
+ 
 					,wSysRemark = N'B數單 ' + wRefNo + ' - ' + 
 					CASE WHEN wType = 'POINTS' THEN N'積分' WHEN wType = 'COMMISSION' THEN N'佣金' WHEN wType = 'CAPITAL' THEN N'上下數' WHEN wType = 'FREE_COMM' THEN N'免佣上下數' ELSE '' END +
-					CASE WHEN wTranAmt > 0 THEN wRecAgentCode ELSE wTranAgentCode END  + N' 轉出,致 ' 
+					CASE WHEN wTranAmt > 0 THEN wRecAgentCode ELSE wTranAgentCode END + N' 轉出,致 ' 
 					+ CASE WHEN wTranAmt > 0 THEN wTranAgentCode ELSE wRecAgentCode END + N' 金額: ' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(wTranAmt) / 10000)) + N' 萬'
-					+ CASE WHEN @sAgentCodeInB_Comm = wTranAgentCodeIn THEN N' 轉碼' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(@sRolling) / 10000)) + N' 萬' ELSE '' END                  
+					+ CASE WHEN @sAgentCodeInB_Comm = wTranAgentCodeIn THEN N' 轉碼' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(@sRolling) / 10000)) + N' 萬' ELSE '' END         
 
 					FROM #TmpSettleData
 					WHERE ID = @sLoopStart + 1 AND wFmTo = 'F' FOR XML RAW('TransferModelDtl'), TYPE), 
@@ -1851,17 +2589,18 @@ BEGIN
 					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
 					,wRefNo = wRefNo
 
-					,wRemark = N'B數單 ' + wRefNo + ' - ' + 
-					CASE WHEN wType = 'POINTS' THEN N'積分' WHEN wType = 'COMMISSION' THEN N'佣金' WHEN wType = 'CAPITAL' THEN N'上下數' WHEN wType = 'FREE_COMM' THEN N'免佣上下數' ELSE '' END +
-					CASE WHEN wTranAmt > 0 THEN wTranAgentCode ELSE wRecAgentCode END  + N' 轉入,由 '
-					+ CASE WHEN wTranAmt > 0 THEN wRecAgentCode ELSE wTranAgentCode END + N' 金額: ' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(wTranAmt) / 10000)) + N' 萬'
-					+ CASE WHEN @sAgentCodeInB_Comm = wTranAgentCodeIn THEN N' 轉碼' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(@sRolling) / 10000)) + N' 萬' ELSE '' END
-  
+					--,wRemark = N'B數單 ' + wRefNo + ' - ' + 
+					--CASE WHEN wType = 'POINTS' THEN N'積分' WHEN wType = 'COMMISSION' THEN N'佣金' WHEN wType = 'CAPITAL' THEN N'上下數' WHEN wType = 'FREE_COMM' THEN N'免佣上下數' ELSE '' END +
+					--CASE WHEN wTranAmt > 0 THEN wTranAgentCode ELSE wRecAgentCode END + N' 轉入,由 '
+					--+ CASE WHEN wTranAmt > 0 THEN wRecAgentCode ELSE wTranAgentCode END + N' 金額: ' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(wTranAmt) / 10000)) + N' 萬'
+					--+ CASE WHEN @sAgentCodeInB_Comm = wTranAgentCodeIn THEN N' 轉碼' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(@sRolling) / 10000)) + N' 萬' ELSE '' END
+					,wRemark = N'' -- By Alfred, #OP19109
+ 
 					,wSysRemark = N'B數單 ' + wRefNo + ' - ' + 
 					CASE WHEN wType = 'POINTS' THEN N'積分' WHEN wType = 'COMMISSION' THEN N'佣金' WHEN wType = 'CAPITAL' THEN N'上下數' WHEN wType = 'FREE_COMM' THEN N'免佣上下數' ELSE '' END +
 					CASE WHEN wTranAmt > 0 THEN wTranAgentCode ELSE wRecAgentCode END + N' 轉入,由 '
 					+ CASE WHEN wTranAmt > 0 THEN wRecAgentCode ELSE wTranAgentCode END + N' 金額: ' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(wTranAmt) / 10000)) + N' 萬'
-					+ CASE WHEN @sAgentCodeInB_Comm = wTranAgentCodeIn THEN N' 轉碼' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(@sRolling) / 10000)) + N' 萬' ELSE '' END                  
+					+ CASE WHEN @sAgentCodeInB_Comm = wTranAgentCodeIn THEN N' 轉碼' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(@sRolling) / 10000)) + N' 萬' ELSE '' END         
 
 					FROM #TmpSettleData
 					WHERE ID = @sLoopStart + 1 AND wFmTo = 'F' FOR XML RAW('TransferModelDtl'), TYPE), 
@@ -1882,29 +2621,29 @@ BEGIN
 
 					IF	(@sTestTransferCentre = 'Y')
 					BEGIN
-						SELECT N'進行交易  (上下數, 佣金)',@sXMLStr
-					END                  
+						SELECT N'進行交易 (上下數, 佣金)',@sXMLStr
+					END         
 
-					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'進行交易  (上下數, 佣金)',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'進行交易 (上下數, 佣金)',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
 
 					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
+ 
 					IF @pRtnCode > 0 BEGIN
-  
+ 
 						IF	(@sTestTransferCentreError = 'Y')
 						BEGIN
-							SELECT N'Error 進行交易  (上下數, 佣金)',@sXMLStr
+							SELECT N'Error 進行交易 (上下數, 佣金)',@sXMLStr
 						END 
-                    
+          
 						RAISERROR (@pErrMessage, 16, 1);
 					END 
-  
-				END                			
+ 
+				END        			
 
 			END
 			ELSE
-			BEGIN 
-			             
+			BEGIN
+			       
 				INSERT INTO #ResulteChipTran
 					(RowID
 					,wTranType
@@ -1924,7 +2663,7 @@ BEGIN
 					,N'B數單 ' + wRefNo + ' - ' + 
 					CASE WHEN wType = 'POINTS' THEN N'積分' WHEN wType = 'COMMISSION' THEN N'佣金' WHEN wType = 'CAPITAL' THEN N'上下數' WHEN wType = 'FREE_COMM' THEN N'免佣上下數' ELSE '' END +
 					wTranAgentCode + ' ' +
-					CASE WHEN wTranAmt > 0  THEN N' 轉入,由 ' ELSE N' 轉出,致 ' END 
+					CASE WHEN wTranAmt > 0 THEN N' 轉入,由 ' ELSE N' 轉出,致 ' END 
 					+ wRecAgentCode + N' 金額: ' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(wTranAmt) / 10000)) + N' 萬'
 					+ CASE WHEN @sAgentCodeInB_Comm = wTranAgentCodeIn THEN N' 轉碼' + CONVERT(NVARCHAR(20),CONVERT(REAL,ABS(@sRolling) / 10000)) + N' 萬' ELSE '' END
 
@@ -1932,20 +2671,741 @@ BEGIN
 					,wCName
 					,wCustCurrCode
 					,''
-				FROM #TmpSettleData
+				FROM #TmpSettleData				
 				WHERE ID = @sLoopStart + 1
+				AND (@sRateType = 'D' OR (wTranAgentCodeIn != @sAgentCodeInB_Comm AND wRecAgentCodeIn != @sAgentCodeInB_Comm AND wTranAgentCodeIn != @sBPoint AND wRecAgentCodeIn != @sBPoint))
 
+			END
+
+			-- 如果月匯+B佣...要轉用月匯處理
+			IF ((SELECT COUNT(1) FROM #TmpSettleData				
+				WHERE ID = @sLoopStart + 1
+				AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sBPoint) AND wFmTo = 'F')) > 0)
+			BEGIN
+				IF	(@pRunInsert ='Y')
+				BEGIN
+					--韓國 
+					IF (@sGameSite in ('35','42'))
+					BEGIN
+					
+						SET @sXMLStr = '';
+																																																																											
+						SET @sXMLStr = (SELECT																																																																											 
+						(SELECT 
+						wMainCompNo	= @pMainCompNo
+						,wMainCageCodeIn = @pMainCageCodeIn
+						,wMainCounter = @pMainCounter				
+						,wCompNo = '95'	
+						,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+						,wCounter = '1'
+						,wUpdBy	= @pUpdBy	
+						,wAuthBy = @pAuthBy
+						,wDepositor	= @sCustomerCName
+						,wCustomerRid = @sCustomerRid
+						,wIDNo = ''
+						,wFuncCd = 'spa.SetBPlayExchange'	
+						,tsd.wTranAgentCodeIn AS wAgentCodeIn
+
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModel'), TYPE) ,
+				
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = '1'
+						,DtlID = '1'
+						,wTranSeq = '1'
+						,RowID = 0
+						,wAgentCodeIn = tsd.wTranAgentCodeIn
+						,wTransferTranType = 'FROM'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = '0'
+						,wCageCodeIn = ''
+						,wCounter = ''
+						,wAmount = ABS(tsd.wTranAmt)
+						,wCurrCode = @sSettleCurrCode 
+						,wFxRate = 1
+						,wFxRateToHKD = @sSourceFxRate * @sSourceFxRateHKD
+						,wRefNo = ''
+
+						--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wTranAgentCode + N' 轉出 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) + N'萬 ' + @sSettleCurrCode 
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wTranAgentCode + N' 轉出 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) + N'萬 ' + @sSettleCurrCode 
+
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = '1'
+						,DtlID = '2'
+						,wTranSeq = '2'
+						,RowID = 0
+						,wAgentCodeIn = @sAgentCodeIn11_KoreaExChange 
+						,wTransferTranType = 'TO'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = '95'
+						,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+						,wCounter = '1'
+						,wAmount = ABS(tsd.wTranAmt)
+						,wCurrCode = @sSettleCurrCode 
+						,wFxRate = 1
+						,wFxRateToHKD = @sSourceFxRate * @sSourceFxRateHKD
+						,wRefNo = ''
+
+						--,wRemark = N'B數單 ' + @sRefNo + ' - ' + tsd.wTranAgentCode + N' 月匯 B佣處理 ' + N'韓國11 存入 '
+						--+ CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) + N'萬 ' + @sSettleCurrCode  
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + tsd.wTranAgentCode + N' 月匯 B佣處理 ' + N'韓國11 存入 ' 
+						+ CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) + N'萬 ' + @sSettleCurrCode 
+						
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						DtlID = '1'
+						,wStoreType = 'STORE_C'
+						FOR XML RAW('ChipTranDtl'), TYPE), 
+
+						(SELECT 
+						DtlID = '2'
+						,wStoreType = 'STORE_C'
+						FOR XML RAW('ChipTranDtl'), TYPE) 
+
+						FOR XML PATH('DataSet'))
+
+						IF	(@sTestTransferCentre = 'Y')
+						BEGIN
+							SELECT N'月匯 B佣處理1', @sXMLStr
+						END   
+				
+						SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯 B佣處理1',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))  
+
+						exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+						IF @pRtnCode > 0 BEGIN
+ 
+							IF	(@sTestTransferCentreError = 'Y')
+							BEGIN
+								SELECT N'Error 月匯 B佣處理1',@sXMLStr
+							END
+        
+							RAISERROR (@pErrMessage, 16, 1);
+						END 
+
+
+						------------------------------------------------------------------------------------------------------------------------
+
+						SET @sXMLStr = '';
+																																																																											
+						SET @sXMLStr = (SELECT																																																																											 
+						(SELECT 
+						wMainCompNo	= @pMainCompNo
+						,wMainCageCodeIn = @pMainCageCodeIn
+						,wMainCounter = @pMainCounter
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter	
+						,wUpdBy	= @pUpdBy	
+						,wAuthBy = @pAuthBy
+						,wDepositor	= @sCustomerCName
+						,wCustomerRid = @sCustomerRid
+						,wIDNo = ''
+						,wFuncCd = 'spa.SetBPlayExchange'	
+						,tsd.wRecAgentCodeIn AS wAgentCodeIn
+
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModel'), TYPE) ,
+				
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = '1'
+						,DtlID = '1'
+						,wTranSeq = '1'
+						,RowID = 0
+						,wAgentCodeIn = @sAgentCodeIn11_KoreaExChange 
+						,wTransferTranType = 'FROM'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wAmount = ABS(tsd.wTranAmt) * @sSourceFxRate
+						,wCurrCode = @sExchangeCurrCode 
+						,wFxRate = 1
+						,wFxRateToHKD = @sSourceFxRate 
+						,wRefNo = ''
+
+						--,wRemark = N'B數單 ' + @sRefNo + ' - ' + tsd.wRecAgentCode + N' 月匯 B佣處理 ' + N'韓國11' + N' 轉出 ' 
+						--+ CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + tsd.wRecAgentCode + N' 月匯 B佣處理 ' + N'韓國11' + N' 轉出 ' 
+						+ CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+									
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = '1'
+						,DtlID = '2'
+						,wTranSeq = '2'
+						,RowID = 0
+						,wAgentCodeIn = tsd.wRecAgentCodeIn
+						,wTransferTranType = 'TO'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wAmount = ABS(tsd.wTranAmt) * @sSourceFxRate
+						,wCurrCode = @sExchangeCurrCode
+						,wFxRate = 1
+						,wFxRateToHKD = @sSourceFxRate 
+						,wRefNo = ''
+
+						--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wRecAgentCode + N' 存入 ' 
+						--+ CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) / 10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wRecAgentCode + N' 存入 ' 
+						+ CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) / 10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+					
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						DtlID = '1'
+						,wStoreType = 'STORE_C'
+						FOR XML RAW('ChipTranDtl'), TYPE), 
+
+						(SELECT 
+						DtlID = '2'
+						,wStoreType = 'STORE_C'
+						FOR XML RAW('ChipTranDtl'), TYPE) 
+
+						FOR XML PATH('DataSet'))
+
+						IF	(@sTestTransferCentre = 'Y')
+						BEGIN
+							SELECT N'月匯 B佣處理2', @sXMLStr
+						END     
+
+						SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯 B佣處理2',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11)) 
+
+						exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+						IF @pRtnCode > 0 BEGIN
+ 
+							IF	(@sTestTransferCentreError = 'Y')
+							BEGIN
+								SELECT N'Error 月匯 B佣處理2',@sXMLStr
+							END
+        
+							RAISERROR (@pErrMessage, 16, 1);
+						END 				
+									
+					END	
+
+					--澳洲 
+					IF (@sGameSite IN ('31','53'))
+					BEGIN
+
+						SET @sXMLStr = '';
+																																																																											
+						SET @sXMLStr = (SELECT																																																																											 
+						(SELECT 
+						wMainCompNo	= @pMainCompNo
+						,wMainCageCodeIn = @pMainCageCodeIn
+						,wMainCounter = @pMainCounter
+						,wCompNo = '95'	
+						,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+						,wCounter = '1'
+						,wUpdBy	= @pUpdBy	
+						,wAuthBy = @pAuthBy
+						,wDepositor	= @sCustomerCName
+						,wCustomerRid = @sCustomerRid
+						,wIDNo = ''
+						,wFuncCd = 'spa.SetBPlayExchange'	
+						,wAgentCodeIn = tsd.wTranAgentCodeIn
+
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModel'), TYPE) ,
+				
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = '1'
+						,DtlID = '1'
+						,wTranSeq = '1'
+						,RowID = 0
+						,wAgentCodeIn = tsd.wTranAgentCodeIn
+						,wTransferTranType = 'FROM'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = '0'	
+						,wCageCodeIn = ''
+						,wCounter = ''
+						,wAmount = ABS(tsd.wTranAmt)
+						,wCurrCode = @sSettleCurrCode 
+						,wFxRate = 1
+						,wFxRateToHKD = @sSourceFxRateHKD * @sSourceFxRateHKD
+						,wRefNo = ''
+
+						--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wTranAgentCode + N' 轉出 ' 
+						--+ CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) 
+						--+ N'萬 ' + @sSettleCurrCode 
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wTranAgentCode + N' 轉出 ' 
+						+ CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) 
+						+ N'萬 ' + @sSettleCurrCode
+
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = '1'
+						,DtlID = '2'
+						,wTranSeq = '2'
+						,RowID = 0
+						,wAgentCodeIn = @sAgentCodeIn1_AustraliaExChange
+						,wTransferTranType = 'TO'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = '95'	
+						,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+						,wCounter = '1'
+						,wAmount = ABS(tsd.wTranAmt)
+						,wCurrCode = @sSettleCurrCode 
+						,wFxRate = 1
+						,wFxRateToHKD = @sSourceFxRateHKD * @sSourceFxRateHKD
+						,wRefNo = ''
+
+						--,wRemark = N'B數單 ' + @sRefNo + ' - ' + tsd.wTranAgentCode + N' 月匯 B佣處理 墨1 存入 ' 
+						--+ CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) 
+						--+ N'萬 ' + @sSettleCurrCode  
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + tsd.wTranAgentCode + N' 月匯 B佣處理 墨1 存入 ' 
+						+ CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) 
+						+ N'萬 ' + @sSettleCurrCode 										 
+
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						DtlID = '1'
+						,wStoreType = 'STORE_C'
+						FOR XML RAW('ChipTranDtl'), TYPE), 
+
+						(SELECT 
+						DtlID = '2'
+						,wStoreType = 'STORE_C'
+						FOR XML RAW('ChipTranDtl'), TYPE) 
+
+						FOR XML PATH('DataSet'))
+
+						IF	(@sTestTransferCentre = 'Y')
+						BEGIN
+							SELECT N'月匯 B佣處理1', @sXMLStr
+						END   
+				
+						SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯 B佣處理1',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))  
+
+						exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+						IF @pRtnCode > 0 BEGIN
+ 
+							IF	(@sTestTransferCentreError = 'Y')
+							BEGIN
+								SELECT N'Error 月匯 B佣處理1',@sXMLStr
+							END
+        
+							RAISERROR (@pErrMessage, 16, 1);
+						END 
+
+						------------------------------------------------------------------------------------------------------------------------
+
+						SET @sXMLStr = '';
+																																																																											
+						SET @sXMLStr = (SELECT																																																																											 
+						(SELECT 
+						wMainCompNo	= @pMainCompNo
+						,wMainCageCodeIn = @pMainCageCodeIn
+						,wMainCounter = @pMainCounter
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter 	
+						,wUpdBy	= @pUpdBy	
+						,wAuthBy = @pAuthBy
+						,wDepositor	= @sCustomerCName
+						,wCustomerRid = @sCustomerRid
+						,wIDNo = ''
+						,wFuncCd = 'spa.SetBPlayExchange'	
+						,wAgentCodeIn = tsd.wRecAgentCodeIn
+
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModel'), TYPE) ,
+				
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = '1'
+						,DtlID = '1'
+						,wTranSeq = '1'
+						,RowID = 0
+						,wAgentCodeIn = @sAgentCodeIn1_AustraliaExChange
+						,wTransferTranType = 'FROM'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wAmount = ABS(tsd.wTranAmt) * @sSourceFxRate
+						,wCurrCode = @sExchangeCurrCode
+						,wFxRate = 1
+						,wFxRateToHKD = @sSourceFxRate 
+						,wRefNo = ''
+
+						--,wRemark = N'B數單 ' + @sRefNo + ' - ' + tsd.wRecAgentCode + N' 月匯 B佣處理 墨1 轉出 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + tsd.wRecAgentCode + N' 月匯 B佣處理 墨1 轉出 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = '1'
+						,DtlID = '2'
+						,wTranSeq = '2'
+						,RowID = 0
+						,wAgentCodeIn = tsd.wRecAgentCodeIn
+						,wTransferTranType = 'TO'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wAmount = ABS(tsd.wTranAmt) * @sSourceFxRate
+						,wCurrCode = @sExchangeCurrCode
+						,wFxRate = 1
+						,wFxRateToHKD = @sSourceFxRate 
+						,wRefNo = ''
+
+						--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wRecAgentCode + N' 存入' + CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) / 10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wRecAgentCode + N' 存入 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) / 10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						FOR XML RAW('TransferModelDtl'), TYPE),
+
+						(SELECT 
+						DtlID = '1'
+						,wStoreType = 'STORE_C'
+						FOR XML RAW('ChipTranDtl'), TYPE), 
+
+						(SELECT 
+						DtlID = '2'
+						,wStoreType = 'STORE_C'
+						FOR XML RAW('ChipTranDtl'), TYPE) 
+
+						FOR XML PATH('DataSet'))
+
+						IF	(@sTestTransferCentre = 'Y')
+						BEGIN
+							SELECT N'月匯 B佣處理2', @sXMLStr
+						END     
+
+						SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯 B佣處理2',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11)) 
+
+						exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+						IF @pRtnCode > 0 BEGIN
+ 
+							IF	(@sTestTransferCentreError = 'Y')
+							BEGIN
+								SELECT N'Error 月匯 B佣處理2',@sXMLStr
+							END
+        
+							RAISERROR (@pErrMessage, 16, 1);
+						END 
+								
+					END
+				END
+				ELSE
+				BEGIN
+					--韓國 
+					IF (@sGameSite in ('35','42'))
+					BEGIN
+				
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode
+						,wGUID)
+						SELECT 
+						CASE WHEN tsd.wRecAgentCodeIn = @sBPoint THEN 9001 ELSE 8001 END + @sLoopStart * 10
+						,'CR'
+						,tsd.wTranAgentCodeIn
+						,ABS(tsd.wTranAmt) 
+						,N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wTranAgentCode + N' 轉出 ' 
+						+ CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) + N'萬 ' + @sSettleCurrCode 
+						,tsd.wTranAgentCode
+						,tsd.wCName
+						,@sSettleCurrCode
+						,''
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode
+						,wGUID)
+						SELECT 
+						CASE WHEN tsd.wRecAgentCodeIn = @sBPoint THEN 9002 ELSE 8002 END + @sLoopStart * 10
+						,'CS'
+						,@sAgentCodeIn11_KoreaExChange
+						,ABS(tsd.wTranAmt) 
+						,N'B數單 ' + @sRefNo + ' - ' + tsd.wTranAgentCode + N' 月匯 B佣處理 ' + N'韓國11' 
+						+ N' 存入 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) + N'萬 ' 
+						+ @sSettleCurrCode 
+
+						,N'韓國11' 
+						,N'韓國11'
+						,@sSettleCurrCode
+						,''
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode
+						,wGUID)
+						SELECT 
+						CASE WHEN tsd.wRecAgentCodeIn = @sBPoint THEN 9003 ELSE 8003 END + @sLoopStart * 10
+						,'CR'
+						,@sAgentCodeIn11_KoreaExChange 
+						,ABS(tsd.wTranAmt) * @sSourceFxRate
+						,N'B數單 ' + @sRefNo + ' - ' + tsd.wTranAgentCode + N' 月匯 B佣處理 ' + N'韓國11' 
+						+ N' 轉出 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+						,N'韓國11'
+						,N'韓國11' 
+						,@sExchangeCurrCode
+						,''
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode
+						,wGUID)
+						SELECT 
+						CASE WHEN tsd.wRecAgentCodeIn = @sBPoint THEN 9004 ELSE 8004 END + @sLoopStart * 10
+						,'CS'
+						,tsd.wRecAgentCodeIn
+						,ABS(tsd.wTranAmt) * @sSourceFxRate
+						,N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wTranAgentCode + N' 存入 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+						,tsd.wRecAgentCode
+						,ma.wCName
+						,@sExchangeCurrCode
+						,''
+						FROM #TmpSettleData tsd		
+						INNER JOIN dbo.mAgent ma
+						ON tsd.wRecAgentCodeIn = ma.wAgentCodeIn			
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+
+					END 
+
+					--澳洲 
+					IF (@sGameSite IN ('31','53'))
+					BEGIN
+				
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode
+						,wGUID)
+						SELECT 
+						CASE WHEN tsd.wRecAgentCodeIn = @sBPoint THEN 9001 ELSE 8001 END + @sLoopStart * 10
+						,'CR'
+						,tsd.wTranAgentCodeIn
+						,ABS(tsd.wTranAmt) 
+						,N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wTranAgentCode + N' 轉出 ' 
+						+ CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) + N'萬 ' + @sSettleCurrCode 
+						,tsd.wTranAgentCode
+						,tsd.wCName
+						,@sSettleCurrCode
+						,''
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode
+						,wGUID)
+						SELECT 
+						CASE WHEN tsd.wRecAgentCodeIn = @sBPoint THEN 9002 ELSE 8002 END + @sLoopStart * 10
+						,'CS'
+						,@sAgentCodeIn1_AustraliaExChange 
+						,ABS(tsd.wTranAmt) 
+						,N'B數單 ' + @sRefNo + ' - ' + tsd.wTranAgentCode + N' 月匯 B佣處理 墨1' 
+						+ N' 存入 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt)) /10000) AS VARCHAR(50)) + N'萬 ' 
+						+ @sSettleCurrCode 
+
+						,N'墨1'
+						,N'墨1' 
+						,@sSettleCurrCode
+						,''
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode
+						,wGUID)
+						SELECT 
+						CASE WHEN tsd.wRecAgentCodeIn = @sBPoint THEN 9003 ELSE 8003 END + @sLoopStart * 10 
+						,'CR'
+						,@sAgentCodeIn1_AustraliaExChange
+						,ABS(tsd.wTranAmt) * @sSourceFxRate
+						,N'B數單 ' + @sRefNo + ' - ' + tsd.wTranAgentCode + N' 月匯 B佣處理 墨1' 
+						+ N' 轉出 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+						,N'墨1' 
+						,N'墨1' 
+						,@sExchangeCurrCode
+						,''
+						FROM #TmpSettleData tsd				
+						WHERE ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode
+						,wGUID)
+						SELECT 
+						CASE WHEN tsd.wRecAgentCodeIn = @sBPoint THEN 9004 ELSE 8004 END + @sLoopStart * 10 
+						,'CS'
+						,tsd.wRecAgentCodeIn
+						,ABS(tsd.wTranAmt) * @sSourceFxRate
+						,N'B數單 ' + @sRefNo + N' - 月匯 B佣處理 ' + tsd.wTranAgentCode + N' 存入 ' + CAST(CONVERT(real,(ABS(tsd.wTranAmt) * @sSourceFxRate) / 10000) AS VARCHAR(50)) + N'萬' + @sExchangeCurrCode
+						,tsd.wRecAgentCode
+						,ma.wCName
+						,@sExchangeCurrCode
+						,''
+						FROM #TmpSettleData tsd		
+						INNER JOIN dbo.mAgent ma
+						ON tsd.wRecAgentCodeIn = ma.wAgentCodeIn		
+						WHERE tsd.ID = @sLoopStart + 1
+						AND (@sRateType = 'M' AND (wTranAgentCodeIn = @sAgentCodeInB_Comm OR wRecAgentCodeIn = @sAgentCodeInB_Comm OR tsd.wRecAgentCodeIn = @sBPoint))
+						AND tsd.wFmTo = 'F'
+						
+					END 
+				END
 			END
 			
 			SET @sLoopStart = @sLoopStart + 1
 
 		END
 
-		
+		--解凍,回M,匯差,月匯存回澳門
 		IF	(@pRunInsert ='Y')
-		BEGIN			
+		BEGIN
 
-			--解凍
+			--解凍------------------------------------------------------------------------------------------------------------------------------
 			--只解凍無wIOURefNo
 			IF (@sIsRetruenHold > 0 AND (SELECT COUNT(*) FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite AND wIOURefNo IS NULL) > 0)
 			BEGIN
@@ -1991,11 +3451,13 @@ BEGIN
 				,wFxRateToHKD = wFxRate
 				,wRefNo
 
-				,wRemark = CASE WHEN  @sIsSecretPlay = 'Y' THEN N'解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬' 
-							ELSE N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬  結算金額:上下數' + 
-							(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬 ' + CONVERT(VARCHAR(50), DATEADD(HOUR,8,GETUTCDATE()), 20) END
+				--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬' 
+				--			ELSE N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬 結算金額:上下數' + 
+				--			(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬 ' + CONVERT(VARCHAR(50), DATEADD(HOUR,8,GETUTCDATE()), 20) END
 
-				,wSysRemark = N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬  結算金額:上下數' + 
+				,wRemark = N'' -- By Alfred, #OP19109
+
+				,wSysRemark = N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬 結算金額:上下數' + 
 							(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬 ' + CONVERT(VARCHAR(50), DATEADD(HOUR,8,GETUTCDATE()), 20)
 
 				FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite AND wIOURefNo IS NULL
@@ -2021,11 +3483,13 @@ BEGIN
 				,wFxRateToHKD = wFxRate
 				,wRefNo 
 
-				,wRemark = CASE WHEN  @sIsSecretPlay = 'Y' THEN N'解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬'
-							ELSE N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬  結算金額:上下數' + 
-							(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬 ' + CONVERT(VARCHAR(50), DATEADD(HOUR,8,GETUTCDATE()), 20) END
+				--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬'
+				--			ELSE N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬 結算金額:上下數' + 
+				--			(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬 ' + CONVERT(VARCHAR(50), DATEADD(HOUR,8,GETUTCDATE()), 20) END
 
-				,wSysRemark = N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬  結算金額:上下數' + 
+				,wRemark = N'' -- By Alfred, #OP19109
+
+				,wSysRemark = N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬 結算金額:上下數' + 
 							(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬 ' + CONVERT(VARCHAR(50), DATEADD(HOUR,8,GETUTCDATE()), 20)
 
 				FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite AND wIOURefNo IS NULL
@@ -2058,19 +3522,19 @@ BEGIN
 				IF	(@sTestTransferCentre = 'Y')
 				BEGIN
 					SELECT N'解凍', @sXMLStr
-				END         
+				END     
 
 				SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'解凍',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
 
 				exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
+ 
 				IF @pRtnCode > 0 BEGIN
-  
+ 
 					IF	(@sTestTransferCentreError = 'Y')
 					BEGIN
 						SELECT N'Error 解凍',@sXMLStr
 					END
-                
+        
 					RAISERROR (@pErrMessage, 16, 1);
 				END 
 										
@@ -2083,13 +3547,14 @@ BEGIN
 			***** 總數化萬位再回M >> 改為百位 OP#474 *****	
 			***** 本金結算貨幣不同 要轉換 *****		
 			***************************************************************/
+
 			IF (@sStoreLocal > 0 OR @swIsMaxIOU = 'Y' OR @pSettleRealWinLoss < 0 OR ISNULL(@pTelebetRtnAmt,0) > 0)
 			BEGIN
 
 				------計算@sRtnM 最大可回M 數-------
 				IF (@swIsMaxIOU = 'Y' OR @sStoreLocal_Org > 0 )
-				BEGIN								
-					              
+				BEGIN
+					       
 					IF (@swIsMaxIOU = 'Y' AND @sIsRetruenHold > 0)
 					BEGIN
 				
@@ -2104,14 +3569,14 @@ BEGIN
 						GROUP BY ei.wCurrCode
 
 						-- OP#5732 凍柴回M 需要自動扣其他貨幣 (地區跟現時交收次序/貨幣先用同貨幣後HKD--CNY--PHP--AUD--KRW / 先SOTRE後WIN) (先存回戶口)
-						SELECT wAgentCodeIn, wCurrCode, SUM(wAmount) AS wHoldAmount, @sRtnM AS wRtnM, 0 AS wRealBal, 0 AS wRealHoldAmt, 0 AS wMissingAmt
+						SELECT wAgentCodeIn, wCurrCode, CAST(SUM(wAmount) AS NUMERIC(18, 4)) AS wHoldAmount, @sRtnM AS wRtnM, CAST(0 AS NUMERIC(18, 4)) AS wRealBal, CAST(0 AS NUMERIC(18, 4)) AS wRealHoldAmt, CAST(0 AS NUMERIC(18, 4)) AS wMissingAmt
 						INTO #AutoConvertHoldAmt
 						FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite AND wIOURefNo IS NOT NULL
 						GROUP BY wAgentCodeIn,wCurrCode
 
 
 						;WITH cteAgentbal AS (
-							SELECT bal.wAgentCodeIn,bal.wCurrCode,SUM(bal.wStoreCashChip) AS  wStoreCashChip , SUM(bal.wHoldChipAmt) AS wHoldChipAmt, 
+							SELECT bal.wAgentCodeIn,bal.wCurrCode,SUM(bal.wStoreCashChip) AS wStoreCashChip , SUM(bal.wHoldChipAmt) AS wHoldChipAmt, 
 							(SELECT TOP 1 wFxRate FROM #sCurrList scl WHERE scl.wCurr = bal.wCurrCode AND scl.wToCurr = @sRtnCurrCode) AS wConvertFxRate,
 							SUM(bal.wChip_Win) AS wChip_Win,
 							SUM(bal.wChip_Store) AS wChip_Store
@@ -2121,19 +3586,19 @@ BEGIN
 							GROUP BY bal.wAgentCodeIn, bal.wCurrCode
 						)
 								
-						SELECT bal.wAgentCodeIn,bal.wCurrCode, bal.wStoreCashChip , bal.wHoldChipAmt, bal.wConvertFxRate,
-						FLOOR(CASE WHEN bal.wCurrCode = @sRtnCurrCode OR bal.wChip_Win <= 0 THEN 0 ELSE 
+						SELECT bal.wAgentCodeIn,bal.wCurrCode, CAST(bal.wStoreCashChip AS NUMERIC(18, 4)) AS wStoreCashChip, CAST(bal.wHoldChipAmt AS NUMERIC(18, 4)) AS wHoldChipAmt, bal.wConvertFxRate,
+						CAST(FLOOR(CASE WHEN bal.wCurrCode = @sRtnCurrCode OR bal.wChip_Win <= 0 THEN 0 ELSE 
 						CASE WHEN (bal.wChip_Win - bal.wHoldChipAmt) > 0 THEN (bal.wChip_Win - bal.wHoldChipAmt) ELSE 0 END * wConvertFxRate
-						END) AS wConvertAmt_Win,
+						END) AS NUMERIC(18, 4)) AS wConvertAmt_Win,
 
-						FLOOR(CASE WHEN bal.wCurrCode = @sRtnCurrCode OR bal.wChip_Store <= 0 THEN 0 ELSE 
+						CAST(FLOOR(CASE WHEN bal.wCurrCode = @sRtnCurrCode OR bal.wChip_Store <= 0 THEN 0 ELSE 
 						(bal.wChip_Store - CASE WHEN bal.wChip_Win >= bal.wHoldChipAmt THEN 0 ELSE bal.wHoldChipAmt - bal.wChip_Win END) * wConvertFxRate 
-						END) AS wConvertAmt_Store
+						END) AS NUMERIC(18, 4)) AS wConvertAmt_Store
 
 						INTO #TmpAgentBal_Exchange
 						FROM cteAgentbal bal 
 						
-                        
+            
 						--SELECT * FROM #TmpAgentBal_Exchange
 
 						UPDATE acf SET acf.wRealHoldAmt = wHoldChipAmt - wHoldAmount
@@ -2171,7 +3636,7 @@ BEGIN
 						scs.wRealConvertAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt_org THEN @sMissingAmt_org ELSE scs.wConvertAmt END,
 						@sMissingAmt_org = CASE WHEN @sMissingAmt != @sMissingAmt_org THEN @sMissingAmt ELSE @sMissingAmt_org END, 
 						@sMissingAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt THEN 0 ELSE @sMissingAmt - scs.wConvertAmt END						
-                        FROM #sConvertAmtList scs
+						FROM #sConvertAmtList scs
 						
 						--SELECT * FROM #sConvertAmtList
 
@@ -2183,7 +3648,7 @@ BEGIN
 						cal.RowNum = @sConvertAmtList_NewOrder
 						,@sConvertAmtList_NewOrder = @sConvertAmtList_NewOrder + 1
 						FROM #sConvertAmtList cal
-                        
+            
 						--SELECT * FROM #sConvertAmtList
 
 						IF @sLoopCount > 0
@@ -2208,6 +3673,7 @@ BEGIN
 							,wAgentCodeIn
 							,wSearchOverSea = 'Y'
 							,wWithStore = 'Y'
+							,wSelfTransfer = 'Y'
 							FROM #AutoConvertHoldAmt
 							FOR XML RAW('TransferModel'), TYPE) ,
 
@@ -2230,7 +3696,8 @@ BEGIN
 							,wFxRate = cal.wFxRate
 							,wFxRateToHKD = cur.wFxRate 
 
-							,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+							--,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+							,wRemark = N'' -- By Alfred, #OP19109
 							,wSysRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
 							FROM #sConvertAmtList cal
 							INNER JOIN #sCurrList cur ON cal.wCurrCode = cur.wCurr AND cur.wToCurr = 'HKD'
@@ -2263,7 +3730,8 @@ BEGIN
 							,wFxRate = 1
 							,wFxRateToHKD = cur.wFxRate
 														
-							,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+							--,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+							,wRemark = N'' -- By Alfred, #OP19109
 							,wSysRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
 
 							FROM #sConvertAmtList cal
@@ -2297,7 +3765,8 @@ BEGIN
 							,wFxRate = 1
 							,wFxRateToHKD = cur.wFxRate
 														
-							,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+							--,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+							,wRemark = N'' -- By Alfred, #OP19109
 							,wSysRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
 
 							FROM #sConvertAmtList cal
@@ -2318,20 +3787,20 @@ BEGIN
 							IF	(@sTestTransferCentre = 'Y')
 							BEGIN
 								SELECT N'內部轉帳', @sXMLStr
-							END         
+							END     
 
 							SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'內部轉帳',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
 							
 							--SELECT @sXMLStr
 							exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
-  							IF @pRtnCode > 0 BEGIN
-  
+ 
+ 							IF @pRtnCode > 0 BEGIN
+ 
 								IF	(@sTestTransferCentreError = 'Y')
 								BEGIN
 									SELECT N'Error 內部轉帳' + @pErrMessage, @sXMLStr
 								END
-                    
+          
 								RAISERROR (@pErrMessage, 16, 1);
 							END 
 				
@@ -2353,6 +3822,670 @@ BEGIN
 					SELECT @sRtnM = SUM(wTranAmt) FROM #TmpSettleData WHERE wTranAgentCodeIn = @sAgentCodeIn
 					SET @sRtnM = ROUND(@sRtnM,@sIOURtnDigit,1)
 				END
+
+				--HOLD卡出M 需全回
+				IF (ISNULL(@swIsMaxIOU,'N') = 'N' AND @sIsHoldStoreMarker = 'Y') 
+				BEGIN
+
+					--回M 總數
+					SELECT @sRtnM = SUM(wAmount) ,
+					@sRtnCurrCode = ei.wCurrCode
+					FROM #sIOUTran_refno ei WHERE 
+					ei.wBPlayRefNo = @sRefNo
+					AND isnull(wIsVoid,'N') = 'N'
+					AND wStatus = 'O'
+					AND wTranType in ('CIO','IO','SO')
+					AND ei.wRollSource = 'HOLD_STORE'
+					GROUP BY ei.wCurrCode
+					
+					SELECT ct.wAgentCodeIn, ct.wCurrCode AS wCurrCode, SUM(ct.wAmount) AS wHoldAmount, @sRtnM AS wRtnM, CONVERT(DECIMAL(22,6),0) AS wRealBal, CONVERT(DECIMAL(22,6),0) AS wRealHoldAmt, CONVERT(DECIMAL(22,6),0) AS wMissingAmt
+					INTO #AutoConvertHoldAmt_HS
+					FROM eCapitalTran ct
+					INNER JOIN #sIOUTran_refno iou
+					ON ct.wIOURefNo = iou.wRefNo
+					AND iou.wStatus = 'O'
+					AND iou.wTranType in ('CIO','IO','SO')
+					WHERE ct.wBPlayRefNo = @sRefNo AND ct.wTranType = 'CS' AND ct.wType = 'H' AND ct.wStatus = 'O' AND ct.wCompNo = @sGameSite AND ct.wIOURefNo IS NOT NULL
+					GROUP BY ct.wAgentCodeIn, ct.wCurrCode
+
+					--回M 總數扣減上下數 = 實際需要提卡回M 數字
+					DECLARE @sRtnM_HS NUMERIC(18,4) = @sRtnM - (SELECT ISNULL(SUM(wTranAmt),0) FROM #TmpSettleData WHERE wTranAgentCodeIn = (SELECT DISTINCT wAgentCodeIn FROM #AutoConvertHoldAmt_HS))
+						- ISNULL(@sStoreLocal ,0) - ISNULL(@pTelebetRtnAmt,0)
+
+					UPDATE acf SET wRtnM = @sRtnM_HS
+					FROM #AutoConvertHoldAmt_HS acf	
+
+					--存卡結餘
+					;WITH cteAgentbal AS (
+						SELECT bal.wAgentCodeIn,bal.wCurrCode,SUM(bal.wStoreCashChip) AS wStoreCashChip , SUM(bal.wHoldChipAmt) AS wHoldChipAmt, 
+
+						(SELECT TOP 1 CASE WHEN @sRateType = 'D' THEN wFxRate  ELSE (1 / @sSourceFxRate) * wFxRate END   
+						FROM #sCurrList scl 
+						WHERE scl.wCurr = bal.wCurrCode 
+						AND scl.wToCurr = CASE WHEN @sRateType = 'D' THEN @sRtnCurrCode ELSE @sSourceCurrCode END) AS wConvertFxRate,
+
+						SUM(bal.wChip_Win) AS wChip_Win,
+						SUM(bal.wChip_Store) AS wChip_Store
+
+						FROM dbo.mAgentBal bal 
+						WHERE bal.wAgentCodeIn IN (SELECT DISTINCT wAgentCodeIn FROM #AutoConvertHoldAmt_HS)
+						--AND (@sRateType = 'D' OR (@sRateType = 'M' AND @sSettleCurrCode <> bal.wCurrCode))
+						GROUP BY bal.wAgentCodeIn, bal.wCurrCode      
+
+					), cteData AS (
+						SELECT cte.wAgentCodeIn,
+							cte.wCurrCode,
+							SUM(cte.wStoreCashChip) AS wStoreCashChip,
+							SUM(cte.wHoldChipAmt) AS wHoldChipAmt,
+							cte.wConvertFxRate,
+							SUM(cte.wChip_Win) AS wChip_Win,
+							SUM(cte.wChip_Store) AS wChip_Store
+						FROM cteAgentbal cte
+						GROUP BY cte.wAgentCodeIn,
+							cte.wCurrCode,
+							cte.wConvertFxRate
+					)
+								
+					SELECT bal.wAgentCodeIn,bal.wCurrCode, bal.wStoreCashChip , bal.wHoldChipAmt, bal.wConvertFxRate,
+					FLOOR(CASE WHEN (bal.wCurrCode = @sRtnCurrCode AND  @sRtnCurrCode = @sSourceCurrCode) OR bal.wChip_Win <= 0 THEN 0 ELSE 
+					CASE WHEN (bal.wChip_Win - bal.wHoldChipAmt + acf.wHoldAmount) > 0 THEN (bal.wChip_Win - bal.wHoldChipAmt + acf.wHoldAmount) ELSE 0 END * wConvertFxRate
+					END) AS wConvertAmt_Win,
+
+					FLOOR(CASE WHEN (bal.wCurrCode = @sRtnCurrCode AND  @sRtnCurrCode = @sSourceCurrCode) OR bal.wChip_Store <= 0 THEN 0 ELSE 
+					(bal.wChip_Store - CASE WHEN (bal.wChip_Win - bal.wHoldChipAmt + acf.wHoldAmount) > 0 THEN 0 ELSE (bal.wChip_Win - bal.wHoldChipAmt + acf.wHoldAmount) * -1 END) * wConvertFxRate 
+					END) AS wConvertAmt_Store
+					INTO #TmpAgentBal_Exchange_HS
+					FROM cteAgentbal bal 
+					LEFT JOIN #AutoConvertHoldAmt_HS acf
+					ON bal.wCurrCode = acf.wCurrCode
+					AND bal.wAgentCodeIn = acf.wAgentCodeIn
+						            
+					--SELECT N'存卡結餘',* FROM #TmpAgentBal_Exchange_HS
+					
+					--計算相同貨幣直接回M 不足額
+					--如果wMissingAmt = 負數則有足夠餘額
+					UPDATE acf SET acf.wRealHoldAmt = wHoldChipAmt - wHoldAmount
+					, wRealBal = mab.wStoreCashChip - (wHoldChipAmt - wHoldAmount)
+					, wMissingAmt = @sRtnM_HS - ((mab.wStoreCashChip - (wHoldChipAmt - wHoldAmount)) * CASE WHEN @sRtnCurrCode <> acf.wCurrCode THEN mab.wConvertFxRate ELSE 1 END)
+					FROM #AutoConvertHoldAmt_HS acf
+					INNER JOIN #TmpAgentBal_Exchange_HS mab 
+					ON acf.wAgentCodeIn = mab.wAgentCodeIn
+					AND mab.wCurrCode = acf.wCurrCode;
+
+					--SELECT * FROM #AutoConvertHoldAmt_HS
+					
+					--其餘貨幣可回M金額
+					UPDATE scs SET 
+					scs.wAgentCodeIn = bal.wAgentCodeIn,
+					scs.wConvertAmt = CASE WHEN scs.wStoreType = 'STORE_C' THEN bal.wConvertAmt_Store ELSE bal.wConvertAmt_Win END ,
+					scs.wFxRate = bal.wConvertFxRate
+					FROM #sConvertAmtList scs
+					INNER JOIN #TmpAgentBal_Exchange_HS bal
+					ON scs.wCurrCode = bal.wCurrCode
+					AND (bal.wConvertAmt_Win > 0 OR bal.wConvertAmt_Store > 0)
+
+					DELETE FROM #sConvertAmtList WHERE wConvertAmt = 0
+
+					--SELECT * FROM #sConvertAmtList
+									
+					IF (SELECT SUM(wConvertAmt) FROM #sConvertAmtList) < (SELECT SUM(wMissingAmt) FROM #AutoConvertHoldAmt_HS)
+					BEGIN
+						SET @pErrMessage = N'結存不足以回M'
+						RAISERROR (@pErrMessage, 16, 1);
+					END
+					
+					--SELECT 1,* FROM #sConvertAmtList
+
+					--Update Month Rate CurrCode first
+					IF @sRateType = 'M' AND @sRtnCurrCode != @sSourceCurrCode
+					BEGIN
+						SELECT @sMissingAmt = SUM(wRtnM), @sMissingAmt_org = SUM(wRtnM) FROM #AutoConvertHoldAmt_HS
+
+						UPDATE scs SET
+						scs.wRealConvertAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt_org THEN @sMissingAmt_org ELSE scs.wConvertAmt END,
+						@sMissingAmt_org = CASE WHEN @sMissingAmt != @sMissingAmt_org THEN @sMissingAmt ELSE @sMissingAmt_org END, 
+						@sMissingAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt THEN 0 ELSE @sMissingAmt - scs.wConvertAmt END						
+						FROM #sConvertAmtList scs WHERE scs.wCurrCode = @sSourceCurrCode
+					END
+
+					SELECT @sMissingAmt = SUM(wMissingAmt), @sMissingAmt_org = SUM(wMissingAmt) FROM #AutoConvertHoldAmt_HS
+
+					UPDATE scs SET
+					scs.wRealConvertAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt_org THEN @sMissingAmt_org ELSE scs.wConvertAmt END,
+					@sMissingAmt_org = CASE WHEN @sMissingAmt != @sMissingAmt_org THEN @sMissingAmt ELSE @sMissingAmt_org END, 
+					@sMissingAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt THEN 0 ELSE @sMissingAmt - scs.wConvertAmt END						
+					FROM #sConvertAmtList scs WHERE scs.wCurrCode != @sSourceCurrCode
+	
+					--SELECT 2,* FROM #sConvertAmtList
+
+						
+					--Reorder
+					;WITH cteData AS (
+						SELECT ROW_NUMBER() OVER (ORDER BY CASE WHEN cal.wCurrCode = @sRtnCurrCode THEN 0 ELSE 1 END, RowNum) AS RN, 
+						cal.RowNum 
+						FROM #sConvertAmtList cal
+					)
+					UPDATE cal SET 
+					cal.RowNum = RN
+					FROM #sConvertAmtList cal
+					INNER JOIN cteData cd ON cd.RowNum = cal.RowNum;
+            
+					--SELECT * FROM #sConvertAmtList
+
+					--提前解凍
+					IF (@sIsRetruenHold > 0 AND (SELECT COUNT(*) FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite AND wIOURefNo IS NOT NULL) > 0)
+					BEGIN
+					
+						SET @sXMLStr = '';
+																																																																											
+						SET @sXMLStr = (SELECT																																																																											 
+						(SELECT 
+						wMainCompNo	= @pMainCompNo
+						,wMainCageCodeIn = @pMainCageCodeIn
+						,wMainCounter = @pMainCounter
+						,wCompNo 	
+						,wCageCodeIn
+						,wCounter
+						,wUpdBy	= @pUpdBy	
+						,wAuthBy = @pAuthBy
+						,wDepositor	= @sCustomerCName
+						,wCustomerRid = @sCustomerRid
+						,wIDNo = ''
+						,wFuncCd = 'spa.SetBPlayExchange'	
+						,wAgentCodeIn
+
+						FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite AND wIOURefNo IS NOT NULL
+						FOR XML RAW('TransferModel'), TYPE) ,
+				
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = ROW_NUMBER() OVER (ORDER BY RowID)
+						,DtlID = ROW_NUMBER() OVER (ORDER BY RowID)
+						,wTranSeq = '1'
+						,RowID
+						,wAgentCodeIn
+						,wTransferTranType = 'FROM'
+						,wTransferType = 'CAPITAL'
+						,wType = 'H'
+						,wCompNo
+						,wCageCodeIn
+						,wCounter
+						,wAmount
+						,wCurrCode
+
+						,wFxRate = 1
+						,wFxRateToHKD = wFxRate
+						,wRefNo
+
+						--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬' 
+						--			ELSE N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬 結算金額:上下數' + 
+						--			(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬 ' + CONVERT(VARCHAR(50), DATEADD(HOUR,8,GETUTCDATE()), 20) END
+
+						,wRemark = N'' -- By Alfred, #OP19109
+
+						,wSysRemark = N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬 結算金額:上下數' + 
+									(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬 ' + CONVERT(VARCHAR(50), DATEADD(HOUR,8,GETUTCDATE()), 20)
+
+						FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite AND wIOURefNo IS NOT NULL
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = ROW_NUMBER() OVER (ORDER BY RowID)
+						,DtlID = ROW_NUMBER() OVER (ORDER BY RowID) + (SELECT COUNT(*) FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite)
+						,wTranSeq = '2'
+						,RowID = 0
+						,wAgentCodeIn
+						,wTransferTranType = 'TO'
+						,wTransferType = 'CASH'
+						,wType = 'CASH'
+						,wCompNo 
+						,wCageCodeIn
+						,wCounter
+						,wAmount
+						,wCurrCode 
+				
+						,wFxRate = 1
+						,wFxRateToHKD = wFxRate
+						,wRefNo 
+
+						--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬'
+						--			ELSE N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬 結算金額:上下數' + 
+						--			(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬 ' + CONVERT(VARCHAR(50), DATEADD(HOUR,8,GETUTCDATE()), 20) END
+
+						,wRemark = N'' -- By Alfred, #OP19109
+
+						,wSysRemark = N'B數單 '+ @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬 結算金額:上下數' + 
+									(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬 ' + CONVERT(VARCHAR(50), DATEADD(HOUR,8,GETUTCDATE()), 20)
+
+						FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite AND wIOURefNo IS NOT NULL
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						DtlID = ROW_NUMBER() OVER (ORDER BY RowID)
+						,wOperateRefNo 
+						,wOrgDate	
+						,wBPlayRefNo 
+						,wDayIssueInterest
+						,wRate 
+						,wIOURefNo 
+						,wIsVoid
+						,wIOURid 
+						,wIOUType 
+						,wForeignTourNo 
+						,wFBPlayRefNo 
+						,wForeignRefNo 
+						,wAmountHKD 
+						,wTtlAmt = wAmount
+						,wMType 
+						,wAmount_ToNew = 0 
+
+						FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite AND wIOURefNo IS NOT NULL
+						FOR XML RAW('CapitalTranDtl'), TYPE) 
+
+						FOR XML PATH('DataSet'))
+
+						IF	(@sTestTransferCentre = 'Y')
+						BEGIN
+							SELECT N'解凍', @sXMLStr
+						END     
+
+						SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'解凍',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
+
+						exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+						IF @pRtnCode > 0 BEGIN
+ 
+							IF	(@sTestTransferCentreError = 'Y')
+							BEGIN
+								SELECT N'Error 解凍',@sXMLStr
+							END
+        
+							RAISERROR (@pErrMessage, 16, 1);
+						END 
+										
+					END 
+
+					SET @sLoopCount = 0
+					--同回M 貨幣相同+月匯
+					SELECT @sLoopCount = COUNT(*) FROM #sConvertAmtList WHERE wRealConvertAmt > 0 AND wCurrCode = @sRtnCurrCode AND @sRateType = 'M';
+
+					IF @sLoopCount > 0
+					BEGIN 
+
+						SET @sXMLStr = '';
+																																																																											
+						SET @sXMLStr = (SELECT																																																																											 
+						(SELECT TOP 1
+						wMainCompNo	= @pMainCompNo
+						,wMainCageCodeIn = @pMainCageCodeIn
+						,wMainCounter = @pMainCounter
+						,wCompNo = @sLocalCompNo	
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wUpdBy	= @pUpdBy	
+						,wAuthBy = @pAuthBy
+						,wDepositor	= @sCustomerCName
+						,wCustomerRid = @sCustomerRid
+						,wIDNo = ''
+						,wFuncCd = 'spa.SetBPlayExchange'	
+						,wAgentCodeIn
+						,wSearchOverSea = 'Y'
+						,wWithStore = 'Y'
+						,wSelfTransfer = 'Y'
+						FROM #AutoConvertHoldAmt_HS
+						FOR XML RAW('TransferModel'), TYPE) ,
+
+						--提取兌換 貨幣----------------------
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = cal.RowNum
+						,DtlID = cal.RowNum 
+						,wTranSeq = cal.RowNum
+						,RowID = 0
+						,wAgentCodeIn = cal.wAgentCodeIn
+						,wTransferTranType = 'FROM'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = 0
+						,wCageCodeIn = ''
+						,wCounter = ''
+						,wAmount = FLOOR(cal.wRealConvertAmt / cal.wFxRate)
+						,wCurrCode = cal.wCurrCode 
+						,wFxRate = cal.wFxRate
+						,wFxRateToHKD = cur.wFxRate 
+
+						--,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						FROM #sConvertAmtList cal
+						INNER JOIN #sCurrList cur ON cal.wCurrCode = cur.wCurr AND cur.wToCurr = 'HKD'
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode = @sRtnCurrCode
+						ORDER BY cal.RowNum
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						DtlID = cal.RowNum 
+						,wStoreType = 'STORE_C'
+						FROM #sConvertAmtList cal
+						FOR XML RAW('ChipTranDtl'), TYPE), 
+
+						--轉換成MARKER 貨幣----------------------
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = cal.RowNum 
+						,DtlID = cal.RowNum + 1
+						,wTranSeq = cal.RowNum + 1
+						,RowID = 0
+						,wAgentCodeIn = @sAgentCodeIn_ExChangeDiff
+						,wTransferTranType = 'TO'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wAmount = FLOOR(cal.wRealConvertAmt / cal.wFxRate)
+						,wCurrCode = cal.wCurrCode 
+						,wFxRate = cal.wFxRate
+						,wFxRateToHKD = cur.wFxRate 
+														
+						--,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+
+						FROM #sConvertAmtList cal
+						INNER JOIN #sCurrList cur ON cur.wCurr = @sRtnCurrCode AND cur.wToCurr = 'HKD'
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode = @sRtnCurrCode
+						ORDER BY cal.RowNum
+
+						FOR XML RAW('TransferModelDtl'), TYPE),
+																					
+						(SELECT 
+						DtlID = cal.RowNum + 1
+						,wStoreType = 'STORE_C'
+						FROM #sConvertAmtList cal
+						FOR XML RAW('ChipTranDtl'), TYPE), 
+
+						--提取海匯----------------------
+
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = cal.RowNum + 1
+						,DtlID = cal.RowNum * 10
+						,wTranSeq = cal.RowNum * 10
+						,RowID = 0
+						,wAgentCodeIn = @sAgentCodeIn_ExChangeDiff
+						,wTransferTranType = 'FROM'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wAmount = cal.wRealConvertAmt
+						,wCurrCode = @sRtnCurrCode
+						,wFxRate = 1
+						,wFxRateToHKD = cur.wFxRate
+														
+						--,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+
+						FROM #sConvertAmtList cal
+						INNER JOIN #sCurrList cur ON cur.wCurr = @sRtnCurrCode AND cur.wToCurr = 'HKD'
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode = @sRtnCurrCode
+						ORDER BY cal.RowNum
+
+						FOR XML RAW('TransferModelDtl'), TYPE),
+																					
+						(SELECT 
+						DtlID = cal.RowNum * 10
+						,wStoreType = 'STORE_C'
+						FROM #sConvertAmtList cal
+						FOR XML RAW('ChipTranDtl'), TYPE),
+
+
+						--存回戶口----------------------
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = cal.RowNum + 1
+						,DtlID = cal.RowNum * 11
+						,wTranSeq = cal.RowNum * 11
+						,RowID = 0
+						,wAgentCodeIn = cal.wAgentCodeIn
+						,wTransferTranType = 'TO'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wAmount = cal.wRealConvertAmt
+						,wCurrCode = @sRtnCurrCode
+						,wFxRate = 1
+						,wFxRateToHKD = cur.wFxRate
+														
+						--,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+
+						FROM #sConvertAmtList cal
+						INNER JOIN #sCurrList cur ON cur.wCurr = @sRtnCurrCode AND cur.wToCurr = 'HKD'
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode = @sRtnCurrCode
+						ORDER BY cal.RowNum
+
+						FOR XML RAW('TransferModelDtl'), TYPE),
+																					
+						(SELECT 
+						DtlID = cal.RowNum * 11 
+						,wStoreType = 'STORE_C'
+						FROM #sConvertAmtList cal
+						WHERE wRealConvertAmt > 0
+						FOR XML RAW('ChipTranDtl'), TYPE) 
+
+							
+						FOR XML PATH('DataSet'))
+
+						IF	(@sTestTransferCentre = 'Y')
+						BEGIN
+							SELECT N'內部轉帳', @sXMLStr
+						END     
+
+						SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'內部轉帳',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
+							
+						--SELECT @sXMLStr
+						exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+ 						IF @pRtnCode > 0 BEGIN
+ 
+							IF	(@sTestTransferCentreError = 'Y')
+							BEGIN
+								SELECT N'Error 內部轉帳' + @pErrMessage, @sXMLStr
+							END
+          
+							RAISERROR (@pErrMessage, 16, 1);
+						END 
+				
+					END
+
+					SET @sLoopCount = 0
+					--同回M 貨幣不同
+					SELECT @sLoopCount = COUNT(*) FROM #sConvertAmtList WHERE wRealConvertAmt > 0 AND wCurrCode != @sRtnCurrCode;
+					
+					IF @sLoopCount > 0
+					BEGIN 
+
+						SET @sXMLStr = '';
+																																																																											
+						SET @sXMLStr = (SELECT																																																																											 
+						(SELECT TOP 1
+						wMainCompNo	= @pMainCompNo
+						,wMainCageCodeIn = @pMainCageCodeIn
+						,wMainCounter = @pMainCounter
+						,wCompNo = @sLocalCompNo	
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wUpdBy	= @pUpdBy	
+						,wAuthBy = @pAuthBy
+						,wDepositor	= @sCustomerCName
+						,wCustomerRid = @sCustomerRid
+						,wIDNo = ''
+						,wFuncCd = 'spa.SetBPlayExchange'	
+						,wAgentCodeIn
+						,wSearchOverSea = 'Y'
+						,wWithStore = 'Y'
+						,wSelfTransfer = 'Y'
+						,wRateBase = @sRateType
+						FROM #AutoConvertHoldAmt_HS
+						FOR XML RAW('TransferModel'), TYPE) ,
+
+						--提取兌換 貨幣----------------------
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = cal.RowNum
+						,DtlID = cal.RowNum 
+						,wTranSeq = cal.RowNum
+						,RowID = 0
+						,wAgentCodeIn = cal.wAgentCodeIn
+						,wTransferTranType = 'FROM'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = 0
+						,wCageCodeIn = ''
+						,wCounter = ''
+						,wAmount = FLOOR(cal.wRealConvertAmt / cal.wFxRate)
+						,wCurrCode = cal.wCurrCode 
+						,wFxRate = cal.wFxRate
+						,wFxRateToHKD = cur.wFxRate 
+
+						--,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						FROM #sConvertAmtList cal
+						INNER JOIN #sCurrList cur ON cal.wCurrCode = cur.wCurr AND cur.wToCurr = 'HKD'
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode != @sRtnCurrCode
+						ORDER BY cal.RowNum
+						FOR XML RAW('TransferModelDtl'), TYPE), 
+
+						(SELECT 
+						DtlID = cal.RowNum 
+						,wStoreType = 'STORE_C'
+						FROM #sConvertAmtList cal
+						INNER JOIN #sCurrList cur ON cal.wCurrCode = cur.wCurr AND cur.wToCurr = 'HKD'
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode != @sRtnCurrCode
+						ORDER BY cal.RowNum
+						FOR XML RAW('ChipTranDtl'), TYPE), 
+
+						--轉換成MARKER 貨幣----------------------
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = cal.RowNum 
+						,DtlID = cal.RowNum * 10
+						,wTranSeq = cal.RowNum * 10
+						,RowID = 0
+						,wAgentCodeIn = cal.wAgentCodeIn
+						,wTransferTranType = 'TO'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wAmount = cal.wRealConvertAmt
+						,wCurrCode = @sRtnCurrCode
+						,wFxRate = 1
+						,wFxRateToHKD = cur.wFxRate
+														
+						--,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+
+						FROM #sConvertAmtList cal
+						INNER JOIN #sCurrList cur ON cur.wCurr = @sRtnCurrCode AND cur.wToCurr = 'HKD'
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode != @sRtnCurrCode
+						ORDER BY cal.RowNum
+
+						FOR XML RAW('TransferModelDtl'), TYPE),
+																					
+						(SELECT 
+						DtlID = cal.RowNum * 10 
+						,wStoreType = 'STORE_C'
+						FROM #sConvertAmtList cal
+						INNER JOIN #sCurrList cur ON cur.wCurr = @sRtnCurrCode AND cur.wToCurr = 'HKD'
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode != @sRtnCurrCode
+						ORDER BY cal.RowNum
+						FOR XML RAW('ChipTranDtl'), TYPE), 
+
+						--存回戶口----------------------
+						(SELECT 
+						RunData = 'Y'					
+						,TranID = cal.RowNum * 10
+						,DtlID = cal.RowNum * 100
+						,wTranSeq = cal.RowNum * 100
+						,RowID = 0
+						,wAgentCodeIn = cal.wAgentCodeIn
+						,wTransferTranType = 'TO'
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wCompNo = @sLocalCompNo
+						,wCageCodeIn = @sLocalCageCodeIn
+						,wCounter = @sLocalCounter
+						,wAmount = cal.wRealConvertAmt
+						,wCurrCode = @sRtnCurrCode
+						,wFxRate = 1
+						,wFxRateToHKD = cur.wFxRate
+														
+						--,wRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,wRemark = N'' -- By Alfred, #OP19109
+						,wSysRemark = CONCAT(N'貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+
+						FROM #sConvertAmtList cal
+						INNER JOIN #sCurrList cur ON cur.wCurr = @sRtnCurrCode AND cur.wToCurr = 'HKD'
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode != @sRtnCurrCode
+						ORDER BY cal.RowNum
+
+						FOR XML RAW('TransferModelDtl'), TYPE),
+																					
+						(SELECT 
+						DtlID = cal.RowNum * 100 
+						,wStoreType = 'STORE_C'
+						FROM #sConvertAmtList cal
+						WHERE wRealConvertAmt > 0
+						FOR XML RAW('ChipTranDtl'), TYPE) 
+
+							
+						FOR XML PATH('DataSet'))
+
+						IF	(@sTestTransferCentre = 'Y')
+						BEGIN
+							SELECT N'內部轉帳', @sXMLStr
+						END     
+
+						SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'內部轉帳',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
+							
+						--SELECT @sXMLStr
+						exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+ 						IF @pRtnCode > 0 BEGIN
+ 
+							IF	(@sTestTransferCentreError = 'Y')
+							BEGIN
+								SELECT N'Error 內部轉帳' + @pErrMessage, @sXMLStr
+							END
+          
+							RAISERROR (@pErrMessage, 16, 1);
+						END 
+				
+					END
+
+				-------------------------------------------------------------------------------------------------------------------------
+				END
 				-------------------------------------------
 
 				SET @sRtnM = @sRtnM + ISNULL(@pTelebetRtnAmt,0)
@@ -2363,7 +4496,7 @@ BEGIN
 				SELECT 
 				RowID,wRefNo,
 				CASE WHEN wAmount - wMaxIOUHoldAmt - wTotSetAmt > 0 THEN wAmount - wMaxIOUHoldAmt - wTotSetAmt ELSE 0 END,
-				CASE WHEN wAmount - wTotSetAmt > wMaxIOUHoldAmt  THEN wMaxIOUHoldAmt ELSE wAmount - wTotSetAmt END AS wMaxIOUHoldAmt
+				CASE WHEN wAmount - wTotSetAmt > wMaxIOUHoldAmt THEN wMaxIOUHoldAmt ELSE wAmount - wTotSetAmt END AS wMaxIOUHoldAmt
 				FROM #sIOUTran_refno WHERE wBPlayRefNo = @sRefNo 
 				AND isnull(wIsVoid,'N') = 'N'
 				AND wStatus = 'O'
@@ -2428,15 +4561,16 @@ BEGIN
 					,wRefNo = @sRefNo
 					--,wRemark = N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 轉出' + CAST(CONVERT(real,tmp.wRtnAmt/10000) AS VARCHAR(50)) + N'萬 回M單 ' + iou.wRefNo
 					--,wSysRemark = N'B數單 '+@sRefNo+' - ' + @sAgentCode + N' 轉出' + CAST(CONVERT(real,tmp.wRtnAmt/10000) AS VARCHAR(50)) + N'萬 回M單 ' + iou.wRefNo
-					--,wRemark =CASE WHEN  @sIsSecretPlay = 'Y' THEN '' ELSE  N'B數單 '+@sRefNo+' - ' END + @sAgentCode + Grpiou.wRemark
-					,wRemark = @sAgentCode + Grpiou.wRemark
+					--,wRemark =CASE WHEN @sIsSecretPlay = 'Y' THEN '' ELSE N'B數單 '+@sRefNo+' - ' END + @sAgentCode + Grpiou.wRemark
+					--,wRemark = @sAgentCode + Grpiou.wRemark
+					,wRemark = N'' -- By Alfred, #OP19109
 					,wSysRemark = N'B數單 '+@sRefNo+' - ' + @sAgentCode + Grpiou.wRemark
 					FROM
 					(SELECT wCurrCode,SUM(tmp.wRtnAmt) AS wRtnAmt, 
 					
 					SUBSTRING((SELECT ',' +
 					CASE WHEN @sCapitalCurrCode <> @sSettleCurrCode THEN 
-					 N' 轉出 ' + @sSettleCurrCode + ' ' + CAST(CONVERT(real,tmp.wRtnAmt/10000 * @sCapitalFxRate / @sCapitalFxRateDiv) AS VARCHAR(50))  + N'萬 兌換成 ' + iou.wCurrCode + ' ' + CAST(CONVERT(real,tmp.wRtnAmt/10000) AS VARCHAR(50)) + N'萬 回M單 ' + iou.wRefNo
+					 N' 轉出 ' + @sSettleCurrCode + ' ' + CAST(CONVERT(real,tmp.wRtnAmt/10000 * @sCapitalFxRate / @sCapitalFxRateDiv) AS VARCHAR(50)) + N'萬 兌換成 ' + iou.wCurrCode + ' ' + CAST(CONVERT(real,tmp.wRtnAmt/10000) AS VARCHAR(50)) + N'萬 回M單 ' + iou.wRefNo
 					ELSE 
 					 N' 轉出' + CAST(CONVERT(real,tmp.wRtnAmt/10000) AS VARCHAR(50)) + N'萬 回M單 ' + iou.wRefNo
 					END
@@ -2472,8 +4606,9 @@ BEGIN
 					,wFxRateToHKD = cur.wFxRate
 					,wRefNo = iou.wRefNo
 
-					--,wRemark = CASE WHEN  @sIsSecretPlay = 'Y' THEN '' ELSE N'B數單 ' + @sRefNo + ' - ' END + @sAgentCode + N' 回M單 ' + iou.wRefNo + ' ' + CAST(CONVERT(real,wRtnAmt/10000) AS VARCHAR(50)) + N'萬, 餘 ' + CAST(CONVERT(real,(tmp.wAmount + tmp.wMaxIOUHoldAmt - wRtnAmt)/10000) AS VARCHAR(50)) + N'萬'
-					,wRemark = @sAgentCode + N' 回M單 ' + iou.wRefNo + ' ' + CAST(CONVERT(real,wRtnAmt/10000) AS VARCHAR(50)) + N'萬, 餘 ' + CAST(CONVERT(real,(tmp.wAmount + tmp.wMaxIOUHoldAmt - wRtnAmt)/10000) AS VARCHAR(50)) + N'萬'
+					--,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN '' ELSE N'B數單 ' + @sRefNo + ' - ' END + @sAgentCode + N' 回M單 ' + iou.wRefNo + ' ' + CAST(CONVERT(real,wRtnAmt/10000) AS VARCHAR(50)) + N'萬, 餘 ' + CAST(CONVERT(real,(tmp.wAmount + tmp.wMaxIOUHoldAmt - wRtnAmt)/10000) AS VARCHAR(50)) + N'萬'
+					--,wRemark = @sAgentCode + N' 回M單 ' + iou.wRefNo + ' ' + CAST(CONVERT(real,wRtnAmt/10000) AS VARCHAR(50)) + N'萬, 餘 ' + CAST(CONVERT(real,(tmp.wAmount + tmp.wMaxIOUHoldAmt - wRtnAmt)/10000) AS VARCHAR(50)) + N'萬'
+					,wRemark = N'' -- By Alfred, #OP19109
 					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 回M單 ' + iou.wRefNo + ' ' + CAST(CONVERT(real,wRtnAmt/10000) AS VARCHAR(50)) + N'萬, 餘 ' + CAST(CONVERT(real,(tmp.wAmount + tmp.wMaxIOUHoldAmt - wRtnAmt)/10000) AS VARCHAR(50)) + N'萬'
 
 					FROM eIOUTran iou
@@ -2498,8 +4633,8 @@ BEGIN
 					,wReturnType = 'C'
 					,wTranType 
 					,wAgentCodeInRoll
-					,wCreditDay  
-					,wPenaltyRate  
+					,wCreditDay 
+					,wPenaltyRate 
 					,wBadDebt	
 					,wBPlayRefNo	
 					,wConditionType 
@@ -2515,31 +4650,191 @@ BEGIN
 					IF	(@sTestTransferCentre = 'Y')
 					BEGIN
 						SELECT N'回M', @sXMLStr
-					END         
+					END     
 
 					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'回M',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
 
 					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
+ 
 					IF @pRtnCode > 0 BEGIN
-  
+ 
 						IF	(@sTestTransferCentreError = 'Y')
 						BEGIN
 							SELECT N'Error 回M' + @pErrMessage, @sXMLStr
 						END
-                    
+          
 						RAISERROR (@pErrMessage, 16, 1);
-					END 
-				
+					END 	
 				END
 
+				--上線的佔成交收先用作凍結同場M單				
+				IF (SELECT SUM(ISNULL(wAmount, 0) + ISNULL(wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) FROM #TmpIOULst) > 0 AND (SELECT SUM(ISNULL(wTranAmt, 0)) FROM #TmpSettleData WHERE wTranAgentCodeIn = @sAgentCodeInAgentParticipant AND wType = 'CAPITAL') > 0
+				BEGIN
+					SET @sIsParticipantHoldMarker = 'Y'					
+
+					--上線 上下數
+					SELECT	@sTranAmt = SUM(tmp.wTranAmt)
+                    FROM #TmpSettleData tmp
+					WHERE tmp.wTranAgentCodeIn = @sAgentCodeInAgentParticipant
+					AND tmp.wType = 'CAPITAL';
+
+					SET @sXMLStr = '';
+
+					WITH cteDataSource AS (
+						SELECT ROW_NUMBER() OVER (ORDER BY iou.RowID) AS wNewRowID,
+						iou.wTranType,
+						iou.wIOUType,
+						iou.wCurrCode,
+						tmp.wRefNo,
+						tmp.RowID,
+						CASE WHEN (@sTranAmt > SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID)) 
+							THEN (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(tmp.wRtnAmt, 0)) 
+							WHEN (@sTranAmt > (SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID) - (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)))) 
+							THEN @sTranAmt - (SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID) - (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0))) 
+						ELSE 0 END AS wCashChip, --不停按借貸單扣數
+						N'[貸款單號 ' + CASE iou.wTranType WHEN 'SO' THEN 'M' WHEN 'IO' THEN 'U' WHEN 'CIO' THEN N'公司U' ELSE '' END + '#' + tmp.wRefNo + N' 金額(萬) ' +
+						CONVERT(NVARCHAR(20),CONVERT(REAL,
+						CASE WHEN (@sTranAmt > SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID)) 
+							THEN (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(tmp.wRtnAmt, 0)) 
+							WHEN (@sTranAmt > (SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID) - (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)))) 
+							THEN @sTranAmt - (SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID) - (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0))) 
+						ELSE 0 END / 10000)) + ' ' + iou.wCurrCode + ']' AS wRemark
+						FROM eIOUTran iou
+							INNER JOIN #TmpIOULst tmp ON iou.RowID = tmp.RowID
+						WHERE (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) > 0
+					), cteData AS (
+						SELECT * FROM cteDataSource WHERE cteDataSource.wCashChip > 0
+					)
+
+
+					SELECT @sXMLStr = (SELECT (SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter	
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
+					,wSearchOverSea = 'Y'
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModel'), TYPE),
+
+					(SELECT (SELECT 
+					RunData = 'Y'					
+					,TranID = 1
+					,DtlID = 1
+					,wTranSeq = 1
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeInAgentParticipant
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = 0
+					,wCageCodeIn = ''
+					,wCounter = ''
+					,wAmount = SUM(cdd.wCashChip)
+					,wCurrCode = cdd.wCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = cdd.wCurrCode AND cl.wToCurr = 'HKD'),'1')
+					,wRefNo = ''
+					,wRemark = N''
+					,wSysRemark = N'[提取 ' + (SELECT TOP 1 wAgentCode_Display FROM dbo.mAgent WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant) + N' 金額(萬) ' 
+					+ CONVERT(NVARCHAR(20),CONVERT(REAL,@sTranAmt / 10000)) + ' ' + cdd.wCurrCode + N'][新增凍結借貸卡 金額(萬) ' 
+					+ CONVERT(NVARCHAR(20),CONVERT(REAL,@sTranAmt / 10000)) + ' ' + cdd.wCurrCode + ']' + STUFF((SELECT CHAR(13)+CHAR(10) 
+					+ cdx.wRemark FROM cteData cdx FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 1, '')
+					FROM cteData cdd 
+					GROUP BY cdd.wCurrCode
+					FOR XML RAW('TransferModelDtl'), TYPE),
+
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = 1
+					,DtlID = cd.wNewRowID * 2
+					,wTranSeq = cd.wNewRowID * 2
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeInAgentParticipant
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CAPITAL'
+					,wType = 'F'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = cd.wCashChip
+					,wCurrCode = cd.wCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = cd.wCurrCode AND cl.wToCurr = 'HKD'),'1')
+					,wRefNo = ''
+					,wRemark = N''
+					,wSysRemark = N'[提取 ' + (SELECT TOP 1 wAgentCode_Display FROM dbo.mAgent WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant) + N' 金額(萬) ' + CONVERT(NVARCHAR(20),CONVERT(REAL,@sTranAmt / 10000)) + ' ' + cd.wCurrCode + N'][新增凍結借貸卡 金額(萬) ' + CONVERT(NVARCHAR(20),CONVERT(REAL,@sTranAmt / 10000)) + ' ' + cd.wCurrCode + ']' + STUFF((SELECT CHAR(13)+CHAR(10) + cdx.wRemark FROM cteData cdx FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 1, '')
+					FROM cteData cd
+					FOR XML RAW('TransferModelDtl'), TYPE
+					),
+
+					(SELECT
+					DtlID = 1
+					,wStoreType = ''
+					,wTtlAmt = 0
+					FOR XML RAW('ChipTranDtl'), TYPE
+					),
+
+					(SELECT 
+					wDayIssueInterest = 0
+					,wRate = 0
+					,wIOURefNo = cd.wRefNo
+					,wIOURid = cd.RowID
+					,wIOUType = cd.wIOUType
+					,wMType = cd.wIOUType
+					,wTtlAmt = 0
+					,DtlID = cd.wNewRowID * 2
+					,wStoreType = 'STORE_C'
+					FROM cteData cd
+					FOR XML RAW('CapitalTranDtl'), TYPE
+					)
+
+					FOR XML PATH(''), TYPE)
+					FOR XML PATH('DataSet'));									
+
+					IF	(@sTestTransferCentre = 'Y')
+					BEGIN
+						SELECT N'進行交易 (上線的佔成交收先用作凍結同場M單)',@sXMLStr
+					END         
+
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'進行交易 (上線的佔成交收先用作凍結同場M單)',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 進行交易 (上線的佔成交收先用作凍結同場M單)',@sXMLStr
+						END 
+          
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
+
+				END;							
 			END
 		
+			------------------------------------------------------------------------------------------------------------------------------------------------------------------
+			
 			SET @sExChangeDiffAmt = isnull(@sStoreLocal,0) - 
 			CASE WHEN @sCapitalCurrCode <> @sSettleCurrCode THEN ISNULL(@sIOUCount,0) * @sCapitalFxRate / @sCapitalFxRateDiv ELSE ISNULL(@sIOUCount,0) END - 
-			(SELECT isnull(SUM(wTranAmt),0) FROM #TmpSettleData WHERE wType = 'CAPITAL' AND wRecAgentCodeIn = @sAgentCodeIn)
+			(SELECT isnull(SUM(wTranAmt),0) FROM #TmpSettleData WHERE wType IN ('CAPITAL','COMMISSION') AND wRecAgentCodeIn = @sAgentCodeIn)
 
-			-- 匯差
+			-- 客下+回M有額數------------------------------------------------------------------------------------------------------------------------------
+			IF	(@sIsStoreLocal = 'N' AND @sExChangeDiffAmt < 0 AND ISNULL(@sIOUCount,0) > @sRtnM)
+			BEGIN 
+				SET @sExChangeDiffAmt = (ISNULL(@sStoreLocal,0) - (SELECT isnull(SUM(wTranAmt),0) FROM #TmpSettleData WHERE wType = 'CAPITAL' AND wRecAgentCodeIn = @sAgentCodeIn)) - @sRtnM
+			END
+
+			-- 匯差------------------------------------------------------------------------------------------------------------------------------
 			-- tick 存本地 & 有存回金額
 			IF (@pSettleRealWinLoss > 0 AND @sStoreLocal > 0 AND @sExChangeDiff != 0 AND @sIsStoreLocal = 'Y')
 			BEGIN	
@@ -2585,19 +4880,20 @@ BEGIN
 				,wCompNo = 0
 				,wCageCodeIn = ''
 				,wCounter = ''
-				,wAmount = ABS(@sExChangeDiff)
+				,wAmount = @sExChangeDiffAmt * abs(@sExChangeDiff)
 				,wCurrCode = wCustCurrCode
 				,wFxRate = 1
 				,wFxRateToHKD = ISNULL((SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE cl.wFxRate_Mth END FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
 				,wRefNo = wRefNo
 
-				,wRemark = N'B數單 ' + @sRefNo + N' - 匯差 ' +
-					CASE WHEN @sExChangeDiff > 0 THEN
-					(SELECT wAgentCode FROM mAgent WHERE wAgentCodeIn = @sAgentCodeIn_ExChangeDiff) 
-					ELSE @sAgentCode END
-					+ N' 轉出 ' 
-					+ CAST(CONVERT(real,(@sExChangeDiffAmt * abs(@sExChangeDiff) ) /10000) AS VARCHAR(50)) 		
-					+ N'萬 匯差率 ' + CAST(CONVERT(real,@sExChangeDiff) AS VARCHAR(50)) + N' 本地存款 ' + CAST(CONVERT(real,@sExChangeDiffAmt/10000) AS VARCHAR(50)) + N'萬'
+				--,wRemark = N'B數單 ' + @sRefNo + N' - 匯差 ' +
+				--	CASE WHEN @sExChangeDiff > 0 THEN
+				--	(SELECT wAgentCode FROM mAgent WHERE wAgentCodeIn = @sAgentCodeIn_ExChangeDiff) 
+				--	ELSE @sAgentCode END
+				--	+ N' 轉出 ' 
+				--	+ CAST(CONVERT(real,(@sExChangeDiffAmt * abs(@sExChangeDiff) ) /10000) AS VARCHAR(50)) 		
+				--	+ N'萬 匯差率 ' + CAST(CONVERT(real,@sExChangeDiff) AS VARCHAR(50)) + N' 本地存款 ' + CAST(CONVERT(real,@sExChangeDiffAmt/10000) AS VARCHAR(50)) + N'萬'
+				,wRemark = N'' -- By Alfred, #OP19109
 
 				,wSysRemark = N'B數單 ' + @sRefNo + N' - 匯差 ' +
 					CASE WHEN @sExChangeDiff > 0 THEN
@@ -2628,19 +4924,20 @@ BEGIN
 				,wCompNo = @sLocalCompNo
 				,wCageCodeIn = @sLocalCageCodeIn
 				,wCounter = @sLocalCounter
-				,wAmount = ABS(@sExChangeDiff)
+				,wAmount = @sExChangeDiffAmt * abs(@sExChangeDiff)
 				,wCurrCode = wCustCurrCode
 				,wFxRate = 1
 				,wFxRateToHKD = ISNULL((SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE cl.wFxRate_Mth END FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
 				,wRefNo = wRefNo
 
-				,wRemark = N'B數單 ' + @sRefNo + N' - 匯差 ' + 
-					CASE WHEN @sExChangeDiff > 0 THEN
-					(SELECT wAgentCode FROM mAgent WHERE wAgentCodeIn = @sAgentCodeIn_ExChangeDiff) 
-					ELSE @sAgentCode END 
-					+ N' 存入 ' 
-					+ CAST(CONVERT(real,(@sExChangeDiffAmt * abs(@sExChangeDiff) )/10000) AS VARCHAR(50)) 
-					+ N'萬 匯差率 ' + CAST(CONVERT(real,@sExChangeDiff) AS VARCHAR(50)) + N' 本地存款 ' + CAST(CONVERT(real,@sExChangeDiffAmt/10000) AS VARCHAR(50)) + N'萬'
+				--,wRemark = N'B數單 ' + @sRefNo + N' - 匯差 ' + 
+				--	CASE WHEN @sExChangeDiff > 0 THEN
+				--	(SELECT wAgentCode FROM mAgent WHERE wAgentCodeIn = @sAgentCodeIn_ExChangeDiff) 
+				--	ELSE @sAgentCode END 
+				--	+ N' 存入 ' 
+				--	+ CAST(CONVERT(real,(@sExChangeDiffAmt * abs(@sExChangeDiff) )/10000) AS VARCHAR(50)) 
+				--	+ N'萬 匯差率 ' + CAST(CONVERT(real,@sExChangeDiff) AS VARCHAR(50)) + N' 本地存款 ' + CAST(CONVERT(real,@sExChangeDiffAmt/10000) AS VARCHAR(50)) + N'萬'
+				,wRemark = N'' -- By Alfred, #OP19109
 
 				,wSysRemark = N'B數單 ' + @sRefNo + N' - 匯差 ' + 
 					CASE WHEN @sExChangeDiff > 0 THEN
@@ -2673,12 +4970,12 @@ BEGIN
 				IF	(@sTestTransferCentre = 'Y')
 				BEGIN
 					SELECT N'匯差', @sXMLStr
-				END         
+				END     
 
 				SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'匯差',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))
 
 				exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
+ 
 				IF @pRtnCode > 0 BEGIN
 
 					IF	(@sTestTransferCentreError = 'Y')
@@ -2690,501 +4987,988 @@ BEGIN
 				END 
 
 			END
-				 				             
+				 				       
 
-			-- 韓國 存澳門------------------------------------------------------------------------------------------------------------------------------
-			-- 無 tick 存本地 & 韓國先會做, 存落中央賬房
-			IF (@sIsStoreLocal = 'N' and @sExChangeDiffAmt > 0 AND @sGameSite in ('35','42'))
+			-- 韓國 ------------------------------------------------------------------------------------------------------------------------------
+			IF (@sGameSite in ('35','42'))
 			BEGIN
+				--AGENT 存回/上下數 存澳門------------------------------------------------------------------------------------------------------------------------------
+				-- 無 tick 存本地 & 韓國先會做, 存落中央賬房
+				IF (@sIsStoreLocal = 'N' and @sExChangeDiffAmt > 0)
+				BEGIN
 
 			
-				----------------------------------扣當地---------------------------------------------
-												  --VS--
-				----------------------------------存當地----------------------------------------------
+					----------------------------------扣當地---------------------------------------------
+													 --VS--
+					----------------------------------存當地----------------------------------------------
 
-				SET @sXMLStr = '';
+					SET @sXMLStr = '';
 																																																																											
-				SET @sXMLStr = (SELECT																																																																											 
-				(SELECT 
-				wMainCompNo	= @pMainCompNo
-				,wMainCageCodeIn = @pMainCageCodeIn
-				,wMainCounter = @pMainCounter
-				,wCompNo = @sLocalCompNo
-				,wCageCodeIn = @sLocalCageCodeIn
-				,wCounter = @sLocalCounter	
-				,wUpdBy	= @pUpdBy	
-				,wAuthBy = @pAuthBy
-				,wDepositor	= @sCustomerCName
-				,wCustomerRid = @sCustomerRid
-				,wIDNo = ''
-				,wFuncCd = 'spa.SetBPlayExchange'	
-				,wAgentCodeIn
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter	
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
 
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModel'), TYPE) ,
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModel'), TYPE) ,
 				
-				(SELECT 
-				RunData = 'Y'					
-				,TranID = '1'
-				,DtlID = '1'
-				,wTranSeq = '1'
-				,RowID = 0
-				,wAgentCodeIn = @sAgentCodeIn
-				,wTransferTranType = 'FROM'
-				,wTransferType = 'CHIP'
-				,wType = 'B'
-				,wCompNo = @sLocalCompNo
-				,wCageCodeIn = @sLocalCageCodeIn
-				,wCounter = @sLocalCounter
-				,wAmount = ABS(@sExChangeDiffAmt)
-				,wCurrCode = wCustCurrCode
-				,wFxRate = 1
-				,wFxRateToHKD = ISNULL((SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE cl.wFxRate_Mth END FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
-				,wRefNo = wRefNo
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sExChangeDiffAmt)
+					,wCurrCode = wCustCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = ISNULL((SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate * @sSourceFxRateHKD END FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
+					,wRefNo = wRefNo
 
-				,wRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-				,wSysRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
 				
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModelDtl'), TYPE), 
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModelDtl'), TYPE), 
 
-				(SELECT 
-				RunData = 'Y'					
-				,TranID = '1'
-				,DtlID = '2'
-				,wTranSeq = '2'
-				,RowID = 0
-				,wAgentCodeIn = CASE WHEN @sSettleCurrCode = 'CNY' THEN @sAgentCodeIn10_KoreaExChange ELSE @sAgentCodeIn11_KoreaExChange END 
-				,wTransferTranType = 'TO'
-				,wTransferType = 'CHIP'
-				,wType = 'B'
-				,wCompNo = @sLocalCompNo
-				,wCageCodeIn = @sLocalCageCodeIn
-				,wCounter = @sLocalCounter
-				,wAmount = ABS(@sExChangeDiffAmt)
-				,wCurrCode = wCustCurrCode
-				,wFxRate = 1
-				,wFxRateToHKD = ISNULL((SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE cl.wFxRate_Mth END FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
-				,wRefNo = wRefNo
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = CASE WHEN @sRateType = 'D' THEN @sAgentCodeIn10_KoreaExChange ELSE @sAgentCodeIn11_KoreaExChange END 
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sExChangeDiffAmt)
+					,wCurrCode = wCustCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = ISNULL((SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate * @sSourceFxRateHKD END FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
+					,wRefNo = wRefNo
 
-				,wRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門  ' + CASE WHEN @sSettleCurrCode = 'CNY' THEN N'韓國10' ELSE N'韓國11' END + N'  存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-				,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門  ' + CASE WHEN @sSettleCurrCode = 'CNY' THEN N'韓國10' ELSE N'韓國11' END + N'  存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 ' + CASE WHEN @sRateType = 'D' THEN N'韓國10' ELSE N'韓國11' END + N' 存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 ' + CASE WHEN @sRateType = 'D' THEN N'韓國10' ELSE N'韓國11' END + N' 存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
 
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModelDtl'), TYPE), 
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModelDtl'), TYPE), 
 
-				(SELECT 
-				DtlID = '1'
-				,wStoreType = 'STORE_C'
-				FOR XML RAW('ChipTranDtl'), TYPE), 
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
 
-				(SELECT 
-				DtlID = '2'
-				,wStoreType = 'STORE_C'
-				FOR XML RAW('ChipTranDtl'), TYPE) 
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
 
-				FOR XML PATH('DataSet'))
+					FOR XML PATH('DataSet'))
 
-				IF	(@sTestTransferCentre = 'Y')
-				BEGIN
-					SELECT N'存澳門1', @sXMLStr
-				END      
-				
-				SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'存澳門1',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))   
-
-				exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
-				IF @pRtnCode > 0 BEGIN
-  
-					IF	(@sTestTransferCentreError = 'Y')
+					IF	(@sTestTransferCentre = 'Y')
 					BEGIN
-						SELECT N'Error 存澳門1',@sXMLStr
-					END
-                
-					RAISERROR (@pErrMessage, 16, 1);
-				END 
-
-
-				------------------------------------------------------------------------------------------------------------------------
+						SELECT N'存澳門1', @sXMLStr
+					END   
 				
-				----------------------------------扣澳門---------------------------------------------
-												  --VS--
-				----------------------------------存澳門---------------------------------------------
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'存澳門1',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))  
 
-				SET @sXMLStr = '';
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 存澳門1',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
+
+
+					------------------------------------------------------------------------------------------------------------------------
+				
+					----------------------------------扣澳門---------------------------------------------
+													 --VS--
+					----------------------------------存澳門---------------------------------------------
+
+					SET @sXMLStr = '';
 																																																																											
-				SET @sXMLStr = (SELECT																																																																											 
-				(SELECT 
-				wMainCompNo	= @pMainCompNo
-				,wMainCageCodeIn = @pMainCageCodeIn
-				,wMainCounter = @pMainCounter				
-				,wCompNo = '95'	
-				,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
-				,wCounter = '1'
-				,wUpdBy	= @pUpdBy	
-				,wAuthBy = @pAuthBy
-				,wDepositor	= @sCustomerCName
-				,wCustomerRid = @sCustomerRid
-				,wIDNo = ''
-				,wFuncCd = 'spa.SetBPlayExchange'	
-				,wAgentCodeIn
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter				
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
 
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModel'), TYPE) ,
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModel'), TYPE) ,
 				
-				(SELECT 
-				RunData = 'Y'					
-				,TranID = '1'
-				,DtlID = '1'
-				,wTranSeq = '1'
-				,RowID = 0
-				,wAgentCodeIn = CASE WHEN @sSettleCurrCode = 'CNY' THEN @sAgentCodeIn10_KoreaExChange ELSE @sAgentCodeIn11_KoreaExChange END
-				,wTransferTranType = 'FROM'
-				,wTransferType = 'CHIP'
-				,wType = 'B'
-				,wCompNo = '95'
-				,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
-				,wCounter = '1'
-				,wAmount = CASE WHEN @sSettleCurrCode = 'CNY' THEN @sExChangeDiffAmt ELSE (@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) END
-				,wCurrCode = CASE WHEN @sSettleCurrCode = 'CNY' THEN 'CNY' ELSE @sExchangeCurrCode END 
-				,wFxRate = 1
-				,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
-				,wRefNo = wRefNo
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = CASE WHEN @sRateType = 'D' THEN @sAgentCodeIn10_KoreaExChange ELSE @sAgentCodeIn11_KoreaExChange END
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '95'
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wAmount = (@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) 
+					,wCurrCode = @sExchangeCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wExchangeCurrCode AND cl.wToCurr = 'HKD'),'1')
+					,wRefNo = wRefNo
 
-				,wRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門  ' + CASE WHEN @sSettleCurrCode = 'CNY' THEN N'韓國10 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬 CNY' ELSE N'韓國11 轉出 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode END   
-				,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門  ' + CASE WHEN @sSettleCurrCode = 'CNY' THEN N'韓國10 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬 CNY' ELSE N'韓國11 轉出 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode END
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 ' + CASE WHEN @sRateType = 'D' THEN N'韓國10 轉出 ' ELSE N'韓國11 轉出 ' END 
+					--+ CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) 
+					--+ N'萬 ' + @sExchangeCurrCode  
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 ' + CASE WHEN @sRateType = 'D' THEN N'韓國10 轉出 ' ELSE N'韓國11 轉出 ' END 
+					+ CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) 
+					+ N'萬 ' + @sExchangeCurrCode 
 
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModelDtl'), TYPE), 
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModelDtl'), TYPE), 
 
-				(SELECT 
-				RunData = 'Y'					
-				,TranID = '1'
-				,DtlID = '2'
-				,wTranSeq = '2'
-				,RowID = 0
-				,wAgentCodeIn = @sAgentCodeIn
-				,wTransferTranType = 'TO'
-				,wTransferType = 'CHIP'
-				,wType = 'B'
-				,wCompNo = '95'
-				,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
-				,wCounter = '1'
-				,wAmount = CASE WHEN @sSettleCurrCode = 'CNY' THEN @sExChangeDiffAmt ELSE (@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) END
-				,wCurrCode = CASE WHEN @sSettleCurrCode = 'CNY' THEN 'CNY' ELSE @sExchangeCurrCode END 
-				,wFxRate = 1
-				,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
-				,wRefNo = wRefNo
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '95'
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wAmount = (@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) 
+					,wCurrCode = @sExchangeCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wExchangeCurrCode AND cl.wToCurr = 'HKD'),'1')
+					,wRefNo = wRefNo
 
-				,wRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' + CASE WHEN @sSettleCurrCode = 'CNY' THEN CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬 CNY' ELSE  CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode END
-				,wSysRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' + CASE WHEN @sSettleCurrCode = 'CNY' THEN CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬 CNY' ELSE CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode END
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
 
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModelDtl'), TYPE), 
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModelDtl'), TYPE), 
 
-				(SELECT 
-				DtlID = '1'
-				,wStoreType = 'STORE_C'
-				FOR XML RAW('ChipTranDtl'), TYPE), 
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
 
-				(SELECT 
-				DtlID = '2'
-				,wStoreType = 'STORE_C'
-				FOR XML RAW('ChipTranDtl'), TYPE) 
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
 
-				FOR XML PATH('DataSet'))
+					FOR XML PATH('DataSet'))
 
-				IF	(@sTestTransferCentre = 'Y')
-				BEGIN
-					SELECT N'存澳門2', @sXMLStr
-				END         
-
-				SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'存澳門2',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))  
-
-				exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
-				IF @pRtnCode > 0 BEGIN
-  
-					IF	(@sTestTransferCentreError = 'Y')
+					IF	(@sTestTransferCentre = 'Y')
 					BEGIN
-						SELECT N'Error 存澳門2',@sXMLStr
-					END
-                
-					RAISERROR (@pErrMessage, 16, 1);
-				END 
+						SELECT N'存澳門2', @sXMLStr
+					END     
+
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'存澳門2',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11)) 
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 存澳門2',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
 								
-			END	
+				END
+				
+				--股東偷食月匯..上下數/佣金要 存澳門 -- 無凍結
+				IF (@sRateType = 'M' AND @sMthRateSecretPlayTranferBackAmt > 0 AND @sIsParticipantHoldMarker ='N')
+				BEGIN
 
-			-- 澳洲 存澳門------------------------------------------------------------------------------------------------------------------------------
-			-- 無 tick 存本地 & 澳洲先會做, 存落中央賬房
-			IF (@sIsStoreLocal = 'N' and @sExChangeDiffAmt > 0 AND @sGameSite IN ('31','53'))
+					----------------------------------扣當地---------------------------------------------
+													 --VS--
+					----------------------------------存當地----------------------------------------------
+
+					SET @sXMLStr = '';
+																																																																											
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter	
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn 
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModel'), TYPE) ,
+				
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeInAgentParticipant
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt)
+					,wCurrCode = @sSettleCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRate * @sSourceFxRateHKD
+					,wRefNo = ''
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sMthRateSecretPlayTranferBackAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sMthRateSecretPlayTranferBackAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+				
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn11_KoreaExChange 
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt)
+					,wCurrCode = @sSettleCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRate * @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11' + N' 存入 ' 
+					,wRemark = N'' -- By Alfred, #OP19109
+					+ CAST(CONVERT(real,@sMthRateSecretPlayTranferBackAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11' + N' 存入 ' 
+					+ CAST(CONVERT(real,@sMthRateSecretPlayTranferBackAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
+
+					FOR XML PATH('DataSet'))
+
+					IF	(@sTestTransferCentre = 'Y')
+					BEGIN
+						SELECT N'月匯處理1', @sXMLStr
+					END   
+				
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯處理1',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))  
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 月匯處理1',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
+
+
+					------------------------------------------------------------------------------------------------------------------------
+				
+					----------------------------------扣澳門---------------------------------------------
+													 --VS--
+					----------------------------------存澳門---------------------------------------------
+
+					SET @sXMLStr = '';
+																																																																											
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter				
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModel'), TYPE) ,
+				
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn11_KoreaExChange
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '95'
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate
+					,wCurrCode = @sSourceCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11 轉出 '
+					,wRemark = N'' -- By Alfred, #OP19109
+					+ CAST(CONVERT(real,(@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sSourceCurrCode  
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11 轉出 ' 
+					+ CAST(CONVERT(real,(@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sSourceCurrCode 
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeInAgentParticipant
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '95'
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate
+					,wCurrCode = @sSourceCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' 
+					,wRemark = N'' -- By Alfred, #OP19109
+					+ CAST(CONVERT(real,(@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sSourceCurrCode 
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' 
+					+ CAST(CONVERT(real,(@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sSourceCurrCode 
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
+
+					FOR XML PATH('DataSet'))
+
+					IF	(@sTestTransferCentre = 'Y')
+					BEGIN
+						SELECT N'月匯處理2', @sXMLStr
+					END     
+
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯處理2',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11)) 
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 月匯處理2',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 				
+									
+				END	
+			END
+
+
+			-- 澳洲 ------------------------------------------------------------------------------------------------------------------------------
+			IF (@sGameSite IN ('31','53'))
 			BEGIN
-
-				----------------------------------扣當地---------------------------------------------
-												  --VS--
-				----------------------------------存當地----------------------------------------------
-
-				SET @sXMLStr = '';
-																																																																											
-				SET @sXMLStr = (SELECT																																																																											 
-				(SELECT 
-				wMainCompNo	= @pMainCompNo
-				,wMainCageCodeIn = @pMainCageCodeIn
-				,wMainCounter = @pMainCounter
-				,wCompNo = @sLocalCompNo
-				,wCageCodeIn = @sLocalCageCodeIn
-				,wCounter = @sLocalCounter 	
-				,wUpdBy	= @pUpdBy	
-				,wAuthBy = @pAuthBy
-				,wDepositor	= @sCustomerCName
-				,wCustomerRid = @sCustomerRid
-				,wIDNo = ''
-				,wFuncCd = 'spa.SetBPlayExchange'	
-				,wAgentCodeIn
-
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModel'), TYPE) ,
-				
-				(SELECT 
-				RunData = 'Y'					
-				,TranID = '1'
-				,DtlID = '1'
-				,wTranSeq = '1'
-				,RowID = 0
-				,wAgentCodeIn = @sAgentCodeIn
-				,wTransferTranType = 'FROM'
-				,wTransferType = 'CHIP'
-				,wType = 'B'
-				,wCompNo = @sLocalCompNo
-				,wCageCodeIn = @sLocalCageCodeIn
-				,wCounter = @sLocalCounter
-				,wAmount = ABS(@sExChangeDiffAmt)
-				,wCurrCode = wCustCurrCode
-				,wFxRate = 1
-				,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
-				,wRefNo = wRefNo
-
-				,wRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-				,wSysRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-				
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModelDtl'), TYPE), 
-
-				(SELECT 
-				RunData = 'Y'					
-				,TranID = '1'
-				,DtlID = '2'
-				,wTranSeq = '2'
-				,RowID = 0
-				,wAgentCodeIn = @sAgentCodeIn1_AustraliaExChange 
-				,wTransferTranType = 'TO'
-				,wTransferType = 'CHIP'
-				,wType = 'B'
-				,wCompNo = @sLocalCompNo
-				,wCageCodeIn = @sLocalCageCodeIn
-				,wCounter = @sLocalCounter
-				,wAmount = ABS(@sExChangeDiffAmt)
-				,wCurrCode = wCustCurrCode
-				,wFxRate = 1
-				,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
-				,wRefNo = wRefNo
-
-				,wRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 墨1 存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-				,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 墨1 存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModelDtl'), TYPE), 
-
-				(SELECT 
-				DtlID = '1'
-				,wStoreType = 'STORE_C'
-				FOR XML RAW('ChipTranDtl'), TYPE), 
-
-				(SELECT 
-				DtlID = '2'
-				,wStoreType = 'STORE_C'
-				FOR XML RAW('ChipTranDtl'), TYPE) 
-
-				FOR XML PATH('DataSet'))
-
-				IF	(@sTestTransferCentre = 'Y')
+				--AGENT 存回/上下數 存澳門------------------------------------------------------------------------------------------------------------------------------
+				-- 無 tick 存本地 & 澳洲先會做, 存落中央賬房
+				IF (@sIsStoreLocal = 'N' and @sExChangeDiffAmt > 0)
 				BEGIN
-					SELECT N'存澳門1', @sXMLStr
-				END      
-				
-				SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'存澳門1',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))   
 
-				exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
-				IF @pRtnCode > 0 BEGIN
-  
-					IF	(@sTestTransferCentreError = 'Y')
-					BEGIN
-						SELECT N'Error 存澳門1',@sXMLStr
-					END
-                
-					RAISERROR (@pErrMessage, 16, 1);
-				END 
+					----------------------------------扣當地---------------------------------------------
+													 --VS--
+					----------------------------------存當地----------------------------------------------
 
-
-				------------------------------------------------------------------------------------------------------------------------
-				
-				----------------------------------扣澳門---------------------------------------------
-												  --VS--
-				----------------------------------存澳門---------------------------------------------
-
-				SET @sXMLStr = '';
+					SET @sXMLStr = '';
 																																																																											
-				SET @sXMLStr = (SELECT																																																																											 
-				(SELECT 
-				wMainCompNo	= @pMainCompNo
-				,wMainCageCodeIn = @pMainCageCodeIn
-				,wMainCounter = @pMainCounter
-				,wCompNo = '95'	
-				,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
-				,wCounter = '1'
-				,wUpdBy	= @pUpdBy	
-				,wAuthBy = @pAuthBy
-				,wDepositor	= @sCustomerCName
-				,wCustomerRid = @sCustomerRid
-				,wIDNo = ''
-				,wFuncCd = 'spa.SetBPlayExchange'	
-				,wAgentCodeIn
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter 	
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
 
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModel'), TYPE) ,
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModel'), TYPE) ,
 				
-				(SELECT 
-				RunData = 'Y'					
-				,TranID = '1'
-				,DtlID = '1'
-				,wTranSeq = '1'
-				,RowID = 0
-				,wAgentCodeIn = @sAgentCodeIn1_AustraliaExChange
-				,wTransferTranType = 'FROM'
-				,wTransferType = 'CHIP'
-				,wType = 'B'
-				,wCompNo = '95'	
-				,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
-				,wCounter = '1'
-				,wAmount = (@sExChangeDiffAmt * (SELECT wFxRate FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) 
-				,wCurrCode = @sExchangeCurrCode 
-				,wFxRate = 1
-				,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
-				,wRefNo = wRefNo
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sExChangeDiffAmt)
+					,wCurrCode = wCustCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = ISNULL((SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate * @sSourceFxRateHKD END FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
+					,wRefNo = wRefNo
 
-				,wRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 墨1 轉出 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT wFxRate FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode   
-				,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 墨1 轉出 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT wFxRate FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+				
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModelDtl'), TYPE), 
 
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModelDtl'), TYPE), 
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = CASE WHEN @sRateType = 'M' THEN @sAgentCodeIn1_AustraliaExChange WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN @sAgentCodeIn2_AustraliaExChange ELSE @sAgentCodeIn3_AustraliaExChange END  
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sExChangeDiffAmt)
+					,wCurrCode = wCustCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = ISNULL((SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate * @sSourceFxRateHKD END FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
+					,wRefNo = wRefNo
 
-				(SELECT 
-				RunData = 'Y'					
-				,TranID = '1'
-				,DtlID = '2'
-				,wTranSeq = '2'
-				,RowID = 0
-				,wAgentCodeIn = @sAgentCodeIn
-				,wTransferTranType = 'TO'
-				,wTransferType = 'CHIP'
-				,wType = 'B'
-				,wCompNo = '95'	
-				,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
-				,wCounter = '1'
-				,wAmount = (@sExChangeDiffAmt * (SELECT wFxRate FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) 
-				,wCurrCode = @sExchangeCurrCode  
-				,wFxRate = 1
-				,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = wCustCurrCode AND cl.wToCurr = 'HKD'),'1')
-				,wRefNo = wRefNo
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 '
+					--+ CASE WHEN @sRateType = 'M' THEN N'墨1' WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN N'墨2' ELSE N'墨3' END
+					--+N' 存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 '
+					+ CASE WHEN @sRateType = 'M' THEN N'墨1' WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN N'墨2' ELSE N'墨3' END
+					+N' 存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
 
-				,wRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT wFxRate FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
-				,wSysRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT wFxRate FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModelDtl'), TYPE), 
 
-				FROM vwBPlayTranDtl
-				WHERE 
-					wStoreLocal > 0
-					and wBPlayTranRID = @pBPlayTranRID
-					and wSeqNo = @sSeqNo
-				FOR XML RAW('TransferModelDtl'), TYPE), 
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
 
-				(SELECT 
-				DtlID = '1'
-				,wStoreType = 'STORE_C'
-				FOR XML RAW('ChipTranDtl'), TYPE), 
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
 
-				(SELECT 
-				DtlID = '2'
-				,wStoreType = 'STORE_C'
-				FOR XML RAW('ChipTranDtl'), TYPE) 
+					FOR XML PATH('DataSet'))
 
-				FOR XML PATH('DataSet'))
-
-				IF	(@sTestTransferCentre = 'Y')
-				BEGIN
-					SELECT N'存澳門2', @sXMLStr
-				END         
-
-				SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'存澳門2',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))  
-
-				exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
-  
-				IF @pRtnCode > 0 BEGIN
-  
-					IF	(@sTestTransferCentreError = 'Y')
+					IF	(@sTestTransferCentre = 'Y')
 					BEGIN
-						SELECT N'Error 存澳門2',@sXMLStr
-					END
-                
-					RAISERROR (@pErrMessage, 16, 1);
-				END 
+						SELECT N'存澳門1', @sXMLStr
+					END   
+				
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'存澳門1',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))  
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 存澳門1',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
+
+
+					------------------------------------------------------------------------------------------------------------------------
+				
+					----------------------------------扣澳門---------------------------------------------
+													 --VS--
+					----------------------------------存澳門---------------------------------------------
+
+					SET @sXMLStr = '';
+																																																																											
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
+
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModel'), TYPE) ,
+				
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = CASE WHEN @sRateType = 'M' THEN @sAgentCodeIn1_AustraliaExChange WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN @sAgentCodeIn2_AustraliaExChange ELSE @sAgentCodeIn3_AustraliaExChange END
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wAmount = (@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) 
+					,wCurrCode = @sExchangeCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = @sExchangeCurrCode AND cl.wToCurr = 'HKD'),'1')
+					,wRefNo = wRefNo
+
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 '
+					--+ CASE WHEN @sRateType = 'M' THEN N'墨1' WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN N'墨2' ELSE N'墨3' END
+					--+ N' 轉出 ' 
+					--+ CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) 
+					--+ N'萬 ' + @sExchangeCurrCode  
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 ' 
+					+ CASE WHEN @sRateType = 'M' THEN N'墨1' WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN N'墨2' ELSE N'墨3' END				
+					+ N' 轉出 ' 
+					+ CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) 
+					+ N'萬 ' + @sExchangeCurrCode 
+
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wAmount = (@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) 
+					,wCurrCode = @sExchangeCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = ISNULL((SELECT wFxRate FROM #sCurrList AS cl WHERE cl.wCurr = @sExchangeCurrCode AND cl.wToCurr = 'HKD'),'1')
+					,wRefNo = wRefNo
+
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' 
+					--+ CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) 
+					--+ N'萬 ' + @sExchangeCurrCode 
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' 
+					+ CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) 
+					+ N'萬 ' + @sExchangeCurrCode 
+
+					FROM vwBPlayTranDtl
+					WHERE 
+						wBPlayTranRID = @pBPlayTranRID
+						and wSeqNo = @sSeqNo
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
+
+					FOR XML PATH('DataSet'))
+
+					IF	(@sTestTransferCentre = 'Y')
+					BEGIN
+						SELECT N'存澳門2', @sXMLStr
+					END     
+
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'存澳門2',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11)) 
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 存澳門2',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
 								
-			END	
+				END	
 
+				--股東偷食月匯..上下數/佣金要 存澳門 -- 無凍結
+				IF (@sRateType = 'M' AND @sMthRateSecretPlayTranferBackAmt > 0 AND @sIsParticipantHoldMarker ='N')
+				BEGIN
+
+					----------------------------------扣當地---------------------------------------------
+													 --VS--
+					----------------------------------存當地----------------------------------------------
+
+					SET @sXMLStr = '';
+																																																																											
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter 	
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModel'), TYPE) ,
+				
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeInAgentParticipant
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt)
+					,wCurrCode = @sSettleCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRate * @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+				
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn1_AustraliaExChange 
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = @sLocalCompNo
+					,wCageCodeIn = @sLocalCageCodeIn
+					,wCounter = @sLocalCounter
+					,wAmount = ABS(@sMthRateSecretPlayTranferBackAmt)
+					,wCurrCode = @sSettleCurrCode
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRate * @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1 存入 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1 存入 ' + CAST(CONVERT(real,ABS(@sMthRateSecretPlayTranferBackAmt) /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
+
+					FOR XML PATH('DataSet'))
+
+					IF	(@sTestTransferCentre = 'Y')
+					BEGIN
+						SELECT N'月匯處理1', @sXMLStr
+					END   
+				
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯處理1',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11))  
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 月匯處理1',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
+
+
+					------------------------------------------------------------------------------------------------------------------------
+				
+					----------------------------------扣澳門---------------------------------------------
+													 --VS--
+					----------------------------------存澳門---------------------------------------------
+
+					SET @sXMLStr = '';
+																																																																											
+					SET @sXMLStr = (SELECT																																																																											 
+					(SELECT 
+					wMainCompNo	= @pMainCompNo
+					,wMainCageCodeIn = @pMainCageCodeIn
+					,wMainCounter = @pMainCounter
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wUpdBy	= @pUpdBy	
+					,wAuthBy = @pAuthBy
+					,wDepositor	= @sCustomerCName
+					,wCustomerRid = @sCustomerRid
+					,wIDNo = ''
+					,wFuncCd = 'spa.SetBPlayExchange'	
+					,wAgentCodeIn
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModel'), TYPE) ,
+				
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '1'
+					,wTranSeq = '1'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeIn1_AustraliaExChange
+					,wTransferTranType = 'FROM'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wAmount = (ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) 
+					,wCurrCode = @sExchangeCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1 轉出 ' 
+					--+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) 
+					--+ N'萬 ' + @sExchangeCurrCode  
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1 轉出 ' 
+					+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) 
+					+ N'萬 ' + @sExchangeCurrCode 
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					RunData = 'Y'					
+					,TranID = '1'
+					,DtlID = '2'
+					,wTranSeq = '2'
+					,RowID = 0
+					,wAgentCodeIn = @sAgentCodeInAgentParticipant
+					,wTransferTranType = 'TO'
+					,wTransferType = 'CHIP'
+					,wType = 'B'
+					,wCompNo = '95'	
+					,wCageCodeIn = (SELECT TOP 1 wCageCodeIn FROM mCage WHERE wCompNo = 95)
+					,wCounter = '1'
+					,wAmount = (ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) 
+					,wCurrCode = @sExchangeCurrCode 
+					,wFxRate = 1
+					,wFxRateToHKD = @sSourceFxRateHKD
+					,wRefNo = ''
+
+					--,wRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' 
+					--+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) 
+					--+ N'萬 ' + @sExchangeCurrCode 
+					,wRemark = N'' -- By Alfred, #OP19109
+					,wSysRemark = N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' 
+					+ CAST(CONVERT(real,(ABS(@sMthRateSecretPlayTranferBackAmt) * @sSourceFxRate) /10000) AS VARCHAR(50)) 
+					+ N'萬 ' + @sExchangeCurrCode 
+
+					FROM dbo.mAgent ma WITH (NOLOCK) WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+					FOR XML RAW('TransferModelDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '1'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE), 
+
+					(SELECT 
+					DtlID = '2'
+					,wStoreType = 'STORE_C'
+					FOR XML RAW('ChipTranDtl'), TYPE) 
+
+					FOR XML PATH('DataSet'))
+
+					IF	(@sTestTransferCentre = 'Y')
+					BEGIN
+						SELECT N'月匯處理2', @sXMLStr
+					END     
+
+					SET @sXMLStrLog = CONCAT(@sXMLStrLog,N'月匯處理2',CHAR(10),CHAR(11),@sXMLStr,CHAR(10),CHAR(11)) 
+
+					exec [spa].[SetTransferCentre] @sXMLStr,@sTestTransferCentre,'', 'N',@sGUID output,@pRtnCode output,@pErrMessage OUTPUT
+ 
+					IF @pRtnCode > 0 BEGIN
+ 
+						IF	(@sTestTransferCentreError = 'Y')
+						BEGIN
+							SELECT N'Error 月匯處理2',@sXMLStr
+						END
+        
+						RAISERROR (@pErrMessage, 16, 1);
+					END 
+								
+				END	
+			END
 			---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 			UPDATE eBPlayExchangeLog SET wRequestLog = @sXMLStrLog WHERE wBPlayRefNo = @sRefNo AND wStatus = 'A'
@@ -3192,7 +5976,6 @@ BEGIN
 		END
 		ELSE
 		BEGIN
-			
 
 			IF (@sIsRetruenHold > 0)
 			BEGIN
@@ -3212,10 +5995,10 @@ BEGIN
 			,'CR'
 			,wAgentCodeIn
 			,wAmount
-			,wRemark = CASE WHEN  @sIsSecretPlay = 'Y' THEN N'解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬'
-					ELSE N'B數單 ' + @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬  結算金額:上下數' + 
+			,wRemark = CASE WHEN @sIsSecretPlay = 'Y' THEN N'解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬'
+					ELSE N'B數單 ' + @sRefNo + N' - 解除凍結存款單 ' + wRefNo + ' :' + CAST(CONVERT(real,wAmount/10000) AS VARCHAR(50)) + N'萬 結算金額:上下數' + 
 						(CASE WHEN @pCapitalRealWinLoss <0 THEN N'客下' ELSE N'客上' END) + ' ' + CAST(abs(CONVERT(real,@pCapitalRealWinLoss/10000)) AS VARCHAR(50)) + N'萬' END
-			  
+			 
 			,@sAgentCode
 			,@sAgentCName
 			,wCurrCode
@@ -3225,15 +6008,13 @@ BEGIN
 			SET @sLoopStart = @sLoopStart + (SELECT COUNT(*) FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite)
 			END
 
-			--回M-------------------------------------------------------------------
-			/*
+			--回M (先扣 存卡 後回 IOU)
+			/**************************************************************
 			存回 / 柴 / 客下 才回
 			(客上即存回)
-			***** 總數化萬位再回M *****
-			***** 本金結算貨幣不同 要轉換 *****
-		
-			*/
-
+			***** 總數化萬位再回M >> 改為百位 OP#474 *****	
+			***** 本金結算貨幣不同 要轉換 *****		
+			***************************************************************/
 			IF (@sStoreLocal > 0 OR @swIsMaxIOU = 'Y' OR @pSettleRealWinLoss < 0 OR ISNULL(@pTelebetRtnAmt,0) > 0)
 			BEGIN
 
@@ -3253,7 +6034,7 @@ BEGIN
 					
 
 						-- OP#5732 凍柴回M 需要自動扣其他貨幣 (地區跟現時交收次序/貨幣先用同貨幣後HKD--CNY--PHP--AUD--KRW / 先SOTRE後WIN) (先存回戶口)
-						SELECT wAgentCodeIn, wCurrCode, SUM(wAmount) AS wHoldAmount, @sRtnM AS wRtnM, 0 AS wRealBal, 0 AS wRealHoldAmt, 0 AS wMissingAmt
+						SELECT wAgentCodeIn, wCurrCode, CAST(SUM(wAmount) AS NUMERIC(18, 4)) AS wHoldAmount, @sRtnM AS wRtnM, CAST(0 AS NUMERIC(18, 4)) AS wRealBal, CAST(0 AS NUMERIC(18, 4)) AS wRealHoldAmt, CAST(0 AS NUMERIC(18, 4)) AS wMissingAmt
 						INTO #AutoConvertHoldAmt_Display
 						FROM eCapitalTran WHERE wBPlayRefNo = @sRefNo AND wTranType = 'CS' AND wType = 'H' AND wStatus = 'O' AND wCompNo = @sGameSite AND wIOURefNo IS NOT NULL
 						GROUP BY wAgentCodeIn,wCurrCode
@@ -3265,7 +6046,7 @@ BEGIN
 						FROM #AutoConvertHoldAmt_Display acf	
 								
 						;WITH cteAgentbal AS (
-							SELECT bal.wAgentCodeIn,bal.wCurrCode,SUM(bal.wStoreCashChip) AS  wStoreCashChip , SUM(bal.wHoldChipAmt) AS wHoldChipAmt, 
+							SELECT bal.wAgentCodeIn,bal.wCurrCode,SUM(bal.wStoreCashChip) AS wStoreCashChip , SUM(bal.wHoldChipAmt) AS wHoldChipAmt, 
 							(SELECT TOP 1 wFxRate FROM #sCurrList scl WHERE scl.wCurr = bal.wCurrCode AND scl.wToCurr = @sRtnCurrCode) AS wConvertFxRate,
 							SUM(bal.wChip_Win) AS wChip_Win,
 							SUM(bal.wChip_Store) AS wChip_Store
@@ -3275,18 +6056,18 @@ BEGIN
 							GROUP BY bal.wAgentCodeIn, bal.wCurrCode
 						)
 								
-						SELECT bal.wAgentCodeIn,bal.wCurrCode, bal.wStoreCashChip , bal.wHoldChipAmt, bal.wConvertFxRate,
-						FLOOR(CASE WHEN bal.wCurrCode = @sRtnCurrCode OR bal.wChip_Win <= 0 THEN 0 ELSE 
+						SELECT bal.wAgentCodeIn,bal.wCurrCode, CAST(bal.wStoreCashChip AS NUMERIC(18, 4)) AS wStoreCashChip, CAST(bal.wHoldChipAmt AS NUMERIC(18, 4)) AS wHoldChipAmt, bal.wConvertFxRate,
+						CAST(FLOOR(CASE WHEN bal.wCurrCode = @sRtnCurrCode OR bal.wChip_Win <= 0 THEN 0 ELSE 
 						CASE WHEN (bal.wChip_Win - bal.wHoldChipAmt) > 0 THEN (bal.wChip_Win - bal.wHoldChipAmt) ELSE 0 END * wConvertFxRate
-						END) AS wConvertAmt_Win,
+						END) AS NUMERIC(18, 4)) AS wConvertAmt_Win,
 
-						FLOOR(CASE WHEN bal.wCurrCode = @sRtnCurrCode OR bal.wChip_Store <= 0 THEN 0 ELSE 
+						CAST(FLOOR(CASE WHEN bal.wCurrCode = @sRtnCurrCode OR bal.wChip_Store <= 0 THEN 0 ELSE 
 						(bal.wChip_Store - CASE WHEN bal.wChip_Win >= bal.wHoldChipAmt THEN 0 ELSE bal.wHoldChipAmt - bal.wChip_Win END) * wConvertFxRate 
-						END) AS wConvertAmt_Store
+						END) AS NUMERIC(18, 4)) AS wConvertAmt_Store
 
 						INTO #TmpAgentBal_Exchange_Display
 						FROM cteAgentbal bal 
-						                        
+						            
 						--SELECT * FROM #TmpAgentBal_Exchange_Display
 						
 						UPDATE acf SET acf.wRealHoldAmt = wHoldChipAmt - wHoldAmount
@@ -3324,7 +6105,7 @@ BEGIN
 						scs.wRealConvertAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt_org THEN @sMissingAmt_org ELSE scs.wConvertAmt END,
 						@sMissingAmt_org = CASE WHEN @sMissingAmt != @sMissingAmt_org THEN @sMissingAmt ELSE @sMissingAmt_org END, 
 						@sMissingAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt THEN 0 ELSE @sMissingAmt - scs.wConvertAmt END						
-                        FROM #sConvertAmtList scs
+						FROM #sConvertAmtList scs
 						
 						--SELECT * FROM #sConvertAmtList
 
@@ -3335,7 +6116,7 @@ BEGIN
 						cal.RowNum = @sConvertAmtList_NewOrder
 						,@sConvertAmtList_NewOrder = @sConvertAmtList_NewOrder + 1
 						FROM #sConvertAmtList cal
-                        
+            
 						--SELECT * FROM #sConvertAmtList
 
 						IF @sLoopCount > 0
@@ -3409,6 +6190,340 @@ BEGIN
 					SELECT @sRtnM = SUM(wTranAmt) FROM #TmpSettleData WHERE wTranAgentCodeIn = @sAgentCodeIn
 					SET @sRtnM = ROUND(@sRtnM,@sIOURtnDigit,1)
 				END
+				
+				--HOLD卡出M 需全回
+				IF (ISNULL(@swIsMaxIOU,'N') = 'N' AND @sIsHoldStoreMarker = 'Y') 
+				BEGIN
+
+					--回M 總數
+					SELECT @sRtnM = SUM(wAmount) ,
+					@sRtnCurrCode = ei.wCurrCode
+					FROM #sIOUTran_refno ei WHERE 
+					ei.wBPlayRefNo = @sRefNo
+					AND isnull(wIsVoid,'N') = 'N'
+					AND wStatus = 'O'
+					AND wTranType in ('CIO','IO','SO')
+					AND ei.wRollSource = 'HOLD_STORE'
+					GROUP BY ei.wCurrCode
+					
+					SELECT ct.wAgentCodeIn, ct.wCurrCode AS wCurrCode, SUM(ct.wAmount) AS wHoldAmount, @sRtnM AS wRtnM, CONVERT(DECIMAL(22,6),0) AS wRealBal, CONVERT(DECIMAL(22,6),0) AS wRealHoldAmt, CONVERT(DECIMAL(22,6),0) AS wMissingAmt
+					INTO #AutoConvertHoldAmt_Display_HS
+					FROM eCapitalTran ct
+					INNER JOIN #sIOUTran_refno iou
+					ON ct.wIOURefNo = iou.wRefNo
+					AND iou.wStatus = 'O'
+					AND iou.wTranType in ('CIO','IO','SO')
+					WHERE ct.wBPlayRefNo = @sRefNo AND ct.wTranType = 'CS' AND ct.wType = 'H' AND ct.wStatus = 'O' AND ct.wCompNo = @sGameSite AND ct.wIOURefNo IS NOT NULL
+					GROUP BY ct.wAgentCodeIn, ct.wCurrCode
+
+					--回M 總數扣減上下數 = 實際需要提卡回M 數字
+					DECLARE @sRtnM_Display_HS NUMERIC(18,4) = @sRtnM - (SELECT ISNULL(SUM(wTranAmt),0) FROM #TmpSettleData WHERE wTranAgentCodeIn = (SELECT DISTINCT wAgentCodeIn FROM #AutoConvertHoldAmt_Display_HS))
+						- ISNULL(@sStoreLocal ,0) - ISNULL(@pTelebetRtnAmt,0)
+
+					UPDATE acf SET wRtnM = @sRtnM_Display_HS
+					FROM #AutoConvertHoldAmt_Display_HS acf	
+
+					--SELECT @sRtnM AS [@sRtnM], @sRtnCurrCode AS [@sRtnCurrCode], @sRtnM_Display_HS AS [@sRtnM_Display_HS], @sSourceFxRate AS [@sSourceFxRate];
+				
+
+					--存卡結餘
+					;WITH cteAgentbal AS (						
+
+						SELECT bal.wAgentCodeIn,bal.wCurrCode,SUM(bal.wStoreCashChip) AS wStoreCashChip , SUM(bal.wHoldChipAmt) AS wHoldChipAmt, 
+
+						(SELECT TOP 1 CASE WHEN @sRateType = 'D' THEN wFxRate  ELSE (1 / @sSourceFxRate) * wFxRate END   
+						FROM #sCurrList scl 
+						WHERE scl.wCurr = bal.wCurrCode 
+						AND scl.wToCurr = CASE WHEN @sRateType = 'D' THEN @sRtnCurrCode ELSE @sSourceCurrCode END) AS wConvertFxRate,
+
+						SUM(bal.wChip_Win) AS wChip_Win,
+						SUM(bal.wChip_Store) AS wChip_Store
+
+						FROM dbo.mAgentBal bal 
+						WHERE bal.wAgentCodeIn IN (SELECT DISTINCT wAgentCodeIn FROM #AutoConvertHoldAmt_Display_HS)
+						--AND (@sRateType = 'D' OR (@sRateType = 'M' AND @sSettleCurrCode <> bal.wCurrCode))
+						GROUP BY bal.wAgentCodeIn, bal.wCurrCode
+
+
+					), cteData AS (
+						SELECT cte.wAgentCodeIn,
+							cte.wCurrCode,
+							SUM(cte.wStoreCashChip) AS wStoreCashChip,
+							SUM(cte.wHoldChipAmt) AS wHoldChipAmt,
+							cte.wConvertFxRate,
+							SUM(cte.wChip_Win) AS wChip_Win,
+							SUM(cte.wChip_Store) AS wChip_Store
+						FROM cteAgentbal cte
+						GROUP BY cte.wAgentCodeIn,
+							cte.wCurrCode,
+							cte.wConvertFxRate
+					)
+
+					SELECT bal.wAgentCodeIn,bal.wCurrCode, bal.wStoreCashChip , bal.wHoldChipAmt, bal.wConvertFxRate,
+					FLOOR(CASE WHEN (bal.wCurrCode = @sRtnCurrCode AND  @sRtnCurrCode = @sSourceCurrCode) OR bal.wChip_Win <= 0 THEN 0 ELSE 
+					CASE WHEN (bal.wChip_Win - bal.wHoldChipAmt + acf.wHoldAmount) > 0 THEN (bal.wChip_Win - bal.wHoldChipAmt + acf.wHoldAmount) ELSE 0 END * wConvertFxRate
+					END) AS wConvertAmt_Win,
+
+					FLOOR(CASE WHEN (bal.wCurrCode = @sRtnCurrCode AND  @sRtnCurrCode = @sSourceCurrCode) OR bal.wChip_Store <= 0 THEN 0 ELSE 
+					(bal.wChip_Store - CASE WHEN (bal.wChip_Win - bal.wHoldChipAmt + acf.wHoldAmount) > 0 THEN 0 ELSE (bal.wChip_Win - bal.wHoldChipAmt + acf.wHoldAmount) * -1 END) * wConvertFxRate 
+					END) AS wConvertAmt_Store
+					INTO #TmpAgentBal_Exchange_Display_HS
+					FROM cteData bal 
+					LEFT JOIN #AutoConvertHoldAmt_Display_HS acf
+					ON bal.wCurrCode = acf.wCurrCode
+					AND bal.wAgentCodeIn = acf.wAgentCodeIn
+						            
+					--SELECT * FROM #TmpAgentBal_Exchange_Display_HS
+
+					--計算相同貨幣直接回M 不足額
+					--如果wMissingAmt = 負數則有足夠餘額
+					UPDATE acf SET acf.wRealHoldAmt = wHoldChipAmt - wHoldAmount
+					, wRealBal = mab.wStoreCashChip - (wHoldChipAmt - wHoldAmount)
+					, wMissingAmt = @sRtnM_Display_HS - ((mab.wStoreCashChip - (wHoldChipAmt - wHoldAmount)) * CASE WHEN @sRtnCurrCode <> acf.wCurrCode THEN mab.wConvertFxRate ELSE 1 END)
+					FROM #AutoConvertHoldAmt_Display_HS acf
+					INNER JOIN #TmpAgentBal_Exchange_Display_HS mab 
+					ON acf.wAgentCodeIn = mab.wAgentCodeIn
+					AND mab.wCurrCode = acf.wCurrCode;
+					
+					--SELECT * FROM #AutoConvertHoldAmt_Display_HS
+						
+					--其餘貨幣可回M金額
+					UPDATE scs SET 
+					scs.wAgentCodeIn = bal.wAgentCodeIn,
+					scs.wConvertAmt = CASE WHEN scs.wStoreType = 'STORE_C' THEN bal.wConvertAmt_Store ELSE bal.wConvertAmt_Win END ,
+					scs.wFxRate = bal.wConvertFxRate
+					FROM #sConvertAmtList scs
+					INNER JOIN #TmpAgentBal_Exchange_Display_HS bal
+					ON scs.wCurrCode = bal.wCurrCode
+					AND (bal.wConvertAmt_Win > 0 OR bal.wConvertAmt_Store > 0)
+
+					DELETE FROM #sConvertAmtList WHERE wConvertAmt = 0
+
+					--SELECT * FROM #sConvertAmtList
+
+
+					IF (SELECT SUM(wConvertAmt) FROM #sConvertAmtList) < (SELECT SUM(wMissingAmt) FROM #AutoConvertHoldAmt_Display_HS)
+					BEGIN
+						SET @pErrMessage = N'結存不足以回M'
+						RAISERROR (@pErrMessage, 16, 1);
+					END
+					;				
+
+				
+					--SELECT 1,* FROM #sConvertAmtList
+
+					--Update Month Rate CurrCode first
+					IF @sRateType = 'M' AND @sRtnCurrCode != @sSourceCurrCode
+					BEGIN
+						SELECT @sMissingAmt = SUM(wRtnM), @sMissingAmt_org = SUM(wRtnM) FROM #AutoConvertHoldAmt_Display_HS
+
+						UPDATE scs SET
+						scs.wRealConvertAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt_org THEN @sMissingAmt_org ELSE scs.wConvertAmt END,
+						@sMissingAmt_org = CASE WHEN @sMissingAmt != @sMissingAmt_org THEN @sMissingAmt ELSE @sMissingAmt_org END, 
+						@sMissingAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt THEN 0 ELSE @sMissingAmt - scs.wConvertAmt END						
+						FROM #sConvertAmtList scs WHERE scs.wCurrCode = @sSourceCurrCode
+					END
+
+					SELECT @sMissingAmt = SUM(wMissingAmt), @sMissingAmt_org = SUM(wMissingAmt) FROM #AutoConvertHoldAmt_Display_HS
+
+					UPDATE scs SET
+					scs.wRealConvertAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt_org THEN @sMissingAmt_org ELSE scs.wConvertAmt END,
+					@sMissingAmt_org = CASE WHEN @sMissingAmt != @sMissingAmt_org THEN @sMissingAmt ELSE @sMissingAmt_org END, 
+					@sMissingAmt = CASE WHEN scs.wConvertAmt >= @sMissingAmt THEN 0 ELSE @sMissingAmt - scs.wConvertAmt END						
+					FROM #sConvertAmtList scs WHERE scs.wCurrCode != @sSourceCurrCode
+	
+					--SELECT 2,* FROM #sConvertAmtList
+
+					----------------------------------------------																
+
+					--Reorder
+					;WITH cteData AS (
+						SELECT ROW_NUMBER() OVER (ORDER BY CASE WHEN cal.wCurrCode = @sRtnCurrCode THEN 0 ELSE 1 END, RowNum) AS RN, 
+						cal.RowNum 
+						FROM #sConvertAmtList cal
+					)
+					UPDATE cal SET 
+					cal.RowNum = RN
+					FROM #sConvertAmtList cal
+					INNER JOIN cteData cd ON cd.RowNum = cal.RowNum;
+										            
+					--SELECT * FROM #sConvertAmtList
+					SET @sLoopCount = 0
+					SELECT @sLoopCount = COUNT(*) FROM #sConvertAmtList WHERE wRealConvertAmt > 0 AND wCurrCode = @sRtnCurrCode AND @sRateType = 'M';
+					IF @sLoopCount > 0
+					BEGIN 
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode 
+						,wGUID)
+						SELECT 
+						RowNum + 2500
+						,'CR'
+						,cal.wAgentCodeIn
+						,FLOOR(cal.wRealConvertAmt / cal.wFxRate)
+						,CONCAT(@sAgentCode, N' 貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,ma.wAgentCode
+						,ma.wCName
+						,cal.wCurrCode
+						,''
+						FROM #sConvertAmtList cal 
+						INNER JOIN dbo.mAgent ma
+						ON cal.wAgentCodeIn = ma.wAgentCodeIn
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode = @sRtnCurrCode
+						ORDER BY cal.RowNum
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode 
+						,wGUID)
+						SELECT 
+						RowNum + 2510
+						,'CS'
+						,@sAgentCodeIn_ExChangeDiff
+						,FLOOR(cal.wRealConvertAmt / cal.wFxRate)
+						,CONCAT(@sAgentCode, N' 貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,ma.wAgentCode
+						,ma.wCName
+						,cal.wCurrCode
+						,''
+						FROM #sConvertAmtList cal 
+						INNER JOIN dbo.mAgent ma
+						ON @sAgentCodeIn_ExChangeDiff = ma.wAgentCodeIn
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode = @sRtnCurrCode
+						ORDER BY cal.RowNum
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode 
+						,wGUID)
+						SELECT 
+						RowNum + 2520
+						,'CR'
+						,@sAgentCodeIn_ExChangeDiff
+						,wRealConvertAmt
+						,CONCAT(@sAgentCode, N' 貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,ma.wAgentCode
+						,ma.wCName
+						,@sRtnCurrCode
+						,''
+						FROM #sConvertAmtList cal 
+						INNER JOIN dbo.mAgent ma
+						ON @sAgentCodeIn_ExChangeDiff = ma.wAgentCodeIn
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode = @sRtnCurrCode
+						ORDER BY cal.RowNum
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode 
+						,wGUID)
+						SELECT 
+						RowNum + 2530
+						,'CS'
+						,cal.wAgentCodeIn
+						,wRealConvertAmt
+						,CONCAT(@sAgentCode, N' 貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,ma.wAgentCode
+						,ma.wCName
+						,@sRtnCurrCode
+						,''
+						FROM #sConvertAmtList cal 
+						INNER JOIN dbo.mAgent ma
+						ON cal.wAgentCodeIn = ma.wAgentCodeIn
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode = @sRtnCurrCode
+						ORDER BY cal.RowNum
+					END
+
+					SET @sLoopCount = 0
+					SELECT @sLoopCount = COUNT(*) FROM #sConvertAmtList WHERE wRealConvertAmt > 0 AND wCurrCode != @sRtnCurrCode;
+					IF @sLoopCount > 0
+					BEGIN 
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode 
+						,wGUID)
+						SELECT 
+						RowNum + 2600
+						,'CR'
+						,cal.wAgentCodeIn
+						,FLOOR(cal.wRealConvertAmt / cal.wFxRate)
+						,CONCAT(@sAgentCode, N' 貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,ma.wAgentCode
+						,ma.wCName
+						,cal.wCurrCode
+						,''
+						FROM #sConvertAmtList cal 
+						INNER JOIN dbo.mAgent ma
+						ON cal.wAgentCodeIn = ma.wAgentCodeIn
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode != @sRtnCurrCode
+						ORDER BY cal.RowNum
+
+						INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode 
+						,wGUID)
+						SELECT 
+						RowNum + 2650
+						,'CS'
+						,cal.wAgentCodeIn
+						,wRealConvertAmt
+						,CONCAT(@sAgentCode, N' 貨幣轉換 - ',CAST(CONVERT(REAL,FLOOR(cal.wRealConvertAmt / cal.wFxRate)/10000) AS VARCHAR(50)), N'萬 ',cal.wCurrCode ,N' 兌換成 ', CAST(CONVERT(REAL,cal.wRealConvertAmt/10000) AS VARCHAR(50)), N'萬 ', @sRtnCurrCode , N' 匯率為 :', CAST(CONVERT(REAL,cal.wFxRate) AS VARCHAR(50)))
+						,ma.wAgentCode
+						,ma.wCName
+						,@sRtnCurrCode
+						,''
+						FROM #sConvertAmtList cal 
+						INNER JOIN dbo.mAgent ma
+						ON cal.wAgentCodeIn = ma.wAgentCodeIn
+						WHERE wRealConvertAmt > 0
+						AND wCurrCode != @sRtnCurrCode
+						ORDER BY cal.RowNum
+					END
+
+					-------------------------------------------------------------------------------------------------------------------------
+				END
 
 				SET @sRtnM = @sRtnM + ISNULL(@pTelebetRtnAmt,0)
 
@@ -3418,7 +6533,7 @@ BEGIN
 				SELECT 
 				RowID,wRefNo,
 				CASE WHEN wAmount - wMaxIOUHoldAmt - wTotSetAmt > 0 THEN wAmount - wMaxIOUHoldAmt - wTotSetAmt ELSE 0 END,
-				CASE WHEN wAmount - wTotSetAmt > wMaxIOUHoldAmt  THEN wMaxIOUHoldAmt ELSE wAmount - wTotSetAmt END AS wMaxIOUHoldAmt
+				CASE WHEN wAmount - wTotSetAmt > wMaxIOUHoldAmt THEN wMaxIOUHoldAmt ELSE wAmount - wTotSetAmt END AS wMaxIOUHoldAmt
 				FROM #sIOUTran_refno WHERE wBPlayRefNo = @sRefNo 
 				AND isnull(wIsVoid,'N') = 'N'
 				AND wStatus = 'O'
@@ -3438,7 +6553,7 @@ BEGIN
 				UPDATE #TmpIOULst SET
 				wNewRowID = @sLoopStart - 1 ,
 				@sLoopStart = @sLoopStart + 1
-				WHERE wRtnAmt > 0
+				--WHERE wRtnAmt > 0
 
 				INSERT INTO #ResulteChipTran
 				(RowID
@@ -3455,7 +6570,7 @@ BEGIN
 				,'CR'
 				,@sAgentCodeIn
 				,CASE WHEN @sCapitalCurrCode <> @sSettleCurrCode THEN wRtnAmt * @sCapitalFxRate / @sCapitalFxRateDiv ELSE wRtnAmt END 
-				--,CASE WHEN  @sIsSecretPlay = 'Y' THEN '' ELSE N'B數單 ' + @sRefNo + ' - ' END + @sAgentCode + N' 回M單 ' + tmp.wRefNo + ' ' + CAST(CONVERT(real,wRtnAmt/10000) AS VARCHAR(50)) + N'萬, 餘 ' + CAST(CONVERT(real,(tmp.wAmount + tmp.wMaxIOUHoldAmt - wRtnAmt)/10000) AS VARCHAR(50)) + N'萬'
+				--,CASE WHEN @sIsSecretPlay = 'Y' THEN '' ELSE N'B數單 ' + @sRefNo + ' - ' END + @sAgentCode + N' 回M單 ' + tmp.wRefNo + ' ' + CAST(CONVERT(real,wRtnAmt/10000) AS VARCHAR(50)) + N'萬, 餘 ' + CAST(CONVERT(real,(tmp.wAmount + tmp.wMaxIOUHoldAmt - wRtnAmt)/10000) AS VARCHAR(50)) + N'萬'
 				,@sAgentCode + N' 回M單 ' + tmp.wRefNo + ' ' + CAST(CONVERT(real,wRtnAmt/10000) AS VARCHAR(50)) + N'萬, 餘 ' + CAST(CONVERT(real,(tmp.wAmount + tmp.wMaxIOUHoldAmt - wRtnAmt)/10000) AS VARCHAR(50)) + N'萬'
 				,@sAgentCode
 				,@sAgentCName
@@ -3463,17 +6578,100 @@ BEGIN
 				,''
 				FROM eIOUTran iou
 					INNER JOIN #TmpIOULst tmp ON iou.RowID = tmp.RowID				
-				WHERE wRtnAmt > 0
+				WHERE wRtnAmt > 0;
+				
+				--上線的佔成交收先用作凍結同場M單
+				IF (SELECT SUM(ISNULL(wAmount, 0) + ISNULL(wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) FROM #TmpIOULst) > 0 AND (SELECT SUM(ISNULL(wTranAmt, 0)) FROM #TmpSettleData WHERE wTranAgentCodeIn = @sAgentCodeInAgentParticipant AND wType = 'CAPITAL') > 0
+				BEGIN
+					SET @sIsParticipantHoldMarker = 'Y'					
 
+					--上線 上下數
+					SELECT	@sTranAmt = SUM(tmp.wTranAmt)
+                    FROM #TmpSettleData tmp
+					WHERE tmp.wTranAgentCodeIn = @sAgentCodeInAgentParticipant
+					AND tmp.wType = 'CAPITAL';
+
+					WITH cteDataSource AS (
+						SELECT tmp.wNewRowID,
+						iou.wTranType,
+						iou.wIOUType,
+						iou.wCurrCode,
+						tmp.wRefNo,
+						tmp.RowID,
+						CASE WHEN (@sTranAmt > SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID)) 
+							THEN (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) 
+							WHEN (@sTranAmt > (SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID) - (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)))) 
+							THEN @sTranAmt - (SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID) - (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0))) 
+						ELSE 0 END AS wCashChip, --不停按借貸單扣數
+						N'[貸款單號 ' + CASE iou.wTranType WHEN 'SO' THEN 'M' WHEN 'IO' THEN 'U' WHEN 'CIO' THEN N'公司U' ELSE '' END + '#' + tmp.wRefNo + N' 金額(萬) ' +
+						CONVERT(NVARCHAR(20),CONVERT(REAL,
+						CASE WHEN (@sTranAmt > SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID)) 
+							THEN (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) 
+							WHEN (@sTranAmt > (SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID) - (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)))) 
+							THEN @sTranAmt - (SUM(ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) OVER (ORDER BY tmp.RowID) - (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0))) 
+						ELSE 0 END / 10000)) + ' ' + iou.wCurrCode + ']' AS wRemark
+						FROM eIOUTran iou
+							INNER JOIN #TmpIOULst tmp ON iou.RowID = tmp.RowID
+						WHERE (ISNULL(tmp.wAmount, 0) + ISNULL(tmp.wMaxIOUHoldAmt, 0) - ISNULL(wRtnAmt, 0)) > 0
+					), cteData AS (
+						SELECT * FROM cteDataSource WHERE cteDataSource.wCashChip > 0
+					)
+
+					INSERT INTO #ResulteChipTran
+						(RowID
+						,wTranType
+						,wAgentCodeIn
+						,wCashChip
+						,wRemark
+						,wAgentCode
+						,wCName
+						,wCurrCode
+						,wGUID)
+					SELECT cd.wNewRowID + 3500,
+					'CR',
+					@sAgentCodeInAgentParticipant,
+					cd.wCashChip,
+					N'[提取 ' + ma.wAgentCode_Display + N' 金額(萬) ' + CONVERT(NVARCHAR(20),CONVERT(REAL,@sTranAmt / 10000)) + ' ' + cd.wCurrCode + N'][新增凍結借貸卡 金額(萬) ' + CONVERT(NVARCHAR(20),CONVERT(REAL,@sTranAmt / 10000)) + ' ' + cd.wCurrCode + ']' + STUFF((SELECT CHAR(13)+CHAR(10) + cdx.wRemark FROM cteData cdx FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 1, ''),
+					ma.wAgentCode,
+					ma.wCName,
+					cd.wCurrCode,
+					''
+                    FROM cteData cd
+					INNER JOIN dbo.mAgent ma ON 1 = 1 AND ma.wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					--UNION ALL
+
+					--SELECT cd.wNewRowID + 3600,
+					--'CS',
+					--@sAgentCodeInAgentParticipant,
+					--cd.wCashChip,
+					--N'[提取 ' + ma.wAgentCode_Display + N' 金額(萬) ' + CONVERT(NVARCHAR(20),CONVERT(REAL,@sTranAmt / 10000)) + ' ' + cd.wCurrCode + N'][新增凍結借貸卡 金額(萬) ' + CONVERT(NVARCHAR(20),CONVERT(REAL,@sTranAmt / 10000)) + ' ' + cd.wCurrCode + ']' + STUFF((SELECT CHAR(13)+CHAR(10) + cdx.wRemark FROM cteData cdx FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 1, ''),
+					--ma.wAgentCode,
+					--ma.wCName,
+					--cd.wCurrCode,
+					--''
+     --               FROM cteData cd
+					--INNER JOIN dbo.mAgent ma ON 1 = 1 AND ma.wAgentCodeIn = @sAgentCodeInAgentParticipant;
+										
+				END;				              
 			END
 
-			------------------------------------------------------------------------------------------------------------------------------------------------------------------
+			--匯差----------------------------------------------------------------------------------------------------------------------------------------------------------------
 			
+			--Agent 
 			SET @sExChangeDiffAmt = isnull(@sStoreLocal,0) - 
 			CASE WHEN @sCapitalCurrCode <> @sSettleCurrCode THEN ISNULL(@sIOUCount,0) * @sCapitalFxRate / @sCapitalFxRateDiv ELSE ISNULL(@sIOUCount,0) END - 
-			(SELECT isnull(SUM(wTranAmt),0) FROM #TmpSettleData WHERE wType = 'CAPITAL' AND wRecAgentCodeIn = @sAgentCodeIn)
+			(SELECT isnull(SUM(wTranAmt),0) FROM #TmpSettleData WHERE wType IN ('CAPITAL','COMMISSION') AND wRecAgentCodeIn = @sAgentCodeIn)
+			
 
-			-- 匯差
+			-- 客下+回M有額數---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+			IF	(@sIsStoreLocal = 'N' AND @sExChangeDiffAmt < 0 AND ISNULL(@sIOUCount,0) > @sRtnM)
+			BEGIN 
+				SET @sExChangeDiffAmt = (ISNULL(@sStoreLocal,0) - (SELECT isnull(SUM(wTranAmt),0) FROM #TmpSettleData WHERE wType = 'CAPITAL' AND wRecAgentCodeIn = @sAgentCodeIn)) - @sRtnM
+			END
+			
+			-- 匯差---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+			-- tick 存本地 & 有存回金額
 			IF (@pSettleRealWinLoss > 0 AND @sStoreLocal > 0 AND @sExChangeDiff != 0 AND @sIsStoreLocal = 'Y')
 			BEGIN	
 		
@@ -3491,7 +6689,7 @@ BEGIN
 				@sLoopStart + 4000
 				,CASE WHEN @sExChangeDiff > 0 THEN 'CS' ELSE 'CR' END
 				,@sAgentCodeIn
-				,@sExChangeDiffAmt * abs(@sExChangeDiff)  
+				,@sExChangeDiffAmt * abs(@sExChangeDiff) 
 				,N'B數單 ' + @sRefNo + N' - 匯差 ' + @sAgentCode + CASE WHEN @sExChangeDiff > 0 THEN N' 存入 ' ELSE N' 轉出 ' END + CAST(CONVERT(real,(@sExChangeDiffAmt * abs(@sExChangeDiff) )/10000) AS VARCHAR(50)) 
 				+ N'萬 匯差率 ' + CAST(CONVERT(real,@sExChangeDiff) AS VARCHAR(50)) + N' 本地存款 ' + CAST(CONVERT(real,@sExChangeDiffAmt/10000) AS VARCHAR(50)) + N'萬'
 				,@sAgentCode
@@ -3514,8 +6712,8 @@ BEGIN
 				@sLoopStart + 5000
 				,CASE WHEN @sExChangeDiff < 0 THEN 'CS' ELSE 'CR' END
 				,@sAgentCodeIn_ExChangeDiff
-				,@sExChangeDiffAmt * abs(@sExChangeDiff)  
-				,N'B數單 ' + @sRefNo + N' - 匯差  海匯1 ' + CASE WHEN @sExChangeDiff < 0 THEN N' 存入 ' ELSE N' 轉出 ' END + CAST(CONVERT(real,(@sExChangeDiffAmt * abs(@sExChangeDiff) ) /10000) AS VARCHAR(50)) 
+				,@sExChangeDiffAmt * abs(@sExChangeDiff) 
+				,N'B數單 ' + @sRefNo + N' - 匯差 海匯1 ' + CASE WHEN @sExChangeDiff < 0 THEN N' 存入 ' ELSE N' 轉出 ' END + CAST(CONVERT(real,(@sExChangeDiffAmt * abs(@sExChangeDiff) ) /10000) AS VARCHAR(50)) 
 				+ N'萬 匯差率' + CAST(CONVERT(real,@sExChangeDiff) AS VARCHAR(50)) + N' 本地存款 ' + CAST(CONVERT(real,@sExChangeDiffAmt/10000) AS VARCHAR(50)) + N'萬'
 				,N'海匯1'
 				,N'海匯1'
@@ -3525,36 +6723,38 @@ BEGIN
 			
 			END
 
-
 			--韓國 存澳門 -------------------------------------------------------------------------------------------------------------------
-			IF (@sIsStoreLocal = 'N' and @sExChangeDiffAmt > 0 AND @sGameSite in ('35','42'))
+			IF (@sGameSite in ('35','42'))
 			BEGIN
-
-				----------------------------------扣當地---------------------------------------------
-				INSERT INTO #ResulteChipTran
-				(RowID
-				,wTranType
-				,wAgentCodeIn
-				,wCashChip
-				,wRemark
-				,wAgentCode
-				,wCName
-				,wCurrCode
-				,wGUID)
-				SELECT 
-				@sLoopStart + 6000
-				,'CR'
-				,@sAgentCodeIn
-				,@sExChangeDiffAmt
-				,N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-				,@sAgentCode
-				,@sAgentCName
-				,@sSettleCurrCode
-				,''
-				SET @sLoopStart = @sLoopStart + 1
-
-				IF (@sSettleCurrCode = 'CNY')
+				--AGENT 存回/上下數 存澳門------------------------------------------------------------------------------------------------------------------------------
+				-- 無 tick 存本地 & 韓國先會做, 存落中央賬房
+				IF (@sIsStoreLocal = 'N' and @sExChangeDiffAmt > 0 )
 				BEGIN
+
+					----------------------------------扣當地---------------------------------------------
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 6000
+					,'CR'
+					,@sAgentCodeIn
+					,@sExChangeDiffAmt
+					,N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,@sAgentCode
+					,@sAgentCName
+					,@sSettleCurrCode
+					,''
+					SET @sLoopStart = @sLoopStart + 1
+
+
 					INSERT INTO #ResulteChipTran
 					(RowID
 					,wTranType
@@ -3568,43 +6768,18 @@ BEGIN
 					SELECT 
 					@sLoopStart + 6100
 					,'CS'
-					,@sAgentCodeIn10_KoreaExChange
+					,CASE WHEN @sRateType = 'D' THEN @sAgentCodeIn10_KoreaExChange ELSE @sAgentCodeIn11_KoreaExChange END 
 					,@sExChangeDiffAmt
-					,N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門  韓國10  存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-					,N'韓國10'
-					,N'韓國10'
+					,N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 ' + CASE WHEN @sRateType = 'D' THEN N'韓國10' ELSE N'韓國11' END + N' 存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,CASE WHEN @sRateType = 'D' THEN N'韓國10' ELSE N'韓國11' END 
+					,CASE WHEN @sRateType = 'D' THEN N'韓國10' ELSE N'韓國11' END 
 					,@sSettleCurrCode
 					,''
-				END
-				ELSE
-				BEGIN
-					INSERT INTO #ResulteChipTran
-					(RowID
-					,wTranType
-					,wAgentCodeIn
-					,wCashChip
-					,wRemark
-					,wAgentCode
-					,wCName
-					,wCurrCode
-					,wGUID)
-					SELECT 
-					@sLoopStart + 6100
-					,'CS'
-					,@sAgentCodeIn11_KoreaExChange
-					,@sExChangeDiffAmt
-					,N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門  韓國11  存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-					,N'韓國11'
-					,N'韓國11'
-					,@sSettleCurrCode
-					,''
-				END
-				SET @sLoopStart = @sLoopStart + 1
-				----------------------------------存澳門---------------------------------------------
+
+					SET @sLoopStart = @sLoopStart + 1
+
+					----------------------------------存澳門---------------------------------------------
 				
-				IF (@sSettleCurrCode = 'CNY')
-				BEGIN
-
 					INSERT INTO #ResulteChipTran
 					(RowID
 					,wTranType
@@ -3618,57 +6793,14 @@ BEGIN
 					SELECT 
 					@sLoopStart + 6200
 					,'CR'
-					,@sAgentCodeIn10_KoreaExChange
-					,@sExChangeDiffAmt
-					,N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門  韓國10  轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬 CNY' 
-					,N'韓國10'
-					,N'韓國10'
-					,'CNY'
-					,''
-					SET @sLoopStart = @sLoopStart + 1
+					,CASE WHEN @sRateType = 'D' THEN @sAgentCodeIn10_KoreaExChange ELSE @sAgentCodeIn11_KoreaExChange END 
+					,@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)
+					,N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 ' + CASE WHEN @sRateType = 'D' THEN N'韓國10' ELSE N'韓國11' END 
+					+ N' 轉出 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' 
+					+ @sExchangeCurrCode 
 
-					INSERT INTO #ResulteChipTran
-					(RowID
-					,wTranType
-					,wAgentCodeIn
-					,wCashChip
-					,wRemark
-					,wAgentCode
-					,wCName
-					,wCurrCode
-					,wGUID)
-					SELECT 
-					@sLoopStart + 6300
-					,'CS'
-					,@sAgentCodeIn
-					,@sExChangeDiffAmt 
-					,N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬 CNY' 
-					,@sAgentCode
-					,@sAgentCName
-					,'CNY'
-					,''
-				END
-				ELSE
-				BEGIN
-
-					INSERT INTO #ResulteChipTran
-					(RowID
-					,wTranType
-					,wAgentCodeIn
-					,wCashChip
-					,wRemark
-					,wAgentCode
-					,wCName
-					,wCurrCode
-					,wGUID)
-					SELECT 
-					@sLoopStart + 6200
-					,'CR'
-					,@sAgentCodeIn11_KoreaExChange
-					,@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)
-					,N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門  韓國11  轉出 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
-					,N'韓國11'
-					,N'韓國11'
+					,CASE WHEN @sRateType = 'D' THEN N'韓國10' ELSE N'韓國11' END 
+					,CASE WHEN @sRateType = 'D' THEN N'韓國10' ELSE N'韓國11' END 
 					,@sExchangeCurrCode
 					,''
 					SET @sLoopStart = @sLoopStart + 1
@@ -3687,115 +6819,345 @@ BEGIN
 					@sLoopStart + 6300
 					,'CS'
 					,@sAgentCodeIn
-					,@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)
-					,N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
+					,@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)
+					,N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' 
+					+ CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
 					,@sAgentCode
 					,@sAgentCName
 					,@sExchangeCurrCode
 					,''
-				END
 
-				SET @sLoopStart = @sLoopStart + 1
+					SET @sLoopStart = @sLoopStart + 1
 			
+				END
+
+				--股東偷食月匯..上下數/佣金要 存澳門 -- 無凍結
+				IF (@sRateType = 'M' AND @sMthRateSecretPlayTranferBackAmt > 0 AND @sIsParticipantHoldMarker ='N')
+				BEGIN
+
+					----------------------------------扣當地---------------------------------------------
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 7000
+					,'CR'
+					,@sAgentCodeInAgentParticipant
+					,@sMthRateSecretPlayTranferBackAmt
+					,N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sMthRateSecretPlayTranferBackAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,ma.wAgentCode
+					,ma.wCName
+					,@sSettleCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					SET @sLoopStart = @sLoopStart + 1
+
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 7100
+					,'CS'
+					,@sAgentCodeIn11_KoreaExChange
+					,@sMthRateSecretPlayTranferBackAmt
+					,N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11' 
+					+ N' 存入 ' + CAST(CONVERT(real,@sMthRateSecretPlayTranferBackAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,N'韓國11' 
+					,N'韓國11' 
+					,@sSettleCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					SET @sLoopStart = @sLoopStart + 1
+
+					----------------------------------存澳門---------------------------------------------
+				
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 7200
+					,'CR'
+					,CASE WHEN @sExchangeCurrCode = 'CNY' THEN @sAgentCodeIn10_KoreaExChange ELSE @sAgentCodeIn11_KoreaExChange END 
+					,@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate
+					,N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 ' + N'韓國11'  
+					+ N' 轉出 ' + CAST(CONVERT(real,(@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' 
+					+ @sExchangeCurrCode 
+
+					,N'韓國11'
+					,N'韓國11' 
+					,@sExchangeCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					SET @sLoopStart = @sLoopStart + 1
+
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 7300
+					,'CS'
+					,@sAgentCodeInAgentParticipant
+					,@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate
+					,N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' 
+					+ CAST(CONVERT(real,(@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
+					,ma.wAgentCode
+					,ma.wCName
+					,@sExchangeCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					SET @sLoopStart = @sLoopStart + 1
+									
+				END
 			END
 
 			--澳洲 存澳門 -------------------------------------------------------------------------------------------------------------------
-			IF (@sIsStoreLocal = 'N' and @sExChangeDiffAmt > 0 AND @sGameSite IN ('31','53'))
+			IF (@sGameSite IN ('31','53'))
 			BEGIN
+				--AGENT 存回/上下數 存澳門------------------------------------------------------------------------------------------------------------------------------
+				-- 無 tick 存本地 & 澳洲先會做, 存落中央賬房				
+				IF (@sIsStoreLocal = 'N' and @sExChangeDiffAmt > 0)
+				BEGIN
 
-				----------------------------------扣當地---------------------------------------------
-				INSERT INTO #ResulteChipTran
-				(RowID
-				,wTranType
-				,wAgentCodeIn
-				,wCashChip
-				,wRemark
-				,wAgentCode
-				,wCName
-				,wCurrCode
-				,wGUID)
-				SELECT 
-				@sLoopStart + 6000
-				,'CR'
-				,@sAgentCodeIn
-				,@sExChangeDiffAmt
-				,N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-				,@sAgentCode
-				,@sAgentCName
-				,@sSettleCurrCode
-				,''
-				SET @sLoopStart = @sLoopStart + 1
+					----------------------------------扣當地---------------------------------------------
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 6000
+					,'CR'
+					,@sAgentCodeIn
+					,@sExChangeDiffAmt
+					,N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sExChangeDiffAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,@sAgentCode
+					,@sAgentCName
+					,@sSettleCurrCode
+					,''
+					SET @sLoopStart = @sLoopStart + 1
 
 				
-				INSERT INTO #ResulteChipTran
-				(RowID
-				,wTranType
-				,wAgentCodeIn
-				,wCashChip
-				,wRemark
-				,wAgentCode
-				,wCName
-				,wCurrCode
-				,wGUID)
-				SELECT 
-				@sLoopStart + 6100
-				,'CS'
-				,@sAgentCodeIn1_AustraliaExChange
-				,@sExChangeDiffAmt
-				,N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門  墨1  存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
-				,N'墨1'
-				,N'墨1'
-				,@sSettleCurrCode
-				,''
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 6100
+					,'CS'
+					,CASE WHEN @sRateType = 'M' THEN @sAgentCodeIn1_AustraliaExChange WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN @sAgentCodeIn2_AustraliaExChange ELSE @sAgentCodeIn3_AustraliaExChange END 
+					,@sExChangeDiffAmt
+					,N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 ' 
+					+ CASE WHEN @sRateType = 'M' THEN N'墨1' WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN N'墨2' ELSE N'墨3' END
+					+N' 存入 ' + CAST(CONVERT(real,@sExChangeDiffAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,CASE WHEN @sRateType = 'M' THEN N'墨1' WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN N'墨2' ELSE N'墨3' END
+					,CASE WHEN @sRateType = 'M' THEN N'墨1' WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN N'墨2' ELSE N'墨3' END
+					,@sSettleCurrCode
+					,''
 
-				SET @sLoopStart = @sLoopStart + 1
-				----------------------------------存澳門---------------------------------------------
+					SET @sLoopStart = @sLoopStart + 1
+					----------------------------------存澳門---------------------------------------------
 
-				INSERT INTO #ResulteChipTran
-				(RowID
-				,wTranType
-				,wAgentCodeIn
-				,wCashChip
-				,wRemark
-				,wAgentCode
-				,wCName
-				,wCurrCode
-				,wGUID)
-				SELECT 
-				@sLoopStart + 6200
-				,'CR'
-				,@sAgentCodeIn1_AustraliaExChange
-				,@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)
-				,N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門  墨1  轉出 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
-				,N'墨1'
-				,N'墨1'
-				,@sExchangeCurrCode
-				,''
-				SET @sLoopStart = @sLoopStart + 1
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 6200
+					,'CR'
+					,CASE WHEN @sRateType = 'M' THEN @sAgentCodeIn1_AustraliaExChange WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN @sAgentCodeIn2_AustraliaExChange ELSE @sAgentCodeIn3_AustraliaExChange END 
+					,@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)
+					,N'B數單 ' + @sRefNo + ' - ' + @sAgentCode + N' 存澳門 ' 
+					+ CASE WHEN @sRateType = 'M' THEN N'墨1' WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN N'墨2' ELSE N'墨3' END
+					+N' 轉出 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
+					,CASE WHEN @sRateType = 'M' THEN N'墨1' WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN N'墨2' ELSE N'墨3' END
+					,CASE WHEN @sRateType = 'M' THEN N'墨1' WHEN @sSettleCurrCode = 'HKD' OR @sExchangeCurrCode = 'HKD' THEN N'墨2' ELSE N'墨3' END
+					,@sExchangeCurrCode
+					,''
+					SET @sLoopStart = @sLoopStart + 1
 
-				INSERT INTO #ResulteChipTran
-				(RowID
-				,wTranType
-				,wAgentCodeIn
-				,wCashChip
-				,wRemark
-				,wAgentCode
-				,wCName
-				,wCurrCode
-				,wGUID)
-				SELECT 
-				@sLoopStart + 6300
-				,'CS'
-				,@sAgentCodeIn
-				,@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)
-				,N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE wFxRate_Mth END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
-				,@sAgentCode
-				,@sAgentCName
-				,@sExchangeCurrCode
-				,''
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 6300
+					,'CS'
+					,@sAgentCodeIn
+					,@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)
+					,N'B數單 ' + @sRefNo + N' - 存澳門 ' + @sAgentCode + N' 存入 ' + CAST(CONVERT(real,(@sExChangeDiffAmt * (SELECT CASE WHEN @sRateType = 'D' THEN wFxRate ELSE @sSourceFxRate END FROM #sCurrList WHERE wCurr = @sSettleCurrCode AND wToCurr = @sExchangeCurrCode)) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
+					,@sAgentCode
+					,@sAgentCName
+					,@sExchangeCurrCode
+					,''
 
-				SET @sLoopStart = @sLoopStart + 1
+					SET @sLoopStart = @sLoopStart + 1
 			
+				END
+
+				--股東偷食月匯..上下數/佣金要 存澳門 -- 無凍結
+				IF (@sRateType = 'M' AND @sMthRateSecretPlayTranferBackAmt > 0 AND @sIsParticipantHoldMarker ='N')
+				BEGIN
+
+					----------------------------------扣當地---------------------------------------------
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 7000
+					,'CR'
+					,@sAgentCodeInAgentParticipant
+					,@sMthRateSecretPlayTranferBackAmt
+					,N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 轉出 ' + CAST(CONVERT(real,@sMthRateSecretPlayTranferBackAmt / 10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					,ma.wAgentCode
+					,ma.wCName
+					,@sSettleCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					SET @sLoopStart = @sLoopStart + 1
+
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 7100
+					,'CS'
+					,@sAgentCodeIn1_AustraliaExChange
+					,@sMthRateSecretPlayTranferBackAmt
+					,N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1 '
+					+ N' 存入 ' + CAST(CONVERT(real,@sMthRateSecretPlayTranferBackAmt /10000) AS VARCHAR(50)) + N'萬' + @sSettleCurrCode
+					, N'墨1' 
+					, N'墨1' 
+					,@sSettleCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					SET @sLoopStart = @sLoopStart + 1
+
+					----------------------------------存澳門---------------------------------------------
+				
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 7200
+					,'CR'
+					,@sAgentCodeIn1_AustraliaExChange
+					,@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate
+					,N'B數單 ' + @sRefNo + ' - ' + ma.wAgentCode + N' 月匯處理 墨1' 
+					+ N' 轉出 ' + CAST(CONVERT(real,(@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' 
+					+ @sExchangeCurrCode 
+
+					, N'墨1'
+					, N'墨1'
+					,@sExchangeCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					SET @sLoopStart = @sLoopStart + 1
+
+					INSERT INTO #ResulteChipTran
+					(RowID
+					,wTranType
+					,wAgentCodeIn
+					,wCashChip
+					,wRemark
+					,wAgentCode
+					,wCName
+					,wCurrCode
+					,wGUID)
+					SELECT 
+					@sLoopStart + 7300
+					,'CS'
+					,@sAgentCodeInAgentParticipant
+					,@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate
+					,N'B數單 ' + @sRefNo + N' - 月匯處理 ' + ma.wAgentCode + N' 存入 ' 
+					+ CAST(CONVERT(real,(@sMthRateSecretPlayTranferBackAmt * @sSourceFxRate) /10000) AS VARCHAR(50)) + N'萬 ' + @sExchangeCurrCode 
+					,ma.wAgentCode
+					,ma.wCName
+					,@sExchangeCurrCode
+					,''
+					FROM dbo.mAgent ma WHERE wAgentCodeIn = @sAgentCodeInAgentParticipant
+
+					SET @sLoopStart = @sLoopStart + 1
+									
+				END
 			END
 		---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -3837,7 +7199,7 @@ BEGIN
 		END
 
 	IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
-    
+  
 		IF @sTestTransferCentre = 'Y' OR @sTestTransferCentreError = 'Y'
 		BEGIN
 			ROLLBACK;
@@ -3846,36 +7208,36 @@ BEGIN
 		BEGIN
 			COMMIT
 		END
-     
+   
 	END
 
 END
 		
 END TRY
 BEGIN CATCH 
-	    
+	  
 	DECLARE @sA NVARCHAR(50);
 	SET @sA = CAST(@@trancount AS NVARCHAR(10)) + ':' + CAST(XACT_STATE() AS NVARCHAR(10));
 
 	DECLARE @xstate INT
 	SELECT @xstate = XACT_STATE()
 
-    IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
+  IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
 		-- transaction created within this sp
-        ROLLBACK;
+    ROLLBACK;
 	END
 
 	DECLARE @vLogInfo NVARCHAR(MAX), @sProc NVARCHAR(100)
 	DECLARE @sRtnCodeLog INT;
 	DECLARE @sErrMessageLog NVARCHAR(MAX)
 	SET @vLogInfo = '<SessionInfo: BPlay ExChange>'
-    SELECT @sProc = OBJECT_NAME(@@PROCID)
+  SELECT @sProc = OBJECT_NAME(@@PROCID)
 	SET @pRtnCode = -1;
 	SET @pErrMessage = @pErrMessage + ' UNHANDLED_EXCEPTION';
 		
 	EXEC spa.WriteErrorLog @sGameSite, @sGameSite, @sProc, @vLogInfo, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 	SET @pErrMessage += 'LOG: ' + CAST(@sRtnCodeLog AS NVARCHAR(5)) + @sErrMessageLog
-    
+  
 END CATCH		
 	
 		IF @pIsRtnTable = 'Y'
@@ -3887,8 +7249,8 @@ END CATCH
 				,wRemark
 				,wAgentCode
 				,wCName
-				,wCurrCode      
-				,wGuidGen AS  wGUID
+				,wCurrCode   
+				,wGuidGen AS wGUID
 			FROM eBPlayExchangeLog
 			WHERE wBPlayRefNo = (SELECT tOP 1 wRefNo FROM eBPlayTran WHERE RowID = @pBPlayTranRID)
 			AND wStatus = 'A'
@@ -3905,8 +7267,8 @@ END CATCH
 					,wRemark
 					,wAgentCode
 					,wCName
-					,wCurrCode      
-					,wGuidGen AS  wGUID
+					,wCurrCode   
+					,wGuidGen AS wGUID
 				FROM eBPlayExchangeLog
 				WHERE wBPlayRefNo = (SELECT tOP 1 wRefNo FROM eBPlayTran WHERE RowID = @pBPlayTranRID)
 				AND wStatus = 'A' FOR XML RAW('Record'), TYPE)
@@ -3934,7 +7296,39 @@ END CATCH
 		DROP TABLE #sCurrList
 		if object_id('tempdb..#sIOUTran_refno') is not null
 		DROP TABLE #sIOUTran_refno
+
+		if object_id('tempdb..#AutoConvertHoldAmt_Display_HS') is not null
+		DROP TABLE #AutoConvertHoldAmt_Display_HS
+		if object_id('tempdb..#AutoConvertHoldAmt_HS') is not null
+		DROP TABLE  #AutoConvertHoldAmt_HS
+		IF object_id('tempdb..#TmpAgentBal_Exchange_Display_HS') is not null
+		DROP TABLE #TmpAgentBal_Exchange_Display_HS
+		if object_id('tempdb..#TmpAgentBal_Exchange_HS') is not null
+		DROP TABLE #TmpAgentBal_Exchange_HS
+
+		if object_id('tempdb..#TmpChipI_Lst') is not null
+		DROP TABLE #TmpChipI_Lst
+
 END
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

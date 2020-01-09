@@ -7,6 +7,7 @@ GO
 
 
 
+
 CREATE VIEW [mdRpt].[vwAgentFollowingMember_MD] AS 
 
 WITH cteAgentFollowDtl AS (
@@ -40,7 +41,8 @@ INNER JOIN
 INNER JOIN 
 	dbo.mAgent ma WITH (NOLOCK) ON ma.wAgentCodeIn = maf.wAgentCodeIn
 WHERE 
-	mafd.wStatus = 'A' AND maf.wStatus = 'A' AND mt.wStatus = 'A' AND md.wActive = 'A' AND mu.wStatus = 'ACTIVE' AND ma.wStatus <> 'T'
+	mafd.wStatus = 'A' AND maf.wStatus = 'A' AND mt.wStatus = 'A' AND md.wActive = 'A' AND mu.wStatus = 'ACTIVE' AND ma.wStatus <> 'T' AND ma.wLineGrp <> 'V'
+
 
 
 

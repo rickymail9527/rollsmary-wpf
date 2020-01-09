@@ -25,7 +25,8 @@ BEGIN
 	(
 		wAgentCodeIn		VARCHAR(14),	-- AgentCodeIn
 		wAgentCode			NVARCHAR(20),	-- AgentCode
-		wAgentCName			NVARCHAR(30),	-- Agent中文名稱
+		wAgentCName			NVARCHAR(50),	-- Agent中文名稱
+		wAgentTiers         NVARCHAR(50),
 		wAccountType		VARCHAR(10),	-- 級別, 1 - 7 see below
 		wAccountTypeName	NVARCHAR(5),	-- 1:太陽客戶, 2:金太陽, 3:卓越, 4:非凡, 5:奇蹟, 6:傳奇, 7:至尊
 		wIsShare			CHAR(1),		-- 股東 Y/N
@@ -40,7 +41,7 @@ BEGIN
 	);
 	select * from @sRtnLst
 	return	
-	*/
+	--*/
 
 	DECLARE @sSearchKey NVARCHAR(50) = replace(@pAgentCode,' ','')
 	DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn
@@ -78,7 +79,8 @@ BEGIN
 		a.wAgentCodeIn
 		,a.wAgentCode
 		,wAgentCName = a.wCName
-		,a.wAccountType
+		,'1' AS wAccountType
+		,a.wAccountType AS wAgentTiers
 		,wAccountTypeName = luAccountType.wTitle
 		-- 股東:股本>0
 		,wIsShare = CASE WHEN ab.wCapitalAmtHKD > 0 THEN 'Y' ELSE 'N' END
@@ -111,8 +113,8 @@ BEGIN
 	LEFT JOIN mAgentAssistance ass
 		ON ass.wAgentCodeIn = a.wAgentCodeIn
 	LEFT JOIN mLookUp luAccountType
-		ON a.wAccountType = luAccountType.wCode
-			AND luAccountType.wType = 'AGENT_ACCT_TYPE'
+		ON LEFT(a.wAccountType,1) = luAccountType.wCode
+			AND luAccountType.wType = 'AGENT_ACCT_CADE'
 			AND luAccountType.wActive = 'Y'
 END
 GO

@@ -5,14 +5,19 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Marketing.View;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Data;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
 using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel {
@@ -43,7 +48,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         public override void Preload() {
             // Run_Base_Command(CommandLst.SearchCommand);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -62,8 +67,9 @@ namespace RollsMary.Marketing.ViewModel {
                     //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcDepartment, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pDateIsShowYearMth = true, pDateIsShowDate = false });
                     // _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.RoleTargetOptionsAll, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.OptionsAll, pUcList_ItemListName = Lang.txtGroup });
-
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.Options, pUcList_ItemListName = Lang.txtGroup });
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.OptionsAll, pUcList_ItemListName = Lang.txtGroup });
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList3, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.LocationLst.OptionsAll, pUcList_ItemListName = Lang.txtLocation });
                     SetInitSearchPanel();
                 }
                 return _spvm;
@@ -112,7 +118,6 @@ namespace RollsMary.Marketing.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
-            LoadData(true);
             base.Run_SearchCommand();
         }
 
@@ -156,6 +161,28 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ICommand _ImportCommand;
+
+        public ICommand ImportCommand {
+            get {
+                if (_ImportCommand == null) {
+                    _ImportCommand = new RelayCommand(OnImportCommand);
+                }
+                return _ImportCommand;
+            }
+        }
+
+        private ICommand _ExportSampleCommand;
+
+        public ICommand ExportSampleCommand {
+            get {
+                if (_ExportSampleCommand == null) {
+                    _ExportSampleCommand = new RelayCommand(OnExcelReport);
+                }
+                return _ExportSampleCommand;
+            }
+        }
+
         #region Function
 
         private async void LoadData(bool pIsSearch = false) {
@@ -170,7 +197,9 @@ namespace RollsMary.Marketing.ViewModel {
                         pMth = string.IsNullOrEmpty(_spvm.UcDateVM.wMonth) ? null : _spvm.UcDateVM.wMonth,
                         pDeptRID = 0, //SP will configure the MD department
                         pGroup = string.IsNullOrEmpty(_spvm.UcList2VM.SelectedItem.Key) ? null : _spvm.UcList2VM.SelectedItem.Key,
-                        pAddRecord = "N"
+                        pAddRecord = "N",
+                        pTeamLocation = null
+                        //pTeamLocation = string.IsNullOrEmpty(_spvm.UcList3VM.SelectedItem.Key) ? null : _spvm.UcList3VM.SelectedItem.Key,
                     };
                 } else {
                     _rt = new GetKPICommSetRt() {
@@ -179,7 +208,8 @@ namespace RollsMary.Marketing.ViewModel {
                         pMth = null,
                         pDeptRID = 0,
                         pGroup = null,
-                        pAddRecord = "N"
+                        pAddRecord = "N",
+                        pTeamLocation = null
                     };
                 }
 
@@ -193,8 +223,8 @@ namespace RollsMary.Marketing.ViewModel {
                                 wMonth = g.Key.wMonth,
                                 wDeptRid = g.Key.wDeptRid,
                                 wGroupID = g.Key.wGroupID,
-                                wUpdByCName = g.Select(a => a.wUpdByCName).FirstOrDefault(),
-                                wUpdDt = g.Select(a => a.wUpdDt).FirstOrDefault(),
+                                wUpdByCName = g.OrderByDescending(x => x.wUpdDt).Select(a => a.wUpdByCName).FirstOrDefault(),
+                                wUpdDt = g.OrderByDescending(x => x.wUpdDt).Select(a => a.wUpdDt).FirstOrDefault(),
                                 wDeptCName = g.Select(a => a.wDeptCName).FirstOrDefault(),
                             }
                             ).ToArray();
@@ -205,8 +235,9 @@ namespace RollsMary.Marketing.ViewModel {
                         }
                     } else {
                         _UcPagerVM.RecordCount = 0;
-                        if (DataSet_KPICommSet != null)
-                            DataSet_KPICommSet.Clear();
+                        DataSet_KPICommSet = new ObservableCollection<GetKPICommSetResult>();
+                        //if (DataSet_KPICommSet != null)
+                        //    DataSet_KPICommSet.Clear();
 
                         _UcPagerVM.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -235,11 +266,12 @@ namespace RollsMary.Marketing.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    if (SearchStr_Org != _spvm.GetSearchStr()) {
-                        Run_Base_Command(CommandLst.SearchCommand);
-                    } else {
-                        LoadData();
-                    }
+                    LoadData(true);
+                    //if (SearchStr_Org != _spvm.GetSearchStr()) {
+                    //    Run_Base_Command(CommandLst.SearchCommand);
+                    //} else {
+                    //    LoadData();
+                    //}
                     break;
             }
         }
@@ -292,6 +324,103 @@ namespace RollsMary.Marketing.ViewModel {
         //            break;
         //    }
         //}
+
+        private void OnImportCommand() {
+            Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                bActionType = ActionType.UPDATE
+            }, ViewModelCode.KPICOMMSETDTL);
+        }
+
+        private async void ImportData() {
+            OpenFileDialog openFileDialog1 = new OpenFileDialog();
+            openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
+            DialogResult result = openFileDialog1.ShowDialog(); // Show the dialog.
+
+            if (result == DialogResult.OK) {
+                string file = openFileDialog1.FileName;
+                IsBusy = true;
+                try {
+                    List<KPICommSetImportModel> _import = await Task.Run(() => Utils.ImportFromExcelWithModelDesc<KPICommSetImportModel>(file));
+                    List<GetKPICommSetResult> _list = new List<GetKPICommSetResult>();
+                    _import = _import.Where(q => q.wYear != null && q.wMonth != null).ToList();
+                    _import.ForEach(e => {
+                        e.wMonth = e.wMonth.PadLeft(2, '0'); // special handling for 1 - 9
+                        _list.Add(e.CastWithPropertyNames<GetKPICommSetResult>());
+                    });
+
+                    foreach (var item in _list) {
+                        item.wUpdBy = UpdateUserRid ?? 0;
+                        item.wUpdDt = DateTime.Now;
+                        item.wStatus = "A";
+                        item.RecordState = "I";
+                    }
+
+                    SetKPICommSetRt _rt = new SetKPICommSetRt() {
+                        pData = _list.ToArray(),
+                        bMainCompNo = LoginInfo.wCompNo
+                    };
+
+                    SetKPICommSetRp _u = await Task.Run(() => _repository.SetKPICommSet(_rt));
+
+                    if (_u.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        LoadData(true);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
+                }
+            }
+        }
+
+        private void OnExcelReport() {
+            string strExtend = string.Empty;
+
+            strExtend = string.Format("pReport={0}"
+                                                , "ExKPICommSet_Template"
+                                                );
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await _repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pActionType) {
+                case "UPDATE":
+                    ImportData();
+                    break;
+            }
+
+        }
+
         #endregion
 
     }

@@ -109,9 +109,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
-    <Reference Include="NLog, Version=3.1.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\NLog.dll</HintPath>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.Composition.CodePlex">
@@ -122,10 +121,13 @@
     <Reference Include="System.Deployment" />
     <Reference Include="System.DirectoryServices" />
     <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Management" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -189,6 +191,7 @@
     <Compile Include="ViewModel\CiscoBarMessageViewModel.cs" />
     <Compile Include="ViewModel\TelExtViewModel.cs" />
     <Compile Include="ViewModel\ShiftCutViewModel.cs" />
+    <Compile Include="ViewModel\TraceRemarkViewModel.cs" />
     <Compile Include="ViewModel\UserControls\NavigationBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\NavigateHistoryViewModel.cs" />
     <Compile Include="ViewModel\UserControls\AgentNavigateHistoryViewModel.cs" />
@@ -240,6 +243,9 @@
     <Compile Include="View\UserControls\TaskBoardView.xaml.cs">
       <DependentUpon>TaskBoardView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\TraceRemarkView.xaml.cs">
+      <DependentUpon>TraceRemarkView.xaml</DependentUpon>
+    </Compile>
     <Page Include="Login.xaml">
       <SubType>Form</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -279,6 +285,10 @@
     <Page Include="View\ShiftCutView.xaml">
       <SubType>Form</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\TraceRemarkView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\NavigationBarView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -333,6 +343,7 @@
     <None Include="NLog_Trace.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\DataSources\RollsMary.Base.BaseService.OnlyMsgRp.datasource" />
     <None Include="Properties\Settings.settings">
@@ -351,6 +362,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CoreService\CoreService12.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService2.xsd">
@@ -380,10 +394,19 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.CheckUpdateAppFileRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetAddressListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetAgentByCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetAgentByTelNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetALLRollComboRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetAppSIPTelInfoBySIPNumberRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetChipListRp.datasource">
@@ -419,7 +442,7 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMDBLookupRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMLookUpRp.datasource">
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMReqBookingQtyRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCurrencyRp.datasource">
@@ -458,6 +481,9 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetFunctionSortRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetHoldChipTranCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetIOURefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -479,6 +505,18 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetmLookUpListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPitRequestCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPokerCompanyLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPokerTranCentreCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetRemittanceTranExchangeCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetRoleFunctionListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -494,10 +532,19 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetServiceCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetSMSDisplayTypeListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetSysTableRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetSysTableTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetTelebetTranFundInRequestCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetTelebetTranListCountRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetTelebetV2TranCountRp.datasource">
@@ -552,9 +599,6 @@
     <Folder Include="Scripts\" />
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
     <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
       <Visible>False</Visible>
       <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
@@ -594,27 +638,30 @@
   <ItemGroup>
     <PublishFile Include="Elysium">
       <Visible>False</Visible>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
     <PublishFile Include="Microsoft.Expression.Drawing">
       <Visible>False</Visible>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\icoLogo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\CoreService\" />
@@ -635,6 +682,12 @@
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>if  exist "$(TargetDir)x86" xcopy /s /y "$(TargetDir)x86\*.*" "$(TargetDir)"
+if  exist "$(TargetDir)x64" rd /s /q $(TargetDir)x64
+if  exist "$(TargetDir)x86" rd /s /q $(TargetDir)x86
+</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

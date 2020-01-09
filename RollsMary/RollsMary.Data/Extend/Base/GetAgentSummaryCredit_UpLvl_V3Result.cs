@@ -52,23 +52,23 @@ namespace RollsMary.Data.DataContext.BaseContext {
         //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
         /// <summary>
-        /// 總批額 股本 + 月息 + 批額 + 公司批額 + 娛樂場批額 + 海外 + 營運
+        /// 總批額 股本 + 月息 + 批額 + 公司批額 + 娛樂場批額 
         /// </summary>
         [DataMember]
         public decimal wCredit_Sum { get { return wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt; } set { } }
 
         /// <summary>
-        /// 總借貸(下線已扣股本月息) 股本 + 月息 + 娛樂場 + 批額 + IOU + 個人 + 海外 + 營運
+        /// 總借貸(下線已扣股本月息) 股本 + 月息 + 娛樂場 + 批額 + IOU  + 海外 + 營運 + POKER
         /// </summary>
         [DataMember]
-        public decimal wRealOutstanding_Sum { get { return wRealOutstanding_CAPITAL + wRealOutstanding_IO + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y; } set { } }
-
+        //public decimal wRealOutstanding_Sum { get { return wRealOutstanding_CAPITAL + wRealOutstanding_IO + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y; } set { } }
+        public decimal wRealOutstanding_Sum { get { return wRealOutstanding_CAPITAL + wRealOutstanding_IO + wRealOutstanding_F + wRealOutstanding_Y; } set { } }
         /// <summary>
-        /// 已過期 - 總借貸(下線已扣股本月息) 股本 + 月息 + 娛樂場 + 批額 + IOU + 個人 + 海外 + 營運
+        /// 已過期 - 總借貸(下線已扣股本月息) 股本 + 月息 + 娛樂場 + 批額 + IOU + 海外 + 營運 + POKER
         /// </summary>
         [DataMember]
-        public decimal wRealOutstanding_OD_Sum { get { return wRealOutstanding_CAPITAL_OD + wRealOutstanding_IO_OD + wOutstanding_CH_OD + wRealOutstanding_F_OD + wRealOutstanding_Y_OD; } set { } }
-
+        //public decimal wRealOutstanding_OD_Sum { get { return wRealOutstanding_CAPITAL_OD + wRealOutstanding_IO_OD + wOutstanding_CH_OD + wRealOutstanding_F_OD + wRealOutstanding_Y_OD; } set { } }
+        public decimal wRealOutstanding_OD_Sum { get { return wRealOutstanding_CAPITAL_OD + wRealOutstanding_IO_OD + wRealOutstanding_F_OD + wRealOutstanding_Y_OD + wRealOutstanding_POKER_OD; } set { } }
         /// <summary>
         /// 剩餘批額
         /// </summary>
@@ -87,13 +87,16 @@ namespace RollsMary.Data.DataContext.BaseContext {
         [DataMember]
         public decimal wOutstanding_Store { get { return (wTTLOutstanding_F_Store + wTTLOutstanding_Y_Store) * -1; } set { } }
 
-
+        [DataMember]
+        public decimal wTotalRealOutstanding_Sum { get { return wRealOutstanding_Sum + wOutstanding_NSettle; } set { } }
         //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
         [DataMember]
         public decimal wOutstanding_CAPITAL_Bal { get { return (wCreditAmt + wCapitalAmt + wMthInterestAmt + wMasterCasinoCreditAmt) - wTTLOutstanding_CAPITAL; } set { } }
         [DataMember]
         public decimal wOutstanding_IO_Bal { get { return wCreditCapitalAmt - wTTLOutstanding_IO; } set { } }
+        [DataMember]
+        public decimal wOutstanding_POKER_Bal { get { return wPokerCreditAmt - wTTLOutstanding_POKER; } set { } }
         [DataMember]
         public decimal wOutstanding_CH_Bal { get { return wCashLoanAmt - wTTLOutstanding_CH; } set { } }
         [DataMember]
@@ -102,16 +105,6 @@ namespace RollsMary.Data.DataContext.BaseContext {
         public decimal wOutstanding_F_Bal { get { return wCreditAmtForeign - wTTLOutstanding_F; } set { } }
 
 
-        [DataMember]
-        public decimal wOutstanding_CAPITAL_OD_Bal { get { return (wCreditAmt + wCapitalAmt + wMthInterestAmt + wMasterCasinoCreditAmt) - wTTLOutstanding_CAPITAL_OD; } set { } }
-        [DataMember]
-        public decimal wOutstanding_IO_OD_Bal { get { return wCreditCapitalAmt - wTTLOutstanding_IO_OD; } set { } }
-        [DataMember]
-        public decimal wOutstanding_CH_OD_Bal { get { return wCashLoanAmt - wTTLOutstanding_CH_OD; } set { } }
-        [DataMember]
-        public decimal wOutstanding_Y_OD_Bal { get { return wCreditAmtYellow - wTTLOutstanding_Y_OD; } set { } }
-        [DataMember]
-        public decimal wOutstanding_F_OD_Bal { get { return wCreditAmtForeign - wTTLOutstanding_F_OD; } set { } }
 
 
         private decimal RoundDown_10K(decimal pValue) {
@@ -146,26 +139,26 @@ namespace RollsMary.Data.DataContext.BaseContext {
 
             -----------------------------------------------------------
 
-            **********RollSource*********	
+            **********RollSource*********   
 
-            ******無過期	不用M大數對扣 (月息+股本)******	
+            ******無過期    不用M大數對扣 (月息+股本)****** 
 
-	            對扣自己額類, 		
-	            就算股本 or 月息爆左, 都不用互扣, 其他額爆左都不用再順扣		
-	            最後出餘數		
-	            *下線推上線要順扣爆左果D一次		
-			
-            ******有過期	******
-            		
-	        "直接授信/股東CASE:
+                對扣自己額類,       
+                就算股本 or 月息爆左, 都不用互扣, 其他額爆左都不用再順扣        
+                最後出餘數      
+                *下線推上線要順扣爆左果D一次        
+            
+            ******有過期    ******
+                    
+            "直接授信/股東CASE:
                 如M大數, 大於 月息+股本
                 - 公U
 
                 如M大數, 小於 月息+股本, 
                 - M大數 減 (股本+月息), 餘額是可出 (股本+月息) 的Total
                 - 然後股本, 月息各自扣自己Type M單, 再(1)股本 (2)月息次序出餘數
-                - 如果出哂股,月餘數, 其他額都要用公U (即係有過期, 得股,月, 公U可用)"		
-	                
+                - 如果出哂股,月餘數, 其他額都要用公U (即係有過期, 得股,月, 公U可用)"        
+                    
             
             "下線 (無股本即是zero) :
                 如M大數, 大於 月息+股本
@@ -177,7 +170,7 @@ namespace RollsMary.Data.DataContext.BaseContext {
                 - 如果出哂股,月餘數, 其他額都要用上線額 (即係有過期, 得股,月, 上線額可用)
 
                 * U額已簽不用對扣 U額, 因為都是上線的
-                eg. Case 1 (上/下線CASE)"		
+                eg. Case 1 (上/下線CASE)"       
 
         */
 
@@ -196,6 +189,8 @@ namespace RollsMary.Data.DataContext.BaseContext {
         public decimal wOrgRealOutstanding_CREDIT_Bal { get { return wCreditAmt - wRealOutstanding_CREDIT; } set { } }
         [DataMember]
         public decimal wOrgRealOutstanding_IO_Bal { get { return wCreditCapitalAmt - wRealOutstanding_IO; } set { } }
+        [DataMember]
+        public decimal wOrgRealOutstanding_POKER_Bal { get { return wPokerCreditAmt - wOutstanding_POKER; } set { } }
         [DataMember]
         public decimal wOrgRealOutstanding_CH_Bal { get { return wCashLoanAmt - wOutstanding_CH; } set { } }
         [DataMember]
@@ -236,6 +231,12 @@ namespace RollsMary.Data.DataContext.BaseContext {
             set { }
         }
         [DataMember]
+        public decimal wRealOutstanding_POKER_Bal {
+            //get { return RoundDown_10K(wOrgRealOutstanding_POKER_Bal > 0 ? wOrgRealOutstanding_POKER_Bal : 0); }
+            get { return RoundDown_10K(wOrgRealOutstanding_POKER_Bal); }
+            set { }
+        }
+        [DataMember]
         public decimal wRealOutstanding_CH_Bal {
             //get { return RoundDown_10K(wOrgRealOutstanding_CH_Bal > 0 ? wOrgRealOutstanding_CH_Bal : 0); }
             get { return RoundDown_10K(wOrgRealOutstanding_CH_Bal); }
@@ -268,11 +269,11 @@ namespace RollsMary.Data.DataContext.BaseContext {
 
             ******IOU Source******
 
-            無過期 同 有過期都一樣計法				
-            對扣自己額類, 				
-            爆左再 (1)股本(2)月息(3)娛樂場(4)信貸額(5)U可簽 順扣一次				
-            最後出餘數, 多左推上上線				
-            * 下線U額已簽不用對扣 U額, 因為都是上線的				
+            無過期 同 有過期都一樣計法              
+            對扣自己額類,               
+            爆左再 (1)股本(2)月息(3)娛樂場(4)信貸額(5)U可簽 順扣一次                
+            最後出餘數, 多左推上上線                
+            * 下線U額已簽不用對扣 U額, 因為都是上線的               
 
         */
 
@@ -283,12 +284,15 @@ namespace RollsMary.Data.DataContext.BaseContext {
         [DataMember]
         public decimal wIOUS_OrgRealOutstanding_CH_Bal { get { return wCashLoanAmt - wOutstanding_CH; } set { } }
         [DataMember]
+        public decimal wIOUS_OrgRealOutstanding_POKER_Bal { get { return wPokerCreditAmt - wOutstanding_POKER; } set { } }
+        [DataMember]
         public decimal wIOUS_OrgRealOutstanding_Y_Bal { get { return wCreditAmtYellow - wRealOutstanding_Y; } set { } }
         [DataMember]
         public decimal wIOUS_OrgRealOutstanding_F_Bal { get { return wCreditAmtForeign - wRealOutstanding_F; } set { } }
 
         //各自對扣數字
         private decimal _wIOUS_OrgRealOutstanding_IO_Bal { get { return wIOUS_OrgRealOutstanding_IO_Bal > 0 ? 0 : wIOUS_OrgRealOutstanding_IO_Bal; } }
+        private decimal _wIOUS_OrgRealOutstanding_POKER_Bal { get { return wIOUS_OrgRealOutstanding_POKER_Bal > 0 ? 0 : wIOUS_OrgRealOutstanding_POKER_Bal; } }
         private decimal _wIOUS_OrgRealOutstanding_CH_Bal { get { return wIOUS_OrgRealOutstanding_CH_Bal > 0 ? 0 : wIOUS_OrgRealOutstanding_CH_Bal; } }
         private decimal _wIOUS_OrgRealOutstanding_Y_Bal { get { return wIOUS_OrgRealOutstanding_Y_Bal > 0 ? 0 : wIOUS_OrgRealOutstanding_Y_Bal; } }
         private decimal _wIOUS_OrgRealOutstanding_F_Bal { get { return wIOUS_OrgRealOutstanding_F_Bal > 0 ? 0 : wIOUS_OrgRealOutstanding_F_Bal; } }
@@ -300,7 +304,7 @@ namespace RollsMary.Data.DataContext.BaseContext {
             get {
                 //之後加總為已扣M 大數
                 //再順扣 股本 > 娛樂場額 > 月息 > 批額 > IOU
-                return (wCapitalAmt - wRealOutstanding_CAPITAL) + _wIOUS_OrgRealOutstanding_IO_Bal + _wIOUS_OrgRealOutstanding_CH_Bal;
+                return (wCapitalAmt - wRealOutstanding_CAPITAL) + _wIOUS_OrgRealOutstanding_IO_Bal + _wIOUS_OrgRealOutstanding_CH_Bal + _wIOUS_OrgRealOutstanding_POKER_Bal;
             }
         }
         //月息 以扣完股本之後M大數再扣
@@ -430,6 +434,31 @@ namespace RollsMary.Data.DataContext.BaseContext {
 
         #endregion
 
+        //#region  For testing add Poker柴额
+        //[DataMember]
+        //private char _wPokerPropsUnlimit = 'N';
+        //[DataMember]
+        //public char wPokerPropsUnlimit {
+        //    get {
+        //        return _wPokerPropsUnlimit;
+        //    }
+        //    set {
+        //        _wPokerPropsUnlimit = value;
+        //    }
+        //}
+
+        //[DataMember]
+        //private decimal _wPokerPropsCreditAmt = 0;
+        //[DataMember]
+        //public decimal wPokerPropsCreditAmt {
+        //    get {
+        //        return _wPokerPropsCreditAmt;
+        //    }
+        //    set {
+        //        _wPokerPropsCreditAmt = value;
+        //    }
+        //}
+        //#endregion
         //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     }
 }

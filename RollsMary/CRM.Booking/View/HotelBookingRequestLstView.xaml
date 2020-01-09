@@ -19,21 +19,11 @@
     </local:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock
-                DockPanel.Dock="Top"
-                Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.typeHOTELREQUESTLST_Core}" />
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeHOTELREQUESTLST_Core}" />
             <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-            <uc:UcPagerView
-                x:Name="pvHotelBookingRequest"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}"
-                DockPanel.Dock="Bottom" />
+            <uc:UcPagerView x:Name="pvHotelBookingRequest" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" DockPanel.Dock="Bottom" />
             <DockPanel>
-                <StackPanel
-                    Margin="0,0,0,5"
-                    DockPanel.Dock="Top"
-                    Orientation="Horizontal">
+                <StackPanel Margin="0,0,0,5" DockPanel.Dock="Top" Orientation="Horizontal">
                     <Button
                         Width="80"
                         HorizontalAlignment="Left"
@@ -62,8 +52,8 @@
                     ItemsSource="{Binding HotelBookingRequestResultData}"
                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                     ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="HotelBookingRequest">
+                    VirtualizingPanel.IsVirtualizing="True"
+                    VirtualizingPanel.ScrollUnit="Pixel">
                     <b:ListViewEx.View>
                         <GridView>
                             <GridViewColumn>
@@ -86,14 +76,8 @@
                                                     Visibility="{Binding Path=wIsEligibleForReject, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal">
-                                                <Button
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                <Button
-                                                    Command="{Binding Path=DataContext.assignRoomData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Assign}" />
+                                                <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                <Button Command="{Binding Path=DataContext.assignRoomData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Assign}" />
                                             </StackPanel>
                                         </StackPanel>
                                     </DataTemplate>
@@ -105,10 +89,30 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsRejected}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox
-                                            HorizontalAlignment="Center"
-                                            IsChecked="{Binding wIsRejected, Converter={convert:BoolYNConverter}}"
-                                            IsEnabled="False" />
+                                        <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsRejected, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <!--  戶口重視程度  -->
+                            <GridViewColumn Header="{x:Static lang:Lang.global_ImportantLevel}" >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="22"
+                                            Height="22"
+                                            Padding="2"
+                                            Foreground="White"
+                                            TextAlignment="Center"
+                                            Text="{Binding wImportantLevel, Mode=OneWay}"
+                                            Visibility="{Binding wImportantLevel, Mode=OneWay, Converter={ValueToVisibility Operator=GreaterThan}, ConverterParameter='0'}">
+                                            <TextBlock.Background>
+                                                <VisualBrush Stretch="Uniform">
+                                                    <VisualBrush.Visual>
+                                                        <Ellipse Width="22" Height="22" Fill="{Binding wImportantColor}"/>
+                                                    </VisualBrush.Visual>
+                                                </VisualBrush>
+                                            </TextBlock.Background>
+                                        </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -117,17 +121,14 @@
                             <!--  使用戶口名稱  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wReqAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryReqAgentCodeByName}" />
                             <!--  集團轉碼  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wGroupRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryGroupRollingHKD}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wGroupRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat='{}{0:#,##0}'}" Header="{x:Static lang:Lang.txtQueryGroupRollingHKD}" />
                             <!--  本館轉碼  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wCompRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryCompRollingHKD}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCompRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat='{}{0:#,##0}'}" Header="{x:Static lang:Lang.txtQueryCompRollingHKD}" />
                             <!--  外館  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsAgentHotel}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox
-                                            HorizontalAlignment="Center"
-                                            IsChecked="{Binding wIsAgentHotel, Converter={convert:BoolYNConverter}}"
-                                            IsEnabled="False" />
+                                        <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsAgentHotel, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -139,11 +140,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryHotelRequest}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock
-                                            Width="300"
-                                            HorizontalAlignment="Left"
-                                            Text="{Binding wHotelRequest}"
-                                            TextWrapping="Wrap" />
+                                        <TextBlock Width="300" HorizontalAlignment="Left" Text="{Binding wHotelRequest}" TextWrapping="Wrap" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -161,10 +158,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsLock}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox
-                                            HorizontalAlignment="Center"
-                                            IsChecked="{Binding wIsLock, Converter={convert:BoolYNConverter}}"
-                                            IsEnabled="False" />
+                                        <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsLock, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -173,10 +167,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock
-                                            Width="300"
-                                            Text="{Binding wRemark}"
-                                            TextWrapping="Wrap" />
+                                        <TextBlock Width="300" Text="{Binding wRemark}" TextWrapping="Wrap" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -185,10 +176,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wAssignRemark}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock
-                                            Width="300"
-                                            Text="{Binding wResponseRemark}"
-                                            TextWrapping="Wrap" />
+                                        <TextBlock Width="300" Text="{Binding wResponseRemark}" TextWrapping="Wrap" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -201,13 +189,13 @@
                             <!--  代訂人電話  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wAssBookerTel}" Header="{x:Static lang:Lang.txtQueryAsstBookerTel}" />
                             <!--  建立日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wCreateDate}" />
                             <!--  數量  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wNumberOfRoom}" Header="{x:Static lang:Lang.txtQueryNumberOfRoom}" />
                             <!--  經手人  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                             <!--  經手日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

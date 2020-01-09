@@ -1,265 +1,208 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
-using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
-    /// <summary>
-    /// CRM > 基本管理 > 證件簽發地管理
-    /// </summary>
     public class RoomSellingPriceAndCostDtlViewModel : ViewModelBase {
-        //Cleanup Action
+        #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
-            if (__ucUpdatedbyVM != null) {
-                __ucUpdatedbyVM.Cleanup();
+            if (__ucUpdatedByVM != null) {
+                __ucUpdatedByVM.Cleanup();
             }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomSellingPriceAndCostDtlViewModel>(TypeKey);
             /**************************************************************/
         }
-        #region private properties
+        #endregion
+
+        #region PRIVATE FIELDS
         private IMasterRepository __repository;
-        private GetHotelRoomPricingResult _oldHotelRoomPricingResult;
-        #endregion private properties
+        #endregion
 
-        private ObservableCollection<Option> __hotelLst;
-        public ObservableCollection<Option> HotelLst {
-            get { return this.__hotelLst; }
-            set {
-                Set(() => HotelLst, ref __hotelLst, value);
-            }
-        }
-        private Provider.HotelRoomSuggestionProvider __hotelroomProvider;
-        public Provider.HotelRoomSuggestionProvider HotelroomProvider {
-            get { return __hotelroomProvider; }
-            set { Set<Provider.HotelRoomSuggestionProvider>(() => HotelroomProvider, ref __hotelroomProvider, value); }
+        #region Property
+        private UcUpdatedbyViewModel __ucUpdatedByVM;
+        public UcUpdatedbyViewModel UcUpdatedByVM {
+            get { return __ucUpdatedByVM ?? (__ucUpdatedByVM = new UcUpdatedbyViewModel()); }
         }
 
-        private ObservableCollection<Option> __roomLst;
-        public ObservableCollection<Option> RoomLst {
-            get { return this.__roomLst; }
-            set {
-                Set(() => RoomLst, ref __roomLst, value);
-                this.HotelroomProvider = new Provider.HotelRoomSuggestionProvider(value?.Select(roomLst => new Option { Key = roomLst.Key, Title = roomLst.Title }).ToList());
-            }
-        }
-        private Option __selectedHotelRoom;
-        public Option SelectedHotelRoom {
-            get { return this.__selectedHotelRoom; }
-            set {
-                Set(() => SelectedHotelRoom, ref __selectedHotelRoom, value);
-                RoomId = value != null ? Convert.ToInt64(value.Key) : 0;
-            }
-        }
-
-        private ObservableCollection<Option> __currencyList;
-        public ObservableCollection<Option> CurrencyList {
-            get { return this.__currencyList; }
-            set {
-                Set(() => CurrencyList, ref __currencyList, value);
-            }
-        }
-
-        private long __hotelId;
-        public long HotelId {
-            get { return this.__hotelId; }
-            set {
-                Set(() => HotelId, ref __hotelId, value);
-                LoadRoomDropDown();
-                RaisePropertyChanged("RoomId");
-            }
-        }
-
-        private long __roomId;
-        public long RoomId {
-            get { return this.__roomId; }
-            set {
-                Set(() => RoomId, ref __roomId, value);
-            }
-        }
-        private bool __isEnableEdit;
-        public bool IsEnableEdit {
-            get { return this.__isEnableEdit; }
-            set {
-                Set(() => IsEnableEdit, ref __isEnableEdit, value);
-            }
-        }
-
-
-        //Search Panel Binding
-        private SearchPanelViewModel __spvm;
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
-                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
-                    LoadStatus();
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList1,
-                           pUcList_ItemListName = Lang.wStatus,
-                           pVisibility = true,
-                           pSeq = 1,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = StatusLst.ToList(),
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
-                }
-                return __spvm;
-            }
-        }
-
-        private string __createdBy;
-        public string CreatedBy {
-            get { return this.__createdBy; }
-            set {
-                Set(() => CreatedBy, ref __createdBy, value);
-            }
-        }
-
-        private string __roomName;
-        public string RoomName {
-            get { return this.__roomName; }
-            set {
-                Set(() => RoomName, ref __roomName, value);
-            }
-        }
-        private string __hotelName;
-        public string HotelName {
-            get { return this.__hotelName; }
-            set {
-                Set(() => HotelName, ref __hotelName, value);
-            }
-        }
-        private bool __isEnableRoom;
-        public bool IsEnableRoom {
-            get { return this.__isEnableRoom; }
-            set {
-                Set(() => IsEnableRoom, ref __isEnableRoom, value);
-            }
+        private GetHotelRoomPricingResult __oldHotelRoomPricingResult = new GetHotelRoomPricingResult();
+        private GetHotelRoomPricingResult __hotelRoomPricingResult;
+        public GetHotelRoomPricingResult HotelRoomPricingResult {
+            get { return __hotelRoomPricingResult ?? (__hotelRoomPricingResult = new GetHotelRoomPricingResult { wStatus = 'A' }); }
+            set { Set(() => HotelRoomPricingResult, ref __hotelRoomPricingResult, value); }
         }
 
         private ObservableCollection<Option> __currencyLst;
         public ObservableCollection<Option> CurrencyLst {
-            get { return this.__currencyLst; }
-            set {
-                Set(() => CurrencyLst, ref __currencyLst, value);
-            }
+            get { return __currencyLst; }
+            set { Set(() => CurrencyLst, ref __currencyLst, value); }
         }
 
         private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+
+        private ObservableCollection<Option> __hotelLst;
+        public ObservableCollection<Option> HotelLst {
+            get { return __hotelLst; }
+            set { Set(() => HotelLst, ref __hotelLst, value); }
+        }
+
+        private ObservableCollection<Option> __allRoomLst;
+        public ObservableCollection<Option> AllRoomlst {
+            get { return __allRoomLst; }
+            set { Set(() => AllRoomlst, ref __allRoomLst, value); }
+        }
+
+        private ObservableCollection<Option> __roomLst;
+        public ObservableCollection<Option> RoomLst {
+            get { return __roomLst; }
+            set { Set(() => RoomLst, ref __roomLst, value); }
+        }
+
+        private Option __selectedHotel;
+        public Option SelectedHotel {
+            get { return __selectedHotel; }
             set {
-                Set(() => StatusLst, ref __statusLst, value);
+                Set(() => SelectedHotel, ref __selectedHotel, value);
+                HotelRID = (value?.Key).TryParse<long>();
             }
         }
 
-        private GetHotelRoomPricingResult _HotelRoomPricingResult;
-        public GetHotelRoomPricingResult HotelRoomPricingResult {
-            get { return _HotelRoomPricingResult; }
+        private long __hotelRID;
+        public long HotelRID {
+            get { return __hotelRID; }
             set {
-                Set(() => HotelRoomPricingResult, ref _HotelRoomPricingResult, value);
+                Set(() => HotelRID, ref __hotelRID, value);
+                LoadHotelRoomDropDown(value);
             }
         }
 
-        private UcUpdatedbyViewModel __ucUpdatedbyVM;
-        public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get {
-                //Load when using control
-                if (__ucUpdatedbyVM == null) {
-                    __ucUpdatedbyVM = new UcUpdatedbyViewModel();
-                }
-                return __ucUpdatedbyVM;
+        private string __hotelName;
+        public string HotelName {
+            get { return __hotelName; }
+            set { Set(() => HotelName, ref __hotelName, value); }
+        }
+
+        private Option __selectedHotelRoom;
+        public Option SelectedHotelRoom {
+            get { return __selectedHotelRoom; }
+            set {
+                Set(() => SelectedHotelRoom, ref __selectedHotelRoom, value);
+                RoomRID = (value?.Key).TryParse<long>(0);
             }
         }
 
-        private DateTime? __wStartDate;
+        private long __roomRID;
+        public long RoomRID {
+            get { return __roomRID; }
+            set { Set(() => RoomRID, ref __roomRID, value); }
+        }
+
+        private string __roomName;
+        public string RoomName {
+            get { return __roomName; }
+            set { Set(() => RoomName, ref __roomName, value); }
+        }
+
+        private DateTime? __wStartDate = DateTime.Now;
         public DateTime? wStartDate {
-            get { return this.__wStartDate; }
-            set {
-                Set(() => wStartDate, ref __wStartDate, value);
-            }
+            get { return __wStartDate; }
+            set { Set(() => wStartDate, ref __wStartDate, value); }
         }
-        private DateTime? __wEndDate;
+
+        private DateTime? __wEndDate = DateTime.Now;
         public DateTime? wEndDate {
-            get { return this.__wEndDate; }
-            set {
-                Set(() => wEndDate, ref __wEndDate, value);
-            }
+            get { return __wEndDate; }
+            set { Set(() => wEndDate, ref __wEndDate, value); }
         }
 
         private bool __wIsSPeriod;
         public bool wIsSPeriod {
-            get { return this.__wIsSPeriod; }
-            set {
-                Set(() => wIsSPeriod, ref __wIsSPeriod, value);
-            }
+            get { return __wIsSPeriod; }
+            set { Set(() => wIsSPeriod, ref __wIsSPeriod, value); }
         }
-        private bool __isActive;
+
+        private bool __isEditEnable = true;
+        public bool IsEditEnable {
+            get { return __isEditEnable; }
+            set { Set(() => IsEditEnable, ref __isEditEnable, value); }
+        }
+
+        private bool __isEnableRoom;
+        public bool IsEnableRoom {
+            get { return __isEnableRoom; }
+            set { Set(() => IsEnableRoom, ref __isEnableRoom, value); }
+        }
+
+        private bool __isActive = true;
         public bool IsActive {
             get { return __isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-            }
+            set { Set(() => IsActive, ref __isActive, value); }
         }
-        private Option __selectedHotel;
-        public Option SelectedHotel {
-            get {
-                return __selectedHotel;
-            }
-            set {
-                Set(() => SelectedHotel, ref __selectedHotel, value);
-                HotelId = value != null ? Convert.ToInt64(value.Key) : 0;
-            }
-        }
+        #endregion
+
+        #region CONSTRUCTOR
         public RoomSellingPriceAndCostDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
         }
+        #endregion
 
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROOMSELLINGPRICEANDCOSTDTL;
             ModuleTitle = "ROOMSELLINGPRICEANDCOSTDTL";
             TitleName = Lang.typeROOMSELLINGPRICEANDCOSTDTL_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
-            HotelRoomPricingResult = new GetHotelRoomPricingResult();
-            _oldHotelRoomPricingResult = new GetHotelRoomPricingResult();
-            LoadHotelDropDown();
-            LoadStatus();
-            HotelRoomPricingResult.wStatus = (char)Status.Active;
-            IsActive = true;
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                IsEnableEdit = false;
-                GetHotelRoomPricingResult _hotelRoomPricingResult = ParamIn.bData as GetHotelRoomPricingResult;
-                _oldHotelRoomPricingResult = ParamIn.bData as GetHotelRoomPricingResult;
+            Set_CommandEnable(CommandLst.ResetCommand, false);
+
+            this.OnLoaded();
+        }
+
+        private async void OnLoaded() {
+            this.IsBusy = true;
+
+            await this.LoadDropDownData();
+
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                var _lst = ParamIn.bData as ObservableCollection<GetHotelRoomPricingResult>;
+                HotelRoomPricingResult.wSeqNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
+                HotelRoomPricingResult.wCurrCode = "HKD";
+                HotelRoomPricingResult.wStatus = 'A';
+                HotelRoomPricingResult.wIsSpecialDate = 'N';
+
+                __oldHotelRoomPricingResult = new GetHotelRoomPricingResult();
+                __oldHotelRoomPricingResult.wCurrCode = HotelRoomPricingResult.wCurrCode;
+                __oldHotelRoomPricingResult.wStatus = HotelRoomPricingResult.wStatus;
+                __oldHotelRoomPricingResult.wSeqNo = HotelRoomPricingResult.wSeqNo;
+                __oldHotelRoomPricingResult.wIsSpecialDate = HotelRoomPricingResult.wIsSpecialDate;
+            } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                IsEditEnable = false;
+
+                var _hotelRoomPricingResult = __oldHotelRoomPricingResult = ParamIn.bData as GetHotelRoomPricingResult;
+
                 if (_hotelRoomPricingResult != null) {
-                    if (_hotelRoomPricingResult.wStatus.Equals((char)Status.Terminate)) {
-                        IsActive = false;
-                        Set_CommandEnable(CommandLst.ResetCommand, false);
-                    }
-                    HotelId = _hotelRoomPricingResult.wHotelRid;
                     HotelRoomPricingResult.RowID = _hotelRoomPricingResult.RowID;
                     HotelRoomPricingResult.wCrtBy = _hotelRoomPricingResult.wCrtBy;
                     HotelRoomPricingResult.wCrtDt = _hotelRoomPricingResult.wCrtDt;
@@ -268,93 +211,83 @@ namespace CRM.Master.ViewModel {
                     HotelRoomPricingResult.wMonBreakfastPrice = _hotelRoomPricingResult.wMonBreakfastPrice;
                     HotelRoomPricingResult.wMonRoomCost = _hotelRoomPricingResult.wMonRoomCost;
                     HotelRoomPricingResult.wMonRoomPrice = _hotelRoomPricingResult.wMonRoomPrice;
+                    HotelRoomPricingResult.wMonExtraBedPrice = _hotelRoomPricingResult.wMonExtraBedPrice;
                     HotelRoomPricingResult.wTueBreakfastPrice = _hotelRoomPricingResult.wTueBreakfastPrice;
                     HotelRoomPricingResult.wTueRoomCost = _hotelRoomPricingResult.wTueRoomCost;
                     HotelRoomPricingResult.wTueRoomPrice = _hotelRoomPricingResult.wTueRoomPrice;
+                    HotelRoomPricingResult.wTueExtraBedPrice = _hotelRoomPricingResult.wTueExtraBedPrice;
                     HotelRoomPricingResult.wWedBreakfastPrice = _hotelRoomPricingResult.wWedBreakfastPrice;
                     HotelRoomPricingResult.wWedRoomCost = _hotelRoomPricingResult.wWedRoomCost;
                     HotelRoomPricingResult.wWedRoomPrice = _hotelRoomPricingResult.wWedRoomPrice;
+                    HotelRoomPricingResult.wWedExtraBedPrice = _hotelRoomPricingResult.wWedExtraBedPrice;
                     HotelRoomPricingResult.wThuBreakfastPrice = _hotelRoomPricingResult.wThuBreakfastPrice;
                     HotelRoomPricingResult.wThuRoomCost = _hotelRoomPricingResult.wThuRoomCost;
                     HotelRoomPricingResult.wThuRoomPrice = _hotelRoomPricingResult.wThuRoomPrice;
+                    HotelRoomPricingResult.wThuExtraBedPrice = _hotelRoomPricingResult.wThuExtraBedPrice;
                     HotelRoomPricingResult.wFriBreakfastPrice = _hotelRoomPricingResult.wFriBreakfastPrice;
                     HotelRoomPricingResult.wFriRoomCost = _hotelRoomPricingResult.wFriRoomCost;
                     HotelRoomPricingResult.wFriRoomPrice = _hotelRoomPricingResult.wFriRoomPrice;
+                    HotelRoomPricingResult.wFriExtraBedPrice = _hotelRoomPricingResult.wFriExtraBedPrice;
                     HotelRoomPricingResult.wSatBreakfastPrice = _hotelRoomPricingResult.wSatBreakfastPrice;
                     HotelRoomPricingResult.wSatRoomCost = _hotelRoomPricingResult.wSatRoomCost;
                     HotelRoomPricingResult.wSatRoomPrice = _hotelRoomPricingResult.wSatRoomPrice;
+                    HotelRoomPricingResult.wSatExtraBedPrice = _hotelRoomPricingResult.wSatExtraBedPrice;
                     HotelRoomPricingResult.wSunBreakfastPrice = _hotelRoomPricingResult.wSunBreakfastPrice;
                     HotelRoomPricingResult.wSunRoomCost = _hotelRoomPricingResult.wSunRoomCost;
                     HotelRoomPricingResult.wSunRoomPrice = _hotelRoomPricingResult.wSunRoomPrice;
+                    HotelRoomPricingResult.wSunExtraBedPrice = _hotelRoomPricingResult.wSunExtraBedPrice;
                     HotelRoomPricingResult.wHotelName = _hotelRoomPricingResult.wHotelName;
                     HotelRoomPricingResult.wRecordCount = _hotelRoomPricingResult.wRecordCount;
                     HotelRoomPricingResult.wSeqNo = _hotelRoomPricingResult.wSeqNo;
                     HotelRoomPricingResult.wStatus = _hotelRoomPricingResult.wStatus;
+                    HotelRoomPricingResult.wUpdBy = _hotelRoomPricingResult.wUpdBy;
+                    HotelRoomPricingResult.wUpdDt = _hotelRoomPricingResult.wUpdDt;
+
+                    IsActive = _hotelRoomPricingResult.wStatus == 'A';
+                    HotelRID = _hotelRoomPricingResult.wHotelRid;
+                    RoomRID = _hotelRoomPricingResult.wHotelRoomRid;
                     wStartDate = _hotelRoomPricingResult.wStartDt;
                     wEndDate = _hotelRoomPricingResult.wEndDt;
                     wIsSPeriod = _hotelRoomPricingResult.wIsSpecialDate == 'Y';
-                    HotelRoomPricingResult.wUpdBy = _hotelRoomPricingResult.wUpdBy;
-                    HotelRoomPricingResult.wUpdDt = _hotelRoomPricingResult.wUpdDt;
-                    RoomId = _hotelRoomPricingResult.wHotelRoomRid;
-                    TitleName = string.Format("{0} - {1} - {2}", HotelRoomPricingResult.wHotelName, HotelRoomPricingResult.wHotelName, ((DateTime)wStartDate).ToShortDateString());
+                    TitleName = string.Format("{0} - {1} - {2}", HotelRoomPricingResult.wHotelName, HotelRoomPricingResult.wHotelRoomName, ((DateTime)wStartDate).ToShortDateString());
 
-                    UcUpdatedbyVM.wUpdByCName = _hotelRoomPricingResult.wUpdByCName;
-                    UcUpdatedbyVM.wUpdDt = _hotelRoomPricingResult.wUpdDt;
-                    UcUpdatedbyVM.wCreateDate = _hotelRoomPricingResult.wCrtDt;
-                    UcUpdatedbyVM.wCreatedByCName = _hotelRoomPricingResult.wCreatedByCName;
-                    UcUpdatedbyVM.IsShow = true;
-                    Set_CommandEnable(CommandLst.ResetCommand, false);
+                    UcUpdatedByVM.wUpdByCName = _hotelRoomPricingResult.wUpdByCName;
+                    UcUpdatedByVM.wUpdDt = _hotelRoomPricingResult.wUpdDt;
+                    UcUpdatedByVM.wCreateDate = _hotelRoomPricingResult.wCrtDt;
+                    UcUpdatedByVM.wCreatedByCName = _hotelRoomPricingResult.wCreatedByCName;
+                    UcUpdatedByVM.IsShow = true;
                 }
-            } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                IsEnableEdit = true;
-                ObservableCollection<GetHotelRoomPricingResult> record = ParamIn.bData as ObservableCollection<GetHotelRoomPricingResult>;
-                if (record != null && record.Count > 0)
-                    HotelRoomPricingResult.wSeqNo = record.Max(obj => obj.wSeqNo) + 1;// (from obj in record select obj.wSeqNo).fir
-                else {
-                    HotelRoomPricingResult.wSeqNo = 1;
-                }
-                HotelRoomPricingResult.wCurrCode = "HKD";
-                HotelRoomPricingResult.wStatus = 'A';
-                _oldHotelRoomPricingResult.wCurrCode = HotelRoomPricingResult.wCurrCode;
-                _oldHotelRoomPricingResult.wStatus = HotelRoomPricingResult.wStatus;
-                _oldHotelRoomPricingResult.wSeqNo = HotelRoomPricingResult.wSeqNo;
-                _oldHotelRoomPricingResult.wIsSpecialDate = 'N';
-                wStartDate = DateTime.Now;
-                wEndDate = DateTime.Now;
             }
-            //HotelResultData.wCrtDt = DateTime.Now;
 
-            LoadCurrencyDropDown();
-            CreatedBy = LoginInfo.wUserId;
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
-               (string.Equals(HotelRoomPricingResult.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(HotelRoomPricingResult.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
-            base.Preload();
+            if (HotelLst?.Count > 0 && HotelRID > 0)
+                SelectedHotel = HotelLst.FirstOrDefault(item => item.Key == HotelRID.ToString());
+
+            this.IsBusy = false;
         }
 
-        #region Command
+        public override bool Before_CloseCommand() {
+            IsDirty = IsDirty || CompareRoomSellingPriceAndCost();
 
-        #region ResetCommand
-        public override void Run_ResetCommand() {
-            HotelRoomPricingResult = new GetHotelRoomPricingResult();
-            base.Run_ResetCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result)
+                Run_Base_Command(CommandLst.SaveCommand);
+
+            return result;
         }
-        #endregion
 
-        #region SaveCommand
         public override bool Before_SaveCommand() {
-            if (!wIsSPeriod) {
+            if (!wIsSPeriod)
                 wEndDate = null;
-            }
+
             //酒店名稱
             if (SelectedHotel == null) {
-                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst != null && HotelLst.Count > 0) {
-                    if (HotelLst.Where(obj => obj.Title == HotelName).ToList().Count == 0) {
+                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst?.Count > 0) {
+                    if (HotelLst.Count(item => item.Title == HotelName) == 0) {
                         HotelName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotelName)));
                         return false;
                     } else {
-                        SelectedHotel = HotelLst.Where(dl => dl.Title == HotelName).FirstOrDefault();
+                        SelectedHotel = HotelLst.FirstOrDefault(item => item.Title == HotelName);
                     }
                 } else if (!string.IsNullOrWhiteSpace(HotelName) && (HotelLst == null || HotelLst.Count == 0)) {
                     HotelName = string.Empty;
@@ -362,15 +295,16 @@ namespace CRM.Master.ViewModel {
                     return false;
                 }
             }
+
             //房間類型
             if (SelectedHotelRoom == null) {
-                if (!string.IsNullOrWhiteSpace(RoomName) && RoomLst != null && RoomLst.Count > 0) {
-                    if (RoomLst.Where(obj => obj.Title == RoomName).ToList().Count == 0) {
+                if (!string.IsNullOrWhiteSpace(RoomName) && RoomLst?.Count > 0) {
+                    if (RoomLst.Count(item => item.Title == RoomName) == 0) {
                         RoomName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtRoom)));
                         return false;
                     } else {
-                        SelectedHotelRoom = RoomLst.Where(dl => dl.Title == RoomName).FirstOrDefault();
+                        SelectedHotelRoom = RoomLst.FirstOrDefault(item => item.Title == RoomName);
                     }
                 } else if (!string.IsNullOrWhiteSpace(RoomName) && (RoomLst == null || RoomLst.Count == 0)) {
                     RoomName = string.Empty;
@@ -378,19 +312,20 @@ namespace CRM.Master.ViewModel {
                     return false;
                 }
             }
-            if (!(HotelId > 0)) {
+
+            if (HotelRID <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wHotelName));
                 return false;
-            } else if (!(RoomId > 0)) {
+            } else if (RoomRID <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtRoom));
                 return false;
-            } else if (string.IsNullOrWhiteSpace(wStartDate.ToString())) {
+            } else if (wStartDate == null || wStartDate == DateTime.MinValue) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wStartDate));
                 return false;
-            } else if ((wIsSPeriod) && (string.IsNullOrWhiteSpace(wEndDate.ToString()))) {
+            } else if (wIsSPeriod && (wEndDate == null || wEndDate == DateTime.MinValue)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wEndDate));
                 return false;
-            } else if ((wIsSPeriod) && (DateTime.Compare((DateTime)wStartDate, (DateTime)wEndDate) > 0)) {
+            } else if (wIsSPeriod && wStartDate.GetValueOrDefault() > wEndDate.GetValueOrDefault()) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInvalidInputData, Lang.wStartDate));
                 return false;
             } else if (string.IsNullOrWhiteSpace(HotelRoomPricingResult.wCurrCode)) {
@@ -398,11 +333,11 @@ namespace CRM.Master.ViewModel {
                 return false;
             }
 
-            if (wIsSPeriod) {
-                GetHotelRoomPricingResult getHotelRoomPricingResult = GetRecord();
-                if (getHotelRoomPricingResult != null) {
+            if (wIsSPeriod && HotelRoomPricingResult.wStatus == 'A') {
+                var _oldHotelRoomPricingResult = GetOldHotelRoomPricing();
+                if (_oldHotelRoomPricingResult != null) {
                     ShowMessage(DialogType.Caution, string.Format("{0} : {1}  -  {2} {3} {0} : {4}  -  {5} {6}", Lang.wSpecialPeriod,
-                       getHotelRoomPricingResult.wStartDt.ToShortDateString(), ((DateTime)getHotelRoomPricingResult.wEndDt).ToShortDateString(), Lang.wAnd,
+                       _oldHotelRoomPricingResult.wStartDt.ToShortDateString(), ((DateTime)_oldHotelRoomPricingResult.wEndDt).ToShortDateString(), Lang.wAnd,
                        ((DateTime)wStartDate).ToShortDateString(), ((DateTime)wEndDate).ToShortDateString(),
                        Lang.global_msgInfoCannotBeExistedAtTheSameTime));
                     return false;
@@ -411,257 +346,299 @@ namespace CRM.Master.ViewModel {
             return base.Before_SaveCommand();
         }
 
-        private GetHotelRoomPricingResult GetRecord() {
-            GetHotelRoomPricingRt _rt = new GetHotelRoomPricingRt() {
-                pwStatus = ' ',
+        public override async void Run_SaveCommand() {
+            if (!this.IsBusy) {
+                try {
+                    // Check經手人，如果沒有，提示經手人錯誤
+                    long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                    if (_wUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
+
+                    this.IsBusy = true;
+
+                    var _rt = new SetHotelRoomPricingRt {
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bIp = LoginInfo.wCurrentIp,
+                        bMainCompNo = LoginInfo.wCompMainNo
+                    };
+                    _rt.pLst = new[] {
+                        new SetHotelRoomPricingResult {
+                            RowID = HotelRoomPricingResult.RowID,
+                            wHotelRoomRid = RoomRID,
+                            wCurrCode = HotelRoomPricingResult.wCurrCode,
+                            wEndDate = wEndDate,
+                            wStartDate = (DateTime)wStartDate,
+                            wMonBreakfastPrice = HotelRoomPricingResult.wMonBreakfastPrice,
+                            wMonRoomCost = HotelRoomPricingResult.wMonRoomCost,
+                            wMonRoomPrice = HotelRoomPricingResult.wMonRoomPrice,
+                            wMonExtraBedPrice = HotelRoomPricingResult.wMonExtraBedPrice,
+                            wTueBreakfastPrice = HotelRoomPricingResult.wTueBreakfastPrice,
+                            wTueRoomCost = HotelRoomPricingResult.wTueRoomCost,
+                            wTueRoomPrice = HotelRoomPricingResult.wTueRoomPrice,
+                            wTueExtraBedPrice = HotelRoomPricingResult.wTueExtraBedPrice,
+                            wWedBreakfastPrice = HotelRoomPricingResult.wWedBreakfastPrice,
+                            wWedRoomCost = HotelRoomPricingResult.wWedRoomCost,
+                            wWedRoomPrice = HotelRoomPricingResult.wWedRoomPrice,
+                            wWedExtraBedPrice = HotelRoomPricingResult.wWedExtraBedPrice,
+                            wThuBreakfastPrice = HotelRoomPricingResult.wThuBreakfastPrice,
+                            wThuRoomCost = HotelRoomPricingResult.wThuRoomCost,
+                            wThuRoomPrice = HotelRoomPricingResult.wThuRoomPrice,
+                            wThuExtraBedPrice = HotelRoomPricingResult.wThuExtraBedPrice,
+                            wFriBreakfastPrice = HotelRoomPricingResult.wFriBreakfastPrice,
+                            wFriRoomCost = HotelRoomPricingResult.wFriRoomCost,
+                            wFriRoomPrice = HotelRoomPricingResult.wFriRoomPrice,
+                            wFriExtraBedPrice = HotelRoomPricingResult.wFriExtraBedPrice,
+                            wSatBreakfastPrice = HotelRoomPricingResult.wSatBreakfastPrice,
+                            wSatRoomCost = HotelRoomPricingResult.wSatRoomCost,
+                            wSatRoomPrice = HotelRoomPricingResult.wSatRoomPrice,
+                            wSatExtraBedPrice = HotelRoomPricingResult.wSatExtraBedPrice,
+                            wSunBreakfastPrice = HotelRoomPricingResult.wSunBreakfastPrice,
+                            wSunRoomCost = HotelRoomPricingResult.wSunRoomCost,
+                            wSunRoomPrice = HotelRoomPricingResult.wSunRoomPrice,
+                            wSunExtraBedPrice = HotelRoomPricingResult.wSunExtraBedPrice,
+                            wSeqNo = HotelRoomPricingResult.wSeqNo,
+                            wCrtBy = HotelRoomPricingResult.RowID > 0 ? HotelRoomPricingResult.wCrtBy : _wUpdBy,
+                            wCrtDt = HotelRoomPricingResult.RowID > 0 ? HotelRoomPricingResult.wCrtDt : DateTime.Now,
+                            wUpdBy = _wUpdBy,
+                            wUpdDt = DateTime.Now,
+                            wStatus = HotelRoomPricingResult.wStatus == 'T' ? 'T' : 'A',
+                            wIsSpecialDate = wIsSPeriod ? 'Y' : 'N'
+                        }
+                    };
+
+                    var _rp = await Task.Run(() => __repository.SetHotelRoomPricing(_rt, ParamIn.bActionType));
+                    if (_rp?.msg == "OK") {
+                        Run_CloseCommand();
+                    } else {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Room Price ", ParamIn.bActionType.ToString(), _rp.msg));
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Room Price ", ParamIn.bActionType.ToString(), e.Message));
+                } finally {
+                    IsBusy = false;
+                }
+            }
+        }
+
+        public override async void Run_DelCommand() {
+            try {
+                // Check經手人，如果沒有，提示經手人錯誤
+                long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                if (_wUpdBy <= 0) {
+                    throw new ArgumentException(Lang.global_msgMissActionCode);
+                } else {
+                    this.IsBusy = true;
+
+                    var _rt = new SetHotelRoomPricingRt {
+                        bActionType = 'D',
+                        bIp = LoginInfo.wCurrentIp,
+                        bMainCompNo = LoginInfo.wCompMainNo
+                    };
+                    _rt.pLst = new[] {
+                        new SetHotelRoomPricingResult {
+                            RowID = __oldHotelRoomPricingResult.RowID,
+                            wHotelRoomRid = __oldHotelRoomPricingResult.wHotelRoomRid,
+                            wIsSpecialDate = __oldHotelRoomPricingResult.wIsSpecialDate,
+                            wStatus = 'T',
+                            wUpdBy = _wUpdBy
+                        }
+                    };
+
+                    var _rp = await Task.Run(() => __repository.SetHotelRoomPricing(_rt, ActionType.DELETE));
+                    if (_rp?.msg == "OK") {
+                        base.Run_DelCommand();
+                        base.Run_CloseCommand();
+                    }
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "HotelRoomPrice Delete", e.Message));
+            } finally {
+                this.IsBusy = false;
+            }
+        }
+        #endregion
+
+        #region Load DropDown
+        private async Task LoadDropDownData() {
+            try {
+                ObservableCollection<Option> _hotelLst = null;
+                ObservableCollection<Option> _roomLst = null;
+                ObservableCollection<Option> _currencyLst = null;
+                ObservableCollection<Option> _statusLst = null;
+
+                await Task.Run(() => {
+                    Parallel.Invoke(
+                        () => _hotelLst = this.LoadHotelData(),
+                        () => _roomLst = this.LoadRoomData(),
+                        () => _currencyLst = this.LoadCurrencyData(),
+                        () => _statusLst = this.LoadStatus());
+                });
+
+                HotelLst = _hotelLst;
+                AllRoomlst = _roomLst;
+                CurrencyLst = _currencyLst;
+                StatusLst = _statusLst;
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private ObservableCollection<Option> LoadStatus() {
+            return Helper.Utils.GetLookupList("COMMON_STATUS");
+        }
+
+        private ObservableCollection<Option> LoadCurrencyData() {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _lst.AddRange(Helper.Utils.GetLookupList("CURRENCY", false));
+
+            return _lst;
+        }
+
+        private ObservableCollection<Option> LoadHotelData() {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+
+            var _rt = new GetHotelRt() {
+                pStatus = ' ',
                 bPageNum = 1,
-                bPageSize = 999,
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp,
+                bLangCd = LoginInfo.wUsrSysLang,
+            };
+
+            var _rp = __repository.GetHotel(_rt);
+            _lst.AddRange(_rp.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Title));
+
+            return _lst;
+        }
+
+        private ObservableCollection<Option> LoadRoomData() {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            var _rt = new GetHotelRoomRt() {
+                pStatus = ' ',
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp,
+                bLangCd = LoginInfo.wUsrSysLang,
+            };
+
+            var _rp = __repository.GetHotelRoom(_rt);
+            if (_rp?.msg == "OK") {
+                _lst.AddRange(_rp.wLst?.Select(item => new Option { Title = item.wRoomCode + " - " + item.wName, Key = item.RowID.ToString(), wDescr = item.wHotelRid.ToString(), IsEnabled = item.wStatus == 'A' }));
+            } else {
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, _rp.msg);
+            }
+
+            return _lst;
+        }
+
+        private void LoadHotelRoomDropDown(long pHotelRid) {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            if (pHotelRid > 0) {
+                _lst.AddRange(this.AllRoomlst?.Where(item => item.wDescr == pHotelRid.ToString()).Select(item => new Option { Title = item.Title, Key = item.Key, IsEnabled = item.IsEnabled }));
+
+                RoomLst = _lst;
+
+                IsEnableRoom = IsEditEnable;
+
+                SelectedHotelRoom = RoomLst.FirstOrDefault(item => item.Key == RoomRID.ToString());
+            } else {
+                RoomLst?.Clear();
+                SelectedHotelRoom = null;
+            }
+        }
+        #endregion
+
+        private GetHotelRoomPricingResult GetOldHotelRoomPricing() {
+            var _rt = new GetHotelRoomPricingRt() {
+                pStatus = 'A',
+                pIsSpecialDate = 'Y',
+                pHotelRoomRid = RoomRID,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            GetHotelRoomPricingRp _u = __repository.GetHotelRoomPricing(_rt);
-            if (_u != null && _u.wLst.Length > 0) {
-                return (_u.wLst.FirstOrDefault(hr => hr.wHotelRoomRid == RoomId && hr.wIsSpecialDate == 'Y' && hr.wStatus == 'A' &&
-                DateTime.Compare(hr.wStartDt, (DateTime)wEndDate) <= 0 && DateTime.Compare((DateTime)hr.wEndDt, (DateTime)wStartDate) >= 0
-                && hr.RowID != HotelRoomPricingResult.RowID));
-            }
-            return null;
+
+            var _rp = __repository.GetHotelRoomPricing(_rt);
+
+            return _rp?.wLst?.FirstOrDefault(item => item.wHotelRoomRid == RoomRID && item.wIsSpecialDate == 'Y' && item.wStatus == 'A' &&
+                DateTime.Compare(item.wStartDt, (DateTime)wEndDate) <= 0 && DateTime.Compare((DateTime)item.wEndDt, (DateTime)wStartDate) >= 0
+                && item.RowID != HotelRoomPricingResult.RowID);
         }
 
-        public override void Run_SaveCommand() {
-            try {
-                if (wEndDate != null)
-                    HotelRoomPricingResult.wEndDt = (DateTime)wEndDate;
-
-                List<SetHotelRoomPricingResult> list = new List<SetHotelRoomPricingResult>();
-                list.Add(
-                     new SetHotelRoomPricingResult {
-                         RowID = HotelRoomPricingResult.RowID,
-                         wHotelRoomRid = RoomId,
-                         wCrtBy = HotelRoomPricingResult.wCrtBy,
-                         wCrtDt = HotelRoomPricingResult.wCrtDt,
-                         wCurrCode = HotelRoomPricingResult.wCurrCode,
-                         wEndDate = HotelRoomPricingResult.wEndDt,
-                         wStartDate = (DateTime)wStartDate,
-                         wMonBreakfastPrice = HotelRoomPricingResult.wMonBreakfastPrice,
-                         wMonRoomCost = HotelRoomPricingResult.wMonRoomCost,
-                         wMonRoomPrice = HotelRoomPricingResult.wMonRoomPrice,
-                         wTueBreakfastPrice = HotelRoomPricingResult.wTueBreakfastPrice,
-                         wTueRoomCost = HotelRoomPricingResult.wTueRoomCost,
-                         wTueRoomPrice = HotelRoomPricingResult.wTueRoomPrice,
-                         wWedBreakfastPrice = HotelRoomPricingResult.wWedBreakfastPrice,
-                         wWedRoomCost = HotelRoomPricingResult.wWedRoomCost,
-                         wWedRoomPrice = HotelRoomPricingResult.wWedRoomPrice,
-                         wThuBreakfastPrice = HotelRoomPricingResult.wThuBreakfastPrice,
-                         wThuRoomCost = HotelRoomPricingResult.wThuRoomCost,
-                         wThuRoomPrice = HotelRoomPricingResult.wThuRoomPrice,
-                         wFriBreakfastPrice = HotelRoomPricingResult.wFriBreakfastPrice,
-                         wFriRoomCost = HotelRoomPricingResult.wFriRoomCost,
-                         wFriRoomPrice = HotelRoomPricingResult.wFriRoomPrice,
-                         wSatBreakfastPrice = HotelRoomPricingResult.wSatBreakfastPrice,
-                         wSatRoomCost = HotelRoomPricingResult.wSatRoomCost,
-                         wSatRoomPrice = HotelRoomPricingResult.wSatRoomPrice,
-                         wSunBreakfastPrice = HotelRoomPricingResult.wSunBreakfastPrice,
-                         wSunRoomCost = HotelRoomPricingResult.wSunRoomCost,
-                         wSunRoomPrice = HotelRoomPricingResult.wSunRoomPrice,
-                         wSeqNo = HotelRoomPricingResult.wSeqNo,
-                         wUpdBy = base.UpdateUserRid ?? 0,
-                         wUpdDt = DateTime.Now,
-                         wStatus = HotelRoomPricingResult.wStatus,
-                         wIsSpecialDate = wIsSPeriod ? 'Y' : 'N'
-                     });
-
-                SetHotelRoomPricingRt _rt = new SetHotelRoomPricingRt();
-                _rt.bIp = LoginInfo.wCurrentIp;
-                _rt.pLst = list.ToArray();
-                _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetHotelRoomPricing(_rt, ParamIn.bActionType);
-                Run_CloseCommand();
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel ", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-            base.Run_SaveCommand();
-        }
-        #endregion
-
-        #region CloseCommand
-        public override bool Before_CloseCommand() {
-            if (!IsDirty) {
-                IsDirty = CompareRoomSellingPriceAndCost();
-            }
-            bool result = base.Before_CloseCommand();
-            if (!result) {
-                Run_Base_Command(CommandLst.SaveCommand);
-            }
-            return result;
-        }
-        #endregion
-
-        #region DeleteCommand
-        public override void Run_DelCommand() {
-            try {
-                GetHotelRoomPricingResult result = _oldHotelRoomPricingResult;
-                List<SetHotelRoomPricingResult> list = new List<SetHotelRoomPricingResult>();
-                list.Add(
-                    new SetHotelRoomPricingResult {
-                        RowID = result.RowID,
-                        wHotelRoomRid = result.wHotelRoomRid,
-                        wUpdBy = base.UpdateUserRid ?? 0,
-                        wIsSpecialDate = result.wIsSpecialDate,
-                        wStatus = result.wStatus
-                    });
-                SetHotelRoomPricingRt rt = new SetHotelRoomPricingRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = 'D';
-                __repository.SetHotelRoomPricing(rt, ActionType.DELETE);
-                if (__repository.SetHotelRoomPricing(rt, ActionType.DELETE).msg.Equals("OK")) {
-                    base.Run_DelCommand();
-                    base.Run_CloseCommand();
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "HotelRoomPrice Delete", ex.Message));
-            }
-        }
-        #endregion
-        #endregion
         private bool CompareRoomSellingPriceAndCost() {
             char IsSpecialPeriod = wIsSPeriod == true ? 'Y' : 'N';
-            if (HotelRoomPricingResult.wCurrCode != _oldHotelRoomPricingResult.wCurrCode)
+            if (HotelRoomPricingResult.wCurrCode != __oldHotelRoomPricingResult.wCurrCode)
                 return true;
-            if (HotelId != _oldHotelRoomPricingResult.wHotelRid)
+            if (HotelRID != __oldHotelRoomPricingResult.wHotelRid)
                 return true;
-            if (RoomId != _oldHotelRoomPricingResult.wHotelRoomRid)
+            if (RoomRID != __oldHotelRoomPricingResult.wHotelRoomRid)
                 return true;
-            else if (IsSpecialPeriod != _oldHotelRoomPricingResult.wIsSpecialDate)
+            else if (IsSpecialPeriod != __oldHotelRoomPricingResult.wIsSpecialDate)
                 return true;
-            else if (HotelRoomPricingResult.wStatus != _oldHotelRoomPricingResult.wStatus)
+            else if (HotelRoomPricingResult.wStatus != __oldHotelRoomPricingResult.wStatus)
                 return true;
-            else if (wStartDate != null && wStartDate != _oldHotelRoomPricingResult.wStartDt)
+            else if (wStartDate != null && wStartDate != __oldHotelRoomPricingResult.wStartDt)
                 return true;
-            else if (HotelRoomPricingResult.wMonRoomPrice != _oldHotelRoomPricingResult.wMonRoomPrice)
+            else if (HotelRoomPricingResult.wMonRoomPrice != __oldHotelRoomPricingResult.wMonRoomPrice)
                 return true;
-            else if (HotelRoomPricingResult.wMonBreakfastPrice != _oldHotelRoomPricingResult.wMonBreakfastPrice)
+            else if (HotelRoomPricingResult.wMonBreakfastPrice != __oldHotelRoomPricingResult.wMonBreakfastPrice)
                 return true;
-            else if (HotelRoomPricingResult.wMonRoomCost != _oldHotelRoomPricingResult.wMonRoomCost)
+            else if (HotelRoomPricingResult.wMonRoomCost != __oldHotelRoomPricingResult.wMonRoomCost)
                 return true;
-
-            else if (HotelRoomPricingResult.wThuBreakfastPrice != _oldHotelRoomPricingResult.wThuBreakfastPrice)
+            else if (HotelRoomPricingResult.wThuBreakfastPrice != __oldHotelRoomPricingResult.wThuBreakfastPrice)
                 return true;
-            else if (HotelRoomPricingResult.wThuRoomCost != _oldHotelRoomPricingResult.wThuRoomCost)
+            else if (HotelRoomPricingResult.wThuRoomCost != __oldHotelRoomPricingResult.wThuRoomCost)
                 return true;
-            else if (HotelRoomPricingResult.wThuRoomPrice != _oldHotelRoomPricingResult.wThuRoomPrice)
+            else if (HotelRoomPricingResult.wThuRoomPrice != __oldHotelRoomPricingResult.wThuRoomPrice)
                 return true;
-
-            else if (HotelRoomPricingResult.wTueBreakfastPrice != _oldHotelRoomPricingResult.wTueBreakfastPrice)
+            else if (HotelRoomPricingResult.wTueBreakfastPrice != __oldHotelRoomPricingResult.wTueBreakfastPrice)
                 return true;
-            else if (HotelRoomPricingResult.wTueRoomCost != _oldHotelRoomPricingResult.wTueRoomCost)
+            else if (HotelRoomPricingResult.wTueRoomCost != __oldHotelRoomPricingResult.wTueRoomCost)
                 return true;
-            else if (HotelRoomPricingResult.wTueRoomPrice != _oldHotelRoomPricingResult.wTueRoomPrice)
+            else if (HotelRoomPricingResult.wTueRoomPrice != __oldHotelRoomPricingResult.wTueRoomPrice)
                 return true;
-
-            else if (HotelRoomPricingResult.wWedBreakfastPrice != _oldHotelRoomPricingResult.wWedBreakfastPrice)
+            else if (HotelRoomPricingResult.wWedBreakfastPrice != __oldHotelRoomPricingResult.wWedBreakfastPrice)
                 return true;
-            else if (HotelRoomPricingResult.wWedRoomCost != _oldHotelRoomPricingResult.wWedRoomCost)
+            else if (HotelRoomPricingResult.wWedRoomCost != __oldHotelRoomPricingResult.wWedRoomCost)
                 return true;
-            else if (HotelRoomPricingResult.wWedRoomPrice != _oldHotelRoomPricingResult.wWedRoomPrice)
+            else if (HotelRoomPricingResult.wWedRoomPrice != __oldHotelRoomPricingResult.wWedRoomPrice)
                 return true;
-
-            else if (HotelRoomPricingResult.wFriBreakfastPrice != _oldHotelRoomPricingResult.wFriBreakfastPrice)
+            else if (HotelRoomPricingResult.wFriBreakfastPrice != __oldHotelRoomPricingResult.wFriBreakfastPrice)
                 return true;
-            else if (HotelRoomPricingResult.wFriRoomCost != _oldHotelRoomPricingResult.wFriRoomCost)
+            else if (HotelRoomPricingResult.wFriRoomCost != __oldHotelRoomPricingResult.wFriRoomCost)
                 return true;
-            else if (HotelRoomPricingResult.wFriRoomPrice != _oldHotelRoomPricingResult.wFriRoomPrice)
+            else if (HotelRoomPricingResult.wFriRoomPrice != __oldHotelRoomPricingResult.wFriRoomPrice)
                 return true;
-
-            else if (HotelRoomPricingResult.wSatBreakfastPrice != _oldHotelRoomPricingResult.wSatBreakfastPrice)
+            else if (HotelRoomPricingResult.wSatBreakfastPrice != __oldHotelRoomPricingResult.wSatBreakfastPrice)
                 return true;
-            else if (HotelRoomPricingResult.wSatRoomCost != _oldHotelRoomPricingResult.wSatRoomCost)
+            else if (HotelRoomPricingResult.wSatRoomCost != __oldHotelRoomPricingResult.wSatRoomCost)
                 return true;
-            else if (HotelRoomPricingResult.wSatRoomPrice != _oldHotelRoomPricingResult.wSatRoomPrice)
+            else if (HotelRoomPricingResult.wSatRoomPrice != __oldHotelRoomPricingResult.wSatRoomPrice)
                 return true;
-
-            else if (HotelRoomPricingResult.wSunBreakfastPrice != _oldHotelRoomPricingResult.wSunBreakfastPrice)
+            else if (HotelRoomPricingResult.wSunBreakfastPrice != __oldHotelRoomPricingResult.wSunBreakfastPrice)
                 return true;
-            else if (HotelRoomPricingResult.wSunRoomCost != _oldHotelRoomPricingResult.wSunRoomCost)
+            else if (HotelRoomPricingResult.wSunRoomCost != __oldHotelRoomPricingResult.wSunRoomCost)
                 return true;
-            else if (HotelRoomPricingResult.wSunRoomPrice != _oldHotelRoomPricingResult.wSunRoomPrice)
+            else if (HotelRoomPricingResult.wSunRoomPrice != __oldHotelRoomPricingResult.wSunRoomPrice)
+                return true;
+            else if (HotelRoomPricingResult.wMonExtraBedPrice != __oldHotelRoomPricingResult.wMonExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wTueExtraBedPrice != __oldHotelRoomPricingResult.wTueExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wWedExtraBedPrice != __oldHotelRoomPricingResult.wWedExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wThuExtraBedPrice != __oldHotelRoomPricingResult.wThuExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wFriExtraBedPrice != __oldHotelRoomPricingResult.wFriExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wSatExtraBedPrice != __oldHotelRoomPricingResult.wSatExtraBedPrice)
+                return true;
+            else if (HotelRoomPricingResult.wSunExtraBedPrice != __oldHotelRoomPricingResult.wSunExtraBedPrice)
                 return true;
 
             return false;
         }
-
-        private void LoadStatus() {
-            IsBusy = true;
-            try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void LoadRoomDropDown() {
-            if (HotelId > 0) {
-                ObservableCollection<Option> _roomLst = new ObservableCollection<Option>();
-                List<GetHotelRoom_MasterResult> _hotelRoomLst = new List<GetHotelRoom_MasterResult>();
-                _roomLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetHotelRoomRt _rt = new GetHotelRoomRt() {
-                    pStatus = 'A',
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bPageNum = 1,
-                    bPageSize = 999,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetHotelRoomRp _u = __repository.GetHotelRoom(_rt);
-                if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
-                    _hotelRoomLst = _u.wLst.Where(hr => hr.wHotelRid == HotelId).ToList();
-                    foreach (GetHotelRoom_MasterResult item in _hotelRoomLst) {
-                        _roomLst.Add(new Option { Title = item.wHotelEname + " - " + item.wName, Key = item.RowID.ToString() });
-                    }
-                    RoomLst = _roomLst;
-                    if (RoomLst.Count > 0) {
-                        IsEnableRoom = IsEnableEdit;
-                    }
-                    if (RoomId > 0 && RoomLst != null && RoomLst.Count > 0)
-                        SelectedHotelRoom = RoomLst.Where(obj => obj.Key == RoomId.ToString()).FirstOrDefault();
-                }
-            }
-        }
-
-        private async void LoadHotelDropDown() {
-            ObservableCollection<Option> _hotelLst = new ObservableCollection<Option>();
-            _hotelLst.Add(new Option { Title = string.Empty, Key = "0" });
-            GetHotelRt _rt = new GetHotelRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageNum = 1,
-                bPageSize = 999,
-                bIp = LoginInfo.wCurrentIp
-            };
-            GetHotelRp _u = await __repository.GetHotelAsync(_rt);
-
-            if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
-                foreach (GetHotel_MasterResult item in _u.wLst) {
-                    _hotelLst.Add(new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() });
-                }
-                HotelLst = new ObservableCollection<Option>(from i in _hotelLst orderby i.Title select i);
-            }
-            if (HotelLst != null && HotelLst.Count > 0 && HotelId > 0) {
-                SelectedHotel = HotelLst.Where(obj => obj.Key == HotelId.ToString()).FirstOrDefault();
-            }
-        }
-
-        private void LoadCurrencyDropDown() {
-            ObservableCollection<Option> _curencyList = new ObservableCollection<Option>();
-            GetHotelRoomPricingRt _rt = new GetHotelRoomPricingRt() { bIp = LoginInfo.wCurrentIp };
-            _curencyList.Add(new Option { Title = string.Empty, Key = "0" });
-            CurrencyLst = Helper.Utils.GetLookupList("CURRENCY", false);
-        }
-
-
     }
 }

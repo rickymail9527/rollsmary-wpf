@@ -111,7 +111,6 @@
     <Compile Include="Helper\ExportExcel.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\CustomQueryView.cs" />
-    <Compile Include="Helper\ValueTypeUtils.cs" />
     <Compile Include="Helper\WindowHelper.cs" />
     <Compile Include="Model\AdditionalExpensesDetails.cs" />
     <Compile Include="Model\AdditionalExpensesModel.cs" />
@@ -129,7 +128,6 @@
     <Compile Include="Model\UcStrCounterAndAccountModel.cs" />
     <Compile Include="Model\UnqualifiedRelatedBookingModel.cs" />
     <Compile Include="Model\VoucherDetails.cs" />
-    <Compile Include="Helper\PathUtils.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Global\Common.cs" />
     <Compile Include="Provider\StaffSuggestionProvider.cs" />
@@ -224,6 +222,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <EmbeddedResource Include="Templates\TravelAgencyInvoiceTemplate.xlsx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
     <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -243,6 +244,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthTelByCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentFollowLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentSMSPreferenceRp.datasource">
@@ -302,9 +309,6 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRequestNoForShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRoom_ShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotel_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -312,6 +316,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetPersonTravelDoc_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPurchaseLotNoForShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRestaurantSettingByName_ShareRp.datasource">
@@ -324,6 +331,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoute_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounter_ShareRp.datasource">
@@ -341,6 +351,9 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSHistory_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSLangByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -348,6 +361,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetStockSalesRefNoForShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp.datasource">
@@ -420,6 +436,9 @@
     <None Include="Service References\ShareService\ShareService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\ShareService\ShareService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\ShareService\ShareService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -444,9 +463,6 @@
     <None Include="Service References\ShareService\ShareService9.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Templates\TravelAgencyInvoiceTemplate.xlsx">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
@@ -460,10 +476,6 @@
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
       <Name>RollsMary.Share</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
-      <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
-      <Name>RollsMary.SMS</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

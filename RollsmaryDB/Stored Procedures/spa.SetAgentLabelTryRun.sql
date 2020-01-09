@@ -6,6 +6,7 @@ CREATE PROCEDURE [spa].[SetAgentLabelTryRun]
 AS
 BEGIN
 	SET NOCOUNT ON
+	SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 	CREATE TABLE #sAgentLabel (
 			wAgentCodeIn	VARCHAR(14),
 			wLabel			NVARCHAR(50),
@@ -35,6 +36,8 @@ BEGIN
 		INSERT INTO dbo.mAgentLabel_TryRun ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )
 		SELECT sal.wAgentCodeIn, sal.wLabel, sal.wSeq, sal.wTextColor, sal.wBGColor, sal.wTitle 
 		FROM #sAgentLabel sal
+		WHERE sal.wAgentCodeIn != ''
+		GROUP BY sal.wAgentCodeIn, sal.wLabel, sal.wSeq, sal.wTextColor, sal.wBGColor, sal.wTitle 
 	END
 
 	SELECT * FROM #sAgentLabel sal

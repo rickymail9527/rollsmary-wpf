@@ -1656,6 +1656,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetSMSRecoveryRp GetSMSRecovery(GetSMSRecoveryRt pRt) {
+            GetSMSRecoveryRp _rp = new GetSMSRecoveryRp();
+            string _msg = string.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetSMSRecovery(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #region 場館GPS
         public GetCompanyGPSLstRp GetCompanyGPSLst(GetCompanyGPSLstRt pRt) {
             GetCompanyGPSLstRp _rp = new GetCompanyGPSLstRp();
@@ -1674,22 +1691,136 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, ActionType type) {
-            SetCompanyGPSRp _rp = new SetCompanyGPSRp();
+        #endregion
+
+        public GetRollingCentreSpecialSetLstRp GetRollingCentreSpecialSetLst(GetRollingCentreSpecialSetLstRt pRt) {
+            GetRollingCentreSpecialSetLstRp _rp = new GetRollingCentreSpecialSetLstRp();
             string _msg = String.Empty;
-            int? _ErrCode = 0;
             try {
                 MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetCompanyGPS(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
+                _rp.wLst = _info.getRollingCentreSpecialSet(pRt, ref _msg);
                 _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
             return _rp;
+        }
+
+        public SetProcessRollingCentreSpecialSetRp SetProcessRollingCentreSpecialSet(SetProcessRollingCentreSpecialSetRt pRt) {
+            SetProcessRollingCentreSpecialSetRp _rtn = new SetProcessRollingCentreSpecialSetRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn.wResult = _info.setProcessRollingCentreSpecialSet(pRt, ref _errCode, ref _msg).FirstOrDefault();
+                _rtn.msg = _msg;
+                _rtn.ErrCode = _errCode;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtn;
+        }
+
+        public GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes() {
+            GetEditableLookUpItemTypesRp _rp = new GetEditableLookUpItemTypesRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetEditableLookUpItemTypes(ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetEditableLookUpItemRp GetEditableLookUpItem(GetEditableLookUpItemRt pRt) {
+            GetEditableLookUpItemRp _rp = new GetEditableLookUpItemRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetEditableLookUpItem(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetLookUpItemByRowIDRp GetLookUpItemByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt) {
+            GetLookUpItemByRowIDRp _rp = new GetLookUpItemByRowIDRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wData = _info.GetLookUpItemByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
+        public string SetLookUpItem(SetLookUpItemRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            string _rtn = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn = _info.SetLookUpItem(pRt, ref _ErrCode, ref _msg);
+            } catch (Exception _ex) {
+                _rtn = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rtn;
+        }
+        #region sunerp UsrSMSTel
+        public GetTeamTelByRidRp GetTeamTelByRid(GetTeamTelByRidRt pRt) {
+            GetTeamTelByRidRp _rp = new GetTeamTelByRidRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetTeamTelByRid(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public string SetUsrSMSTel1(SetUsrSMSTel1Rt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn.msg = _info.SetUsrSMSTel1(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+            }
+            Util.UpdateSetBaseRpReturn(_rtn);
+
+            return _msg;
         }
         #endregion
 

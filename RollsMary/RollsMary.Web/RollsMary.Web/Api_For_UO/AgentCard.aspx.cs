@@ -1,4 +1,5 @@
-﻿using RollsMary.Data.Infos.WebApi;
+﻿using Newtonsoft.Json;
+using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share.Helper;
 using RollsMary.Web.Helpers;
@@ -16,6 +17,11 @@ namespace RollsMary.Web.Api_For_UO {
 
 
         protected void Page_Load(object sender, EventArgs e) {
+            //Ensure SessionID in order to prevent the folloing exception
+            //when the Application Pool Recycles
+            //[HttpException]: Session state has created a session id, but cannot
+            //    save it because the response was already flushed by 
+            string sessionId = Session.SessionID;
             //Data.Infos.Base.BaseInfo _baseInfo = new Data.Infos.Base.BaseInfo();
 
             if (!IsPostBack) {
@@ -51,10 +57,13 @@ namespace RollsMary.Web.Api_For_UO {
 
 
                     string _postData = string.Empty;
+                    //2019-10-10_11:39:57 加上PostData Log到RollsMary_Sync.dbo.eAPILogDone
+                    string _postDataLogStr = string.Empty;
                     if (Request.Form.Count > 0) {
                         __valCollect = Request.Form;
                         foreach (string _key in Request.Form.AllKeys) {
                             _postData += string.Format("{0}={1}&", _key, Request.Form.GetValues(_key)[0]);
+                            _postDataLogStr += string.Format("[{0}={1}]&", _key, Request.Form.GetValues(_key)[0]);
                         }
                     } else
                         __valCollect = SysUtil.Decrpt_And_Convert(Request.RawUrl, false);
@@ -124,11 +133,19 @@ namespace RollsMary.Web.Api_For_UO {
                         string _xmlResponse = SysUtil.XmlResponse(_result); // 2018-04-11 Fix Api_For_UO/AgentCard.aspx有2組XML OUTPUT 的Bug
 
                         _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, _xmlResponse);
+                        //2019-08-21 18:01:52 加API Log
+                        try {
+                            //2019-10-10_11:39:57 加上PostData Log到RollsMary_Sync.dbo.eAPILogDone
+                            _webApiInfo.WriteApiLog(99, "AgentCard", Request.RawUrl, _postDataLogStr + JsonConvert.SerializeObject(__valCollect), "O", "API_UO_Other", _xmlResponse, 0, "C");
+                        } finally { }
                     } else {
                         SysUtil.XmlResponse(null, false);
                     }
                 } catch (Exception ex) {
                     _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, "", ex);
+                    try {
+                        _webApiInfo.WriteApiLog(99, "AgentCard", Request.RawUrl, JsonConvert.SerializeObject(__valCollect), "O", "API_UO_Other", ex.Message + ex.StackTrace, 0, "C");
+                    } finally { }
                 }
             }
         }

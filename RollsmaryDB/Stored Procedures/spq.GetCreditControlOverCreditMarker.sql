@@ -56,16 +56,17 @@ BEGIN
 	SELECT 
 		ml.wPeriod, mac.wDate, mac.wAgentCodeIn, mac.wAgentCode_Display, mac.wAgentCName, 
 		(wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wCreditAmtForeign + wCreditAmtYellow) AS wCredit_Sum,
-		((wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT) + (wRealOutstanding_IOU + wRealOutstanding_CIO) + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y) AS wRealOutstanding_Sum
+		((wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT) + (wRealOutstanding_IOU + wRealOutstanding_CIO) + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y + wRealOutstanding_POKER) AS wRealOutstanding_Sum
 	FROM cteMthLst ml
 	LEFT JOIN dbo.mAgentCredit mac
 		ON mac.wDate BETWEEN ml.wStartDate AND ml.wEndDate
 	WHERE mac.wType = 'DATE'
 	AND mac.wAgentCodeIn = @pAgentCodeIn
 	AND (wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt + wCreditAmtForeign + wCreditAmtYellow) < 
-	((wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT) + (wRealOutstanding_IOU + wRealOutstanding_CIO) + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y)
+	((wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT) + (wRealOutstanding_IOU + wRealOutstanding_CIO) + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y + wRealOutstanding_POKER)
 
 END
+
 
 
 

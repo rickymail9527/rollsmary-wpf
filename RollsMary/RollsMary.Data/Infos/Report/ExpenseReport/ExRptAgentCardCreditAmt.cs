@@ -93,15 +93,15 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["H" + _rowId].Value = options.FirstOrDefault(m => m.Key == item.wType).Title;
                         _ws.Cells["I" + _rowId].Value = item.wCreditType;
                         _ws.Cells["J" + _rowId].Value = item.wTelCountryCode;
-                        _ws.Cells["K" + _rowId].Value = item.wTelNo;
-                        _ws.Cells["L" + _rowId].Value = item.wCreditAmt;
-                        _ws.Cells["M" + _rowId].Value = pShowUsrId ? item.wUsrId : item.wUpdCName;
-                        _ws.Cells["N" + _rowId].Value = item.wUpdDt;
-                        _ws.Cells["O" + _rowId].Value = item.wTempCreditAmt;
-                        _ws.Cells["P" + _rowId].Value = item.wTempExpireDate;
-                        _ws.Cells["Q" + _rowId].Value = pShowUsrId ? item.wTempUsrId : item.wTempUpdCName;
-                        _ws.Cells["R" + _rowId].Value = item.wTempUpdDt;
-                        _ws.Cells["S" + _rowId].Value = item.wRemark;
+                        //_ws.Cells["" + _rowId].Value = item.wTelNo;
+                        _ws.Cells["K" + _rowId].Value = item.wCreditAmt;
+                        _ws.Cells["L" + _rowId].Value = pShowUsrId ? item.wUsrId : item.wUpdCName;
+                        _ws.Cells["M" + _rowId].Value = item.wUpdDt;
+                        _ws.Cells["N" + _rowId].Value = item.wTempCreditAmt;
+                        _ws.Cells["O" + _rowId].Value = item.wTempExpireDate;
+                        _ws.Cells["P" + _rowId].Value = pShowUsrId ? item.wTempUsrId : item.wTempUpdCName;
+                        _ws.Cells["Q" + _rowId].Value = item.wTempUpdDt;
+                        _ws.Cells["R" + _rowId].Value = item.wRemark;
                         startRow++;
                     }
                 } else {

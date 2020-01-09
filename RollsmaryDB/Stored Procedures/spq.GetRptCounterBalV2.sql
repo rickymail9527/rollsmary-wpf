@@ -15,6 +15,9 @@ CREATE PROCEDURE [spq].[GetRptCounterBalV2]
 			@pIsViewAll = 'T', -- varchar(1)
 			@pCounterChipCode = 'HKDB', -- varchar(10)
 			@pShowType = 'B' -- varchar(3)
+
+2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE(Save到eCounterBal.wShowType='BE')
+2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
 	*/
 	@pCompanies				VARCHAR(200),
 	@pCageCodeIn			VARCHAR(2000),
@@ -23,7 +26,7 @@ CREATE PROCEDURE [spq].[GetRptCounterBalV2]
 	@pIsAllLine				VARCHAR(1) = 'N',	-- 是否睇曬所有線
 	@pIsViewAll				VARCHAR(1) = 'N',	--T/N 隱藏的..因為CHECK 到是會計才會可以看到所有 包括線/場
 	@pCounterChipCode		VARCHAR(10),		--CurrCode Filter			-- 注意, Rolling Amount is base on wCounterChipCode in mRollCombo
-	@pShowType				VARCHAR(3)=''		-- ''=正常, 'B'=B數
+	@pShowType				VARCHAR(3)=''		-- ''=正常, 'B'=B數 , EAB/TAB =好E投(顯示'E','BE'的數據) 
 )
 AS
 BEGIN	
@@ -220,6 +223,25 @@ BEGIN
 					)
 				) 
 		AND (a.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
+		AND (
+					((
+					ISNULL(a.wShowType, '') = ''
+					AND @pShowType = ''
+					AND @sIsGroupCompSet = ''
+					) OR 
+					(@sIsGroupCompSet = 'Y'
+						AND @pShowType = ''))
+				OR (
+					(@pShowType = 'EAB' OR @pShowType = 'TAB')  --好E投
+					AND ISNULL(a.wShowType, '') = 'BE'
+					AND @sIsGroupCompSet = ''
+					)	
+				OR (
+					@pShowType <> ''
+					AND (ISNULL(a.wShowType, '') = @pShowType)
+					AND @sIsGroupCompSet = ''
+					)					
+			)
 		
 
 	INSERT INTO @TmpCoutnerBal(rType,rDate,rCompNo,rCompCapital,rCompCapital_Lend,rNNChip_Cur,rNNChip_Safes,rNNChip_BF,
@@ -263,7 +285,26 @@ BEGIN
 				) 
 				AND wCompNo IN (SELECT wCompNo FROM @sCompList)
 				AND wCageCodeIn IN (SELECT wCageCodeIn FROM @sCageList)
-				AND (a.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')				
+				AND (a.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')	
+				AND (
+						   ((
+							ISNULL(a.wShowType, '') = ''
+							AND @pShowType = ''
+							AND @sIsGroupCompSet = ''
+							) OR 
+							(@sIsGroupCompSet = 'Y'
+								AND @pShowType = ''))
+						OR (
+							(@pShowType = 'EAB' OR @pShowType = 'TAB')  --好E投
+							AND ISNULL(a.wShowType, '') = 'BE'
+							AND @sIsGroupCompSet = ''
+							)	
+						OR (
+							@pShowType <> ''
+							AND (ISNULL(a.wShowType, '') = @pShowType)
+							AND @sIsGroupCompSet = ''
+							)					
+					)		
 	
 	;WITH cteRollingDtl AS (
 		SELECT dtl.* FROM eRollTranDtl dtl WITH (NOLOCK) 
@@ -300,17 +341,27 @@ BEGIN
 
 		WHERE 
 			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
+			--@pShowType ''=正常, 'B'=B數 , EAB/TAB=好E投(顯示'E','BE'的數據) 	
 			AND (
 					((
-						ISNULL(rt.wShowType, '') IN ('', 'E')
+					-- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+						ISNULL(CASE WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE  rt.wShowType END, '') IN ('', 'E') --A數去掉越 E城
+						--ISNULL(rt.wShowType, '') IN ('', 'E')
 						AND @pShowType = ''
 						AND @sIsGroupCompSet = ''
 						) OR 
 						(@sIsGroupCompSet = 'Y'
 							AND @pShowType = ''))
+				OR (
+						(@pShowType = 'EAB' OR @pShowType = 'TAB')  --好E投
+						AND ISNULL(rt.wShowType, '') in ('BE','E')
+						AND @sIsGroupCompSet = ''
+						)	
 					OR (
 						@pShowType <> ''
-						AND (ISNULL(rt.wShowType, '') = @pShowType OR ISNULL(rt.wShowType, '') in ('BX','BG','BE'))
+					  -- 2019-04-26 越南B數櫃數表需要特別HANDLE 越南(CompNo=51) E城 電投玩法的轉碼(ShowType=E) 因為都係HKDCNYB, 所以都需要跌入B數櫃數表
+						AND (ISNULL(rt.wShowType, '') = @pShowType OR ISNULL(CASE WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE  rt.wShowType END, '') in ('BX','BG','BE'))
+						--AND (ISNULL(rt.wShowType, '') = @pShowType OR ISNULL(rt.wShowType, '') in ('BX','BG','BE'))
 						AND @sIsGroupCompSet = ''
 						)					
 					)

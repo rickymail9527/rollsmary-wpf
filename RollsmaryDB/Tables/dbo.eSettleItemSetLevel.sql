@@ -17,7 +17,9 @@ DATA_COMPRESSION = PAGE
 GO
 ALTER TABLE [dbo].[eSettleItemSetLevel] ADD CONSTRAINT [eSettleItemSetLevel_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleItemSetLevel01] ON [dbo].[eSettleItemSetLevel] ([wAgentCodeIn], [wLvlAgentCodeIn], [wEffectYearMth]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+CREATE NONCLUSTERED INDEX [PI_eSettleItemSetLevel01] ON [dbo].[eSettleItemSetLevel] ([wAgentCodeIn], [wLvlAgentCodeIn], [wEffectYearMth]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_eSettleItemSetLevel03] ON [dbo].[eSettleItemSetLevel] ([wEffectYearMth], [wExpireYearMth]) INCLUDE ([wAgentCodeIn], [wLvlAgentCodeIn]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSettleItemSetLevel02] ON [dbo].[eSettleItemSetLevel] ([wLvlAgentCodeIn], [wAgentCodeIn], [wEffectYearMth]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
 GO

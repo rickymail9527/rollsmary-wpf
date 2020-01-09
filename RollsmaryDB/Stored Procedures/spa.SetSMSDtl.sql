@@ -45,10 +45,17 @@ BEGIN
 	DECLARE @lWrittenLang varchar(50) = '', @lRefRowID bigint, @lRoomId smallint, @lRtn bigint, @lSendYear int, @lSnedMth int, @lSeqNoMessage nvarchar(4000) = '',
 			@lMessage	  nvarchar(4000), @lGunterInfo varchar(1000) = '', @lAppsCnt int = 0, @lPushType varchar(100) = 'PUSH_', @lJson nvarchar(max) = '',
 			@lTel		  nvarchar(500),  @lOutputFlag varchar(1), 
-			@smsProvider  varchar(100), @smsProviderUrl varchar(500),@smsSunPeopleUrl varchar(500),@smsSunSMSUrl varchar(500), @smsid nvarchar(100), @smspw nvarchar(500), @smsFrom nvarchar(500),
+			@smsProvider  varchar(100), @smsProviderUrl varchar(500),@smsSunPeopleUrl varchar(500),@smsSunSMSUrl varchar(500),@smsSCSMSUrl varchar(500), @smsid nvarchar(100), @smspw nvarchar(500), @smsFrom nvarchar(500),
 			@dRowId		  bigint, @dSendDateTime datetime2, @dType varchar(50), @dRoomId smallint, @dMessage nvarchar(4000), @dReferRid bigint, 
 			@dCompNo int,  @dCompCName nvarchar(30), @dActionDt datetime2,
 			@cRegId		  varchar(500), @cAgentCodeIn varchar(14);
+
+	DECLARE @sSunPeopleSender varchar(50) = ''
+
+	DECLARE @sDial nvarchar(10), @sPhoneNo nvarchar(500)
+	
+								DECLARE @slenghtDial int
+								DECLARE @sIndexOfPlus int
 
 	EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 
@@ -72,6 +79,7 @@ BEGIN
 			SELECT TOP 1 @smsProviderUrl = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_PROVIDER_URL';
 			SELECT TOP 1 @smsSunPeopleUrl = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNPEOPLE_URL';
 			SELECT TOP 1 @smsSunSMSUrl = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNSMS_URL';
+			SELECT TOP 1 @smsSCSMSUrl = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SCSMS_URL'; 
 
 			SELECT TOP 1 @smsid = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_ID';
 			SELECT TOP 1 @smspw = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_PW';
@@ -87,6 +95,7 @@ BEGIN
 					IF ISNULL(@pSeqNo, '') = ''
 					BEGIN
 						SELECT @lSendYear = YEAR(@dSendDateTime), @lSnedMth = MONTH(@dSendDateTime);
+						/*
 						EXEC [spa].[GetSmsSeqNo]
 						--(
 							@pYear 			= @lSendYear,
@@ -95,7 +104,7 @@ BEGIN
 							@pTel 			= @pTel,
 							@rtn 			= @lRtn OUTPUT
 						--)
-
+						*/
 						SET @pSeqNo = (CASE WHEN @lRoomId = 100 THEN '' ELSE CAST(@lRoomId AS varchar(10)) + '-' END) + CONVERT(VARCHAR(7), @dSendDateTime, 120)
 									  + CAST(@lRtn AS varchar(20));
 					END
@@ -106,10 +115,18 @@ BEGIN
 				IF (SELECT TOP 1 wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SHOW_SMS_SEQNO') = 'Y' 
 				BEGIN
 					-- Tranditional Chinese to Simplified Chinese
-					IF @pLang = 'CHN'
-						SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'会计' WHEN 102 THEN N'太阳城户口理财' END + CHAR(13)+CHAR(10);
-					ELSE
-						SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'會計' WHEN 102 THEN N'太陽城戶口理財' END + CHAR(13)+CHAR(10);
+					IF (SELECT TOP 1 wValue FROM dbo.mSysTable WHERE wItemCode = 'ON_TELB') = 'Y' BEGIN
+					-- Tranditional Chinese to Simplified Chinese
+						IF @pLang = 'CHN'
+							SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'会计' WHEN 102 THEN N'環球貴賓會户口理财' END + CHAR(13)+CHAR(10);
+						ELSE
+							SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'會計' WHEN 102 THEN N'環球貴賓會戶口理財' END + CHAR(13)+CHAR(10);
+					END ELSE BEGIN
+						IF @pLang = 'CHN'
+							SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'会计' WHEN 102 THEN N'太阳城户口理财' END + CHAR(13)+CHAR(10);
+						ELSE
+							SET @lSeqNoMessage = CASE @lRoomId WHEN 15 THEN N'會計' WHEN 102 THEN N'太陽城戶口理財' END + CHAR(13)+CHAR(10);
+					END
 				END
 
 				SET @lMessage = @dMessage;
@@ -176,6 +193,16 @@ BEGIN
 				-- USE SMS
 				IF @pSendSMS = 'Y'
 				BEGIN
+					IF @dType IN ('SMS_STORE','SMS_TRANSFER_CENTRE','SMS_MONTHLYINT',
+							'SMS_IOU', 'SMS_IOURTN',
+							'SMS_IOURTN_FOREIGN', 'SMS_IOURTN_OPERATE',
+							'SMS_IOU_FOREIGN','SMS_IOU_OPERATE',
+							'SMS_CREDIT',
+							'SMS_MONTH_END_SETTLE_COMPLEX','SMS_MONTH_END_SETTLE_CANCEL_COMPLEX',
+							'SMS_ROLLING_CASH','SMS_ROLLING_CASH_RTN') BEGIN
+						SET @sSunPeopleSender = 'trade.sunpeople@suncity-group.com'
+					END
+
 					IF ISNULL(@lTel, '') <> ''
 					BEGIN
 						IF @pSMSProvider = 'INT' 
@@ -211,26 +238,78 @@ BEGIN
 							SET @pStatus = 'O';
 							SET @lJson = ''
 							SET @lJson = @lJson + 'text='+ ISNULL(@lSeqNoMessage,'') +'&group_id='+ ISNULL(@lTel, '') +'&token=4f022cc8c8b0cb221f4082b7cb2d750a&subtype=rollsmary_message';
+							IF (@sSunPeopleSender <> '') BEGIN
+								SET @lJson = @lJson + '&sender='+@sSunPeopleSender;
+							END
 							--+'&token=4f022cc8c8b0cb221f4082b7cb2d750a&senderName=Rollex&uuid=' + CAST(@sRowID AS VARCHAR(20));
 							--SET @lJson = dbo.fn_UrlEncode(@lJson);
 
-							EXEC [spa].[WriteApiLog]
-							--(
-								@pCompNo = @pMainCompNo,
-								@pApiName = 'sms_sunpeople',
-								@pQueryStr = @smsSunPeopleUrl,
-								@pPostData = @lJson,
-								@pTranType = 'O',
-								@pSrc = 'MARY',
-								@pResponse = '',
-								@pFailCnt = 0,
-								@pReferRID = @sRowID,
-								@pStatus = 'O',
-								@pActionDt = @dActionDt,
-								@pType = '',
-								@pRtnCode = @pErrCode OUTPUT,
-								@pErrMsg = @pErrMsg OUTPUT;
-							--)
+							DECLARE @sIsHoldSend char(1) = 'N';
+							DECLARE @sTableName varchar(50), @sTableRowID bigint;
+
+							IF @dType IN ('SMS_CUSTWINLOSS_OPEN', 'SMS_CUSTWINLOSS_EXIT','SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2')
+								AND (SELECT COUNT(1) FROM dbo.eUsrSMSTel eus WHERE eus.wSMSGrp IN (
+									'SMS_GRP_SUNPEOPLE_PLACE_CAMBODIA',
+									'SMS_GRP_SUNPEOPLE_CUSTWINLOSS_GAMBLERS_TRIP_V2',
+									'SMS_GRP_SUNPEOPLE_PLACE_KOREA',
+									'SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_AGENT',
+									'SMS_GRP_SUNPEOPLE_PLACE_AUSTRALIA',
+									'SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_GAMBLERS',
+									'SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_AGENT',
+									'SMS_GRP_SUNPEOPLE_PLACE_POTENTIAL_FOREIGN_GAMBLERS',
+									'SMS_GRP_SUNPEOPLE_PLACE_VIETNAM'
+								) AND @lTel = eus.wTel) > 0
+							BEGIN
+								SELECT TOP 1 @sTableName = 'eRollTran', @sTableRowID = ert.RowID, @sIsHoldSend = (CASE WHEN ISNULL(emn.RowID,0) = 0 THEN 'Y' ELSE 'N' END)
+								FROM dbo.eCustWinLossTran ecwlt
+								INNER JOIN dbo.eRollTran ert ON ert.wTranNo = ecwlt.wRollTranNo
+								INNER JOIN dbo.mAgentFollow maf ON ert.wAgentCodeIn = maf.wAgentCodeIn AND maf.wStatus = 'A' AND maf.wYearMth = ''
+								INNER JOIN dbo.mDepartment md ON maf.wDeptRid = md.RowID AND md.wCode = 'DEVELOP'
+								LEFT JOIN dbo.eMDContactNotes emn ON emn.wRollTranNo = ecwlt.wRollTranNo
+								WHERE ecwlt.RowID = @dReferRid AND ecwlt.wPlayType <> 'TEL' AND ecwlt.wPlayType <> 'TEL_RM' AND GETDATE() > '2018-07-01 11:00'
+							END
+
+							IF @sIsHoldSend = 'Y' BEGIN
+								--HOLD SMS OP#20025 MD戶口入場SUNPEOPLE SMS 優化
+								EXEC [spa].[WriteSMSHoldLog]
+								--(
+									@pCompNo = @pMainCompNo,
+									@pApiName = 'sms_sunpeople',
+									@pQueryStr = @smsSunPeopleUrl,
+									@pPostData = @lJson,
+									@pTranType = 'O',
+									@pSrc = 'MARY',
+									@pResponse = '',
+									@pFailCnt = 0,
+									@pReferRID = @sRowID,
+									@pStatus = 'O',
+									@pActionDt = @dActionDt,
+									@pType = '',
+									@pTableName = @sTableName,
+									@pTableRowID = @sTableRowID,
+									@pRtnCode = @pErrCode OUTPUT,
+									@pErrMsg = @pErrMsg OUTPUT;
+								--)
+							END
+							ELSE BEGIN
+								EXEC [spa].[WriteApiLog]
+								--(
+									@pCompNo = @pMainCompNo,
+									@pApiName = 'sms_sunpeople',
+									@pQueryStr = @smsSunPeopleUrl,
+									@pPostData = @lJson,
+									@pTranType = 'O',
+									@pSrc = 'MARY',
+									@pResponse = '',
+									@pFailCnt = 0,
+									@pReferRID = @sRowID,
+									@pStatus = 'O',
+									@pActionDt = @dActionDt,
+									@pType = '',
+									@pRtnCode = @pErrCode OUTPUT,
+									@pErrMsg = @pErrMsg OUTPUT;
+								--)
+							END
 						END
 						ELSE IF @pSMSProvider = 'SUNPPL_ID' 
 						BEGIN
@@ -239,6 +318,9 @@ BEGIN
 							SET @lJson = @lJson + 'text='+ ISNULL(@lSeqNoMessage,'') +'&group_id='+ '' +'&names=' + ISNULL(@lTel, '') + '&token=007f6c988553e05a49e129099e969a90&subtype=rollsmary_message';
 							--+'&token=4f022cc8c8b0cb221f4082b7cb2d750a&senderName=Rollex&uuid=' + CAST(@sRowID AS VARCHAR(20));
 							--SET @lJson = dbo.fn_UrlEncode(@lJson);
+							IF (@sSunPeopleSender <> '') BEGIN
+								SET @lJson = @lJson + '&sender='+@sSunPeopleSender;
+							END
 
 							EXEC [spa].[WriteApiLog]
 							--(
@@ -260,14 +342,10 @@ BEGIN
 						END
 						ELSE IF @pSMSProvider = 'SUNSMS'
 						BEGIN
-							IF @dType <> 'SMS_ONETIME_PW' BEGIN
+							--IF @dType <> 'SMS_ONETIME_PW' BEGIN
 								SET @pStatus = 'O';
 								SET @lJson = ''
-
-								DECLARE @slenghtDial int
-								DECLARE @sIndexOfPlus int
 								
-								DECLARE @sDial nvarchar(10), @sPhoneNo nvarchar(500)
 								SET @sIndexOfPlus = charIndex('+',@lTel,0)
 								SET @slenghtDial = charIndex('-',@lTel,0)
 								SET @sDial = SUBSTRING(@lTel,@sIndexOfPlus+1,@slenghtDial-1-@sIndexOfPlus)
@@ -303,10 +381,56 @@ BEGIN
 									@pRtnCode = @pErrCode OUTPUT,
 									@pErrMsg = @pErrMsg OUTPUT;
 								--)
-							END
+							--END
+						END
+						ELSE IF @pSMSProvider = 'SMS_SC'
+						BEGIN
+							--IF @dType <> 'SMS_ONETIME_PW' BEGIN
+								SET @pStatus = 'O';
+								SET @lJson = ''
+
+								SET @sIndexOfPlus = charIndex('+',@lTel,0)
+								SET @slenghtDial = charIndex('-',@lTel,0)
+								SET @sDial = SUBSTRING(@lTel,@sIndexOfPlus+1,@slenghtDial-1-@sIndexOfPlus)
+								SET @sPhoneNo = SUBSTRING(@lTel,@slenghtDial+1,500)
+								
+								SET @lJson = '{"prefix":"'+ ISNULL(@sDial, '') + '",' + 
+										'"number":"' + ISNULL(@sPhoneNo, '') + '",' +
+										'"service":"rollsmary",' +
+										'"ref_id":"' + CAST(ISNULL(@sRowID,0) AS VARCHAR(20))+ '",' +
+										'"ref_system":"rollsmary",' +
+										'"ref_group":"' + @dType+ '",' +
+										'"content":{"sms_type":"SMS",
+											"message":"' +ISNULL(@lSeqNoMessage,'')+ '"}
+										}'
+								--+'&token=4f022cc8c8b0cb221f4082b7cb2d750a&senderName=Rollex&uuid=' + CAST(@sRowID AS VARCHAR(20));
+								--SET @lJson = dbo.fn_UrlEncode(@lJson);
+
+								EXEC RollsMary.[spa].[WriteApiLog]
+								--(
+									@pCompNo = @pMainCompNo,
+									@pApiName = 'SMS_SC',
+									@pQueryStr = @smsSCSMSUrl,
+									@pPostData = @lJson,
+									@pTranType = 'O',
+									@pSrc = 'MARY',
+									@pResponse = '',
+									@pFailCnt = 0,
+									@pReferRID = @sRowID,
+									@pStatus = 'O',
+									@pActionDt = @dActionDt,
+									@pType = '',
+									@pRtnCode = @pErrCode OUTPUT,
+									@pErrMsg = @pErrMsg OUTPUT;
+								--)
+							--END
 						END
 						ELSE --UO
 						BEGIN
+							IF ((@lSeqNoMessage LIKE N'%V%') OR (@lSeqNoMessage LIKE N'%赖%')) AND @lTel LIKE '%+86%' BEGIN
+								SET @dRoomId = IIF(@dRoomId = 301, 503, @dRoomId + 400)
+							END
+
 							SET @lJson = ''
 							SET @lJson = @lJson + '&type=1&returnMode=1&username='+ ISNULL(@smsid,'') + '&password='+ ISNULL(@smspw,'') +'&company=3&number='+ ISNULL(@lTel, '') +'&content='+ ISNULL(@lSeqNoMessage,'')
 								+ '&roomId='+ CAST(@dRoomId AS varchar(10)) + '&FromSQL=1&flag='+ISNULL(@lOutputFlag,'2') + '&uuid=' + CAST(@sRowID AS VARCHAR(20)); --+ '&content='+ ISNULL(@lSeqNoMessage,'');
@@ -315,10 +439,14 @@ BEGIN
                             -- Temp Fix for encoding issue
                             -- SET @lJson = REPLACE(REPLACE(REPLACE(REPLACE(@lJson, '%3d', '='), '%26', '&'), '+', '%2B'), ' ', '+');
                             
+							DECLARE @sApiName VARCHAR(50)
+
+							SET @sApiName = (CASE WHEN @dType = 'SMS_MONTHLYINT' THEN 'SMS_MTHINT' ELSE 'sms' END)
+
 							EXEC [spa].[WriteApiLog]
 							--(
 								@pCompNo = @pMainCompNo,
-								@pApiName = 'sms',
+								@pApiName = @sApiName,
 								@pQueryStr = @smsProviderUrl,
 								@pPostData = @lJson,
 								@pTranType = 'O',
@@ -370,13 +498,13 @@ BEGIN
 			END
 			--- end
 			*/
-			IF (@pSMSProvider = 'SUNSMS' AND @dType <> 'SMS_ONETIME_PW') OR  @pSMSProvider <> 'SUNSMS' BEGIN
+			--IF (@pSMSProvider = 'SUNSMS' AND @dType <> 'SMS_ONETIME_PW') OR  @pSMSProvider <> 'SUNSMS' BEGIN
 
 			INSERT INTO [dbo].[eSMSDtl] (RowID, wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wTranID, wReportDateTime, wDoneDateTime, wLang, wSeqNo, wAppsID, wAppsStatus
 				,wAppReadStatus, wSendSMS, wSMSProvider)
 				VALUES (@sRowID, @pRefRowID, @pAgentCodeIn, @pTel, @pSendDateTime, @pStatus, @pTranID, @pReportDateTime, @pDoneDateTime, @pLang, @pSeqNo, @pAppsID, @pAppsStatus
 					,@pAppReadStatus, @pSendSMS, @pSMSProvider);
-			END
+			--END
 
 			IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 				COMMIT
@@ -413,4 +541,6 @@ BEGIN
 	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 	END CATCH
 END
+
+
 GO

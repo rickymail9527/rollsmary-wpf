@@ -34,6 +34,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _template5Path = __currDirectory + "ExcelTemplate\\RptAgWLYearMth.xlsx"; // Server.MapPath("~/ExcelTemplate/RptAgWLYearMth.xlsx");
             ReportInfo _info = new ReportInfo();
@@ -42,7 +43,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (pYearMth != "")
                     //_lstMain = _info.GetAgWLYearMth(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCodeIn, pYearMth, pLineGrp).OrderBy(o => o.wCompName).ToList<GetRptAgWLYearMthResult>();
-                    _lstMain = _info.GetAgWLYearMth(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCodeIn, pYearMth, pLineGrp).OrderBy(o => o.wCageCName).ToList<GetRptAgWLYearMthResult>();
+                    _lstMain = _info.GetAgWLYearMth(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCodeIn, pYearMth, pLineGrp, pIncludeInactiveAccount).OrderBy(o => o.wCageCName).ToList<GetRptAgWLYearMthResult>();
 
                 if (pCompNo == 0)
                     pCompaniesStr = Lang.typeCompAll;
@@ -78,9 +79,9 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (var _Curr in _Currlst) {
                         _ws = __excel.Worksheets[0];
                         if (_CurWorksheets > 0) {
-                            _ws = __excel.Worksheets.AddCopy(_Curr.Key.wCurrCode, _ws);
+                            _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode, _ws);
                         } else {
-                            _ws.Name = _Curr.Key.wCurrCode;
+                            _ws.Name = string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode;
                         }
                         _ws.Cells["E2"].Value = _Curr.Key.wCurrCode;//__wcf.GetCurrCode(pLocation);
                         _CurWorksheets++;

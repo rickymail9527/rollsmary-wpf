@@ -1,8 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Model;
-using CRM.Booking.Provider;
 using CRM.Booking.Service;
-using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -17,14 +15,19 @@ using System.Threading.Tasks;
 using System.Windows;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
-    public class RoomRequestSummaryViewModel : MvvmObserver {
-        private string __deptCd;
+    public class RoomRequestSummaryViewModel : DeptRoomBase {
         private bool __isInitial = true;
-        private bool __shouldLoadData;
+        // Summary權限，是否Load Summary數據
+        private bool __isSummaryVisible;
+        // 向哪個部門申請酒店房間
+        private string __deptCd;
+        // 人為選擇/系統自動選擇
         private bool __isSelectedManual = true;
-        private BackgroundWorker __bgWorker;
-        private IBookingRepository __repository;
 
+        private BackgroundWorker __bgWorker;
+        private readonly IBookingRepository __repository = new BookingRepository();
+
+        #region PROPERTY
         private PageNavigatorViewModel __pageVM;
         public PageNavigatorViewModel PageVM {
             get {
@@ -39,16 +42,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                                 break;
                         }
                     };
-
                 }
+
                 return __pageVM;
             }
-        }
-
-        private bool __canShowBusyCtrl = true;
-        public bool CanShowBusyCtrl {
-            get { return __canShowBusyCtrl; }
-            set { this.SetValue(ref __canShowBusyCtrl, value); }
         }
 
         private bool __isExpandedAll;
@@ -66,70 +63,53 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public Option SelectedRegion {
             get { return __selectedRegion; }
             set {
-                if (this.SetValue(ref __selectedRegion, value) && value != null && !this.__isInitial) {
+                // 當value不為空時，Raise Property Changed Event
+                if (this.SetValue(ref __selectedRegion, value, value != null) && value != null && !this.__isInitial) {
                     this.SelectedRoomReqSummary = null;
                     this.LoadHotelData();
                 }
             }
         }
 
-        private ObservableCollection<Option> __regionLst;
-        public ObservableCollection<Option> RegionLst {
-            get { return __regionLst; }
-            private set {
-                if (this.SetValue(ref __regionLst, value)) {
-                    this.RegionProvider = new DeptRequestRoomOptionProvider(value);
-                }
-            }
-        }
-
-        private DeptRequestRoomOptionProvider __regionProvider;
-        public DeptRequestRoomOptionProvider RegionProvider {
-            get { return __regionProvider; }
-            private set { this.SetValue(ref __regionProvider, value); }
+        private ReadOnlyObservableCollection<Option> __regionLst;
+        public ReadOnlyObservableCollection<Option> RegionLst {
+            get { return __regionLst ?? (__regionLst = new ReadOnlyObservableCollection<Option>(new ObservableCollection<Option>())); }
+            private set { this.SetValue(ref __regionLst, value); }
         }
 
         private Option __selectedHotel;
         public Option SelectedHotel {
             get { return __selectedHotel; }
             set {
-                if (this.SetValue(ref __selectedHotel, value) && value != null && !this.__isInitial) {
+                // 當value不為空時，Raise Property Changed Event
+                if (this.SetValue(ref __selectedHotel, value, value != null) && value != null && !this.__isInitial) {
                     this.SelectedRoomReqSummary = null;
                     this.PageVM.PageNum = 1;
                 }
             }
         }
 
-        private ObservableCollection<Option> __hotelLst;
-        public ObservableCollection<Option> HotelLst {
-            get { return __hotelLst; }
-            private set {
-                if (this.SetValue(ref __hotelLst, value)) {
-                    this.HotelProvider = new DeptRequestRoomOptionProvider(value);
-                }
-            }
-        }
-
-        private DeptRequestRoomOptionProvider __hotelProvider;
-        public DeptRequestRoomOptionProvider HotelProvider {
-            get { return __hotelProvider; }
-            private set { this.SetValue(ref __hotelProvider, value); }
+        private ReadOnlyObservableCollection<Option> __hotelLst;
+        public ReadOnlyObservableCollection<Option> HotelLst {
+            get { return __hotelLst ?? (__hotelLst = new ReadOnlyObservableCollection<Option>(new ObservableCollection<Option>())); }
+            private set { this.SetValue(ref __hotelLst, value); }
         }
 
         private Option __selectedHotelType;
         public Option SelectedHotelType {
             get { return __selectedHotelType; }
             set {
-                if (this.SetValue(ref __selectedHotelType, value) && value != null && !this.__isInitial) {
+                // 當value不為空時，Raise Property Changed Event
+                if (this.SetValue(ref __selectedHotelType, value, value != null) && value != null && !this.__isInitial) {
                     this.SelectedRoomReqSummary = null;
                     this.LoadHotelData();
                 }
             }
         }
 
-        private ObservableCollection<Option> __hotelTypeLst;
-        public ObservableCollection<Option> HotelTypeLst {
-            get { return __hotelTypeLst; }
+        private ReadOnlyObservableCollection<Option> __hotelTypeLst;
+        public ReadOnlyObservableCollection<Option> HotelTypeLst {
+            get { return __hotelTypeLst ?? (__hotelTypeLst = new ReadOnlyObservableCollection<Option>(new ObservableCollection<Option>())); }
             private set { this.SetValue(ref __hotelTypeLst, value); }
         }
 
@@ -142,7 +122,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private long __selectedEventRid;
         public long SelectedEventRid {
             get { return __selectedEventRid; }
-            private set { this.SetValue(ref __selectedEventRid, value); }
+            set { this.SetValue(ref __selectedEventRid, value); }
         }
 
         private RoomRequestSummaryModel __selectedRoomReqSummary;
@@ -156,18 +136,24 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             get { return __roomRequestSummaryLst ?? (__roomRequestSummaryLst = new ObservableCollection<RoomRequestSummaryModel>()); }
             private set { this.SetValue(ref __roomRequestSummaryLst, value); }
         }
-        #region CONSTRUCTOR
-        public RoomRequestSummaryViewModel() {
-            this.__repository = new BookingRepository();
+        #endregion
+
+        #region OVERRIDE
+        public override void Cleanup() {
+            this.RoomRequestSummaryLst = null;
+            this.__bgWorker?.CancelAsync();
+
+            base.Cleanup();
         }
         #endregion
 
         #region Events
         public void OnLoaded(object sender, RoutedEventArgs e) {
-            // 加載DropDownLst
+            // Load DropDown Lst
             this.LoadData();
         }
 
+        // 子項展開/收起時，計算是否所有子項都展開/收起
         public void ExpandedButton_Checked(object sender, RoutedEventArgs e) {
             if (this.RoomRequestSummaryLst.All(item => item.RoomRequestSummaryLst.Count == 0 || item.IsExpanded))
                 this.IsExpandedAll = true;
@@ -175,40 +161,32 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.IsExpandedAll = false;
         }
 
-        public void RoomRequestSummaryLst_SelectedItemChanged(RoomRequestSummaryModel roomReqSum) {
-            this.SelectedRoomReqSummary = roomReqSum;
-        }
-
         public void SelectedHotelChanged(string text) {
             if (this.SelectedHotel == null) {
-                var hotel = string.IsNullOrWhiteSpace(text) ? null : this.HotelProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
-                this.SelectedHotel = hotel == null ? this.HotelProvider?.ItemsSource?.FirstOrDefault() : hotel;
+                var hotel = string.IsNullOrWhiteSpace(text) ? null : this.HotelLst.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedHotel = hotel ?? this.HotelLst.FirstOrDefault();
             }
         }
 
         public void SelectedRegionChanged(string text) {
             if (this.SelectedRegion == null) {
-                var region = string.IsNullOrWhiteSpace(text) ? null : this.RegionProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
-                this.SelectedRegion = region == null ? (this.RegionLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRegionCd) ?? this.RegionLst?.FirstOrDefault()) : region;
+                var region = string.IsNullOrWhiteSpace(text) ? null : this.RegionLst.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedRegion = region ?? this.RegionLst.FirstOrDefault();
             }
         }
         #endregion
 
-        public void SetRequestDepartment(string deptCd, bool shouldLoadData) {
-            this.__shouldLoadData = shouldLoadData;
-            if (this.Set(ref __deptCd, deptCd, false) && !this.__isInitial)
+        public void SetRequestDepartment(string pDeptCd, bool pIsSummaryVisible) {
+            this.__isSummaryVisible = pIsSummaryVisible;
+            if (this.Set(ref __deptCd, pDeptCd, false) && !this.__isInitial)
                 this.LoadHotelData();
         }
 
-        public void SetRequestDate(DateTime reqDate) {
-            if (this.SelectedDate.Date != reqDate.Date && !this.__isInitial) {
-                this.SelectedDate = reqDate.Date;
+        public void SetRequestDate(DateTime pReqDate) {
+            if (this.SelectedDate.Date != pReqDate.Date && !this.__isInitial) {
+                this.SelectedDate = pReqDate.Date;
                 this.LoadHotelData();
             }
-        }
-
-        public void SetEvent(long pEventRid) {
-            this.SelectedEventRid = pEventRid;
         }
 
         // SignalR
@@ -227,7 +205,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         // SignalR
         // 整個界面刷新
         // 保存更新
-        public void LoadData(bool IsBusy = true) {
+        public void LoadData(bool pIsBusy = true) {
+            this.IsBusy = pIsBusy;
+
             ObservableCollection<Option> _regionLst = null;
             ObservableCollection<Option> _hotelTypeLst = null;
             GetDeptRoomRequestSummaryLstRp _roomReqSummaryRp = null;
@@ -241,28 +221,29 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 { "pDate", $"{this.SelectedDate.ToString("yyyy-MM-dd")}"}
             };
 
-            this.IsBusy = IsBusy;
-            this.RoomRequestSummaryLst.Foreach(item => item = null);
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
                 () => Parallel.Invoke(
                     () => _regionLst = this.__isInitial ? this.LoadRegionData() : null,
                     () => _hotelTypeLst = this.__isInitial ? this.LoadHotelTypeData() : null,
-                    () => _roomReqSummaryRp = (this.__isInitial || !this.__shouldLoadData) ? null : this.LoadRoomRequestSummaryData(_filterLst, this.PageVM.PageNum, this.PageVM.PageSize)
+                    // 如果是初始化或沒有權限，不Load Summary數據
+                    () => _roomReqSummaryRp = (!this.__isInitial && this.__isSummaryVisible) ? this.LoadRoomRequestSummaryData(_filterLst, this.PageVM.PageNum, this.PageVM.PageSize) : null
                 ),
                 () => {
-                    this.LoadRegionDataCallback(_regionLst, this.__isInitial);
-                    this.LoadHotelTypeDataCallback(_hotelTypeLst, this.__isInitial);
-
-                    if (this.__shouldLoadData) {
+                    if (!this.__isInitial && this.__isSummaryVisible) {
                         this.LoadHotelRoomDataCallback(_roomReqSummaryRp);
                         this.SetPage(_roomReqSummaryRp);
                     }
 
                     // 第一次加載， Load一次Hotel list
                     if (this.__isInitial) {
+                        this.LoadRegionDataCallback(_regionLst);
+                        this.LoadHotelTypeDataCallback(_hotelTypeLst);
+
                         this.LoadHotelData(rp => {
                             this.__isInitial = false;
+                            // 初始化，會Load一次HotelLst，Load完后默認選擇第一個酒店，選擇酒店會再去Load一下相關的Summary，
+                            // 所以如果SelectedHotel不是Null時，不需要把IsBusy Set為False，當Load完Summary后會把IsBusy Set為False
                             if (this.SelectedHotel == null)
                                 this.IsBusy = false;
                         });
@@ -278,6 +259,35 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             );
         }
 
+        private ObservableCollection<Option> LoadRegionData() {
+            return Helper.OptionLst.RegionLst.Get();
+        }
+
+        private void LoadRegionDataCallback(ObservableCollection<Option> regionLst) {
+            if (regionLst != null) {
+                this.RegionLst = new ReadOnlyObservableCollection<Option>(regionLst);
+                this.SelectedRegion = this.RegionLst.FirstOrDefault();
+            }
+        }
+
+        private ObservableCollection<Option> LoadHotelTypeData() {
+            return new ObservableCollection<Option> {
+                new Option { Key = string.Empty, Title = Lang.txtAllHotelRoomTitle },
+                new Option { Key = "HA", Title = Lang.txtHasAllotmentTitle },
+                new Option { Key = "NA", Title = Lang.txtNoAllotmentTitle },
+                new Option { Key = "LH", Title = Lang.txtLocalHotelTitle },
+                new Option { Key = "EH", Title = Lang.txtExternalHotelTitle }
+            };
+        }
+
+        private void LoadHotelTypeDataCallback(ObservableCollection<Option> hotelTypeLst) {
+            if (hotelTypeLst != null) {
+                this.HotelTypeLst = new ReadOnlyObservableCollection<Option>(hotelTypeLst);
+                this.SelectedHotelType = HotelTypeLst?.FirstOrDefault();
+            }
+        }
+
+        // 獲取地區有/無房額的酒店
         private void LoadHotelData(Action<GetDeptRoomRequestHotelLstRp> callback = null) {
             this.IsBusy = true;
 
@@ -302,7 +312,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 pRegionCd = pRegionCd,
                 pHotelType = pHotelType,
                 pDate = pDate,
-                pStatus = 'A',
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -310,52 +319,28 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             return this.__repository.GetDeptRoomRequestHotelLst(_rt);
         }
 
-        private void LoadHotelDataCallback(GetDeptRoomRequestHotelLstRp hotelLstRp) {
-            if (hotelLstRp?.msg != "OK")
-                ShowMessage(DialogType.Error, hotelLstRp?.msg);
+        private void LoadHotelDataCallback(GetDeptRoomRequestHotelLstRp rp) {
+            if (rp?.msg != "OK")
+                ShowMessage(DialogType.Error, rp?.msg);
 
             var hotelLst = new ObservableCollection<Option> { new Option { Key = string.Empty, KeyID = 0, Title = Lang.txtAllHotelRoomTitle } };
-            if (hotelLstRp?.wLst?.Length > 0) {
-                hotelLst.AddRange(hotelLstRp?.wLst?.Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }).OrderBy(item => item.Key).ThenBy(item => item.Title));
+            if (rp?.wLst?.Length > 0) {
+                hotelLst.AddRange(rp?.wLst?.Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }).OrderBy(item => item.Key).ThenBy(item => item.Title));
             }
 
-            this.HotelLst = hotelLst;
-            this.SelectedHotel = this.HotelLst?.FirstOrDefault();
-        }
-
-        private ObservableCollection<Option> LoadRegionData() {
-            return Helper.OptionLst.RegionLst.Get();
-        }
-
-        private void LoadRegionDataCallback(ObservableCollection<Option> regionLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
-                this.RegionLst = regionLst;
-                this.SelectedRegion = this.RegionLst?.FirstOrDefault();
-            }
-        }
-
-        private ObservableCollection<Option> LoadHotelTypeData() {
-            return new ObservableCollection<Option> {
-                new Option { Key = string.Empty, Title = Lang.txtAllHotelRoomTitle },
-                new Option { Key = "HA", Title = Lang.txtHasAllotmentTitle },
-                new Option { Key = "NA", Title = Lang.txtNoAllotmentTitle },
-                new Option { Key = "LH", Title = Lang.txtLocalHotelTitle },
-                new Option { Key = "EH", Title = Lang.txtExternalHotelTitle }
-            };
-        }
-
-        private void LoadHotelTypeDataCallback(ObservableCollection<Option> hotelTypeLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
-                this.HotelTypeLst = hotelTypeLst;
-                this.SelectedHotelType = HotelTypeLst?.FirstOrDefault();
-            }
+            this.HotelLst = new ReadOnlyObservableCollection<Option>(hotelLst);
+            this.SelectedHotel = this.HotelLst.FirstOrDefault();
         }
 
         private GetDeptRoomRequestSummaryLstRp LoadRoomRequestSummaryData(Dictionary<string, string> filterLst, int pPageNum, int pPageSize) {
+            pPageNum = pPageNum > 0 ? pPageNum : 1;
+            pPageSize = pPageSize > 0 ? pPageSize : 20;
+
             var _rt = new GetDeptRoomRequestSummaryLstRt {
-                pFilterXML = $"<Filter {string.Join(" ", filterLst.Where(item => !string.IsNullOrWhiteSpace(item.Value)).Select(item => $"{item.Key}=\"{item.Value}\""))} />",
-                bPageNum = pPageNum > 0 ? pPageNum : 1,
-                bPageSize = pPageSize > 0 ? pPageSize : 20,
+                pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
+                pFilterXML = $"<Filter pPageNum=\"{pPageNum}\" pPageSize=\"{pPageSize}\" {string.Join(" ", filterLst.Where(item => !string.IsNullOrWhiteSpace(item.Value)).Select(item => $"{item.Key}=\"{item.Value}\""))} />",
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -378,17 +363,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     HotelRid = group.Key.wHotelRid,
                     Title = group.Key.wHotelName,
                     HotelName = group.Key.wHotelName,
-                    RoomRequestAmt = group.Sum(item => item.wRequestCount.GetValueOrDefault(0)),
-                    RoomCompletedAmt = group.Sum(item => item.wCompleteCount.GetValueOrDefault(0)),
+                    RequestQty = group.Sum(item => item.wRequestQty),
+                    CompletedQty = group.Sum(item => item.wCompletedQty),
+                    QueueQty = group.Sum(item => item.wQueueQty),
                     RoomRequestSummaryLst = new ObservableCollection<RoomRequestSummaryModel>(group.Where(item => item.wRoomRid > 0).Select(item => new RoomRequestSummaryModel {
                         HotelRid = group.Key.wHotelRid,
                         HotelName = group.Key.wHotelName,
                         RoomRid = item.wRoomRid,
                         RoomName = item.wRoomName,
                         Title = item.wRoomName,
-                        RoomAllotmentAmt = item.wAllotmentQty ?? 0,
-                        RoomRequestAmt = item.wRequestCount ?? 0,
-                        RoomCompletedAmt = item.wCompleteCount ?? 0
+                        AllotmentQty = item.wAllotmentQty,
+                        RequestQty = item.wRequestQty,
+                        CompletedQty = item.wCompletedQty,
+                        QueueQty = item.wQueueQty
                     }))
                 }).ToList();
 
@@ -398,13 +385,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         HotelRid = 0,
                         Title = _allHotelLst.First().wHotelName,
                         HotelName = _allHotelLst.First().wHotelName,
-                        RoomAllotmentAmt = _allHotelLst.Sum(item => item.wAllotmentQty ?? 0),
-                        RoomRequestAmt = _allHotelLst.Sum(item => item.wRequestCount ?? 0),
-                        RoomCompletedAmt = _allHotelLst.Sum(item => item.wCompleteCount ?? 0)
+                        AllotmentQty = _allHotelLst.Sum(item => item.wAllotmentQty),
+                        RequestQty = _allHotelLst.Sum(item => item.wRequestQty),
+                        CompletedQty = _allHotelLst.Sum(item => item.wCompletedQty),
+                        QueueQty = _allHotelLst.Sum(item => item.wQueueQty)
                     });
                 }
 
-                this.RoomRequestSummaryLst.AddRange(lst);
+                this.RoomRequestSummaryLst = lst?.Count > 0 ? new ObservableCollection<RoomRequestSummaryModel>(lst) : new ObservableCollection<RoomRequestSummaryModel>();
 
                 if (_selectedRoomReqSummary != null) {
                     var selectedItem = this.RoomRequestSummaryLst.FirstOrDefault(item => item.HotelRid == _selectedRoomReqSummary.HotelRid);
@@ -434,7 +422,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void SetPage(GetDeptRoomRequestSummaryLstRp rp) {
             if (rp?.wLst?.Length > 0) {
-                this.PageVM.TotalRecord = rp.wLst.First().wRecordCount ?? 0;
+                this.PageVM.TotalRecord = rp.wLst[0].wRecordCount;
             } else {
                 this.PageVM.TotalRecord = 0;
                 this.PageVM.PageNum = 0;

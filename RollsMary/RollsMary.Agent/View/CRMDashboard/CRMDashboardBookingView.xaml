@@ -11,6 +11,8 @@
     <UserControl.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
+        <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+
         <Style x:Key="StandardButtonStyle" TargetType="{x:Type Button}">
             <Setter Property="IsTabStop" Value="False" />
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -489,14 +491,11 @@
                                     <Condition Binding="{Binding FilterType}" Value="Date" />
                                     <Condition Binding="{Binding DateType}" Value="Day" />
                                 </MultiDataTrigger.Conditions>
-                                <Setter Property="Width" Value="200"/>
+                                <Setter Property="Width" Value="200" />
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type Control}">
-                                            <DatePicker
-                                                Background="{TemplateBinding Background}"
-                                                SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
-                                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                            <DatePicker Background="{TemplateBinding Background}" SelectedDate="{Binding SelectedDate, Mode=TwoWay}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
                                         </ControlTemplate>
                                     </Setter.Value>
                                 </Setter>
@@ -506,15 +505,15 @@
                                     <Condition Binding="{Binding FilterType}" Value="Date" />
                                     <Condition Binding="{Binding DateType}" Value="Range" />
                                 </MultiDataTrigger.Conditions>
-                                <Setter Property="Width" Value="400"/>
+                                <Setter Property="Width" Value="400" />
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type Control}">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                    <ColumnDefinition/>
+                                                    <ColumnDefinition />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition />
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock
                                                     Grid.Column="1"
@@ -785,15 +784,30 @@
                         </GridViewColumn>
                         <!--  入數日期  -->
                         <GridViewColumn Width="100" DisplayMemberBinding="{Binding wExpTranDate}">
-                            <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="wExpTranDate" Content="{x:Static lang:Lang.wInputDate}" />
+                            <GridViewColumnHeader
+                                Padding="16,0,0,0"
+                                Content="{x:Static lang:Lang.wInputDate}"
+                                SortBehavior.SortMethod="Manual"
+                                SortBehavior.SortProperty="wExpTranDate"
+                                SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" />
                         </GridViewColumn>
                         <!--  扣數日期  -->
                         <GridViewColumn Width="100" DisplayMemberBinding="{Binding wDebitDate}">
-                            <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="wDebitDate" Content="{x:Static lang:Lang.wDebitDate}" />
+                            <GridViewColumnHeader
+                                Padding="16,0,0,0"
+                                Content="{x:Static lang:Lang.wDebitDate}"
+                                SortBehavior.SortMethod="Manual"
+                                SortBehavior.SortProperty="wDebitDate"
+                                SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" />
                         </GridViewColumn>
                         <!--  扣數櫃台  -->
                         <GridViewColumn Width="100" DisplayMemberBinding="{Binding wDebitCounter}">
-                            <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="wDebitCounter" Content="{x:Static lang:Lang.wDebitSerAccount}" />
+                            <GridViewColumnHeader
+                                Padding="16,0,0,0"
+                                Content="{x:Static lang:Lang.wDebitSerAccount}"
+                                SortBehavior.SortMethod="Manual"
+                                SortBehavior.SortProperty="wDebitCounter"
+                                SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" />
                         </GridViewColumn>
                         <!--  戶口號碼  -->
                         <GridViewColumn Width="100" DisplayMemberBinding="{Binding wDebitAgentCodeDisplay}">
@@ -805,28 +819,53 @@
                         </GridViewColumn>
                         <!--  付款方式  -->
                         <GridViewColumn Width="80" DisplayMemberBinding="{Binding wPaymentMethod}">
-                            <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="wPaymentMethod" Content="{x:Static lang:Lang.txtPaymentMethod}" />
+                            <GridViewColumnHeader
+                                Padding="16,0,0,0"
+                                Content="{x:Static lang:Lang.txtPaymentMethod}"
+                                SortBehavior.SortMethod="Manual"
+                                SortBehavior.SortProperty="wPaymentMethod"
+                                SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" />
                         </GridViewColumn>
                         <!--  單編號(TG單號)  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wBookingRefNo}">
-                            <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="wBookingRefNo" Content="{x:Static lang:Lang.wRefNoTG}" />
+                            <GridViewColumnHeader
+                                Padding="16,0,0,0"
+                                Content="{x:Static lang:Lang.wRefNoTG}"
+                                SortBehavior.SortMethod="Manual"
+                                SortBehavior.SortProperty="wBookingRefNo"
+                                SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" />
                         </GridViewColumn>
                         <!--  來源  -->
                         <GridViewColumn Width="75" DisplayMemberBinding="{Binding wBookingSource}">
-                            <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="wBookingSource" Content="{x:Static lang:Lang.wChannel}" />
+                            <GridViewColumnHeader
+                                Padding="16,0,0,0"
+                                Content="{x:Static lang:Lang.wChannel}"
+                                SortBehavior.SortMethod="Manual"
+                                SortBehavior.SortProperty="wBookingSource"
+                                SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" />
                         </GridViewColumn>
                         <!--  狀態  -->
                         <GridViewColumn Width="75">
-                            <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="wBookingStatus" Content="{x:Static lang:Lang.wStatus}" />
+                            <GridViewColumnHeader
+                                Padding="16,0,0,0"
+                                Content="{x:Static lang:Lang.wStatus}"
+                                SortBehavior.SortMethod="Manual"
+                                SortBehavior.SortProperty="wBookingStatus"
+                                SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" />
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Foreground="#FF17B498" Text="{Binding wBookingStatus}"/>
+                                    <TextBlock Foreground="#FF17B498" Text="{Binding wBookingStatus}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  消費項目  -->
                         <GridViewColumn Width="75" DisplayMemberBinding="{Binding wBookingTypeName}">
-                            <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="wBookingType" Content="{x:Static lang:Lang.wExpTypeCode}" />
+                            <GridViewColumnHeader
+                                Padding="16,0,0,0"
+                                Content="{x:Static lang:Lang.wExpTypeCode}"
+                                SortBehavior.SortMethod="Manual"
+                                SortBehavior.SortProperty="wBookingType"
+                                SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" />
                         </GridViewColumn>
                         <!--  數量  -->
                         <GridViewColumn Width="75" DisplayMemberBinding="{Binding wQuantity}">

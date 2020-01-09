@@ -49,7 +49,9 @@ namespace RollsMary.Settlement.Service {
 
         Task<decimal?> GetIOUPenaltyOutstanding(int pCompNo, string pAgentCodeIn, string pCurrCode);
 
-        Task<GetSettleItemDrinkSetLstRp> GetSettleItemDrinkSetLst(GetSettleItemDrinkSetLstRt pRt);
+        Task<GetSettleItemDrinkSetLstRp> GetSettleItemDrinkSetLstAsync(GetSettleItemDrinkSetLstRt pRt);
+
+        GetSettleItemDrinkSetLstRp GetSettleItemDrinkSetLst(GetSettleItemDrinkSetLstRt pRt);
 
         Task<GetSettleItemDrinkSetRp> GetSettleItemDrinkSet(GetSettleItemDrinkSetRt pRt);
 
@@ -264,10 +266,23 @@ namespace RollsMary.Settlement.Service {
 
         Task<SetSettleInstantV3Rp> SetSettleInstantV3(SetSettleInstantV3Rt pRt);
 
-        Task<GetChip_ByCompNoRp> GetChip_ByCompNo(GetChip_ByCompNoRt pRt);
+        GetChip_ByCompNoRp GetChip_ByCompNo(GetChip_ByCompNoRt pRt);
 
         Task<GetOutLineSettleItemSetRp> GetOutLineSettleItemSet(GetOutLineSettleItemSetRt pRt);
 
         Task<GetSettleTranComplex_HKDRp> GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt);
+
+        Task<GetSettleInstant_ChipTranGuidRp> GetSettleInstant_ChipTranGuid(GetSettleInstant_ChipTranGuidRt pRt);
+
+
+        //#OP55920 GetAgentWynnPointSpecialSetLst
+        Task<GetAgentWynnPointSpecialSetLstRp> GetAgentWynnPointSpecialSetLst(GetAgentWynnPointSpecialSetLstRt pRt);
+
+        Task<GetAgentWynnPointSpecialSetByRowIDRp> GetAgentWynnPointSpecialSetByRowIDRp(GetAgentWynnPointSpecialSetByRowIDRt pRt);
+
+        Task<SetProcessAgentWynnPointSpecialSetRp> SetProcessAgentWynnPointSpecialSetRp(List<GetAgentWynnPointSpecialSetByRowIDResult> pDate, char pReturnResultSet);
+
+        Task<GetWynnPointByAgentRp> GetWynnPointByAgent(GetWynnPointByAgentRt pRt);
+
     }
 }

@@ -32,7 +32,7 @@ BEGIN
                 c.wUpdCName, c.wUpdEName, c.wAgentCode, c.wAgentCode_Old, c.wAgentCode_Src, c.wAgentCode_SrcStr, c.wAgentCName, 
                 c.wAgentEName, c.wUpLvlAgentCodeIn, c.wAllLevelAgentCodeIn, c.wLineGrp, c.wExpTargetCName, c.wExpTargetEName, 
                 c.wExpCName, c.wExpEName, c.wExpSubCName, c.wExpSubEName, c.wPrtGrp, c.wExpDesc, c.wYearMth, c.wUpdExpItem, 
-                c.wAgentCode_Display
+                c.wAgentCode_Display, c.wCageCName
 		FROM vwExpTran c;return;
 	*/
 
@@ -86,7 +86,7 @@ BEGIN
             + (CASE WHEN isnull(em1.wCName, '') <> '' AND isnull(em2.wCName, '') <> '' THEN ' - ' ELSE '' END) + (CASE WHEN em2.wCName IS NOT NULL 
             THEN em2.wCName ELSE '' END) + (CASE WHEN isnull(em2.wCName, '') <> '' AND isnull(em3.wCName, '') <> '' THEN ' - ' ELSE '' END) 
             + (CASE WHEN em3.wCName IS NOT NULL THEN em3.wCName ELSE '' END) AS wExpDesc, sp.wYear + sp.wMonth AS wYearMth, 0 AS wUpdExpItem, 
-            a.wAgentCode_Display,e.wCurCode
+            a.wAgentCode_Display, mcg.wCName AS wCageCName
 		FROM 
 			dbo.eExpTran AS e WITH (NOLOCK) LEFT OUTER JOIN
                          dbo.mCompany AS c ON c.wCompNo = e.wCompNo LEFT OUTER JOIN
@@ -97,7 +97,8 @@ BEGIN
                          cteExpense AS em1 WITH (NOLOCK) ON em1.wCompNo = e.wCompNo AND em1.wExpCode = e.wExpTargetCode AND em1.wType = 'TARGET' LEFT OUTER JOIN
                          cteExpense AS em2 WITH (NOLOCK) ON em2.wCompNo = e.wCompNo AND em2.wExpCode = e.wExpCode AND em2.wType = 'EXPITEM' LEFT OUTER JOIN
                          cteExpense AS em3 WITH (NOLOCK) ON em3.wCompNo = e.wCompNo AND em3.wExpCode = e.wExpSubCode1 AND em3.wType = 'EXPITEM' LEFT OUTER JOIN
-                         cteExpense AS em4 WITH (NOLOCK) ON em4.wCompNo = e.wCompNo AND em4.wExpTypeCode = e.wExpTypeCode AND em4.wType = 'TYPE'
+                         cteExpense AS em4 WITH (NOLOCK) ON em4.wCompNo = e.wCompNo AND em4.wExpTypeCode = e.wExpTypeCode AND em4.wType = 'TYPE' LEFT OUTER JOIN
+						 dbo.mCage AS mcg ON mcg.wCageCodeIn = e.wCageCodeIn
 		WHERE 
 			(@pAgentCodeIn = '' Or e.wAgentCodeIn In (Select wAgentCodeIn From #sTmpLevelList))
 			And sp.wYear + sp.wMonth = @pYearMth 

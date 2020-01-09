@@ -169,12 +169,12 @@ namespace RollsMary.Data.Infos.Report {
                 _r.wTranGroup = ((_r.wTranGroup == "S") ? langDict["txtIOUTranType_S"] : (_r.wTranGroup == "I") ? langDict["txtTranGroupI"] : (_r.wTranGroup == "CI") ? langDict["txtTranGroupCI"] : _r.wTranGroup);
             }
 
-          //  if (pLangCode == "en-GB") {
-                if (pLocation == "")   // Select All
-                    pLocationName = langDict["txtSelectAll"];
-                else {
-                    pLocationName = _info.GetRptLookUpList(pShowLineGrp, "COUNTRY", pLocation, "Y").FirstOrDefault().wDescr ?? pLocationName;
-                }
+            //  if (pLangCode == "en-GB") {
+            if (pLocation == "")   // Select All
+                pLocationName = langDict["txtSelectAll"];
+            else {
+                pLocationName = _info.GetRptLookUpList(pShowLineGrp, "COUNTRY", pLocation, "Y").FirstOrDefault().wDescr ?? pLocationName;
+            }
             //}
 
             int[] _compNoAry = { };
@@ -213,7 +213,7 @@ namespace RollsMary.Data.Infos.Report {
             } catch (Exception ex) {
                 AcsUtils.WriteEvtLog(ex.Message, ex);
             }
-            List<GetRptMarkerResult> _recDefaultLstMain = _markerDataLst.Where(q => q.wTranType == "SO" || q.wTranType == "IO" || q.wTranType == "CIO").ToList();
+            List<GetRptMarkerResult> _recDefaultLstMain = _markerDataLst.Where(q => q.wTranType == "SO" || q.wTranType == "IO" || q.wTranType == "CIO" || q.wTranType == "PO").ToList();
 
             string pShowSubLevelCName = "";
             if (_markerDataLst.Any()) {
@@ -468,7 +468,7 @@ namespace RollsMary.Data.Infos.Report {
                 //SysUtil.WriteEvtLog("error", "ActiveReport-rMarkerReport pCompaniesStr", ex);
                 AcsUtils.WriteEvtLog(ex.Message, ex);
             }
-            List<GetRptMarkerResult> _recDefaultLstMain = _markerDataLst.Where(q => q.wTranType == "SO" || q.wTranType == "IO" || q.wTranType == "CIO").ToList();
+            List<GetRptMarkerResult> _recDefaultLstMain = _markerDataLst.Where(q => q.wTranType == "SO" || q.wTranType == "IO" || q.wTranType == "CIO" || q.wTranType == "PO").ToList();
 
             string pShowSubLevelCName = "";
             if (_markerDataLst.Any()) {

@@ -510,8 +510,48 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetServiceCounterGPS")]
-        SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, Share.Global.Constants.ActionType type);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSRecovery")]
+        GetSMSRecoveryRp GetSMSRecovery(GetSMSRecoveryRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreSpecialSetLst")]
+        GetRollingCentreSpecialSetLstRp GetRollingCentreSpecialSetLst(GetRollingCentreSpecialSetLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessRollingCentreSpecialSet")]
+        SetProcessRollingCentreSpecialSetRp SetProcessRollingCentreSpecialSet(SetProcessRollingCentreSpecialSetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamTelByRid")]
+        GetTeamTelByRidRp GetTeamTelByRid(GetTeamTelByRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetUsrSMSTel1")]
+        string SetUsrSMSTel1(SetUsrSMSTel1Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEditableLookUpItemTypes")]
+        GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes();
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEditableLookUpItem")]
+        GetEditableLookUpItemRp GetEditableLookUpItem(GetEditableLookUpItemRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLookUpItemByRowID")]
+        GetLookUpItemByRowIDRp GetLookUpItemByRowID(RollsMary.Data.RequestModels.GetByRowIdRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetLookUpItem")]
+        string SetLookUpItem(SetLookUpItemRt pRt);
     }
 }

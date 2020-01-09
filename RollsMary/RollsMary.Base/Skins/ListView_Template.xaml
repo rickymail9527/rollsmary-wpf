@@ -153,6 +153,22 @@
             </TextBlock>
         </Border>
     </DataTemplate>
+    <DataTemplate x:Key="Template_RecipientAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wRecipientAgentCode}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wRecipientAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
     <DataTemplate x:Key="Template_AgentCardCode">
         <Border Padding="3">
             <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCardCode}">
@@ -476,6 +492,39 @@
         </Border>
     </DataTemplate>
 
+    <DataTemplate x:Key="Template_PokerSysRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding SysRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_PokerCapitalRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding CapitalRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_PokerLeaveRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding LeaveRemark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
     <DataTemplate x:Key="Template_wMessage">
         <Border Padding="3">
             <TextBox
@@ -593,6 +642,80 @@
                     </MouseBinding>
                 </TextBlock.InputBindings>
             </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_SUNERP_AgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding AgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="AgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <!--  Template_SUNERP_AgentCode_Old  -->
+    <DataTemplate x:Key="Template_SUNERP_AgentCode_Old">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding AgentCode_Old}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="AgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_SUNERP_PairAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding PairAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="PairAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_SUNERP_Remark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="50"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding Remark}"
+                TextWrapping="Wrap" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_SUNERP_SysRemark">
+        <Border Padding="3">
+            <TextBlock
+                MinWidth="100"
+                MaxWidth="260"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding SysRemark}"
+                TextWrapping="Wrap" />
         </Border>
     </DataTemplate>
 </ResourceDictionary>

@@ -10,7 +10,7 @@ namespace RollsMary.Share.Global.OptionLst {
         //wDescr = BG Color
         static AgentIdentityDtlV2Lst() {
             __lst.Add(new Option() { Key = "SHARE", Title = Lang.global_txtAgentTypeShare, wDescr = "#b9a46d" });
-            __lst.Add(new Option() { Key = "SEC_SHARE ", Title = Lang.global_txtShareS2, wDescr = "#b9a46d" });
+            __lst.Add(new Option() { Key = "SEC_SHARE", Title = Lang.global_txtShareS2, wDescr = "#b9a46d" });
             __lst.Add(new Option() { Key = "AGENT", Title = Lang.wAgent, wDescr = "#55b85d" });
             __lst.Add(new Option() { Key = "CREDIT_AGENT", Title = Lang.txtCreditAgent, wDescr = "#55b85d" });
             __lst.Add(new Option() { Key = "GAMBLERS", Title = Lang.txtPlayer, wDescr = "#f460b5" });
@@ -21,7 +21,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "SEC_CREDIT_GAMBLERS", Title = Lang.txtSecoundlineCreditplayer, wDescr = "#39d1db" });
 
             __Colorlst.Add(new Option() { Key = "SHARE", Title = "#b9a46d" });
-            __Colorlst.Add(new Option() { Key = "SEC_SHARE ", Title = "#b9a46d" });
+            __Colorlst.Add(new Option() { Key = "SEC_SHARE", Title = "#b9a46d" });
             __Colorlst.Add(new Option() { Key = "AGENT", Title = "#55b85d" });
             __Colorlst.Add(new Option() { Key = "CREDIT_AGENT", Title = "#55b85d" });
             __Colorlst.Add(new Option() { Key = "GAMBLERS", Title = "#f460b5" });

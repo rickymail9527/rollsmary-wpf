@@ -3,6 +3,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.VIP.ViewModel.Birthday;
 using System;
 using System.ComponentModel;
+using System.Windows;
 
 namespace RollsMary.VIP.ViewModel {
     public sealed class BirthdayViewModel : MvvmObserver {
@@ -51,9 +52,16 @@ namespace RollsMary.VIP.ViewModel {
             this.CalendarVM.LoadData();
         }
 
-        public void ReLoadData() {
+        public void RefreshDataButton_Click(object sender, RoutedEventArgs e) {
             this.CalendarVM.LoadData();
             this.BirthdayLstVM.LoadData();
+        }
+
+        public void OnLoaded(object sender, RoutedEventArgs e) {
+        }
+
+        public void OnUnloaded(object sender, RoutedEventArgs e) {
+            this.BirthdayLstVM.Cleanup();
         }
     }
 }

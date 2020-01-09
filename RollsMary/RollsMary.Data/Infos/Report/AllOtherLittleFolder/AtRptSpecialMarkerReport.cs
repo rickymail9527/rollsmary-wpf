@@ -260,7 +260,7 @@ namespace RollsMary.Data.Infos.Report {
                 //SysUtil.WriteEvtLog("error", "ActiveReport-SpecialMarkerReport Type:" + pType, ex);
                 AcsUtils.WriteEvtLog(ex.Message, ex);
             }
-            List<GetRptSpecialMarkerResult> _lst = _markerDataLst.Where(q => q.wTranType == "SO" || q.wTranType == "IO" || q.wTranType == "CIO" || q.wTranType == "TSO" || q.wTranType == "CWO").ToList();
+            List<GetRptSpecialMarkerResult> _lst = _markerDataLst.Where(q => q.wTranType == "SO" || q.wTranType == "IO" || q.wTranType == "CIO" || q.wTranType == "PO" || q.wTranType == "TSO" || q.wTranType == "CWO").ToList();
 
             string pShowSubLevelCName = "";
             if (_markerDataLst.Count() > 0) {

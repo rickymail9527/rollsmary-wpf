@@ -518,6 +518,18 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
+        public async Task<GetTelebetPropsChipTranListByRowIDRp> GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt) {
+            GetTelebetPropsChipTranListByRowIDRp _rtn = new GetTelebetPropsChipTranListByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetPropsChipTranListByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }      
+
         public async Task<SetTelebetTranDtlRp> SetTelebetTranDtl(GetTelebetTranDtlResult pData, string pFunctionCD, string pIsEasyBetFlow, char pActionType) {
             SetTelebetTranDtlRp _rtn = new SetTelebetTranDtlRp();
             using (var _client = CreateClient()) {
@@ -572,6 +584,30 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
+        public async Task<GetIVRActionVerifyRequestDtlByRid_StoreRp> GetIVRActionVerifyRequestDtlByRid_Store(GetIVRActionVerifyRequestDtlByRid_StoreRt pRt) {
+            GetIVRActionVerifyRequestDtlByRid_StoreRp _rtn = new GetIVRActionVerifyRequestDtlByRid_StoreRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIVRActionVerifyRequestDtlByRid_StoreAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+
+            }
+            return _rtn;
+        }
+        public async Task<SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SetIVRActionVerifyRequestDtlAsync(pRt);
+                } catch (Exception _ex) {
+
+                    throw _ex;
+                }
+            }
+        }
         public async Task<SetProcessTelebetAgentWalletTranRp> SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt) {
             using (var _client = CreateClient()) {
                 try {
@@ -582,5 +618,110 @@ namespace RollsMary.Store.Service {
             }
 
         }
+
+        public GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt) {
+            GetAgentIsCreateQualifiedRp _rtn = new GetAgentIsCreateQualifiedRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentIsCreateQualified(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.CheckAgentIsCreateQualifiedAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetBPlayTranDtl_StoreRp> GetBPlayTranDtl_StoreAsync(GetBPlayTranDtl_StoreRt pRt) {
+            GetBPlayTranDtl_StoreRp _rtn = new GetBPlayTranDtl_StoreRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranDtl_StoreAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
+            GetBlackListInfoByMatchKeyRp _rtn = new GetBlackListInfoByMatchKeyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackListInfoByMatchKeyAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        #region "SUNERP"
+        public async Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SendOpTeleBetMonitoringSMSAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+        }
+
+        public async Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeInAsync(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rtn = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentOverdueMarkerSummaryByAgentCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentProfileHoldChipTranListRp> GetAgentProfileHoldChipTranListAsync(GetAgentProfileHoldChipTranListRt pRt) {
+            GetAgentProfileHoldChipTranListRp _rtn = new GetAgentProfileHoldChipTranListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentProfileHoldChipTranListAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetTelebetPropsChipTranByRowIdRp> SetTelebetPropsChipTranByRowIdAsync(long telebetPropsChipRowId, string inputGuid, long pUpdBy) {
+            SetTelebetPropsChipTranByRowIdRp _rtn = new SetTelebetPropsChipTranByRowIdRp();
+
+            SetTelebetPropsChipTranByRowIdRt pRt = new SetTelebetPropsChipTranByRowIdRt();
+
+            pRt.pRowID = telebetPropsChipRowId;
+            pRt.pUuidChipB = inputGuid;
+            pRt.pUuidRolling = "";            
+            pRt.pIsUuidChipB="Y";
+            pRt.pIsUuidRolling = "N";
+            pRt.pUpdBy = pUpdBy;
+
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTelebetPropsChipTranByRowIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
     }
 }

@@ -153,22 +153,31 @@
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUnreadMessageCountResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUnreadMessageCount_UserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserReadMessageResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserRoomResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.ofMessageArchive.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetChatFilesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetChatFilesResponse.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetDeptRoomSunPeopleIMMessageResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetDeptRoomSunPeopleIMMessageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetUserReadMessageByRoomIdResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetUserReadMessageResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetXmppLogResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>

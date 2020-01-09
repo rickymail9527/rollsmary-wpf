@@ -20,35 +20,37 @@ BEGIN
 	SET NOCOUNT ON
 
 	 --edmx
-	--DECLARE @sRtnList TABLE
- --   (	wCompNo int,
-	--	wYear  varchar(4),
-	--	wMonth varchar(2),
-	--	wAgentCodeIn varchar(14),
-	--	wCurrCode varchar(3),
-	--	wChipCode varchar(10),
-	--	wRollDateTime datetime2(7),
-	--	wCompCName NVARCHAR(30),
-	--	wRolling NUMERIC(22,4) default 0,
-	--	wCageDailyBal NUMERIC(22,4) default 0,
-	--	wCageDailyBalByAll NUMERIC(22,4) default 0,
-	--	wMthBalByAll NUMERIC(22,4) default 0,
-	--	wDailyBalByCardCode NUMERIC(22,4) default 0, 
-	--	wMthBalByCardCode NUMERIC(22,4) default 0, 
-	--	wRemark nvarchar(100), 
-	--	wSetType varchar(5), 
-	--	wSetTypeDesc nvarchar(10),
-	--	wUpdBy bigint,
-	--	wUpdDt datetime2(7), 
-	--	wUpdCName nvarchar(30),
-	--	wCashRollS NUMERIC(22,4),
-	--	wCashRollC NUMERIC(22,4),
-	--	wIOURoll NUMERIC(22,4),
-	--	wCIOURoll NUMERIC(22,4),
-	--	wMIOURoll NUMERIC(22,4),
-	--	wSettleCurrCode VARCHAR(3)      
- --   )
-	--SELECT * from @sRtnList RETURN;
+    /*  DECLARE @sRtnList TABLE
+    (	wCompNo int,
+		wYear  varchar(4),
+		wMonth varchar(2),
+		wAgentCodeIn varchar(14),
+		wCurrCode varchar(3),
+		wChipCode varchar(10),
+		wRollDateTime datetime2(7),
+		wCompCName NVARCHAR(30),
+		wRolling NUMERIC(22,4) default 0,
+		wCageDailyBal NUMERIC(22,4) default 0,
+		wCageDailyBalByAll NUMERIC(22,4) default 0,
+		wMthBalByAll NUMERIC(22,4) default 0,
+		wDailyBalByCardCode NUMERIC(22,4) default 0, 
+		wMthBalByCardCode NUMERIC(22,4) default 0, 
+		wRemark nvarchar(100), 
+		wSetType varchar(5), 
+		wSetTypeDesc nvarchar(10),
+		wUpdBy bigint,
+		wUpdDt datetime2(7), 
+		wUpdCName nvarchar(30),
+		wCashRollS NUMERIC(22,4),
+		wCashRollC NUMERIC(22,4),
+		wIOURoll NUMERIC(22,4),
+		wCIOURoll NUMERIC(22,4),
+		wMIOURoll NUMERIC(22,4),
+		wSettleCurrCode VARCHAR(3),
+	  wPlaceUpdBy bigint,
+	  wPlaceUpdCName nvarchar(30)  
+    )
+	 SELECT * from @sRtnList RETURN; */
 
 	DECLARE @sYear	VARCHAR(4),
 			@sMonth	VARCHAR(2)
@@ -56,9 +58,20 @@ BEGIN
 	SET @sYear = LEFT(@pYearMth, 4)
 	SET	@sMonth = RIGHT(@pYearMth, 2)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))	
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))	
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
+									SET @sTable = 'eTeamMembers';
+
 	CREATE TABLE #sRollTranDtlTmp 
 	(	
 		RowID BIGINT,
@@ -88,7 +101,9 @@ BEGIN
 		wCIOURoll NUMERIC(22,4),
 		wMIOURoll NUMERIC(22,4),
 		wDate datetime2(7),
-		wSettleCurrCode VARCHAR(3)
+		wSettleCurrCode VARCHAR(3),
+		wPlaceUpdBy bigint,
+		wPlaceUpdCName nvarchar(30)
     );
 
 	CREATE TABLE #sCageDailyBalByAll 
@@ -106,22 +121,22 @@ BEGIN
 	
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wChipCode, wCurrCode, wCompNo, wDate, wSettleCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wShowType, wChipCode, wCurrCode, wCompNo, wDate, wSettleCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wShowType, wChipCode, wCurrCode, wCompNo, wDate, wSettleCurrCode from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wRolling, wDailyBal, wYear, wMonth, wMthBal,  wCurrCode, wRollDateTime,
-		wCageDailyBal, wRemark, wSetType, wUpdBy, wUpdDt
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		wCageDailyBal, wRemark, wSetType, wUpdBy, wUpdDt,wPlaceUpdBy
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wRolling, wDailyBal, wYear, wMonth, wMthBal,  wCurrCode, wRollDateTime,
-		wCageDailyBal, wRemark, wSetType, wUpdBy, wUpdDt 
+		wCageDailyBal, wRemark, wSetType, wUpdBy, wUpdDt,wPlaceUpdBy 
 		from dbo.eRollTranDtl WITH (nolock)
 	), cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr WITH (NOLOCK)
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 	), cteRollSum as (
 		Select 
         	wRollTranDtlRowID = rd.RowID,
@@ -156,7 +171,7 @@ BEGIN
 	INSERT INTO #sRollTranDtlTmp
 			( RowID, wCompNo, wYear, wMonth, wAgentCodeIn, wCurrCode, wChipCode, wRollDateTime, wCompCName, wRolling,
 				wCageDailyBal, wCageDailyBalByAll, wMthBalByAll, wDailyBalByCardCode, wMthBalByCardCode, wRemark, wSetType,
-				wSetTypeDesc, wUpdBy, wUpdDt, wUpdCName, wCashRollS, wCashRollC, wIOURoll, wCIOURoll, wMIOURoll, wDate, wSettleCurrCode )		
+				wSetTypeDesc, wUpdBy, wUpdDt, wUpdCName, wCashRollS, wCashRollC, wIOURoll, wCIOURoll, wMIOURoll, wDate, wSettleCurrCode,wPlaceUpdBy,wPlaceUpdCName )		
 	select	d.RowID, d.wCompNo, d.wYear, d.wMonth, d.wAgentCodeIn,  d.wCurrCode, 
 			h.wChipCode,  d.wRollDateTime,mc.wCName as wCompCName,d.wRolling, d.wCageDailyBal, 
 			0 as wCageDailyBalByAll,
@@ -164,10 +179,11 @@ BEGIN
 			d.wDailyBal as wDailyBalByCardCode, wMthBal as wMthBalByCardCode, wRemark, d.wSetType, 
 			cast((case when d.wSetType='KEY' then N'加彩' else '' end) as nvarchar(10))as wSetTypeDesc,
 			d.wUpdBy, d.wUpdDt, u.wCName as wUpdCName
-			,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,h.wDate, h.wSettleCurrCode	                        
+			,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,h.wDate, h.wSettleCurrCode , d.wPlaceUpdBy,ur.wCName as wPlaceUpdCName                     
 	from cteAllRollTran h with (nolock) 
 	left join cteAllRollTranDtl d with (nolock) on d.wTranNo =h.wTranNo
 	left join mUsr u with (nolock) on u.RowID=d.wUpdBy
+	left join mUsr ur with (nolock) on ur.RowID=d.wPlaceUpdBy
 	left join dbo.mCompany mc ON mc.wCompNo = d.wCompNo
 	LEFT JOIN cteRollSum  crs ON d.RowID = wRollTranDtlRowID AND crs.wChipCode = h.wChipCode
 	where (h.wCompNo = @pCompNo OR @pCompNo = 0)
@@ -213,7 +229,7 @@ BEGIN
 			b.wDailyBalByCardCode, b.wMthBalByCardCode, b.wRemark, 
 			b.wSetType, b.wSetTypeDesc,
 			b.wUpdBy, b.wUpdDt, b.wUpdCName
-			, b.wCashRollC, b.wCashRollS,b.wIOURoll, b.wCIOURoll,b.wMIOURoll, b.wSettleCurrCode
+			, b.wCashRollC, b.wCashRollS,b.wIOURoll, b.wCIOURoll,b.wMIOURoll, b.wSettleCurrCode ,b.wPlaceUpdBy,b.wPlaceUpdCName
 			 
 	from #sRollTranDtlTmp b 
 	INNER JOIN #sCageDailyBalByAll ccdb

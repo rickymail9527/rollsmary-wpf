@@ -19,21 +19,36 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pFYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pFYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1),
+			@sUseArcheSpecialIOUTran VARCHAR(1);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = CONCAT(@pFYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
+
+	SET @sTable = 'eSpecialIOUTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSpecialIOUTran OUTPUT;
 
 	;WITH cteAllIOUTran AS (
 		  SELECT RowID, wRefNo, wAmountHKD, wReturnType, wPeriodCodeIn, wAgentCodeIn, wTranType, wIsVoid , wIOUType, wCurDateTime
 		  FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT RowID, wRefNo, wAmountHKD, wReturnType, wPeriodCodeIn, wAgentCodeIn, wTranType, wIsVoid , wIOUType, wCurDateTime
-		  FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 	), cteAllSpecialIOUTran AS (
 		SELECT RowID, wRefNo, wAmountHKD, wType, wReturnType, wCheckOutDateTime, wPeriodCodeIn, wAgentCodeIn, wTranType, wIsVoid
 		FROM dbo.eSpecialIOUTran AS esit
 		UNION ALL
 		SELECT RowID, wRefNo, wAmountHKD, wType, wReturnType, wCheckOutDateTime, wPeriodCodeIn, wAgentCodeIn, wTranType, wIsVoid 
-		FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+		FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArcheSpecialIOUTran = 'Y'
 	),
 	cteMarker AS(
 		SELECT 
@@ -52,7 +67,7 @@ BEGIN
 		And
 			wAgentCodeIn = @pAgentCodeIn
 		And
-			wTranType IN ('CIR','IR','SR')
+			wTranType IN ('CIR','IR','SR','PR')
 		And
 			ISNULL(wIsVoid,'')!='Y'
 		And 
@@ -82,6 +97,7 @@ BEGIN
 	)
 	SELECT ROW_NUMBER() OVER(ORDER BY wRefNo ) as RowID,* FROM cteMarker
 END
+
 
 
 

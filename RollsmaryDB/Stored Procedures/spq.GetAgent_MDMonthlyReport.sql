@@ -9,11 +9,31 @@ CREATE PROCEDURE [spq].[GetAgent_MDMonthlyReport]
 	)
 AS
 BEGIN
+/*
+	exec [spq].[GetAgent_MDMonthlyReport]
+*/
 		SET NOCOUNT ON;
 		SET FMTONLY OFF;
 
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchTeamMembers VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchTeamMembers OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pYearMth + '01';
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
 
 ------------------------------------------------------------------------
 
@@ -99,7 +119,7 @@ WITH (
 		;WITH cteAllTeamMembers AS (
 			SELECT etm.RowID, etm.wTeamRID, etm.wYearMth, etm.wStatus FROM dbo.eTeamMembers AS etm WITH (nolock)
 			UNION ALL
-			SELECT vtm.RowID, vtm.wTeamRID, vtm.wYearMth, vtm.wStatus FROM arch.vwTeamMembers AS vtm WITH (nolock) WHERE @sUseArch = 'Y'
+			SELECT vtm.RowID, vtm.wTeamRID, vtm.wYearMth, vtm.wStatus FROM arch.vwTeamMembers AS vtm WITH (nolock) WHERE @sUseArchTeamMembers = 'Y'
 		)
 		INSERT	INTO #stmpTeamMembers
 				SELECT
@@ -233,7 +253,7 @@ FROM
 		)
 ,				cteAgentBal
 				  AS (
-					   --SELECT ma.wAgentCodeIn, SUM(mab.wCapitalAmt) AS wCapitalAmt 
+	--				   SELECT ma.wAgentCodeIn, SUM(mab.wCapitalAmt) AS wCapitalAmt 
 	--FROM cteAgent ma
 	--INNER JOIN dbo.mAgentBal mab
 	--ON ma.wAgentCodeIn = mab.wAgentCodeIn
@@ -351,14 +371,14 @@ FROM
 --Get Rolling
 		;With cteAllRollTranDtl AS
 		(
-			Select RowID, wAgentCodeIn, wRollingHKD, wFxRate, wFxRateChip, wCurrCode, wYear, wMonth, wSettleInstantTranNo from arch.vwRollTranDtl WHERE @sUseArch = 'Y'
+			Select RowID, wAgentCodeIn, wRollingHKD, wFxRate, wFxRateChip, wCurrCode, wYear, wMonth, wSettleInstantTranNo from arch.vwRollTranDtl WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			Select RowID, wAgentCodeIn, wRollingHKD, wFxRate, wFxRateChip, wCurrCode, wYear, wMonth, wSettleInstantTranNo from dbo.eRollTranDtl
 		),
 		cteAllRollTranDtlRatio AS (
 			SELECT ertdr.wRollTypeCode, ertdr.wRollRatio, ertdr.wReferRID FROM dbo.eRollTranDtlRatio AS ertdr WITH ( NOLOCK )
 			UNION ALL
-			SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WITH ( NOLOCK ) WHERE @sUseArch = 'Y'
+			SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr WITH ( NOLOCK ) WHERE @sUseArchRollTran = 'Y'
 		)
 		SELECT
 			ag.wAgentCodeIn,
@@ -453,6 +473,8 @@ FROM
 		IF OBJECT_ID('tempdb..#sRollingSource') IS NOT NULL
 			DROP TABLE #sRollingSource;
 	END;
+
+
 
 
 GO

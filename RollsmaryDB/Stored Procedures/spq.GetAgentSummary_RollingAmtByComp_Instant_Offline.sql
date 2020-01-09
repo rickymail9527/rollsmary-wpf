@@ -2,9 +2,17 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetAgentSummary_RollingAmtByComp_Instant_Offline]
-@pAgentCodeIn varchar(14), @pYearMth varchar(6), @pCompNo int, @pCageCodeIn varchar(14), @pLocationGrp varchar(15), @pCurrCode char(3)
-WITH EXEC AS CALLER
+CREATE PROCEDURE [spq].[GetAgentSummary_RollingAmtByComp_Instant_Offline] (
+	/*
+		exec spq.GetAgentSummary_RollingAmtByComp_Instant '1000010180', '201510', 0, '','',''
+	*/
+	@pAgentCodeIn varchar(14),
+	@pYearMth VARCHAR(6),
+	@pCompNo INT,
+	@pCageCodeIn varchar(14),
+	@pLocationGrp varchar(15),
+	@pCurrCode CHAR(3)
+	)
 AS
 BEGIN
 	SET NOCOUNT ON
@@ -82,8 +90,23 @@ BEGIN
 	SET @sYear = LEFT(@pYearMth,4)
 	SET @sMonth = RIGHT(@pYearMth,2)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheRollTran VARCHAR(1),
+			@sUseArcheSettleTranInstant VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheRollTran OUTPUT;
+
+	SET @sTable = 'eSettleTranInstant';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTranInstant OUTPUT;
 
 	INSERT INTO #sCurrRate
 	SELECT mc.wCurrCode, 
@@ -120,10 +143,10 @@ BEGIN
 	--Get SettlePeriod
 	WITH cteAllWriteSettlePeriod AS (
 		SELECT msp.RowID, msp.wCompNo, msp.wCageCodeIn, msp.wPeriodCodeIn, msp.wYear, msp.wMonth, msp.wPeriod, msp.wStartDate, msp.wEndDate, msp.wStartDateTime, msp.wEndDateTime, msp.wUpdBy, msp.wUpdDt
-		FROM RollsMary_Offline.dbo.mSettlePeriod msp
+		FROM RollsMary_Offline.dbo.mSettlePeriod msp with (nolock)
 	), cteAllReadSettlePeriod AS (
 		SELECT msp.RowID, msp.wCompNo, msp.wCageCodeIn, msp.wPeriodCodeIn, msp.wYear, msp.wMonth, msp.wPeriod, msp.wStartDate, msp.wEndDate, msp.wStartDateTime, msp.wEndDateTime, msp.wUpdBy, msp.wUpdDt
-		FROM RollsMary.dbo.mSettlePeriod msp
+		FROM RollsMary.dbo.mSettlePeriod msp with (nolock)
 		LEFT JOIN cteAllWriteSettlePeriod wsp
 		ON wsp.wCompNo = msp.wCompNo
 		AND wsp.wCageCodeIn = msp.wCageCodeIn
@@ -140,7 +163,7 @@ BEGIN
 
 	;WITH cteAllWriteRollTran AS
 	(
-		Select RowID, wTranNo, wShowType, wAgentCodeIn from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType, wAgentCodeIn from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType, wAgentCodeIn from RollsMary_Offline.dbo.eRollTran WITH (nolock)
 	), cteAllReadRollTran AS
@@ -148,7 +171,7 @@ BEGIN
 		Select vrt.RowID, vrt.wTranNo, vrt.wShowType, vrt.wAgentCodeIn from RollsMary.arch.vwRollTran vrt WITH (nolock)
     LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo    
     WHERE wrt.wTranNo IS NULL
-    AND @sUseArch = 'Y'
+    AND @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select ert.RowID, ert.wTranNo, ert.wShowType, ert.wAgentCodeIn from RollsMary.dbo.eRollTran ert WITH (nolock)
     LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = ert.wTranNo    
@@ -160,17 +183,17 @@ BEGIN
 		Select RowID, wTranNo, wShowType, wAgentCodeIn from cteAllReadRollTran
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo, wSettleInstantTranNo from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo, wSettleInstantTranNo from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo, wSettleInstantTranNo from RollsMary.dbo.eRollTranDtl WITH (nolock)
     UNION ALL
-    Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo, wSettleInstantTranNo from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+    Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo, wSettleInstantTranNo from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wCurrCode, wRolling, wFxRateChip, wPeriodCodeIn, wTranNo, wSettleInstantTranNo from RollsMary_Offline.dbo.eRollTranDtl WITH (nolock)
 	), cteAllSettleTranInstant AS (
-		SELECT RowID, wSettleTranNo, wType, wYearMth, wAgentCodeIn FROM RollsMary.dbo.eSettleTranInstant AS esti WITH (nolock)
+		SELECT DISTINCT wSettleTranNo, wType, wYearMth, wAgentCodeIn FROM RollsMary.dbo.eSettleTranInstant AS esti WITH (nolock)
 		UNION ALL
-		SELECT RowID, wSettleTranNo, wType, wYearMth, wAgentCodeIn FROM RollsMary.arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT DISTINCT wSettleTranNo, wType, wYearMth, wAgentCodeIn FROM RollsMary.arch.vwSettleTranInstant AS vsti WITH (nolock) WHERE @sUseArcheSettleTranInstant = 'Y'
 	),comp (
 		wCompNo
 		,wCageCodeIn

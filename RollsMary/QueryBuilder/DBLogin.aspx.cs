@@ -28,8 +28,6 @@ namespace QueryBuilder {
 
                 FormsAuthentication.RedirectFromLoginPage(LoginControl.UserName, LoginControl.RememberMeSet);
             }
-
-
         }
 
         private bool ValidateCredentials(string sUserName, string sPassword) {

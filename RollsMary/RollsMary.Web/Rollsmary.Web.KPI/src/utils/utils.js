@@ -69,4 +69,48 @@ export class Utils {
             jwt: json
         };
     }
+
+    static getParameterByName(name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, '\\$&');
+        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+    }
+
+    static HKDnumber( number ) {
+        var num = number + "";
+        num = num.replace(new RegExp(",","g"),"");
+        // 正负号处理
+        var symble = "";
+        if(/^([-+]).*$/.test(num)) {
+            symble = num.replace(/^([-+]).*$/,"$1");
+            num = num.replace(/^([-+])(.*)$/,"$2");
+        }
+        if(/^[0-9]+(\.[0-9]+)?$/.test(num)) {
+            num = num.replace(new RegExp("^[0]+","g"),"");
+            if(/^\./.test(num) || num === '') {
+                num = "0" + num;
+            }
+            
+            var decimal = num.replace(/^[0-9]+(\.[0-9]+)?$/,"$1");
+            var integer= num.replace(/^([0-9]+)(\.[0-9]+)?$/,"$1");
+            var re=/(\d+)(\d{3})/;
+            while(re.test(integer)){
+                integer = integer.replace(re,"$1,$2");
+            }
+            return symble + integer + decimal;
+        } else {
+            return number;
+        } 
+    }
+
+    static JoinAgentCodeOld(agentDisplay) {
+        var _t = agentDisplay.split(' ');
+        if(_t.length > 2) _t.splice(1, 1);
+
+        return _t.join('').replace('(', '').replace(')','');
+    }
 }

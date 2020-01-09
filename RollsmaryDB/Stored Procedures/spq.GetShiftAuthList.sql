@@ -17,8 +17,19 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchShiftAuth VARCHAR(1);
+	
+		SET @sTable = 'eShiftAuth';
+		SET @sDateTime = @pFmDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchShiftAuth OUTPUT;	--varchar(1)
+
 
 	SET @pSort = ISNULL(@pSort, 'DEFAULT');
 	SET @pPageSize = ISNULL(@pPageSize, 0);
@@ -31,7 +42,7 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wCageCodeIn, wCompNo, wDate, wLineGrp, wAuthCompNo, wAuthCageCodeIn, wShift, wUpdBy, wUpdDt,
 			wUserRID  
-			FROM arch.vwShiftAuth AS vsa WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwShiftAuth AS vsa WITH (nolock) WHERE @sUseArchShiftAuth = 'Y'
 		),	tResult
 				AS (
 					SELECT

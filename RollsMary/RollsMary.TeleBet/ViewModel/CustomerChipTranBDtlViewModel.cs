@@ -466,7 +466,11 @@ namespace RollsMary.TeleBet.ViewModel {
             _smsModel.ActionType = 'I';
             _smsModel.RowID = pCustomerChipTranRid;
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-            _smsModel.SMSType = SMSTemplateType.SMS_CUSTSTORE;
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                _smsModel.SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+            } else {
+                _smsModel.SMSType = SMSTemplateType.SMS_CUSTSTORE;
+            }
 
             smsModelList.Add(_smsModel);
             BaseSetSMS(smsModelList);

@@ -1,5 +1,5 @@
-﻿using RollsMary.Share.Models;
-using RollsMary.VIP.Provider;
+﻿using RollsMary.Share.CRM.Provider;
+using RollsMary.Share.Models;
 
 namespace RollsMary.VIP.VIPService {
     public partial class GetVIPPersonShipLstResult {
@@ -11,8 +11,8 @@ namespace RollsMary.VIP.VIPService {
 
         public bool wHasChanged { get; set; }
 
-        private OptionProvider __personProvider;
-        public OptionProvider PersonProvider {
+        private OptionSuggestionProvider __personProvider;
+        public OptionSuggestionProvider PersonProvider {
             get { return __personProvider; }
             set {
                 __personProvider = value;

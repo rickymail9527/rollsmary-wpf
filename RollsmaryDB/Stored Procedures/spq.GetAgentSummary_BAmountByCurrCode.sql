@@ -3,6 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 
+
 CREATE PROCEDURE [spq].[GetAgentSummary_BAmountByCurrCode] (
 	/*		
 		exec [spq].[GetAgentSummary_AmountByCurrCode] '1000010180', '2014', '10', '', 'Y', '',0			-- AA1
@@ -77,6 +78,15 @@ BEGIN
 		,wBChip_W_Comm NUMERIC(18, 4) DEFAULT 0
 		,wBChip_W_Win NUMERIC(18, 4) DEFAULT 0
 		,wBAmountHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_WinHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_StoreHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_S_CashHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_S_CashChipHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_S_ChequeHKD NUMERIC(18, 4) DEFAULT 0 
+		,wBChip_W_RemittanceHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_W_CommHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_W_WinHKD NUMERIC(18, 4) DEFAULT 0
+		,wIsHideCurrCode CHAR(1) DEFAULT 'N'
 		);
 
 	CREATE TABLE #CompTotalRtnList (
@@ -99,6 +109,15 @@ BEGIN
 		,wBChip_W_Comm NUMERIC(18, 4) DEFAULT 0
 		,wBChip_W_Win NUMERIC(18, 4) DEFAULT 0
 		,wBAmountHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_WinHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_StoreHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_S_CashHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_S_CashChipHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_S_ChequeHKD NUMERIC(18, 4) DEFAULT 0 
+		,wBChip_W_RemittanceHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_W_CommHKD NUMERIC(18, 4) DEFAULT 0
+		,wBChip_W_WinHKD NUMERIC(18, 4) DEFAULT 0
+		,wIsHideCurrCode CHAR(1) DEFAULT 'N'
 		);
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
 
@@ -237,50 +256,25 @@ BEGIN
 	--------------------------------------------------------------------------------------------------------------------------------
 	PRINT @sShowRoll;
 
-	WITH comp (
-		wCompNo
-		,wLocation
-		,wCName
-		,wCageCodeIn --mod by Ivan Tsang 2017/02/22
-		,wCageCName
-		,wStatus
-		,wSortSeq
-		,wCurrCode
-		,wCurrCodeAvailable
-		)
-	AS (
-		SELECT mc.wCompNo
-			,wLocation
-			,mc.wCName
-			,cg.wCageCodeIn--mod by Ivan Tsang 2017/02/22
-			,cg.wCName
-			,mc.wStatus
-			,wSortSeq
-			,CAST(LEFT(wCurrCodeAvailable, CHARINDEX(',', wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX))
-			,STUFF(wCurrCodeAvailable, 1, CHARINDEX(',', wCurrCodeAvailable + ','), '')
-		FROM mCompany mc
-		INNER JOIN mCage cg
-		ON cg.wCompNo = mc.wCompNo
-		WHERE (@pCompNo = 0 OR @pCompNo = mc.wCompNo)
-		AND (@pLocation = '' OR @pLocation = mc.wLocation)
-		AND (@pCageCodeIn = '' OR @pCageCodeIn = cg.wCageCodeIn)
-		
-		UNION ALL
+	;WITH comp AS (
+		SELECT 
+		 mc.wCompNo
+		,mc.wLocation
+		,mc.wCName
+		,mca.wCageCodeIn --mod by Ivan Tsang 2017/02/22
+		,mca.wCName AS wCageCName
+		,mc.wStatus
+		,mc.wSortSeq
+		,mcurr.wCurrCode
+		,mc.wCurrCodeAvailable
+		FROM dbo.mCompany AS mc
+		INNER JOIN dbo.mCage AS mca
+		ON mc.wCompNo = mca.wCompNo
+		INNER JOIN dbo.mCurrency AS mcurr
+		ON 1=1
+	)
 
-		SELECT wCompNo
-			,wLocation
-			,wCName
-			,wCageCodeIn--mod by Ivan Tsang 2017/02/22
-			,wCageCName
-			,wStatus
-			,wSortSeq
-			,CAST(LEFT(wCurrCodeAvailable, CHARINDEX(',', wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX))
-			,STUFF(wCurrCodeAvailable, 1, CHARINDEX(',', wCurrCodeAvailable + ','), '')
-		FROM comp
-		
-		WHERE wCurrCodeAvailable > ''
-		)
-		--SELECT * FROM comp
+	
 	INSERT INTO #RtnList
 	SELECT ROW_NUMBER() OVER (
 			ORDER BY comp.wSortSeq
@@ -296,13 +290,22 @@ BEGIN
 		,chipb.wBAmount AS wBAmount
 		,chipb.wBChip_Win AS wBChip_Win
 		,chipb.wBChip_Store AS wBChip_Store
-		,chipb.wBChip_S_Cash
-		,chipb.wBChip_S_CashChip
-		,chipb.wBChip_S_Cheque
-		,chipb.wBChip_W_Remittance
-		,chipb.wBChip_W_Comm
-		,chipb.wBChip_W_Win
+		,chipb.wBChip_S_Cash AS wBChip_S_Cash
+		,chipb.wBChip_S_CashChip AS wBChip_S_CashChip
+		,chipb.wBChip_S_Cheque AS wBChip_S_Cheque
+		,chipb.wBChip_W_Remittance AS wBChip_W_Remittance
+		,chipb.wBChip_W_Comm AS wBChip_W_Comm
+		,chipb.wBChip_W_Win	AS wBChip_W_Win
 		,chipb.wBAmount * mcp.wFxRate AS wBAmountHKD
+		,chipb.wBChip_Win * mcp.wFxRate AS wBChip_WinHKD
+		,chipb.wBChip_Store * mcp.wFxRate AS wBChip_StoreHKD
+		,chipb.wBChip_S_Cash * mcp.wFxRate AS wBChip_S_CashHKD
+		,chipb.wBChip_S_CashChip * mcp.wFxRate AS wBChip_S_CashChipHKD
+		,chipb.wBChip_S_Cheque * mcp.wFxRate AS wBChip_S_ChequeHKD
+		,chipb.wBChip_W_Remittance * mcp.wFxRate AS wBChip_W_RemittanceHKD
+		,chipb.wBChip_W_Comm * mcp.wFxRate AS wBChip_W_CommHKD
+		,chipb.wBChip_W_Win * mcp.wFxRate AS wBChip_W_WinHKD
+		,'N' AS wIsHideCurrCode
 	FROM comp comp
 	--INNER JOIN mCage cage
 	--	ON comp.wCompNo = cage.wCompNo
@@ -341,28 +344,70 @@ BEGIN
 	AND chipb.wBAmount IS NOT NULL
 	--ORDER BY comp.wSortSeq;
 
+	
+	;WITH compCurrCode (
+		wCompNo
+		,wLocation
+		,wCName
+		,wCageCodeIn --mod by Ivan Tsang 2017/02/22
+		,wCageCName
+		,wCurrCode
+		,wCurrCodeAvailable
+		)
+	AS (
+		SELECT mc.wCompNo
+			,wLocation
+			,mc.wCName
+			,cg.wCageCodeIn--mod by Ivan Tsang 2017/02/22
+			,cg.wCName
+			,CAST(LEFT(wCurrCodeAvailable, CHARINDEX(',', wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX))
+			,STUFF(wCurrCodeAvailable, 1, CHARINDEX(',', wCurrCodeAvailable + ','), '')
+		FROM mCompany mc
+		INNER JOIN mCage cg
+		ON cg.wCompNo = mc.wCompNo
+		WHERE (@pCompNo = 0 OR @pCompNo = mc.wCompNo)
+		AND (@pLocation = '' OR @pLocation = mc.wLocation)
+		AND (@pCageCodeIn = '' OR @pCageCodeIn = cg.wCageCodeIn)
+		AND (@pCurrCode) = mc.wCurrCode
+		
+		UNION ALL
+
+		SELECT wCompNo
+			,wLocation
+			,wCName
+			,wCageCodeIn--mod by Ivan Tsang 2017/02/22
+			,wCageCName
+			,CAST(LEFT(wCurrCodeAvailable, CHARINDEX(',', wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX))
+			,STUFF(wCurrCodeAvailable, 1, CHARINDEX(',', wCurrCodeAvailable + ','), '')
+		FROM compCurrCode		
+		WHERE wCurrCodeAvailable > ''
+		)
+		,curr(
+		wCompNo
+		,wLocation
+		,wCName
+		,wCageCodeIn --mod by Ivan Tsang 2017/02/22
+		,wCageCName
+		,wCurrCode
+		,wCurrCodeAvailable
+		)
+		AS (SELECT * FROM compCurrCode WHERE wCurrCode = @pCurrCode)
+	
+	
+	--update 底貨幣
+	UPDATE rl
+	SET rl.wIsHideCurrCode = 'Y'
+    FROM #RtnList AS rl
+	WHERE NOT EXISTS (SELECT * FROM curr c WHERE rl.wCompNo = c.wCompNo )
+
+
 	--------------------------------------------------------------------------------------------------------------
 	--BEGIN
 		DECLARE @sCurrCount int = 0;
 		
 		SELECT @sCurrCount = COUNT(DISTINCT wCurrCode) FROM #RtnList
 		IF @sCurrCount > 1 BEGIN
-		/*--多貨幣 公司折港幣總和
-			INSERT INTO #RtnList
-			SELECT (select count(*) FROM #RtnList) + ROW_NUMBER() OVER (
-			ORDER BY wCompNo, wCompCName, wLocation)
-			,wCompNo AS wCompNo
-			,wCompCName AS wCompCName
-			,wLocation AS wLocation
-			,'' AS wCurrCode
-			,N'總和' AS wCurrCName
-			,@pAgentCodeIn AS wAgentCodeIn
-			,0 AS wBAmount
-			,0 AS wBChip_Win
-			,SUM(rl.wBAmountHKD) AS wBAmountHKD
-			FROM #RtnList rl
-			GROUP BY wCompNo, wCompCName, wLocation
-			*/
+
 		INSERT INTO #CompTotalRtnList
 			SELECT (select count(*) FROM #RtnList) + ROW_NUMBER() OVER (
 			ORDER BY wCompNo, wCompCName, wLocation)
@@ -375,17 +420,27 @@ BEGIN
 			,N'總和' AS wCurrCName
 			,@pAgentCodeIn AS wAgentCodeIn
 			,0 AS wBAmount
-			,0 AS wBChip_Win
-			,0 AS wBChip_Store
-			,0 AS wBChip_S_Cash
-			,0 AS wBChip_S_CashChip
-			,0 AS wBChip_S_Cheque
-			,0 AS wBChip_W_Remittance
-			,0 AS wBChip_W_Comm
-			,0 AS wBChip_W_Win
+			,SUM(rl.wBChip_WinHKD) AS wBChip_Win
+			,SUM(rl.wBChip_StoreHKD) AS wBChip_Store
+			,SUM(rl.wBChip_S_CashHKD) AS wBChip_S_Cash
+			,SUM(rl.wBChip_S_CashChipHKD) AS wBChip_S_CashChip
+			,SUM(rl.wBChip_S_ChequeHKD) AS wBChip_S_Cheque
+			,SUM(rl.wBChip_W_RemittanceHKD) AS wBChip_W_Remittance
+			,SUM(rl.wBChip_W_CommHKD) AS wBChip_W_Comm
+			,SUM(rl.wBChip_W_WinHKD) AS wBChip_W_Win
 			,SUM(rl.wBAmountHKD) AS wBAmountHKD
+			,0 AS wBChip_WinHKD 
+			,0 AS wBChip_StoreHKD 
+			,0 AS wBChip_S_CashHKD 
+			,0 AS wBChip_S_CashChipHKD 
+			,0 AS wBChip_S_ChequeHKD 
+			,0 AS wBChip_W_RemittanceHKD 
+			,0 AS wBChip_W_CommHKD 
+			,0 AS wBChip_W_WinHKD 
+			,'N' AS wIsHideCurrCode
 			FROM #RtnList rl
 			GROUP BY wCompNo, wCompCName, wCageCodeIn, wCageCName, wLocation
+
 		--集團折港幣總和
 			INSERT INTO #RtnList
 			SELECT (select count(*) + 1 FROM #RtnList)
@@ -398,15 +453,24 @@ BEGIN
 			,N'總和' AS wCurrCName
 			,@pAgentCodeIn AS wAgentCodeIn
 			,0 AS wBAmount
-			,0 AS wBChip_Win
-			,0 AS wBChip_Store
-			,0 AS wBChip_S_Cash
-			,0 AS wBChip_S_CashChip
-			,0 AS wBChip_S_Cheque
-			,0 AS wBChip_W_Remittance
-			,0 AS wBChip_W_Comm
-			,0 AS wBChip_W_Win
+			,SUM(rl.wBChip_Win) AS wBChip_Win
+			,SUM(rl.wBChip_Store) AS wBChip_Store
+			,SUM(rl.wBChip_S_Cash) AS wBChip_S_Cash
+			,SUM(rl.wBChip_S_CashChip) AS wBChip_S_CashChip
+			,SUM(rl.wBChip_S_Cheque) AS wBChip_S_Cheque
+			,SUM(rl.wBChip_W_Remittance) AS wBChip_W_Remittance
+			,SUM(rl.wBChip_W_Comm) AS wBChip_W_Comm
+			,SUM(rl.wBChip_W_Win) AS wBChip_W_Win
 			,SUM(rl.wBAmountHKD) AS wBAmountHKD
+			,0 AS wBChip_WinHKD 
+			,0 AS wBChip_StoreHKD 
+			,0 AS wBChip_S_CashHKD 
+			,0 AS wBChip_S_CashChipHKD 
+			,0 AS wBChip_S_ChequeHKD 
+			,0 AS wBChip_W_RemittanceHKD 
+			,0 AS wBChip_W_CommHKD 
+			,0 AS wBChip_W_WinHKD 
+			,'N' AS wIsHideCurrCode
 			FROM #CompTotalRtnList rl
 			WHERE wCurrCName = N'總和'
 		END
@@ -427,11 +491,20 @@ BEGIN
 			,SUM(wBChip_Store) AS wBChip_Store
 			,SUM(wBChip_S_Cash) AS wBChip_S_Cash
 			,SUM(wBChip_S_CashChip) AS wBChip_S_CashChip
-			,SUM(wBChip_S_Cheque) AS wBChip_S_Cheque
+			,SUM(wBChip_S_CashChip) AS wBChip_S_Cheque
 			,SUM(wBChip_W_Remittance) AS wBChip_W_Remittance
 			,SUM(wBChip_W_Comm) AS wBChip_W_Comm
 			,SUM(wBChip_W_Win) AS wBChip_W_Win
 			,SUM(wBAmountHKD) AS wBAmountHKD
+			,0 AS wBChip_WinHKD 
+			,0 AS wBChip_StoreHKD 
+			,0 AS wBChip_S_CashHKD 
+			,0 AS wBChip_S_CashChipHKD 
+			,0 AS wBChip_S_ChequeHKD 
+			,0 AS wBChip_W_RemittanceHKD 
+			,0 AS wBChip_W_CommHKD 
+			,0 AS wBChip_W_WinHKD 
+			,'N' AS wIsHideCurrCode
 			FROM #RtnList rl
 			GROUP BY wCurrCode, wCurrCName
 		END
@@ -461,7 +534,28 @@ BEGIN
 		--LEFT JOIN #tmpIOUPenalty ip
 		--	ON rl.wCurrCode = ip.wCurrCode
 
-		SELECT * FROM #RtnList
+		SELECT 
+			RowID 
+			,wCompNo 
+			,wCompCName	
+			,wCageCodeIn 
+			,wCageCName 
+			,wLocation 
+			,wCurrCode 
+			,wCurrCName	
+			,wAgentCodeIn 
+			,wBAmount 
+			,wBChip_Win 
+			,wBChip_Store 
+			,wBChip_S_Cash 
+			,wBChip_S_CashChip 
+			,wBChip_S_Cheque 
+			,wBChip_W_Remittance 
+			,wBChip_W_Comm 
+			,wBChip_W_Win 
+			,wBAmountHKD 
+			,wIsHideCurrCode 
+		FROM #RtnList
 		ORDER BY wCompNo, wCurrCode
 		--RETURN
 
@@ -489,6 +583,9 @@ BEGIN
 END
 
 SET ANSI_NULLS ON
+
+
+
 
 
 

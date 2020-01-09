@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -7,71 +8,108 @@ using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
 using System;
 using System.Collections.ObjectModel;
-using System.Windows;
+using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
     public class BirthdayReportViewModel : MvvmObserver {
         private IVIPRepository __repository;
 
+        // 報表類型
+        public ReadOnlyCollection<Option> ReportTypeLst { get; }
+
+        // 匯出報表類型
+        private string __reportType;
+        public string ReportType {
+            get { return __reportType; }
+            set { this.SetValue(ref __reportType, value); }
+        }
+
+        // 匯出邊個月嘅報表（年、月有效，日冇效）
+        private DateTime? __birthdayMonth;
+        public DateTime? BirthdayMonth {
+            get { return __birthdayMonth; }
+            set { this.SetValue(ref __birthdayMonth, value); }
+        }
+
+        // 允許匯出報表
+        public bool IsExportEnabled => this.CheckCommand_Enable(CommandLst.ExportCommand);
+
+        #region ICOMMAND
+        public ICommand ExportBirthdayRptCommand => this.Binding_RelayCommand(CommandLst.ExportCommand);
+        #endregion
+
+        #region CONSTRUCTOR
         public BirthdayReportViewModel() {
             __repository = new VIPRepository();
+
+            this.BirthdayMonth = DateTime.Today;
+            this.ReportTypeLst = OptionLst.LoadBirthdayReportType();
+            this.ReportType = ReportTypeLst[0].Key;
+        }
+        #endregion
+
+        #region OVERRIDE
+        public override void Set_ViewModel() {
+            this.FunctionCd = "VIPBIRTHDAY";
+
+            base.Set_ViewModel();
         }
 
-        private ObservableCollection<Option> __reportLst;
-        public ObservableCollection<Option> ReportLst {
-            get { return __reportLst; }
-            set { Set(() => ReportLst, ref __reportLst, value); }
+        public override bool Before_ExportCommand() {
+            if (string.IsNullOrWhiteSpace(ReportType)) {
+                ShowMessage(DialogType.Error, string.Format(Lang.msgNullEmptyOrWhiteSpaceError, Lang.txtBirthdayReportType));
+
+                return false;
+            }
+
+            if (!this.BirthdayMonth.HasValue) {
+                ShowMessage(DialogType.Error, string.Format(Lang.msgNullEmptyOrWhiteSpaceError, Lang.txtBirthdayYearMth));
+
+                return false;
+            }
+
+            return base.Before_ExportCommand();
         }
 
-        private string __reportKey;
-        public string ReportKey {
-            get { return __reportKey; }
-            set { Set(() => ReportKey, ref __reportKey, value); }
+        public override void Run_ExportCommand() {
+            this.ExportBirthdayReport(this.ReportType, this.BirthdayMonth.Value);
+        }
+        #endregion
+
+        // 匯出權限 + 跟進權限
+        public void ExportBirthdayReport() {
+            if (!this.IsExportEnabled) {
+                ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED);
+            }
         }
 
-        private DateTime __reportDt;
-        public DateTime ReportDt {
-            get { return __reportDt; }
-            set { Set(() => ReportDt, ref __reportDt, value); }
-        }
+        private async void ExportBirthdayReport(string pReportName, DateTime pBirthdayMonth) {
+            try {
+                this.IsBusy = true;
 
-        public void DownLoadReportView_Loaded(object sender, RoutedEventArgs e) {
-            this.LoadData();
-        }
-        private void LoadData() {
-            ReportLst = OptionLst.LoadBirthdayReport();
-
-            ReportDt = DateTime.Now;
-
-            ReportKey = "rBirthdayRpt";
-        }
-
-        public async void DownloadReport() {
-
-            if (!string.IsNullOrEmpty(ReportKey) && ReportDt.Year > 0 && ReportDt.Month > 0) {
-
-                string _rptParam = string.Format("pReport={0}&pYear={1}&pMonth={2}", ReportKey, ReportDt.Year, ReportDt.Month);
-
-                try {
-                    GenAccessTokenRp _rp = await __repository.GenAccessToken(_rptParam);
-                    if (_rp == null) return;
-                    if (_rp.msg == ConstantString.STR_OK) {
-                        GetExcelExportRp _grp = await __repository.GetExcelExport(_rp.bToken);
-                        if (_grp.msg == "OK") {
-                            if (_grp.pData == null || _grp.pData.Length == 0) {
-                                ShowMessage(DialogType.Error, Lang.global_msgNoRecord);
-                                return;
-                            }
-
-                            Open_Files(_grp.pData, base.FunctionCd, ExportFileType.EXCEL, 0);
-                        } else {
-                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg + _grp.msgInfo);
-                        }
-
+                var _rt = new GetBirthdayReportRt {
+                    pReportName = pReportName,
+                    pBirthdayMonth = pBirthdayMonth,
+                    pDeptFollow = string.Empty,
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                var _rp = await Task.Run(() => __repository.GetBirthdayReport(_rt));
+                if (_rp?.msg == "OK") {
+                    if (_rp.pData?.Length > 0) {
+                        Open_Files(_rp.pData, this.FunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
-                } catch (Exception ex) {
-                    throw ex;
+                } else {
+                    if (_rp != null)
+                        ShowMessage(DialogType.Error, _rp.msg);
                 }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, e.Message);
+            } finally {
+                this.IsBusy = false;
             }
         }
     }

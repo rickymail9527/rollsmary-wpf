@@ -17,14 +17,12 @@ namespace CRM.Booking.Helper.OptionLst {
 
         // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> Get(long pHotelRid = 0) {
+        public static GetHotelRoom_BookingResult[] Get() {
             if (__hoteRoomlLst?.Any() != true) {
                 try {
                     var _rt = new GetHotelRoomRt() {
-                        pStatus = 'A',
-                        bLangCd = LoginInfo.wUsrSysLang,
-                        bPageNum = 1,
-                        bPageSize = int.MaxValue,
+                        pStatus = ' ',
+                        pLangCd = LoginInfo.wUsrSysLang,
                         bIp = LoginInfo.wCurrentIp
                     };
 
@@ -38,8 +36,16 @@ namespace CRM.Booking.Helper.OptionLst {
                 } catch { }
             }
 
-            if (__hoteRoomlLst?.Length > 0 && pHotelRid > 0)
-                return new ObservableCollection<Option>(__hoteRoomlLst.Where(item => item.wHotelRid == pHotelRid).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
+            return __hoteRoomlLst;
+        }
+
+        // 線程同步，防止同時多次Call WCF
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static ObservableCollection<Option> Get(long pHotelRid) {
+            var _hotelRoomLst = Get();
+
+            if (_hotelRoomLst?.Length > 0 && pHotelRid > 0)
+                return new ObservableCollection<Option>(_hotelRoomLst.Where(item => item.wHotelRid == pHotelRid).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName, IsEnabled = item.wStatus == 'A' }));
 
             return new ObservableCollection<Option>();
         }

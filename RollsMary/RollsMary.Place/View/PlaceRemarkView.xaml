@@ -45,6 +45,26 @@
                             <WrapPanel IsItemsHost="True" Orientation="Horizontal" />
                         </ItemsPanelTemplate>
                     </sc:ListBoxEx.ItemsPanel>
+                    <b:ListBoxEx.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                            <Style.Triggers>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsEnabled" Value="True" />
+                                        <Condition Property="IsSelected" Value="True" />
+                                    </MultiTrigger.Conditions>
+                                    <MultiTrigger.Setters>
+                                        <Setter Property="BorderThickness" Value="0" />
+                                        <Setter Property="Background" Value="Gray" />
+                                    </MultiTrigger.Setters>
+                                </MultiTrigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Background" Value="LightGray" />
+                                    <Setter Property="Opacity" Value="0.6"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </b:ListBoxEx.ItemContainerStyle>
                 </sc:ListBoxEx>
             </StackPanel>
             <StackPanel
@@ -175,10 +195,16 @@
                                 <DataTemplate>
                                     <ComboBox
                                         DisplayMemberPath="Title"
-                                        IsEnabled="{Binding DataContext.IsActionEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        IsEnabled="{Binding IsEnableAction}"
                                         ItemsSource="{x:Static opt:LeaveRemarkActionLst.Options}"
                                         SelectedValue="{Binding wAction}"
-                                        SelectedValuePath="Key" />
+                                        SelectedValuePath="Key" >
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="SelectionChanged">
+                                                <i:InvokeCommandAction Command="{Binding DataContext.ActionChangedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"  CommandParameter="{Binding}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </ComboBox>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

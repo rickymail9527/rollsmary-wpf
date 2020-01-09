@@ -168,7 +168,7 @@ namespace RollsMary.Master.Service {
 
         public async Task<SetBaseRp> SetFunction(SetFunctionRt pRt) {
             SetBaseRp _rtn = new SetBaseRp();
-            using (var _client = CreateClient()) {
+            using (MasterServiceClient _client = CreateClient()) {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = await _client.SetFunctionAsync(pRt);
@@ -1091,6 +1091,18 @@ namespace RollsMary.Master.Service {
             return _rtn;
         }
 
+        public async Task<GetSMSRecoveryRp> GetSMSRecovery(GetSMSRecoveryRt pRt) {
+            GetSMSRecoveryRp _rtn = new GetSMSRecoveryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSMSRecoveryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region crm 場館GPS
         public async Task<GetCompanyGPSLstRp> GetCompanyGPSLst(GetCompanyGPSLstRt pRt) {
             GetCompanyGPSLstRp _rtn = new GetCompanyGPSLstRp();
@@ -1103,16 +1115,119 @@ namespace RollsMary.Master.Service {
             }
             return _rtn;
         }
-        public SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, ActionType pType) {
-            SetCompanyGPSRp _rtn = new SetCompanyGPSRp();
+
+        #endregion
+
+        public async Task<GetRollingCentreSpecialSetLstRp> GetRollingCentreSpecialSetLstAsync(GetRollingCentreSpecialSetLstRt pRt) {
+            GetRollingCentreSpecialSetLstRp _rtn = new GetRollingCentreSpecialSetLstRp();
+            try {
+                using (var _client = CreateClient()) {
+                    _rtn = await _client.GetRollingCentreSpecialSetLstAsync(pRt);
+                }
+
+            } catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
+
+        }
+
+        public async Task<SetProcessRollingCentreSpecialSetRp> SetProcessRollingCentreSpecialSetAsync(SetProcessRollingCentreSpecialSetRt pRt) {
+            SetProcessRollingCentreSpecialSetRp _rtn = new SetProcessRollingCentreSpecialSetRp();
+            try {
+                using (var _client = CreateClient()) {
+                    _rtn = await _client.SetProcessRollingCentreSpecialSetAsync(pRt);
+                }
+            } catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
+        }
+
+        #region SUNERP LookUpItem
+        public GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes() {
+            GetEditableLookUpItemTypesRp _rtn = new GetEditableLookUpItemTypesRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.SetCompanyGPS(pRt, pType);
+                    _rtn = _client.GetEditableLookUpItemTypes();
                 } catch (Exception ex) {
                     throw ex;
                 }
             }
             return _rtn;
+        }
+
+        public async Task<GetEditableLookUpItemRp> GetEditableLookUpItem(GetEditableLookUpItemRt pRt) {
+            GetEditableLookUpItemRp _rtn = new GetEditableLookUpItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetEditableLookUpItemAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetLookUpItemByRowIDRp> GetLookUpItemByRowID(long RowID) {
+            GetLookUpItemByRowIDRp _rtn = new GetLookUpItemByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetLookUpItemByRowIDAsync(new GetByRowIdRt() { RowID = RowID, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<String> SetLookUpItem(List<GetLookUpItemByRowIDResult> pLookUpItemData, ActionType pActionType) {
+            string _rtn = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    char _actionType = Func.ActionBitwiseToActionString(pActionType);
+                    _rtn = await _client.SetLookUpItemAsync(new SetLookUpItemRt() { pData = pLookUpItemData.ToArray(), pUpdBy = LoginInfo.wUserRid ?? 0, bMainCompNo = LoginInfo.wCompMainNo, bActionType = _actionType });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+        #region sunerp UsrSMSTel
+        public GetTeamTelByRidRp GetTeamTelByRid(GetTeamTelByRidRt pRt) {
+            GetTeamTelByRidRp _rtn = new GetTeamTelByRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTeamTelByRid(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetTeamTelByRidRp> GetTeamTelByRidAsync(GetTeamTelByRidRt pRt) {
+            GetTeamTelByRidRp _rtn = new GetTeamTelByRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamTelByRidAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public string SetUsrSMSTel1(SetUsrSMSTel1Rt pRt) {
+            string _msg = "";
+            using (var _client = CreateClient()) {
+                try {
+                    _msg = _client.SetUsrSMSTel1(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _msg;
         }
         #endregion
 

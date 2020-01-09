@@ -38,7 +38,7 @@ BEGIN
 	--	wAgentCodeIn			varchar(14),     
 	--	wAgentCode				nvarchar(20),	     	     
 	--	wAgentCode_Display		nvarchar(40),	     	     
-	--	wAgentCName				nvarchar(30),	     	     
+	--	wAgentCName				nvarchar(50),	     	     
 	--	wCustomerRid			bigint, 
 	--	wCurrCode				varchar(3),     	     
 	--	wCustCName				nvarchar(30),	     	     
@@ -74,7 +74,7 @@ BEGIN
 			wCapitalTranRID			BIGINT,
 			wAgentCodeIn			varchar(14), 
 			wAgentCode				NVARCHAR(20) ,
-			wAgentCName				NVARCHAR(30) ,
+			wAgentCName				NVARCHAR(50) ,
 			wAgentCode_Display		NVARCHAR(40) , 
 			wCustomerRID			BIGINT,
 			wCurrCode				VARCHAR(3),
@@ -105,6 +105,8 @@ BEGIN
 			wUpdDt					DATETIME2
 	);
 
+	DECLARE @sMoneyRate AS NUMERIC(18,4)= 0.5
+
 	DECLARE @sYearMth VARCHAR(6), @sDefaultMainCompNo INT, @sDefaultMainCageCodeIn Varchar(14)
 	DECLARE @sEmployeeAgentCodeIn  VARCHAR(14) 
 	select @sEmployeeAgentCodeIn = wAgentCodeIn from mAgent where wLineGrp='Z' And wShareGrp='ZZS' And wAgentCode_Old='ZZS1' And wType ='AGENT' AND wStatus = 'A'
@@ -131,8 +133,17 @@ BEGIN
 	----
 	PRINT @sYearMth
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCapitalTran VARCHAR(1);
+
+	SET @sTable = 'eCapitalTran';
+	SET @sDateTime = CONCAT(@sYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCapitalTran OUTPUT;
 
 	IF (@pStatus = 'A' OR @pStatus='I') BEGIN
 			-- GET 尚餘罰息
@@ -164,17 +175,17 @@ BEGIN
 				(isnull(SUM(ip.wCurPenalty),0)- isnull(SUM(ip.wTotSettleAmt),0))<>0
 
 			--
-
+			
 
 			--GET 尚未派月息記錄
 			;WITH cteAllCapitalTran AS (
-				SELECT RowID, wCustomerRid, wCurrCode, wCompNo, wCageCodeIn, wCounter, wRefNo, wAmount, wRate, wAgentCodeIn,
+				SELECT RowID, wCustomerRid, wCurrCode, wCompNo, wCageCodeIn, wCounter, wRefNo, wAmount, @sMoneyRate AS wRate, wAgentCodeIn,
 					   wType, wTranType, wOrgDate, wStatus, wLastSettleDate
 				FROM dbo.eCapitalTran AS ect WITH (nolock)
 				UNION ALL
-				SELECT RowID, wCustomerRid, wCurrCode, wCompNo, wCageCodeIn, wCounter, wRefNo, wAmount, wRate, wAgentCodeIn,
+				SELECT RowID, wCustomerRid, wCurrCode, wCompNo, wCageCodeIn, wCounter, wRefNo, wAmount, @sMoneyRate AS wRate, wAgentCodeIn,
 					   wType, wTranType, wOrgDate, wStatus, wLastSettleDate 
-				FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+				FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArcheCapitalTran = 'Y'
 			)
 			INSERT INTO #MonthlyInterestWorkList
 			SELECT 
@@ -529,5 +540,6 @@ BEGIN
 		DROP TABLE #MonthlyInterestWorkList
 
 END
+
 
 GO

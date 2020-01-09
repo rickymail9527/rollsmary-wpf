@@ -44,7 +44,10 @@ CREATE TABLE [dbo].[eCustWinLossTran]
 [wShowSMSRemark] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wShowSMSRemark] DEFAULT ('Y'),
 [wMDAgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wOpenSMSStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wOpenSMSStatus] DEFAULT ('Y'),
-[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustWinL__wGuid__461B52CA] DEFAULT ('')
+[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustWinL__wGuid__461B52CA] DEFAULT (''),
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wAgentCodeIn] DEFAULT (''),
+[wAgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossTran_wAgentStaffName] DEFAULT (''),
+[wAdmissionID] [bigint] NULL
 ) ON [PRIMARY]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -124,11 +127,21 @@ CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran02] ON [dbo].[eCustWinLossTran] ([
 GO
 CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran01] ON [dbo].[eCustWinLossTran] ([wCompNo], [wStartTime], [RowID]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran10] ON [dbo].[eCustWinLossTran] ([wCurrCode]) INCLUDE ([RowID], [wRelateCustWLTranRID], [wRollTranNo], [wWinLoss]) ON [PRIMARY]
+GO
 CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran04] ON [dbo].[eCustWinLossTran] ([wDate]) INCLUDE ([RowID], [wAgentType], [wBatchNo], [wCageCodeIn], [wCapitalAmt], [wCapitalRemark], [wCompNo], [wCurrCode], [wCustomerRid], [wCustRemark], [wEndTime], [wFxRate], [wLeaveRemark], [wLikeRemark], [wMDAgentType], [wOpenSMSStatus], [wOperateType], [wPlayType], [wRealEndTime], [wRealStartTime], [wRemark], [wRollingAmt], [wRollTranNo], [wRouteSessionID], [wRouteUsrID], [wSeatType], [wStartTime], [wStatus], [wTableCodeIn], [wUpdBy], [wUpdDt], [wWinLoss]) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran09] ON [dbo].[eCustWinLossTran] ([wDate]) INCLUDE ([RowID], [wRelateCustWLTranRID], [wRollingAmt], [wWinLoss]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran07] ON [dbo].[eCustWinLossTran] ([wRelateCustWLTranRID]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran12] ON [dbo].[eCustWinLossTran] ([wRollTranNo]) INCLUDE ([RowID], [wCapitalRemark], [wCurrCode], [wCustomerRid], [wEndTime], [wLeaveRemark], [wLikeRemark], [wPlayType], [wRealEndTime], [wRealStartTime], [wRelateCustWLTranRID], [wStartTime], [wStatus], [wUpdDt], [wWinLoss]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran11] ON [dbo].[eCustWinLossTran] ([wRollTranNo]) INCLUDE ([RowID], [wCurrCode], [wRelateCustWLTranRID], [wWinLoss]) ON [PRIMARY]
+GO
 CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran03] ON [dbo].[eCustWinLossTran] ([wRollTranNo], [RowID]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran08] ON [dbo].[eCustWinLossTran] ([wStartTime]) INCLUDE ([wRollTranNo]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [PI_eCustWinLossTran05_wStatus] ON [dbo].[eCustWinLossTran] ([wStatus]) INCLUDE ([wTableCodeIn]) ON [PRIMARY]
 GO
@@ -140,9 +153,15 @@ EXEC sp_addextendedproperty N'MS_Description', N'槍手密碼', 'SCHEMA', N'dbo'
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'包枱 ( Y or N )', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossTran', 'COLUMN', N'wOccupiedTable'
 GO
+EXEC sp_addextendedproperty N'MS_Description', N'首場入場的時間, 即經過截更五次, 此時間於五場次的值都係一樣', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossTran', 'COLUMN', N'wRealStartTime'
+GO
 EXEC sp_addextendedproperty N'MS_Description', N'Seat Type (坐, 企, etc ....)', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossTran', 'COLUMN', N'wSeatType'
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'Show remark in SMS', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossTran', 'COLUMN', N'wShowSMSRemark'
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'for SMS ', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossTran', 'COLUMN', N'wSMSRemark'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'該場的開場時間, 如超過一日, 場面截過更, 即為截更的時間', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossTran', 'COLUMN', N'wStartTime'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'該場次的輸贏, 不是累計', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossTran', 'COLUMN', N'wWinLoss'
 GO

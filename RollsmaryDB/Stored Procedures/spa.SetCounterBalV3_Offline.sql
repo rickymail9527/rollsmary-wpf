@@ -6,7 +6,8 @@ GO
 CREATE PROCEDURE [spa].[SetCounterBalV3_Offline] 
 (
 	/*
-	
+	 2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE(Save到eCounterBal.wShowType='BE')
+
 		exec SetCounterBalV3 'GET', 10, '1000000001', '2013/12/20', '2', '1', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '','','B', ''
 		exec SetCounterBalV3 'GET', 30, '1000000001', '2013/12/20', '2', '1', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '','','', ''
 		exec SetCounterBalV3 'GET', 31, '3100000001', '2014/10/28', '1', '1', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '','AUD','', 'AUD'			
@@ -31,7 +32,7 @@ CREATE PROCEDURE [spa].[SetCounterBalV3_Offline]
 	@pCheque			NUMERIC (20,5), --支票
 	@pIOU				NUMERIC (20,5),
 	@pLineGrp			NVARCHAR(10),
-	@pShowType			VARCHAR(3)='',	-- ''=正常, B=B數
+	@pShowType			VARCHAR(3)='',	-- ''=正常, B=B數, EAB/TAB=好E投(但Save到eCounterBal.wShowType='BE')
 	@pCounterChipCode	VARCHAR(10),		--Check in mRollCombo
 	@pUpdBy				bigint,
 	@pOfflineParamUpdateXML	XML OUTPUT,
@@ -91,6 +92,10 @@ BEGIN
 	Declare @sCurrCode					VARCHAR(3)
 	Declare @sChipCode					VARCHAR(10)
 
+	DECLARE @sIsGroupCompSet			VARCHAR(1) = ''
+	DECLARE @sGroupCount				INT
+	DECLARE @sCounterBalShowType       VARCHAR(3)    --''=正常, B=B數, eCounterBal.wShowType='BE'  好E投
+
 	/*
 	--for edmx
 	SELECT 
@@ -130,7 +135,8 @@ BEGIN
 	--Offline Tran Dtl Row Mapping
 	CREATE TABLE #sDataSet_OfflineRIDMapping (
 		RowID BIGINT ,
-		wTranDtlRID BIGINT ,
+		wHeadTranDtlRID BIGINT ,
+		wTailTranDtlRID BIGINT ,
 		wTableName VARCHAR(50) ,
 		wOfflineRID BIGINT ,
 		wMappingStr VARCHAR(50) ,
@@ -159,9 +165,10 @@ BEGIN
 	INNER JOIN RollsMary.dbo.mCompany mc ON mc.wLocationGrp = rc.wLocationGrp
 	WHERE mc.wCompNo = @pCompNo
 	AND rc.wCounterChipCode = @pCounterChipCode
-	AND rc.wShowType = @pShowType
+	AND (rc.wShowType = @pShowType OR ((@pShowType = 'EAB' OR @pShowType = 'TAB')  AND rc.wShowType IN('BE','E'))) --2018-08-13 OP#20985 好E投櫃數表
 	ORDER BY rc.wCurrCode desc
-
+	
+	SET @sCounterBalShowType = CASE WHEN @pShowType = 'EAB' OR @pShowType = 'TAB' THEN 'BE' ELSE @pShowType END; --''=正常, B=B數, eCounterBal.wShowType='BE'  好E投
 
 	SELECT 
 	wLocationGrp
@@ -200,6 +207,11 @@ BEGIN
 	
 	CREATE TABLE #TmpAgentLineGrp(
 		rAgentCodeIn	VARCHAR(14)
+	)
+
+	CREATE TABLE #TmpGroupCompSet (
+		wCompNo				INT,
+		wCounterChipCode	VARCHAR(10)
 	)
 	
 	SET @sCounterExcludeLineGrp = ''
@@ -370,14 +382,12 @@ BEGIN
 		FROM #sCounterBal 
 		WHERE wShift = @pShift 
 		AND wDate = @pDate 
-		AND isnull(wShowType,'')= @pShowType
+		AND isnull(wShowType,'')= @sCounterBalShowType
 
 		IF @sCount = 0 BEGIN
 			SELECT @sCount = COUNT(*) 
 			FROM #sCounterBal 
-			WHERE wShift = @pShift 
-			AND wDate = @pDate 
-			AND isnull(wShowType,'')= @pShowType
+			WHERE isnull(wShowType,'')= @sCounterBalShowType
 
 			IF @sCount = 0 BEGIN
 				--Get 上一間
@@ -399,7 +409,7 @@ BEGIN
 				FROM #sCounterBal 
 				WHERE wShift = @sPrvShift 
 				AND wDate =@sPrvDate 
-				AND isnull(wShowType,'')= @pShowType
+				AND isnull(wShowType,'')= @sCounterBalShowType
 				
 				IF @sCount > 0
 				BEGIN
@@ -407,7 +417,7 @@ BEGIN
 					FROM #sCounterBal 
 					WHERE wShift = @sPrvShift 
 					AND wDate = @sPrvDate 
-					AND isnull(wShowType,'')= @pShowType
+					AND isnull(wShowType,'')= @sCounterBalShowType
 					
 					SELECT 
 						@sNNChip_Cur = wNNChip_Cur,
@@ -421,7 +431,7 @@ BEGIN
 						@sCChip_BF = wCChip_Cur FROM #sCounterBal 
 						WHERE wShift = @sPrvShift 
 						AND wDate =@sPrvDate 
-						AND isnull(wShowType,'')= @pShowType
+						AND isnull(wShowType,'')=@sCounterBalShowType
 						
 				END
 			END
@@ -429,7 +439,7 @@ BEGIN
 		ELSE
 		BEGIN				
 
-			SET @sTranNo = (SELECT wTranNo FROM #sCounterBal WHERE wShift = @pShift AND wDate = @pDate AND isnull(wShowType,'')= @pShowType)
+			SET @sTranNo = (SELECT wTranNo FROM #sCounterBal WHERE wShift = @pShift AND wDate = @pDate AND isnull(wShowType,'')= @sCounterBalShowType)
 
 			SELECT 
 				@sNNChip_Cur		= wNNchip_Cur,
@@ -441,12 +451,12 @@ BEGIN
 				@sCheque			= wCheque,
 				@sIOU				= wIOU 
 			 FROM #sCounterBal WHERE wTranNo=@sTranNo
-			 AND isnull(wShowType,'')= @pShowType
+			 AND isnull(wShowType,'')= @sCounterBalShowType
 
 			SELECT @sNNChip_BF = wNNChip_Cur,@sCChip_BF = wCChip_Cur 
 			FROM #sCounterBal WHERE wShift = @sPrvShift 
 			AND wDate = @sPrvDate
-			AND isnull(wShowType,'')= @pShowType
+			AND isnull(wShowType,'')= @sCounterBalShowType
 		END
 	END
 	ELSE IF @pType = 'UPD'
@@ -462,8 +472,29 @@ BEGIN
 		SET @sIOU				= @pIOU
 		SELECT @sNNChip_BF = wNNChip_Cur,@sCChip_BF = wCChip_Cur 
 		FROM #sCounterBal WHERE wShift = @sPrvShift AND wDate = @sPrvDate
-		AND isnull(wShowType,'')=@pShowType
+		AND isnull(wShowType,'')=@sCounterBalShowType
 	END
+
+
+	-- OP#17948 華克/仁川/悉尼/墨爾本AB數入同一個櫃數表
+	-- 用Setting Table去Check, 之後加係table就可以, Set CompNo, 如果有指定ChipCode就入埋, 空白就全個Comp都去晒A櫃	
+
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  31, ''				-- 墨爾本皇冠
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  35, ''				-- 韓國華克
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  42, ''				-- 韓國仁川
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  52, 'HKDCNYT'		-- 柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  53, ''				-- 悉尼星城
+
+	SELECT @sGroupCount = COUNT(*) FROM #TmpGroupCompSet tgcs
+	WHERE 
+		tgcs.wCompNo = @pCompNo
+		AND (tgcs.wCounterChipCode = @pCounterChipCode 
+			OR tgcs.wCounterChipCode = '')
+
+	-- @sIsGroupCompSet 空白就係分開AB數, 'Y' 就只入A數櫃
+	IF (@sGroupCount > 0)
+		SET @sIsGroupCompSet = 'Y'
+
 	
 	IF @sIsCounterExcludeLineGrp > 0 
 	BEGIN
@@ -525,10 +556,74 @@ BEGIN
 				AND		rt.wCompNo = @pCompNo 
 				AND		rd.wCageCodeIn = @pCageCodeIn
 				AND		(ag.wLineGrp=@sLineGrp or ag.wViewGrp=@sLineGrp)
-				AND		((ISNULL(rt.wShowType,'') IN ('', 'E')) OR (@pCounterChipCode = 'HKDCNYT' AND @pCompNo = 52) OR (@pCompNo = 53)) --柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+				--AND		((ISNULL(rt.wShowType,'') IN ('', 'E')) OR (@pCounterChipCode = 'HKDCNYT' AND @pCompNo = 52) OR (@pCompNo = 53)) --柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+				AND		((ISNULL(rt.wShowType,'') IN ('', 'E') AND @sIsGroupCompSet = '') OR @sIsGroupCompSet = 'Y') 
 				AND		(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
 				group by rd.wDate, rd.wShift 
 		END
+		ELSE IF (@pShowType = 'EAB'  OR @pShowType = 'TAB')	--	2018-08-13 OP#20985 拆分出了好E投櫃數表 'BE','E'
+		BEGIN
+		WITH cteRollTranDtl AS (
+			SELECT rd.RowID, rd.wCompNo, rd.wCageCodeIn, rd.wTranNo, rd.wSeqNo, rd.wDate, rd.wShift, rd.wPeriodCodeIn, rd.wRollDateTime, rd.wCashType, rd.wRolling, rd.wDailyBal,
+               rd.wMthBal, rd.wRemark, rd.wSetType, rd.wUpdBy, rd.wUpdDt, rd.wPrtPage, rd.wPrtRow, rd.wRollTranBal, rd.wIOURefNo, rd.wSettleInstantTranNo, rd.wYear, rd.wMonth,
+               rd.wAgentCodeIn, rd.wCageDailyBal, rd.wCageMthBal, rd.wCurrCode, rd.wFxRate, rd.wIsMthInterestRoll, rd.wIsLocalCapital, rd.wAuthBy, rd.wFxRateChip, rd.wRollingHKD,
+               rd.wTelbSessionID, rd.wRollSource, rd.wGuid, rd.wArchive
+			FROM RollsMary_Offline.dbo.eRollTranDtl rd
+			UNION ALL
+			SELECT rd.RowID, rd.wCompNo, rd.wCageCodeIn, rd.wTranNo, rd.wSeqNo, rd.wDate, rd.wShift, rd.wPeriodCodeIn, rd.wRollDateTime, rd.wCashType, rd.wRolling, rd.wDailyBal,
+               rd.wMthBal, rd.wRemark, rd.wSetType, rd.wUpdBy, rd.wUpdDt, rd.wPrtPage, rd.wPrtRow, rd.wRollTranBal, rd.wIOURefNo, rd.wSettleInstantTranNo, rd.wYear, rd.wMonth,
+               rd.wAgentCodeIn, rd.wCageDailyBal, rd.wCageMthBal, rd.wCurrCode, rd.wFxRate, rd.wIsMthInterestRoll, rd.wIsLocalCapital, rd.wAuthBy, rd.wFxRateChip, rd.wRollingHKD,
+               rd.wTelbSessionID, rd.wRollSource, rd.wGuid, rd.wArchive 
+			FROM RollsMary.dbo.eRollTranDtl rd
+		), cteWriteRollTran AS (
+			SELECT rt.RowID, rt.wCompNo, rt.wCageCodeIn, rt.wTranNo, rt.wDate, rt.wShift, rt.wInDateTime, rt.wOutDateTime, rt.wCounter, rt.wRollCount, rt.wChipCode, rt.wAgentCodeIn,
+               rt.wCurrCode, rt.wCardCode, rt.wRolling, rt.wRollingKey, rt.wCustWinLoss, rt.wStatus, rt.wStatus_Place, rt.wStatus_SMS, rt.wPeriodCodeIn, rt.wUpdBy, rt.wUpdDt,
+               rt.wAgentStaffName, rt.wSettleInstantTranNo, rt.wIsOperateTran, rt.wIsGrpFirst, rt.wIsCageFirst, rt.wFxRate, rt.wIsPotentialAgent, rt.wPotentialFollowUpBy, rt.wPotentialFollowUpDt,
+               rt.wTableType, rt.wRefNoOperate, rt.wRefNoForeign, rt.wRefNoBPlay, rt.wShowType, rt.wTelbSessionID, rt.wCustType, rt.wPlayType, rt.wIsSCGunner, rt.wPointSettleType,
+               rt.wTableCheckOutAmt, rt.wTips, rt.wWinLoss, rt.wGuid, rt.wArchive, rt.wIsSkipNation, rt.wSettleCurrCode
+			FROM RollsMary_Offline.dbo.eRollTran rt
+		), cteReadRollTran AS (
+			SELECT rt.RowID, rt.wCompNo, rt.wCageCodeIn, rt.wTranNo, rt.wDate, rt.wShift, rt.wInDateTime, rt.wOutDateTime, rt.wCounter, rt.wRollCount, rt.wChipCode, rt.wAgentCodeIn,
+               rt.wCurrCode, rt.wCardCode, rt.wRolling, rt.wRollingKey, rt.wCustWinLoss, rt.wStatus, rt.wStatus_Place, rt.wStatus_SMS, rt.wPeriodCodeIn, rt.wUpdBy, rt.wUpdDt,
+               rt.wAgentStaffName, rt.wSettleInstantTranNo, rt.wIsOperateTran, rt.wIsGrpFirst, rt.wIsCageFirst, rt.wFxRate, rt.wIsPotentialAgent, rt.wPotentialFollowUpBy, rt.wPotentialFollowUpDt,
+               rt.wTableType, rt.wRefNoOperate, rt.wRefNoForeign, rt.wRefNoBPlay, rt.wShowType, rt.wTelbSessionID, rt.wCustType, rt.wPlayType, rt.wIsSCGunner, rt.wPointSettleType,
+               rt.wTableCheckOutAmt, rt.wTips, rt.wWinLoss, rt.wGuid, rt.wArchive, rt.wIsSkipNation, rt.wSettleCurrCode
+			FROM RollsMary.dbo.eRollTran rt
+			LEFT JOIN cteWriteRollTran wrt ON wrt.wTranNo = rt.wTranNo
+			WHERE wrt.wTranNo IS NULL
+		), cteRollTran AS (
+			SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter, wRollCount, wChipCode, wAgentCodeIn,
+               wCurrCode, wCardCode, wRolling, wRollingKey, wCustWinLoss, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn, wUpdBy, wUpdDt,
+               wAgentStaffName, wSettleInstantTranNo, wIsOperateTran, wIsGrpFirst, wIsCageFirst, wFxRate, wIsPotentialAgent, wPotentialFollowUpBy, wPotentialFollowUpDt,
+               wTableType, wRefNoOperate, wRefNoForeign, wRefNoBPlay, wShowType, wTelbSessionID, wCustType, wPlayType, wIsSCGunner, wPointSettleType,
+               wTableCheckOutAmt, wTips, wWinLoss, wGuid, wArchive, wIsSkipNation, wSettleCurrCode
+			FROM cteWriteRollTran
+			UNION ALL
+			SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter, wRollCount, wChipCode, wAgentCodeIn,
+               wCurrCode, wCardCode, wRolling, wRollingKey, wCustWinLoss, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn, wUpdBy, wUpdDt,
+               wAgentStaffName, wSettleInstantTranNo, wIsOperateTran, wIsGrpFirst, wIsCageFirst, wFxRate, wIsPotentialAgent, wPotentialFollowUpBy, wPotentialFollowUpDt,
+               wTableType, wRefNoOperate, wRefNoForeign, wRefNoBPlay, wShowType, wTelbSessionID, wCustType, wPlayType, wIsSCGunner, wPointSettleType,
+               wTableCheckOutAmt, wTips, wWinLoss, wGuid, wArchive, wIsSkipNation, wSettleCurrCode
+			FROM cteReadRollTran
+		)		
+		  INSERT INTO #tmpRollSum (wDate, wShift, wRolling)
+			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 
+				FROM cteRollTranDtl rd WITH (nolock)
+					INNER JOIN cteRollTran rt WITH (nolock) on rd.wTranNo = rt.wTranNo 
+					INNER JOIN RollsMary.dbo.mAgent ag on rt.wAgentCodeIn = ag.wAgentCodeIn
+					INNER JOIN RollsMary.dbo.mCompany mcamp ON rt.wCompNo = mcamp.wCompNo
+					INNER JOIN #sRollCombo rc ON rc.wLocationGrp = mcamp.wLocationGrp AND rc.wChipCode = rt.wChipCode AND rc.wCurrCode = rt.wCurrCode AND rc.wShowType = ISNULL(rt.wShowType,'')
+				WHERE	((rd.wDate >= @sStartDate and rd.wDate < @pDate) or
+						(rd.wDate = @pDate and rd.wShift <= @pShift) )
+				AND		rt.wCompNo = @pCompNo
+				AND		rd.wCageCodeIn = @pCageCodeIn
+				AND		(ag.wLineGrp=@sLineGrp or ag.wViewGrp=@sLineGrp)
+				AND		(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
+				AND		((@pShowType='EAB'  OR @pShowType = 'TAB') And isnull(rt.wShowType,'') IN ('BE','E') AND @sIsGroupCompSet = '')
+				--AND		((rc.wCounterChipCode != 'HKDCNYT' AND rt.wCompNo != 52)) --柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+				--AND		(rt.wCompNo != 53) --星城全部貨幣都歸A數櫃
+				group by rd.wDate, rd.wShift 
+		END	
 		ELSE
 		BEGIN
 			WITH cteRollTranDtl AS (
@@ -587,11 +682,12 @@ BEGIN
 				AND		rd.wCageCodeIn = @pCageCodeIn
 				AND		(ag.wLineGrp=@sLineGrp or ag.wViewGrp=@sLineGrp)
 				AND		(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
-				AND		(isnull(rt.wShowType,'')=@pShowType Or (@pShowType='B' And isnull(rt.wShowType,'') IN ('BX','BG','BE')))
-				AND		((rc.wCounterChipCode != 'HKDCNYT' AND rt.wCompNo != 52)) --柬埔寨櫃數表電AB數合併，B數櫃不會出電B
-				AND		(rt.wCompNo != 53) --星城全部貨幣都歸A數櫃
+				AND		((isnull(rt.wShowType,'')=@pShowType Or (@pShowType='B' And isnull(rt.wShowType,'') IN ('BX','BG','BE'))) AND @sIsGroupCompSet = '') 
+				--AND		((rc.wCounterChipCode != 'HKDCNYT' AND rt.wCompNo != 52)) --柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+				--AND		(rt.wCompNo != 53) --星城全部貨幣都歸A數櫃
 				group by rd.wDate, rd.wShift 
-		END		
+		END	
+		
 		--本更轉碼 
 		SET @sRollingShift = ISNULL((SELECT SUM(rd.wRolling) FROM #tmpRollSum rd WHERE rd.wDate=@pDate and rd.wShift = @pShift ),0)
 		
@@ -604,12 +700,12 @@ BEGIN
 		IF @pType = 'ADD' and @pShowType=''
 		BEGIN
 			
-			SELECT @sIOU = ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO') THEN 1 ELSE -1 END) * wAmount),0) / 10000
+			SELECT @sIOU = ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO','PO') THEN 1 ELSE -1 END) * wAmount),0) / 10000
 				FROM RollsMary.dbo.eIOUTran iou WITH (NOLOCK) 
 				INNER join RollsMary.dbo.mAgent ag on iou.wAgentCodeIn = ag.wAgentCodeIn 
 				INNER JOIN RollsMary.dbo.mCompany mcamp ON iou.wCompNo = mcamp.wCompNo
 				INNER JOIN #sRollCombo rc ON rc.wLocationGrp = mcamp.wLocationGrp AND rc.wCurrCode = iou.wCurrCode
-				WHERE (wTranType in ('SO', 'SR', 'IO', 'IR', 'CIO', 'CIR'))
+				WHERE (wTranType in ('SO', 'SR', 'IO','PO', 'IR', 'CIO', 'CIR','PR'))
 				And (wDate<@pDate Or 
 					(wDate=@pDate And wShift<=@pShift))
 				And (@sLineGrp='' OR ag.wLineGrp=@sLineGrp Or ag.wViewGrp=@sLineGrp) 
@@ -713,8 +809,73 @@ BEGIN
 				AND		rd.wCageCodeIn = @pCageCodeIn
 				--AND		rt.wAgentCodeIn NOT IN (SELECT b.rAgentCodeIn FROM #TmpAgentLineGrp b)
 				AND		ISNULL(tal.rAgentCodeIn,'') = ''
-				AND		((ISNULL(rt.wShowType,'') IN ('', 'E')) OR (@pCounterChipCode = 'HKDCNYT' AND @pCompNo = 52) OR (@pCompNo = 53)) --柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+				--AND		((ISNULL(rt.wShowType,'') IN ('', 'E')) OR (@pCounterChipCode = 'HKDCNYT' AND @pCompNo = 52) OR (@pCompNo = 53)) --柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+				AND		((ISNULL(rt.wShowType,'') IN ('', 'E') AND @sIsGroupCompSet = '') OR @sIsGroupCompSet = 'Y')  
 				AND		(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')					
+				group by rd.wDate, rd.wShift 
+		END
+		ELSE IF @pShowType = 'EAB'  OR @pShowType = 'TAB' --	2018-08-13 OP#20985 拆分出了好E投櫃數表 'BE','E'
+		BEGIN
+			WITH cteRollTranDtl AS (
+				SELECT rd.RowID, rd.wCompNo, rd.wCageCodeIn, rd.wTranNo, rd.wSeqNo, rd.wDate, rd.wShift, rd.wPeriodCodeIn, rd.wRollDateTime, rd.wCashType, rd.wRolling, rd.wDailyBal,
+	               rd.wMthBal, rd.wRemark, rd.wSetType, rd.wUpdBy, rd.wUpdDt, rd.wPrtPage, rd.wPrtRow, rd.wRollTranBal, rd.wIOURefNo, rd.wSettleInstantTranNo, rd.wYear, rd.wMonth,
+	               rd.wAgentCodeIn, rd.wCageDailyBal, rd.wCageMthBal, rd.wCurrCode, rd.wFxRate, rd.wIsMthInterestRoll, rd.wIsLocalCapital, rd.wAuthBy, rd.wFxRateChip, rd.wRollingHKD,
+	               rd.wTelbSessionID, rd.wRollSource, rd.wGuid, rd.wArchive
+				FROM RollsMary_Offline.dbo.eRollTranDtl rd
+				UNION ALL
+				SELECT rd.RowID, rd.wCompNo, rd.wCageCodeIn, rd.wTranNo, rd.wSeqNo, rd.wDate, rd.wShift, rd.wPeriodCodeIn, rd.wRollDateTime, rd.wCashType, rd.wRolling, rd.wDailyBal,
+	               rd.wMthBal, rd.wRemark, rd.wSetType, rd.wUpdBy, rd.wUpdDt, rd.wPrtPage, rd.wPrtRow, rd.wRollTranBal, rd.wIOURefNo, rd.wSettleInstantTranNo, rd.wYear, rd.wMonth,
+	               rd.wAgentCodeIn, rd.wCageDailyBal, rd.wCageMthBal, rd.wCurrCode, rd.wFxRate, rd.wIsMthInterestRoll, rd.wIsLocalCapital, rd.wAuthBy, rd.wFxRateChip, rd.wRollingHKD,
+	               rd.wTelbSessionID, rd.wRollSource, rd.wGuid, rd.wArchive
+				FROM RollsMary.dbo.eRollTranDtl rd
+			), cteWriteRollTran AS (
+				SELECT rt.RowID, rt.wCompNo, rt.wCageCodeIn, rt.wTranNo, rt.wDate, rt.wShift, rt.wInDateTime, rt.wOutDateTime, rt.wCounter, rt.wRollCount, rt.wChipCode, rt.wAgentCodeIn,
+	               rt.wCurrCode, rt.wCardCode, rt.wRolling, rt.wRollingKey, rt.wCustWinLoss, rt.wStatus, rt.wStatus_Place, rt.wStatus_SMS, rt.wPeriodCodeIn, rt.wUpdBy, rt.wUpdDt,
+	               rt.wAgentStaffName, rt.wSettleInstantTranNo, rt.wIsOperateTran, rt.wIsGrpFirst, rt.wIsCageFirst, rt.wFxRate, rt.wIsPotentialAgent, rt.wPotentialFollowUpBy, rt.wPotentialFollowUpDt,
+	               rt.wTableType, rt.wRefNoOperate, rt.wRefNoForeign, rt.wRefNoBPlay, rt.wShowType, rt.wTelbSessionID, rt.wCustType, rt.wPlayType, rt.wIsSCGunner, rt.wPointSettleType,
+	               rt.wTableCheckOutAmt, rt.wTips, rt.wWinLoss, rt.wGuid, rt.wArchive, rt.wIsSkipNation, rt.wSettleCurrCode
+				FROM RollsMary_Offline.dbo.eRollTran rt
+			), cteReadRollTran AS (
+				SELECT rt.RowID, rt.wCompNo, rt.wCageCodeIn, rt.wTranNo, rt.wDate, rt.wShift, rt.wInDateTime, rt.wOutDateTime, rt.wCounter, rt.wRollCount, rt.wChipCode, rt.wAgentCodeIn,
+	               rt.wCurrCode, rt.wCardCode, rt.wRolling, rt.wRollingKey, rt.wCustWinLoss, rt.wStatus, rt.wStatus_Place, rt.wStatus_SMS, rt.wPeriodCodeIn, rt.wUpdBy, rt.wUpdDt,
+	               rt.wAgentStaffName, rt.wSettleInstantTranNo, rt.wIsOperateTran, rt.wIsGrpFirst, rt.wIsCageFirst, rt.wFxRate, rt.wIsPotentialAgent, rt.wPotentialFollowUpBy, rt.wPotentialFollowUpDt,
+	               rt.wTableType, rt.wRefNoOperate, rt.wRefNoForeign, rt.wRefNoBPlay, rt.wShowType, rt.wTelbSessionID, rt.wCustType, rt.wPlayType, rt.wIsSCGunner, rt.wPointSettleType,
+	               rt.wTableCheckOutAmt, rt.wTips, rt.wWinLoss, rt.wGuid, rt.wArchive, rt.wIsSkipNation, rt.wSettleCurrCode
+				FROM RollsMary.dbo.eRollTran rt
+				LEFT JOIN cteWriteRollTran wrt ON wrt.wTranNo = rt.wTranNo
+				WHERE wrt.wTranNo IS NULL
+			), cteRollTran AS (
+				SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter, wRollCount, wChipCode, wAgentCodeIn,
+	               wCurrCode, wCardCode, wRolling, wRollingKey, wCustWinLoss, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn, wUpdBy, wUpdDt,
+	               wAgentStaffName, wSettleInstantTranNo, wIsOperateTran, wIsGrpFirst, wIsCageFirst, wFxRate, wIsPotentialAgent, wPotentialFollowUpBy, wPotentialFollowUpDt,
+	               wTableType, wRefNoOperate, wRefNoForeign, wRefNoBPlay, wShowType, wTelbSessionID, wCustType, wPlayType, wIsSCGunner, wPointSettleType,
+	               wTableCheckOutAmt, wTips, wWinLoss, wGuid, wArchive, wIsSkipNation, wSettleCurrCode
+				FROM cteWriteRollTran
+				UNION ALL
+				SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter, wRollCount, wChipCode, wAgentCodeIn,
+	               wCurrCode, wCardCode, wRolling, wRollingKey, wCustWinLoss, wStatus, wStatus_Place, wStatus_SMS, wPeriodCodeIn, wUpdBy, wUpdDt,
+	               wAgentStaffName, wSettleInstantTranNo, wIsOperateTran, wIsGrpFirst, wIsCageFirst, wFxRate, wIsPotentialAgent, wPotentialFollowUpBy, wPotentialFollowUpDt,
+	               wTableType, wRefNoOperate, wRefNoForeign, wRefNoBPlay, wShowType, wTelbSessionID, wCustType, wPlayType, wIsSCGunner, wPointSettleType,
+	               wTableCheckOutAmt, wTips, wWinLoss, wGuid, wArchive, wIsSkipNation, wSettleCurrCode
+				FROM cteReadRollTran
+			)
+		    INSERT INTO #tmpRollSum (wDate, wShift, wRolling)
+			SELECT rd.wDate, rd.wShift, SUM(rd.wRolling) /10000 
+				FROM cteRollTranDtl rd WITH (nolock)
+					INNER JOIN cteRollTran rt WITH (nolock) on rd.wTranNo = rt.wTranNo 
+					INNER JOIN RollsMary.dbo.mCompany mcamp ON rt.wCompNo = mcamp.wCompNo
+					INNER JOIN #sRollCombo rc ON rc.wLocationGrp = mcamp.wLocationGrp AND rc.wChipCode = rt.wChipCode AND rc.wCurrCode = rt.wCurrCode AND rc.wShowType = ISNULL(rt.wShowType,'')
+					LEFT JOIN #TmpAgentLineGrp tal ON tal.rAgentCodeIn = rt.wAgentCodeIn
+				WHERE	((rd.wDate >= @sStartDate and rd.wDate < @pDate) or
+						(rd.wDate = @pDate and rd.wShift <= @pShift) )
+				and		rt.wCompNo = @pCompNo
+				AND		rd.wCageCodeIn = @pCageCodeIn
+				--AND		rt.wAgentCodeIn NOT IN (SELECT b.rAgentCodeIn FROM #TmpAgentLineGrp b)
+				AND		ISNULL(tal.rAgentCodeIn,'') = '' 
+				AND		(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
+				AND		((@pShowType='EAB'  OR @pShowType = 'TAB') And isnull(rt.wShowType,'') IN ('BE','E') AND @sIsGroupCompSet = '')
+				--AND		((rc.wCounterChipCode != 'HKDCNYT' AND rt.wCompNo != 52)) --柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+				--AND		(rt.wCompNo != 53) --星城全部貨幣都歸A數櫃
 				group by rd.wDate, rd.wShift 
 		END
 		ELSE
@@ -776,9 +937,9 @@ BEGIN
 				--AND		rt.wAgentCodeIn NOT IN (SELECT b.rAgentCodeIn FROM #TmpAgentLineGrp b)
 				AND		ISNULL(tal.rAgentCodeIn,'') = '' 
 				AND		(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
-				AND		(isnull(rt.wShowType,'')=@pShowType Or (@pShowType='B' And isnull(rt.wShowType,'') IN ('BX','BG','BE'))) 
-				AND		((rc.wCounterChipCode != 'HKDCNYT' AND rt.wCompNo != 52)) --柬埔寨櫃數表電AB數合併，B數櫃不會出電B
-				AND		(rt.wCompNo != 53) --星城全部貨幣都歸A數櫃
+				AND		((isnull(rt.wShowType,'')=@pShowType Or (@pShowType='B' And isnull(rt.wShowType,'') IN ('BX','BG','BE'))) AND @sIsGroupCompSet = '')  
+				--AND		((rc.wCounterChipCode != 'HKDCNYT' AND rt.wCompNo != 52)) --柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+				--AND		(rt.wCompNo != 53) --星城全部貨幣都歸A數櫃
 				group by rd.wDate, rd.wShift 
 		END
 		--本更轉碼 
@@ -807,13 +968,13 @@ BEGIN
 		BEGIN
 			--- IOU + 現金借貸
 			SET @sIOU = ISNULL((
-				SELECT ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO') THEN 1 ELSE -1 END) * wAmount),0) / 10000
+				SELECT ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO','PO') THEN 1 ELSE -1 END) * wAmount),0) / 10000
 					FROM RollsMary.dbo.eIOUTran iou WITH (NOLOCK) 
 					INNER JOIN RollsMary.dbo.mAgent ag WITH (NOLOCK) on iou.wAgentCodeIn = ag.wAgentCodeIn 
 					INNER JOIN RollsMary.dbo.mCompany mcamp ON iou.wCompNo = mcamp.wCompNo
 					INNER JOIN #sRollCombo rc ON rc.wLocationGrp = mcamp.wLocationGrp AND rc.wCurrCode = iou.wCurrCode
 					LEFT JOIN #TmpAgentLineGrp tal ON tal.rAgentCodeIn = iou.wAgentCodeIn
-					WHERE (wTranType in ('SO', 'SR', 'IO', 'IR', 'CIO', 'CIR'))
+					WHERE (wTranType in ('SO', 'SR', 'IO', 'IR', 'CIO', 'CIR','PO','PR'))
 					And (wDate<@pDate Or 
 						(wDate=@pDate And wShift<=@pShift))
 					And (@sLineGrp='' OR ag.wLineGrp=@sLineGrp OR ag.wViewGrp=@sLineGrp) AND iou.wCompNo=@pCompNo AND iou.wCageCodeIn =@pCageCodeIn 
@@ -838,7 +999,7 @@ BEGIN
 	END
 	
 	SET @sNNChipMth_BF  = (SELECT wNNChip_Cur FROM #sCounterBal WITH (NOLOCK)
-					WHERE wDate = DATEADD(DAY,-1,@sStartDate) AND wShift=3 AND isnull(wShowType,'')=@pShowType)
+					WHERE wDate = DATEADD(DAY,-1,@sStartDate) AND wShift=3 AND isnull(wShowType,'')=@sCounterBalShowType)
 	
 	IF @pType = 'ADD'
 	BEGIN
@@ -885,7 +1046,7 @@ BEGIN
 		FROM cteCounterBalDtl cbd WITH (NOLOCK) 
 		INNER JOIN cteCounterBal cb WITH (NOLOCK) 
 		ON cbd.wTranNo = cb.wTranNo AND cb.wChipCode = cbd.wChipCode
-		WHERE wItemCode = 'BUYCHIP' AND cbd.wTranNo = @sTranNo
+		WHERE wItemCode IN ('BUYCHIP', 'EB_ROLLING') AND cbd.wTranNo = @sTranNo
 		AND cbd.wCompNo=@pCompNo AND cbd.wCageCodeIn =@pCageCodeIn 
 		AND	(cb.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
 
@@ -966,12 +1127,12 @@ BEGIN
 	), cteTranNoLst AS (
 		SELECT b.wTranNo, b.wChipCode FROM cteCounterBal b WITH (NOLOCK) WHERE b.wLineGrp=@sLineGrp AND b.wDate BETWEEN @sStartDate AND @sEndDate 
 		AND	(wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '') 
-		AND isnull(wShowType,'')=@pShowType 
+		AND isnull(wShowType,'')=@sCounterBalShowType 
 	)
 	SELECT @sMthBuyChipTot = SUM(wAmount)/10000
 	FROM cteCounterBalDtl bd WITH (NOLOCK) 
 	INNER JOIN cteTranNoLst ctn ON ctn.wChipCode = bd.wChipCode AND ctn.wTranNo = bd.wTranNo
-	WHERE wItemCode = 'BUYCHIP'
+	WHERE wItemCode IN ('BUYCHIP', 'EB_ROLLING')
 		AND wCompNo=@pCompNo 
 		AND wCageCodeIn =@pCageCodeIn;
 
@@ -1000,7 +1161,7 @@ BEGIN
                       wCounterBalAmt, wLastUpdateTime, wUpdBy, wUpdDt,wPeriodCodeIn,wCurrCode,wFxRate, wShowType, wChipCode, wCounterChipCode)
 		SELECT @sRowID,@pCompNo,@pCageCodeIn,@sTranNo,@pDate,GETDATE(),@pShift,'1',@sLineGrp,@sCompCapital,@sCompCapital_Lend, @sNNChip_Cur, @sNNChip_Safes, 
                       @sNNChip_BF, @sNNChip_Buy, @sCChip_Cur, @sCChip_Safes, @sCash, @sCheque, @sRolling_Cur, @sIOU, @sStoreChip_CC, @sStoreChip_NN, @sStoreChip_Lend, @sRollingBalAmt, 
-                      @sCounterBalAmt, GETDATE(), ISNULL(@pUpdBy,0), GETDATE(),@sPeriodCodeIn,@sCurrCode, null, @pShowType, @sChipCode, @pCounterChipCode
+                      @sCounterBalAmt, GETDATE(), ISNULL(@pUpdBy,0), GETDATE(),@sPeriodCodeIn,@sCurrCode, null, @sCounterBalShowType, @sChipCode, @pCounterChipCode
 		
 		--Add SyncQ, not in used anymore
 		--SET @sSyncQ_Filter = 'wCompNo=' + CONVERT(NVARCHAR,@pCompNo) + ' And ' +
@@ -1011,7 +1172,8 @@ BEGIN
 		--Offline Tran Dtl Row Mapping
 		INSERT INTO #sDataSet_OfflineRIDMapping
 				(	RowID ,
-				    wTranDtlRID ,
+			        wHeadTranDtlRID ,
+					wTailTranDtlRID ,
 				    wTableName ,
 				    wOfflineRID ,
 				    wMappingStr ,
@@ -1019,7 +1181,8 @@ BEGIN
 					wIsDeleted
 				)
 		VALUES  (	0 , -- RowID - bigint
-				    0 , -- wTranDtlRID - bigint
+				    0 , -- wHeadTranDtlRID - bigint
+			        0 , -- wTailTranDtlRID - bigint
 				    'eCounterBal' , -- wTableName - varchar(50)
 				    @sRowID , -- wOfflineRID - bigint
 				    CAST(@sRowID AS VARCHAR(50)) , -- wMappingStr - varchar(50)
@@ -1113,7 +1276,8 @@ BEGIN
 				--Offline Tran Dtl Row Mapping
 				INSERT INTO #sDataSet_OfflineRIDMapping
 						(	RowID ,
-							wTranDtlRID ,
+							wHeadTranDtlRID ,
+							wTailTranDtlRID ,
 							wTableName ,
 							wOfflineRID ,
 							wMappingStr ,
@@ -1121,6 +1285,7 @@ BEGIN
 							wIsDeleted
 						)
 				SELECT	0,
+						0,
 						0,
 						'eCounterBal',
 						ecb.RowID,
@@ -1166,7 +1331,8 @@ BEGIN
 		-- Start Offline Tran Dtl Row Mapping Output 20180424
 		SET @pOfflineRIDMappingXML = (
 			SELECT sdsorm.RowID ,
-					sdsorm.wTranDtlRID ,
+					sdsorm.wHeadTranDtlRID ,
+					sdsorm.wTailTranDtlRID ,
 					sdsorm.wTableName ,
 					sdsorm.wOfflineRID ,
 					sdsorm.wMappingStr ,

@@ -186,6 +186,7 @@ namespace RollsMary.Report.ViewModel {
             InsertTextBoxs.Clear();
             InsertDatePickers.Clear();
             InsertComboBoxs.Clear();
+            InsertAutoCompleteTextBoxs.Clear();
             InsertListBoxs.Clear();
             InsertMutiListBoxs.Clear();
             InsertMutiCheckList.Clear();
@@ -214,6 +215,7 @@ namespace RollsMary.Report.ViewModel {
             insertDatePickers = new ObservableCollection<InsertDatePicker>();
             insertComboBoxs = new ObservableCollection<InsertComboBox>();
             insertMComboBoxs = new ObservableCollection<InsertMComboBox>();
+            insertAutoCompleteTextBoxs = new ObservableCollection<InsertAutoCompleteTextBox>();
             insertListBoxs = new ObservableCollection<InsertListBox>();
             insertMutiListBoxs = new ObservableCollection<InsertListBox>();
             insertMutiCheckList = new ObservableCollection<InsertListBox>();
@@ -237,6 +239,9 @@ namespace RollsMary.Report.ViewModel {
 
             IsMComboBoxVisible = false;
             InsertMComboBoxs.Clear();
+
+            IsAutoCompleteTextBoxVisible = false;
+            InsertAutoCompleteTextBoxs.Clear();
 
             IsShowListBox = false;
             InsertListBoxs.Clear();
@@ -395,6 +400,15 @@ namespace RollsMary.Report.ViewModel {
                             });
                             this.IsMComboBoxVisible = true;
                             break;
+                        case ParamType.AC_TEXTBOX:
+                            this.InsertAutoCompleteTextBoxs.Add(new InsertAutoCompleteTextBox {
+                                wDesc = string.IsNullOrWhiteSpace(param.wDesc) ? String.Empty : string.Format("({0})", param.wDesc),
+                                wParamName = param.wParamName,
+                                wTextBlock = this.GetLabelName(param.wLabelName),
+                                wAutoCompleteTextBoxOptions = GetOptions(param.wHasAllOption.ToString(), param.wSource)
+                            });
+                            this.IsAutoCompleteTextBoxVisible = true;
+                            break;
                         case ParamType.LISTBOX:
                             this.InsertListBoxs.Add(new InsertListBox {
                                 wDesc = string.IsNullOrWhiteSpace(param.wDesc) ? String.Empty : string.Format("({0})", param.wDesc),
@@ -505,9 +519,15 @@ namespace RollsMary.Report.ViewModel {
                                     UcDateTimePeriodVM.ShowToDate = param.wParamName.Contains("TDate");
 
                                 if (!isShowDateShift && param.wIsNull != 'Y') {
-                                    UcDateTimePeriodVM.wFmDate = DateTime.Today.Subtract(TimeSpan.FromDays(1));
-                                    UcDateTimePeriodVM.wToDate = DateTime.Today.Subtract(TimeSpan.FromDays(1));
-                                    UcDateTimePeriodVM.txtDate = Utils.GetLangByKey(param.wLabelName);
+                                    if (pFunctionCd == "DEPTREQUESTROOMROLLINGRPT") {
+                                        UcDateTimePeriodVM.wFmDate = DateTime.Today.AddDays(-7);
+                                        UcDateTimePeriodVM.wToDate = DateTime.Today.AddDays(-1);
+                                        UcDateTimePeriodVM.txtDate = Utils.GetLangByKey(param.wLabelName);
+                                    } else {
+                                        UcDateTimePeriodVM.wFmDate = DateTime.Today.AddDays(-1);
+                                        UcDateTimePeriodVM.wToDate = DateTime.Today.AddDays(-1);
+                                        UcDateTimePeriodVM.txtDate = Utils.GetLangByKey(param.wLabelName);
+                                    }
                                 }
                                 if (paramType.Equals(ParamType.UC_DATE_PD)) {
                                     //IsShowTime= false會去掉日期時間，加上這一句，再初始化日期
@@ -645,6 +665,12 @@ namespace RollsMary.Report.ViewModel {
             set { this.SetValue(ref insertMComboBoxs, value); }
         }
 
+        private ObservableCollection<InsertAutoCompleteTextBox> insertAutoCompleteTextBoxs;
+        public ObservableCollection<InsertAutoCompleteTextBox> InsertAutoCompleteTextBoxs {
+            get { return insertAutoCompleteTextBoxs; }
+            set { this.SetValue(ref insertAutoCompleteTextBoxs, value); }
+        }
+
         private ObservableCollection<InsertListBox> insertListBoxs;
         public ObservableCollection<InsertListBox> InsertListBoxs {
             get { return insertListBoxs; }
@@ -729,6 +755,13 @@ namespace RollsMary.Report.ViewModel {
         public bool IsMComboBoxVisible {
             get { return isMComboBoxVisible; }
             set { this.SetValue(ref isMComboBoxVisible, value); }
+        }
+
+        // 是否顯示AutoCompleteTextBox
+        private bool isAutoCompleteTextBoxVisible;
+        public bool IsAutoCompleteTextBoxVisible {
+            get { return isAutoCompleteTextBoxVisible; }
+            set { this.SetValue(ref isAutoCompleteTextBoxVisible, value); }
         }
         #endregion
 
@@ -1230,8 +1263,8 @@ namespace RollsMary.Report.ViewModel {
                     }
                 }
 
-                _strExtend = string.Format("pReport={0}&pShift={1}&pCompMainNo={2}&pLineGrp={3}&pLoginLocation={4}&pLoginLocName={5}&pLangCode={6}",
-                    __crtFunCd, LoginInfo.wInputShift, LoginInfo.wCompMainNo, LoginInfo.wLineGrp, LoginInfo.wLocation, LoginInfo.wLocationName, LoginInfo.wPrintoutLang);
+                _strExtend = string.Format("pReport={0}&pShift={1}&pCompMainNo={2}&pCompCName={3}&pLineGrp={4}&pLoginLocation={5}&pLoginLocName={6}&pLangCode={7}",
+                    __crtFunCd, LoginInfo.wInputShift, LoginInfo.wCompMainNo, LoginInfo.wCompCName, LoginInfo.wLineGrp, LoginInfo.wLocation, LoginInfo.wLocationName, LoginInfo.wPrintoutLang);
                 string _value = String.Empty;
                 foreach (var item in this.paramList) {
                     ParamType _tmpType = Utils.ParseEnum<ParamType>(item.wParamType);
@@ -1265,6 +1298,15 @@ namespace RollsMary.Report.ViewModel {
                                 var nestOption = _mComboBox.wSelectOption as NestOption;
                                 if (nestOption != null) {
                                     _value = string.Format(item.wParamName, nestOption.Key, nestOption.wSelectOption?.Key);
+                                }
+                            }
+                            break;
+                        case ParamType.AC_TEXTBOX:
+                            InsertAutoCompleteTextBox _mAutoCompleteTextBox = InsertAutoCompleteTextBoxs.FirstOrDefault(p => p.wParamName == item.wParamName);
+                            if (_mAutoCompleteTextBox != null && _mAutoCompleteTextBox.wSelectOption != null) {
+                                var _option = _mAutoCompleteTextBox.wSelectOption as Option;
+                                if (_option != null) {
+                                    _value = string.Format(item.wParamName, _option.Key);
                                 }
                             }
                             break;
@@ -1487,7 +1529,7 @@ namespace RollsMary.Report.ViewModel {
                             Open_Files(response.pData, pFunctionCd, ExportFileType.EXCEL, 0);
                         } else {
                             isNoData = true;
-                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + response.msg);
+                            ShowMessage(DialogType.Error, response.msg);
                         }
                     }
                 } catch (CustomException _ce) {

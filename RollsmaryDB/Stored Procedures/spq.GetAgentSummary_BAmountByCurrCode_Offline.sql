@@ -76,6 +76,7 @@ BEGIN
 		,wBChip_W_Comm NUMERIC(18, 4) DEFAULT 0
 		,wBChip_W_Win NUMERIC(18, 4) DEFAULT 0
 		,wBAmountHKD NUMERIC(18, 4) DEFAULT 0
+		,wIsHideCurrCode CHAR(1) DEFAULT 'N'
 		);
 
 	CREATE TABLE #CompTotalRtnList (
@@ -98,6 +99,7 @@ BEGIN
 		,wBChip_W_Comm NUMERIC(18, 4) DEFAULT 0
 		,wBChip_W_Win NUMERIC(18, 4) DEFAULT 0
 		,wBAmountHKD NUMERIC(18, 4) DEFAULT 0
+		,wIsHideCurrCode CHAR(1) DEFAULT 'N'
 		);
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
 
@@ -189,13 +191,22 @@ BEGIN
 		SET @sPrvMthEndExist = 'Y'
 	ELSE
 	BEGIN
-		DECLARE @sUseArch VARCHAR(1)
-		SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
-		
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sPrvYearMth, '01'))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),				
+				@sUseArcheSettleTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@sPrvYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheSettleTran OUTPUT;
+									
 		;WITH cteAllSettleTran AS (
 			 SELECT wYearMth, wSettleLineGrp FROM RollsMary.dbo.eSettleTran AS est
 			 UNION ALL
-			 SELECT wYearMth, wSettleLineGrp FROM RollsMary.arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+			 SELECT wYearMth, wSettleLineGrp FROM RollsMary.arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
 	     )
 		SELECT @sPrvMthEndExist = (CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END)
 		FROM cteAllSettleTran
@@ -236,50 +247,25 @@ BEGIN
 	--------------------------------------------------------------------------------------------------------------------------------
 	PRINT @sShowRoll;
 
-	WITH comp (
-		wCompNo
-		,wLocation
-		,wCName
-		,wCageCodeIn --mod by Ivan Tsang 2017/02/22
-		,wCageCName
-		,wStatus
-		,wSortSeq
-		,wCurrCode
-		,wCurrCodeAvailable
-		)
-	AS (
-		SELECT mc.wCompNo
-			,wLocation
-			,mc.wCName
-			,cg.wCageCodeIn--mod by Ivan Tsang 2017/02/22
-			,cg.wCName
-			,mc.wStatus
-			,wSortSeq
-			,CAST(LEFT(wCurrCodeAvailable, CHARINDEX(',', wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX))
-			,STUFF(wCurrCodeAvailable, 1, CHARINDEX(',', wCurrCodeAvailable + ','), '')
-		FROM RollsMary.dbo.mCompany mc
-		INNER JOIN RollsMary.dbo.mCage cg
-		ON cg.wCompNo = mc.wCompNo
-		WHERE (@pCompNo = 0 OR @pCompNo = mc.wCompNo)
-		AND (@pLocation = '' OR @pLocation = mc.wLocation)
-		AND (@pCageCodeIn = '' OR @pCageCodeIn = cg.wCageCodeIn)
-		
-		UNION ALL
+	;WITH comp AS (
+		SELECT 
+		 mc.wCompNo
+		,mc.wLocation
+		,mc.wCName
+		,mca.wCageCodeIn --mod by Ivan Tsang 2017/02/22
+		,mca.wCName AS wCageCName
+		,mc.wStatus
+		,mc.wSortSeq
+		,mcurr.wCurrCode
+		,mc.wCurrCodeAvailable
+		FROM RollsMary.dbo.mCompany AS mc
+		INNER JOIN RollsMary.dbo.mCage AS mca
+		ON mc.wCompNo = mca.wCompNo
+		INNER JOIN RollsMary.dbo.mCurrency AS mcurr
+		ON 1=1
+	)
 
-		SELECT wCompNo
-			,wLocation
-			,wCName
-			,wCageCodeIn--mod by Ivan Tsang 2017/02/22
-			,wCageCName
-			,wStatus
-			,wSortSeq
-			,CAST(LEFT(wCurrCodeAvailable, CHARINDEX(',', wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX))
-			,STUFF(wCurrCodeAvailable, 1, CHARINDEX(',', wCurrCodeAvailable + ','), '')
-		FROM comp
-		
-		WHERE wCurrCodeAvailable > ''
-		)
-		--SELECT * FROM comp
+	
 	INSERT INTO #RtnList
 	SELECT ROW_NUMBER() OVER (
 			ORDER BY comp.wSortSeq
@@ -302,6 +288,7 @@ BEGIN
 		,chipb.wBChip_W_Comm
 		,chipb.wBChip_W_Win
 		,chipb.wBAmount * mcp.wFxRate AS wBAmountHKD
+		,'N' AS wIsHideCurrCode
 	FROM comp comp
 	--INNER JOIN mCage cage
 	--	ON comp.wCompNo = cage.wCompNo
@@ -339,6 +326,62 @@ BEGIN
 	AND (ISNULL(@pCurrCode,'') = '' OR @pCurrCode = comp.wCurrCode)
 	AND chipb.wBAmount IS NOT NULL
 	--ORDER BY comp.wSortSeq;
+
+	
+	;WITH compCurrCode (
+		wCompNo
+		,wLocation
+		,wCName
+		,wCageCodeIn --mod by Ivan Tsang 2017/02/22
+		,wCageCName
+		,wCurrCode
+		,wCurrCodeAvailable
+		)
+	AS (
+		SELECT mc.wCompNo
+			,wLocation
+			,mc.wCName
+			,cg.wCageCodeIn--mod by Ivan Tsang 2017/02/22
+			,cg.wCName
+			,CAST(LEFT(wCurrCodeAvailable, CHARINDEX(',', wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX))
+			,STUFF(wCurrCodeAvailable, 1, CHARINDEX(',', wCurrCodeAvailable + ','), '')
+		FROM RollsMary.dbo.mCompany mc
+		INNER JOIN RollsMary.dbo.mCage cg
+		ON cg.wCompNo = mc.wCompNo
+		WHERE (@pCompNo = 0 OR @pCompNo = mc.wCompNo)
+		AND (@pLocation = '' OR @pLocation = mc.wLocation)
+		AND (@pCageCodeIn = '' OR @pCageCodeIn = cg.wCageCodeIn)
+		AND (@pCurrCode) = mc.wCurrCode
+		
+		UNION ALL
+
+		SELECT wCompNo
+			,wLocation
+			,wCName
+			,wCageCodeIn--mod by Ivan Tsang 2017/02/22
+			,wCageCName
+			,CAST(LEFT(wCurrCodeAvailable, CHARINDEX(',', wCurrCodeAvailable + ',') - 1) AS NVARCHAR(MAX))
+			,STUFF(wCurrCodeAvailable, 1, CHARINDEX(',', wCurrCodeAvailable + ','), '')
+		FROM compCurrCode		
+		WHERE wCurrCodeAvailable > ''
+		)
+		,curr(
+		wCompNo
+		,wLocation
+		,wCName
+		,wCageCodeIn --mod by Ivan Tsang 2017/02/22
+		,wCageCName
+		,wCurrCode
+		,wCurrCodeAvailable
+		)
+		AS (SELECT * FROM compCurrCode WHERE wCurrCode = @pCurrCode)
+	--update 底貨幣
+	UPDATE rl
+	SET rl.wIsHideCurrCode = 'Y'
+    FROM #RtnList AS rl
+WHERE NOT EXISTS (SELECT * FROM curr c
+WHERE rl.wCompNo = c.wCompNo )
+
 
 	--------------------------------------------------------------------------------------------------------------
 	--BEGIN
@@ -383,6 +426,7 @@ BEGIN
 			,0 AS wBChip_W_Comm
 			,0 AS wBChip_W_Win
 			,SUM(rl.wBAmountHKD) AS wBAmountHKD
+			,'N' AS wIsHideCurrCode
 			FROM #RtnList rl
 			GROUP BY wCompNo, wCompCName, wCageCodeIn, wCageCName, wLocation
 		--集團折港幣總和
@@ -406,6 +450,7 @@ BEGIN
 			,0 AS wBChip_W_Comm
 			,0 AS wBChip_W_Win
 			,SUM(rl.wBAmountHKD) AS wBAmountHKD
+			,'N' AS wIsHideCurrCode
 			FROM #CompTotalRtnList rl
 			WHERE wCurrCName = N'總和'
 		END
@@ -431,6 +476,7 @@ BEGIN
 			,SUM(wBChip_W_Comm) AS wBChip_W_Comm
 			,SUM(wBChip_W_Win) AS wBChip_W_Win
 			,SUM(wBAmountHKD) AS wBAmountHKD
+			,'N' AS wIsHideCurrCode
 			FROM #RtnList rl
 			GROUP BY wCurrCode, wCurrCName
 		END

@@ -38,7 +38,7 @@ BEGIN TRY
 		RowID	BIGINT NOT NULL,
 		wCageCName	nvarchar(30),
 		wRefNo	varchar(15),
-		wAgentCName	nvarchar(30),
+		wAgentCName	nvarchar(50),
 		wAgentCode_Display	nvarchar(30),
 		wAgentCodeIn	varchar(14) NOT NULL,
 		wBorrower	nvarchar(30) NOT NULL,
@@ -61,9 +61,18 @@ BEGIN TRY
 	RETURN ;
 	*/
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pCurDateFrom, '1990-01-01'))
-	
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pCurDateFrom, '1990-01-01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime = ISNULL(@pCurDateFrom, '1990-01-01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
+							
 	;WITH cteAllIOUTran AS (
 		  SELECT RowID, wRefNo, wCurrCode, wAmount, wTranType, wTotSetAmt, wPenaltyRtnAmount, wBPlayRefNo, wCreditDay,
 		  wCheckOutDateTime, wCurDateTime, wOrgDate, wTelbSessionID, wAgentCodeIn, wCompNo, wCustomerRid, wCageCodeIn,
@@ -73,7 +82,7 @@ BEGIN TRY
 		  SELECT RowID, wRefNo, wCurrCode, wAmount, wTranType, wTotSetAmt, wPenaltyRtnAmount, wBPlayRefNo, wCreditDay,
 		  wCheckOutDateTime, wCurDateTime, wOrgDate, wTelbSessionID, wAgentCodeIn, wCompNo, wCustomerRid, wCageCodeIn,
 		  wRoveRefNo, wDate, wRoveUpdBy
-		  FROM arch.vwIOUTran AS vit WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  FROM arch.vwIOUTran AS vit WITH (NOLOCK) WHERE @sUseArcheIOUTran = 'Y'
 	),
 	cteData
 	AS (
@@ -86,7 +95,7 @@ BEGIN TRY
 			ISNULL(mc.wCustCName, '') AS wBorrower,
 			iou.wCurrCode,
 			iou.wAmount,
-			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmount - iou.wTotSetAmt
+			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO','PO') THEN (iou.wAmount - iou.wTotSetAmt
 				) ELSE (iouCS.wAmount - iouCS.wTotSetAmt) END AS 
 			wPendingAmount,
 			iou.wPenaltyRtnAmount,
@@ -103,7 +112,7 @@ BEGIN TRY
 			iou.wRoveRefNo
 		FROM cteAllIOUTran AS iou
 		LEFT OUTER JOIN cteAllIOUTran AS iouCS
-			ON iou.wTranType IN ('SR', 'IR', 'CIR')
+			ON iou.wTranType IN ('SR', 'IR', 'CIR','PR')
 				AND iouCS.wTranType IN ('SO', 'IO', 'CIO')
 				AND iou.wRefNo = iouCS.wRefNo
 		INNER JOIN dbo.mAgent AS a WITH (NOLOCK)
@@ -217,6 +226,7 @@ BEGIN CATCH
 			1
 			);
 END CATCH
+
 
 
 

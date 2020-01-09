@@ -90,7 +90,9 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetApiAuthTranDtl")]
         GetApiAuthTranDtlRp GetApiAuthTranDtl(GetApiAuthTranRt pRt);
-
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIVRActionVerifyRequestDtl_Enquiry")]
+        GetIVRActionVerifyRequestDtl_EnquiryRp GetIVRActionVerifyRequestDtl_Enquiry(GetIVRActionVerifyRequestDtl_EnquiryRt pRt);
     }
 }

@@ -60,6 +60,15 @@ namespace RollsMary.Master.ViewModel {
 
                 SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
                 SimpleIoc.Default.Register<CompanyGPSViewModel>();
+
+                SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
+                SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
+                SimpleIoc.Default.Register<SysSupportToolsViewModel>();
+                SimpleIoc.Default.Register<InActiveAgentWhiteListDtlViewModel>();
+                SimpleIoc.Default.Register<InActiveAgentWhiteListLstViewModel>();
+
+                SimpleIoc.Default.Register<EditableLookUpItemLstViewModel>();
+                SimpleIoc.Default.Register<EditableLookUpItemDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -111,6 +120,15 @@ namespace RollsMary.Master.ViewModel {
 
                 SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
                 SimpleIoc.Default.Register<CompanyGPSViewModel>();
+
+                SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
+                SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
+                SimpleIoc.Default.Register<SysSupportToolsViewModel>();
+                SimpleIoc.Default.Register<InActiveAgentWhiteListDtlViewModel>();
+                SimpleIoc.Default.Register<InActiveAgentWhiteListLstViewModel>();
+
+                SimpleIoc.Default.Register<EditableLookUpItemLstViewModel>();
+                SimpleIoc.Default.Register<EditableLookUpItemDtlViewModel>();
             }
 
         }
@@ -179,6 +197,7 @@ namespace RollsMary.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
 
         public static InterestRateDtlViewModel InterestRateDtl(string pKey) {
             string _key = Func.Get_RealKey<InterestRateDtlViewModel>(pKey);
@@ -443,6 +462,58 @@ namespace RollsMary.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static SMSRecoveryLstViewModel SMSRecoveryLst(string pKey) {
+            string _key = Func.Get_RealKey<SMSRecoveryLstViewModel>(pKey);
+            SMSRecoveryLstViewModel _vm = ServiceLocator.Current.GetInstance<SMSRecoveryLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static RollingCentreSpecialSetLstViewModel RollingCentreSpecialSetLst(string pKey) {
+            string _key = Func.Get_RealKey<RollingCentreSpecialSetLstViewModel>(pKey);
+            RollingCentreSpecialSetLstViewModel _vm = ServiceLocator.Current.GetInstance<RollingCentreSpecialSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SysSupportToolsViewModel SysSupportTools(string pKey) {
+            string _key = Func.Get_RealKey<SysSupportToolsViewModel>(pKey);
+            SysSupportToolsViewModel _vm = ServiceLocator.Current.GetInstance<SysSupportToolsViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+
+        }
+
+        public static InActiveAgentWhiteListLstViewModel InActiveAgentWhiteListLst(string pKey) {
+            string _key = Func.Get_RealKey<InActiveAgentWhiteListLstViewModel>(pKey);
+            InActiveAgentWhiteListLstViewModel _vm = ServiceLocator.Current.GetInstance<InActiveAgentWhiteListLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static InActiveAgentWhiteListDtlViewModel InActiveAgentWhiteListDtl(string pKey) {
+            string _key = Func.Get_RealKey<InActiveAgentWhiteListDtlViewModel>(pKey);
+            InActiveAgentWhiteListDtlViewModel _vm = ServiceLocator.Current.GetInstance<InActiveAgentWhiteListDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static EditableLookUpItemDtlViewModel EditableLookUpItemDtl(string pKey) {
+            string _key = Func.Get_RealKey<EditableLookUpItemDtlViewModel>(pKey);
+            EditableLookUpItemDtlViewModel _vm = ServiceLocator.Current.GetInstance<EditableLookUpItemDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+        public static EditableLookUpItemLstViewModel EditableLookUpItemLst(string pKey) {
+            string _key = Func.Get_RealKey<EditableLookUpItemLstViewModel>(pKey);
+            EditableLookUpItemLstViewModel _vm = ServiceLocator.Current.GetInstance<EditableLookUpItemLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
             SimpleIoc.Default.Unregister<AgentCategoryDtlViewModel>();
@@ -489,6 +560,14 @@ namespace RollsMary.Master.ViewModel {
             SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
             SimpleIoc.Default.Unregister<CompanyGPSViewModel>();
 
+            SimpleIoc.Default.Unregister<SMSRecoveryLstViewModel>();
+            SimpleIoc.Default.Unregister<SysSupportToolsViewModel>();
+
+            SimpleIoc.Default.Unregister<InActiveAgentWhiteListDtlViewModel>();
+            SimpleIoc.Default.Unregister<InActiveAgentWhiteListLstViewModel>();
+
+            SimpleIoc.Default.Unregister<EditableLookUpItemLstViewModel>();
+            SimpleIoc.Default.Unregister<EditableLookUpItemDtlViewModel>();
         }
     }
 }

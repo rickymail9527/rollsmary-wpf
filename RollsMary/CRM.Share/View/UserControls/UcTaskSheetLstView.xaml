@@ -72,7 +72,7 @@
                     <GridViewColumn DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" Header="{x:Static lang:Lang.wComp}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wTaskTypeTitle}" Header="{x:Static lang:Lang.wTaskType}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wSubTaskTypeTitle}" Header="{x:Static lang:Lang.wSubTaskType}" />
-                    <GridViewColumn CellTemplate="{StaticResource Template_RelateAgentCodeIn_Display}" Header="{x:Static lang:Lang.txtRequestAccount}" />
+                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtRequestAccount}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wTaskSheetStatusName}" Header="{x:Static lang:Lang.wTaskSheetStatus}" />
                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.wContent}">
                         <GridViewColumn.CellTemplate>

@@ -1,10 +1,12 @@
-﻿using System;
-using System.Xml.Linq;
+﻿using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Models;
+using System;
+using System.Collections.Generic;
 
 namespace RollsMary.Data.RequestModels.Report {
     public class ReportTestModel {
 
-        public int? pCompNo { get; set; }
+        public int pCompNo { get; set; }
         public string pYearMonth { get; set; }
         public string pAgentCodeIn { get; set; }
         public string pLineGrp { get; set; }
@@ -51,7 +53,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pDayIssueInterest { get; set; }
         public string pSubAgentChecked { get; set; }
         public char? pIsShowComp_F { get; set; }
-        public int? pCustomerRid { get; set; }
+        public int pCustomerRid { get; set; }
         public string pHaveInterestAcctOnly { get; set; }
         public DateTime? pDate { get; set; }
         public string pCompanies { get; set; }
@@ -287,6 +289,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public decimal? pCashLoan { get; set; }
         public decimal? pYellowCredit { get; set; }
         public decimal? pForeignCredit { get; set; }
+        public decimal? pPokerCredit { get; set; }
         public string pIncludeDownLine { get; set; }
         public string pDirectCreditAcc { get; set; }
         public string pIsLvl2Credit { get; set; }
@@ -362,7 +365,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public DateTime? pCurDateTo { get; set; }
         public string pCompLocation { get; set; }
         public string pBorrower { get; set; }
-        public string pChangedPromoDay  { get; set; }
+        public string pChangedPromoDay { get; set; }
         public long? pUsrRid { get; set; }
 
         public string pRole { get; set; }
@@ -390,5 +393,59 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pDeptCode { get; set; }
 
         public string pGroup { get; set; }
+
+        public string pIsIncludeSecLine { get; set; }
+        public string pBatchNo { get; set; }
+        public string pIncludeNonSettle { get; set; }
+        public string pIsSysTran { get; set; }
+        public int pAppointmentFm { get; set; }
+        public int pAppointmentTo { get; set; }
+        public DateTime? pAppointmentDateFm { get; set; }
+        public DateTime? pAppointmentDateTo { get; set; }
+        public string pAppointmentStatus { get; set; }
+        public string pStoreNoInt { get; set; }
+        public string pArrearage { get; set; }
+        public string pOnlyInterest { get; set; }
+        public List<GetLookUpLangResult> pLookUplangList { get; set; }
+        public string pIncludeInactiveAccount { get; set; }
+        public char pSizeType { get; set; }
+        public string pXMLFilter { get; set; }
+        public string pIncludeMonth { get; set; }
+        public string pUsrIDStr { get; set; }
+        public DateTime pStartDateTime { get; set; }
+        public DateTime pEndDateTime { get; set; }
+        public string pShareGrpStr { get; set; }
+        public decimal? pRatio { get; set; }
+        public string pRegion { get; set; }
+        public long? pTipsTranUsrID { get; set; }
+        public long? pTipsTranAgentID { get; set; }
+        public string pFieldName { get; set; }
+        public string pDefaultValue { get; set; }
+        public int pTeamRid { get; set; }
+        public string pIsRewards { get; set; }
+        public string pExpCategory { get; set; }
+        public List<OpTableCodeKeyModel> pTableKeyList { get; set; }
+        public string pSearchKey { get; set; }
+        public int pTelbTranVer { get; set; }
+        public string pIsComm { get; set; }
+        public int? pTelbTranVe { get; set; }
+        public char pIncludeMonth_char { get; set; }
+        public char pIncludeAll_char { get; set; }
+        public char pStatus_char { get; set; }
+        public string pShowSCMv3BOnly { get; set; }
+        public string pAccountType { get; set; }
+        public string pMainCageCodeIn { get; set; }
+        public char? pShowOutStanding { get; set; }
+        public string pRefTranNo { get; set; }
+        public string pMembershipCard { get; set; }
+        public string pInlucdeAgentType_Company { get; set; }
+        public string pInlucdeAgentType_Oversea { get; set; }
+        public string pInlucdeAgentType_Sleep_A { get; set; }
+        public string pInlucdeAgentType_Sleep_G { get; set; }
+        public string pInlucdeAgentType_Notype { get; set; }
+        public string pInlucdeAgentType_Expense { get; set; }
+        public string pHighDeposit { get; set; }
+        public DateTime? pCreateDateFm { get; set; }
+        public DateTime? pCreateDateTo { get; set; }
     }
 }

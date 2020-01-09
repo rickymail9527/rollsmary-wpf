@@ -1,12 +1,11 @@
 using AcsFabric.Data.Helper;
-using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.VIPContext;
 using RollsMary.Data.RequestModels.VIP;
+using RollsMary.Share.CRM.Helper;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Data.Linq;
 using System.Globalization;
 using System.Linq;
@@ -14,7 +13,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Transactions;
-using System.Web;
 using System.Windows;
 using System.Xml;
 using System.Xml.Linq;
@@ -119,6 +117,26 @@ namespace RollsMary.Data.Infos.VIP {
 
             return _lst;
         }
+
+        public List<SetVIPPersonBirthdayResult> SetVIPPersonBirthday(SetVIPPersonBirthdayRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            XElement pXMLVIPPerson = this.CastToXML(pRt.pVIPPersonLst, "DataSet", "Record");
+
+            var _lst = this.CRM_Invoke(_dc => _dc.SetVIPPersonBirthday(
+                pXMLVIPPerson,
+                pRt.bActionType,
+                pRt.bMainCompNo,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pErrCode = _errCode;
+            pMsg = _msg;
+
+            return _lst;
+        }
         #endregion
 
         #region VIP客戶生日
@@ -131,11 +149,18 @@ namespace RollsMary.Data.Infos.VIP {
             XElement pXMLBirthdayGift = this.CastToXML(pRt.pBirthdayGiftLst, "DataSet", "Record");
             XElement pXMLBirthdayGiftImg = this.CastToXML(pRt.pBirthdayGiftImgLst, "DataSet", "Record");
 
+            byte[] _file = pRt.pBirthdayGiftImgLst?.FirstOrDefault(item => item.wRecordState == "I")?.wFileData?.ToArray();
+            Binary pOFile = pRt.pBirthdayGiftImgLst?.FirstOrDefault(item => item.wRecordState == "I")?.wFileData;
+            Binary pMFile = _file?.Length > 0 ? ImageUtil.GetThumbnailImage(_file, 750) : null;
+            Binary pSFile = _file?.Length > 0 ? ImageUtil.GetThumbnailImage(_file, 75) : null;
+
             var _lst = this.CRM_Invoke(_dc => _dc.ActionBirthday(
                 pXMLBirthday,
                 pXMLBirthdayGift,
                 pXMLBirthdayGiftImg,
-                pRt.pBirthdayGiftImgLst?.FirstOrDefault()?.wFileData,
+                pOFile,
+                pMFile,
+                pSFile,
                 pRt.bMainCompNo,
                 pRt.bNonceToken,
                 ref _birthdayRid,
@@ -151,31 +176,50 @@ namespace RollsMary.Data.Infos.VIP {
         }
 
         public List<GetBirthdayLstResult> GetBirthdayLst(GetBirthdayLstRt pRt, ref string pMsg) {
+            var _xmlBirthday = new XElement("DataSet");
             var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
-            var _birthday = DateTime.Parse(_xmlFilter.Attribute("pBirthday").Value).Date;
+            var _startDate = DateTime.Parse(_xmlFilter.Attribute("pStartDate").Value).Date;
+            var _endDate = DateTime.Parse(_xmlFilter.Attribute("pEndDate").Value).Date;
             int _year = 0;
             int _month = 0;
             int _day = 0;
             bool _isLeap = false;
 
-            _year = _birthday.Year;
-            _month = _birthday.Month;
-            _day = _birthday.Day;
+            // 把生日時間段拆分成每一天
+            // Tuple: 日曆類型、新曆日期，年、月、日、閏月
+            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
 
-            // 新曆生日
-            _xmlFilter.SetAttributeValue("pSolarYear", _year);
-            _xmlFilter.SetAttributeValue("pSolarMonth", _month);
-            _xmlFilter.SetAttributeValue("pSolarDay", _day);
+            while (_startDate <= _endDate) {
+                _year = _startDate.Year;
+                _month = _startDate.Month;
+                _day = _startDate.Day;
+                _isLeap = false;
 
-            // 舊曆生日
-            this.GetLunarDate(_birthday, out _year, out _month, out _day, out _isLeap);
-            _xmlFilter.SetAttributeValue("pLunarYear", _year);
-            _xmlFilter.SetAttributeValue("pLunarMonth", _month);
-            _xmlFilter.SetAttributeValue("pLunarDay", _day);
-            _xmlFilter.SetAttributeValue("pIsLeapMonth", _isLeap ? 'Y' : 'N');
+                // 新曆生日
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+                // 舊曆生日
+                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+
+                _startDate = _startDate.AddDays(1);
+            }
+
+            foreach (var item in _birthdayLst) {
+                _xmlBirthday.Add(
+                    new XElement("Record",
+                        new XAttribute("pCalendarType", item.Item1),
+                        new XAttribute("pBirthday", item.Item2),
+                        new XAttribute("pYear", item.Item3),
+                        new XAttribute("pMonth", item.Item4),
+                        new XAttribute("pDay", item.Item5),
+                        new XAttribute("pIsLeapMonth", item.Item6)
+                    )
+                );
+            }
 
             var _lst = this.CRM_Invoke(_dc => _dc.GetBirthdayLst(
                 _xmlFilter,
+                _xmlBirthday,
                 pRt.bLangCd,
                 pRt.bPageSize,
                 pRt.bPageNum
@@ -195,7 +239,7 @@ namespace RollsMary.Data.Infos.VIP {
         }
 
         public List<GetAgentFollowForVIPResult> GetAgentFollowForVIP(GetAgentFollowForVIPRt pRt, ref string pMsg) {
-            var _xmlAgentCodeIn = XElement.Parse($"<DataSet>{(pRt.pAgentCodeIn?.Length > 0 ? string.Join("", pRt.pAgentCodeIn.Select(item => $"<Record pAgentCodeIn=\"{item}\"/>")) : null)}</DataSet>");
+            var _xmlAgentCodeIn = XElement.Parse($"<DataSet>{(pRt.pAgentCodeIn?.Length > 0 ? string.Join("", pRt.pAgentCodeIn.Select(item => $"<Record wAgentCodeIn=\"{item}\"/>")) : null)}</DataSet>");
 
             var _lst = this.CRM_Invoke(_dc => _dc.GetAgentFollowForVIP(
                 _xmlAgentCodeIn,
@@ -335,6 +379,106 @@ namespace RollsMary.Data.Infos.VIP {
 
             return _lst;
         }
+
+        public List<GetRptBirthdayResult> GetRptBirthday(GetRptBirthdayRt pRt, ref string pMsg) {
+            var _xmlBirthday = new XElement("DataSet");
+            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
+            var _birthday = DateTime.Parse(_xmlFilter.Attribute("pBirthday").Value);
+            var _startDate = new DateTime(_birthday.Year, _birthday.Month, 1);
+            var _endDate = new DateTime(_birthday.Year, _birthday.Month, 1).AddMonths(1);
+            int _year = 0;
+            int _month = 0;
+            int _day = 0;
+            bool _isLeap = false;
+
+            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
+
+            while (_startDate < _endDate) {
+                _year = _startDate.Year;
+                _month = _startDate.Month;
+                _day = _startDate.Day;
+                _isLeap = false;
+
+                // 新曆生日
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+                // 舊曆生日
+                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+
+                _startDate = _startDate.AddDays(1);
+            }
+
+            foreach (var item in _birthdayLst) {
+                _xmlBirthday.Add(
+                    new XElement("Record",
+                        new XAttribute("pCalendarType", item.Item1),
+                        new XAttribute("pBirthday", item.Item2),
+                        new XAttribute("pYear", item.Item3),
+                        new XAttribute("pMonth", item.Item4),
+                        new XAttribute("pDay", item.Item5),
+                        new XAttribute("pIsLeapMonth", item.Item6)
+                    )
+                );
+            }
+
+            var _lst = this.CRM_Invoke(_dc => _dc.GetRptBirthday(
+                _xmlFilter,
+                _xmlBirthday,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetRptBirthdayApprovalResult> GetRptBirthdayApproval(GetRptBirthdayApprovalRt pRt, ref string pMsg) {
+            var _xmlBirthday = new XElement("DataSet");
+            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
+            var _birthday = DateTime.Parse(_xmlFilter.Attribute("pBirthday").Value);
+            var _startDate = new DateTime(_birthday.Year, _birthday.Month, 1);
+            var _endDate = new DateTime(_birthday.Year, _birthday.Month, 1).AddMonths(1);
+            int _year = 0;
+            int _month = 0;
+            int _day = 0;
+            bool _isLeap = false;
+
+            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
+
+            while (_startDate < _endDate) {
+                _year = _startDate.Year;
+                _month = _startDate.Month;
+                _day = _startDate.Day;
+                _isLeap = false;
+
+                // 新曆生日
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+                // 舊曆生日
+                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+
+                _startDate = _startDate.AddDays(1);
+            }
+
+            foreach (var item in _birthdayLst) {
+                _xmlBirthday.Add(
+                    new XElement("Record",
+                        new XAttribute("pCalendarType", item.Item1),
+                        new XAttribute("pBirthday", item.Item2),
+                        new XAttribute("pYear", item.Item3),
+                        new XAttribute("pMonth", item.Item4),
+                        new XAttribute("pDay", item.Item5),
+                        new XAttribute("pIsLeapMonth", item.Item6)
+                    )
+                );
+            }
+
+            var _lst = this.CRM_Invoke(_dc => _dc.GetRptBirthdayApproval(
+                _xmlFilter,
+                _xmlBirthday,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
         #endregion
 
         #region 文檔
@@ -348,7 +492,7 @@ namespace RollsMary.Data.Infos.VIP {
         }
         #endregion
 
-        #region Private XML Method
+        #region Private Method
         private XElement CastToXML<T>(T pResult, string pRootName, string pNodeName) where T : class {
             XElement _xml = null;
 
@@ -424,9 +568,7 @@ namespace RollsMary.Data.Infos.VIP {
 
             return _attribute;
         }
-        #endregion
 
-        #region Private Method
         private bool GetLunarDate(DateTime datetime, out int year, out int month, out int day, out bool isleap) {
             year = 0;
             month = 0;
@@ -455,41 +597,40 @@ namespace RollsMary.Data.Infos.VIP {
             return false;
         }
         #endregion
-        public List<GetTipsTranFilterResult> GetTipsTranFilter(GetTipsTranFilterRt pRt, ref string pMsg) {
-            List<GetTipsTranFilterResult> _rtnList = new List<GetTipsTranFilterResult>();
 
+        public List<GetTipsTranFilterResult> GetTipsTranFilter(GetTipsTranFilterRt pRt, ref int _RecordCount, ref string pMsg) {
+            List<GetTipsTranFilterResult> _TipsTran_DataSet = new List<GetTipsTranFilterResult>();
+            List<GetTipsTranFilterResult> _rtn_List = new List<GetTipsTranFilterResult>();
             try {
                 using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTipsTranFilter(pRt.wYearMth, pRt.wRefNo, pRt.wRegion, pRt.wTipsTranUsrID, pRt.wTipsTranAgentID, pRt.wStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _TipsTran_DataSet = _dc.GetTipsTranFilter(pRt.wYearMth, pRt.wRefNo, pRt.wRegion, pRt.wTipsTranUsrID, pRt.wTipsTranAgentID, pRt.wStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _RecordCount = _TipsTran_DataSet.GroupBy(a => a.RowID).Select(a => a.First()).Count();
 
-                    foreach (GetTipsTranFilterResult rtnData in _rtnList) {
+                    foreach (GetTipsTranFilterResult rtnData in _TipsTran_DataSet.GroupBy(a => a.RowID).Select(a => a.First())) {
                         rtnData.wVisibleToolTipsAgentLst = Visibility.Collapsed;
                         rtnData.wVisibleToolTipsUsrLst = Visibility.Collapsed;
 
-                        // rtnData.wStatus_display = TipsTranOptLst.OptionsAll.Where(a => a.Key == rtnData.wStatus).Select(a => a.Title).FirstOrDefault();
-                        //  rtnData.wPaymentMethod_display = PaymentMethodOptLst.OptionsAll.Where(a => a.Key == rtnData.wPaymentMethod).Select(a => a.Title).FirstOrDefault();
+                        List<GetTipsTranFilterResult> agentData = new List<GetTipsTranFilterResult>();
+                        agentData = _TipsTran_DataSet.Where(a => a.RowID == rtnData.RowID && a.wdtl_type == "AGENT").ToList();
 
-
+                        List<GetTipsTranFilterResult> staffData = new List<GetTipsTranFilterResult>();
+                        staffData = _TipsTran_DataSet.Where(a => a.RowID == rtnData.RowID && a.wdtl_type == "STAFF").ToList();
 
                         //handle agent list
-                        if (!string.IsNullOrEmpty(rtnData.wAgentLst)) {
-                            List<string> AgentLst = rtnData.wAgentLst.Split(',').ToList();
+                        if (agentData.Count != 0) {
                             rtnData.wAgentLstData = new List<GetTipsTranFilterAgentLst>();
                             rtnData.wAgentLst_Display = new List<string>();
-                            rtnData.wAgentLst_Display_ToolTips_Count = AgentLst.Count - 1;
+                            rtnData.wAgentLst_Display_ToolTips_Count = agentData.Count - 1;
 
-                            foreach (string agentCodeIn in AgentLst) {
-                                GetAgent_ByKeyResult agentdata = _dc.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
-                                if (agentdata != null) {
-                                    rtnData.wAgentLstData.Add(new GetTipsTranFilterAgentLst() {
-                                        wAgentCodeIn = agentdata.wAgentCodeIn,
-                                        wAgentCode = agentdata.wAgentCode,
-                                        wCName = agentdata.wCName
-                                    });
+                            foreach (GetTipsTranFilterResult agent in agentData) {
+                                rtnData.wAgentLstData.Add(new GetTipsTranFilterAgentLst() {
+                                    wAgentCodeIn = agent.wdtl_Agent_wAgentCodeIn,
+                                    wAgentCode = agent.wdtl_Agent_wAgentCode_Display,
+                                    wCName = agent.wdtl_Agent_wCName
+                                });
 
-                                    rtnData.wAgentLst_Display.Add(agentdata.wAgentCode + " | " + agentdata.wCName);
-                                }
+                                rtnData.wAgentLst_Display.Add(agent.wdtl_Agent_wAgentCode_Display + " | " + agent.wdtl_Agent_wCName);
                             }
                             if (rtnData.wAgentLst_Display.Count() > 1) {
                                 foreach (string AgentLstString in rtnData.wAgentLst_Display.Skip(1)) {
@@ -500,22 +641,20 @@ namespace RollsMary.Data.Infos.VIP {
                         }
 
                         //handle user list
-                        if (!string.IsNullOrEmpty(rtnData.wUserLst)) {
-                            List<string> usrLst = rtnData.wUserLst.Split(',').ToList();
+                        if (staffData.Count != 0) {
                             rtnData.wUsrLstData = new List<GetTipsTranFilterUsrLst>();
                             rtnData.wUsrLst_Display = new List<string>();
-                            rtnData.wUsrLst_Display_ToolTips_Count = usrLst.Count - 1;
+                            rtnData.wUsrLst_Display_ToolTips_Count = staffData.Count - 1;
 
-                            foreach (string usrRowID in usrLst) {
-                                GetUsr_ByRowIDResult usrData = _dc.GetUsr_ByRowID(Int32.Parse(usrRowID)).FirstOrDefault();
-                                if (usrData != null) {
-                                    rtnData.wUsrLstData.Add(new GetTipsTranFilterUsrLst() {
-                                        wRowID = usrData.RowID,
-                                        wTitle = usrData.wTitle,
-                                        wCName = usrData.wCName
-                                    });
-                                    rtnData.wUsrLst_Display.Add(usrData.wCName + " | " + usrData.wTitle);
-                                }
+                            foreach (GetTipsTranFilterResult staff in staffData) {
+
+                                rtnData.wUsrLstData.Add(new GetTipsTranFilterUsrLst() {
+                                    wRowID = staff.wdtl_Usr_RowID ?? 0,
+                                    wTitle = staff.wdtl_Usr_wTitle,
+                                    wCName = staff.wdtl_Usr_wCName,
+                                    wUsrId = staff.wdtl_Usr_wUsrId
+                                });
+                                rtnData.wUsrLst_Display.Add(staff.wdtl_Usr_wCName);
                             }
                             if (rtnData.wUsrLst_Display.Count() > 1) {
                                 foreach (string UsrLstString in rtnData.wUsrLst_Display.Skip(1)) {
@@ -524,11 +663,13 @@ namespace RollsMary.Data.Infos.VIP {
                                 rtnData.wVisibleToolTipsUsrLst = Visibility.Visible;
                             } else rtnData.wVisibleToolTipsUsrLst = Visibility.Collapsed;
                         }
+
+                        _rtn_List.Add(rtnData);
                     }
 
                     pMsg = "OK";
                 }
-                return _rtnList;
+                return _rtn_List;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTipsTranFilter", _ex);
@@ -571,7 +712,7 @@ namespace RollsMary.Data.Infos.VIP {
         }
 
 
-        public SetTipsTranResult SetTipsTran(SetTipsTranRt pRt, bool DepositMode, ref string pMsg) {
+        public SetTipsTranResult SetTipsTran(SetTipsTranRt pRt, bool DepositMode, ref string pMsg, char InsertUpdate_Mode = 'I') {
 
             List<SetTipsTranResult> _rtnList = new List<SetTipsTranResult>();
 
@@ -579,7 +720,7 @@ namespace RollsMary.Data.Infos.VIP {
             SetTipsTranDtlResult _rtn_TipsTranDtl = null;
             XElement pXML = null;
             string _pXMLStr = "";
-            char InsertUpdate_Mode = 'I';
+            //char InsertUpdate_Mode = 'I';
             int? errorCode = 0;
             string errorMsg = "";
 
@@ -588,36 +729,51 @@ namespace RollsMary.Data.Infos.VIP {
 
                 //agentList
                 List<GetTipsTranDtlResult> AgentList = new List<GetTipsTranDtlResult>();
-                foreach (AgentLstDataModel AgentCodeIn in pRt.pAgentList) {
-                    GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
-                        RowID = 0,
-                        // wTipsTranRowID = pRt.pRowID,
-                        wType = "AGENT",
-                        wAgentCodeIn = AgentCodeIn.wAgentCodeIn.ToString(),
-                    };
-                    AgentList.Add(TipsTranDtl);
+                if (pRt.pAgentList != null && pRt.pAgentList.Count() > 0) {
+                    foreach (AgentLstDataModel AgentCodeIn in pRt.pAgentList) {
+                        GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                            RowID = 0,
+                            // wTipsTranRowID = pRt.pRowID,
+                            wType = "AGENT",
+                            wAgentCodeIn = AgentCodeIn.wAgentCodeIn.ToString(),
+                        };
+                        AgentList.Add(TipsTranDtl);
+                    }
                 }
 
                 //Staff List
                 List<GetTipsTranDtlResult> StaffList = new List<GetTipsTranDtlResult>();
-                foreach (StaffLstDataModel StaffAgentCodeIn in pRt.pStaffList) {
-                    GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
-                        RowID = 0,
-                        // wTipsTranRowID = pRt.pRowID,
-                        wType = "STAFF",
-                        wUsrRID = StaffAgentCodeIn.wUsrID
-                    };
-                    StaffList.Add(TipsTranDtl);
+                if (pRt.pStaffList != null && pRt.pStaffList.Count() > 0) {
+                    foreach (StaffLstDataModel StaffAgentCodeIn in pRt.pStaffList) {
+                        GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                            RowID = 0,
+                            // wTipsTranRowID = pRt.pRowID,
+                            wType = "STAFF",
+                            wUsrRID = StaffAgentCodeIn.wUsrID
+                        };
+                        StaffList.Add(TipsTranDtl);
+                    }
                 }
 
                 using (TransactionScope trans = new TransactionScope()) {
                     using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
-                        if (pRt.pRowID != null) {
-                            //update
-                            InsertUpdate_Mode = 'U';
 
+
+                        if (pRt.pRowID != null) {
                             //update data
                             GetTipsTranResult TipsTran = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'A').FirstOrDefault();
+                            if (InsertUpdate_Mode == 'D') {
+                                TipsTranLst.Add(TipsTran);
+                                _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _rtn_TipsTran = _dc.SetTipsTran(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                if (errorCode != 0) throw new Exception(errorMsg);
+                                trans.Complete();
+                                return _rtn_TipsTran;
+                            }
+
+                            //update
+                            InsertUpdate_Mode = 'U';
 
                             if (TipsTran == null) {
                                 throw new Exception("Row ID not found");
@@ -722,6 +878,18 @@ namespace RollsMary.Data.Infos.VIP {
                                 wUpdDt = DateTime.Now,
                                 wStatus = pRt.pStatus
                             };
+
+                            if (DepositMode) {
+                                TipsTran.wRefNo = pRt.pRefInvoiceNo;
+                                TipsTran.wCurrCode = pRt.pRefCurrencyCode;
+                                TipsTran.wAmount = pRt.pRefAmount;
+                                TipsTran.wRemark = pRt.pDepositorRemark;
+                                TipsTran.wTranDateTime = DateTime.Now;
+                                TipsTran.wTranBy = pRt.pDepositorUsrId;
+                                TipsTran.wUpdBy = pRt.pUpdUsrId;
+                                TipsTran.wUpdDt = DateTime.Now;
+                                TipsTran.wStatus = pRt.pStatus;
+                            }
 
                             //insert TipsTran table
                             TipsTranLst.Add(TipsTran);
@@ -953,7 +1121,7 @@ namespace RollsMary.Data.Infos.VIP {
             try {
                 using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetVIPRollTran(pRt.pAgendCodeIn, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetVIPRollTran(pRt.pAgendCodeIn, pRt.pInDateTime, pRt.pPageNum, pRt.pPageSize).ToList();
                     pMsg = "OK";
                 }
                 return _rtnList;
@@ -964,220 +1132,212 @@ namespace RollsMary.Data.Infos.VIP {
             }
         }
 
-        #region 生日管理報表
-        public byte[] GetExcelReport(string bToken) {
-            string _msg = "";
-            UtilInfo _ui = new UtilInfo();
-            byte[] _rtnArr = new byte[0];
-            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
-            string _param = _ui.UseAccessToken(bToken, true, ref _msg);
+        public List<GetVIPServiceDtlResult> GetVIPServiceDtl(GetVIPServiceDtlRt pRt, ref string pMsg) {
+            List<GetVIPServiceDtlResult> _rtnList = new List<GetVIPServiceDtlResult>();
 
-            if (!string.IsNullOrWhiteSpace(_param)) {
-                var @params = HttpUtility.ParseQueryString(_param);
-                var reportName = @params["pReport"] is string ? @params["pReport"].ToString() : null;
-                _rtnArr = this.ExportToExcel(reportName, @params);
-
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPServiceDtl(pRt.pRowID, pRt.pVIPServiceRid, pRt.pStatus).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPServiceDtl", _ex);
+                throw new Exception(_ex.Message);
             }
+        }
+        public List<GetVIPServiceDtlByLstFilterResult> GetVIPServiceDtlByLstFilter(GetVIPServiceListRt pRt, ref string pMsg) {
+            List<GetVIPServiceDtlByLstFilterResult> _rtnList = new List<GetVIPServiceDtlByLstFilterResult>();
 
-            return _rtnArr;
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPServiceDtlByLstFilter(pRt.pRowID, pRt.pFromDate, pRt.pToDate, pRt.pAgentCodeIn, pRt.pUsrId).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPServiceDtlByLstFilter", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
 
-        private byte[] ExportToExcel(string pReportName, NameValueCollection @params) {
-            byte[] _rtnArr = new byte[0];
-            Report.IExcelReport report = null;
-            switch (pReportName) {
-                //生日名單
-                case "rBirthdayRpt":
-                    report = new Report.BirthdayReport.BirthdayReport(@params);
-                    break;
-                //禮品卡名單（轉碼少於一億）
-                case "rBirthdayRpt002":
-                    report = new Report.BirthdayReport.BirthdayReport002(@params);
-                    break;
-                // 退款表（澳門）
-                case "rMFMBirthdayRefundRpt":
-                    report = new Report.BirthdayReport.MFMBirthdayRefundReport(@params);
-                    break;
-                //退款表（馬尼拉）
-                case "rMNLBirthdayRefundRpt":
-                    report = new Report.BirthdayReport.MNLBirthdayRefundReport(@params);
-                    break;
-                //批核表（澳門VIP）
-                case "rMFMBirthdayApprovalRpt":
-                    report = new Report.BirthdayReport.MFMBirthdayApprovalReport(@params);
-                    break;
-                //批核表（馬尼拉）
-                case "rMNLBirthdayApprovalRpt":
-                    report = new Report.BirthdayReport.MNLBirthdayApprovalReport(@params);
-                    break;
-                //批核表（星級及玩家）
-                case "rStarBirthdayApprovalRpt":
-                    report = new Report.BirthdayReport.StarBirthdayApprovalReport(@params);
-                    break;
-                default:
-                    break;
-            }
+        public List<GetVIPServiceResult> GetVIPService(GetVIPServiceRt pRt, ref string pMsg) {
+            List<GetVIPServiceResult> _rtnList = new List<GetVIPServiceResult>();
 
-            if (report != null) {
-                _rtnArr = report.ExportExcelReport();
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPService(pRt.pRowID).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPService", _ex);
+                throw new Exception(_ex.Message);
             }
-
-            return _rtnArr;
         }
 
-        public List<GetRptBirthdayResult> GetRptBirthday(GetRptBirthdayRt pRt, ref string pMsg) {
-            var _xmlBirthday = new XElement("DataSet");
-            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
-            var _birthdayYear = int.Parse(_xmlFilter.Attribute("pYear").Value);
-            var _birthdayMonth = int.Parse(_xmlFilter.Attribute("pMonth").Value);
-            var _startDate = new DateTime(_birthdayYear, _birthdayMonth, 1);
-            var _endDate = new DateTime(_birthdayYear, _birthdayMonth, 1).AddMonths(1);
-            int _year = 0;
-            int _month = 0;
-            int _day = 0;
-            bool _isLeap = false;
 
-            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
+        public SUNVIP_SetVIPServiceRecordResult SUNVIP_SetVIPServiceRecord(SUNVIP_SetVIPServiceRecordRt pRt, ref string pMsg) {
+            SUNVIP_SetVIPServiceRecordResult _rtn = new SUNVIP_SetVIPServiceRecordResult();
+            XElement pXML = null;
+            XElement pXMLDtl = null;
+            XElement pStaffXML = null;
+            XElement pAgentXML = null;
 
-            while (_startDate < _endDate) {
-                _year = _startDate.Year;
-                _month = _startDate.Month;
-                _day = _startDate.Day;
-                _isLeap = false;
+            string _pXMLStr = "";
 
-                // 新曆生日
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-                // 舊曆生日
-                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+            int? errorCode = 0;
+            string errorMsg = "";
 
-                _startDate = _startDate.AddDays(1);
+
+            int pCompNo = pRt.CompNo;
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+
+                    _pXMLStr = Transform.ToXML(pRt.GetVIPServiceData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.GetVIPServiceDtlData).InnerXml;
+                    pXMLDtl = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.AgentIdentityData).InnerXml;
+                    pAgentXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.StaffData).InnerXml;
+                    pStaffXML = XElement.Parse(_pXMLStr);
+
+                    _rtn = _dc.SUNVIP_SetVIPServiceRecord(pXML, pXMLDtl, pAgentXML, pStaffXML, pCompNo, pRt.InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+
+                    return _rtn;
+                }
+
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNVIP_SetVIPServiceRecord", _ex);
+                throw new Exception(_ex.Message);
             }
-
-            foreach (var item in _birthdayLst) {
-                _xmlBirthday.Add(
-                    new XElement("Record",
-                        new XAttribute("pCalendarType", item.Item1),
-                        new XAttribute("pBirthday", item.Item2),
-                        new XAttribute("pYear", item.Item3),
-                        new XAttribute("pMonth", item.Item4),
-                        new XAttribute("pDay", item.Item5),
-                        new XAttribute("pIsLeapMonth", item.Item6)
-                    )
-                );
-            }
-
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRptBirthday(
-                _xmlBirthday,
-                _xmlFilter,
-                pRt.pContactWay,
-                "zh-TW"
-            ), pRt, ref pMsg);
-
-            return _lst;
         }
 
-        public List<GetRptBirthdayRefundResult> GetRptBirthdayRefund(GetRptBirthdayRefundRt pRt, ref string pMsg) {
-            var _xmlBirthday = new XElement("DataSet");
-            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
-            var _birthdayYear = int.Parse(_xmlFilter.Attribute("pYear").Value);
-            var _birthdayMonth = int.Parse(_xmlFilter.Attribute("pMonth").Value);
-            var _startDate = new DateTime(_birthdayYear, _birthdayMonth, 1);
-            var _endDate = new DateTime(_birthdayYear, _birthdayMonth, 1).AddMonths(1);
-            int _year = 0;
-            int _month = 0;
-            int _day = 0;
-            bool _isLeap = false;
+        public List<GetRollTranInTouchLstResult> GetRollTranInTouchLst(GetRollTranInTouchLstRt pRt, ref string pMsg) {
+            List<GetRollTranInTouchLstResult> _rtnList = new List<GetRollTranInTouchLstResult>();
 
-            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
-
-            while (_startDate < _endDate) {
-                _year = _startDate.Year;
-                _month = _startDate.Month;
-                _day = _startDate.Day;
-                _isLeap = false;
-
-                // 新曆生日
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-                // 舊曆生日
-                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-
-                _startDate = _startDate.AddDays(1);
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranInTouchLst(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pFromDate, pRt.pToDate, pRt.pStatus).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollTranInTouchLst", _ex);
+                throw new Exception(_ex.Message);
             }
-
-            foreach (var item in _birthdayLst) {
-                _xmlBirthday.Add(
-                    new XElement("Record",
-                        new XAttribute("pCalendarType", item.Item1),
-                        new XAttribute("pBirthday", item.Item2),
-                        new XAttribute("pYear", item.Item3),
-                        new XAttribute("pMonth", item.Item4),
-                        new XAttribute("pDay", item.Item5),
-                        new XAttribute("pIsLeapMonth", item.Item6)
-                    )
-                );
-            }
-
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRptBirthdayRefund(
-                _xmlBirthday,
-                _xmlFilter,
-                "zh-TW"
-            ), pRt, ref pMsg);
-
-            return _lst;
         }
 
-        public List<GetRptBirthdayApprovalResult> GetRptBirthdayApproval(GetRptBirthdayApprovalRt pRt, ref string pMsg) {
-            var _xmlBirthday = new XElement("DataSet");
-            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
-            var _birthdayYear = int.Parse(_xmlFilter.Attribute("pYear").Value);
-            var _birthdayMonth = int.Parse(_xmlFilter.Attribute("pMonth").Value);
-            var _startDate = new DateTime(_birthdayYear, _birthdayMonth, 1);
-            var _endDate = new DateTime(_birthdayYear, _birthdayMonth, 1).AddMonths(1);
-            int _year = 0;
-            int _month = 0;
-            int _day = 0;
-            bool _isLeap = false;
+        public List<GetRollTranInTouchLst_HistoryResult> GetRollTranInTouchLst_History(GetRollTranInTouchLst_HistoryRt pRt, ref string pMsg) {
+            List<GetRollTranInTouchLst_HistoryResult> _rtnList = new List<GetRollTranInTouchLst_HistoryResult>();
 
-            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
-
-            while (_startDate < _endDate) {
-                _year = _startDate.Year;
-                _month = _startDate.Month;
-                _day = _startDate.Day;
-                _isLeap = false;
-
-                // 新曆生日
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-                // 舊曆生日
-                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-
-                _startDate = _startDate.AddDays(1);
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranInTouchLst_History(pRt.pRollTranNo).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollTranInTouchLst_History", _ex);
+                throw new Exception(_ex.Message);
             }
-
-            foreach (var item in _birthdayLst) {
-                _xmlBirthday.Add(
-                    new XElement("Record",
-                        new XAttribute("pCalendarType", item.Item1),
-                        new XAttribute("pBirthday", item.Item2),
-                        new XAttribute("pYear", item.Item3),
-                        new XAttribute("pMonth", item.Item4),
-                        new XAttribute("pDay", item.Item5),
-                        new XAttribute("pIsLeapMonth", item.Item6)
-                    )
-                );
-            }
-
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRptBirthdayApproval(
-                _xmlBirthday,
-                _xmlFilter,
-                "zh-TW"
-            ), pRt, ref pMsg);
-
-            return _lst;
         }
-        #endregion
+
+        public List<GetVIPRealTimeWorkRecordListResult> GetVIPRealTimeWorkRecordList(GetVIPRealTimeWorkRecordListRt pRt, ref string pMsg) {
+            List<GetVIPRealTimeWorkRecordListResult> _rtnList = new List<GetVIPRealTimeWorkRecordListResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPRealTimeWorkRecordList(pRt.pFromDate, pRt.pToDate, pRt.pUsrRid, pRt.pTeamRid, pRt.pLocation, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPRealTimeWorkRecordList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVIPServiceAgentListResult> GetVIPServiceAgentList(GetVIPServiceStaffListRt pRt, ref string pMsg) {
+            List<GetVIPServiceAgentListResult> _rtnList = new List<GetVIPServiceAgentListResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPServiceAgentList(pRt.pTableRowId, pRt.pTableName).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPServiceAgentList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public SUNVIP_SetVIPRealTimeWorkRecordResult SUNVIP_SetVIPRealTimeWorkRecord(SUNVIP_SetVIPRealTimeWorkRecordRt pRt, ref string pMsg) {
+            SUNVIP_SetVIPRealTimeWorkRecordResult _rtn = new SUNVIP_SetVIPRealTimeWorkRecordResult();
+            XElement pXML = null;
+            XElement pXMLDtl = null;
+            XElement pStaffXML = null;
+            XElement pAgentXML = null;
+
+            string _pXMLStr = "";
+
+            int? errorCode = 0;
+            string errorMsg = "";
+
+
+
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+
+                    _pXMLStr = Transform.ToXML(pRt.GetVIPServiceData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.GetVIPServiceDtlData).InnerXml;
+                    pXMLDtl = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.AgentData).InnerXml;
+                    pAgentXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.StaffData).InnerXml;
+                    pStaffXML = XElement.Parse(_pXMLStr);
+
+                    _rtn = _dc.SUNVIP_SetVIPRealTimeWorkRecord(pXML, pXMLDtl, pStaffXML, pAgentXML, pRt.pActionType, ref errorCode, ref errorMsg).FirstOrDefault();
+
+                    return _rtn;
+                }
+
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNVIP_SetVIPRealTimeWorkRecord", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
     }
 }

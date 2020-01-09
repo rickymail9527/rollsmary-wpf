@@ -1,7 +1,4 @@
-﻿using CRM.Booking.BookingService;
-using CRM.Booking.Service;
-using RollsMary.Share.Global;
-using RollsMary.Share.Helper;
+﻿using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.ObjectModel;
@@ -10,54 +7,23 @@ using System.Runtime.CompilerServices;
 
 namespace CRM.Booking.Helper.OptionLst {
     public static class HotelLst {
-        private static GetHotel_BookingResult[] __hotelLst = null;
-        private static GetHotelRp __hotelRp = null;
-
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void Clear() {
-            __hotelLst = null;
-            __hotelRp = null;
-        }
-
         // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> Get(string pRegionCd = null, bool includeAllHotel = true) {
-            if (__hotelLst?.Any() != true) {
-                var _rp = Get();
-                if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __hotelLst = _rp.wLst;
-                } else {
-                    __hotelLst = null;
-                }
-            }
-
-            var _hotelLst = new ObservableCollection<Option>();
-            if (__hotelLst?.Any() == true)
-                _hotelLst.AddRange(__hotelLst.Where(item => string.IsNullOrWhiteSpace(pRegionCd) || item.wRegionCode == pRegionCd).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName })).OrderBy(item => item.Key).ThenBy(item => item.Title);
-
-            if (includeAllHotel)
-                _hotelLst.Insert(0, new Option { Key = "ALL Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle });
+        public static ObservableCollection<Option> Get(string pRegionCd = null, bool includeAllHotel = true, bool onlyBaseHotel = false) {
+            var _rp = Share.Global.OptionLst.HotelLst.Get(' ');
+            var __hotelLst = (_rp?.msg == "OK" && _rp.wLst?.Length > 0) ? _rp.wLst : null;
+            var _hotelLst = !includeAllHotel ? new ObservableCollection<Option>() : new ObservableCollection<Option> { new Option { Key = "ALL Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle, IsEnabled = true } };
+            _hotelLst.AddRange(__hotelLst?.Where(item => (string.IsNullOrWhiteSpace(pRegionCd) || item.wRegion == pRegionCd) && (onlyBaseHotel == false || item.wIsBase == '1') && item.wStatus == 'A').Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName, IsEnabled = item.wStatus == 'A' })).OrderBy(item => item.Key).ThenBy(item => item.Title);
 
             return _hotelLst;
         }
 
+        // 酒店默認扣數櫃檯
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static GetHotelRp Get() {
-            if (__hotelRp == null) {
-                try {
-                    var _rt = new GetHotelRt() {
-                        pStatus = 'A',
-                        bLangCd = LoginInfo.wUsrSysLang,
-                        bPageSize = int.MaxValue,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-
-                    var _repository = new BookingRepository();
-                    __hotelRp = _repository.GetHotel(_rt);
-                } catch { }
-            }
-
-            return __hotelRp;
+        public static long GetDebitServiceCounter(long pHotelRid) {
+            var _rp = Share.Global.OptionLst.HotelLst.Get(' ');
+            var __hotelLst = (_rp?.msg == "OK" && _rp.wLst?.Length > 0) ? _rp.wLst : null;
+            return __hotelLst?.FirstOrDefault(item => item.RowID == pHotelRid)?.wDebitServiceCounter ?? 0;
         }
     }
 }

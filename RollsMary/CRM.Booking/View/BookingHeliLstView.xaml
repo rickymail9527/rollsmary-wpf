@@ -11,53 +11,38 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+
+        <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
     </local:BaseCore.Resources>
 
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock
-                DockPanel.Dock="Top"
-                Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.typeHELICOPTERTICKETBOOKINGLST_Core}" />
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeHELICOPTERTICKETBOOKINGLST_Core}" />
             <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
-            <uc:UcPagerView
-                DockPanel.Dock="Bottom"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
+            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
             <b:ListViewEx
-                x:Name="lvBookingHeli"
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                 b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                b:GridViewSort.PagerObj="{Binding ElementName=lvBookingHeli}"
                 ContextMenu="{StaticResource Template_ContextMenu_All}"
-                ItemsSource="{Binding BookingHeliData}"
+                ItemsSource="{Binding BookingHeliLst, Mode=OneWay}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                ScrollViewer.VerticalScrollBarVisibility="Visible"
-                SelectionMode="Single"
-                Tag="BookingHeliData">
+                ScrollViewer.VerticalScrollBarVisibility="Visible">
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button
-                                            Command="{Binding Path=DataContext.EditBookingHeliCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
-                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button Command="{Binding Path=DataContext.EditBookingHeliCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                         <Button
                                             Command="{Binding Path=DataContext.RemoveBookingHeliCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
                                             IsEnabled="False"
                                             Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                        <Button
-                                            Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
-                                            Style="{StaticResource ButtonStyle_ListView_SMS}" />
+                                        <Button Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_SMS}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
@@ -83,7 +68,7 @@
                         <!--  單號/確認號  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.txtQueryOrderNo}" />
                         <!--  供應商  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBookingLocation, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HELICOPTER_BOOKING_LOCATION'}" Header="{x:Static lang:Lang.txtQueryBookingLocation}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBookingLocation, Converter={StaticResource CRMLookupConverter}, ConverterParameter='HELICOPTER_BOOKING_LOCATION'}" Header="{x:Static lang:Lang.txtQueryBookingLocation}" />
                         <!--  航線  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wRouteFromAndTo}" Header="{x:Static lang:Lang.txtQueryRoute}" />
                         <!--  航班時間  -->
@@ -93,15 +78,12 @@
                         <!--  總值  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryTotalAmt}" />
                         <!--  付款方式  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverter}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
                         <!--  備註  -->
-                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
+                        <GridViewColumn Width="300" Header="{x:Static lang:Lang.txtQueryRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock
-                                        Width="300"
-                                        Text="{Binding wRemark}"
-                                        TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -122,14 +104,11 @@
                         <!--  跟進同事  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                         <!--  經手人  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wUpdByCName"
-                            DisplayMemberBinding="{Binding wUpdByCName}"
-                            Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" b:GridViewSort.PropertyName="wUpdByCName" />
                         <!--  經手日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         <!--  狀態  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HELICOPTER_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='HELICOPTER_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                         <!--  活動代碼  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wEventCodeByName}" Header="{x:Static lang:Lang.txtQueryEventCodeByName}" />
                     </GridView>

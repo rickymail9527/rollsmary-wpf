@@ -64,14 +64,6 @@ namespace CRM.Share.Service {
 
         #endregion
 
-        #region HotelRoom
-
-        Task<GetHotelRoom_ShareRp> GetHotelRoomAsync(GetHotelRoom_ShareRt GetHotelRoomRt);
-
-        GetHotelRoom_ShareRp GetHotelRoom(GetHotelRoom_ShareRt GetHotelRoomRt);
-
-        #endregion
-
         #region RoomAllotment
 
         Task<GetRoomAllotment_ShareRp> GetRoomAllotmentAsync(GetRoomAllotment_ShareRt GetRoomAllotmentRt);
@@ -176,6 +168,8 @@ namespace CRM.Share.Service {
 
         GetSMSAdditionalExpensesBookingRp GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt);
 
+        GetSMSLangByAgentCodeInRp GetSMSLangByAgentCodeIn(GetSMSLangByAgentCodeInRt pRt);
+
         #endregion
 
         #region SMS Template By Prefix
@@ -190,6 +184,10 @@ namespace CRM.Share.Service {
         GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt);
 
         GetSMSSendToSunPeopleForInventoryRp GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt);
+
+        string GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt);
+
+        GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt);
         #endregion
 
         #region Event Code
@@ -264,6 +262,10 @@ namespace CRM.Share.Service {
         GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt);
 
         GetHotelRequestNoForShareRp GetHotelRequestNoForShare(GetHotelRequestNoForShareRt pRt);
+
+        GetPurchaseLotNoForShareRp GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt);
+
+        GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt);
         #endregion
 
         #region get static AirportList
@@ -285,6 +287,12 @@ namespace CRM.Share.Service {
 
         #region GetServiceCounterAllList
         GetServiceCounter_ShareRp GetServiceCounterAllList();
+
+        GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt);
+        #endregion
+
+        #region 戶口跟進人
+        GetAgentFollowLstRp GetAgentFollowLst(GetAgentFollowLstRt pRt);
         #endregion
     }
 }

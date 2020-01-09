@@ -12,6 +12,7 @@ CREATE PROCEDURE [spa].[SetProcessRollTranDtlUpd]
 
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
+				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
 	*/
 )
 AS
@@ -187,13 +188,14 @@ BEGIN
 			ON rt.wTranNo = rtd.wTranNo
 		WHERE rtd.RowID = @dXmlRowId;
 
+		/** marco move 2018/12/22 12:44 (** Move to run after commit) */
+		/*
 		EXEC [util].[spzRecalRollTranDailyAndMonthlyBal]
-		--(
 			@pFRollDateTime		= @dRollDateTime,
 			@pCompNo			= @dCompNo,
 			@pAgentCodeIn		= @dAgentCodeIn,
 			@pRun				= 1
-		--)
+		*/
 
 		IF @pErrCode <> 0 RAISERROR (@pErrMsg, 16, 1);
 
@@ -281,6 +283,26 @@ BEGIN
 				@pShowType = @dShowType,
 				@pUpdBy	= @sUpdBy,
 				@pUpdDt = @sUpdDt
+
+			-- #2 Nick 2018-06-04, spa.SetSettleItemSetGenerate 搬入去eQueProcs
+			DECLARE @sXML XML;
+			SELECT @sXML=
+				(SELECT 
+						@dCompNo as pCompNo,
+						@dCageCodeIn AS pCageCodeIn,
+						@dAgentCodeIn AS pAgentCodeIn,
+						@sYearMth AS pYearMth,
+						@sCurrCode AS pCurrCode,
+						@sFxRate AS pFxRate,
+						@sChipCode AS pChipCode,
+						@sPlayType AS pPlayType,
+						@dShowType AS pShowType,
+						@sUpdBy AS pUpdBy,
+						@sUpdDt AS pUpdDt
+				FOR XML RAW('Record'), ROOT('DataSet'))
+
+			EXEC [spa].[SetQueProcs] 'SETSETTLEITEMSET', @sXML,@pErrCode OUTPUT, @pErrMsg OUTPUT
+			IF @pErrCode <> 0 RAISERROR (@pErrMsg, 16, 1);
 		END		
 
 		-- Recal Day staging table
@@ -301,6 +323,17 @@ BEGIN
 
 		SELECT RowID = RowID FROM @sReturnRowID;
 		COMMIT TRAN
+
+		/** marco move 2018/12/22 12:44 (** Move to run after commit) */
+		-----------------------------
+		EXEC [util].[spzRecalRollTranDailyAndMonthlyBal]
+			@pFRollDateTime		= @dRollDateTime,
+			@pCompNo			= @dCompNo,
+			@pAgentCodeIn		= @dAgentCodeIn,
+			@pRun				= 1
+
+		IF @pErrCode <> 0 RAISERROR (@pErrMsg, 16, 1);
+		-----------------------------
 
 		-----------------------------
 		-- set sqlDependency Notice

@@ -1,5 +1,5 @@
 ﻿
-create PROCEDURE [spq].[GetVisaCollection]
+CREATE PROCEDURE [spq].[GetVisaCollection]
     (
        @pwBookingRid  bigint
     )
@@ -16,7 +16,7 @@ AS
 		etc.wTicCollPoint,
 		etc.wIsCollected,
 		etc.wCollDate,
-		etc.wCollStaff,
+		wCollStaff = u.wCName,
 		etc.wCollRemark,
 		etc.wSeqNo,
 		etc.wCrtDt,
@@ -24,7 +24,8 @@ AS
 		etc.wUpdDt,
 		etc.wUpdBy
         FROM    dbo.eVisaCollection etc         
-		inner join dbo.eBooking eb on eb.RowID = etc.wBookingRid
+		INNER JOIN dbo.eBooking eb on eb.RowID = etc.wBookingRid
+        LEFT JOIN RollsMary.dbo.mUsr u ON etc.wUpdBy = u.RowID
 		WHERE   
 		( @pwBookingRid = ''
             OR @pwBookingRid IS NULL
@@ -32,3 +33,5 @@ AS
         );
 
     END;
+
+    SELECT * FROM dbo.eVisaCollection

@@ -5,7 +5,6 @@ using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
-using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -29,11 +28,7 @@ namespace CRM.Share.ViewModel.Popup {
 
         //Cleanup Action
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
-            if (_ucAgentVM != null) {
-                _ucAgentVM.PropertyChanged -= _UcAgentVM_PropertyChanged;
-                _ucAgentVM.Cleanup();
-            }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupUploadFileViewModel>(TypeKey);
@@ -46,17 +41,6 @@ namespace CRM.Share.ViewModel.Popup {
 
         #region PUBLIC PROPERTY
         public string wRefTable { get; set; }
-
-        private UcAgentViewModel _ucAgentVM;
-        public UcAgentViewModel UcAgentVM {
-            get {
-                if (_ucAgentVM == null) {
-                    _ucAgentVM = new UcAgentViewModel(this.FunctionCd) { wIsEnabled = false };
-                    _ucAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
-                }
-                return _ucAgentVM;
-            }
-        }
 
         private byte[] __wByteFile;
         public byte[] wByteFile {
@@ -162,7 +146,6 @@ namespace CRM.Share.ViewModel.Popup {
                 base.Set_ViewModel();
                 Messenger.Default.Send(new ReinitializeCommandStateMessage());
             }
-            UcAgentVM.wAgentCodeIn = file.wRefRID; // ??
             wFilePath = file.wFile;
             wDesc = file.wDesc;
             wCategory = file.wCategory;
@@ -238,14 +221,6 @@ namespace CRM.Share.ViewModel.Popup {
                 return false;
             }
             return base.Before_SaveCommand();
-        }
-
-        private void _UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wAgentCodeIn") {
-                //ContactResult.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
-                //ContactResult.wContactPersonRID = -1;
-                //Load_ContactPerson(ContactResult.wAgentCodeIn);
-            }
         }
 
         private async void SaveFile() {

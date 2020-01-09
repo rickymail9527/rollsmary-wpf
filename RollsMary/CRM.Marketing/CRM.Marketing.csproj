@@ -192,10 +192,6 @@
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
       <Name>RollsMary.Share</Name>
     </ProjectReference>
-    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
-      <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
-      <Name>RollsMary.SMS</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
@@ -212,9 +208,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetAgentPreferenceRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetBookingRoomByBookingRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetContactTranLstRp.datasource">
@@ -250,6 +243,9 @@
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetCorpEventLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetCorpEventReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetCorpEventRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -280,7 +276,7 @@
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetPromotionSMSAgentLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetRoomBookingDetailsRp.datasource">
+    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetRoomBookingRefNoForMarketingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetRptGiftRp.datasource">
@@ -292,19 +288,7 @@
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetUsers_ByDeptRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetAgentMembershipInfoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetAgentPreferenceRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetAgentRequestSetRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetAuthCustHabitRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetAuthCustRelationshipRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetContactTranParticipantRp.datasource">
@@ -328,34 +312,13 @@
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetCorpEventRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetCounterDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetCounterRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetCounterShiftRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetDeptShiftRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetDiaryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetDocumentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetGiftRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetParentChildRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetPreferenceOptionsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetWorkDiaryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\MarketingService.wsdl" />

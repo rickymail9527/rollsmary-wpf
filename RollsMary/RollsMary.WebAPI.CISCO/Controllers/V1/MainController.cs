@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
+using RollsMary.Data.Infos.IVR;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Models;
@@ -13,6 +14,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
@@ -21,7 +23,10 @@ using static RollsMary.Share.Global.Variable;
 namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
 
     public class MainController : ApiController {
+        IVRInfo _IVRInfo = new IVRInfo();
+
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        public string __csAPI = ConfigurationManager.ConnectionStrings["RollsMaryAPIConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryAPIConnectionString"].ConnectionString;
 
         [HttpPost]
         public string GetVersion() {
@@ -29,8 +34,6 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
             return "v1";
 
         }
-
-
 
         [ActionName("device_notice")]
         [HttpPost]
@@ -59,31 +62,37 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                         wAgentCodeIn = "",
                         wTelExt_In = model.tel_ext ?? "",
                         wTelExt_Out = model.tel_ext ?? "",
-                        wTelNo = model.tel_no,
+                        wTelNo = model.tel_no ?? "",
                         wType = "CALLER_DISPLAY",
                         wStatus = "",
                         wHasIVR = 'N'
                     });
 
-                    string _pXMLStr = Transform.ToXML(_tqLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-
+                    // 昆哥搞既電話系統, 如果係昆哥 call A&J 來既 call, 要跳過eTelRequest
                     int? _code = -1;
                     string _msg = "";
                     long? _rsltRID = -1;
 
-                    _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+                    if ((model.country_code ?? "") == "891" && model.tel_no.Length == 10) {
+                        _rslt.code = "0";
+                        _rslt.msg = "";
+                    } else {
+                        string _pXMLStr = Transform.ToXML(_tqLst).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
 
-                    //Set ePushData
-                    List<PushDataDBModel> _pdLst = new List<PushDataDBModel>();
-                    PushDataDBModel _data = model.GetInsertData();
-                    _data.wDetails = Newtonsoft.Json.JsonConvert.SerializeObject(model);
-                    _data.wStatusCode = "1200";
-                    _pdLst.Add(_data);
-                    _pXMLStr = Transform.ToXML(_pdLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
+                        _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
 
-                    _dc.SetPushData(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+                        //Set ePushData
+                        List<PushDataDBModel> _pdLst = new List<PushDataDBModel>();
+                        PushDataDBModel _data = model.GetInsertData();
+                        _data.wDetails = Newtonsoft.Json.JsonConvert.SerializeObject(model);
+                        _data.wStatusCode = "1200";
+                        _pdLst.Add(_data);
+                        _pXMLStr = Transform.ToXML(_pdLst).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+
+                        _dc.SetPushData(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+                    }
 
                     _rslt.agent_list = _dc.GetAgentByTelNo(model.tel_no, model.country_code).Select(s => s.wCName + "(" + s.wAgentCode_Display + ")").ToList();
 
@@ -176,6 +185,13 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 _rslt.result = "7";
                                 _rslt.code = "0";
                                 _rslt.msg = "";
+
+                                try {
+                                    Task.Run(() => SetApiAuthDone(model.guid));
+                                } catch (Exception) {
+
+                                }
+
                             } else {
                                 model.status = "0006";
                                 _rslt.result = "6";
@@ -243,6 +259,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _symCrpt.Salt = DbLang.wSalt;
 
                             _a.wIVRPwd = _symCrpt.Encrypt(_decryptedPIN);
+                            _a.wUpdBy = _tr.wUpdBy;
 
                             List<GetAgent_ByKeyResult> _aList = new List<GetAgent_ByKeyResult>();
                             _aList.Add(_a);
@@ -373,6 +390,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _symCrpt.Salt = DbLang.wSalt;
 
                             _a.wIVRPwd = _symCrpt.Encrypt(_decryptedPIN);
+                            _a.wUpdBy = _tr.wUpdBy;
 
                             List<GetAgent_ByKeyResult> _aList = new List<GetAgent_ByKeyResult>();
                             _aList.Add(_a);
@@ -477,11 +495,53 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
 
             _XMLStr = Transform.ToXML(_lst).InnerXml;
             _XML = XElement.Parse(_XMLStr);
-            
+
             string _msg = "";
             long? _rsltRID = -1;
 
             pDc.SetPushData(_XML, 'I', 0, "", ref pErrCode, ref _msg, ref _rsltRID);
+        }
+
+        private void SetApiAuthDone(string pGuid) {
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(__cs)) {
+                    int? _setApiErrCode = 0;
+                    string _setApiErrMsg = "";
+                    SetApiAuthDone(pGuid, _dc, ref _setApiErrCode, ref _setApiErrMsg);
+
+                    List<SC_GetRequest_ReferGuidResult> _equest = _dc.SC_GetRequest_ReferGuid(pGuid).ToList();
+
+                    if (_equest.Count() > 0) {
+                        SetRequest _OtherrequestQueryData = JsonConvert.DeserializeObject<SetRequest>(_equest.First().wQueryStr);
+
+                        string _sunlicenseKey = _dc.GetSysTable_ByItemCode("APPIVR_TOKEN").Select(s => s.wValue).FirstOrDefault();
+
+                        SetIVRAction _Sunpostrt = new SetIVRAction();
+
+                        _Sunpostrt.token = _sunlicenseKey;
+                        _Sunpostrt.request_id = _equest.First().wRequestID;
+                        _Sunpostrt.GUID = _OtherrequestQueryData.guid;
+                        _Sunpostrt.agent_codein = String.IsNullOrEmpty(_OtherrequestQueryData.agentcodein_auth) ? _OtherrequestQueryData.agentcodein : _OtherrequestQueryData.agentcodein_auth;
+                        _Sunpostrt.SMS_number = _equest.First().wRequestID.ToString().Substring(6, 8);
+                        _Sunpostrt.action = "T";
+                        _Sunpostrt.verify_digits = _OtherrequestQueryData.verify_digits;
+                        _Sunpostrt.Tel_code = _OtherrequestQueryData.dial_code;
+                        _Sunpostrt.Tel = _OtherrequestQueryData.tel;
+
+                        _IVRInfo.SetIVRAction(_Sunpostrt);
+
+                    }
+                }
+
+            } catch (Exception ex) {
+                ex.ToString();
+            }
+        }
+
+
+
+        private void SetApiAuthDone(string pGuid, CoreDataContext pDc, ref int? pErrCode, ref string pErrMsg) {
+            pDc.SetApiAuthDone_ReferGuid(pGuid, "", 'Y', "", ref pErrCode, ref pErrMsg);
         }
 
         [ActionName("get_caller_info")]
@@ -490,7 +550,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
             GetCallerInfoResultModel _rtn = new GetCallerInfoResultModel();
             bool _isValid = true;
             try {
-                using (CoreDataContext _dc = new CoreDataContext(__cs)) {
+                using (CoreDataContext _dc = new CoreDataContext(__csAPI)) {
                     string _ciscoKey = _dc.GetSysTable_ByItemCode("CISCO_LICENSE_KEY").Select(s => s.wValue).FirstOrDefault() ?? "";
                     //Data.RequestModels.WebApi.SC_GetCallerInfoRt _rp = JsonConvert.DeserializeObject<Data.RequestModels.WebApi.SC_GetCallerInfoRt>(pData);
 
@@ -522,95 +582,88 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                         _isValid = false;
                     }
                     if (_isValid) {
-
-                        List<SC_GetCallerInfoResult> _resultLst = _dc.SC_GetCallerInfo(model.wDialCode, model.wTel).ToList();
-
                         //data_list
                         List<CallerInfoDataLst> rtnLst = new List<CallerInfoDataLst>();
 
-                        if (_resultLst != null && _resultLst.Count() > 0) {
+                        int? _errCode = 0;
+                        string _errMsg = "";
 
-                            SC_GetCallerInfoResult _result = _resultLst.FirstOrDefault();
-
+                        GetCallerInfo_StaffResultModel _resultStaff = GetCallerStaffInfo(new GetCallerInfo_StaffModel { pNumber = model.wDialCode + model.wTel }, ref _errCode, ref _errMsg).FirstOrDefault();
+                        if (_resultStaff != null) {
                             rtnLst.Add(new CallerInfoDataLst {
 
-                                wType = _result.wType,
-                                wTel = _result.wTel,
-                                wAgentCode = _result.wAgentCode,
-                                wCName = _result.wCName,
-                                wAgent_identity = Share.Global.OptionLst.AgentIdentifyLst.Options.Where(p => p.Key.Equals(_result.wAgent_identity)).Select(x => x.Title).FirstOrDefault().ToString(),
-                                wAgentIdentityRemark = _result.wAgentIdentityRemark,
-                                wStaffCName = "",
-                                wStaffExtNo = "",
-                                wStaffTitle = "",
-                                wStaffDept = "",
-                                wLang = _result.wLang,
-                                wSex = _result.wSex.ToString(),
+                                wType = "staff",
+                                wTel = _resultStaff.Number,
+                                wAgentCode = "",
+                                wCName = "",
+                                wAgent_identity = "",
+                                wAgentIdentityRemark = "",
+                                wStaffCName = _resultStaff.Name,
+                                //wStaffExtNo = _rp.pDialCode,
+                                wStaffTitle = _resultStaff.Title,
+                                wStaffDept = _resultStaff.Department,
+                                wLang = _resultStaff.Language,
+                                wSex = _resultStaff.Gender,
+                                wAccountType = string.Empty,
+                                wAccountTypeName = string.Empty,
+                                wIsHighlyValued = "N",
+                                wIsAuCar = "N",
+                                wIsFreezeService = "N",
                                 wRecordCount = 1
                             });
 
-
-                            //result
                             _rtn.GetCallerInfoDataLst = rtnLst;
 
-
                         } else {
-                            int? _errCode = 0;
-                            string _errMsg = "";
+                            List<SC_GetCallerInfoResult> _resultLst = _dc.SC_GetCallerInfo(model.wDialCode, model.wTel).ToList();
 
-                            GetCallerInfo_StaffResultModel _result = GetCallerStaffInfo(new GetCallerInfo_StaffModel { pNumber = model.wDialCode + model.wTel }, ref _errCode, ref _errMsg).FirstOrDefault();
+                            if (_resultLst != null && _resultLst.Count() > 0) {
 
+                                SC_GetCallerInfoResult _result = _resultLst.FirstOrDefault();
 
-
-
-                            if (_result != null) {
                                 rtnLst.Add(new CallerInfoDataLst {
 
-                                    wType = "staff",
-                                    wTel = _result.Number,
-                                    wAgentCode = "",
-                                    wCName = "",
-                                    wAgent_identity = "",
-                                    wAgentIdentityRemark = "",
-                                    wStaffCName = _result.Name,
-                                    //wStaffExtNo = _rp.pDialCode,
-                                    wStaffTitle = _result.Title,
-                                    wStaffDept = _result.Department,
-                                    wLang = _result.Language,
-                                    wSex = _result.Gender,
+                                    wType = _result.wType,
+                                    wTel = _result.wTel,
+                                    wAgentCode = _result.wAgentCode,
+                                    wCName = _result.wCName,
+                                    wAgent_identity = Share.Global.OptionLst.AgentIdentifyLst.OptionsV2.Where(p => p.Key.Equals(_result.wAgent_identity)).Select(x => x.Title).FirstOrDefault().ToString(),
+                                    wAgentIdentityRemark = _result.wAgentIdentityRemark,
+                                    wStaffCName = "",
+                                    wStaffExtNo = "",
+                                    wStaffTitle = "",
+                                    wStaffDept = "",
+                                    wLang = _result.wLang,
+                                    wSex = _result.wSex.ToString(),
+                                    wAccountType = _result.wAccountType,
+                                    wAccountTypeName = _result.wAccountTypeName,
+                                    wIsHighlyValued = _result.wIsHighlyValued,
+                                    wIsAuCar = _result.wIsAuCar,
+                                    wIsFreezeService = _result.wIsFreezeService,
                                     wRecordCount = 1
                                 });
 
+                                //result
                                 _rtn.GetCallerInfoDataLst = rtnLst;
-
                             }
 
-
-
                         }
-
 
                         if (_rtn.GetCallerInfoDataLst != null) {
                             _rtn.wCode = "0";
                             _rtn.wMsg = "Success";
-
                         } else {
                             _rtn.wCode = "51002";
                             _rtn.wMsg += "No record found";
                         }
                     }
                 }
-
             } catch (Exception ex) {
                 _rtn.wCode = "70001";
                 _rtn.wMsg += ex.Message;
             }
             return Json(_rtn);
         }
-
-
-
-
 
         public List<GetCallerInfo_StaffResultModel> GetCallerStaffInfo(GetCallerInfo_StaffModel _request, ref int? pErrCode, ref string pErrMsg) {
             List<GetCallerInfo_StaffResultModel> _resObj = new List<GetCallerInfo_StaffResultModel>();
@@ -703,6 +756,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
 
             return Json(_rtn);
         }
+
 
     }
 }

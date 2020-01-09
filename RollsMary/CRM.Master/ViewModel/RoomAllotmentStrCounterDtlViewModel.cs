@@ -4,183 +4,145 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Master.ViewModel {
-    /// <summary>
-    /// CRM > 基本管理 > 證件簽發地管理
-    /// </summary>
     public class RoomAllotmentStrCounterDtlViewModel : ViewModelBase {
+        #region CLEANUP
         public override void Cleanup() {
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomAllotmentStrCounterDtlViewModel>(TypeKey);
             /**************************************************************/
         }
-        #region private properties
-        private IMasterRepository __repository;
-        #endregion private properties
+        #endregion
 
-        private List<SetServiceCounterAllotmentResult> __strCounterAllotmentLst;
-        public List<SetServiceCounterAllotmentResult> StrCounterAllotmentLst {
-            get { return __strCounterAllotmentLst; }
-            set {
-                Set(() => StrCounterAllotmentLst, ref __strCounterAllotmentLst, value);
-                RaisePropertyChanged("StrCounterAllotmentLst");
-            }
+        #region PRIVATE FIELDS
+        private IMasterRepository __repository;
+        #endregion
+
+        #region PROPERTY
+        private ObservableCollection<GetServiceCounterResult> __selectedStrCounterLst;
+        public ObservableCollection<GetServiceCounterResult> SelectedStrCounterLst {
+            get { return __selectedStrCounterLst; }
+            set { Set(() => SelectedStrCounterLst, ref __selectedStrCounterLst, value); }
         }
 
+        private List<GetServiceCounterResult> __strCounterLst;
+        public List<GetServiceCounterResult> StrCounterLst {
+            get { return __strCounterLst; }
+            set { Set(() => StrCounterLst, ref __strCounterLst, value); }
+        }
+        #endregion
+
+        #region CONSTRUCTOR
         public RoomAllotmentStrCounterDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
-            StrCounterLst = new ObservableCollection<GetServiceCounterResult>();
         }
+        #endregion
 
+        #region OVERRIDE
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROOMALLOTMENTSERVICECOUNTERDTL;
             ModuleTitle = "ROOMALLOTMENTSERVICECOUNTERDTL";
             TitleName = Lang.typeROOMALLOTMENTSERVICECOUNTERDTL_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
-            StrCounterAllotmentLst = new List<SetServiceCounterAllotmentResult>();
-            LoadData();
-            base.Preload();
+            StrCounterLst = new List<GetServiceCounterResult>();
+            SelectedStrCounterLst = new ObservableCollection<GetServiceCounterResult>();
+
+            OnLoaded();
         }
 
-        private List<GetServiceCounterResult> __strCounterLstData;
-        public List<GetServiceCounterResult> StrCounterLstData {
-            get { return __strCounterLstData; }
-            set { Set(() => StrCounterLstData, ref __strCounterLstData, value); }
-        }
-
-        private ObservableCollection<GetServiceCounterResult> __strCounterLst;
-        public ObservableCollection<GetServiceCounterResult> StrCounterLst {
-            get { return __strCounterLst; }
-            set { Set(() => StrCounterLst, ref __strCounterLst, value); }
-        }
-
-
-        private ICommand _isSelect;
-        public ICommand IsSelect {
-            get {
-                if (_isSelect == null) {
-                    _isSelect = new RelayCommand<object>((param) => SelectedData(param));
-                }
-                return _isSelect;
-            }
-
-        }
-
-        private void SelectedData(object pRecord) {
-            ModelBase _param = new ModelBase();
-            _param.bData = pRecord;
-            ParamOut = _param;
-
-            GetServiceCounterResult result = (GetServiceCounterResult)pRecord;
-            if (StrCounterLst.Contains(result) == false) {
-                StrCounterLst.Add(result);
-            } else if (StrCounterLst.Contains(result) == true) {
-                StrCounterLst.Remove(result);
-            }
-        }
-
-        private ICommand _okCommand;
-        public ICommand OkCommand {
-            get {
-                if (_okCommand == null) {
-                    _okCommand = new RelayCommand<object>((param) => OkCommandFunc(param));
-                }
-                return _okCommand;
-            }
-
-        }
-
-        private void OkCommandFunc(object pRecord) {
-            SetStrCounterAllotmentObject();
-            ParamIn.bData = StrCounterAllotmentLst;
-            ParamOut = ParamIn;
-            Run_CloseCommand(true);
-        }
-
-        private ICommand _cancelCommand;
-        public ICommand CancelCommand {
-            get {
-                if (_cancelCommand == null) {
-                    _cancelCommand = new RelayCommand<object>((param) => CancelCommandFunc());
-                }
-                return _cancelCommand;
-            }
-
-        }
-
-        private void CancelCommandFunc() {
-            Run_CloseCommand();
-        }
-
-        #region function
-        private void LoadData() {
+        private async void OnLoaded() {
             IsBusy = true;
+
             try {
-                GetServiceCounterRt _rt = new GetServiceCounterRt() {
+                var _rt = new GetServiceCounterRt() {
                     pStatus = 'A',
                     bPageNum = 1,
-                    bPageSize = 999,
+                    bPageSize = int.MaxValue,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetServiceCounterRp _u = __repository.GetServiceCounter(_rt);
-                if (_u.msg == "OK" && _u.wRecordCount > 0) {
-                    ObservableCollection<SetServiceCounterAllotmentResult> temp = ParamIn.bData as ObservableCollection<SetServiceCounterAllotmentResult>;
-                    StrCounterLstData = new List<GetServiceCounterResult>();
-                    foreach (var item in _u.wLst) {
-                        if ((temp == null) || ((temp != null) && (!(temp.Any(t => t.wCounterRid == item.RowID))))) {
-                            StrCounterLstData.Add(item);
-                        }
-                    }
 
-                    //StrCounterLstData = _u.wLst.ToList();                    
+                var _rp = await Task.Run(() => __repository.GetServiceCounter(_rt));
+                if (_rp?.msg == "OK") {
+                    var _existCounter = ParamIn.bData as ObservableCollection<SetServiceCounterAllotmentResult>;
+
+                    StrCounterLst.AddRange(_rp.wLst?.Where(item => _existCounter?.Any(x => x.wCounterRid == item.RowID) != true));
                 }
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             } finally {
                 IsBusy = false;
             }
         }
+        #endregion
 
-        private void SetStrCounterAllotmentObject() {
-            if (StrCounterLst != null && StrCounterLst.Count > 0) {
-                SetServiceCounterAllotmentResult result;
-                foreach (GetServiceCounterResult item in StrCounterLst) {
-                    result = new SetServiceCounterAllotmentResult();
-                    result.wName = item.wName;
-                    result.wCode = item.wCode;
-                    result.wCounterRid = item.RowID;
-                    result.wCurrCode = item.wCurrCode;
-                    result.wCrtBy = item.wCrtBy;
-                    result.wCrtDt = item.wCrtDt;
-                    result.wUpdBy = item.wUpdBy;
-                    result.wUpdDt = item.wUpdDt;
-                    result.wDefaultHotelCode = item.wDefaultHotelCode;
-                    result.wRegion = item.wRegion;
-                    result.wRemark = item.wRemark;
-                    if (item.wRollexCompNo != null)
-                        result.wRollexCompNo = (int)item.wRollexCompNo;
-                    result.wSeqNo = item.wSeqNo;
-                    if (item.wSmsRoomID != null)
-                        result.wSmsRoomID = (int)item.wSmsRoomID;
-                    result.wStatus = item.wStatus;
-                    StrCounterAllotmentLst.Add(result);
-                }
+        #region COMMAND
+        private ICommand __selectedCommand;
+        public ICommand SelectedCommand {
+            get { return __selectedCommand ?? (__selectedCommand = new RelayCommand<GetServiceCounterResult>(SelectedData)); }
+        }
+
+        private void SelectedData(GetServiceCounterResult result) {
+            if (SelectedStrCounterLst.Contains(result) == false) {
+                SelectedStrCounterLst.Add(result);
+            } else if (SelectedStrCounterLst.Contains(result) == true) {
+                SelectedStrCounterLst.Remove(result);
             }
         }
+
+        private ICommand __okCommand;
+        public ICommand OKCommand {
+            get { return __okCommand ?? (__okCommand = new RelayCommand<object>(OkCommandFunc)); }
+        }
+
+        private void OkCommandFunc(object pRecord) {
+            ParamIn.bData = SetStrCounterAllotment();
+            ParamOut = ParamIn;
+
+            Run_CloseCommand(true);
+        }
+
+        private ICommand __cancelCommand;
+        public ICommand CancelCommand {
+            get { return __cancelCommand ?? (__cancelCommand = new RelayCommand(Run_CloseCommand)); }
+        }
         #endregion
+
+        private List<SetServiceCounterAllotmentResult> SetStrCounterAllotment() {
+            var _lst = new List<SetServiceCounterAllotmentResult>();
+
+            _lst.AddRange(SelectedStrCounterLst?.Select(item => new SetServiceCounterAllotmentResult {
+                wName = item.wName,
+                wCode = item.wCode,
+                wCounterRid = item.RowID,
+                wCurrCode = item.wCurrCode,
+                wCrtBy = item.wCrtBy,
+                wCrtDt = item.wCrtDt,
+                wUpdBy = item.wUpdBy,
+                wUpdDt = item.wUpdDt,
+                wDefaultHotelCode = item.wDefaultHotelCode,
+                wRegion = item.wRegion,
+                wRemark = item.wRemark,
+                wRollexCompNo = item.wRollexCompNo,
+                wSeqNo = item.wSeqNo,
+                wSmsRoomID = item.wSmsRoomID ?? 0,
+                wStatus = item.wStatus
+            }));
+
+            return _lst;
+        }
     }
 }

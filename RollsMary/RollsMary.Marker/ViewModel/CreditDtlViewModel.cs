@@ -1,7 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marker.MarkerService;
-using RollsMary.Marker.Model;
 using RollsMary.Marker.Service;
 using RollsMary.Marker.View;
 using RollsMary.Share.Global;
@@ -28,12 +27,13 @@ namespace RollsMary.Marker.ViewModel {
         #region private properties
         private IMarkerRepository __repository;
         private bool __IsAgentSummary = false;
+        private string __ApplicationRefRID;
         #endregion private properties
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.CREDITDTL;
-            //ModuleTitle = "Currency Rate";
+            //ModuleTitle = "Currency Rate";IsNotCentralCredit
             SetDtlTitleName(Lang.typeCREDITDTL_Core);
             base.Set_ViewModel();
         }
@@ -48,12 +48,19 @@ namespace RollsMary.Marker.ViewModel {
             CreditTranURemarkOptList = new ObservableCollection<Option>(CreditTranURemarkOpt.Options);
             IsNew = PageActionType.HasFlag(ActionType.INSERT);
             LoadSysTable();
+            IsNotCentralCredit = !Check_RoleFunction("CENTRALCENTRE", FunctionCd);
             if (ParamIn != null) {
                 if (ParamIn.bFunctionCd == ViewModelCode.AGENT_SUMMARY) {
                     __IsAgentSummary = true;
                     __prevCurrCode = "HKD";
                     LoadCreditTran(ParamIn.bAgentCodeIn, "HKD");
                     //LoadCreditTran
+                }
+                if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL) {
+                    __IsAgentSummary = true;
+                    __ApplicationRefRID = ParamIn.bRefNo;
+                    __prevCurrCode = ParamIn.bCurrCode;
+                    LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
                 }
             }
             UcAgentCodeVM.wIsEnabled = IsNew;//wIsEnabled must be set before UcAgentCodeVM.wAgentCodeIn Set to avoid show agent remark in edit
@@ -190,6 +197,12 @@ namespace RollsMary.Marker.ViewModel {
                 Set(() => IsPresetVisibility, ref _isPresetVisibility, value);
             }
         }
+
+        private bool __isNotCentralCredit;
+        public bool IsNotCentralCredit {
+            get { return __isNotCentralCredit; }
+            set { Set(() => IsNotCentralCredit, ref __isNotCentralCredit, value); }
+        }
         #endregion
 
         #region ICommand
@@ -315,6 +328,15 @@ namespace RollsMary.Marker.ViewModel {
                 CreditTranData.wCreditExpiryDate = obj.wCreditExpiryDate;
                 CreditTranData.wIsDirectCreditAcc = obj.wIsDirectCreditAcc;
                 CreditTranData.wExtGrpCreditAmtOrg = CreditTranData.wExtGrpCreditAmt = obj.wExtGrpCreditAmt;
+                CreditTranData.wPokerCreditAmtOrg = CreditTranData.wPokerCreditAmt = obj.wPokerCreditAmt;
+                CreditTranData.wPokerPropsCreditAmtOrg = CreditTranData.wPokerPropsCreditAmt = obj.wPokerPropsCreditAmt;
+                CreditTranData.wIsPokerPropsUnlimit = obj.wIsPokerPropsUnlimit;
+                CreditTranData.wPokerPropsUnlimit = obj.wIsPokerPropsUnlimit ? 'Y' : 'N';
+                CreditTranData.wCreditPresetAmt = obj.wCreditPresetAmt;
+                if (!IsNotCentralCredit) {
+                    CreditTranData.wUpdBy = obj.wUpdBy;
+                    CreditTranData.wUpdDt = obj.wUpdDt;
+                }
 
                 //CreditTranData.wCreditAmtDiff = 0;
                 //CreditTranData.wCreditCapitalAmtDiff = 0;
@@ -468,9 +490,11 @@ namespace RollsMary.Marker.ViewModel {
             CreditTranData.wEName = "X";
             CreditTranData.wLineGrp = "X";
             CreditTranData.wAllLevelAgentCodeIn = "X";
-            CreditTranData.wUpdBy = base.UpdateUserRid ?? 0;
+            if (IsNotCentralCredit) {
+                CreditTranData.wUpdBy = base.UpdateUserRid ?? 0;
+                CreditTranData.wUpdDt = DateTime.UtcNow.AddHours(8);
+            }
             CreditTranData.wAuthBy = base.UpdateAuthRid ?? 0;
-            CreditTranData.wUpdDt = DateTime.UtcNow.AddHours(8);
             CreditTranData.wCurrCode = wCurrCode;
             if (CreditTranURemarkOptList.Any(x => x.IsSelected)) {
                 CreditTranData.wURemark = String.Join(",", CreditTranURemarkOptList.Where(x => x.IsSelected).Select(x => x.Key));
@@ -507,11 +531,11 @@ namespace RollsMary.Marker.ViewModel {
 
         private void PopupCreditTranTmp(long pRowID, ActionType pActionType) {
             CreatePopup(typeof(CreditDtlPresetView), "CreditDtlPresetView",
-                    new CreditDtlPresetModel {
+                    new ModelBase {
                         bAgentCodeIn = UcAgentCodeVM.wAgentCodeIn,
                         bRowID = pRowID,
                         bActionType = pActionType,
-                        pCurrCode = CreditTranData.wCurrCode
+                        bCurrCode = CreditTranData.wCurrCode
                     },
                     true, pActionType);
         }
@@ -688,12 +712,42 @@ namespace RollsMary.Marker.ViewModel {
         private async void SaveData() {
             //var s = CreditTranData;
 
-            CreditTranData.wUpdBy = UpdateUserRid;
-            CreditTranData.wAuthBy = UpdateAuthRid;
+            if (IsNotCentralCredit) {
+                CreditTranData.wUpdBy = UpdateUserRid;
+                CreditTranData.wAuthBy = UpdateAuthRid;
+            }
+
+            __ApplicationRefRID = "10000000010002";
+            if (__ApplicationRefRID != null) {
+                CreditTranData.wCreditAppRid = long.Parse(__ApplicationRefRID);
+            }
+            CreditTranData.wPokerPropsUnlimit = CreditTranData.wIsPokerPropsUnlimit ? 'Y' : 'N';
+            CreditTranData.wCentralCreditUpdBy = (IsNotCentralCredit) ? null : UpdateUserRid;
+            CreditTranData.wCentralCreditUpdDt = (IsNotCentralCredit) ? (DateTime?)null : DateTime.UtcNow.AddHours(8);
 
             IsBusy = true;
             try {
                 Set_CommandEnable(CommandLst.SaveCommand, false, true);
+                if ((CreditTranData.wCreditAmtDiff < 0 || CreditTranData.wCreditCapitalAmt < 0) && SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_SPECIALCREATEACCT" && x.wValue == "Y").Any()) {
+                    //2018-07-27 OP#20576,會籍開戶條件，需要有條件1的轉碼數才可以取消批額
+                    //澳門: 開戶24小時內 >= HKD 10萬轉碼 
+                    //菲律賓: 開戶24小時內 >= PHP 50萬轉碼 
+                    //柬埔寨: 開戶24小時內 >= USD 1萬 
+                    CheckAgentIsCanCancelCreditRp _checkRp = await __repository.CheckAgentIsCanCancelCredit(new CheckAgentIsCanCancelCreditRt() { pAgentCodeIn = CreditTranData.wAgentCodeIn });
+                    if (_checkRp.msg == "OK") {
+                        if (_checkRp.wRecordCount > 0) {
+                            CheckAgentIsCanCancelCreditResult _checkResult = _checkRp.wLst.FirstOrDefault();
+                            if (_checkResult != null && _checkResult.wIsCanCancel == "N") {
+                                ShowMessage(DialogType.Information, Lang.global_msgCannotCancelCredit);
+                                return;
+                            }
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _checkRp.msg);
+                        return;
+                    }
+                }
+
                 string _rp = await __repository.SetCreditTran(CreditTranData, ActionType.INSERT);
                 if (_rp == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);

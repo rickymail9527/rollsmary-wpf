@@ -30,5 +30,7 @@ namespace RollsMary.Share.Models.SMS {
         public string wAuthByCName { get; set; }
 
         public DateTime wUpdDt { get; set; }
+
+        public string wRatioStr { get; set; }
     }
 }

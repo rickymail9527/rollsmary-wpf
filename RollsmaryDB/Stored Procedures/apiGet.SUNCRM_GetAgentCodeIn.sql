@@ -21,14 +21,16 @@ BEGIN
 	DECLARE @sSearchMode INT = '0' --0 = 100% match | 1 = '%XXX' | 2 = 'XXX%' | 3 = '%XXX%'
 	DECLARE @sSearchName CHAR(1) = 'N' -- Y 唔洗搵股東 | N + LEVEL 1/2 就搵股東
 
-	--DECLARE @rtn AS TABLE (
-	--   wAgentCodeIn VARCHAR(14),
-	--   wAgentCode_Display  NVARCHAR(30),
-	--   wCName	 NVARCHAR(30),
-	--   wMDBOSS_CName   NVARCHAR(30),
-	--   wIsResponsibleAgent CHAR(1) NOT NULL
-	--)
-	--SELECT * FROM @rtn;
+	/*
+	DECLARE @rtn AS TABLE (
+	   wAgentCodeIn VARCHAR(14),
+	   wAgentCode_Display  NVARCHAR(30),
+	   wCName	 NVARCHAR(50),
+	   wMDBOSS_CName   NVARCHAR(30),
+	   wIsResponsibleAgent CHAR(1) NOT NULL
+	)
+	SELECT * FROM @rtn;
+	--*/
 
 	--Check Saerch Mode
 	IF @pIsAllowWildcardSearch = 'Y'
@@ -209,7 +211,8 @@ BEGIN
 	AND ma.wAgentCodeIn = maa.wUpLvlAgentCodeIn
 	AND maa.wStatus = 'A'
 	LEFT JOIN cteAgentFollow AS caf
-	ON caf.wAgentCodeIn = al.wAgentCodeIn	
+	ON caf.wAgentCodeIn = al.wAgentCodeIn
+	WHERE ma.wAgentLevel > 2
 	ORDER BY ma.wAgentCode_Old
 
 END

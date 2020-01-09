@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.CommandWpf;
 using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -147,25 +148,47 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             }
         }
 
-        private ICommand __AppointDinnerCommand;
-        public ICommand AppointDinnerCommand {
+        //private ICommand __AppointDinnerCommand;
+        //public ICommand AppointDinnerCommand {
+        //    get {
+        //        if (__AppointDinnerCommand == null) {
+        //            __AppointDinnerCommand = new RelayCommand<object>((param) => OnAppointDinnerCommand(param));
+        //        }
+        //        return __AppointDinnerCommand;
+        //    }
+        //}
+
+        private ICommand __EditMDAgentCommand;
+        public ICommand EditMDAgentCommand {
             get {
-                if (__AppointDinnerCommand == null) {
-                    __AppointDinnerCommand = new RelayCommand<object>((param) => OnAppointDinnerCommand(param));
+                if (__EditMDAgentCommand == null) {
+                    __EditMDAgentCommand = new RelayCommand<object>((param) => OnEditMDAgent(param));
                 }
-                return __AppointDinnerCommand;
+                return __EditMDAgentCommand;
             }
         }
 
-        private ICommand __AddAppointDinnerCommand;
-        public ICommand AddAppointDinnerCommand {
+
+        //private ICommand __AddAppointDinnerCommand;
+        //public ICommand AddAppointDinnerCommand {
+        //    get {
+        //        if (__AddAppointDinnerCommand == null) {
+        //            __AddAppointDinnerCommand = new RelayCommand<object>((param) => AddAppointDinnerCommandAction());
+        //        }
+        //        return __AddAppointDinnerCommand;
+        //    }
+        //}
+
+        private ICommand __GiftManageCommand;
+        public ICommand GiftManageCommand {
             get {
-                if (__AddAppointDinnerCommand == null) {
-                    __AddAppointDinnerCommand = new RelayCommand<object>((param) => AddAppointDinnerCommandAction());
+                if (__GiftManageCommand == null) {
+                    __GiftManageCommand = new RelayCommand<object>((param) => GiftManageCommandAction(param));
                 }
-                return __AddAppointDinnerCommand;
+                return __GiftManageCommand;
             }
         }
+
 
 
         private RelayCommand<object> __ShowMDBossCommand;
@@ -553,13 +576,43 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             CreatePopup_ContactTranLstView(AgentResult.wAgentCodeIn);
         }
 
-        private void OnAppointDinnerCommand(object pRecord) {
+        //private void OnAppointDinnerCommand(object pRecord) {
+        //    GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
+        //    CreatePopup_AgentAppointDinnerView(AgentResult);
+        //}
+
+        private void OnEditMDAgent(object pRecord) {
             GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
-            CreatePopup_AgentAppointDinnerView(AgentResult);
+            //CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, true, ActionType.EDIT, true, true, true);
+            //CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn });
+
+            //CreatePopup(typeof(RollsMary.Base.View.Popup.PopupRemarkView), "", new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0, bAgentCodeIn = AgentResult.wAgentCodeIn }, false, ActionType.NONE, true, false, true, ScrollBarVisibility.Hidden);
+            //CreatePopup_MDAgentInfo(AgentResult.wAgentCodeIn);
+
+            MDAgentInfoModel _mdAgentInfoModel = new MDAgentInfoModel {
+                AgentCodeIn = AgentResult.wAgentCodeIn,
+                AgentCode_Display = AgentResult.wAgentCode_Display,
+                AgentCName = AgentResult.wCName
+            };
+
+            CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.PopUp.PopUpMDAgentInfoDtlCefView", "PopUpMDAgentInfoDtlCefView", new ModelBase() { bData = _mdAgentInfoModel }, true, ActionType.UPDATE, true, false);
         }
 
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pFunctionCd) {
+                case ViewModelCode.MDAGENTINFODTL:
+                    CreatePage("RollsMary.Marketing.dll", "RollsMary.Marketing.View.MDAgentInfoDtlView", ViewModelCode.MDAGENTINFODTL, new ModelBase() { bAgentCodeIn = pParam.bAgentCodeIn });
+                    break;
+            }
+        }
         private void AddAppointDinnerCommandAction() {
             CreatePopup_AgentAppointDinnerView();
+        }
+
+        private void GiftManageCommandAction(object pRecord) {
+            GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
+            CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.GiftLstView", "MEMBERCARD_RTN", new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn }, true, ActionType.EDIT, true, false);
         }
 
         public void SetViewSize(bool pIsShowChart) {

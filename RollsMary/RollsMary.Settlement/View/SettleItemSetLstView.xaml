@@ -15,6 +15,7 @@
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
         xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
     <DockPanel>
@@ -52,7 +53,7 @@
             <StackPanel x:Name="spChip" Orientation="Horizontal"  Grid.Column="1" Margin="0,0,0,0" Height="25" Visibility="{Binding VisSpChip}" VerticalAlignment="Center">
                 <TextBlock Text="{x:Static lang:Lang.wChipCode}" Style="{StaticResource LabelStyle}"/>
                 <ComboBox x:Name="cbChipCode" DisplayMemberPath="wCName"  ItemsSource="{Binding ChipCodeLst}"
-                              SelectedValue="{Binding chipCode}" SelectedValuePath="wCurrCodeRelate">
+                              SelectedValue="{Binding chipCode}" SelectedValuePath="wChipCode">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="SelectionChanged">
                             <i:InvokeCommandAction Command="{Binding ChipCodeChange}" CommandParameter="{Binding SelectedItem,ElementName=cbChipCode}"/>
@@ -98,7 +99,8 @@
                 <b:ListViewEx x:Name="lvSettleItemSetDef" SelectionMode="Single" ItemsSource="{Binding SettleItemSetDefLst}"
                               ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectedItem="{Binding SettleItemSetDef,Mode=TwoWay}"
                               ScrollViewer.VerticalScrollBarVisibility="Visible"                             
-                                base:ListViewBehavior.HideColumns="{Binding HideColumnsDef}"
+                              base:ListViewBehavior.HideColumns="{Binding HideColumnsDef}"
+                              MaxHeight="300"
                           >
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Loaded">
@@ -822,6 +824,9 @@
                             <!-- 3 -->
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}"
                                             DisplayMemberBinding="{Binding wPlayTypeCode,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.OptionsAll}}"/>
+                            <!-- 4 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.wEnableAppsSetting}"
+                                            DisplayMemberBinding="{Binding wEnableAppsSetting,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:DoubleIdentityOptLst.Options}}" />
 
                             <!-- 4 -->
                             <GridViewColumn>
@@ -845,6 +850,7 @@
                                                     Text="{Binding wAgentCode,Mode=TwoWay}">
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate" Text="{Binding wCommRate,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                              Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -869,6 +875,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate"  Text="{Binding wDrinkRate,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                             IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                              Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -914,6 +921,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode08" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
+                                                  IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                  IsReadOnly="{Binding wAgentLevel08, Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                  Text="{Binding wAgentCode08,Mode=TwoWay}">
@@ -940,6 +948,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate08" Text="{Binding wCommRate08,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                         IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                              Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -964,6 +973,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate08" Text="{Binding wDrinkRate08,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                              Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1008,6 +1018,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode07" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
+                                                 IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                  IsReadOnly="{Binding wAgentLevel07, Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                      Text="{Binding wAgentCode07,Mode=TwoWay}">
@@ -1034,6 +1045,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate07" Text="{Binding wCommRate07,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                              Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1058,6 +1070,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate07"  Text="{Binding wDrinkRate07,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                                IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1102,6 +1115,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode06" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
+                                                 IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                  IsReadOnly="{Binding wAgentLevel06,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                      Text="{Binding wAgentCode06,Mode=TwoWay}">
@@ -1128,6 +1142,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate06" Text="{Binding wCommRate06,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1152,6 +1167,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate06" Text="{Binding wDrinkRate06,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1196,6 +1212,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode05" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
+                                                 IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                  IsReadOnly="{Binding wAgentLevel05,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                  Text="{Binding wAgentCode05,Mode=TwoWay}">
@@ -1222,6 +1239,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate05"  Text="{Binding wCommRate05,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1245,7 +1263,8 @@
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
-                                            <b:TextBoxEx x:Name="nuDrinkRate05"  Text="{Binding wDrinkRate05,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"    
+                                            <b:TextBoxEx x:Name="nuDrinkRate05"  Text="{Binding wDrinkRate05,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1290,6 +1309,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode04" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
+                                                       IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                  IsReadOnly="{Binding wAgentLevel04,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                  Text="{Binding wAgentCode04,Mode=TwoWay}">
@@ -1316,6 +1336,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate04"  Text="{Binding wCommRate04,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1340,6 +1361,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate04"  Text="{Binding wDrinkRate04,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1384,6 +1406,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode03" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
+                                                       IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                              IsReadOnly="{Binding wAgentLevel03,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
                                                              Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                              ToolTipService.ToolTip="{Binding wAgentCode03, Mode=OneWay}">
@@ -1392,6 +1415,7 @@
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate03" Text="{Binding wCommRate03,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1416,6 +1440,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate03" Text="{Binding wDrinkRate03,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1460,6 +1485,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode02" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
+                                                       IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                  IsReadOnly="{Binding wAgentLevel02,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
                                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                                  ToolTipService.ToolTip="{Binding wAgentCode02, Mode=OneWay}">
@@ -1468,6 +1494,8 @@
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate02"  Text="{Binding wCommRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
+                                                            IsReadOnly="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch" >
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1492,6 +1520,8 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate02"  Text="{Binding wDrinkRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
+                                                            IsReadOnly="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1536,6 +1566,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode01" MaxLength="50" HorizontalAlignment="Stretch" IsReadOnly="True" Width="40"
+                                                                IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                                  ToolTipService.ToolTip="{Binding wAgentCode01, Mode=OneWay}">
                                                 <TextBox.Text>
@@ -1543,6 +1574,7 @@
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate01"  Text="{Binding wCommRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1567,6 +1599,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate01" Text="{Binding wDrinkRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1610,6 +1643,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode00" MaxLength="50" HorizontalAlignment="Stretch" IsReadOnly="True" Width="40"
+                                                       IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                  ToolTipService.ToolTip="{Binding wAgentCode00, Mode=OneWay}">
                                                 <TextBox.Text>
@@ -1617,6 +1651,7 @@
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCompCommRate" Text="{Binding wCompCommRate,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1641,6 +1676,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuCompDrinkRate" Text="{Binding wCompDrinkRate,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1685,6 +1721,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Background="LightSteelBlue">
                                             <TextBox x:Name="tbIntroAgentCode01" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
+                                                       IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" 
                                                      Text="{Binding wIntroAgentCode01,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
@@ -1710,6 +1747,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuIntroCommRate01" Text="{Binding wIntroCommRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1734,6 +1772,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuIntroDrinkRate01" Text="{Binding wIntroDrinkRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1778,6 +1817,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Background="LightSteelBlue">
                                             <TextBox x:Name="tbIntroAgentCode02" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
+                                                       IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" 
                                                      Text="{Binding wIntroAgentCode02,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
@@ -1803,6 +1843,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuIntroCommRate02" Text="{Binding wIntroCommRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1826,7 +1867,8 @@
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
-                                            <b:TextBoxEx x:Name="nuIntroDrinkRate02" Text="{Binding wIntroDrinkRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                            <b:TextBoxEx x:Name="nuIntroDrinkRate02" Text="{Binding wIntroDrinkRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1871,6 +1913,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Background="LightSteelBlue">
                                             <TextBox x:Name="tbRewardAgentCode01" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
+                                                       IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                  Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" 
                                                      Text="{Binding wRewardsAgentCode01,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
@@ -1896,6 +1939,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuRewardsCommRate01" Text="{Binding wRewardsCommRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1920,6 +1964,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuRewardsDrinkRate01" Text="{Binding wRewardsDrinkRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1954,10 +1999,12 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                             <b:TextBoxEx x:Name="nuCommRateTot" Width="35" IsReadOnly="True"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                             Text="{Binding wCommRateTot,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"  MinWidth="30" HorizontalAlignment="Stretch">
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRateTot" Width="35" IsReadOnly="True"
+                                                           IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                          Text="{Binding wDrinkRateTot,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                              Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"  MinWidth="30" HorizontalAlignment="Stretch">
                                             </b:TextBoxEx>
@@ -1972,6 +2019,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                             <ComboBox x:Name="cbSettleCurrCode_I"  ItemsSource="{x:Static opt:MthEndSettleCurrCodeLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" 
+                                                        IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}"
                                                       SelectedValue="{Binding wSettleCurrCode_Display}" Width="80">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="SelectionChanged">
@@ -1997,7 +2045,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBox  Text="{Binding wRemark, Mode=TwoWay}" MinWidth="100" MaxWidth="100" MaxLength="100"/>
+                                            <TextBox  Text="{Binding wRemark, Mode=TwoWay}"   IsEnabled="{Binding wEnableAppsSetting, Converter={converter:ComparisonConverter CompareType=Contains,IsInverse=True}, ConverterParameter='Y'}" MinWidth="100" MaxWidth="100" MaxLength="100"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>

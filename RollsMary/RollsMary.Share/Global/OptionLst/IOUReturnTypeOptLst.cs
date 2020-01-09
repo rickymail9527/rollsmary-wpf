@@ -14,6 +14,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _list.Add(new Option() { Key = "R", Title = Lang.txtMarkerReturnTypeR });
             _list.Add(new Option() { Key = "W", Title = Lang.txtMarkerReturnTypeW });
             _list.Add(new Option() { Key = "S", Title = Lang.txtMarkerReturnTypeS });
+            _list.Add(new Option() { Key = "T", Title = Lang.txtMarkerReturnTypeT });
         }
 
         public static List<Option> Options {

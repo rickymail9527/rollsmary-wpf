@@ -25,13 +25,23 @@ BEGIN
 	SELECT @pDate = DATEADD(dd, 0, DATEDIFF(dd, 0, @pDate))
 		--SELECT * FROM mSettlePeriod WHERE @pDate BETWEEN wStartDate AND wEndDate
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wCompNo, wCageCodeIn, wDate, wPeriodCodeIn, wRolling, wFxRateChip
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCompNo, wCageCodeIn, wDate, wPeriodCodeIn, wRolling, wFxRateChip
 		from dbo.eRollTranDtl WITH (nolock)
@@ -39,7 +49,7 @@ BEGIN
 	cteAllRollTran AS
 	(
 		Select RowID, wAgentCodeIn, wCompNo, wShowType, wTranNo, wCurrCode, wFxRate
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wCompNo, wShowType, wTranNo, wCurrCode, wFxRate
 		from dbo.eRollTran WITH (nolock)

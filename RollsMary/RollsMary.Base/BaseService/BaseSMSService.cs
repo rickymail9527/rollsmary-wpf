@@ -291,6 +291,15 @@ namespace RollsMary.Base.ViewModel {
 
                 _locationLst.Add(_location);
             }
+            if (_org.wCounty != _new.wCounty) {
+                _fromValue = _org.wCounty;
+                _toValue = _new.wCounty; // AgentExtByAgentCodeIn.wCountyDesc;
+
+                _location = "<wtxtAgentCounty> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
+                _isSendSMS = true;
+
+                _locationLst.Add(_location);
+            }
 
             if (_locationLst.Count > 0) {
                 _contentChangeStr += "<wtxtLocation>： " + Environment.NewLine;
@@ -384,6 +393,44 @@ namespace RollsMary.Base.ViewModel {
             }
 
             return _contentChangeStr;
+        }
+
+        public void SetSMSRecoveryJsonRequest(Share.Models.SMS.SetSMSModel model) {
+            SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
+            _sms.SetSMSRecoveryRequestAsync(model);
+        }
+
+        public void SendChangedPwdSMS() {
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = __PageAgentCodeIn;
+            _smsModel.SMSType = SMSTemplateType.SMS_CHANGEPWD;
+            _smsModel.MainCompNo = LoginInfo.wCompNo;
+            _smsModel.ActionType = 'I';
+            //_smsModel.pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0);
+            smsModelList.Add(_smsModel);
+
+            BaseSetSMS(smsModelList);
+        }
+        //public void SendChangedPwdSMS(string pAgentCodeIn, long pUpdBy) {
+        public void SendChangedPwdSMS(string pAgentCodeIn) {
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = pAgentCodeIn;
+            _smsModel.SMSType = SMSTemplateType.SMS_CHANGEPWD;
+            _smsModel.MainCompNo = LoginInfo.wCompNo;
+            _smsModel.ActionType = 'I';
+            //_smsModel.pUpdBy = pUpdBy;
+            smsModelList.Add(_smsModel);
+
+            BaseSetSMS(smsModelList);
+        }
+
+        public void SetOneTimePassword(string pDialCode, string pTel, string pAgentCodeIn, string pOneTimePassword, long pRequestID) {
+            SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
+            _sms.SetOneTimePassword(pDialCode, pTel, pAgentCodeIn, pOneTimePassword, pRequestID);
         }
     }
 }

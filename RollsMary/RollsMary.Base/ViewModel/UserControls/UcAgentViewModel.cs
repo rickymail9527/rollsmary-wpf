@@ -128,6 +128,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //Check if no change but lostfocus again.
                 if (!cardCodeRead) {
                     if (pInputAgentCode != wAgentCode_DisPlay) {
+
+                        //_isVisCNameV2 = Visibility.Visible;
+                        //_isVisNickNameV2 = Visibility.Visible;
+
                         wAgentCode = pInputAgentCode.ToUpper();
                         isVisCardCode = Visibility.Collapsed;
                         GetCardCode();
@@ -232,7 +236,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     AgentData = _rtn.mAgentData;
                 } else {
                     AgentData = null;
-                    ShowMessage(DialogType.Error, _rtn.msg);
+                    if (_rtn.msg != "OK") {
+                        ShowMessage(DialogType.Error, _rtn.msg);
+                    }
                 }
                 IsLoadingAgentInfo = false;
             }
@@ -273,11 +279,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wAgentCodeIn =
                 wAgentCName =
                 wAgentNickName =
+                wAccountTypeColorCode =
                 wAccountType =
                 wLevelType =
                 wAgentType =
                 wMarketLevelType =
                 wCardCode =
+                wAgentAccountType =
+                wAgentHighDepositLvl =
                 null;
 
                 AgentRemarkCnt = 0;
@@ -307,6 +316,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wAgentCode = AgentData.wAgentCode_Display;
                 wAgentCName = AgentData.wCName;
                 wAgentNickName = AgentData.wNickName;
+                wAccountTypeColorCode = (string)(new OptionConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_Color, null));
+                wAgentAccountType = AgentData.wAccountType; // (Brush)(new OptionConverter().Convert(AgentData.wAccountType, typeof(Brush), AgentAccountTypeLst.Options_Color, null));
                 wAccountType = (string)(new OptionConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
                 wLevelType = AgentData.wLevelType;
                 wAgentType = AgentData.wAgentType;
@@ -356,7 +367,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Console.WriteLine("Check Flag");
                 if (IsShowAgentRemark) {
                     Console.WriteLine("PopupRemarkView");
-                    CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = AgentLabelList }, bAgentCodeIn = pAgentCodeIn });
+                    CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList == null ? null : AgentRemarkList.ToList(), AgentLabelList = AgentLabelList }, bAgentCodeIn = pAgentCodeIn });
                 }
             }
         }
@@ -373,15 +384,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (rp != null && SysInfo.IsOK(rp.msg)) {
                     AgentFurtherData = rp.mAgentFurtherData;
                     Console.WriteLine("LoadedAgentFurtherInfo");
-                    isVisbrdHighDeposit = (((AgentFurtherData.wStoreCashChip ?? 0) + (AgentFurtherData.wMthInterestAmt ?? 0)) >= 10000000) ? Visibility.Visible : Visibility.Collapsed;
+                    isVisbrdHighDeposit = string.IsNullOrWhiteSpace(AgentFurtherData.wHighDepositLvl) ? Visibility.Collapsed : Visibility.Visible; //(((AgentFurtherData.wStoreCashChip ?? 0) + (AgentFurtherData.wMthInterestAmt ?? 0)) >= 10000000) ? Visibility.Visible : Visibility.Collapsed;
                     isVisbrdShare = (AgentFurtherData.wCapitalAmt > 0) ? Visibility.Visible : Visibility.Collapsed;
                     isVisbrdShareInt = (AgentFurtherData.wMthInterestAmt > 0) ? Visibility.Visible : Visibility.Collapsed;
+                    wAgentHighDepositLvl = AgentFurtherData.wHighDepositLvl;   //2019-11-05,OP#35030, 大額，高額，巨額 Label
 
                 } else {
                     AgentFurtherData = null;
                     isVisbrdHighDeposit = Visibility.Collapsed;
                     isVisbrdShare = Visibility.Collapsed;
                     isVisbrdShareInt = Visibility.Collapsed;
+                    wAgentHighDepositLvl = "";
                 }
 
             } catch (Exception _ex) {
@@ -412,16 +425,48 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         }
 
-        private void LoadAgentLabel(string pAgentCodeIn) {
+        private async void LoadAgentLabel(string pAgentCodeIn) {
             try {
-                GetAgentLabelRp _u = __repository.GetAgentLabel(new GetByAgentCodeIn_Base() { pAgentCodeIn = pAgentCodeIn, pType = "AGENTSUMMARY", pLang = LoginInfo.wUsrSysLang });
+                //GetAgentLabelRp _u = __repository.GetAgentLabel(new GetByAgentCodeIn_Base() { pAgentCodeIn = pAgentCodeIn, pType = "AGENTSUMMARY", pLang = LoginInfo.wUsrSysLang });
+                //GetAgentLabelMDRp _umd = __repository.GetAgentLabelMDAsync(new GetAgentLabelMDRt() { pAgentCodeIn = wAgentCodeIn, pFunctionCd = "AGENT_SUMMARY", pLang = "zh-TW" });
+
+                var _Task_agentlabel = __repository.GetAgentLabelAsync(new GetByAgentCodeIn_Base() { pAgentCodeIn = pAgentCodeIn, pType = "AGENTSUMMARY", pLang = LoginInfo.wUsrSysLang });
+                var _Task_agentlabelMD = __repository.GetAgentLabelMDAsync(new GetAgentLabelMDRt() { pAgentCodeIn = pAgentCodeIn, pFunctionCd = "AGENT_SUMMARY", pLang = LoginInfo.wUsrSysLang });
+
+                await Task.WhenAll(_Task_agentlabel, _Task_agentlabelMD);
+
+                GetAgentLabelRp _u = await _Task_agentlabel;
+                GetAgentLabelMDRp _umd = await _Task_agentlabelMD;
+
                 AgentLabelList = null;
 
-                if (_u.wRecordCount > 0) {
-                    AgentLabelList = _u.wLst.ToList();
-                    Console.WriteLine("LoadedAgentLabel");
+                if (_u.msg == "OK" && _umd.msg == "OK") {
+                    List<GetAgentLabelResult> _aglst = _u.wLst.ToList();
+
+                    if (_umd.wRecordCount > 0 && _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").Count() > 0) {
+                        var hv = _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").FirstOrDefault();
+
+                        _aglst.Add(new GetAgentLabelResult() {
+                            wAgentCodeIn = wAgentCodeIn,
+                            wLabel = hv.wLabel,
+                            wColorA = hv.wColorA,
+                            wColorB = hv.wColorB,
+                            wSeq = 10000,
+                            wTitle = hv.wTitle,
+                            wTextColor = hv.wTextColor
+
+                        });
+                    }
+
+                    if (_aglst.Count() > 0) {
+                        AgentLabelList = _aglst;
+                        Console.WriteLine("LoadedAgentLabel");
+                    } else {
+                        AgentLabelList = null;
+                    }
                 } else {
-                    AgentLabelList = null;
+                    var msg = (_u.msg == "OK" ? "" : _u.msg) + "  " + (_umd.msg == "OK" ? "" : _umd.msg);
+                    ShowMessage(DialogType.Error, msg);
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
@@ -487,6 +532,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private string _wAgentCode;
         private string _wAgentCName;
         private string _wAgentNickName;
+        private string _wAccountTypeColorCode;
+        private string _wAgentAccountType;
         private string _wAccountType;
         private string _wLevelType;
         private string _wAgentType;
@@ -560,6 +607,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        public string wAccountTypeColorCode {
+            get { return _wAccountTypeColorCode; }
+            set {
+                Set(() => wAccountTypeColorCode, ref _wAccountTypeColorCode, value);
+            }
+        }
+
+        public string wAgentAccountType {
+            get { return _wAgentAccountType; }
+            set {
+                Set(() => wAgentAccountType, ref _wAgentAccountType, value);
+            }
+        }
         public string wLevelType {
             get { return _wLevelType; }
             set {
@@ -646,12 +706,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private Visibility _isVisbrdShare = Visibility.Collapsed;
         private Visibility _isVisbrdNew = Visibility.Collapsed;
         private Visibility _isVisbrdHighDeposit = Visibility.Collapsed;
+        private string _wAgentHighDepositLvl = "";
         private Visibility _isVisbrdStoreLock = Visibility.Collapsed;
         private Visibility _isVisbrdLevelType = Visibility.Collapsed;
         private Visibility _isVisbrdAgentType = Visibility.Collapsed;
         private Visibility _isVisbrdMissingIVRPwd = Visibility.Collapsed;
         private Visibility _isVisCName = Visibility.Visible;
         private Visibility _isVisNickName = Visibility.Collapsed;
+
+        private Visibility _isVisCNameV2 = Visibility.Visible;
+        private Visibility _isVisNickNameV2 = Visibility.Visible;
+
         private Visibility _isVisRating = Visibility.Visible;
         private Visibility _isVisCardCode = Visibility.Collapsed;
         private Visibility _isVisbrdMarketLevelType = Visibility.Collapsed;
@@ -689,6 +754,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => isVisbrdHighDeposit, ref _isVisbrdHighDeposit, value); }
         }
 
+        public string wAgentHighDepositLvl {
+            get { return _wAgentHighDepositLvl; }
+            set { Set(() => wAgentHighDepositLvl, ref _wAgentHighDepositLvl, value); }
+        }
+
         public Visibility isVisbrdStoreLock {
             get { return _isVisbrdStoreLock; }
             set { Set(() => isVisbrdStoreLock, ref _isVisbrdStoreLock, value); }
@@ -718,6 +788,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _isVisNickName; }
             set { Set(() => isVisNickName, ref _isVisNickName, value); }
         }
+
+        //public Visibility isVisCNameV2 {
+        //    get { return _isVisCNameV2; }
+        //    set { Set(() => isVisCNameV2, ref _isVisCNameV2, value); }
+        //}
+
+        //public Visibility isVisNickNameV2 {
+        //    get { return _isVisNickNameV2; }
+        //    set { Set(() => isVisNickNameV2, ref _isVisNickNameV2, value); }
+        //}
+
 
 
         public Visibility isVisRating {
@@ -775,6 +856,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
             _ucAgent.AgentRemarkList = AgentRemarkList;
             _ucAgent.AgentRemarkCnt = this.AgentRemarkCnt;
             _ucAgent.isVisbrdAccountType = this.isVisbrdAccountType;
+            _ucAgent.wAccountTypeColorCode = this.wAccountTypeColorCode;
+            _ucAgent.wAgentAccountType = this.wAgentAccountType;
             _ucAgent.wAccountType = this.wAccountType;
             _ucAgent.isVisbrdShareInt = isVisbrdShareInt;
             _ucAgent.isVisbrdShare = isVisbrdShare;
@@ -787,6 +870,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             _ucAgent.wAgentType = wAgentType;
             _ucAgent.wMarketLevelType = wMarketLevelType;
             _ucAgent.wLevelType = wLevelType;
+            _ucAgent.wAgentHighDepositLvl = wAgentHighDepositLvl;
             _item.UcAgentCdVM = _ucAgent;
 
             return _item;
@@ -812,6 +896,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 case "SETTLETRANINSTANTLST":
                     return "B,COMM";
                 case "BPLAY_DTL":
+                    return "B,STORE,IOU"; //2019-08-30 R#61962,OP#31790,[ATA/BTA] 加入提示
                 case "BPLAY_EXCHANGE":
                 case "BPLAY_LST":
                 //case "BPLAY_SETTING":
@@ -942,6 +1027,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 case "TABLETRANDTL":
                 case "TABLETRANLST":
                     return "WINLOSS";
+                case "ROLLCENTERDTL":
+                    return "STORE,IOU";//2019-08-30 R#61962,OP#31790,[ATA/BTA] 加入提示
                 default:
                     return "";
             }

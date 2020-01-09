@@ -64,7 +64,8 @@ namespace RollsMary.Share.IM.Helper {
         }
 
         public static Jid GetRoomJid(string roomid) {
-            return new Jid(string.Format("{0}@conference.{1}", roomid, __server));
+            //openfire create chatroom 用小写的
+            return new Jid(string.Format("{0}@conference.{1}", roomid.ToLower(), __server));
         }
 
         public static string GetRoomStr(string roomid) {

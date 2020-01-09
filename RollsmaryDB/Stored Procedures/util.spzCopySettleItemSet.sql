@@ -81,9 +81,18 @@ BEGIN
 	--------------------------------------------------------------------------------------------
 --select * from @sCompLst
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pEffYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pEffYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1);
 
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pEffYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
 	;WITH cteAllSettleItemSet AS (
 	   SELECT RowID, wAgentCodeIn, wRollTypeCode, wLineGrp, wCompNo, wStatus, wType, wEffectYearMth, wExpireYearMth, wCompCommRate, wCompDrinkRate,
 	   wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,
@@ -93,7 +102,7 @@ BEGIN
 	   SELECT RowID, wAgentCodeIn, wRollTypeCode, wLineGrp, wCompNo, wStatus, wType, wEffectYearMth, wExpireYearMth, wCompCommRate, wCompDrinkRate,
 	   wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,
 	   wIntroCommRate01, wIntroCommRate02, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07,
-	   wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArch = 'Y'
+	   wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02 FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	)
 	Insert into @sSetList
 		Select distinct s1.RowID, s2.RowID From cteAllSettleItemSet s1

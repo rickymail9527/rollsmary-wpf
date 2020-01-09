@@ -60,6 +60,13 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceManagementViewModel>();
                 SimpleIoc.Default.Register<PlaceV2ViewModel>();
                 SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
+                SimpleIoc.Default.Register<PitCefViewModel>();
+                SimpleIoc.Default.Register<CefPitRegisterViewModel>();
+                SimpleIoc.Default.Register<PitSupportCefViewModel>();
+                SimpleIoc.Default.Register<EditRouteMachineBettingViewModel>();
+                SimpleIoc.Default.Register<EditRouteMachineBettingDtlViewModel>();
+                SimpleIoc.Default.Register<CefTableFollowManagementViewModel>();
+                SimpleIoc.Default.Register<PopUpGroupContactCefViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<Service.IPlaceRepository, Service.PlaceRepository>();
@@ -90,7 +97,13 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceManagementViewModel>();
                 SimpleIoc.Default.Register<PlaceV2ViewModel>();
                 SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
-
+                SimpleIoc.Default.Register<PitCefViewModel>();
+                SimpleIoc.Default.Register<CefPitRegisterViewModel>();
+                SimpleIoc.Default.Register<PitSupportCefViewModel>();
+                SimpleIoc.Default.Register<EditRouteMachineBettingViewModel>();
+                SimpleIoc.Default.Register<EditRouteMachineBettingDtlViewModel>();
+                SimpleIoc.Default.Register<CefTableFollowManagementViewModel>();
+                SimpleIoc.Default.Register<PopUpGroupContactCefViewModel>();
             }
         }
 
@@ -280,6 +293,54 @@ namespace RollsMary.Place.ViewModel {
             return _vm;
         }
 
+        public static PitCefViewModel PitCef(string pKey) {
+            string _key = Func.Get_OrgTypeKey(typeof(PitCefViewModel));
+            PitCefViewModel _vm = ServiceLocator.Current.GetInstance<PitCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CefPitRegisterViewModel CefPitRegister(string pKey) {
+            string _key = Func.Get_OrgTypeKey(typeof(CefPitRegisterViewModel));
+            CefPitRegisterViewModel _vm = ServiceLocator.Current.GetInstance<CefPitRegisterViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CefTableFollowManagementViewModel CefTableFollowManagement(string pKey) {
+            string _key = Func.Get_OrgTypeKey(typeof(CefTableFollowManagementViewModel));
+            CefTableFollowManagementViewModel _vm = ServiceLocator.Current.GetInstance<CefTableFollowManagementViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PitSupportCefViewModel CefPitSupport(string pKey) {
+            string _key = Func.Get_OrgTypeKey(typeof(PitSupportCefViewModel));
+            PitSupportCefViewModel _vm = ServiceLocator.Current.GetInstance<PitSupportCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static EditRouteMachineBettingViewModel EditRouteMachineBetting(string pKey) {
+            string _key = Func.Get_RealKey<EditRouteMachineBettingViewModel>(pKey);
+            EditRouteMachineBettingViewModel _vm = ServiceLocator.Current.GetInstance<EditRouteMachineBettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static EditRouteMachineBettingDtlViewModel EditRouteMachineBettingDtl(string pKey) {
+            string _key = Func.Get_RealKey<EditRouteMachineBettingDtlViewModel>(pKey);
+            EditRouteMachineBettingDtlViewModel _vm = ServiceLocator.Current.GetInstance<EditRouteMachineBettingDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PopUpGroupContactCefViewModel PopUpGroupContact(string pKey) {
+            string _key = Func.Get_OrgTypeKey(typeof(PopUpGroupContactCefViewModel));
+            PopUpGroupContactCefViewModel _vm = ServiceLocator.Current.GetInstance<PopUpGroupContactCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IPlaceRepository>();
             SimpleIoc.Default.Unregister<LookupCustomerViewModel>();
@@ -308,6 +369,13 @@ namespace RollsMary.Place.ViewModel {
             SimpleIoc.Default.Unregister<PlaceManagementViewModel>();
             SimpleIoc.Default.Unregister<PlaceV2ViewModel>();
             SimpleIoc.Default.Unregister<UcCaptialRollDtlViewModel>();
+            SimpleIoc.Default.Unregister<EditRouteMachineBettingViewModel>();
+            SimpleIoc.Default.Unregister<EditRouteMachineBettingDtlViewModel>();
+            //SimpleIoc.Default.Unregister<PitCefViewModel>();
+            SimpleIoc.Default.Unregister<CefPitRegisterViewModel>();
+            SimpleIoc.Default.Unregister<PitSupportCefViewModel>();
+            SimpleIoc.Default.Unregister<CefTableFollowManagementViewModel>();
+            SimpleIoc.Default.Unregister<PopUpGroupContactCefViewModel>();
         }
     }
 }

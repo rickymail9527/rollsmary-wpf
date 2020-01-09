@@ -135,6 +135,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _GetMthEndCurrListResult; }
             set {
                 Set(() => GetMthEndCurrListResult, ref _GetMthEndCurrListResult, value);
+                SetCurrencyConversionToolTipData();
+                RaisePropertyChanged("PointCurrencyConversionModelLst");
             }
         }
 
@@ -736,6 +738,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => OutstandingPoints, ref __OutstandingPoints, value); }
         }
 
+        //2018-08-06 OP#18807, 優化消費計算機功能(增加積分和購物餘額)
+        private decimal __OutstandingShoping;
+        public decimal OutstandingShoping {
+            get { return __OutstandingShoping; }
+            set { Set(() => OutstandingShoping, ref __OutstandingShoping, value); }
+        }
+
+        private decimal __Points;
+        public decimal Points {
+            get { return __Points; }
+            set { Set(() => Points, ref __Points, value); }
+        }
+
         private string __pCurrCode;
         public string pCurrCode {
             get { return __pCurrCode; }
@@ -751,6 +766,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return __ExpAmount; }
             set {
                 Set(() => ExpAmount, ref __ExpAmount, value);
+                Points = IsNonCardExpense ? ExpAmount * 1.25m : ExpAmount;
                 SetCurrencyConversionToolTipData();
             }
         }
@@ -775,9 +791,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set {
                 Set(() => IsNonCardExpense, ref __IsNonCardExpense, value);
                 if (value)
-                    ExpAmount *= 1.25m;
+                    Points *= 1.25m;
                 else
-                    ExpAmount /= 1.25m;
+                    Points /= 1.25m;
             }
         }
 
@@ -810,11 +826,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public RelayCommand<object> PopPageCommand { get; set; }
 
+        public RelayCommand<string[]> SearchLabelCommand { get; set; }
         #endregion ICommand
 
         #region functions
         public async void OnSearchData() {
             IsBusy = true;
+
+            //2019-05-29 OP#28413,月結按XXX，轉移到積分概況顯示
+            SearchLabelCommand.Execute(new string[] { AgentCodeIn, UcDateVM.wYearMth });
+
             VisFoodDrinkV2 = VisFoodDrinkV2Dtl = VisFoodDrinkV1 = Visibility.Collapsed;
             int _newFormatPeriod = 201512;
             //int _newFormatPeriod = 201510;
@@ -1276,16 +1297,32 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD)
                     -
-                    (ExpAmount)
+                    (Points)
                     ;
 
+                    decimal _totalNonSharePoint =
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+                    
+                    //OP#23539,消費計算機的問題，如果永利分Column的總數為負數，才需要加到餘額，否則不需要加
+                    if (_totalNonSharePoint < 0) {
+                        OutstandingPoints = OutstandingPoints + _totalNonSharePoint;
+                    }
+
+                    //OP#23539,消費計算機的問題,積分餘額為負數的時候，不需要改變積分餘額的數，改的是購物餘額，詳情看OP#18807
                     if (OutstandingPoints < 0 && IsNonCardExpense)
-                        OutstandingPoints /= 1.25m;
+                        OutstandingPoints *= 0.8m;   //2018-08-29 OP#18807,當有剔卡外消費且積分餘額為負數時，需 *0.8
 
                     if (OutstandingPoints >= 0) {
+                        OutstandingShoping = OutstandingPoints * 0.8m;   //2018-08-29 OP#18807,當積分餘額為正數時，需 *0.8
                         VisTick = Visibility.Visible;
                         VisCross = Visibility.Collapsed;
                     } else {
+                        OutstandingShoping = OutstandingPoints;
                         VisTick = Visibility.Collapsed;
                         VisCross = Visibility.Visible;
                     }
@@ -1300,13 +1337,24 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         void SetCurrencyConversionToolTipData() {
             PointCurrencyConversionModelLst = new List<PointCurrencyConversionModel>();
-            decimal baseCurrAmt = CurrList.Where(x => x.wCurrCode == pCurrCode).Select(x => x.wFxRate ?? 1).FirstOrDefault() * ExpAmount;
+            //decimal baseCurrAmt = CurrList.Where(x => x.wCurrCode == pCurrCode).Select(x => x.wFxRate ?? 1).FirstOrDefault() * ExpAmount;
+            //2018-08-29 OP#18807,改為使用消費匯率計算
+            decimal baseCurrAmt = ExpAmount;
+            if (GetMthEndCurrListResult != null && pCurrCode != "HKD") {
+                baseCurrAmt = GetMthEndCurrListResult.Where(x => x.wCurrCode == pCurrCode && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() * ExpAmount;
+            }
+            decimal rate = 0;
             foreach (var item in CurrList) {
                 if (pCurrCode == item.wCurrCode)
                     continue;
+                rate = 0;
+                if (GetMthEndCurrListResult != null) {
+                    rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == item.wCurrCode && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                }
                 PointCurrencyConversionModelLst.Add(new PointCurrencyConversionModel() {
                     wCurrCode = item.wCName,
-                    wAmount = item.wFxRateDivide.Value * baseCurrAmt
+                    //wAmount = item.wFxRateDivide.Value * baseCurrAmt
+                    wAmount = rate * baseCurrAmt
                 });
             }
         }

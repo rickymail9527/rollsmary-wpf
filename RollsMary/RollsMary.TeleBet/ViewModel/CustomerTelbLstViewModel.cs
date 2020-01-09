@@ -10,6 +10,7 @@ using RollsMary.TeleBet.Model.Message;
 using RollsMary.TeleBet.Service;
 using RollsMary.TeleBet.TelebetService;
 using RollsMary.TeleBet.View;
+using RollsMary.TeleBet.View.Popup;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -134,6 +135,9 @@ namespace RollsMary.TeleBet.ViewModel {
         //控制px_ProcessAction裏面調用的
         private bool IsShowCapitalDeposit_BPlay = false;
 
+        //控制px_ProcessAction裏面調用的
+        private bool IsSCMv3TelbCageBuyChip = false;
+
 
         private int _TelbAcctVer = 1;
 
@@ -219,6 +223,16 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
+        private ICommand _SCMv3TelbCageBuyChipCommand;
+        public ICommand SCMv3TelbCageBuyChipCommand {
+            get {
+                if (_SCMv3TelbCageBuyChipCommand == null) {
+                    _SCMv3TelbCageBuyChipCommand = new RelayCommand<GetCustomerTelbResult>(OnSCMv3TelbCageBuyChipCommand);
+                }
+                return _SCMv3TelbCageBuyChipCommand;
+            }
+        }
+
         private ICommand _CapitalDepositCommand;
         public ICommand CapitalDepositCommand {
             get {
@@ -252,6 +266,11 @@ namespace RollsMary.TeleBet.ViewModel {
         public override void Preload() {
             IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
             HideColumns = IsEastBetNewFlow == "Y" ? "3" : "";
+
+            string IsEnableSCMv3= SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "");
+            if (IsEnableSCMv3 == "Y") {
+                HideColumns = string.IsNullOrEmpty(HideColumns) ? "1" : ("1," + HideColumns);
+            }
             //if (ParamIn != null && ParamIn.bRt != null) {
             if (ParamIn != null) {
                 switch (ParamIn.bFunctionCd) {
@@ -529,6 +548,11 @@ namespace RollsMary.TeleBet.ViewModel {
             Check_ActionCodeProcess("EDIT", new EditRemittanceTranMessage() { RowId = pData.RowID, bData = pData, bActionType = ActionType.EDIT, pActionType = 'U' });
         }
 
+        private void OnSCMv3TelbCageBuyChipCommand(GetCustomerTelbResult pData) {
+            IsSCMv3TelbCageBuyChip = true;
+            Check_ActionCodeProcess("EDIT", new EditRemittanceTranMessage() { RowId = pData.RowID, bData = pData, bActionType = ActionType.EDIT, pActionType = 'U' });
+        }
+
         private void OnCapitalDepositCommand(GetCustomerTelbResult pData) {
             IsShowCapitalDeposit = true;
             Check_ActionCodeProcess("EDIT", new EditRemittanceTranMessage() { RowId = pData.RowID, bData = pData, bActionType = ActionType.EDIT, pActionType = 'U' });
@@ -582,6 +606,10 @@ namespace RollsMary.TeleBet.ViewModel {
             } else if (IsShowTelbOneTimeDtl) {
                 CreatePageTelbOneTime(pParam);
                 IsShowTelbOneTimeDtl = false;
+            }
+            if (IsSCMv3TelbCageBuyChip) {
+                CreatePageSCMv3TelbCageBuyChip(pParam);
+                IsSCMv3TelbCageBuyChip = false;
             } else if (IsShowCapitalDeposit) {
                 CreateFlowPopup(
                     typeof(TelbEmptyPageView).Module.Name,
@@ -649,6 +677,15 @@ namespace RollsMary.TeleBet.ViewModel {
 
         }
 
+        private void CreatePageSCMv3TelbCageBuyChip(ModelBase pParam) {
+            CreatePopup(typeof(PopupSCMv3TelbCageBuyChipView), "", new ModelBase() {
+                bRowID = ((GetCustomerTelbResult)pParam.bData).RowID,
+                bData = pParam.bData,
+                bFunctionCd = ViewModelCode.POPUPSCMV3TELBCAGEBUYCHIP,
+            }, true, ActionType.EDIT);
+
+        }
+
         //private void CreateCapitalDeposit(ModelBase pParam) {
         //    CreatePopup(typeof(CapitalDepositView), "", new ModelBase() {
         //        bRowID = ((GetCustomerTelbV2Result)pParam.bData).RowID,
@@ -670,7 +707,7 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            Run_SearchCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
     }

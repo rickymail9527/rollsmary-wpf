@@ -3,6 +3,7 @@ using RollsMary.Share.IM.IMChatService;
 using System;
 using System.Collections.Generic;
 using System.ServiceModel;
+using System.Threading.Tasks;
 
 namespace RollsMary.Share.IM.Service {
     public class IMChatRepository : IIMChatRepository {
@@ -37,8 +38,8 @@ namespace RollsMary.Share.IM.Service {
         //    client.ClientCredentials.UserName.Password = WCF_PASSWORD;
         //}
 
-        public ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt) {
-            ofMessageArchive _rtn = new ofMessageArchive();
+        public List<ofMessageArchive> GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt) {
+            List<ofMessageArchive> _rtn = new List<ofMessageArchive>();
             string pMsg = "";
             pRt.pToken = TOKEN;
             using (var _client = CreateClient()) {
@@ -129,6 +130,20 @@ namespace RollsMary.Share.IM.Service {
             return _rtn;
         }
 
+        public int GetUnreadMessageCount_User(GetUnreadMessageCountRt pRt) {
+            int _rtn = 0;
+            string pMsg = "";
+            pRt.pToken = TOKEN;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUnreadMessageCount_User(pRt, ref pMsg);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public List<string> GetUserRoom(GetUserRoomRt pRt) {
             List<string> _rtn = new List<string>();
             string pMsg = "";
@@ -186,6 +201,28 @@ namespace RollsMary.Share.IM.Service {
                 }
             }
             return pMsg == "OK";
+        }
+
+        public async Task<bool> SetXmppLog(SetXmppLogRt pRt) {
+            pRt.pToken = TOKEN;
+            using (var _client = CreateClient()) {
+                try {
+                    await _client.SetXmppLogAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return true;
+        }
+
+        public SetDeptRoomSunPeopleIMMessageRp SetDeptRoomSunPeopleIMMessage(SetDeptRoomSunPeopleIMMessageRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.SetDeptRoomSunPeopleIMMessage(pRt);
+                } catch (Exception e) {
+                    return new SetDeptRoomSunPeopleIMMessageRp { wMsg = e.Message };
+                }
+            }
         }
     }
 }

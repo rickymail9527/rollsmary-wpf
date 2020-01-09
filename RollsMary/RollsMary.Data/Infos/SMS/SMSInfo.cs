@@ -1,10 +1,13 @@
 ﻿using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
+using Newtonsoft.Json;
 using RollsMary.Data.DataContext;
 using RollsMary.Data.DataContext.CRMDataContext;
 using RollsMary.Data.DataContext.SMSContext;
+using RollsMary.Data.Extend.SMS;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Share;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
@@ -24,7 +27,7 @@ namespace RollsMary.Data.Infos.SMS {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string opDbConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMary_OperateConnectionString;
         private string crmDbConnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
-
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private int? __roomId;
         private struct __SMSUserType {
             public const string Agent = "AGENT";
@@ -261,10 +264,79 @@ namespace RollsMary.Data.Infos.SMS {
             }
         }
 
+        public string SetOneTimePassword(string pDialCode, string pTel, string pAgentCodeIn, string pOneTimePassword, long pRequestID, int pCompNo = 95) {
+            string pMsg = "";
+            try {
+                string pPostData = "";
+                GetAgent_ByKeyResult _agent = new GetAgent_ByKeyResult();
+                using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                    _agent = _dc.GetAgent_ByKey(pAgentCodeIn).FirstOrDefault();
+                }
+
+                if (_agent == null) {
+                    _agent = new GetAgent_ByKeyResult();
+                    _agent.wWrittenLang = "HKG";
+                }
+                APISMSModel _APISMS = new APISMSModel();
+                if (_agent.wWrittenLang == "CHN" || _agent.wWrittenLang == "HKG") {
+                    _APISMS.wDialCode = pDialCode;
+                    _APISMS.wTel = pTel;
+                    _APISMS.wRequestID = Int64.Parse(DateTime.UtcNow.AddHours(8).ToString("yyyyMMddHHmmssfff"));
+                    _APISMS.wSystem = "rollsmary";
+                    _APISMS.wGroup = "";
+                    _APISMS.wService = "sunfinance";
+
+
+                    APISMSContentModel _APISMSContent = new APISMSContentModel();
+                    _APISMSContent.wOneTimePassword = pOneTimePassword;
+                    _APISMSContent.wRequestID2 = pRequestID.ToString();
+                    _APISMSContent.wSendDT = Func.ConvertDateFormat(DateTime.UtcNow.AddHours(8), ConstantString.STR_DATEMINUTE, "Y");
+                    _APISMSContent.wSMSType = "OTP";
+                    if (_agent.wWrittenLang == "CHN")
+                        _APISMSContent.wLang = "SC";
+                    else
+                        _APISMSContent.wLang = "TC";
+                    _APISMS.wContent = new APISMSContentModel();
+                    _APISMS.wContent = _APISMSContent;
+
+                    pPostData = Newtonsoft.Json.JsonConvert.SerializeObject(_APISMS);
+
+                    WriteApiLog(pCompNo, "SMS_SC", "", pPostData, "O", "SC", "", pRequestID, "O", null, "SYNC");
+                    pMsg = "OK";
+                } else {
+                    Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
+                        pTelNo = "+" + pDialCode + "-" + pTel,
+                        pAgentCodeIn = pAgentCodeIn,
+                        pResult = pOneTimePassword,
+                        pSMSType = SMSTemplateType.SMS_ONETIME_PW,
+                        pRowID = pRequestID,
+                        pCompNo = 95
+                    };
+                    string _smsResultMsg = "";
+                    SetTransferSMS(_smsRt, ref _smsResultMsg);
+                    pMsg = _smsResultMsg;
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SMS_SetOneTimePassword", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return pMsg;
+        }
+
+        private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
+            int? _errCode = 0;
+            string _errMessage = "";
+            using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
+            }
+        }
+
         public List<RollsMary.Share.Models.SMS.SMSResultModel> SetTransferSMS(SetTransferSMSRt pRt, ref string pMsg) {
             List<string> _rtnStrList = new List<string>();
             List<RollsMary.Share.Models.SMS.SMSResultModel> _rtnSMSList = new List<RollsMary.Share.Models.SMS.SMSResultModel>();
             RollsMary.Share.Models.SMS.SMSResultModel _SMSResultModel = new Share.Models.SMS.SMSResultModel();
+            SMSRecoveryBaseModel _RecModel = null;
+            SetTransferSMSRt orgRt = pRt;
             try {
                 using (SMSEngineCore _se = new SMSEngineCore()) {
                     using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
@@ -340,22 +412,26 @@ namespace RollsMary.Data.Infos.SMS {
                         GetAgentIOUOutstandingHKDResult _AgentIOUOutStanding = new GetAgentIOUOutstandingHKDResult();
                         List<string> ManageSMSTypeList = new List<string>();
                         List<GetSMSAgentFollowResult> _SMSAgentFollow = new List<GetSMSAgentFollowResult>();
+                        List<GetSMSAgentFollowTelResult> _SMSAgentFollowTel = new List<GetSMSAgentFollowTelResult>();
                         List<GetSMSAgentAuth_BOSSResult> _SMSAgentAuthBoss = new List<GetSMSAgentAuth_BOSSResult>();
                         List<GetAgentIdentityLstResult> _AgentIdentityLst = new List<GetAgentIdentityLstResult>();
                         List<GetSMSAgentIdentityLstResult> _SMSAgentIdentityLst = new List<GetSMSAgentIdentityLstResult>();
+                        List<GetSMSAgentRelation_DisplayResult> _agentRelationLst = new List<GetSMSAgentRelation_DisplayResult>();
+                        List<GetSMSAgentCreditLabelResult> _agentCreditLabelLst = new List<GetSMSAgentCreditLabelResult>();
+                        GetSMSCustChipResult _CustChipTranStore = new GetSMSCustChipResult();
                         string _custWrittenLang = "zh-TW";
                         string _telStr = "";
                         string _commStr = "";
                         decimal _ttlAmt = decimal.Zero;
-                        string _telb_LuckyStar_AgentCode = "ELS888";
-                        string _telb_Elite_AgentCode = "EO388888";
-                        string _telb_JD_AgentCode = "JD666";
-                        string _magWebSite = "www.mag818.com";
-                        string _JDWebSite = "www.jianda88.com";
-                        string _ELTWebSite = "www.jyvip666.com";
-                        string _SCMWebSite = "www.scm888.com";
-                        string _SCDNWebSite = "www.scdn888.com";
-                        string _SCPPWebSite = "www.scpp888.com";
+                        string _telb_LuckyStar_AgentCode = "";
+                        string _telb_Elite_AgentCode = "";
+                        string _telb_JD_AgentCode = "";
+                        string _magWebSite = "";
+                        string _JDWebSite = "";
+                        string _ELTWebSite = "";
+                        string _SCMWebSite = "www.ue88.com";
+                        string _SCDNWebSite = "";
+                        string _SCPPWebSite = "";
 
                         string _isEnable_SMS_Welcome_V2 = "N";
                         string _isEnable_SMS_BecomeShareHolder_V2 = "N";
@@ -373,12 +449,19 @@ namespace RollsMary.Data.Infos.SMS {
 
                         List<GetSMSExpCategoryTripResult> _ExpCategoryTripLst = new List<GetSMSExpCategoryTripResult>();
                         List<GetSMSMDContactNotesTripResult> _MDContactNotesTripLst = new List<GetSMSMDContactNotesTripResult>();
+                        SMSIOURejectModel __IOURejectModel = new SMSIOURejectModel();
+                        SMSChangePwdModel __changePwdModel = new SMSChangePwdModel();
 
+                        GetAgentProfileCheckInSMSSetResult _CheckInSMSSet = new GetAgentProfileCheckInSMSSetResult();
+
+                        bool _IsSendToRelatedAgentFollower = false;
+                        string _agentCodeDisplay = string.Empty;
+                        string _tmpLabelStr = string.Empty;
 
                         bool isSendBD = true;
-                        List<GetSMSAgentFollowResult> AgentFollowLst = new List<GetSMSAgentFollowResult>();
-                        List<string> TeamFollowLst = new List<string>();
-                        string[] _smsTypeToFollowStaff = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(),
+                        List<GetSMSAgentFollowTelResult> AgentFollowLst = new List<GetSMSAgentFollowTelResult>();
+                        List<GetSMSAgentFollowTelResult> TeamFollowLst = new List<GetSMSAgentFollowTelResult>();
+                        string[] _smsTypeToFollowStaff = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(), SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN.ToString(),
                                                 SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP.ToString(),
                                                 SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
@@ -386,25 +469,39 @@ namespace RollsMary.Data.Infos.SMS {
                                                 SMSTemplateType.SMS_CREDIT.ToString(), SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString(),
                                                 SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString(),
                                                 SMSTemplateType.SMS_BECOMESHAREHOLDER.ToString(),
-                                                SMSTemplateType.SMS_ROLLING_CASH.ToString()
+                                                SMSTemplateType.SMS_ROLLING_CASH.ToString(),
+                                                SMSTemplateType.SMS_MD_TRIP.ToString()
                                                 };
-                        string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(),
+                        string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(), SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN.ToString(),
                                                 SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP.ToString(),
                                                 SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_MONTH_END_SETTLE_COMPLEX.ToString(),SMSTemplateType.SMS_MONTH_END_SETTLE_CANCEL_COMPLEX.ToString(),
-                                                SMSTemplateType.SMS_ROLLING_CASH.ToString()
+                                                SMSTemplateType.SMS_ROLLING_CASH.ToString(),
+                                                SMSTemplateType.SMS_MD_TRIP.ToString()
                                                 };
                         string[] _MDStaffFollowSMSLst = {
                                                 SMSTemplateType.SMS_CREDIT.ToString(),
-                                                SMSTemplateType.SMS_ROLLING_CASH.ToString()};
+                                                SMSTemplateType.SMS_ROLLING_CASH.ToString(),
+                                                SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
+                                                SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
+                                                SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString(),
+                                                SMSTemplateType.SMS_MD_TRIP.ToString()
+                                                };
 
                         string[] _FollowLevel3Lst = { SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString()};
 
                         string[] _FollowNoUpLevelLst = { SMSTemplateType.SMS_ROLLING_CASH.ToString() };
+
+                        //string[] _smsTypeToIOURelatedAgentLst = { SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
+                        //                        SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
+                        //                        SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString()};
+
+                        string _SpecialEnquiryTel = "";
+
 
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
@@ -414,6 +511,7 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_TELB_BUYCHIP:
                             case SMSTemplateType.SMS_TELB_EXIT:
                             case SMSTemplateType.SMS_TELB_STARTBET:
+                            case SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP:
                                 _telb_LuckyStar_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_LUCKYSTAR_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "ELS888";
                                 _telb_Elite_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELITE_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "EO388888";
                                 _telb_JD_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_JD_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "JD666";
@@ -421,7 +519,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _magWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_MAG_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.mag818.com";
                                 _JDWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_JD_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jianda88.com";
                                 _ELTWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELT_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jyvip666.com";
-                                _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scm888.com";
+                                _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.Univ888.com";
                                 _SCDNWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCDN_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scdn888.com";
                                 _SCPPWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCPP_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scpp888.com";
                                 break;
@@ -499,14 +597,17 @@ namespace RollsMary.Data.Infos.SMS {
                                 List<GetCustWinLossRemarkResult> _cwlRemarkList = new List<GetCustWinLossRemarkResult>();
                                 _agent = _dc.GetAgent_ByKey(_SMSTableRoll.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                using (SMSDataContext _dc2 = new SMSDataContext(SUNERPConnectionString)) {
+                                    foreach (long _rollRID in _rollRIDList) {
 
-                                foreach (long _rollRID in _rollRIDList) {
-                                    List<GetCustWinLossRemarkResult> _list = _dc.GetCustWinLossRemark(_rollRID, 99999, 1).ToList();
-                                    if (_list != null && _list.Count() > 0) {
-                                        _cwlRemarkList.AddRange(_list);
+                                        List<GetCustWinLossRemarkResult> _list = _dc2.GetCustWinLossRemark(_rollRID, 99999, 1).ToList();
+
+                                        if (_list != null && _list.Count() > 0) {
+                                            _cwlRemarkList.AddRange(_list);
+                                        }
+
                                     }
                                 }
-
                                 foreach (long iouRtnRowID in pRt.pRowIDList) {
                                     _SMSIOUList.Add(_dc.GetSMSIOU(iouRtnRowID, "").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSIOUModel>()).FirstOrDefault());
                                 }
@@ -520,7 +621,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 }
                                 _SMSTableRoll.CustWinLossRemarkList = _cwlRemarkList.Where(w => w.wIsAddCapital == 'Y').Select(s => s.CastWithPropertyNames<CustWinLossRemarkModel>()).ToList();
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(pRt.pIOUCompNo, "", "", pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pRefNoBPlay, "").ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(pRt.pIOUCompNo, "", "", pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pRefNoBPlay, "", "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
                                 //_SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(_SMSIOUResult.wCompNo, _SMSIOUResult.wIOUType, _SMSIOUResult.wType, _SMSIOUResult.wAgentCodeIn, _SMSIOUResult.wCurrCode.ToString(), _SMSIOUResult.wBPlayRefNo, _SMSIOUResult.wRemark).ToList();
                                 _smsEbolaTemplateType = TemplateType.SMS_TABLEROLL;
@@ -555,6 +656,7 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_STORE:
                             case SMSTemplateType.SMS_MONTHLYINT:
                             case SMSTemplateType.SMS_CHIPI:
+                            case SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER:
                                 #region SMS_STORE||SMS_MONTHLYINT||SMS_CHIPI
                                 //if (pRt.pSMSType SMSTemplateType.SMS_STORE== SMSTemplateType.SMS_STORE.ToString()) {
                                 //_ChipTranStore = _dc.GetSMSChip(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
@@ -584,6 +686,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     _smsTemplateType = SMSTemplateType.SMS_CHIPI;
                                     _smsType = SMSTemplateType.SMS_CHIPI.ToString();
                                 }
+
                                 _ChipTranStore.wIsVoid = pRt.wIsVoid;
                                 _agent = _dc.GetAgent_ByKey(_ChipTranStore.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
@@ -594,6 +697,15 @@ namespace RollsMary.Data.Infos.SMS {
                                     pRt.pCageCName = _ChipTranStore.wCageCName;
                                     pRt.pCageEName = _ChipTranStore.wCageEName;
                                     pRt.pCompNo = _ChipTranStore.wCompNo;
+                                }
+                                if (pRt.pSMSType == SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER) {
+                                    List<GetSMSCRMCashTransferCounterResult> _CRMCashTransferCounterLst = _dc.GetSMSCRMCashTransferCounter(pRt.pGuid).ToList();
+                                    if (_CRMCashTransferCounterLst.Count() > 0) {
+                                        pRt.pCageCName = _CRMCashTransferCounterLst.FirstOrDefault().wTransferSMSName;
+                                        pRt.pCageEName = pRt.pCageCName;
+                                        _SpecialEnquiryTel = _CRMCashTransferCounterLst.FirstOrDefault().wTel;
+                                    }
+                                    _smsType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER;
                                 }
 
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _ChipTranStore.wUsrId : (_ChipTranStore.wUsrId + " " + _ChipTranStore.wUpdByCName);
@@ -686,6 +798,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     _ChipTranStore.wCustCommission = _BPlaySettle.wCustCommission ?? 0;
                                     _ChipTranStore.wAuthByUsrId = _BPlaySettle.wAuthByUsrId;
                                     _ChipTranStore.wAuthByCName = _BPlaySettle.wAuthByCName;
+                                    _ChipTranStore.wCashAmount = _BPlaySettle.wCashAmount;
                                 }
 
                                 _smsEbolaTemplateType = TemplateType.SMS_BPLAY_SETTLEPROCESS;
@@ -706,7 +819,7 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_CUSTSTORE:
                                 #region SMS_CUSTSTORE
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_CUSTSTORE.ToString()) {
-                                GetSMSCustChipResult _CustChipTranStore = _dc.GetSMSCustChip(pRt.pRowID).FirstOrDefault();
+                                _CustChipTranStore = _dc.GetSMSCustChip(pRt.pRowID).FirstOrDefault();
 
                                 _agent = _dc.GetAgent_ByKey(_CustChipTranStore.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
@@ -1273,15 +1386,27 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_TELB_AGENT_WALLET:
                                 #region SMS_TELB_AGENT_WALLET
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
-                                _SMSTelebetAgentWallet = _dc.GetSMSTelebetAgentWallet(pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
+                                _SMSTelebetAgentWallet = _dc.GetSMSTelebetAgentWallet(pRt.pCompNo, pRt.pCageCodeIn, pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
 
                                 _agent = _dc.GetAgent_ByKey(_SMSTelebetAgentWallet.wAgentCodeIn).FirstOrDefault();
                                 //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _lang = LanguageUtils.CountryCodeToLangCode("HKG");//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
                                 _smsEbolaKey = "AgentWallet";
                                 _smsEbolaTemplateType = TemplateType.SMS_TELB_AGENT_WALLET;
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsTemplateType = SMSTemplateType.SMS_TELB_AGENT_WALLET;
+                                _smsDataObj = _SMSTelebetAgentWallet;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_SCMV3_TELB_WALLET:
+                                #region SMS_SCMV3_TELB_WALLET
+                                _SMSTelebetAgentWallet = _dc.SCMv3_GetSMSTelebetWallet(pRt.pCompNo, pRt.pCageCodeIn, pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
+                                _agent = _dc.GetAgent_ByKey(_SMSTelebetAgentWallet.wAgentCodeIn).FirstOrDefault();
+                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "TelbWallet";
+                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_WALLET;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
                                 _smsDataObj = _SMSTelebetAgentWallet;
                                 break;
                             #endregion
@@ -1365,23 +1490,50 @@ namespace RollsMary.Data.Infos.SMS {
                                     } else
                                         return _rtnSMSList;
                                 }
+
+                                _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
+
+                                // OP#33709
+                                _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", _agent.wAgentCode_Display, _agent.wAgentCodeIn, _agent.wCName);
+
+                                // 本戶標籤:
+                                _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
+                                if (_agentCreditLabelLst.Count > 0) {
+                                    _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
+                                    _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
+                                }
+
+                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N', _SMSIOUResult.wBorrower).ToList();
+                                foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                    _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn, agentRelation.wCName);
+                                    // 相關戶口:
+                                    _SMSIOUResult.wAgentRelateStr += "\r\n" + _agentCodeDisplay;
+
+                                    // 相關戶口標籤:
+                                    _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
+                                    if (_agentCreditLabelLst.Count > 0) {
+                                        _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
+                                        _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
+                                    }
+                                }
+
                                 _SMSIOUResult.wIOULst = _dc.GetSMSCentreIOUAmount(pRt.pGuid, _SMSIOUResult.wAgentCodeIn, "", "HOLD_STORE").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCentreIOUAmountModel>()).ToList();
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(_SMSIOUResult.wCompNo, _SMSIOUResult.wIOUType, _SMSIOUResult.wType, _SMSIOUResult.wAgentCodeIn, _SMSIOUResult.wCurrCode.ToString(), _SMSIOUResult.wBPlayRefNo, _SMSIOUResult.wRemark).ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(_SMSIOUResult.wCompNo, _SMSIOUResult.wIOUType, _SMSIOUResult.wType, _SMSIOUResult.wAgentCodeIn, _SMSIOUResult.wCurrCode.ToString(), _SMSIOUResult.wBPlayRefNo, _SMSIOUResult.wRemark, "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
 
                                 _SMSIOUResult.wIsIOUV2 = "N";
                                 if (_IS_SMS_IOU_V2 == "Y") {
-                                    GetAgentSummaryCredit_UpLvl_V2Result _V2Result = _dc.GetAgentSummaryCredit_UpLvl_V2(_SMSIOUResult.wAgentCodeIn, 'N').FirstOrDefault();
+                                    GetAgentSummaryCredit_UpLvl_V2Result _V2Result = _dc.GetAgentSummaryCredit_UpLvl_V2(_SMSIOUResult.wAgentCodeIn, 'N').Where(q => q.wIsDirectCreditAcc == 'Y').FirstOrDefault();
                                     _SMSIOUResult = SetSMSIOUV2(_SMSIOUResult, _V2Result);
                                 }
 
-                                _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
 
                                 _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
                                 _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
                                 _SMSIOUResult.wSMSAgentFollowList = _agentFollowLst;
+                                _SMSIOUResult.wFlowCd = pRt.pFlowCd;
                                 _smsEbolaKey = "iou";
                                 _smsDataObj = _SMSIOUResult;
                                 _smsEbolaTemplateType = TemplateType.SMS_IOU;
@@ -1439,13 +1591,38 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 }
 
+                                _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
+
+                                // OP#33709
+                                _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", _agent.wAgentCode_Display, _agent.wAgentCodeIn, _agent.wCName);
+
+                                // 本戶標籤:
+                                _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
+                                if (_agentCreditLabelLst.Count > 0) {
+                                    _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
+                                    _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
+                                }
+
+                                _agentRelationLst = _dc.GetSMSAgentRelation_Display(_SMSIOUResult.wAgentCodeIn, 'N', _SMSIOUResult.wBorrower).ToList();
+                                foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                    _agentCodeDisplay = string.Format("[{0}](rollsmary://{1}) {2}", agentRelation.wAgentCode_Display, agentRelation.wAgentCodeIn, agentRelation.wCName);
+                                    // 相關戶口:
+                                    _SMSIOUResult.wAgentRelateStr += "\r\n" + _agentCodeDisplay;
+
+                                    // 相關戶口標籤:
+                                    _agentCreditLabelLst = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
+                                    if (_agentCreditLabelLst.Count > 0) {
+                                        _tmpLabelStr = _agentCodeDisplay + string.Join(", ", _agentCreditLabelLst.Select(s => "<" + s.wTitle + ">"));
+                                        _SMSIOUResult.wCreditLabelStr += "\r\n" + _tmpLabelStr;
+                                    }
+                                }
+
                                 _SMSIOUResult.wIOULst = _dc.GetSMSCentreIOUAmount(pRt.pGuid, _SMSIOUResult.wAgentCodeIn, "", "HOLD_STORE").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCentreIOUAmountModel>()).ToList();
 
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(_SMSIOUResult.wCompNo, _SMSIOUResult.wIOUType, _SMSIOUResult.wType, _SMSIOUResult.wAgentCodeIn, _SMSIOUResult.wCurrCode.ToString(), _SMSIOUResult.wBPlayRefNo, _SMSIOUResult.wRemark).ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(_SMSIOUResult.wCompNo, _SMSIOUResult.wIOUType, _SMSIOUResult.wType, _SMSIOUResult.wAgentCodeIn, _SMSIOUResult.wCurrCode.ToString(), _SMSIOUResult.wBPlayRefNo, _SMSIOUResult.wRemark, "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
 
-                                _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
 
                                 _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
@@ -1535,7 +1712,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 }
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _lang = LanguageUtils.CountryCodeToLangCode("HKG");
+                                _lang = "zh-TW";
                                 _smsEbolaKey = "Rolling";
                                 _smsEbolaTemplateType = TemplateType.SMS_ROLLDAILY;
                                 _smsTemplateType = SMSTemplateType.SMS_ROLLDAILY;
@@ -1559,7 +1736,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 }
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _lang = LanguageUtils.CountryCodeToLangCode("HKG");
+                                _lang = "zh-TW";
                                 _smsEbolaKey = "Rolling";
                                 _smsEbolaTemplateType = TemplateType.SMS_ROLLDAILYSHARE;
                                 _smsTemplateType = SMSTemplateType.SMS_ROLLDAILYSHARE;
@@ -1634,7 +1811,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 pRt.pRowID = _agent.RowID;
 
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "", "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP" && q.wAgentCodeIn == _agent.wUpLvlAgentCodeIn)
                                     .OrderByDescending(q => q.wAgentLevel)
                                     .ToList();
@@ -1677,7 +1854,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     sharegrp = _dc.GetAgentShareGrp(_agent.wUpLvlAgentCodeIn).FirstOrDefault();
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAgentLine = sharegrp == null ? "" : sharegrp.wAgentLine;
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "", "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
                                 if (_agent.wType != "AGENT")
                                     _noUplevelFlow = true;
@@ -1761,7 +1938,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSCredit = _dc.GetSMSCredit(pRt.pAgentCodeIn, pRt.pCurrCode).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCreditModel>()).FirstOrDefault();
                                 _agent = _dc.GetAgent_ByKey(_SMSCredit.wAgentCodeIn).FirstOrDefault();
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "", "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
                                 _SMSCredit.wAgentLine = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault().wAgentLine;
                                 _noUplevelFlow = false;
@@ -1785,7 +1962,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSCreditPreset = _dc.GetSMSCreditPreset(pRt.pRowID, pRt.pAgentCodeIn, pRt.pCurrCode).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCreditPresetModel>()).FirstOrDefault();
                                 _agent = _dc.GetAgent_ByKey(_SMSCreditPreset.wAgentCodeIn).FirstOrDefault();
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "", "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
                                 _SMSCreditPreset.wAgentLine = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault().wAgentLine;
                                 _noUplevelFlow = false;
@@ -1802,151 +1979,173 @@ namespace RollsMary.Data.Infos.SMS {
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_CUSTWINLOSS_OPEN:
-                                #region SMS_CUSTWINLOSS_OPEN || SMS_CUSTWINLOSS_EXIT
-                                if (string.IsNullOrEmpty(pRt.pCageCName)) {
-                                    List<GetCageByCompNoLstResult> _cageByCompNoDataLst = _dc.GetCageByCompNoLst(pRt.pCompNo).Where(s => s.wCageCodeIn == pRt.pCageCodeIn).ToList();
-                                    if (_cageByCompNoDataLst.Count() > 0) {
-                                        pRt.pCageCName = _cageByCompNoDataLst.FirstOrDefault().wCName;
-                                        pRt.pCageEName = _cageByCompNoDataLst.FirstOrDefault().wEName;
-                                    }
-                                }
+                            case SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN:
+                                #region SMS_CUSTWINLOSS_OPEN || SMS_CUSTWINLOSS_EXIT || SMS_SCMV3_CUSTWINLOSS_OPEN
                                 _CustWinLossLst = _dc.GetSMSCustWinLoss(pRt.pRowID).ToList();
-                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, "", "", "N").ToList();
-                                _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", "PLACE").ToList();
-                                //_CustWinLoss.wAgentLine = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault().wAgentLine;
-                                _dataHeader = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).OrderByDescending(o => o.wDate).FirstOrDefault();
-                                _dataHeader.wAgentCodeIn = pRt.pAgentCodeIn;
-                                _dataHeader.wIsAddCapital = pRt.pIsAddCapital;
-                                _dataHeader.wIsPreStatusAddCap = pRt.pIsPreStatusAddCap;
-
-                                _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(pRt.pRowID).ToList();
-                                newCapitalStr = "";
-                                newLeaveStr = "";
-                                foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
-                                    if (custWinLossRemark.wIsAddCapital == 'Y') {
-                                        newCapitalStr += (string.IsNullOrEmpty(newCapitalStr) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
-                                    } else if (custWinLossRemark.wRemarkType == "LEAVE") {
-                                        newLeaveStr += (string.IsNullOrEmpty(newLeaveStr) ? "" : " + ") + ConventRemarkAction(custWinLossRemark.wAction) + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                if (_CustWinLossLst.Count > 0) {
+                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, "", "", "N").ToList();
+                                    _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", "PLACE").ToList();
+                                    //_CustWinLoss.wAgentLine = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault().wAgentLine;
+                                    _dataHeader = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).OrderByDescending(o => o.wDate).FirstOrDefault();
+                                    if (pRt.pSMSType == SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN) {
+                                        pRt.pAgentCodeIn = _dataHeader.wAgentCodeIn;
+                                        pRt.pIsPreStatusAddCap = false;
+                                        _dataHeader.wActionType = 'I';
+                                        if (pRt.pIsAddCapital == true)
+                                            _dataHeader.wActionType = 'U';
                                     }
-                                }
-                                _dataHeader.wCapitalRemark = newCapitalStr;
-                                _dataHeader.wLeaveRemark = newLeaveStr;
-                                _dataHeader.wPotentialCapitalAmt = pRt.pRolling;
-                                _dataLatest = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).OrderByDescending(o => o.wDate).FirstOrDefault();
-                                _dataLatest.wActionType = pRt.wActionType;
-                                _dataHeader.wDataList = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).ToList();
-                                foreach (SMSWinLossModel data in _dataHeader.wDataList) {
-                                    if (data.wDate == _dataHeader.wDate) {
-                                        _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(data.RowID).ToList();
-                                        newCapitalStr = "";
-                                        newLeaveStr = "";
-                                        foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
-                                            if (custWinLossRemark.wIsAddCapital == 'Y') {
-                                                newCapitalStr += (string.IsNullOrEmpty(newCapitalStr) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
-                                            } else if (custWinLossRemark.wRemarkType == "LEAVE") {
-                                                newLeaveStr += (string.IsNullOrEmpty(newLeaveStr) ? "" : " + ") + ConventRemarkAction(custWinLossRemark.wAction) + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
-                                            }
+                                    _dataHeader.wAgentCodeIn = pRt.pAgentCodeIn;
+                                    _dataHeader.wIsAddCapital = pRt.pIsAddCapital;
+                                    _dataHeader.wIsPreStatusAddCap = pRt.pIsPreStatusAddCap;
+
+                                    if (string.IsNullOrEmpty(pRt.pCageCName)) {
+                                        List<GetCageByCompNoLstResult> _cageByCompNoDataLst = _dc.GetCageByCompNoLst(pRt.pCompNo).Where(s => s.wCageCodeIn == pRt.pCageCodeIn).ToList();
+                                        if (_cageByCompNoDataLst.Count() > 0) {
+                                            pRt.pCageCName = _cageByCompNoDataLst.FirstOrDefault().wCName;
+                                            pRt.pCageEName = _cageByCompNoDataLst.FirstOrDefault().wEName;
                                         }
-                                        data.wCapitalRemark = newCapitalStr;
-                                        data.wLeaveRemark = newLeaveStr;
                                     }
-                                }
 
-                                _dataHeader.wLatestStatus = _dataLatest.wStatus;
-                                if (_dataHeader.wLatestStatus != "O")
-                                    _smsType = SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString();
-                                if (_dataLatest == null)
-                                    _dataLatest = new SMSWinLossModel();
-                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                    _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(pRt.pRowID).ToList();
+                                    newCapitalStr = "";
+                                    newLeaveStr = "";
+                                    foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
+                                        if (custWinLossRemark.wIsAddCapital == 'Y') {
+                                            newCapitalStr += (string.IsNullOrEmpty(newCapitalStr) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                        } else if (custWinLossRemark.wRemarkType == "LEAVE") {
+                                            newLeaveStr += (string.IsNullOrEmpty(newLeaveStr) ? "" : " + ") + ConventRemarkAction(custWinLossRemark.wAction) + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                        }
+                                    }
+                                    _dataHeader.wCapitalRemark = newCapitalStr;
+                                    _dataHeader.wLeaveRemark = newLeaveStr;
+                                    _dataHeader.wPotentialCapitalAmt = pRt.pRolling;
+                                    _dataLatest = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).OrderByDescending(o => o.wDate).FirstOrDefault();
+                                    _dataLatest.wActionType = pRt.wActionType;
+                                    _dataHeader.wDataList = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).ToList();
+                                    foreach (SMSWinLossModel data in _dataHeader.wDataList) {
+                                        if (data.wDate == _dataHeader.wDate) {
+                                            _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(data.RowID).ToList();
+                                            newCapitalStr = "";
+                                            newLeaveStr = "";
+                                            foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
+                                                if (custWinLossRemark.wIsAddCapital == 'Y') {
+                                                    newCapitalStr += (string.IsNullOrEmpty(newCapitalStr) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                                } else if (custWinLossRemark.wRemarkType == "LEAVE") {
+                                                    newLeaveStr += (string.IsNullOrEmpty(newLeaveStr) ? "" : " + ") + ConventRemarkAction(custWinLossRemark.wAction) + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                                }
+                                            }
+                                            data.wCapitalRemark = newCapitalStr;
+                                            data.wLeaveRemark = newLeaveStr;
+                                        }
+                                    }
 
-                                _SMSAgentIdentityLst = _dc.GetSMSAgentIdentityLst(pRt.pAgentCodeIn, 0).Where(m => m.wValue == "Y").ToList();
+                                    _dataHeader.wLatestStatus = _dataLatest.wStatus;
+                                    if (_dataHeader.wLatestStatus != "O")
+                                        _smsType = SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString();
+                                    if (_dataLatest == null)
+                                        _dataLatest = new SMSWinLossModel();
+                                    _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
 
-                                string _identityStr = "";
-                                foreach (GetSMSAgentIdentityLstResult identityLst in _SMSAgentIdentityLst) {
-                                    _identityStr += (_identityStr == "" ? "" : " ") + "[" + identityLst.wTitle + "]";
-                                }
-                                _dataHeader.wAgentIdentityLstStr = _identityStr;
+                                    _SMSAgentIdentityLst = _dc.GetSMSAgentIdentityLst(pRt.pAgentCodeIn, 0).Where(m => m.wValue == "Y").ToList();
 
-                                _smsEbolaKey = "WinLossHeader";
-                                _smsEbolaTemplateType = TemplateType.SMS_CUSTWINLOSS_OPEN;
-                                _smsTemplateType = SMSTemplateType.SMS_CUSTWINLOSS_OPEN;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _dataHeader.wAgentWrittenLang = __Lang.HKG;//_agent.wWrittenLang;
-                                if (_dataHeader.wPotentialSMS == 'Y' || _dataHeader.wPotentialSMS == 'P') {
-                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL.ToString());
-                                    if (_dataLatest.wAgentType == "AGENT" || _dataLatest.wCRMAgentIdentity == "SEC_GAMBLERS" || _dataLatest.wCRMAgentIdentity == "SEC_AGENT") { //OP10745 系統身份為[二線玩家] / [二線代理] 都發送到 "場館大額(代理)跟蹤" group (group_id "=bw53V")
-                                        ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_AGENT.ToString());
-                                        if (pRt.pLocation == "manila" || pRt.pLocation == "philippines")
-                                            if (_dataLatest.wPlayType == "TEL" || _dataLatest.wPlayType == "TEL_RM")
-                                                ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_TEL.ToString());
-                                        //else
-                                        //    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_AGENT.ToString());
-                                    } else {
+                                    string _identityStr = "";
+                                    foreach (GetSMSAgentIdentityLstResult identityLst in _SMSAgentIdentityLst) {
+                                        _identityStr += (_identityStr == "" ? "" : " ") + "[" + identityLst.wTitle + "]";
+                                    }
+                                    _dataHeader.wAgentIdentityLstStr = _identityStr;
+
+                                    _smsEbolaKey = "WinLossHeader";
+                                    _smsEbolaTemplateType = TemplateType.SMS_CUSTWINLOSS_OPEN;
+                                    _smsTemplateType = SMSTemplateType.SMS_CUSTWINLOSS_OPEN;
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    _dataHeader.wAgentWrittenLang = __Lang.HKG;//_agent.wWrittenLang;
+                                    if (_dataHeader.wPotentialSMS == 'Y' || _dataHeader.wPotentialSMS == 'P') {
+                                        ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL.ToString());
+                                        if (_dataLatest.wAgentType == "AGENT" || _dataLatest.wCRMAgentIdentity == "SEC_GAMBLERS" || _dataLatest.wCRMAgentIdentity == "SEC_AGENT") { //OP10745 系統身份為[二線玩家] / [二線代理] 都發送到 "場館大額(代理)跟蹤" group (group_id "=bw53V")
+                                            ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_AGENT.ToString());
+                                            if (pRt.pLocation == "manila" || pRt.pLocation == "philippines")
+                                                if (_dataLatest.wPlayType == "TEL" || _dataLatest.wPlayType == "TEL_RM")
+                                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_TEL.ToString());
+                                            //else
+                                            //    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_AGENT.ToString());
+                                        } else {
+                                            ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_GAMBLERS.ToString());
+                                            if (pRt.pLocation == "manila" || pRt.pLocation == "philippines")
+                                                if (_dataLatest.wPlayType == "TEL" || _dataLatest.wPlayType == "TEL_RM")
+                                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_TEL.ToString());
+                                            //else
+                                            //    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS.ToString());
+                                        }
+                                        __roomId = 777;
+                                    } else if ((_dataHeader.wPotentialSMS == 'F' || _dataHeader.wPotentialSMS == 'G') &&
+                                        (_dataLatest.wCRMAgentIdentity == "GAMBLERS" || _dataLatest.wCRMAgentIdentity == "CREDIT_GAMBLERS")
+                                        /*市場部的客人*/) { //OP11668 客人為市場部的客人, 而且系統身份 = 玩家
                                         ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_GAMBLERS.ToString());
-                                        if (pRt.pLocation == "manila" || pRt.pLocation == "philippines")
-                                            if (_dataLatest.wPlayType == "TEL" || _dataLatest.wPlayType == "TEL_RM")
-                                                ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_TEL.ToString());
-                                        //else
-                                        //    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS.ToString());
-                                    }
-                                    __roomId = 777;
-                                } else if ((_dataHeader.wPotentialSMS == 'F' || _dataHeader.wPotentialSMS == 'G') &&
-                                    (_dataLatest.wCRMAgentIdentity == "GAMBLERS" || _dataLatest.wCRMAgentIdentity == "CREDIT_GAMBLERS")
-                                    /*市場部的客人*/) { //OP11668 客人為市場部的客人, 而且系統身份 = 玩家
-                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_GAMBLERS.ToString());
-                                    if (pRt.pLocation == "macau") {
-                                        ManageSMSTypeList.Add(SMSTemplateType.SMS_GAMBLERS_FOLLOW.ToString());
-                                    }
-                                    //if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I')
-                                    ManageSMSTypeList.Add(_smsType);
-                                } else {
-                                    ManageSMSTypeList.Add(_smsType);
-                                }
-
-                                //OP#12728 馬尼拉現場出碼不需要只限300萬才發
-                                if ((pRt.pLocation == "manila" || pRt.pLocation == "philippines") && (_dataLatest.wPlayType != "TEL" && _dataLatest.wPlayType != "TEL_RM")) {
-                                    if (_dataLatest.wAgentType == "AGENT" || _dataLatest.wCRMAgentIdentity == "SEC_GAMBLERS" || _dataLatest.wCRMAgentIdentity == "SEC_AGENT") {
-                                        ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_AGENT.ToString());
+                                        if (pRt.pLocation == "macau") {
+                                            ManageSMSTypeList.Add(SMSTemplateType.SMS_GAMBLERS_FOLLOW.ToString());
+                                        }
+                                        //if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I')
+                                        ManageSMSTypeList.Add(_smsType);
                                     } else {
-                                        ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS.ToString());
+                                        ManageSMSTypeList.Add(_smsType);
                                     }
+
+                                    //OP#12728 馬尼拉現場出碼不需要只限300萬才發
+                                    if ((pRt.pLocation == "manila" || pRt.pLocation == "philippines") && (_dataLatest.wPlayType != "TEL" && _dataLatest.wPlayType != "TEL_RM")) {
+                                        if (_dataLatest.wAgentType == "AGENT" || _dataLatest.wCRMAgentIdentity == "SEC_GAMBLERS" || _dataLatest.wCRMAgentIdentity == "SEC_AGENT") {
+                                            ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_AGENT.ToString());
+                                        } else {
+                                            ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS.ToString());
+                                        }
+                                    }
+
+                                    //OP#13869 集團首次入場追蹤 - 只顯示市場部線戶口
+                                    IsMDDeptOnly = false;
+                                    IsMDDeptOnly = _SMSAgentFollow.Where(s => s.wDeptCode == "DEVELOP").Count() == _SMSAgentFollow.Count();
+
+                                    if (_dataHeader.wIsGrpFirst == "Y" && IsMDDeptOnly == true)
+                                        ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_FIRST);
+
+                                    //OP#16735 SunPeople越南峴港內部訊息優化
+                                    if (pRt.pLocation == "vietnam" && (_dataLatest.wPlayType == "TEL" || _dataLatest.wPlayType == "TEL_RM"))
+                                        ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION_TEL.ToString());
+                                    else
+                                        ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION.ToString());
+
+                                    //OP#18026
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_VIP + pRt.pLocation.ToUpper());
+
+                                    if (pRt.pLocation != "macau")
+                                        ManageSMSTypeList.Add("SMS_FOREIGN_FOLLOW");
+
+                                    ManageSMSTypeList.Add("SMS_CUSTWINLOSS_FOR_AD");
+
+                                    if (pRt.pSMSType == SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN) {
+                                        ManageSMSTypeList = new List<string>();
+                                        if (pRt.pLocation == "vietnam" && (_dataLatest.wPlayType == "TEL" || _dataLatest.wPlayType == "TEL_RM"))
+                                            ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION_TEL.ToString());
+                                        else //if (pRt.pLocation == "manila" || pRt.pLocation == "philippines")
+                                            if (_dataLatest.wPlayType == "TEL" || _dataLatest.wPlayType == "TEL_RM")
+                                            ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_TEL.ToString());
+                                    }
+
+                                    _dataHeader.wPrevStatus = pRt.pPrevStatus;
+
+                                    _dataHeader.wCageCName = pRt.pCageCName;
+                                    _dataHeader.wCustWinLossDiffStr = pRt.pCustWinLossDiffStr;
+
+                                    _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
+                                    _dataHeader.wSMSAgentFollowList = _agentFollowLst;
+                                    _agentAuthLst = _SMSAgentAuthBoss.Select(s => s.CastWithPropertyNames<SMSAgentAuthModel>()).ToList();
+                                    _dataHeader.wSMSAgentAuthLst = _agentAuthLst;
+
+                                    _smsDataObj = _dataHeader;
+
+                                    _globalModel.wGlobalUpdBy = _displayUserIdOnly ? ("[" + _dataHeader.wUsrID + "](user://" + _dataHeader.wUsrID + ")") : (_dataHeader.wUsrID + " " + _dataHeader.wUpdByCName + "(user://{" + _dataHeader.wUsrID + "})");
+                                    _globalModel.wGlobalAuthBy = "";
+                                } else {
+                                    return _rtnSMSList; // checked 場面數deleted
                                 }
-
-                                //OP#13869 集團首次入場追蹤 - 只顯示市場部線戶口
-                                IsMDDeptOnly = false;
-                                IsMDDeptOnly = _SMSAgentFollow.Where(s => s.wDeptCode == "DEVELOP").Count() == _SMSAgentFollow.Count();
-
-                                if (_dataHeader.wIsGrpFirst == "Y" && IsMDDeptOnly == true)
-                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_FIRST);
-
-                                //OP#16735 SunPeople越南峴港內部訊息優化
-                                if (pRt.pLocation == "vietnam" && (_dataLatest.wPlayType == "TEL" || _dataLatest.wPlayType == "TEL_RM"))
-                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION_TEL.ToString());
-                                else
-                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION.ToString());
-
-                                //OP#18026
-                                ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_VIP + pRt.pLocation.ToUpper());
-
-                                if (pRt.pLocation != "macau")
-                                    ManageSMSTypeList.Add("SMS_FOREIGN_FOLLOW");
-
-                                ManageSMSTypeList.Add("SMS_CUSTWINLOSS_FOR_AD");
-
-                                _dataHeader.wPrevStatus = pRt.pPrevStatus;
-
-                                _dataHeader.wCageCName = pRt.pCageCName;
-                                _dataHeader.wCustWinLossDiffStr = pRt.pCustWinLossDiffStr;
-
-                                _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
-                                _dataHeader.wSMSAgentFollowList = _agentFollowLst;
-                                _agentAuthLst = _SMSAgentAuthBoss.Select(s => s.CastWithPropertyNames<SMSAgentAuthModel>()).ToList();
-                                _dataHeader.wSMSAgentAuthLst = _agentAuthLst;
-
-                                _smsDataObj = _dataHeader;
-
-                                _globalModel.wGlobalUpdBy = _displayUserIdOnly ? ("[" + _dataHeader.wUsrID + "](user://" + _dataHeader.wUsrID + ")") : (_dataHeader.wUsrID + " " + _dataHeader.wUpdByCName + "(user://{" + _dataHeader.wUsrID + "})");
-                                _globalModel.wGlobalAuthBy = "";
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP://場面玩家行程SMS(R#43084,OP#15883)
@@ -2057,12 +2256,16 @@ namespace RollsMary.Data.Infos.SMS {
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH.ToString()) {
                                 _SMSRollingCash = _dc.GetSMSRollingCash(pRt.pRowID).Select(s => s.CastWithPropertyNames<SMSRollingCashModel>()).FirstOrDefault();
                                 _agent = _dc.GetAgent_ByKey(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
+                                //2019-06-19 個人化設定-接收現金開工信息 
+                                _CheckInSMSSet = _dc.GetAgentProfileCheckInSMSSet(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
+
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _AgentIOUOutStanding = _dc.GetAgentIOUOutstandingHKD(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
                                 _SMSLineBPlayList = _dc.GetSMSLineBPlay(_SMSRollingCash.wAgentcodeIn, _SMSRollingCash.wBPlayRefNo).ToList();
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(_SMSRollingCash.wAgentcodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", _SMSRollingCash.wAgentcodeIn, "", _SMSRollingCash.wBPlayRefNo, "").ToList();
-                                _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", _SMSRollingCash.wAgentcodeIn, "", _SMSRollingCash.wBPlayRefNo, "", "").ToList(); //BPLAYPORTION
+                                //Added OrderByDescending(o => o.wIsSameLineGrp) to make other line's agent move to the bottom of the list, so that the wAgentString won't affected by the _smsLevel IDX
+                                _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).OrderByDescending(o => o.wIsSameLineGrp).ToList();
                                 _noUplevelFlow = false;
                                 _SMSRollingCash.wOutStandingAmt = _AgentIOUOutStanding.wTotOutstandingHKD ?? 0;
                                 _SMSRollingCash.wHasIOU = "Y";
@@ -2088,6 +2291,14 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsTemplateType = SMSTemplateType.SMS_ROLLING_CASH;
                                 _smsRecipientType = RecipientType.AGENT;
                                 _SMSRollingCash.wWrittenLang = _agent.wWrittenLang;
+
+                                // 一條龍 Special Handling
+                                if (pRt.pRollingCentreCashAmt > 0) {
+                                    _SMSRollingCash.wRollingCashAmt = pRt.pRollingCentreCashAmt;
+                                } else if (pRt.pRollingCentreCashAmt < 0) {
+                                    _SMSRollingCash.wRollingCashRtnAmt = pRt.pRollingCentreCashAmt * -1;
+                                }
+
                                 _smsDataObj = _SMSRollingCash;
                                 if (_SMSRollingCash.wRollingCashRtnAmt > 0) {
                                     _smsType = SMSTemplateType.SMS_ROLLING_CASH_RTN.ToString();
@@ -2216,13 +2427,25 @@ namespace RollsMary.Data.Infos.SMS {
                             #endregion
                             case SMSTemplateType.SMS_SETTLE_TRAN_INSTANT:
                             case SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL:
-                                #region SMS_SETTLE_TRAN_INSTANT
+                            case SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO:
+                            case SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL_TO:
+                                #region SMS_SETTLE_TRAN_INSTANT||SMS_SETTLE_TRAN_INSTANT_TO
                                 _SMSSettleTranInstant = _dc.GetSMSSettleTranInstant(pRt.pSettleTranNo).Select(s => s.CastWithPropertyNames<SMSSettleTranInstantModel>()).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_SMSSettleTranInstant.wAgentCodeIn).FirstOrDefault();
+
+                                if (pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO || pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL_TO) {
+                                    _SMSSettleTranInstant.wIsInstantTo = "Y";
+                                    _agent = _dc.GetAgent_ByKey(_SMSSettleTranInstant.wToAgentCodeIn).FirstOrDefault();
+                                } else {
+                                    _SMSSettleTranInstant.wIsInstantTo = "N";
+                                    _agent = _dc.GetAgent_ByKey(_SMSSettleTranInstant.wAgentCodeIn).FirstOrDefault();
+                                }
+
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "SettleInstant";
-                                _smsEbolaTemplateType = pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT ? TemplateType.SMS_SETTLE_TRAN_INSTANT : TemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL;
-                                _smsTemplateType = pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT ? SMSTemplateType.SMS_SETTLE_TRAN_INSTANT : SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL;
+                                _smsEbolaTemplateType = pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT || pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO ?
+                                                        TemplateType.SMS_SETTLE_TRAN_INSTANT : TemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL;
+                                _smsTemplateType = pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT || pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO ?
+                                                        SMSTemplateType.SMS_SETTLE_TRAN_INSTANT : SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL;
                                 _smsRecipientType = RecipientType.AGENT;
                                 _SMSSettleTranInstant.wWrittenLang = _agent.wWrittenLang;
                                 _SMSSettleTranInstant.wCageCName = pRt.pCageCName;
@@ -2239,7 +2462,8 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_FOREIGN_CLOSECONT:
                             case SMSTemplateType.SMS_FOREIGN_ADDCAPITAL:
                             case SMSTemplateType.SMS_FOREIGN_SETTLE_CU:
-                                #region SMS_FOREIGN_OPEN || SMS_FOREIGN_OPENCONT || SMS_FOREIGN_CLOSE || SMS_FOREIGN_CLOSECONT || SMS_FOREIGN_ADDCAPITAL || SMS_FOREIGN_SETTLE_CU
+                            case SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL:
+                                #region SMS_FOREIGN_OPEN || SMS_FOREIGN_OPENCONT || SMS_FOREIGN_CLOSE || SMS_FOREIGN_CLOSECONT || SMS_FOREIGN_ADDCAPITAL || SMS_FOREIGN_SETTLE_CU || SMS_FOREIGN_OPENCONTADDCAPITAL
                                 _ForeignCustStatus = _dc.GetSMSForeignCustStatus(pRt.pRowID).Select(s => s.CastWithPropertyNames<SMSForeignCustStatusModel>()).FirstOrDefault();
                                 _ForeignShareTelLst = _dc.GetSMSForeignShareTelLst(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSForeignShareTelModel>()).ToList();
                                 _ForeignCustStatus.wForeignTranDtlLst = _dc.GetSMSForeignTranDtlList(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSForeignTranDtlModel>()).ToList();
@@ -2248,7 +2472,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _smsEbolaKey = "fogstatus";
                                 _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "", "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
                                 _noUplevelFlow = false;
                                 _ForeignCustStatus.wResend = pRt.pResend;
@@ -2278,6 +2502,10 @@ namespace RollsMary.Data.Infos.SMS {
                                         _smsEbolaTemplateType = TemplateType.SMS_FOREIGN_SETTLE_CU;
                                         _smsTemplateType = SMSTemplateType.SMS_FOREIGN_SETTLE_CU;
                                         break;
+                                    case SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL:
+                                        _smsEbolaTemplateType = TemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
+                                        _smsTemplateType = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
+                                        break;
                                 }
 
                                 _smsRecipientType = RecipientType.AGENT;
@@ -2290,7 +2518,9 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_ONETIME_PW:
                                 #region SMS_ONETIME_PW
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                if (_agent == null)
+                                    _agent = new GetAgent_ByKeyResult();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent == null ? "CHN" : _agent.wWrittenLang);
                                 _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = pRt.pTelNo });
                                 _oneTimePWModel = new SMSOneTimePWModel();
                                 _oneTimePWModel.wAgentCName = _agent.wCName;
@@ -2388,26 +2618,62 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsDataObj = _introduceFollowStaffModel;
                                 break;
                             #endregion
+                            case SMSTemplateType.SMS_MD_TRIP:
                             case SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2:
                                 #region SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 
+
+                                var _thisWinLoss = new GetSMSCustWinLossTripResult();
+
+                                if (string.IsNullOrEmpty(pRt.pSMSRecoveryModel?.wJsonContent)) { // Normal Flow
+                                    _CustWinLossTripLst = _dc.GetSMSCustWinLossTrip(pRt.pRowID, pRt.pTripTableName, pRt.pSMSType, ref _TripRid).ToList();
+                                    if (_CustWinLossTripLst == null || _CustWinLossTripLst.Count == 0) {
+                                        return _rtnSMSList;
+                                    }
+
+                                    _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", pRt.pTripTableName == "eCustWinLossTran" ? "PLACE" : "MDCONTACT").ToList();
+
+                                    _thisWinLoss = _CustWinLossTripLst.Where(m => m.RowID == pRt.pRowID).FirstOrDefault();
+
+                                    _ExpCategoryTripLst = _dc.GetSMSExpCategoryTrip(_thisWinLoss.wAgentCodeIn, _thisWinLoss.wTripStartDateTime, _thisWinLoss.wTripEndDateTime).ToList();
+                                    _MDContactNotesTripLst = _dc.GetSMSMDContactNotesTrip(_thisWinLoss.wAgentCodeIn, _thisWinLoss.wTripStartDateTime, _thisWinLoss.wTripEndDateTime, _TripRid).ToList();
+                                    _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(pRt.pRowID).ToList();
+                                    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType, _thisWinLoss.RowID, "", "", "N").ToList();
+
+                                    // Prepare Recovery Model
+                                    _RecModel = new SMSWinLossTripRecoveryModel() {
+                                        CustWinLossTripLst = _CustWinLossTripLst,
+                                        SMSAgentAuthBoss = _SMSAgentAuthBoss,
+                                        ExpCategoryTripLst = _ExpCategoryTripLst,
+                                        MDContactNotesTripLst = _MDContactNotesTripLst,
+                                        CustWinLossRemarkLst = _CustWinLossRemarkLst,
+                                        SMSAgentFollow = _SMSAgentFollow
+                                    };
+
+                                } else { // Recovery Flow
+                                    SMSWinLossTripRecoveryModel model = JsonConvert.DeserializeObject<SMSWinLossTripRecoveryModel>(pRt.pSMSRecoveryModel.wJsonContent);
+
+                                    _CustWinLossTripLst = model.CustWinLossTripLst;
+                                    _SMSAgentAuthBoss = model.SMSAgentAuthBoss;
+                                    _ExpCategoryTripLst = model.ExpCategoryTripLst;
+                                    _MDContactNotesTripLst = model.MDContactNotesTripLst;
+                                    _CustWinLossRemarkLst = model.CustWinLossRemarkLst;
+                                    _SMSAgentFollow = model.SMSAgentFollow;
+
+                                    _thisWinLoss = _CustWinLossTripLst.Where(m => m.RowID == pRt.pRowID).FirstOrDefault();
+                                }
+
                                 if (string.IsNullOrEmpty(pRt.pCageCName)) {
                                     List<GetCageByCompNoLstResult> _cageByCompNoDataLst = _dc.GetCageByCompNoLst(pRt.pCompNo).Where(s => s.wCageCodeIn == pRt.pCageCodeIn).ToList();
-                                    if (_cageByCompNoDataLst.Count() > 0) {
+                                    if (_cageByCompNoDataLst.Count > 0) {
                                         pRt.pCageCName = _cageByCompNoDataLst.FirstOrDefault().wCName;
                                         pRt.pCageEName = _cageByCompNoDataLst.FirstOrDefault().wEName;
                                     }
                                 }
-                                _CustWinLossTripLst = _dc.GetSMSCustWinLossTrip(pRt.pRowID, pRt.pTripTableName, ref _TripRid).ToList();
-                                _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", pRt.pTripTableName == "eCustWinLossTran" ? "PLACE" : "MDCONTACT").ToList();
-
-                                var _thisWinLoss = _CustWinLossTripLst.Where(m => m.RowID == pRt.pRowID).FirstOrDefault();
 
                                 //_CustWinLoss.wAgentLine = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault().wAgentLine;
                                 //_WLTripHeader = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).FirstOrDefault();
                                 _WLTripHeader = _thisWinLoss.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>();
 
-                                _ExpCategoryTripLst = _dc.GetSMSExpCategoryTrip(_WLTripHeader.wAgentCodeIn, _WLTripHeader.wTripStartDateTime, _WLTripHeader.wTripEndDateTime).ToList();
-                                _MDContactNotesTripLst = _dc.GetSMSMDContactNotesTrip(_WLTripHeader.wAgentCodeIn, _WLTripHeader.wTripStartDateTime, _WLTripHeader.wTripEndDateTime, _TripRid).ToList();
 
                                 if (!string.IsNullOrEmpty(pRt.pAgentCodeIn))
                                     _WLTripHeader.wAgentCodeIn = pRt.pAgentCodeIn;
@@ -2443,7 +2709,12 @@ namespace RollsMary.Data.Infos.SMS {
                                         _WLTripHeader.wMDContactNotesRemarkLst.Add(_item.wOnSiteRemark);
                                 }
 
-                                _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(pRt.pRowID).ToList();
+
+                                /**For Exception Testing**/
+                                //int z = 0;
+                                //var a = 1 / z;
+
+
                                 newCapitalStr = "";
                                 newLeaveStr = "";
                                 //foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
@@ -2474,13 +2745,11 @@ namespace RollsMary.Data.Infos.SMS {
                                 _WLTripHeader.wCheckInCount_O = _WLTripHeader.wDataList.Count(m => m.wStatus == "O");
                                 _WLTripHeader.wCheckInCount_C = _WLTripHeader.wDataList.Count(m => m.wStatus == "C");
 
-                                //_WLTripHeader.wLatestStatus = _WLTripHeader.wDataList.Where(m => m.wRelateCustWLTranRID == _thisWinLoss.wRelateCustWLTranRID).Select(s => s.wStatus).FirstOrDefault() ?? "";
 
                                 _WLTripHeader.wDataList.RemoveAll(s => s.RowID != pRt.pRowID);
 
-                                //_WLTripHeader.wDataList = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).ToList();
-                                foreach (SMSWinLossTripModel data in _WLTripHeader.wDataList) {
-                                    _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(data.RowID).ToList();
+                                foreach (SMSWinLossTripModel data in _WLTripHeader.wDataList) { // There is only one record in the list
+                                    //_CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(data.RowID).ToList();
                                     newCapitalStr = "";
                                     newLeaveStr = "";
                                     foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
@@ -2494,12 +2763,19 @@ namespace RollsMary.Data.Infos.SMS {
                                     data.wLeaveRemark = newLeaveStr;
                                 }
 
-                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), _WLTripHeader.RowID, "", "", "N").ToList();
-
                                 _WLTripHeader.wLatestStatus = _WLTripLatest.wStatus;
 
                                 if (_WLTripLatest == null)
                                     _WLTripLatest = new SMSWinLossTripModel();
+
+                                _SMSAgentIdentityLst = _dc.GetSMSAgentIdentityLst(pRt.pAgentCodeIn, 0).Where(m => m.wValue == "Y").ToList();
+
+                                string _tripIdentityStr = "";
+                                foreach (GetSMSAgentIdentityLstResult identityLst in _SMSAgentIdentityLst) {
+                                    _tripIdentityStr += (_tripIdentityStr == "" ? "" : " ") + "[" + identityLst.wTitle + "]";
+                                }
+                                _WLTripHeader.wAgentIdentityLstStr = _tripIdentityStr;
+
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 _smsEbolaKey = "WinLossHeader";
                                 _smsEbolaTemplateType = TemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2;
@@ -2522,6 +2798,203 @@ namespace RollsMary.Data.Infos.SMS {
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? ("[" + _WLTripHeader.wUsrID + "](user://" + _WLTripHeader.wUsrID + ")") : (_WLTripHeader.wUsrID + " " + _WLTripHeader.wUpdByCName + "(user://{" + _WLTripHeader.wUsrID + "})");
                                 _globalModel.wGlobalAuthBy = "";
                                 break;
+                            #endregion
+                            case SMSTemplateType.SMS_IOU_REJECT://OP#7072 出M不成功
+                                #region SMS_IOU_REJECT                                
+                                __IOURejectModel = pRt.pSMSIOURejectModel;
+
+                                _agent = _dc.GetAgent_ByKey(__IOURejectModel.wAgentCodeIn).FirstOrDefault();
+
+                                if (__IOURejectModel.wIsPreview == "Y") {
+                                    __IOURejectModel.wCageName = pRt.pCageCName;
+                                    __IOURejectModel.wAgentCName = _agent.wCName;
+                                    __IOURejectModel.wAgentCode_Display = _agent.wAgentCode_Display;
+                                    __IOURejectModel.wWrittenLang = "CHN";
+
+                                    switch (__IOURejectModel.wRole) {
+                                        case "CUSTOMER":
+                                            GetCustomer_ByRowIDResult _cust = _dc.GetCustomer_ByRowID(__IOURejectModel.wCustomer).FirstOrDefault();
+                                            if (_cust != null) {
+                                                __IOURejectModel.wCustCName = _cust.wCustCName;
+                                            }
+                                            break;
+                                        case "AUTH":
+                                            GetAgent_ByKeyResult _agent_Auth = _dc.GetAgent_ByKey(__IOURejectModel.wAgentCodeIn_Auth).FirstOrDefault();
+                                            __IOURejectModel.wAgentCodeIn_Auth_Display = _agent_Auth.wAgentCode_Display;
+                                            break;
+                                    }
+
+                                    bool _isAgentDirectCreditAcc = false;
+                                    if (__IOURejectModel.wShowCreditInfo == "Y") {
+                                        GetAgentSummaryCredit_UpLvl_V2Result _agentResult = _dc.GetAgentSummaryCredit_UpLvl_V2(__IOURejectModel.wAgentCodeIn, 'N').FirstOrDefault();
+                                        if (_agentResult.wIsDirectCreditAcc == 'Y') {
+                                            _isAgentDirectCreditAcc = true;
+                                            __IOURejectModel.wShowCreditInfoStr = "，" + _agentResult.wAgentCode_Display + Lang.txtSO + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wCapitalAmt), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "+" + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                                        } else {
+                                            __IOURejectModel.wShowCreditInfoStr = "，" + _agentResult.wAgentCode_Display + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                                        }
+                                    }
+
+                                    if (__IOURejectModel.wShowUpLvlCreditInfo == "Y" && !_isAgentDirectCreditAcc) {
+                                        List<GetAgentSummaryCredit_UpLvl_V2Result> _agentLvlResultLst = _dc.GetAgentSummaryCredit_UpLvl_V2(__IOURejectModel.wAgentCodeIn, 'Y').ToList();
+                                        GetAgentSummaryCredit_UpLvl_V2Result _agentLvlResult = _agentLvlResultLst.Where(q => q.wIsDirectCreditAcc == 'Y').FirstOrDefault() ?? _agentLvlResultLst.OrderBy(q => q.wAgentLevel).FirstOrDefault();
+                                        __IOURejectModel.wShowUpLvlCreditInfoStr = Environment.NewLine + "，" + Lang.txtUpper + _agentLvlResult.wAgentCode_Display + " " + _agentLvlResult.wCName + " " + Lang.txtSO + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wCapitalAmt), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "+" + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                                    }
+                                }
+
+                                _smsEbolaKey = "iou";
+                                _smsEbolaTemplateType = TemplateType.SMS_IOU_REJECT;
+                                _smsTemplateType = SMSTemplateType.SMS_IOU_REJECT;
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+                                _smsDataObj = __IOURejectModel;
+                                #endregion
+                                break;
+                            case SMSTemplateType.SMS_CHANGEPWD:
+                                #region SMS_CHANGEPWD
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                __changePwdModel.wAgentCodeIn = pRt.pAgentCodeIn;
+                                __changePwdModel.wAgentString = _agent.wAgentCode + " " + _agent.wCName;
+                                __changePwdModel.wType = _agent.wType;
+                                _agent.wType = __SMSUserType.Agent; // In order to get auth tel only.
+
+                                GetUsr_ByRowIDResult _updby = new GetUsr_ByRowIDResult();
+                                //_updby = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
+                                _updby = _dc.GetUsr_ByRowID(_agent.wUpdBy).FirstOrDefault();
+                                __changePwdModel.wUsrID = _updby == null ? string.Empty : _updby.wUsrId;
+                                __changePwdModel.wUpdByCName = _updby == null ? string.Empty : _updby.wCName;
+                                __changePwdModel.wCurDateTime = DateTime.UtcNow.AddHours(8);
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+
+                                _smsEbolaKey = "agent";
+                                _smsType = TemplateType.SMS_CHANGEPWD.ToString();
+                                _smsEbolaTemplateType = TemplateType.SMS_CHANGEPWD;
+                                _smsTemplateType = SMSTemplateType.SMS_CHANGEPWD;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsDataObj = __changePwdModel;
+                                #endregion
+                                break;
+                            case SMSTemplateType.SMS_SCMV3_CUSTSTORE:
+                                #region SMS_SCMV3_CUSTSTORE
+                                _CustChipTranStore = _dc.GetSMSCustChip(pRt.pRowID).FirstOrDefault();
+                                _agent = _dc.GetAgent_ByKey(_CustChipTranStore.wAgentCodeIn).FirstOrDefault();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _telbCust = _dc.GetTelbCustomer_ByRowID(_CustChipTranStore.wCustomerRid).FirstOrDefault();
+                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                                _custWrittenLang = _telbCust.wTelbWrittenLang;
+                                _smsEbolaKey = "custstore";
+                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_CUSTSTORE;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+                                _smsDataObj = _CustChipTranStore;
+
+                                _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _CustChipTranStore.wUsrID : (_CustChipTranStore.wUsrID + " " + _CustChipTranStore.wUpdByCName);
+                                _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _CustChipTranStore.wAuthByUsrId : (_CustChipTranStore.wAuthByUsrId + " " + _CustChipTranStore.wAuthByCName);
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP:
+                                #region SMS_SCMV3_TELB_BUYCHIP
+                                SCMv3_GetSMSBuyChipResult _buyChipResult = _dc.SCMv3_GetSMSBuyChip(pRt.pRowID).FirstOrDefault();
+                                _telbCust = _dc.GetTelbCustomer_ByRowID(_buyChipResult.wCustomerRID).FirstOrDefault();
+                                _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                                _custWrittenLang = _telbCust.wTelbWrittenLang;
+                                _smsEbolaKey = "vwCustomer";
+                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_BUYCHIP;
+                                _smsRecipientType = RecipientType.CUSTOMER;
+                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP;
+
+                                _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _buyChipResult.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
+                                _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _buyChipResult.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
+
+                                if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
+                                    _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                                    _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                                } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
+                                    _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                                    _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                                } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
+                                    _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                                    _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                                }
+
+                                _telbCust.wAmount = _buyChipResult.wAmount;
+                                _telbCust.wTelbCreditAvaliable = _buyChipResult.wTelbCreditAvaliable ?? 0;
+                                _smsDataObj = _telbCust;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET://R#54745, OP#23490, [API+SP] 電投賬戶至好E投錢包（E城）
+                                #region SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET
+                                SCMv3_GetSMSTelebetFundOutToEasyBetResult _SCMv3_SMSTelebetFundOutToEasyBetResult = _dc.SCMv3_GetSMSTelebetFundOutToEasyBet(pRt.pRowID).FirstOrDefault();
+                                _agent = _dc.GetAgent_ByKey(_SCMv3_SMSTelebetFundOutToEasyBetResult.wAgentCodeIn).FirstOrDefault();
+                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "fund";
+                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET;
+                                _smsDataObj = _SCMv3_SMSTelebetFundOutToEasyBetResult;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_AGENT_TIERS:
+                                #region SMS_AGENT_TIERS
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                Share.Models.SMS.SMSAgentAccountTiersModel _SMSAgentTiers = new Share.Models.SMS.SMSAgentAccountTiersModel();
+                                pRt.pRowID = _agent.RowID;
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, "", "", "N").ToList();
+                                _SMSAgentTiers.wAccountCardType = _agent.wAccountType.Substring(0, 1);
+                                _SMSAgentTiers.wAgentNo = _agent.wAgentNo;
+                                _SMSAgentTiers.wShareGrp = _agent.wShareGrp;
+                                _SMSAgentTiers.wCName = _agent.wCName;
+                                _SMSAgentTiers.wAgentCode = _agent.wAgentCode;
+                                _SMSAgentTiers.wSMSAgentFollowList = _agentFollowLst;
+                                _smsEbolaKey = "agent";
+                                switch (_SMSAgentTiers.wAccountCardType) {
+                                    case "A":
+                                    case "G":
+                                        _smsEbolaTemplateType = TemplateType.SMS_AGENT_TIERS_AG;
+                                        break;
+                                    case "N":
+                                        _smsEbolaTemplateType = TemplateType.SMS_AGENT_TIERS_N;
+                                        break;
+                                    case "S":
+                                        _smsEbolaTemplateType = TemplateType.SMS_AGENT_TIERS_S;
+                                        break;
+                                }
+                                _smsTemplateType = SMSTemplateType.SMS_AGENT_TIERS;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsDataObj = _SMSAgentTiers;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT://電投買點（E城）
+                                #region SMS_SCMV3_TELB_AGENT_BUYPOINT
+                                SCMv3_GetSMSTelebeAgentBuyPointResult _SCMv3_GetSMSTelebeAgentBuyPointResult = _dc.SCMv3_GetSMSTelebeAgentBuyPoint(pRt.pRowID).FirstOrDefault();
+                                _agent = _dc.GetAgent_ByKey(_SCMv3_GetSMSTelebeAgentBuyPointResult.wAgentCodeIn).FirstOrDefault();
+                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "TelbAgentBuyChip";
+                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
+                                _smsDataObj = _SCMv3_GetSMSTelebeAgentBuyPointResult;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_EXPENSE://OP#30626 卡消費管理增加發送信息功能
+                                #region SMS_EXPENSE
+
+
+
+                                //      SMSExpenseModel SMSExpenseModel = (SMSExpenseModel)pRt.pData;
+
+                                // SCMv3_GetSMSTelebeAgentBuyPointResult _SCMv3_GetSMSTelebeAgentBuyPointResult = _dc.SCMv3_GetSMSTelebeAgentBuyPoint(pRt.pRowID).FirstOrDefault();
+                                //  _agent = _dc.GetAgent_ByKey(_SCMv3_GetSMSTelebeAgentBuyPointResult.wAgentCodeIn).FirstOrDefault();
+                                _lang = pRt.bLang;
+                                _custlang = pRt.bLang;
+                                _smsEbolaKey = "agent";
+                                _smsEbolaTemplateType = TemplateType.SMS_EXPENSE;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_EXPENSE;
+                                _smsDataObj = pRt.pSMSExpenseModel;
+                                break;
                                 #endregion
                         }
                         #region set sms ebola
@@ -2534,23 +3007,44 @@ namespace RollsMary.Data.Infos.SMS {
                         _globalModel.wLineGrpCompCName = pRt.pCageCName;
                         _globalModel.wLineGrpCompEName = pRt.pCageEName;
                         CompEnquiryTelLst = _dc.GetCompEnquiryTel(pRt.pCompNo).ToList();
-                        if (pRt.pSMSType != SMSTemplateType.SMS_EASYBET_FUNDIN) {
+                        if (pRt.pSMSType == SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER) {
+                            _globalModel.wEnquiryTel = _SpecialEnquiryTel;
+                        } else if (pRt.pSMSType != SMSTemplateType.SMS_EASYBET_FUNDIN) {
                             if (CompEnquiryTelLst.Count > 0) {
                                 foreach (GetCompEnquiryTelResult enquiryTel in CompEnquiryTelLst) {
                                     _globalModel.wEnquiryTel += (string.IsNullOrEmpty(_globalModel.wEnquiryTel) ? "" : ",") + enquiryTel.wTel;
                                 }
                             } else
                                 _globalModel.wEnquiryTel = "";
+
+                            if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL && pRt.pCompNo == 86) {
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+
+                                if (_agent.wLineGrp == "外OW")
+                                    _globalModel.wEnquiryTel = "+853-28868800";
+                            }
                         } else {
                             if (_easyBetComp == 30)//卡卡
                                 _globalModel.wEnquiryTel += "+63 2299 1989";
                             else
                                 _globalModel.wEnquiryTel += "+63 2299 1988";
                         }
+
+                        if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL && _agent.wLineGrp == "外OW") {
+                            List<GetSMSCompanyLineGrpResult> compLineGrpLst = _dc.GetSMSCompanyLineGrp(pRt.pCompNo, pRt.pCageCodeIn, _agent.wLineGrp).ToList();
+                            if (compLineGrpLst.Count() > 0) {
+                                _globalModel.wLineGrpCompCName = compLineGrpLst.FirstOrDefault().wLineGrpCompCName;
+                                _globalModel.wLineGrpCompEName = compLineGrpLst.FirstOrDefault().wLineGrpCompEName;
+                            }
+                        }
                         #endregion
                         if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
                             pRt.pSMSType != SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF && pRt.pSMSType != SMSTemplateType.SMS_BECOMESHAREHOLDER &&
-                            pRt.pSMSType != SMSTemplateType.SMS_TELB_AGENT_WALLET)
+                            pRt.pSMSType != SMSTemplateType.SMS_TELB_AGENT_WALLET && pRt.pSMSType != SMSTemplateType.SMS_CHANGEPWD &&
+                            pRt.pSMSType != SMSTemplateType.SMS_SCMV3_CUSTSTORE && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_WALLET &&
+                            pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET &&
+                            pRt.pSMSType != SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT &&
+                         pRt.pSMSType != SMSTemplateType.SMS_EXPENSE)
                             ManageSMSTypeList.Add(_smsType);
 
                         _SMSEbola = new SMSEbola() {
@@ -2577,7 +3071,7 @@ namespace RollsMary.Data.Infos.SMS {
                             _SMSEbola.Data.Add(_smsEbolaKey, _smsDataObj);
                             _SMSEbola.Data.Add(_globalKey, _globalModel);
                             _SMSEbola.Data.Add(_upLevelKey, _trm);
-                            if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN)
+                            if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN || pRt.pSMSType == SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN)
                                 _SMSEbola.Data.Add("WinLossLatest", _dataLatest);
                             if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP) {
                                 _SMSEbola.Data.Add("WinLossLatest", _dataLatest);
@@ -2587,7 +3081,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _trm.wIOUBody = "";
                                 _SMSEbola.Data.Add("iou", _dataTableRollIOU);
                             }
-                            if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2)
+                            if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 || pRt.pSMSType == SMSTemplateType.SMS_MD_TRIP)
                                 _SMSEbola.Data.Add("WinLossLatest", _WLTripLatest);
 
                             if (_dataHeader.wCapitalIOU == 0) {
@@ -2617,7 +3111,8 @@ namespace RollsMary.Data.Infos.SMS {
                             }
                             //因為電投用發送客人,使用客人語言GEN MSG
                             if (pRt.pSMSType == SMSTemplateType.SMS_CUSTSTORE || pRt.pSMSType == SMSTemplateType.SMS_TELB_OTBUYCHIP || pRt.pSMSType == SMSTemplateType.SMS_TELB_STARTBET ||
-                                pRt.pSMSType == SMSTemplateType.SMS_TELB_BUYCHIP || pRt.pSMSType == SMSTemplateType.SMS_TELB_RESENDPW || pRt.pSMSType == SMSTemplateType.SMS_TELB_EXIT) {
+                                pRt.pSMSType == SMSTemplateType.SMS_TELB_BUYCHIP || pRt.pSMSType == SMSTemplateType.SMS_TELB_RESENDPW || pRt.pSMSType == SMSTemplateType.SMS_TELB_EXIT ||
+                                pRt.pSMSType == SMSTemplateType.SMS_SCMV3_CUSTSTORE || pRt.pSMSType == SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP) {
                                 //Get 電投客人 的電話號碼
                                 _UsrSMSTelList = new List<GetUsrSMSTelResult>();
                                 _UsrSMSTelList = _dc.GetUsrSMSTel("", _telbCust.RowID, __SMSUserType.Customer, "", _smsType).ToList();
@@ -2664,12 +3159,12 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (pRt.pSMSType == SMSTemplateType.SMS_BPLAY_SETTLEPROCESS) {
                                     (_smsDataObj as ChipTranStoreModel).wWrittenLang = __Lang.HKG;
                                 }
-                                //if(_smsDataObj.GetType())
+                                //if(_smsDataObj.GetType())m
                                 _smsDataObj = SetDataModelLang(_smsDataObj, pRt.pSMSType, __Lang.HKG);
                                 _ReturnSMSEbola.Data.Add(_smsEbolaKey, _smsDataObj);
                                 _ReturnSMSEbola.Data.Add(_globalKey, _globalModel);
                                 _ReturnSMSEbola.Data.Add(_upLevelKey, _trm);
-                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN)
+                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN || pRt.pSMSType == SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN)
                                     _ReturnSMSEbola.Data.Add("WinLossLatest", _dataLatest);
                                 if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP)
                                     _ReturnSMSEbola.Data.Add("WinLossLatest", _dataLatest);
@@ -2677,7 +3172,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     _trm.wIOUBody = "";
                                     _ReturnSMSEbola.Data.Add("iou", _dataTableRollIOU);
                                 }
-                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2)
+                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 || pRt.pSMSType == SMSTemplateType.SMS_MD_TRIP)
                                     _ReturnSMSEbola.Data.Add("WinLossLatest", _WLTripLatest);
                                 _ReturnSMSEbola = _se.SMSEngineProcess(
                                 _ReturnSMSEbola
@@ -2686,13 +3181,54 @@ namespace RollsMary.Data.Infos.SMS {
                                 _rtnStrList.Add(_ReturnSMSEbola.DebugStageList.Last().Content);
                                 _zhTW_Msg = _rtnStrList[0];
                             }
+
+
+                            if (pRt.pSMSType == SMSTemplateType.SMS_EXPENSE) {
+                                GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)_smsRecipientType, pRt.bLang, ref _l1List, ref _l2List, ref _l3List);
+                                _se.SetRules(_l1List, _l2List, _l3List);
+                                _ReturnSMSEbola = new SMSEbola() {
+                                    Lang = pRt.bLang,//pRt.bLang,
+                                    TemplateType = _smsEbolaTemplateType,//(TemplateType)Enum.Parse(typeof(TemplateType), pRt.bTemplateType),
+                                    RecipientType = _smsRecipientType//(RecipientType)Enum.Parse(typeof(RecipientType), pRt.bRecipientType.ToString())
+                                };
+
+                                if (pRt.pSMSType == SMSTemplateType.SMS_BPLAY_SETTLEPROCESS) {
+                                    (_smsDataObj as ChipTranStoreModel).wWrittenLang = __Lang.HKG;
+                                }
+                                //if(_smsDataObj.GetType())
+                                _smsDataObj = SetDataModelLang(_smsDataObj, pRt.pSMSType, __Lang.HKG);
+                                _ReturnSMSEbola.Data.Add(_smsEbolaKey, _smsDataObj);
+                                _ReturnSMSEbola.Data.Add(_globalKey, _globalModel);
+                                _ReturnSMSEbola.Data.Add(_upLevelKey, _trm);
+                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN || pRt.pSMSType == SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN)
+                                    _ReturnSMSEbola.Data.Add("WinLossLatest", _dataLatest);
+                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP)
+                                    _ReturnSMSEbola.Data.Add("WinLossLatest", _dataLatest);
+                                if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL) {
+                                    _trm.wIOUBody = "";
+                                    _ReturnSMSEbola.Data.Add("iou", _dataTableRollIOU);
+                                }
+                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 || pRt.pSMSType == SMSTemplateType.SMS_MD_TRIP)
+                                    _ReturnSMSEbola.Data.Add("WinLossLatest", _WLTripLatest);
+                                _ReturnSMSEbola = _se.SMSEngineProcess(
+                                _ReturnSMSEbola
+                                , null);
+                                _rtnStrList = new List<string>();
+                                _rtnStrList.Add(_ReturnSMSEbola.DebugStageList.Last().Content);
+                                _zhTW_Msg = _rtnStrList[0];
+                            }
+
+
+
+
                             //Get Agent 的電話號碼, Send Agent 及 客人, 但因為 SMS_CUSTWINLOSS_OPEN && SMS_OUTSTORE_LIMIT(OP#6336) & SMS_AGENTTYPE(OP#6392)是內部使用, 所以只send 管理層 & SMS_STORE_NEGATIVE(OP#6656)
-                            if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
+                            if (pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP &&
                                 pRt.pSMSType != SMSTemplateType.SMS_OUTSTORE_LIMIT &&
                                 pRt.pSMSType != SMSTemplateType.SMS_AGENTTYPE && pRt.pSMSType != SMSTemplateType.SMS_STORE_NEGATIVE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_FIRST_ROLL_FOLLOW && pRt.pSMSType != SMSTemplateType.SMS_AGENT_FOLLOW_UPD &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9 &&
-                                pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2) {
+                                pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 && pRt.pSMSType != SMSTemplateType.SMS_MD_TRIP &&
+                                pRt.pSMSType != SMSTemplateType.SMS_IOU_REJECT) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_TELB_NEWCUSTOMER)) {
 
@@ -2704,7 +3240,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Customer, pRt.pPreviewMode, ref pMsg);
                                     }
                                     //SMS_TELB_BUYCHIP || SMS_TELB_EXIT 只send 客人
-                                    else if (pRt.pSMSType != SMSTemplateType.SMS_TELB_BUYCHIP && pRt.pSMSType != SMSTemplateType.SMS_TELB_RESENDPW && pRt.pSMSType != SMSTemplateType.SMS_TELB_EXIT) {
+                                    else if (pRt.pSMSType != SMSTemplateType.SMS_TELB_BUYCHIP && pRt.pSMSType != SMSTemplateType.SMS_TELB_RESENDPW && pRt.pSMSType != SMSTemplateType.SMS_TELB_EXIT && pRt.pSMSType != SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP) {
                                         _UsrSMSTelList = new List<GetUsrSMSTelResult>();
                                         if (_agent.wType != "AUTH") {
                                             _UsrSMSTelList = _dc.GetUsrSMSTel(_agent.wAgentCodeIn, 0, __SMSUserType.Agent, "", _smsType).ToList();
@@ -2752,7 +3288,8 @@ namespace RollsMary.Data.Infos.SMS {
                                                                     SMSTemplateType.SMS_PLACE_POTENTIAL_AGENT,
                                                                     SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_AGENT,
                                                                     SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS,
-                                                                    SMSTemplateType.SMS_PLACE_POTENTIAL_GAMBLERS };
+                                                                    SMSTemplateType.SMS_PLACE_POTENTIAL_GAMBLERS,
+                                                                    SMSTemplateType.SMS_IOU_REJECT };
 
                             foreach (string _manageSMSType in ManageSMSTypeList) {
                                 #region  管理層 Template
@@ -2776,14 +3313,14 @@ namespace RollsMary.Data.Infos.SMS {
                                 _ReturnSMSEbola.Data.Add(_smsEbolaKey, _smsDataObj);
                                 _ReturnSMSEbola.Data.Add(_globalKey, _globalModel);
                                 _ReturnSMSEbola.Data.Add(_upLevelKey, _trm);
-                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN)
+                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN || pRt.pSMSType == SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN)
                                     _ReturnSMSEbola.Data.Add("WinLossLatest", _dataLatest);
                                 if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP) {
                                     _ReturnSMSEbola.Data.Add("WinLossLatest", _dataLatest);
                                     _ReturnSMSEbola.Data.Add("TripHeader", _tripHeader);
                                     isSendBD = false;//玩家行程訊息暫時不需要發給跟進人和wADAccount
                                 }
-                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2)
+                                if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 || pRt.pSMSType == SMSTemplateType.SMS_MD_TRIP)
                                     _ReturnSMSEbola.Data.Add("WinLossLatest", _WLTripLatest);
                                 if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL) {
                                     _trm.wIOUBody = "";
@@ -2827,32 +3364,32 @@ namespace RollsMary.Data.Infos.SMS {
                                         _telStr += _telRecord.wTel;
                                     }
 
-                                    AgentFollowLst = new List<GetSMSAgentFollowResult>();
-                                    TeamFollowLst = new List<string>();
+                                    AgentFollowLst = new List<GetSMSAgentFollowTelResult>();
+                                    TeamFollowLst = new List<GetSMSAgentFollowTelResult>();
 
                                     if (isSendBD && !_smsSpecialCustWinLossTemp.Contains(_manageSMSType)) {
-                                        if (_SMSAgentFollow.Count > 0) {
-                                            AgentFollowLst = _SMSAgentFollow; // _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID).ToList();
-                                            TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
-                                        } else {
+                                        //if (_SMSAgentFollow.Count > 0) {
+                                        //    AgentFollowLst = _SMSAgentFollow; // _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID).ToList();
+                                        //    TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
+                                        //} else {
                                             //OP#11497
                                             if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
-                                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
+                                            _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
                                             else if (pRt.pSMSType.ToString() == SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString())
-                                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "N").ToList();
+                                            _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "N").ToList();
                                             else
-                                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "", "N").ToList();
+                                            _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "", "N").ToList();
 
-                                            AgentFollowLst = _SMSAgentFollow;
-                                            TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
-                                        }
+                                            AgentFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "AD").ToList();
+                                            TeamFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "GROUP").ToList();
+                                        //}
 
                                         if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString())) {
 
-                                            foreach (GetSMSAgentFollowResult _followRecord in AgentFollowLst) {
+                                            foreach (GetSMSAgentFollowTelResult _followRecord in AgentFollowLst) {
                                                 _SMSTelDtl.Add(new eSMSTelDtl {
                                                     wLang = __Lang.HKG,
-                                                    wTelNo = _followRecord.wADAccount,
+                                                    wTelNo = _followRecord.wSunPeopleID,
                                                     wSMSGrp = "",
                                                     wIsIntApp = 'N',
                                                     wIsSunPeople = 'N',
@@ -2862,15 +3399,15 @@ namespace RollsMary.Data.Infos.SMS {
                                                 });
                                                 if (!string.IsNullOrEmpty(_telStr))
                                                     _telStr += ", \r\n";
-                                                _telStr += _followRecord.wADAccount;
+                                                _telStr += _followRecord.wSunPeopleID;
                                             }
                                         }
                                         if (_smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
 
-                                            foreach (string _teamID in TeamFollowLst) {
+                                            foreach (GetSMSAgentFollowTelResult _teamID in TeamFollowLst) {
                                                 _SMSTelDtl.Add(new eSMSTelDtl {
                                                     wLang = __Lang.HKG,
-                                                    wTelNo = _teamID,
+                                                    wTelNo = _teamID.wSunPeopleID,
                                                     wSMSGrp = "",
                                                     wIsIntApp = 'N',
                                                     wIsSunPeople = 'A',
@@ -2880,7 +3417,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                 });
                                                 if (!string.IsNullOrEmpty(_telStr))
                                                     _telStr += ", \r\n";
-                                                _telStr += _teamID;
+                                                _telStr += _teamID.wSunPeopleID;
                                             }
                                         }
                                         if (_smsType == SMSTemplateType.SMS_AGENT_FOLLOW_UPD) {
@@ -2907,11 +3444,13 @@ namespace RollsMary.Data.Infos.SMS {
                                     _smsMessage.Add(new SMSMessage { wLang = "HKG", wMessage = _rtnStrList[0] });
                                     SetBeforeProcessSMS(new GetAgent_ByKeyResult(), _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
                                     //_rtnSMSList Popup SMS 顯示已發送的SMS
-                                    if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN || pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP ||
+                                    if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN || pRt.pSMSType == SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN || pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP ||
                                         pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_EXIT || pRt.pSMSType == SMSTemplateType.SMS_OUTSTORE_LIMIT ||
                                         pRt.pSMSType == SMSTemplateType.SMS_AGENTTYPE || pRt.pSMSType == SMSTemplateType.SMS_STORE_NEGATIVE || pRt.pSMSType == SMSTemplateType.SMS_FIRST_ROLL_FOLLOW ||
                                         pRt.pSMSType == SMSTemplateType.SMS_AGENT_FOLLOW_UPD || pRt.pSMSType == SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY ||
-                                        pRt.pSMSType == SMSTemplateType.SMS_WELCOME_LVL4TO9 || pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2) {
+                                        pRt.pSMSType == SMSTemplateType.SMS_WELCOME_LVL4TO9 || pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 ||
+                                        pRt.pSMSType == SMSTemplateType.SMS_MD_TRIP ||
+                                        pRt.pSMSType == SMSTemplateType.SMS_IOU_REJECT) {
                                         _SMSResultModel = new Share.Models.SMS.SMSResultModel();
                                         _SMSResultModel.wAgentCName = _agent.wCName;
                                         _SMSResultModel.wAgentCodeIn = _agent.wAgentCodeIn;
@@ -3005,7 +3544,8 @@ namespace RollsMary.Data.Infos.SMS {
                             #region 海外管理訊息
                             if (pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPEN || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONT ||
                                                 pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSECONT ||
-                                                pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU) {
+                                                pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU ||
+                                                pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL) {
                                 foreach (Share.Models.SMS.SMSForeignShareTelModel _tel in _ForeignShareTelLst) {
                                     if (_tel.rowID != 999999) {
                                         if (_tel.wIsManagement == "Y") {
@@ -3033,7 +3573,11 @@ namespace RollsMary.Data.Infos.SMS {
                                                 _smsMessage.Add(new SMSMessage { wLang = __Lang.HKG, wMessage = _rtnStrList[0] });
                                                 //New Tel Table for SunPeople OP#6206
                                                 _ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
-                                                _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp, "SMS_FOREIGN_MANAGE", _ForeignCustStatus.wAgentCodeIn, pRt.pCompNo).ToList();
+                                                if (_ForeignCustStatus.wGameSite == "203" || _ForeignCustStatus.wGameSite == "205") {
+                                                    _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp, "SMS_PLACE_LOCATION", _ForeignCustStatus.wAgentCodeIn, 31).ToList();
+                                                } else {
+                                                    _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp, "SMS_FOREIGN_MANAGE", _ForeignCustStatus.wAgentCodeIn, pRt.pCompNo).ToList();
+                                                }
                                                 _telStr = "";
                                                 _SMSTelDtl = new List<eSMSTelDtl>();
                                                 foreach (GetUsrSMSTel_ForManageResult _telRecord in _ManageSMSTelList) {
@@ -3091,6 +3635,12 @@ namespace RollsMary.Data.Infos.SMS {
                                     _smsMessage 不同語言 的 MSG內容
                                     _SMSTelDtl 不同電話使用 的 語言
                                      */
+
+                                    // OP#7782, 只有現金轉碼才會發其他線, 因為_SMSLineIOUOutstanding會包含不是上線的B數佔成
+                                    if (pRt.pSMSType != SMSTemplateType.SMS_ROLLING_CASH && pRt.pSMSType != SMSTemplateType.SMS_ROLLING_CASH_RTN && _IOU.wIsSameLineGrp == "N") {
+                                        continue;
+                                    }
+
                                     if (_ForeignShareTelLst.Where(q => q.wType == "A" && q.wIsManagement == "N").Any())
                                         _telRec = _ForeignShareTelLst.Where(q => (q.wType == "A" || q.wType == "AU") && q.wIsManagement == "N" && q.wAgentCodeIn == _IOU.wAgentCodeIn).FirstOrDefault();
                                     _SMSTelDtl = new List<eSMSTelDtl>();
@@ -3156,7 +3706,8 @@ namespace RollsMary.Data.Infos.SMS {
                                     }
                                     if (pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPEN || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONT ||
                                            pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSECONT ||
-                                           pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU) {
+                                           pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU ||
+                                           pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL) {
                                         (_smsDataObj as SMSForeignCustStatusModel).wWrittenLang = _IOU.wWrittenLang;
                                         _SMSEbola.Data.Add("telRec", _telRec);
                                     }
@@ -3169,15 +3720,33 @@ namespace RollsMary.Data.Infos.SMS {
                                     _SMSEbola.Data.Add(_smsEbolaKey, _smsDataObj);
 
                                     _trm.wCageName = pRt.bLineGrpCompCName;
-                                    _trm.wAgentList = _SMSLineIOUOutstanding.Select(s => new Share.Models.SMS.AgentModel() {
-                                        wAgentCode = s.wAgentCode,
-                                        wCName = s.wAgentCName,
-                                        wGroupNo = s.wGroupNo,
-                                        wAgentNo = s.wAgentNo,
-                                        wUseCode = s.wAgentCode + (s.wAgentLevel == 2 ? "" : (" " + s.wAgentCName))
-                                    }).ToList();
+                                    _trm.wAgentList = _SMSLineIOUOutstanding.
+                                        Where(m =>
+                                            (m.wIsSameLineGrp == "Y" && _trm.wIsSameLineGrp == "Y") ||
+                                            (_trm.wIsSameLineGrp == "N" && m.wAgentCodeIn == pRt.pAgentCodeIn)
+                                        ).
+                                        Select(s => new Share.Models.SMS.AgentModel() {
+                                            wAgentCode = s.wAgentCode,
+                                            wCName = s.wAgentCName,
+                                            wGroupNo = s.wGroupNo,
+                                            wAgentNo = s.wAgentNo,
+                                            wUseCode = s.wAgentCode + (s.wAgentLevel == 2 ? "" : (" " + s.wAgentCName))
+                                        }).ToList();
+
+                                    //_trm.wAgentList = _SMSLineIOUOutstanding.Select(s => new Share.Models.SMS.AgentModel() {
+                                    //    wAgentCode = s.wAgentCode,
+                                    //    wCName = s.wAgentCName,
+                                    //    wGroupNo = s.wGroupNo,
+                                    //    wAgentNo = s.wAgentNo,
+                                    //    wUseCode = s.wAgentCode + (s.wAgentLevel == 2 ? "" : (" " + s.wAgentCName))
+                                    //}).ToList();
 
                                     _trm.wIOUList = _SMSIOUList.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSIOUModel>()).ToList();
+
+                                    // other line
+                                    if (_trm.wIsSameLineGrp == "N") {
+                                        _isDirectlyInvolved = true;
+                                    }
 
                                     _trm.wCageName = pRt.pCageCName;
                                     _trm.wIsDirectlyInvolved = _isDirectlyInvolved;
@@ -3248,7 +3817,8 @@ namespace RollsMary.Data.Infos.SMS {
                                         }
                                         if (pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPEN || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONT ||
                                           pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSECONT ||
-                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU) {
+                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU ||
+                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL) {
                                             _ReturnSMSEbola.Data.Add("telRec", _telRec);
                                             _ForeignCustStatus.wWrittenLang = __Lang.HKG;
                                         }
@@ -3296,6 +3866,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     #region check send sms
                                     bool smsSend = true;
                                     //如果不是股東組, 公司(share group) 就需要收到SMS
+                                    //2019-08-27 OP#30229,OP#33119 股東下線設定 接收現金開工信息(股東本戶設定了收，就要發給股東本戶，下線獨立戶口設定了收，就要發給股東) 和 wRollSMSUnderAgent編輯戶口裡面的接收下線訊息（轉碼和上下數）是OR的關係
                                     if (_IOU.wRollSMSUnderAgent == 'N') {
                                         if (_IOU.wIsShareGrp == 'Y' /*|| _IOU.wAgentLevel == 1*/) {
                                             smsSend = false;
@@ -3304,9 +3875,14 @@ namespace RollsMary.Data.Infos.SMS {
                                         if (pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH) {
                                             if ((_smsDataObj as SMSRollingCashModel).wOutStandingAmt == 0 &&
                                                 _IOU.wAgentCodeIn != pRt.pAgentCodeIn &&
-                                                !_SMSLineBPlayList.Where(s => s.wRatio > 0).Select(s => s.wAgentCodeIn).Contains(_IOU.wAgentCodeIn) &&
-                                                (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))) {
+                                                !_SMSLineBPlayList.Where(s => s.wRatio > 0).Select(s => s.wAgentCodeIn).Contains(_IOU.wAgentCodeIn) /*&&
+                                                (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))*/) {
                                                 smsSend = false;
+                                            }
+
+                                            //2019-08-27 R#61729,OP#30229 如果股東設定了下線獨立戶口接收現金開工信息,就需要發給股東
+                                            if (smsSend == false && _CheckInSMSSet.UpLvlAgentCodeIn == _IOU.wAgentCodeIn && _CheckInSMSSet.IsReceiveCashCheckInSMS == "Y") {
+                                                smsSend = true;
                                             }
                                         }
                                         if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL) {
@@ -3314,8 +3890,8 @@ namespace RollsMary.Data.Infos.SMS {
                                                 (_smsDataObj as SMSRollingModel).wCapitalIOU == 0 && (_smsDataObj as SMSRollingModel).wCapitalShare == 0 &&
                                                 (_smsDataObj as SMSRollingModel).wCapitalMIOU == 0 &&
                                                 _IOU.wAgentCodeIn != pRt.pAgentCodeIn &&
-                                                !_SMSLineBPlayList.Where(s => s.wRatio > 0).Select(s => s.wAgentCodeIn).Contains(_IOU.wAgentCodeIn) &&
-                                                (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))) {
+                                                !_SMSLineBPlayList.Where(s => s.wRatio > 0).Select(s => s.wAgentCodeIn).Contains(_IOU.wAgentCodeIn) /*&&
+                                                (_IOU.wAgentLevel != 3 || (_SMSLineBPlayList.Count() == 0 && _IOU.wAgentLevel == 3))*/) {
                                                 smsSend = false;
                                             }
                                         }
@@ -3347,7 +3923,8 @@ namespace RollsMary.Data.Infos.SMS {
                                         };
                                         if (pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPEN || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONT ||
                                           pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSECONT ||
-                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU) {
+                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU ||
+                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL) {
                                             _ReturnSMSEbola.Data.Add("telRec", _telRec);
                                         }
                                         _ReturnSMSEbola.Data.Add(_smsEbolaKey, _smsDataObj);
@@ -3360,6 +3937,28 @@ namespace RollsMary.Data.Infos.SMS {
                                            , null);
                                         _rtnStrList = new List<string>();
                                         _rtnStrList.Add(_ReturnSMSEbola.DebugStageList.Last().Content);
+
+                                        //#region OP#33678
+                                        //if (_smsTypeToIOURelatedAgentLst.Contains(pRt.pSMSType)) {
+                                        //    var _thisAgentCreditlabel = _dc.GetSMSAgentCreditLabel(_SMSIOUResult.wAgentCodeIn).ToList();
+
+                                        //    foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                        //        var _creditlabelLsts = _dc.GetSMSAgentCreditLabel(agentRelation.wAgentCodeIn).ToList();
+
+                                        //        if (_creditlabelLsts.Count > 0 || _thisAgentCreditlabel.Count > 0) {
+                                        //            _IsSendToRelatedAgentFollower = true;
+                                        //            break;
+                                        //        }
+                                        //    }
+
+                                        //    // OP#33781
+                                        //    if (_IsSendToRelatedAgentFollower && _thisAgentCreditlabel.Count == 0 &&
+                                        //        (_smsType == SMSTemplateType.SMS_IOU || _smsType == SMSTemplateType.SMS_IOU_FOREIGN || _smsType == SMSTemplateType.SMS_IOU_OPERATE)) {
+                                        //        ManageSMSTypeList.Add(SMSTemplateType.SMS_IOU_RELATED_AGENT);
+                                        //    }
+                                        //}
+                                        //#endregion
+
                                         #endregion 管理層 Template
                                         foreach (string _manageSMSType in ManageSMSTypeList) {
                                             //SEARCH SMS 有管理層
@@ -3411,7 +4010,8 @@ namespace RollsMary.Data.Infos.SMS {
                                             };
                                             if (pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPEN || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONT ||
                                               pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSECONT ||
-                                              pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU) {
+                                              pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU ||
+                                              pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL) {
                                                 _ReturnSMSEbola.Data.Add("telRec", _telRec);
                                             }
                                             _ReturnSMSEbola.Data.Add(_smsEbolaKey, _smsDataObj);
@@ -3427,23 +4027,39 @@ namespace RollsMary.Data.Infos.SMS {
                                             #endregion 管理層 Template
                                             _telStr = "";
                                             _SMSTelDtl = new List<eSMSTelDtl>();
-                                            AgentFollowLst = new List<GetSMSAgentFollowResult>();
-                                            TeamFollowLst = new List<string>();
+                                            AgentFollowLst = new List<GetSMSAgentFollowTelResult>();
+                                            TeamFollowLst = new List<GetSMSAgentFollowTelResult>();
                                             //OP#11497
                                             if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
-                                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "DEVELOP", "Y").ToList();
+                                                _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "DEVELOP", "Y").ToList();
                                             else
-                                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "", "N").ToList();
+                                                _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "", "N").ToList();
 
-                                            AgentFollowLst = _SMSAgentFollow;
-                                            TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
+                                            //#region OP#33678
+                                            //if (_smsTypeToIOURelatedAgentLst.Contains(pRt.pSMSType)) {
+                                            //    _SMSAgentFollow.AddRange(_dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "CENTRALCREDIT", "Y").ToList());
+
+                                            //    if (_IsSendToRelatedAgentFollower) {
+                                            //        var _tmpFollowLst = new List<GetSMSAgentFollowResult>();
+
+                                            //        foreach (GetSMSAgentRelation_DisplayResult agentRelation in _agentRelationLst) {
+                                            //            _tmpFollowLst = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, agentRelation.wAgentCodeIn, "", "Y").ToList();
+
+                                            //            _SMSAgentFollow.AddRange(_tmpFollowLst.Where(m => !_SMSAgentFollow.Select(s => s.wADAccount).Contains(m.wADAccount) && (m.wDeptCode == "DEVELOP" || m.wDeptCode == "CENTRALCREDIT")).ToList());
+                                            //        }
+                                            //    }
+                                            //}
+                                            //#endregion
+
+                                            AgentFollowLst = _SMSAgentFollowTel.Where(s=>s.wIDType == "AD").ToList();
+                                            TeamFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "GROUP").ToList();
 
                                             if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString())) {
 
-                                                foreach (GetSMSAgentFollowResult _followRecord in AgentFollowLst) {
+                                                foreach (GetSMSAgentFollowTelResult _followRecord in AgentFollowLst) {
                                                     _SMSTelDtl.Add(new eSMSTelDtl {
                                                         wLang = __Lang.HKG,
-                                                        wTelNo = _followRecord.wADAccount,
+                                                        wTelNo = _followRecord.wSunPeopleID,
                                                         wSMSGrp = "",
                                                         wIsIntApp = 'N',
                                                         wIsSunPeople = 'N',
@@ -3453,15 +4069,15 @@ namespace RollsMary.Data.Infos.SMS {
                                                     });
                                                     if (!string.IsNullOrEmpty(_telStr))
                                                         _telStr += ", \r\n";
-                                                    _telStr += _followRecord.wADAccount;
+                                                    _telStr += _followRecord.wSunPeopleID;
                                                 }
                                             }
                                             if (_smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
 
-                                                foreach (string _teamID in TeamFollowLst) {
+                                                foreach (GetSMSAgentFollowTelResult _teamID in TeamFollowLst) {
                                                     _SMSTelDtl.Add(new eSMSTelDtl {
                                                         wLang = __Lang.HKG,
-                                                        wTelNo = _teamID,
+                                                        wTelNo = _teamID.wSunPeopleID,
                                                         wSMSGrp = "",
                                                         wIsIntApp = 'N',
                                                         wIsSunPeople = 'A',
@@ -3471,7 +4087,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                     });
                                                     if (!string.IsNullOrEmpty(_telStr))
                                                         _telStr += ", \r\n";
-                                                    _telStr += _teamID;
+                                                    _telStr += _teamID.wSunPeopleID;
                                                 }
                                             }
                                             _smsMessage = new List<SMSMessage>();
@@ -3504,7 +4120,19 @@ namespace RollsMary.Data.Infos.SMS {
                 return _rtnSMSList;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SMSInfo", new Exception(pRt.pRowID + " " + pRt.pSMSType.ToString() + " " + _ex.Message));
+                switch (pRt.pSMSType) {
+                    case SMSTemplateType.SMS_CUSTWINLOSS_OPEN:
+                    case SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN:
+                    case SMSTemplateType.SMS_CUSTWINLOSS_EXIT:
+                    case SMSTemplateType.SMS_MD_TRIP:
+                    case SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2:
+                        SendErrorAlert(pRt.pRowID, pRt.pSMSType, _ex.Message, ref pMsg);
+                        break;
+                }
+
+                AcsUtils.WriteEvtLog("SMSInfo", new Exception(pRt.pRowID + " " + pRt.pSMSType.ToString() + " " + _ex.Message + " " + pMsg));
+                if (orgRt.pSMSRecoveryModel == null)
+                    SetSMSRecoveryModel(orgRt, _RecModel, orgRt.pRowID, orgRt.pSMSType);
                 throw new Exception(_ex.Message);
             }
         }
@@ -3587,6 +4215,16 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (transferResult.wTransferType == TransferType.CHIP.ToString() && pRt.pSMSType != SMSTemplateType.SMS_IOU_HOLDCARD) {
                                     #region Chip Transation Data
                                     _ChipTranStore = _dc.GetSMSChip(transferResult.RowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
+
+                                    decimal? _ratio = null;
+                                    if (pRt.pFlowCd == "EasyBetWallet_V3" || pRt.pFlowCd == "SCMv3_EasyBet") {
+                                        var _u = _dc.SCMv3_GetTelebetWalletTranByRowID(pRt.pTelebetWalletRowID).FirstOrDefault();
+                                        _ratio = _u?.Ratio;
+                                    } else {
+                                        var _u = _dc.GetTelebetAgentWalletTranByRowID(pRt.pTelebetWalletRowID).FirstOrDefault();
+                                        _ratio = _u?.wRatio;
+                                    }
+
                                     if (string.IsNullOrEmpty(smsCentreModel.wAgentCode)) {
                                         smsCentreModel.wAgentCode = _ChipTranStore.wAgentCode;
                                         smsCentreModel.wAgentCodeIn = _ChipTranStore.wAgentCodeIn;
@@ -3603,6 +4241,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         smsCentreModel.wRemark = _ChipTranStore.wRemarkStr;
                                         smsCentreModel.wMthInterestAmtStr = _ChipTranStore.wMthInterestAmtStr;
                                         pRt.pRowID = transferResult.RowID;
+                                        smsCentreModel.wRatioStr = _ratio == null ? "" : "- " + Convert.ToInt32(_ratio).ToString() + "%"; //2018-10-08,OP#21377, 代理存取錢包優化SMS,加占成
                                     }
                                     if (transferResult.wType == "B") {
                                         if (!smsDataObjDict.ContainsKey("ChipB"))
@@ -3638,7 +4277,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         smsCentreModel.wAuthByUsrId = _SMSCapitalTran.wAuthByUsrId;
                                         smsCentreModel.wAuthByCName = _SMSCapitalTran.wAuthByCName;
                                         smsCentreModel.wDepositor = _SMSCapitalTran.wDepositor;
-                                        smsCentreModel.wRemark = _SMSCapitalTran.wRemark;
+                                        smsCentreModel.wRemark = _SMSCapitalTran.wType.Value == 'H' ? string.Join("\r\n", _TransferAllTranLst.Where(m => m.wTransferType == TransferType.CAPITAL.ToString() && m.wType == "H").Select(s => s.wRemark).ToList()) : _SMSCapitalTran.wRemark;
                                         pRt.pRowID = transferResult.RowID;
                                     }
                                     switch (transferResult.wType) {
@@ -3767,6 +4406,7 @@ namespace RollsMary.Data.Infos.SMS {
                             else
                                 smsCentreModel.wIOULst = _dc.GetSMSCentreIOUAmount(pRt.pGuid, "", "", "").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCentreIOUAmountModel>()).ToList();
 
+                            ManageSMSTypeList.Add(SMSTemplateType.SMS_TRANSFER_CENTRE);
                             #region Global
                             SMSGlobalModel _globalModel = new SMSGlobalModel();
                             List<GetCompEnquiryTelResult> CompEnquiryTelLst = new List<GetCompEnquiryTelResult>();
@@ -3963,7 +4603,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         #endregion check & send agent sms
 
                                         //管理層, 只收取LEVEL 3 的上線SMS 
-                                        if (_agent.wAgentLevel == 3 && smsCentreModel.wHasIOU == "Y") {
+                                        if ((_agent.wAgentLevel == 3 && smsCentreModel.wHasIOU == "Y") || smsDataObjDict.ContainsKey("ChipB")) {
                                             #region 管理層 Template
                                             GetSMSLvlTemplate(_smsEbolaTemplateType.ToString(), (int)RecipientType.MANAGEMENT, "zh-TW", ref _l1List, ref _l2List, ref _l3List);
                                             _se.SetRules(_l1List, _l2List, _l3List);
@@ -4040,24 +4680,24 @@ namespace RollsMary.Data.Infos.SMS {
                                             #endregion 管理層 Template
                                             _telStr = "";
                                             _SMSTelDtl = new List<eSMSTelDtl>();
-                                            List<GetSMSAgentFollowResult> _SMSAgentFollow = new List<GetSMSAgentFollowResult>();
-                                            List<GetSMSAgentFollowResult> AgentFollowLst = new List<GetSMSAgentFollowResult>();
-                                            List<string> TeamFollowLst = new List<string>();
+                                            List<GetSMSAgentFollowTelResult> _SMSAgentFollowTel = new List<GetSMSAgentFollowTelResult>();
+                                            List<GetSMSAgentFollowTelResult> AgentFollowLst = new List<GetSMSAgentFollowTelResult>();
+                                            List<GetSMSAgentFollowTelResult> TeamFollowLst = new List<GetSMSAgentFollowTelResult>();
                                             //OP#11497
                                             //if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
-                                            _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
+                                            _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
                                             //else
                                             //    _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _IOU.wAgentCodeIn, "", "N").ToList();
 
-                                            AgentFollowLst = _SMSAgentFollow;
-                                            TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
+                                            AgentFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "AD").ToList();
+                                            TeamFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "GROUP").ToList();
 
                                             //if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString())) {
 
-                                            foreach (GetSMSAgentFollowResult _followRecord in AgentFollowLst) {
+                                            foreach (GetSMSAgentFollowTelResult _followRecord in AgentFollowLst) {
                                                 _SMSTelDtl.Add(new eSMSTelDtl {
                                                     wLang = __Lang.HKG,
-                                                    wTelNo = _followRecord.wADAccount,
+                                                    wTelNo = _followRecord.wSunPeopleID,
                                                     wSMSGrp = "",
                                                     wIsIntApp = 'N',
                                                     wIsSunPeople = 'N',
@@ -4067,15 +4707,15 @@ namespace RollsMary.Data.Infos.SMS {
                                                 });
                                                 if (!string.IsNullOrEmpty(_telStr))
                                                     _telStr += ", \r\n";
-                                                _telStr += _followRecord.wADAccount;
+                                                _telStr += _followRecord.wSunPeopleID;
                                             }
                                             //}
                                             //if (_smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
 
-                                            foreach (string _teamID in TeamFollowLst) {
+                                            foreach (GetSMSAgentFollowTelResult _teamID in TeamFollowLst) {
                                                 _SMSTelDtl.Add(new eSMSTelDtl {
                                                     wLang = __Lang.HKG,
-                                                    wTelNo = _teamID,
+                                                    wTelNo = _teamID.wSunPeopleID,
                                                     wSMSGrp = "",
                                                     wIsIntApp = 'N',
                                                     wIsSunPeople = 'A',
@@ -4085,7 +4725,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                 });
                                                 if (!string.IsNullOrEmpty(_telStr))
                                                     _telStr += ", \r\n";
-                                                _telStr += _teamID;
+                                                _telStr += _teamID.wSunPeopleID;
                                             }
                                             //}
                                             _smsMessage = new List<SMSMessage>();
@@ -4112,6 +4752,31 @@ namespace RollsMary.Data.Infos.SMS {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SMSInfo", new Exception("Guid:" + pRt.pGuid + " " + pRt.pSMSType.ToString() + " " + _ex.Message));
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SendErrorAlert(long pRowID, string pSMSType, string pMessage, ref string pMsg) {
+            try {
+                using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                    string _emailTo = string.Empty;
+                    string _emailSubject = "EMAIL_FAILSMS";
+                    string _msgBody = string.Empty;
+                    string _smsTo = string.Empty;
+                    int? pErrCode = null;
+
+                    _msgBody = pRowID + " " + pSMSType + " " + pMessage;
+
+                    _emailTo = _dc.GetSysTable_ByItemCode_SMS("EMAIL_FAILSMS").Select(s => s.wValue).FirstOrDefault();
+                    _smsTo = _dc.GetSysTable_ByItemCode_SMS("SMS_FAILSMS").Select(s => s.wValue).FirstOrDefault();
+
+                    _dc.SetSendEmail(_emailTo, _emailSubject, _msgBody);
+
+                    _dc.SetSendSysSMS(_smsTo, "SMS_FAIL", _msgBody);
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -4176,12 +4841,35 @@ namespace RollsMary.Data.Infos.SMS {
                 requestNotSend = true;
             }
             #endregion
+            //OP#25436 以下10 Team 的所有SMS 都係Gen多一條去   "id": "=bw5PE", "name": "D-Team 入場總大群"
+            string[] _DTeamLst = { "=bw5Sx", "=bw5RX", "=bw5Sa", "=bw5Sb", "=bw5Sc", "=bw5RV", "=bw5RW", "=bw5RY", "=bw5RZ", "=bw5RG" };
+
             if (!pPreviewMode) {
+                bool isDTeam = false;
                 foreach (eSMSTelDtl _telRecord in smsTelDtl) {
+                    if (_DTeamLst.Contains(_telRecord.wTelNo)) {
+                        isDTeam = true;
+                    }
+                }
+                if (isDTeam) {
+                    smsTelDtl.Add(new eSMSTelDtl {
+                        wLang = __Lang.HKG,
+                        wTelNo = "=bw5PE",
+                        wSMSGrp = "",
+                        wIsIntApp = 'N',
+                        wIsSunPeople = 'A',
+                        wIsUOApp = 'N',
+                        wIsUOSMS = 'N',
+                        wIsSunPeopleID = 'N'
+                    });
+                }
+
+                foreach (eSMSTelDtl _telRecord in smsTelDtl.OrderBy(q => q.wTelNo)) {
                     if (!string.IsNullOrEmpty(_telStr))
                         _telStr += ",";
                     _telStr += _telRecord.wTelNo;
                 }
+
                 List<Share.Models.SMS.eSMSExten> _sms = new List<Share.Models.SMS.eSMSExten>();
                 List<Share.Models.SMS.eSMSMessage> _smsMsg = new List<Share.Models.SMS.eSMSMessage>();
                 Share.Models.SMS.eSMSExten _data = new Share.Models.SMS.eSMSExten() {
@@ -4247,7 +4935,7 @@ namespace RollsMary.Data.Infos.SMS {
             }
             #endregion
             if (!pPreviewMode) {
-                foreach (eSMSTelDtl _telRecord in smsTelDtl) {
+                foreach (eSMSTelDtl _telRecord in smsTelDtl.OrderBy(q => q.wTelNo)) {
                     if (!string.IsNullOrEmpty(_telStr))
                         _telStr += ",";
                     _telStr += _telRecord.wTelNo;
@@ -4316,7 +5004,7 @@ namespace RollsMary.Data.Infos.SMS {
             }
             #endregion
             if (!pPreviewMode) {
-                foreach (eSMSTelDtl _telRecord in smsTelDtl) {
+                foreach (eSMSTelDtl _telRecord in smsTelDtl.OrderBy(q => q.wTelNo)) {
                     if (!string.IsNullOrEmpty(_telStr))
                         _telStr += ",";
                     _telStr += _telRecord.wTelNo;
@@ -6083,6 +6771,29 @@ namespace RollsMary.Data.Infos.SMS {
                                     _smsDataObj = _smsData;
                                 }
                                 break;
+
+                            case SMSTemplateType.SMS_CRM_PURCHASE_REMINDER:
+                                GetSMSPurchase_ReminderResult _smsPurchaseDataSet = GetSMSPurchase_Reminder(new GetSMSPurchase_ReminderRt() {
+                                    pPurchaseRid = pRt.pRowID,
+                                    pGuid = pRt.pGuid,
+                                    pLangCd = pRt.bLang
+                                });
+                                if (_smsPurchaseDataSet != null) {
+                                    _agent = _dc.GetAgent_ByKey(_smsPurchaseDataSet.wAgentCodeIn).FirstOrDefault();
+                                    _lang = !string.IsNullOrEmpty(pRt.bLang) ? pRt.bLang : LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+
+                                    _smsPurchaseDataSet.wServiceCounterTel = pRt.pRefNoBPlay;
+
+                                    if (!string.IsNullOrWhiteSpace(_smsPurchaseDataSet.wTelephone))
+                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _smsPurchaseDataSet.wTelephone });
+                                    _smsEbolaKey = "SMS";
+                                    _smsEbolaTemplateType = TemplateType.SMS_CRM_PURCHASE_REMINDER;
+                                    _smsTemplateType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER;
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsDataObj = _smsPurchaseDataSet;
+
+                                }
+                                break;
                         }
 
                         // May be SP return null 
@@ -6130,7 +6841,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 _bookerTelStr += ",";
                             _bookerTelStr += _telRecord.wTelNo;
                         }
-                        _bookerTelStr = !string.IsNullOrEmpty(_bookerTelStr) ? _bookerTelStr : _agent.wTelSMS;
+                        //if (pRt.pSMSType != SMSTemplateType.SMS_CRM_PURCHASE_REMINDER)
+                        //    _bookerTelStr = !string.IsNullOrEmpty(_bookerTelStr) ? _bookerTelStr : _agent.wTelSMS;
 
                         //--------------------------------------------------------------------
                         //2017-10-26: For CRM 亦要發送給在sms 設定上剔了要收「消費及積分」的人電話
@@ -6152,11 +6864,18 @@ namespace RollsMary.Data.Infos.SMS {
 
 
                         if (_msg == "OK") {
-                            if (_smsExtraTelDataList != null && _smsExtraTelDataList.Count() > 0) {
-                                foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_EXPENSE").ToList()) {
-                                    _SMSExtraTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _rec.wTel });
+                            if (_smsExtraTelDataList?.Count() > 0) {
+                                if (pRt.pSMSType.StartsWith("SMS_CRM") && !new[] { "SMS_CRM_INV_CUSTWINLOSS_OPEN", "SMS_CRM_INVENTORY_PURCHASE", "SMS_CRM_PURCHASE_REMINDER" }.Contains(pRt.pSMSType)) {
+                                    foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_BOOKING").ToList()) {
+                                        _SMSExtraTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _rec.wTel });
+                                    }
+                                } else {
+                                    foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_EXPENSE").ToList()) {
+                                        _SMSExtraTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _rec.wTel });
+                                    }
                                 }
                             }
+
                             int _count = 1;
                             foreach (eSMSTelDtl _telRecord in _SMSExtraTelDtl) {
                                 if (!string.IsNullOrEmpty(_bookerExtraTelStr) && _count <= _SMSExtraTelDtl.Count())
@@ -6166,6 +6885,9 @@ namespace RollsMary.Data.Infos.SMS {
                                 _count++;
                             }
                         }
+                        if (pRt.pSMSType != SMSTemplateType.SMS_CRM_PURCHASE_REMINDER)
+                            _bookerTelStr = !string.IsNullOrEmpty(_bookerTelStr) ? _bookerTelStr : _bookerExtraTelStr;
+
                         //--------------------------------------------------------------------
 
 
@@ -6178,7 +6900,8 @@ namespace RollsMary.Data.Infos.SMS {
                             wExtraTelNo = _bookerExtraTelStr,
                             wCurDateTime = DateTime.UtcNow.AddHours(8),
                             wMessage = _SMSEbola.DebugStageList.Last().Content,
-                            wLang = _lang
+                            wLang = _lang,
+                            wAgentCode_Display = _agent.wAgentCode_Display
                         });
                         if (_lang == "zh-TW") {
                             _zhTW_Msg = _rtnSMSList[0].wMessage;
@@ -6698,6 +7421,71 @@ namespace RollsMary.Data.Infos.SMS {
                 throw new Exception(_ex.Message);
             }
             return _result;
+        }
+
+        private GetSMSPurchase_ReminderResult GetSMSPurchase_Reminder(GetSMSPurchase_ReminderRt pRt) {
+            GetSMSPurchase_ReminderResult _result = null;
+            try {
+                using (CRMSMSDataContext _dc = new CRMSMSDataContext(crmDbConnectionString)) {
+                    _result = _dc.GetSMSPurchase_Reminder(pRt.pPurchaseRid, 0, pRt.pGuid, pRt.pLangCd).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetSMSPurchase_Reminder", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        private string SetSMSRecoveryModel(SetTransferSMSRt request, SMSRecoveryBaseModel model, long referRid = 0, string smsType = "") {
+            int? pErrCode = 0;
+            string pMsg = string.Empty;
+
+            SetSMSRecoveryRt pRt = new SetSMSRecoveryRt();
+            List<GetSMSRecoveryResult> setLst = new List<GetSMSRecoveryResult>();
+
+            string jsonRequest = JsonConvert.SerializeObject(request);
+            string jsonContent = JsonConvert.SerializeObject(model);
+
+            GetSMSRecoveryResult data = new GetSMSRecoveryResult() {
+                RowID = 0,
+                wJsonRequest = jsonRequest,
+                wJsonContent = jsonContent,
+                wReferRid = referRid,
+                wType = smsType,
+                wIsRecovered = 'N',
+                wCurDateTime = DateTime.UtcNow.AddHours(8),
+                wRecoverDateTime = null,
+                RecordState = "I"
+            };
+
+            setLst.Add(data);
+
+            pRt.pData = setLst;
+
+            return SetSMSRecovery(pRt, ref pErrCode, ref pMsg);
+
+        }
+
+        public string SetSMSRecovery(SetSMSRecoveryRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetSMSRecoveryResult> _rtnLst = null;
+
+            try {
+                using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetSMSRecoveryResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetSMSRecovery(pXML, 99, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetSMSRecovery", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

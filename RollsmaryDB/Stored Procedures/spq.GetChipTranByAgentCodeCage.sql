@@ -15,15 +15,24 @@ BEGIN
 	SET @_FmDateTime = ISNULL(@_FmDateTime, DATEADD(HOUR,8 ,GETUTCDATE()));
 	DECLARE @_ToDateTime AS DATETIME = DATEADD(MONTH,1,@_FmDateTime);
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@_FmDateTime)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@_FmDateTime)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheChipTran VARCHAR(1);
+
+	SET @sTable = 'eChipTran';
+	SET @sDateTime = @_FmDateTime ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheChipTran OUTPUT;
 
 	;WITH cteAllChipTran AS (
 		SELECT RowID, wCompNo, wTranType, wCashChip, wTotSetAmt_Cash, wGrpTotAmt_Cash, wCurDateTime, wRefNo, wAgentCodeIn, wCustomerRid, wType
 		FROM dbo.eChipTran AS ect WITH (nolock)
 		UNION ALL
 		SELECT RowID, wCompNo, wTranType, wCashChip, wTotSetAmt_Cash, wGrpTotAmt_Cash, wCurDateTime, wRefNo, wAgentCodeIn, wCustomerRid, wType 
-		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
 	)
 	SELECT	ct.RowID,ct.wCompNo,m.wCName AS wCompCName,a.wAgentCode,a.wCName AS wAgentCName,ISNULL(mc.wCustCName,'') AS wDepositor,
 			ct.wTranType,ct.wCashChip,ct.wTotSetAmt_Cash, ct.wGrpTotAmt_Cash,ct.wCurDateTime,ct.wRefNo

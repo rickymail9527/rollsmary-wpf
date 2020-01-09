@@ -63,7 +63,10 @@ namespace RollsMary.Data.Infos {
                     _rpt = new AtRptChipStore1Report(__valCollect);
                     //ExportAtRptChipStore1
                     break;
-
+                case "CHIPSTORE1RPT_NOLINEGRP":
+                    _rpt = new AtRptChipStore1Report_NoLineGrp(__valCollect);
+                    //ExportAtRptChipStore1_NoLineGrp
+                    break;
                 //欠前消費報表-->下線欠前消費報表          --ok
                 case "REXPENSEBFSUMRPT":
                     // ExportAtRptExpenseBF_Sum();
@@ -114,6 +117,15 @@ namespace RollsMary.Data.Infos {
                 case "RMDWINLOSSRPTV3":
 
                     _rpt = new Report.OtherReport.RptMDWinLossV3(__valCollect);
+                    break;
+                // MD - 殺數報表V4 RMDWINLOSSRPTV4
+                case "RMDWINLOSSRPTV4":
+
+                    _rpt = new Report.OtherReport.RptMDWinLossV4(__valCollect);
+                    break;
+                case "RMDWINLOSSRPTV5":
+
+                    _rpt = new Report.OtherReport.RptMDWinLossV5(__valCollect);
                     break;
 
                 #region NoUse In Report

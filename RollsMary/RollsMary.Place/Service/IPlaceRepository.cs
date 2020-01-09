@@ -169,7 +169,7 @@ namespace RollsMary.Place.Service {
         Task<SetBaseRp> SetProcessTrip(SetProcessTripRt pRt);
         Task<SetBaseRp> SetProcessWinLoss_MDTravelMeetUp(SetProcessWinLoss_MDTravelMeetUpRt pRt);
         Task<GetMDContactNotesByRollTranNoRp> GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt);
-
+        Task<GetMDContactNotesByRefRIDRp> GetMDContactNotesByRefRID(GetMDContactNotesByRefRIDRt pRt);
         Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt);
         Task<GetCustWinLossTranLogRp> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt);
         Task<GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt);
@@ -180,7 +180,10 @@ namespace RollsMary.Place.Service {
         Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt);
         Task<GetAgentFollowMD_ByAgentCodeInRp> GetAgentFollowMD_ByAgentCodeInAsync(GetAgentFollowMD_ByAgentCodeInRt pRt);
         Task<GetSMSCustWinLossTripRp> GetSMSCustWinLossTripAsync(GetSMSCustWinLossTripRt pRt);
-
+        Task<GetMDContactNotesAgentTypeRatioRp> GetMDContactNotesAgentTypeRatioAsync(GetMDContactNotesAgentTypeRatioRt pRt);
+        GetPitGamingInfoTotalAmtRp GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt);
+        Task<CallCreateLiveGameAdmissionRp> CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt);
+        GetTelebetCompSetRp GetTelebetCompSet(GetTelebetCompSetRt pRt);
         void Add_ErrorLog(Add_ErrorLogRt pRt);
 
 

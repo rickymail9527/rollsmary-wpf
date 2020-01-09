@@ -81,7 +81,7 @@
 
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
-                                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvCustomer}" />
+                                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=pgTelebetTran}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                             <b:ListViewEx.View>

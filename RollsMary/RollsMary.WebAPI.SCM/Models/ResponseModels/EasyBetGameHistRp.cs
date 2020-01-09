@@ -1,7 +1,7 @@
-﻿using RollsMary.Share.Helper;
+﻿using RollsMary.Share.WebAPI.Models;
 
 namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
-    public class EasyBetGameHistRp : WebApiRpMsg {
+    public class EasyBetGameHistRp : LegacyResponseBaseModel {
 
         public EasyBetGameHistRp() {
             this.Reset();

@@ -1,20 +1,16 @@
-﻿using System;
+﻿using RollsMary.Data.DataContext.ReportContext;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using DataDynamics.ActiveReports.Document;
-using RollsMary.Data.DataContext.ReportContext;
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
     /// Summary description for AtRptRollingSum.
     /// </summary>
-    public partial class AtRptRollingSum : DataDynamics.ActiveReports.ActiveReport
-    {
+    public partial class AtRptRollingSum : DataDynamics.ActiveReports.ActiveReport {
         private List<GetRptRollingSumResult> __SubDataList;
         private Dictionary<string, string> __LangDict;
         private string __LangCode;
 
-        public AtRptRollingSum()
-        {
+        public AtRptRollingSum() {
             //
             // Required for Windows Form Designer support
             //
@@ -24,6 +20,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         public void DataBinding() {
+            txtEnterCompany.Text = __LangDict["txtInterCompany"];
             txtLocation.Text = __LangDict["txtLocation"] + ":";
             txtChip.Text = __LangDict["txtChip"] + ":";
             txtCompany.Text = __LangDict["txtCompany"] + ":";
@@ -70,7 +67,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             wIOURoll.Text = __LangDict["txtIOURoll"];
             wCIOURoll.Text = __LangDict["txtCIOURoll"];
             wMIOURoll.Text = __LangDict["txtMIOURoll"];
-            wtotalRolling.Text = string.Concat(__LangDict["totalRolling"],__LangDict["txtSuffix10K"]);
+            wtotalRolling.Text = string.Concat(__LangDict["totalRolling"], __LangDict["txtSuffix10K"]);
         }
 
         public void SetParam(List<GetRptRollingSumResult> _SubDatalst, Dictionary<string, string> _LangLst, string _LangCode) {
@@ -84,7 +81,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         private void groupFooter1_Format(object sender, EventArgs e) {
-            txtCompTotal.Text = string.Concat("[", tbCompName.Text, "]",__LangDict["txtTotal"], ":");
+            txtCompTotal.Text = string.Concat("[", tbCompName.Text, "]", __LangDict["txtTotal"], ":");
         }
     }
 }

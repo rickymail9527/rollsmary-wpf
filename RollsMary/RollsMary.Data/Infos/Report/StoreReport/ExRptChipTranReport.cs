@@ -30,6 +30,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             string pDepositor = "";
             string pIsInternalUse = "N";
             bool pShowUsrId = true;
+            string pIsSysTran = "";
 
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
@@ -48,6 +49,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pDepositor"] is string) pDepositor = __valCollect["pDepositor"].ToString();
             if (__valCollect["pIsInternalUse"] is string) pIsInternalUse = __valCollect["pIsInternalUse"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptChipTranTemp.xlsx";
             var _info = new ReportInfo();
@@ -62,7 +64,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 }
 
                 List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName,
-                    "", pStatus, "CA", 0, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse);
+                    "", pStatus, "CA", 0, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran);
                 if (!__isMacauTime && _lstMain.Count() > 0) {
                     foreach (GetRptChipCapitalTranByTypeResult _rec in _lstMain) {
                         if (_rec.wCurDateTime != null) {
@@ -118,9 +120,9 @@ namespace RollsMary.Data.Infos.Report.Store {
                 foreach (var _Curr in _Currlst) {
                     _ws = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _ws = __excel.Worksheets.AddCopy(_Curr.Key.wCurrCode, _ws);
+                        _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode, _ws);
                     } else {
-                        _ws.Name = _Curr.Key.wCurrCode;
+                        _ws.Name = string.IsNullOrWhiteSpace(_Curr.Key.wCurrCode) ? "NIL" : _Curr.Key.wCurrCode;
                     }
 
                     _ws.Cells["E2"].Value = _Curr.Key.wCurrCode;// __wcf.GetCurrCode(pLocation);

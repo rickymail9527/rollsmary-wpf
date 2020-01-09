@@ -85,7 +85,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Width="300" TextWrapping="Wrap" Text="{Binding wRemark}"/>
+                                    <TextBlock Width="300" TextWrapping="Wrap" Text="{Binding wRemark}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

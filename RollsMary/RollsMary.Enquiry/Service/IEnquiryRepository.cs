@@ -34,5 +34,6 @@ namespace RollsMary.Enquiry.Service {
         Task<GetApiAuthTranRp> GetApiAuthTranAsync(GetApiAuthTranRt pRt);
 
         Task<GetApiAuthTranDtlRp> GetApiAuthTranDtlAsync(GetApiAuthTranRt pRt);
+        Task<GetIVRActionVerifyRequestDtl_EnquiryRp> GetIVRActionVerifyRequestDtl_EnquiryAsync(GetIVRActionVerifyRequestDtl_EnquiryRt pRt);
     }
 }

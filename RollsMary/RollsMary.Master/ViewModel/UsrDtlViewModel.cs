@@ -106,7 +106,7 @@ namespace RollsMary.Master.ViewModel {
         //Command Function
         public override bool Before_SaveCommand() {
             //Do Checking in Before Command, it will run before all action code checking
-            if (UsrResult.wCompNo == null || string.IsNullOrEmpty(UsrResult.wCName) /*|| string.IsNullOrEmpty(UsrResult.wDomain)*/) {
+            if (UsrResult.wCompNo == null || string.IsNullOrEmpty(UsrResult.wCName) || string.IsNullOrEmpty(UsrResult.wDept)/*|| string.IsNullOrEmpty(UsrResult.wDomain)*/) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
@@ -116,6 +116,11 @@ namespace RollsMary.Master.ViewModel {
             }
             if (UsrResult.wNewPwd != UsrResult.wConfPwd) {
                 ShowMessage(DialogType.Caution, Lang.global_msgPwdNotMatch);
+                return false;
+            }
+
+            if (IsAddNew && UsrResult.wCheckActionMode == null) {
+                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
 
@@ -162,7 +167,7 @@ namespace RollsMary.Master.ViewModel {
                     UsrResult = new GetUsr_ByRowIDResult() {
                         wCompNo = LoginInfo.wCompNo,
                         wCageCodeIn = LoginInfo.wCageCodeIn,
-                        wDept = "CAGE",
+                        wDept = "",//OP#35668 開新戶預設部門空白
                         wRoleCd = "ADMIN",
                         wStatus = "ACTIVE",
                         wTitle = "",

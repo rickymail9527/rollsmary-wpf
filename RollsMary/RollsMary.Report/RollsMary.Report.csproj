@@ -89,6 +89,10 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\WpfControls.dll</HintPath>
+    </Reference>
     <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
       <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
     </Reference>
@@ -98,13 +102,16 @@
     <Compile Include="Helpers\CRMRptOptionLst\AirTicketSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\BookingTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\CheckInStatusLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\CompanyLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ExpenseTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryClassLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\DeptRoomEventLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryRouteLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryTicketStatus.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryTicketTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\HeliRouteLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\HeliSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\HotelLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\PrivatePlaneSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLogLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLogTypeList.cs" />
@@ -115,7 +122,24 @@
     <Compile Include="Helpers\CRMRptOptionLst\Utils.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\VoucherStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
+    <Compile Include="Helpers\InsertAutoCompleteTextBox.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
+    <Compile Include="Helpers\RptOptionLst\AgentAccSpecialIdentityLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ChipTypeAllLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AgentAccountTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ContactTranCategoryLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ContactTranDeptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ContactTranStatusLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ContactTranSubCategoryLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\HighDepositLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\LogGroupTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\MemberShipCardLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\LogTransferTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\OperateGameSiteOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\PokerChipCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\PokerCurrCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RemittanceTransTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelbWalletTranRatioOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelebCurrCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\DepCondSearchTypeLst_DICJ.cs" />
@@ -126,6 +150,7 @@
     <Compile Include="Helpers\RptOptionLst\RollTypeCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ShareGrpLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TeamRoleLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\UpDownLevelLst.cs" />
     <Compile Include="Helpers\RptOptionLst\YesNoOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\WinLossPlayTypeLst.cs" />
     <Compile Include="Model\GetCRMReportLstResult.cs" />
@@ -307,7 +332,13 @@
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCompanyLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCRMReportLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetEventLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetExcelReportRp.datasource">
@@ -450,21 +481,6 @@
     <WCFMetadataStorage Include="Service References\ReportService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\CRMReportService\ReportService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMReportService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMReportService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMReportService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\ReportService\ReportService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -475,6 +491,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\ReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\ReportService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

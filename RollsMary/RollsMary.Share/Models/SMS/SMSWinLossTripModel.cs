@@ -277,10 +277,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wRollingStr {
             get {
-                if (wRolling != 0)
-                    return "\r\n" + "轉碼數：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
-                else
-                    return "";
+                return "\r\n" + "轉碼數：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wThisRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wOrgCurrCode;
             }
             set { wRollingStr = value; }
         }
@@ -390,11 +387,12 @@ namespace RollsMary.Share.Models.SMS {
                 //}
 
                 _cap = string.Join(" + ", wDataList.Where(m => !string.IsNullOrEmpty(m.wCapitalRemark)).Select(s => s.wCapitalRemark));
-                _leave = string.Join(" + ", wDataList.Where(m => !string.IsNullOrEmpty(m.wLeaveRemark)).Select(s => s.wLeaveRemark));
-
                 _cap += !string.IsNullOrEmpty(_cap) ? " " + wOrgCurrCode : "";
-                _leave += !string.IsNullOrEmpty(_leave) ? " " + wOrgCurrCode : "";
 
+                if (wStatus == "C") {
+                    _leave = string.Join(" + ", wDataList.Where(m => !string.IsNullOrEmpty(m.wLeaveRemark)).Select(s => s.wLeaveRemark));
+                    _leave += !string.IsNullOrEmpty(_leave) ? " " + wOrgCurrCode : "";
+                }
                 _rtn = (_cap.Length == 0 ? "" : ("<wtxtCapital>" + "：" + _cap)) + (_leave.Length == 0 ? "" : ("\r\n" + "<wtxtExitTable>" + "：" + _leave));
 
                 return _rtn;
@@ -498,6 +496,8 @@ namespace RollsMary.Share.Models.SMS {
         public string wCity { get; set; }
         public string wCounty { get; set; }
         public string wStreet { get; set; }
+
+        public string wAgentIdentityLstStr { get; set; }
 
         public string wStayArea {
             get {
@@ -832,6 +832,37 @@ namespace RollsMary.Share.Models.SMS {
                 return Func.ConvertDateFormat(((DateTime)wFollowContactDatetime), ConstantString.STR_DATEMINUTE, "Y");
             }
             set { wFollowContactDatetimeStr = value; }
+        }
+
+        public decimal wThisRolling { get; set; }
+
+        public DateTime? wDaysAfterLastCheckInDate { get; set; }
+
+        public string wLastDayOfLastTripStr {
+            get {
+                return wDaysAfterLastCheckInDate.Value.ToString(ConstantString.STR_DATE);
+            }
+        }
+
+        public string wTripPeriod {
+            get {
+                if (wLastDayOfTripExpTran.Key == null) {
+                    return string.Format("{0} " + Lang.txtTo + " {1}", wTripStartDateStr, wTripEndDateStr);
+                } else {
+                    return string.Format("[{0} " + Lang.txtTo + " {1}](crm://{2}?section=schedule&type=BOOKING&date={3})",
+                            wTripStartDateStr,
+                            wTripEndDateStr,
+                            wAgentCodeIn,
+                            wLastDayOfTripExpTran.Key.Value.ToString(ConstantString.STR_DATE)
+                        );
+                }
+            }
+        }
+
+        public KeyValuePair<DateTime?, string> wLastDayOfTripExpTran {
+            get {
+                return wTripExpTransLst.LastOrDefault();
+            }
         }
     }
 

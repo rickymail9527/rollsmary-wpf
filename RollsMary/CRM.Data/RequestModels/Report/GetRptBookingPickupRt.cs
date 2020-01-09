@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Report {
     [DataContract]
-    class GetRptBookingPickupRt : BaseRt {
+    public class GetRptBookingPickupRt : BaseRt {
         [DataMember]
         public string pAgentCodeIn { get; set; }
         [DataMember]

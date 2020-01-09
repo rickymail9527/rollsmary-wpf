@@ -8,16 +8,20 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.Models;
+using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Configuration;
 using System.Data.Linq;
+using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Http;
+using System.Web.Http.Results;
 using System.Xml.Linq;
+using System.Xml.Serialization;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNCRMController : ApiController {
@@ -33,9 +37,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         private string __logStringFormat = "Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_codein: {4}";
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+        public static string __cs_api_sunerp = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
         public SUNCRMDataContext _dc = new SUNCRMDataContext(__cs);
         public SUNCRMDataContext _dc_api = new SUNCRMDataContext(__cs_api);
-
+        public SUNCRMDataContext _dc_api_sunerp = new SUNCRMDataContext(__cs_api_sunerp);
 
         [HttpPost]
         public string GetVersion() {
@@ -205,8 +210,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wRelationAc = _m.wRelationAc;
                         _rtn.wLastHLDate = _m.wLastHLDate;
                         _rtn.wagent_representative_list = Getagent_representative_list(agent_codein);
+                        _rtn.wUpAgentCodeIn = _m.wUpAgentCodeIn;
                         _rtn.wUpAgentCode_Display = _m.wUpAgentCode_Display;
-                        _rtn.wUpCName = string.IsNullOrEmpty(_m.wUpNickName) ? _m.wUpCName : _m.wUpNickName;
+                        _rtn.wUpCName = _m.wUpCName;
+                        _rtn.wUpNickName = _m.wUpNickName;
                         _rtn.wHiddenBoss = _m.wMDBossName;
                         _rtn.wIOUContractNo = _m.wIOUContractNo;
                         _rtn.wHiddenBossPhoto = wBossPhoto;
@@ -668,7 +675,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<checkin_status_tags> lst = new List<checkin_status_tags>();
             List<SUNCRM_GetAgentCheckIn_tagsResult> rst = new List<SUNCRM_GetAgentCheckIn_tagsResult>();
 
-            rst = _dc_api.SUNCRM_GetAgentCheckIn_tags(pAgentCodeIn).ToList();
+            rst = _dc_api_sunerp.SUNCRM_GetAgentCheckIn_tags(pAgentCodeIn).ToList();
 
 
             foreach (SUNCRM_GetAgentCheckIn_tagsResult _m in rst) {
@@ -861,7 +868,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    _list = _dc_api.SUNCRM_GetAgentLastActivity(agent_codein).ToList();
+                    _list = _dc_api_sunerp.SUNCRM_GetAgentLastActivity(agent_codein).ToList();
 
 
                     if (_list == null || _list.Count() == 0) {
@@ -915,7 +922,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<SUNCRM_GetAgentCheckinActivitiesResult> SUNCRM_GetAgentCheckinActivities(string pAgentCodeIn) {
             List<SUNCRM_GetAgentCheckinActivitiesResult> task_SUNCRM_GetAgentCheckinActivities = null;
-            using (SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api)) {
+            using (SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api_sunerp)) {
                 task_SUNCRM_GetAgentCheckinActivities = _dc.SUNCRM_GetAgentCheckinActivities(pAgentCodeIn).ToList();
             }
             return task_SUNCRM_GetAgentCheckinActivities;
@@ -923,7 +930,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<SUNCRM_GetAgentCheckinActivitiesDtlResult> SUNCRM_GetAgentCheckinActivitiesDtl(string pAgentCodeIn) {
             List<SUNCRM_GetAgentCheckinActivitiesDtlResult> task_SUNCRM_GetAgentCheckinActivitiesDtl = null;
-            using (SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api)) {
+            using (SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api_sunerp)) {
                 task_SUNCRM_GetAgentCheckinActivitiesDtl = _dc.SUNCRM_GetAgentCheckinActivitiesDtl(pAgentCodeIn).ToList();
             }
             return task_SUNCRM_GetAgentCheckinActivitiesDtl;
@@ -1885,7 +1892,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.19 SUNCRM_GetAgentScheduleByDate
         [HttpPost]//1.19 GetAgentScheduleByDate
-        public AgentScheduleByDateModel GetAgentScheduleByDate(string token, string user_id, string agent_codein, DateTime from_date, DateTime to_date) {
+        public AgentScheduleByDateModel GetAgentScheduleByDate(string token, string user_id, string agent_codein, DateTime? from_date, DateTime? to_date) {
             AgentScheduleByDateModel _rtn = new AgentScheduleByDateModel();
             List<SUNCRM_GetAgentScheduleByDateResult> _list = new List<SUNCRM_GetAgentScheduleByDateResult>();
 
@@ -1905,7 +1912,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    _list = _dc_api.SUNCRM_GetAgentScheduleByDate(agent_codein, from_date, to_date, ref pErrCode, ref __errMsg).ToList();
+                    _list = _dc_api_sunerp.SUNCRM_GetAgentScheduleByDate(agent_codein, from_date, to_date, ref pErrCode, ref __errMsg).ToList();
 
 
                     if (_list == null || _list.Count() == 0) {
@@ -2015,7 +2022,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public GetAgentCreditHistoryModel GetAgentCreditHistory(string token, string user_id, string agent_codein) {
 
             GetAgentCreditHistoryModel _rtn = new GetAgentCreditHistoryModel();
-            List<SUNCRM_GetAgentCreditHistoryPresetResult> _list = new List<SUNCRM_GetAgentCreditHistoryPresetResult>();
+
 
             _rtn.Code = SuccessCode;
             _rtn.Message = Success;
@@ -2032,18 +2039,25 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    _list = _dc_api.SUNCRM_GetAgentCreditHistoryPreset(agent_codein).ToList();
+                    _rtn.wAgentCodeIn = agent_codein;
 
+                    var task_Get_credit_preset_dataset = new Task<List<credit_preset_dataset>>(() => Get_credit_preset_dataset(agent_codein));
+                    var task_Get_credit_dataset = new Task<List<credit_dataset>>(() => Get_credit_dataset(agent_codein));
 
+                    task_Get_credit_preset_dataset.Start();
+                    task_Get_credit_dataset.Start();
 
-                    if (_list == null || _list.Count() == 0) {
+                    Task.WhenAll(task_Get_credit_preset_dataset, task_Get_credit_dataset);
+
+                    _rtn.wDataSet_CreditPreset = task_Get_credit_preset_dataset.Result;
+                    _rtn.wDataSet_CreditV2 = task_Get_credit_dataset.Result;
+
+                    if ((_rtn.wDataSet_CreditPreset == null || _rtn.wDataSet_CreditPreset.Count() == 0)
+                        && ((_rtn.wDataSet_CreditV2 == null || _rtn.wDataSet_CreditV2.Count() == 0))) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
-                    _rtn.wAgentCodeIn = agent_codein;
-                    _rtn.wDataSet_CreditPreset = Get_credit_preset_dataset(_list);
-                    _rtn.wDataSet_CreditV2 = Get_credit_dataset(agent_codein);
                 }
 
             } catch (Exception ex) {
@@ -2056,22 +2070,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public List<credit_preset_dataset> Get_credit_preset_dataset(List<SUNCRM_GetAgentCreditHistoryPresetResult> rst) {
+        public List<credit_preset_dataset> Get_credit_preset_dataset(string pAgentCodeIn) {
             string msg = "";
             List<credit_preset_dataset> lst = new List<credit_preset_dataset>();
 
-            foreach (SUNCRM_GetAgentCreditHistoryPresetResult _m in rst) {
+            List<SUNCRM_GetAgentCreditHistoryPresetResult> rst = new List<SUNCRM_GetAgentCreditHistoryPresetResult>();
+            using (SUNCRMDataContext __dc_api = new SUNCRMDataContext(__cs_api)) {
 
-                lst.Add(new credit_preset_dataset() {
-                    RowNum = _m.RowNum ?? 0,
-                    wCurrCode = _m.wCurrCode,
-                    wCreditStartDate = _m.wCreditStartDate,
-                    wCreditEndDate = _m.wCreditEndDate,
-                    wRemark = _m.wRemark,
-                    wCreditCapitalAmt = _m.wCreditCapitalAmt ?? 0
-                });
+                rst = __dc_api.SUNCRM_GetAgentCreditHistoryPreset(pAgentCodeIn).ToList();
+
+                foreach (SUNCRM_GetAgentCreditHistoryPresetResult _m in rst) {
+
+                    lst.Add(new credit_preset_dataset() {
+                        RowNum = _m.RowNum ?? 0,
+                        wCurrCode = _m.wCurrCode,
+                        wCreditStartDate = _m.wCreditStartDate,
+                        wCreditEndDate = _m.wCreditEndDate,
+                        wRemark = _m.wRemark,
+                        wCreditCapitalAmt = _m.wCreditCapitalAmt ?? 0
+                    });
+                }
             }
-
             return lst;
         }
 
@@ -2081,27 +2100,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             List<SUNCRM_GetAgentCreditHistoryResult> rst = new List<SUNCRM_GetAgentCreditHistoryResult>();
 
-            rst = _dc_api.SUNCRM_GetAgentCreditHistory(pAgentCodeIn).ToList();
+            using (SUNCRMDataContext __dc_api = new SUNCRMDataContext(__cs_api)) {
+                rst = __dc_api.SUNCRM_GetAgentCreditHistory(pAgentCodeIn).ToList();
 
+                foreach (SUNCRM_GetAgentCreditHistoryResult _m in rst) {
 
-            foreach (SUNCRM_GetAgentCreditHistoryResult _m in rst) {
-
-                _lst.Add(new credit_dataset() {
-                    wCreditAmt = _m.wCreditAmt ?? 0,
-                    wCashLoanAmt = _m.wCashLoanAmt ?? 0,
-                    wCapitalAmt = _m.wCapitalAmt ?? 0,
-                    wCreditCapitalAmt = _m.wCreditCapitalAmt ?? 0,
-                    wMthInterestAmt = _m.wMthInterestAmt ?? 0,
-                    wUpdDt = _m.wUpdDt,
-                    wMasterCasinoCreditAmt = _m.wMasterCasinoCreditAmt ?? 0,
-                    wRemark = _m.wRemark,
-                    wURemark = _m.wURemark,
-                    wForeignCapitalAmt = _m.wForeignCapitalAmt ?? 0,
-                    wCurrCode = _m.wCurrCode,
-                    wSetAmtDate = _m.wSetAmtDate
-                });
+                    _lst.Add(new credit_dataset() {
+                        wCreditAmt = _m.wCreditAmt ?? 0,
+                        wCashLoanAmt = _m.wCashLoanAmt ?? 0,
+                        wCapitalAmt = _m.wCapitalAmt ?? 0,
+                        wCreditCapitalAmt = _m.wCreditCapitalAmt ?? 0,
+                        wMthInterestAmt = _m.wMthInterestAmt ?? 0,
+                        wUpdDt = _m.wUpdDt,
+                        wMasterCasinoCreditAmt = _m.wMasterCasinoCreditAmt ?? 0,
+                        wRemark = _m.wRemark,
+                        wURemark = _m.wURemark,
+                        wForeignCapitalAmt = _m.wForeignCapitalAmt ?? 0,
+                        wCurrCode = _m.wCurrCode,
+                        wSetAmtDate = _m.wSetAmtDate
+                    });
+                }
             }
-
             return _lst;
         }
 
@@ -2131,7 +2150,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    _data = _dc_api.SUNCRM_GetAgentActivityDate(agent_codein, date, ref pErrCode, ref __errMsg).FirstOrDefault();
+                    _data = _dc_api_sunerp.SUNCRM_GetAgentActivityDate(agent_codein, date, ref pErrCode, ref __errMsg).FirstOrDefault();
 
 
                     if (_data == null) {
@@ -2740,7 +2759,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wRollingTelebetACNY = _m.wTelAPlayCNY ?? 0,
                     wRollingBCNY = _m.wRollingBPlayCNY ?? 0,
                     wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
-                    wRollingTelebetBCNY = _m.wTelBPlayCNY ?? 0
+                    wRollingTelebetBCNY = _m.wTelBPlayCNY ?? 0,
+                    wRollingEasyBetAHKD = _m.wEasyBetSettledAPlayHKD ?? 0,
+                    wRollingEasyBetBHKD = _m.wEasyBetSettledBPlayHKD ?? 0,
+                    wRollingEasyBetACNY = _m.wEasyBetSettledAPlayCNY ?? 0,
+                    wRollingEasyBetBCNY = _m.wEasyBetSettledBPlayCNY ?? 0
                 });
             }
 
@@ -2767,7 +2790,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wRollingTelebetACNY = _m.wTelAPlayCNY ?? 0,
                     wRollingBCNY = _m.wRollingBPlayCNY ?? 0,
                     wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
-                    wRollingTelebetBCNY = _m.wTelBPlayCNY ?? 0
+                    wRollingTelebetBCNY = _m.wTelBPlayCNY ?? 0,
+                    wRollingEasyBetAHKD = _m.wEasyBetSettledAPlayHKD ?? 0,
+                    wRollingEasyBetBHKD = _m.wEasyBetSettledBPlayHKD ?? 0,
+                    wRollingEasyBetACNY = _m.wEasyBetSettledAPlayCNY ?? 0,
+                    wRollingEasyBetBCNY = _m.wEasyBetSettledBPlayCNY ?? 0
                 });
             }
 
@@ -2862,7 +2889,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.27 GetAgentSavingHistoryV2
         [HttpPost] //GetAgentSavingHistoryV2
-        public AgentSavingHistoryV2Model GetAgentSavingHistoryV2(string token, string user_id, string agent_codein, DateTime cutoff_date, int page_index) {
+        public AgentSavingHistoryV2Model GetAgentSavingHistoryV2(string token, string user_id, string agent_codein, DateTime? cutoff_date, int page_index) {
 
             AgentSavingHistoryV2Model _rtn = new AgentSavingHistoryV2Model();
             List<Data.DataContext.WebApiContext.SUNCRM_GetAgentSavingHistoryV2Result> _list = new List<Data.DataContext.WebApiContext.SUNCRM_GetAgentSavingHistoryV2Result>();
@@ -2944,8 +2971,56 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
+        #region 1.28 GetAgetnComplexSMS
 
+        // [中央借貸] 戶口綜合分析訊息
 
+        [HttpPost] //1.28 GetAgetnComplexSMS                   
+        public AgentComplexSMSModel GetAgentComplexSMS(string token, string user_id, string agent_codein, string daterange) {
+            AgentComplexSMSModel _rtn = new AgentComplexSMSModel();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+
+                } else if (String.IsNullOrEmpty(daterange)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: daterange; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api_sunerp);
+                    List<SUNCRM_GetAgentComplexSMSResult> _rtnList = _dc.SUNCRM_GetAgentComplexSMS(agent_codein, daterange).ToList();
+                    foreach (SUNCRM_GetAgentComplexSMSResult _rec in _rtnList) {
+                        _rtn.agentListProfile.Add(new AgentComplexSMSLst() {
+                            agentCode = _rec.wAgentCode_Old,
+                            comment = _rec.wComment
+                        });
+                    }
+
+                    _dc.Dispose();
+                }
+
+            } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGETNCOMPLEXSMS", "VIEW", string.Format("Result:{0} {1}, Parameters: token: {2}, agent_codein: {3}, daterange: {4} ",
+                                                _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein, string.IsNullOrEmpty(daterange) ? "--" : daterange));
+
+            return _rtn;
+        }
+        #endregion
         #region 資金流匯總數據
         [HttpPost]
         public AgentFundFlowSummaryModel GetAgentFundFlowSummary(string token, string user_id, string agent_codein, string month) {
@@ -3062,7 +3137,196 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return false;
         }
 
+        #region CRM送禮特批 
+        [HttpPost]
+        public JsonResult<GetEventRp> GetEvent([FromBody]GetEventRt pRt) {
+            var _rp = new GetEventRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
 
+            try {
+                SUNCRM_GetEventCodeLstResult[] _lst = null;
+
+                using (var _dc = new SUNCRMDataContext(__cs_api)) {
+                    _lst = _dc.SUNCRM_GetEventCodeLst(pRt?.pStartDate, pRt?.pEndDate, string.Empty).ToArray();
+                }
+
+                _rp.wEventLst = _lst?.Select(item => new EventCodeModel {
+                    RowID = item.RowID,
+                    wEventCode = item.wEventCode,
+                    wEventName = item.wEventName
+                }).ToArray();
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpGet]
+        [HttpPost]
+        public JsonResult<GetGiftOptionListRp> GetGiftOptionList() {
+            var _rp = new GetGiftOptionListRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                SUNCRM_GetGiftOptionLstResult[] _lst = null;
+
+                using (var _dc = new SUNCRMDataContext(__cs_api)) {
+                    _lst = _dc.SUNCRM_GetGiftOptionLst().ToArray();
+                }
+
+                if (_lst?.Length > 0) {
+                    // 扣數櫃台
+                    _rp.wDebitCounterLst = _lst.Where(item => item.wType == "ServiceCounter").Select(item => new DebitCounterModel {
+                        RowID = item.RowID,
+                        wCode = item.wCode,
+                        wName = item.wTitle,
+                        wSeqNo = item.wSeqNo
+                    }).ToArray();
+
+                    // 送禮類別、副類別
+                    _rp.wGiftTypeLst = _lst.Where(item => item.wType == "GIFT_TYPE").Select(item => new GiftTypeModel {
+                        wCode = item.wCode,
+                        wTitle = item.wTitle,
+                        wSeqNo = item.wSeqNo,
+                        wGiftSubTypeLst = _lst.Where(x => x.wType == "GIFT_SUB_TYPE" && x.wParent == item.wCode).Select(x => new GiftSubTypeModel {
+                            wCode = x.wCode,
+                            wTitle = x.wTitle,
+                            wSeqNo = x.wSeqNo
+                        }).ToArray()
+                    }).ToArray();
+
+                    // 貨幣
+                    _rp.wGiftCurrencyLst = _lst.Where(item => item.wType == "Currency").Select(item => new GiftCurrencyModel {
+                        wCode = item.wCode,
+                        wTitle = item.wTitle,
+                        wSeqNo = item.wSeqNo
+                    }).ToArray();
+
+                    // 送禮原因
+                    _rp.wGiftReasonLst = _lst.Where(item => item.wType == "GIFT_REASON").Select(item => new GiftReasonModel {
+                        wCode = item.wCode,
+                        wTitle = item.wTitle,
+                        wSeqNo = item.wSeqNo
+                    }).ToArray();
+
+                    // 部門
+                    _rp.wGiftDeptLst = _lst.Where(item => item.wType == "Department").Select(item => new GiftDepartmentModel {
+                        wDeptCd = item.wCode,
+                        wCRMDeptCd = item.wShortCd,
+                        wDeptName = item.wTitle,
+                        wSeqNo = item.wSeqNo
+                    }).ToArray();
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<GetGiftRp> GetGift([FromBody]GetGiftRt pRt) {
+            var _rp = new GetGiftRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                SUNCRM_GetGiftLstResult[] _lst = null;
+
+                using (var _dc = new SUNCRMDataContext(__cs_api)) {
+                    _lst = _dc.SUNCRM_GetGiftLst(pRt.pAgentCodeIn).ToArray();
+                }
+
+                _rp.wGiftLst = _lst?.Select(item => new GiftModel {
+                    RowID = item.RowID,
+                    wReqDeptCd = item.wReqDeptCd,
+                    wReqStaffRid = item.wReqStaffRid,
+                    wReqAgentCodeIn = item.wReqAgentCodeIn,
+                    wDate = item.wDate,
+                    wRecipient = item.wRecipient,
+                    wCurrCode = item.wCurrCode,
+                    wAmount = item.wAmount,
+                    wType = item.wType,
+                    wSubType = item.wSubType,
+                    wIsReceived = item.wIsReceived,
+                    wRemark = item.wRemark,
+                    wEventCodeRid = item.wEventCodeRid,
+                    wReasonCd = item.wReasonCd,
+                    wDebitCounterRid = item.wDebitCounterRid,
+                    wCost = item.wCost.GetValueOrDefault(),
+                    wStatus = item.wStatus,
+                    wCrtDt = item.wCrtDt,
+                    wCrtBy = item.wCrtBy,
+                    wUpdDt = item.wUpdDt,
+                    wUpdBy = item.wUpdBy,
+                }).ToArray();
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<setGiftRp> setGift([FromBody]setGiftRt pRt) {
+            var _rp = new setGiftRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                var _errMsg = string.Empty;
+                var _errCode = default(int?);
+                var _xml = Serializer(typeof(setGiftRt), pRt);
+
+                using (var _dc = new SUNCRMDataContext(__cs_api)) {
+                    var _result = _dc.SUNCRM_SetGift(XElement.Parse(_xml), ref _errCode, ref _errMsg).FirstOrDefault();
+
+                    _rp.wCode = _errCode.GetValueOrDefault();
+                    _rp.wSuccess = !(_errCode > 0);
+                    _rp.wMessage = _errMsg;
+                    _rp.GiftResult = !_rp.wSuccess ? null : new ResultDataModel { RowID = _result?.RowID ?? 0 };
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        private string Serializer(Type type, object target) {
+            var _ms = new MemoryStream();
+            var _xml = new XmlSerializer(type);
+            //序列化对象  
+            _xml.Serialize(_ms, target);
+            _ms.Position = 0;
+            var _sr = new StreamReader(_ms);
+            var _str = _sr.ReadToEnd();
+
+            _sr.Dispose();
+            _ms.Dispose();
+
+            return _str;
+        }
+        #endregion
 
     }
 }

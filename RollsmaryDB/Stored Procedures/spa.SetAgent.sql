@@ -48,7 +48,7 @@ GO
 	    FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 			RowID bigint,wCompNo int,wCageCodeIn varchar(14),wAgentCode nvarchar(20),wSubCode nvarchar(5),
-	                    wAgentCodeIn varchar(14),wCName nvarchar(30),wEName nvarchar(40),wNickName nvarchar(40),wSex char(1),
+	                    wAgentCodeIn varchar(14),wCName nvarchar(50),wEName nvarchar(40),wNickName nvarchar(40),wSex char(1),
 	                    wBirthDate date,wAddress nvarchar(200),wTel nvarchar(150),wTelSMS varchar(200),wTelSMS_Roll varchar(200),
 	                    wIDType varchar(50),wIDNo varchar(50),wNationality varchar(50),wProvince varchar(50),wLang1 varchar(50),
 	                    wLang2 varchar(50),wEmail nvarchar(50),wRemark nvarchar(500),wGroupRemark nvarchar(2000),wWebPassword varchar(64),
@@ -78,7 +78,7 @@ GO
 	                    wOperateBidPwd varchar(64),wPercentAgent nvarchar(20),wPercentPlayer nvarchar(20),wIsDirectCreditAcc char(1),wNoIVR char(10),
 	                    wImportRid bigint,wFormNumber varchar(20),wViewGrp varchar(50),wWeChat nvarchar(30),wIDExpireDate date,
 	                    wExpTerminate char(1),wExpAutoTransfer char(1),wSMS_Remark nvarchar(50),wWhatsapp varchar(50),wLine varchar(50),
-	                    wExpireDatetime datetime2(7),wEliteMember varchar(15), wLvl2CreditContractNo varchar(50), wGroupID NVARCHAR(20)
+	                    wExpireDatetime datetime2(7),wEliteMember varchar(15), wLvl2CreditContractNo varchar(50), wLineGrp_CompCName NVARCHAR(40), wGroupID NVARCHAR(20)
 	    )
 
 	    -- better don't put everything within try, for example
@@ -117,7 +117,7 @@ GO
 					INNER JOIN #sDataSet ds 
 						ON ma.wUpLvlAgentCodeIn = CASE WHEN ds.wType = 'AGENT' THEN ds.wAgentCodeIn ELSE ds.wUpLvlAgentCodeIn END
 							AND ma.wAgentCodeIn != ds.wAgentCodeIn
-					where (ds.wNickName = ma.wCName OR ds.wNickName = ma.wNickName)
+					where (ds.wNickName = ma.wCName)
 						AND ma.wNickName != ''
 			
 				-- Agent
@@ -126,7 +126,7 @@ GO
 					INNER JOIN #sDataSet ds 
 						ON ma.wAgentCodeIn = CASE WHEN ds.wType = 'AGENT' THEN ds.wAgentCodeIn ELSE ds.wUpLvlAgentCodeIn END
 							AND ma.wAgentCodeIn != ds.wAgentCodeIn
-					where (ds.wNickName = ma.wCName	or ds.wNickName = ma.wNickName)
+					where (ds.wNickName = ma.wCName)
 						AND ma.wNickName != ''
 
 				-- 對自己
@@ -136,13 +136,28 @@ GO
 				IF (ISNULL(@sAuthCheckCount, 0) + ISNULL(@sAgentCheckCount, 0) + ISNULL(@sXmlCheckCount, 0)) > 0
 				BEGIN
 					SET @pErrCode = 1;
-					RAISERROR (N'暱稱不能與[戶主]或[授權人] 其中一個名稱相同', 16, 1);
+					RAISERROR (N'暱稱不能與[戶主]或[授權人]或[幕後老闆]或[幕佬 - MD提供] 其中一個名稱相同', 16, 1);
 				END
 
 				IF(@pActionType = 'U' AND (SELECT TOP 1 (CASE WHEN ISNULL(ma.wNationality,'') <> '' AND ISNULL(ds.wNationality,'') = '' THEN 'N' ELSE 'Y' END)
 					FROM #sDataSet ds INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = ds.wAgentCodeIn) = 'N') BEGIN
 					SET @pErrCode = 1;
 					RAISERROR (N'國籍不正確', 16, 1);
+				END
+
+				IF @pActionType = 'I' AND EXISTS(
+					SELECT 
+						1 
+					FROM 
+						dbo.mAgentCategory ac 
+					INNER JOIN
+						#sDataSet ds ON ac.wType = 'RESERVED_ACC_NO' AND dc.wAgentCode_Old = ac.wValue AND (ac.wYearMth = '' OR ac.wYearMth >= FORMAT(dbo.fnUTC8Now(), 'yyyyMM'))
+					WHERE
+						ds.wType = 'AGENT' AND ds.wStatus = 'A'
+					) BEGIN
+
+					SET @pErrCode = 1;
+					RAISERROR (N'戶口編號不能重用, 請使用其他戶口編號 ', 16, 1);
 				END
 	        END
 					
@@ -175,7 +190,7 @@ GO
 				WHILE @sRuningIndex <= @sRecCount BEGIN
 					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
 
-					UPDATE #sDataSet SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
+					UPDATE #sDataSet SET RowID = @sRowID, wAgentCodeIn = @sRowID WHERE wRowNum = @sRuningIndex
 	                SET @sRuningIndex = @sRuningIndex + 1;
 				END    		        
 
@@ -216,7 +231,7 @@ GO
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('mAgent','','N','N','N','') to get below string
 					RowID,wCompNo,wCageCodeIn,wAgentCode,wSubCode,
-	                    wAgentCodeIn,wCName,wEName,wNickName,wSex,
+	                    wAgentCodeIn, ISNULL(wCName, ''),wEName,wNickName,wSex,
 	                    wBirthDate,wAddress,wTel,wTelSMS,wTelSMS_Roll,
 	                    wIDType,wIDNo,wNationality,wProvince,wLang1,
 	                    wLang2,wEmail,wRemark,wGroupRemark,wWebPassword,
@@ -248,13 +263,45 @@ GO
 						--(CASE WHEN ((wShareGrp IN ('AA', 'XX', 'ZZ', 'EO', 'JJ', 'XBD') AND wType = 'AGENT' AND wAgentLevel = 3) OR wIOUContractNo <> '') THEN 'Y' ELSE 'N' END)
 						,wNoIVR,wImportRid,wFormNumber,wViewGrp,wWeChat,wIDExpireDate,
 	                    wExpTerminate,wExpAutoTransfer,wSMS_Remark,wWhatsapp,wLine,
-	                    wExpireDatetime,wEliteMember, wLvl2CreditContractNo, wLineGrp_CompCName, wGroupID
+	                    wExpireDatetime,wEliteMember, wLvl2CreditContractNo, wLineGrp_CompCName, ISNULL(wGroupID, '')
 				FROM
 					#sDataSet
 	        END
 	        ELSE IF @pActionType = 'U' BEGIN
 	        	-- Comment field(s) not allow to update
 	        	-- For exmaple Here, wCashChip & wNNChip is not allowed to update
+
+			IF ((SELECT TOP 1 IIF(mt.wStatus=tmp.wStatus,'Y','N') FROM dbo.mAgent mt inner join #sDataSet tmp ON mt.RowID = tmp.RowID )='N')
+			BEGIN
+			  DECLARE @sAgentStatusTableName	VARCHAR(50) = 'mAgentStatusLog',	  
+					  @sAgentStatusRowID		BIGINT	  = 0;					 
+ 
+			  EXEC spa.GetRowID @pMainCompNo, @sAgentStatusTableName, @sAgentStatusRowID OUTPUT;	  
+			  	INSERT INTO dbo.mAgentStatusLog
+					(
+						RowID,
+						wAgentCodeIn,
+						wCompNo,
+						wCageCodeIn,
+						wStatus,
+						wStatus_org,
+						wAuthBy,
+						wUpdBy,
+						wUpdDt
+					)
+					SELECT @sAgentStatusRowID,
+					tmp.wAgentCodeIn,
+					tmp.wCompNo,
+					tmp.wCageCodeIn,
+					tmp.wStatus,
+					mt.wStatus,
+					tmp.wAuthBy,
+					tmp.wUpdBy,
+					tmp.wUpdDt
+					 FROM #sDataSet tmp 
+					INNER JOIN [dbo].[mAgent] mt ON tmp.wAgentCodeIn=mt.wAgentCodeIn
+			END
+
 				UPDATE 
 					ct
 	            SET
@@ -294,7 +341,7 @@ GO
 	                    wExpAutoTransfer = tmp.wExpAutoTransfer,wSMS_Remark = tmp.wSMS_Remark,wWhatsapp = tmp.wWhatsapp,wLine = tmp.wLine,wExpireDatetime = tmp.wExpireDatetime,
 	                    wEliteMember = tmp.wEliteMember,
 						wLvl2CreditContractNo =tmp.wLvl2CreditContractNo,
-						ct.wGroupID = tmp.wGroupID
+						ct.wGroupID = ISNULL(tmp.wGroupID, ct.wGroupID)
 	            FROM
 	            	[dbo].[mAgent] ct 
 	            INNER JOIN

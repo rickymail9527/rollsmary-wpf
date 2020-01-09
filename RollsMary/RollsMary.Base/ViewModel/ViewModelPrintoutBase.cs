@@ -169,9 +169,38 @@ namespace RollsMary.Base.ViewModel {
                 } else {
                     item.Content = (BindingEvaluator.GetValue(item.wFieldName, source, item.wConverter, item.wConverterParam, item.wStringFormat) ?? "").ToString();
                 }
+
+                //OP#34044 修改系統細項 澳門PRINTOUT 不出CNY
+                if (item.key == "wCurrCName"
+                    && (SysInfo.UcCompany.Where(q => q.wCompNo == _printObj.wCompNo).Select(s => s.wLocation).FirstOrDefault() == "macau")
+                    && (BindingEvaluator.GetValue("wCurrCode", source).ToString() == "CNY")) {
+                    item.Content = "";
+                }
+                
                 Fields.Add(item);
             }
 
+            if (IsShowPreviewCheckBox) {
+                Fields.Add(new PrintoutAlignTypesRt() {
+                    key = "IsPrintoutCheckBox",
+                    Left = 650,
+                    Top = 0
+                });
+            }
+        }
+        #endregion
+
+        #region Dynamic checkbox for preview
+        private bool _IsShowPreviewCheckBox = false;
+        public bool IsShowPreviewCheckBox {
+            get { return _IsShowPreviewCheckBox; }
+            set { Set(() => _IsShowPreviewCheckBox, ref _IsShowPreviewCheckBox, value); }
+        }
+
+        private bool _IsPrintoutSelected = true;
+        public bool IsPrintoutSelected {
+            get { return _IsPrintoutSelected; }
+            set { Set(() => IsPrintoutSelected, ref _IsPrintoutSelected, value); }
         }
         #endregion
 

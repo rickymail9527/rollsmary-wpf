@@ -57,6 +57,8 @@ namespace RollsMary.Others.ViewModel {
 
             if (FunctionCd == ViewModelCode.REMITTANCETRANLST) {
                 HideColumns = "1,2";
+            } else {
+                _spvm.SearchPanelModel.Where(q => q.pControl == SearchControl.Company).FirstOrDefault().pVisibility = false;
             }
 
             Set_CommandEnable();
@@ -92,11 +94,24 @@ namespace RollsMary.Others.ViewModel {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
                     //戶口，日期，類型 
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.wRefNo });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.RemittanceTransTypeLst.OptionsAll, pUcList_ItemListName = Lang.wTranType });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.BPlay.BPlayExchangeStatusLst.Options_ALL, pUcList_ItemListName = Lang.txtBPlayExchangeStatus });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+
+                    _spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.Company,
+                            pSeq = 1,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pCompIsShowCurrCode = false,
+                            pCompIsShowLocation = true,
+                            pCompIsShowAllCompany = true,
+                            pCompIsShowBPlayCompany = false,
+                        });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.wRefNo });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.RemittanceTransTypeLst.OptionsAll, pUcList_ItemListName = Lang.wTranType });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.BPlay.BPlayExchangeStatusLst.Options_ALL, pUcList_ItemListName = Lang.txtBPlayExchangeStatus });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 6, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
                     _spvm.UcAgentCodeVM.wAgentCodeText = Lang.global_txtAgent;
                     _spvm.UcDateTimePeriodVM.txtDate = Lang.wDate;
@@ -208,7 +223,7 @@ namespace RollsMary.Others.ViewModel {
         }
 
         private void ExchangeData(object pRecord) {
-            Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { RowId = ((GetRemittanceTranListResult)pRecord).RowID, pActionType = 'I', bActionType = ActionType.UPDATE, bGuid = ((GetRemittanceTranListResult)pRecord).wGuid, Editable = false });
+            //Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { RowId = ((GetRemittanceTranListResult)pRecord).RowID, pActionType = 'I', bActionType = ActionType.UPDATE, bGuid = ((GetRemittanceTranListResult)pRecord).wGuid, Editable = false });
         }
         private void OnPopDetail(object pRecord) {
             Check_ActionCodeProcess("DELETE", new EditRemittanceTranMessage() { RowId = ((GetRemittanceTranListResult)pRecord).RowID, pActionType = 'D', bActionType = ActionType.DELETE, bGuid = ((GetRemittanceTranListResult)pRecord).wGuid, Editable = false });
@@ -302,8 +317,9 @@ namespace RollsMary.Others.ViewModel {
                 _rt.pFromDate = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wFmDateTime : null;
                 _rt.pToDate = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wToDateTime : null;
                 _rt.pRefNo = _spvm.wText1;
-                _rt.pCompNo = (FunctionCd == ViewModelCode.REMITTANCETRANLST ? 0 : LoginInfo.wCompNo);
-                _rt.bCageCodeIn = (FunctionCd == ViewModelCode.REMITTANCETRANLST ? "" : LoginInfo.wCageCodeIn);
+                _rt.pLocation = (FunctionCd == ViewModelCode.REMITTANCETRANLST ? _spvm.UcCompanyVM.wLocation : "");
+                _rt.pCompNo = (FunctionCd == ViewModelCode.REMITTANCETRANLST ? _spvm.UcCompanyVM.wCompNo : LoginInfo.wCompNo);
+                _rt.bCageCodeIn = (FunctionCd == ViewModelCode.REMITTANCETRANLST ? _spvm.UcCompanyVM.wCageCodeIn : LoginInfo.wCageCodeIn);
                 _rt.pLineGrp = LoginInfo.wLineGrp;
                 GetRemittanceTranListRp _u = await _repository.GetRemittanceTranList(_rt);
                 if (_u.msg == "OK") {

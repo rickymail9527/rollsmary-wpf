@@ -245,6 +245,7 @@ namespace CRM.Other.ViewModel {
             UcAgentVM.IsPopup = false;
             UcAgentVM.IsShowAgentRemark = false;
             this.IsBusy = false;
+            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete && PointsTradingHistoryResult?.RowID > 0 && PointsTradingHistoryResult?.wStatus != 'T');
 
             base.Preload();
         }
@@ -431,6 +432,7 @@ namespace CRM.Other.ViewModel {
         }
 
         public override bool Before_DelCommand() {
+            SelectedStatus = "T";
             if (string.IsNullOrEmpty(PointsTradingHistoryResult.wDelReason)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wDelReason)));
                 return false;

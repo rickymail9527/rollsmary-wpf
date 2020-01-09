@@ -8,6 +8,8 @@ namespace RollsMary.Base.Model {
 
         public string Message { get; set; }
 
+        public string Title { get; set; }
+
         private int __timeoutInMilliseconds = 6000;
 
         /// <summary>

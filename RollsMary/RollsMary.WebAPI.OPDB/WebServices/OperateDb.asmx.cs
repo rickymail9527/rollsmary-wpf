@@ -210,7 +210,7 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
 
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public  OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(OPAPI_GetInvoiceInfoRt pRt,ref string pMsg) {
+        public OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(OPAPI_GetInvoiceInfoRt pRt, ref string pMsg) {
             WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
             OPAPI_GetInvoiceInfoResult _return = _webApiInfo.OPDB_GetInvoiceInfoResult(pRt, ref pMsg);
             return _return;
@@ -228,7 +228,7 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public void OPAPI_SetOperateTableHis(OPAPI_SetOperateTableHisRt pRt, ref string pMsg) {
             WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
-             _webApiInfo.OPAPI_SetOperateTableHis(pRt, ref pMsg);
+            _webApiInfo.OPAPI_SetOperateTableHis(pRt, ref pMsg);
         }
 
         [WebMethod]
@@ -239,5 +239,42 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
             return _rtnList;
         }
 
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> OPDB_GetValue_GetOpTeleBetMonitoringSMS(OPDB_GetValue_GetOpTeleBetMonitoringSMSRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            List<OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> _rtnList = _webApiInfo.OPDB_GetValue_GetOpTeleBetMonitoringSMS(pRt, ref pMsg);
+            return _rtnList;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult> OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo(OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            List<OPDB_GetValue_SetProcessTelebetTranPlayTypeInfoResult> _rtnList = _webApiInfo.OPDB_GetValue_SetProcessTelebetTranPlayTypeInfo(pRt, ref pMsg);
+            return _rtnList;
+        }
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public void OPDB_SetOpTeleBetMonitoringTableInfo(OPDB_SetOpTeleBetMonitoringTableInfoRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            _webApiInfo.OPDB_SetOpTeleBetMonitoringTableInfo(pRt, ref pMsg);
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OPDB_GetValue_BindingOperateRefNoResult> OPDB_GetValue_BindingOperateRefNo(OPDB_GetValue_BindingOperateRefNoRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            List<OPDB_GetValue_BindingOperateRefNoResult> _rtnList = _webApiInfo.OPDB_GetValue_BindingOperateRefNo(pRt, ref pMsg);
+            return _rtnList;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<GetRptOperateResult> GetRptOperate(GetRptOperateRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            List<GetRptOperateResult> _rtnList = _webApiInfo.GetRptOperate(pRt, ref pMsg);
+            return _rtnList;
+        }
     }
 }

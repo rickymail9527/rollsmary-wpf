@@ -66,7 +66,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                         pFromDt = pFDate,
                         pToDt = pTDate,
                         pType = pType,
-                        pLangCode = string.IsNullOrEmpty(pLangCode) ? "zh-tw" : pLangCode
+                        pLangCode = "zh-tw"
                     };
                     GetRptCounterLogResult[] list = new ExcelReportInfo().GetRpteCounterLog(pRt, ref msg);
                     if (list != null) {

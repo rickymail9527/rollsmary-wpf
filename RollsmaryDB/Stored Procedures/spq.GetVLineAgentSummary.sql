@@ -14,6 +14,18 @@ CREATE PROCEDURE [spq].[GetVLineAgentSummary] (
 BEGIN
 	SET NOCOUNT ON;
 
+	-- For DBML
+	SELECT 
+		wAgentCodeIn = CAST('' AS VARCHAR(14)),
+		wCurrCode = CAST('' AS VARCHAR(6)),
+		wPersonalAmt = CAST(0 AS NUMERIC(18, 4)),
+		wSubAmt = CAST(0 AS NUMERIC(18, 4)),
+		wPersonalAmtHKD = CAST(0 AS NUMERIC(18, 4)),
+		wSubAmtHKD = CAST(0 AS NUMERIC(18, 4)),
+		wPersonalRoll = CAST(0 AS NUMERIC(18, 4)),
+		wSubRoll = CAST(0 AS NUMERIC(18, 4))
+	RETURN;
+
 	DECLARE 
     	@sYear CHAR(4),
 		@sMonth CHAR(2),
@@ -84,62 +96,93 @@ BEGIN
 
 	--SELECT * FROM #sAgentLevel
 	;WITH cteAllIOUTran AS (
-		  SELECT wAgentCodeIn, wAmountHKD, wTotSetAmtHKD, wDate, wIOUType, wTranType, wStatus FROM dbo.eIOUTran AS eit
-		  UNION ALL
-		  SELECT wAgentCodeIn, wAmountHKD, wTotSetAmtHKD, wDate, wIOUType, wTranType, wStatus FROM arch.vwIOUTran AS vit
+		SELECT wAgentCodeIn, wCurrCode, wAmount, wTotSetAmt, wAmountHKD, wTotSetAmtHKD, wDate, wIOUType, wTranType, wStatus FROM dbo.eIOUTran AS eit
+		UNION ALL
+		SELECT wAgentCodeIn, wCurrCode, wAmount, wTotSetAmt, wAmountHKD, wTotSetAmtHKD, wDate, wIOUType, wTranType, wStatus FROM arch.vwIOUTran AS vit
+		WHERE
+			wDate <= @sEndDate
+		AND
+			wIOUType <> 'CH'
+		AND
+			wTranType LIKE '%O'
+		AND
+			wStatus = 'C'
 	)
-	SELECT
-        @sPersonalIOU = SUM(CASE WHEN iou.wAgentCodeIn = @sAgentCodeIn THEN iou.wAmountHKD - iou.wTotSetAmtHKD ELSE 0 END),
-		@sSubIOU = SUM(CASE WHEN iou.wAgentCodeIn != @sAgentCodeIn THEN iou.wAmountHKD - iou.wTotSetAmtHKD ELSE 0 END)
-	FROM
-		cteAllIOUTran iou
-    INNER JOIN
-        #sAgentLevel filAgent ON iou.wAgentCodeIn = filAgent.wAgentCodeIn
-    WHERE
-        iou.wDate <= @sEndDate 
-    AND
-        iou.wIOUType != 'CH'
-	AND 
-		iou.wTranType LIKE '%O'
-	AND 
-		iou.wStatus <> 'C'
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(ISNULL(NULLIF(@pYearMonth, ''), '190001'), '01'))
+	SELECT
+		iou.wCurrCode,
+        wPersonalAmtHKD = SUM(CASE WHEN iou.wAgentCodeIn = @sAgentCodeIn THEN iou.wAmountHKD - iou.wTotSetAmtHKD ELSE 0 END),
+		wSubAmtHKD = SUM(CASE WHEN iou.wAgentCodeIn != @sAgentCodeIn THEN iou.wAmountHKD - iou.wTotSetAmtHKD ELSE 0 END),
+        wPersonalAmt = SUM(CASE WHEN iou.wAgentCodeIn = @sAgentCodeIn THEN iou.wAmount - iou.wTotSetAmt ELSE 0 END),
+		wSubAmt = SUM(CASE WHEN iou.wAgentCodeIn != @sAgentCodeIn THEN iou.wAmount - iou.wTotSetAmt ELSE 0 END)
+	INTO
+		#vTblIOU
+	FROM
+		#sAgentLevel filAgent
+    INNER JOIN
+        cteAllIOUTran iou ON iou.wAgentCodeIn = filAgent.wAgentCodeIn
+	GROUP BY
+		iou.wCurrCode
+
+
+	-- Rolling
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = CONCAT(ISNULL(NULLIF(@pYearMonth, ''), '190001'), '01');
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 	
 	;With cteAllRollTran AS
 	(
-		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
+		where
+			ISNULL(wShowType,'') IN ('','BX','E')
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wAgentCodeIn, wRolling,wTranNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wCurrCode, wRolling,wTranNo, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select RowID, wAgentCodeIn, wRolling,wTranNo, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
+		Select RowID, wAgentCodeIn, wCurrCode, wRolling,wTranNo, wYear, wMonth from dbo.eRollTranDtl WITH (nolock)
+		WHERE
+			wYear = @sYear AND wMonth = @sMonth
 	)
 	SELECT
-        @sPersonalRolling = SUM(CASE WHEN rtd.wAgentCodeIn = @sAgentCodeIn THEN rtd.wRolling ELSE 0 END),
-		@sSubRolling = SUM(CASE WHEN rtd.wAgentCodeIn != @sAgentCodeIn THEN rtd.wRolling ELSE 0 END)
+		rtd.wCurrCode,
+        wPersonalRoll = SUM(CASE WHEN rtd.wAgentCodeIn = @sAgentCodeIn THEN rtd.wRolling ELSE 0 END),
+		wSubRoll = SUM(CASE WHEN rtd.wAgentCodeIn != @sAgentCodeIn THEN rtd.wRolling ELSE 0 END)
+	INTO
+		#vTblRolling
 	FROM 
         cteAllRollTranDtl rtd
     INNER JOIN
         cteAllRollTran rt ON rtd.wTranNo = rt.wTranNo
     INNER JOIN
         #sAgentLevel al ON rtd.wAgentCodeIn = al.wAgentCodeIn
-    WHERE
-        rtd.wYear = @sYear AND rtd.wMonth = @sMonth
-	AND 
-        ISNULL(rt.wShowType,'') IN ('','BX','E')
+	GROUP BY
+		rtd.wCurrCode
+        
 	
 	SELECT 
 		wAgentCodeIn = ISNULL(@sAgentCodeIn, ''),
-		wTtlAmt = ISNULL(@sPersonalIOU, 0) + ISNULL(@sSubIOU, 0),
-		wPersonalAmt = ISNULL(@sPersonalIOU, 0),
-		wSubAmt = ISNULL(@sSubIOU, 0),
-		wPersonalRoll = ISNULL(@sPersonalRolling, 0),
-		wSubRoll = ISNULL(@sSubRolling, 0)
+		wCurrCode = ISNULL(iou.wCurrCode, r.wCurrCode),
+		wPersonalAmt = ISNULL(iou.wPersonalAmt, 0),
+		wSubAmt = ISNULL(iou.wSubAmt, 0),
+		wPersonalAmtHKD = ISNULL(iou.wPersonalAmtHKD, 0),
+		wSubAmtHKD = ISNULL(iou.wSubAmtHKD, 0),
+		wPersonalRoll = ISNULL(r.wPersonalRoll, 0),
+		wSubRoll = ISNULL(r.wSubRoll, 0)
+	FROM
+		#vTblIOU iou
+	FULL JOIN
+		#vTblRolling r ON iou.wCurrCode = r.wCurrCode
 
-	DROP TABLE #sAgentLevel
+	DROP TABLE IF EXISTS #sAgentLevel;
+	DROP TABLE IF EXISTS #vTblIOU;
+	DROP TABLE IF EXISTS #vTblRolling;
 END
 GO

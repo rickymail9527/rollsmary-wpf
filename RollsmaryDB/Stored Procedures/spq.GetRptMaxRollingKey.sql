@@ -12,13 +12,16 @@ CREATE PROCEDURE [spq].[GetRptMaxRollingKey] (
     @pRollSource AS	 VARCHAR(50)	 = 'C,CI,I,MI,S' -- C,CI,I,MI,S
 )
 AS
---DECLARE @pFromDT AS	 DATE = '2018-03-01 08:59:08',
---    @pToDT AS		 DATE = '2018-03-13 08:59:08',
---    @pAgentCodeIn AS VARCHAR(14) = '',
---    @pLineGrp AS	 NVARCHAR(10) = N'',
---    @pIsMDOnly AS	 VARCHAR(1)	 = 'N',
---    @pCapitalAmt AS	 NUMERIC(18, 4) = 0,
---    @pRollSource AS	 VARCHAR(50)	 = 'C,CI,I,MI,S' -- C,CI,I,MI,S
+/*
+DECLARE @pFromDT AS	 DATE = '2018-03-01 08:59:08',
+    @pToDT AS		 DATE = '2018-03-13 08:59:08',
+    @pAgentCodeIn AS VARCHAR(14) = '',
+    @pLineGrp AS	 NVARCHAR(10) = N'',
+    @pIsMDOnly AS	 VARCHAR(1)	 = 'N',
+    @pCapitalAmt AS	 NUMERIC(18, 4) = 0,
+    @pRollSource AS	 VARCHAR(50)	 = 'C,CI,I,MI,S' -- C,CI,I,MI,S
+	exec [spq].[GetRptMaxRollingKey] @pFromDT,@pToDT,@pAgentCodeIn,@pLineGrp,@pIsMDOnly,@pCapitalAmt,@pRollSource
+*/
 BEGIN
     SET NOCOUNT ON;
 
@@ -28,7 +31,7 @@ BEGIN
     --wTranNo		VARCHAR(14),
     --wAgentCodeIn	VARCHAR(14),
     --wAgentCode_Old	NVARCHAR(20),
-    --wAgentCName		NVARCHAR(30),
+    --wAgentCName		NVARCHAR(50),
     --wAgentType		NVARCHAR(50),
     --wAccountType	NVARCHAR(50),
     --wMarketLevelType NVARCHAR(50),
@@ -46,8 +49,18 @@ BEGIN
 	   @sCurYearMth VARCHAR(6),
 	   @sUseArch	 VARCHAR(1) = 'N';
 
-    SET @sCurYearMth = dbo.fnGetNowPeriodYearMonth(95);
-    SET @sUseArch = dbo.fnGetUseArch(@pFromDT);
+    --SET @sCurYearMth = dbo.fnGetNowPeriodYearMonth(95);
+    --SET @sUseArch = dbo.fnGetUseArch(@pFromDT);
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFromDT;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
     PRINT @sCurYearMth;
 
@@ -71,7 +84,7 @@ BEGIN
 		  ISNULL(SUM(vrtdr.wRollRatio), 0) AS wRollRatioSum
 	   FROM arch.vwRollTranDtlRatio AS vrtdr
 	   INNER JOIN #sRollSource AS srs ON srs.wRollTypeCode = vrtdr.wRollTypeCode
-	   WHERE @sUseArch = 'Y'
+	   WHERE @sUseArchRollTran = 'Y'
 	   GROUP BY vrtdr.wReferRID
     ),
 	    cteAllRollTranDtl AS
@@ -82,7 +95,7 @@ BEGIN
 		  ma.wCName AS wAgentCName,
 		  ma.wAgentType,
 		  ma.wAccountType,
-		  mae.wMarketLevelType,
+		  (CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) as wMarketLevelType,
 		  ertd.wTranNo,
 		  SUM(rdr.wRollRatioSum * ISNULL(mcp.wFxRate, 1)) AS wRollingKey,
 		  ertd.wYear,
@@ -91,6 +104,7 @@ BEGIN
 	   INNER JOIN cteRollDtlRatio AS rdr ON rdr.wReferRID = ertd.RowID
 	   INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = ertd.wAgentCodeIn
 	   INNER JOIN dbo.mAgentExt AS mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
+	   LEFT JOIN mAgentIdentity mi ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 	   LEFT JOIN #sMDAgentLst AS smal ON smal.wAgentCodeIn = ertd.wAgentCodeIn
 	   LEFT JOIN dbo.mCurrencyPeriod AS mcp ON mcp.wType = 'MONTH'
 									   AND mcp.wYearMth = (ertd.wYear + ertd.wMonth)
@@ -121,7 +135,7 @@ BEGIN
 			  ma.wCName,
 			  ma.wAgentType,
 			  ma.wAccountType,
-			  mae.wMarketLevelType,
+			  (CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END) ,
 			  ertd.wTranNo,
 			  ertd.wYear,
 			  ertd.wMonth
@@ -133,7 +147,7 @@ BEGIN
 		  ma.wCName AS wAgentCName,
 		  ma.wAgentType,
 		  ma.wAccountType,
-		  mae.wMarketLevelType,
+		  (CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END),
 		  ertd.wTranNo,
 		  SUM(rdr.wRollRatioSum * ISNULL(mcp.wFxRate, 1)) AS wRollingKey,
 		  ertd.wYear,
@@ -142,12 +156,13 @@ BEGIN
 	   INNER JOIN cteRollDtlRatio AS rdr ON rdr.wReferRID = ertd.RowID
 	   INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = ertd.wAgentCodeIn
 	   INNER JOIN dbo.mAgentExt AS mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
+	   LEFT JOIN dbo.mAgentIdentity mi ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wType = 'STAR'
 	   LEFT JOIN #sMDAgentLst AS smal ON smal.wAgentCodeIn = ertd.wAgentCodeIn
 	   LEFT JOIN dbo.mCurrencyPeriod AS mcp ON mcp.wType = 'MONTH'
 									   AND mcp.wYearMth = (ertd.wYear + ertd.wMonth)
 									   AND mcp.wToCurrCode = 'HKD'
 									   AND mcp.wCurrCode = ertd.wCurrCode
-	   WHERE @sUseArch = 'Y'
+	   WHERE @sUseArchRollTran = 'Y'
 		    AND ertd.wSetType = 'KEY'
 		    AND (	  ISNULL(@pFromDT, '') = ''
 				  OR ertd.wDate >= @pFromDT
@@ -173,7 +188,7 @@ BEGIN
 			  ma.wCName,
 			  ma.wAgentType,
 			  ma.wAccountType,
-			  mae.wMarketLevelType,
+			  (CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END),
 			  ertd.wTranNo,
 			  ertd.wYear,
 			  ertd.wMonth
@@ -199,7 +214,7 @@ BEGIN
     (
 	   SELECT ert.wTranNo, ert.wCompNo, ert.wInDateTime FROM dbo.eRollTran AS ert WITH (NOLOCK)
 	   UNION ALL
-	   SELECT vrt.wTranNo, vrt.wCompNo, vrt.wInDateTime FROM arch.vwRollTran AS vrt WHERE @sUseArch = 'Y'
+	   SELECT vrt.wTranNo, vrt.wCompNo, vrt.wInDateTime FROM arch.vwRollTran AS vrt WHERE @sUseArchRollTran = 'Y'
     )
     SELECT
 	   rt.wTranNo,
@@ -292,7 +307,8 @@ BEGIN
 	   tr.wAgentCodeIn,
 	   tr.wAgentCode_Old,
 	   tr.wAgentCName,
-	   tr.wAgentType,
+	   --tr.wAgentType,
+	   (SELECT mlu2.wTitle FROM dbo.fnGetAgentIdentity(tr.wAgentCodeIn) LEFT JOIN dbo.mLookUp AS mlu2 ON mlu2.wCode = wAgentIdentity AND mlu2.wType = 'AGENTIDENTITY') AS wAgentType,
 	   tr.wAccountType,
 	   tr.wMarketLevelType,
 	   tr.wRollingKey,

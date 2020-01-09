@@ -22,8 +22,21 @@ BEGIN
 
 	DECLARE @sDateOnly DATE = CONVERT(DATE, @pDate)
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sDateOnly)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sDateOnly)
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @sDateOnly;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
 
 	;WITH cteAllSettlePeriod AS
 	(
@@ -40,7 +53,7 @@ BEGIN
 		wRefNoBPlay, wTelbSessionID, wPlayType
 		FROM arch.vwRollTran vrt WITH (nolock)
 		INNER JOIN cteAllSettlePeriod csp ON csp.wPeriodCodeIn = vrt.wPeriodCodeIn
-		WHERE @sUseArch = 'Y' AND vrt.wAgentCodeIn = @pAgentCodeIn
+		WHERE @sUseArchRollTran = 'Y' AND vrt.wAgentCodeIn = @pAgentCodeIn
 		UNION ALL
 		Select rt.RowID, rt.wCompNo, rt.wCageCodeIn, wTranNo, wDate, wShift, wInDateTime, wOutDateTime, wCounter, wChipCode,
 		wAgentCodeIn, wCurrCode, wFxRate, wCardCode, wRolling, wRollingKey, wCustWinLoss, wStatus, wStatus_Place, wStatus_SMS,

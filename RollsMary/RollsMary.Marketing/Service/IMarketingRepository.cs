@@ -3,8 +3,9 @@ using System.Threading.Tasks;
 
 namespace RollsMary.Marketing.Service {
     public interface IMarketingRepository {
-
         Task<GetAgent_MDMonthlyReportRp> GetAgent_MDMonthlyReportAsync(GetAgent_MDMonthlyReportRt pRt);
+        Task<GetAgentFollowByIsCommRp> GetAgentFollowByIsComm(GetAgentFollowByIsCommRt pRt);
+        Task<GetTeamMemberList_ByDeptCodeRp> GetTeamMemberList_ByDeptCode(GetTeamMemberList_ByDeptCodeRt pRt);
         Task<GetTeam_MDMonthlyReportRp> GetTeam_MDMonthlyReportAsync(GetTeam_MDMonthlyReportRt pRt);
         Task<GetTeamTarget_MDMonthlyReportRp> GetTeamTarget_MDMonthlyReportAsync(GetTeamTarget_MDMonthlyReportRt pRt);
         Task<GetTeamRolling_MDMonthlyReportRp> GetTeamRolling_MDMonthlyReportAsync(GetTeamRolling_MDMonthlyReportRt pRt);
@@ -15,6 +16,7 @@ namespace RollsMary.Marketing.Service {
         Task<GetExcelExportRp> GetExcelExport(string pToken);
         Task<GetAgentMDRp> GetAgentMDAsync(GetAgentMDRt pRt);
         Task<SetAgentMDRp> SetAgentMDAsync(SetAgentMDRt pRt);
+        Task<SetAgentFollowInfoByDateRp> SetAgentFollowInfoByDate(SetAgentFollowInfoByDateRt pRt);
         Task<GetTripListRp> GetTripList(GetTripListRt pRt);
         Task<GetTrip_ByRowIDRp> GetTrip_ByRowID(GetByRowIdRt pRt);
         Task<GetTripDtlLst_ByTripRidRp> GetTripDtlLst_ByTripRid(GetTripDtlLst_ByTripRidRt pRt);
@@ -90,6 +92,8 @@ namespace RollsMary.Marketing.Service {
 
         Task<GetEAgentMDLstRp> GetEAgentMDLstAsync(GetEAgentMDLstRt pRt);
 
+        GetEAgentMDLstRp GetEAgentMDLst(GetEAgentMDLstRt pRt);
+
         Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(GetEAgentMDInfoRt pRt);
 
         Task<GetEAgentMDCompInfoRp> GetEAgentMDCompInfoAsync(long RowID);
@@ -103,6 +107,8 @@ namespace RollsMary.Marketing.Service {
         Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(GetEAgentLastRecordRt pRt);
 
         Task<GetDocumentByRefRidRp> GetDocumentByRefRid(GetDocumentByRefRidRt pRt);
+
+        Task<GetDocumentByCategoryType_MarketingRp> GetDocumentByCategoryType_MarketingAsync(GetDocumentByCategoryType_MarketingRt pGetDocumentByCategoryTypeRt);
 
         Task<SetDocument_MarketingRp> SetDocumentAsync(SetDocument_MarketingRt pSetDocumentRt);
 
@@ -134,8 +140,13 @@ namespace RollsMary.Marketing.Service {
         Task<GetKPITeamTargetDtlRp> GetKPITeamTargetDtlAsync(GetKPITeamTargetLstRt pRt);
 
         Task<SetKPITeamTargetRp> SetKPITeamTargetAsync(SetKPITeamTargetRt pRt);
+        Task<GetVIPAgentFollowMovementDtl_ImportRp> GetVIPAgentFollowMovementDtl_ImportAsync(GetVIPAgentFollowMovementDtl_ImportRt pRt);
 
+        Task<GetGiftLstRp> GetGiftLstAsync(GetGiftLstRt pRt);
+        Task<GetMDAgentFollowMovementDtl_ImportV2Rp> GetMDAgentFollowMovementDtl_ImportV2Async(GetMDAgentFollowMovementDtl_ImportV2Rt pRt);
+
+        Task<SetBaseRp> SetProcessMDAgentFollowMovementDtlV2(SetProcessMDAgentFollowMovementDtlRt pRt);
+
+        Task<GetEAgentMDCompInfoByRowIDRp> GetEAgentMDCompInfo_ByRowIDAsync(long RowID);
     }
 }
-
-

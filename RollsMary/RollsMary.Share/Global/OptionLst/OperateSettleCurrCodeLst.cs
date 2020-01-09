@@ -10,6 +10,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = "HKD", Title = Lang.txtHKD });
             _lst.Add(new Option() { Key = "CNY", Title = Lang.txtCNY });
             _lst.Add(new Option() { Key = "PHP", Title = Lang.txtPHP });
+            _lst.Add(new Option() { Key = "TWD", Title = Lang.txtTWD });
         }
 
         public static List<Option> Options {

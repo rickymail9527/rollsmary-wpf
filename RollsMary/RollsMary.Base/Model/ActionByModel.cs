@@ -5,6 +5,10 @@ using System.ComponentModel;
 namespace RollsMary.Base.Model {
 
     public class ActionByModel : ModelBase {
+        /// <summary>
+        /// Case for apps/ipad
+        /// </summary>
+        public long pUpdBy { get; set; }
 
         /// <summary>
         /// 是否檢查自訂密碼
@@ -95,5 +99,11 @@ namespace RollsMary.Base.Model {
         public bool pIsV2 { get; set; }
 
         public long? pByPassUserRid { get; set; }
+
+        /// <summary>
+        /// 行動語音認證的時候需要傳Lang給IVR
+        /// </summary>
+        [DefaultValue("")]
+        public string pIVRLang { get; set; }
     }
 }

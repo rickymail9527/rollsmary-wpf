@@ -114,11 +114,18 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "agent_representative_list")]
         public List<agent_representative_list> wagent_representative_list { get; set; }
 
+        [JsonProperty(PropertyName = "uplevel_agent_code_in")]
+        public string wUpAgentCodeIn { get; set; }
+
         [JsonProperty(PropertyName = "uplevel_agent_code")]
         public string wUpAgentCode_Display { get; set; }
 
         [JsonProperty(PropertyName = "uplevel_agent_name")]
         public string wUpCName { get; set; }
+
+        [JsonProperty(PropertyName = "uplevel_agent_nickname")]
+        public string wUpNickName { get; set; }
+
         //
         [JsonProperty(PropertyName = "agent_hidden_boss")]
         public string wHiddenBoss { get; set; }
@@ -546,6 +553,18 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "rollingTelebetBCNY")]
         public decimal wRollingTelebetBCNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingEasyBetAHKD")]
+        public decimal wRollingEasyBetAHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingEasyBetBHKD")]
+        public decimal wRollingEasyBetBHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingEasyBetACNY")]
+        public decimal wRollingEasyBetACNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingEasyBetBCNY")]
+        public decimal wRollingEasyBetBCNY { get; set; }
     }
 
     public class pastProductDetail {
@@ -594,6 +613,18 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "rollingTelebetBCNY")]
         public decimal wRollingTelebetBCNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingEasyBetAHKD")]
+        public decimal wRollingEasyBetAHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingEasyBetBHKD")]
+        public decimal wRollingEasyBetBHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingEasyBetACNY")]
+        public decimal wRollingEasyBetACNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingEasyBetBCNY")]
+        public decimal wRollingEasyBetBCNY { get; set; }
 
     }
     #endregion GetAgentGamingProductsV2
@@ -1907,6 +1938,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "withdrawAmt")]
         public Nullable<decimal> wCRAmt { get; set; }
 
+        [JsonProperty(PropertyName = "saveCnt")]
+        public System.Nullable<decimal> wCSCnt { get; set; }
+
+        [JsonProperty(PropertyName = "withdrawCnt")]
+        public System.Nullable<decimal> wCRCnt { get; set; }
+
         [JsonProperty(PropertyName = "ttlChip")]
         public Nullable<decimal> wTtlChip { get; set; }
 
@@ -1954,6 +1991,22 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "creditTranCnt")]
         public Nullable<decimal> wCreditTranCnt { get; set; }
+    }
+
+    public class AgentComplexSMSLst {
+        [JsonProperty(PropertyName = "agentCode")]
+        public string agentCode { get; set; }
+        [JsonProperty(PropertyName = "comment")]
+        public string comment { get; set; }
+    }
+
+    public class AgentComplexSMSModel : SUNApiResponseBase {
+        public List<AgentComplexSMSLst> agentListProfile { get; set; }
+        public AgentComplexSMSModel() {
+            agentListProfile = new List<AgentComplexSMSLst>();
+            Code = "";
+            Message = "";
+        }
     }
 }
 

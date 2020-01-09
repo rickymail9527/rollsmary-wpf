@@ -83,8 +83,6 @@
                                                     Header="{x:Static lang:Lang.wCurrCode}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wPlayType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.Options}}"
                                                     Header="{x:Static lang:Lang.txtBettingMethod}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" 
-                                                    Header="{x:Static lang:Lang.txtSettleCurrCode}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wRolling,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_Zero}}" 
                                                     Header="{x:Static lang:Lang.wRolling_10K}"/>
 

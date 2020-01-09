@@ -1,9 +1,9 @@
 ﻿using Newtonsoft.Json;
-using RollsMary.Share.Helper;
+using RollsMary.Share.WebAPI.Models;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
-    public class TelebetPremiumAssignPointRequestRp : WebApiRpMsg {
+    public class TelebetPremiumAssignPointRequestRp : LegacyResponseBaseModel {
         private TelebetPremiumAssignPointRequestDataModel _wData = new TelebetPremiumAssignPointRequestDataModel();
         [JsonProperty(PropertyName = "data")]
         public TelebetPremiumAssignPointRequestDataModel wData { get { return _wData; } set { _wData = value; } }

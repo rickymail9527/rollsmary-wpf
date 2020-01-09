@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
+using RollsMary.Marketing.ViewModel.Popup;
 using RollsMary.Share.Global;
 
 namespace RollsMary.Marketing.ViewModel {
@@ -17,6 +18,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             if (ViewModelBase.IsInDesignModeStatic) {
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
+
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<MonthlyReportViewModel>();
                 SimpleIoc.Default.Register<MDWinLossViewModel>();
@@ -46,9 +48,15 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
                 SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
                 SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
+                SimpleIoc.Default.Register<GiftLstViewModel>();
+                SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
+                SimpleIoc.Default.Register<PopUpMDAgentCompInfoViewModel>();
+                SimpleIoc.Default.Register<PopUpMDAgentOtherInfoViewModel>();
+                SimpleIoc.Default.Register<PopUpMDAgentInfoDtlCefViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
+
                 SimpleIoc.Default.Register<MonthlyReportViewModel>();
                 SimpleIoc.Default.Register<MDWinLossViewModel>();
                 SimpleIoc.Default.Register<AgentMDLstViewModel>();
@@ -77,6 +85,11 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
                 SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
                 SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
+                SimpleIoc.Default.Register<GiftLstViewModel>();
+                SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
+                SimpleIoc.Default.Register<PopUpMDAgentCompInfoViewModel>();
+                SimpleIoc.Default.Register<PopUpMDAgentOtherInfoViewModel>();
+                SimpleIoc.Default.Register<PopUpMDAgentInfoDtlCefViewModel>();
             }
 
         }
@@ -167,9 +180,9 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
 
-        public static MDAgentFollowMovementDtlViewModel MDVIPAgentFollowActionDtlView(string pKey) {
-            string _key = Func.Get_RealKey<MDAgentFollowMovementDtlViewModel>(pKey);
-            MDAgentFollowMovementDtlViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentFollowMovementDtlViewModel>(_key);
+        public static MDVIPAgentFollowActionDtlViewModel MDVIPAgentFollowActionDtlView(string pKey) {
+            string _key = Func.Get_RealKey<MDVIPAgentFollowActionDtlViewModel>(pKey);
+            MDVIPAgentFollowActionDtlViewModel _vm = ServiceLocator.Current.GetInstance<MDVIPAgentFollowActionDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -290,6 +303,41 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static GiftLstViewModel GiftLstViewMain(string pKey) {
+            string _key = Func.Get_RealKey<GiftLstViewModel>(pKey);
+            GiftLstViewModel _vm = ServiceLocator.Current.GetInstance<GiftLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static MDPeriodFollowViewModel MDPeriodFollowView(string pKey) {
+            string _key = Func.Get_RealKey<MDPeriodFollowViewModel>(pKey);
+            MDPeriodFollowViewModel _vm = ServiceLocator.Current.GetInstance<MDPeriodFollowViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PopUpMDAgentCompInfoViewModel PopUpMDAgentCompInfoView(string pKey) {
+            string _key = Func.Get_RealKey<PopUpMDAgentCompInfoViewModel>(pKey);
+            PopUpMDAgentCompInfoViewModel _vm = ServiceLocator.Current.GetInstance<PopUpMDAgentCompInfoViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PopUpMDAgentOtherInfoViewModel PopUpMDAgentOtherInfoView(string pKey) {
+            string _key = Func.Get_RealKey<PopUpMDAgentOtherInfoViewModel>(pKey);
+            PopUpMDAgentOtherInfoViewModel _vm = ServiceLocator.Current.GetInstance<PopUpMDAgentOtherInfoViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PopUpMDAgentInfoDtlCefViewModel PopUpMDAgentInfoDtlCefView(string pKey) {
+            string _key = Func.Get_RealKey<PopUpMDAgentInfoDtlCefViewModel>(pKey);
+            PopUpMDAgentInfoDtlCefViewModel _vm = ServiceLocator.Current.GetInstance<PopUpMDAgentInfoDtlCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -323,6 +371,11 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<KPIRoleCommissionSettingViewModel>();
             SimpleIoc.Default.Unregister<KPITeamTargetSettingViewModel>();
             SimpleIoc.Default.Unregister<KPITeamTargetSettingDtlViewModel>();
+            SimpleIoc.Default.Unregister<GiftLstViewModel>();
+            SimpleIoc.Default.Unregister<MDPeriodFollowViewModel>();
+            SimpleIoc.Default.Unregister<PopUpMDAgentCompInfoViewModel>();
+            SimpleIoc.Default.Unregister<PopUpMDAgentOtherInfoViewModel>();
+            SimpleIoc.Default.Unregister<PopUpMDAgentInfoDtlCefViewModel>();
         }
     }
 }

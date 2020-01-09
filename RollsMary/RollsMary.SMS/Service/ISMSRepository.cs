@@ -1,5 +1,5 @@
-﻿using System.Threading.Tasks;
-using RollsMary.SMS.SMSService;
+﻿using RollsMary.SMS.SMSService;
+using System.Threading.Tasks;
 
 namespace RollsMary.SMS.Service {
 
@@ -15,7 +15,11 @@ namespace RollsMary.SMS.Service {
         Task<string> SetProcessSMS(Share.Models.SMS.SetProcessSMSModel pRt);
 
         void GetMonthlyInterest_MissingSMS(GetMonthlyInterest_MissingSMSRt pRt);
-		
+
         SetTransferSMSRp SetTransferSMSCRM(SetTransferSMSCRMRt pRt);
+
+        Task<string> SetSMSRecovery(SetSMSRecoveryRt pRt);
+
+        Task<string> SetOneTimePassword(SetOneTimePWRt pRt);
     }
 }

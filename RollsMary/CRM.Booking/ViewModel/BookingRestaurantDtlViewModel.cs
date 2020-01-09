@@ -1,6 +1,5 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
-using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Model;
@@ -219,34 +218,16 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => DiningAreaLst, ref __diningAreaLst, value); }
         }
 
-        private RestaurantSuggestionProvider __restaurantSuggestionProvider;
-        public RestaurantSuggestionProvider RestaurantSuggestionProvider {
-            get { return __restaurantSuggestionProvider; }
-            private set { Set(() => RestaurantSuggestionProvider, ref __restaurantSuggestionProvider, value); }
-        }
-
         private ObservableCollection<Option> __restaurantLst;
         public ObservableCollection<Option> RestaurantLst {
             get { return __restaurantLst; }
-            set {
-                Set(() => RestaurantLst, ref __restaurantLst, value);
-                this.RestaurantSuggestionProvider = new RestaurantSuggestionProvider(value?.Where(item => item.IsEnabled));
-            }
-        }
-
-        private RestaurantSupplierSuggestionProvider __supplierSuggestionProvider;
-        public RestaurantSupplierSuggestionProvider SupplierSuggestionProvider {
-            get { return __supplierSuggestionProvider; }
-            private set { Set(() => SupplierSuggestionProvider, ref __supplierSuggestionProvider, value); }
+            set { Set(() => RestaurantLst, ref __restaurantLst, value); }
         }
 
         private ObservableCollection<Option> __travelAgencyLst;
         public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
-            set {
-                Set(() => TravelAgencyLst, ref __travelAgencyLst, value);
-                this.SupplierSuggestionProvider = new RestaurantSupplierSuggestionProvider(value?.Where(item => item.IsEnabled));
-            }
+            set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
         }
 
         private ObservableCollection<Option> __currencyLst;
@@ -346,7 +327,7 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = true;
 
             BookingResult = new GetBookingResult();
-            BookingRestaurantResult = new GetBookingRestaurantByBookingRidResult() { wBookingStatus = "P" };
+            BookingRestaurantResult = new GetBookingRestaurantByBookingRidResult();
 
             UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Collapsed;
             UcStrCounterAndAccountVM.IsUpdate = false;
@@ -441,6 +422,9 @@ namespace CRM.Booking.ViewModel {
                         BookingRestaurantResult.wRestaurantRid = RestaurantSettingResult?.RowID ?? 0;
                     }
                 }
+
+                // Copy時不能有狀態，否則確認消費Button就會看得見（必須要保證保存一次之後才能確認）
+                BookingRestaurantResult.wBookingStatus = string.Empty;
 
                 ParamIn.bActionType = ActionType.INSERT;
             }
@@ -856,6 +840,7 @@ namespace CRM.Booking.ViewModel {
                         wRemarks = item.wRemark,
                         wSeqNo = item.wSeqNo,
                         wAgentCode_Display = item.wDebitAccount,
+                        wAgentCodeIn = item.wAgentCodeIn,
                         wCreatedByCName = item.wCreatedByCName,
                         wUpdByCName = item.wUpdByCName,
                         wSpaRid = item.wSpaRid <= 0 ? -1 : item.wSpaRid,
@@ -1455,8 +1440,6 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LockUnLockFields(string pBookingStatus) {
-            pBookingStatus = pBookingStatus.IsNull("P");
-
             UpdateGridVisibilityHandler(pBookingStatus);
 
             UcAdditionalExpensesLstVM.IsVisibleAddAdditionalExpBtn = AdditionalExpGridStatusHandler.AddVisibility;
@@ -1466,7 +1449,7 @@ namespace CRM.Booking.ViewModel {
             if (ParamIn.bActionType == ActionType.UPDATE)
                 this.SetCopyButtonVisible();
 
-            switch (pBookingStatus.ToUpper()) {
+            switch (pBookingStatus?.ToUpper()) {
                 case "IN PROGRESS":
                 case "P":
                     SetLockUnlockControlsForInProgress();

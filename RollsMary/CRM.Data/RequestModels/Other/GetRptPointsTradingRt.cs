@@ -14,12 +14,6 @@ namespace CRM.Data.RequestModels.Other {
         [DataMember]
         public System.DateTime? pToDateTime { get; set; }
         [DataMember]
-        public string pLangCd { get; set; }
-        [DataMember]
         public char pStatus { get; set; }
-        [DataMember]
-        public int? pPageSize { get; set; }
-        [DataMember]
-        public int? pPageNum { get; set; }
     }
 }

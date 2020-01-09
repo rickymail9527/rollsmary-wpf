@@ -72,13 +72,16 @@
     <Reference Include="Newtonsoft.Json">
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="NLog">
-      <HintPath>..\Libs\NLog.dll</HintPath>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
     <Reference Include="QRCoder">
       <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=106.5.4.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.5.4\lib\net452\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -90,6 +93,7 @@
     <Reference Include="System.IO.Compression.FileSystem" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Web" />
     <Reference Include="System.Windows" />
     <Reference Include="System.Windows.Forms" />
@@ -110,29 +114,56 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
+    <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\CreditApplication.cs" />
+    <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
+    <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
+    <Compile Include="Global\Constants\DocumentStatus.cs" />
+    <Compile Include="Global\Constants\CreditApplicationStatus.cs" />
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
       <DependentUpon>Calendar.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Controls\Filter.xaml.cs">
       <DependentUpon>Filter.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CRM\Controls\MultiComboBox.xaml.cs">
+      <DependentUpon>MultiComboBox.xaml</DependentUpon>
+    </Compile>
     <Compile Include="CRM\Controls\PageNavigator.xaml.cs">
       <DependentUpon>PageNavigator.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
     <Compile Include="CRM\Converter\ComparisonExtension.cs" />
+    <Compile Include="CRM\Converter\EndsWithExtension.cs" />
+    <Compile Include="CRM\Converter\InListExtension.cs" />
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
-    <Compile Include="CRM\Converter\ElementActivatorExtension.cs" />
+    <Compile Include="CRM\Converter\DigitalValidatorExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
+    <Compile Include="CRM\Converter\IsNotNullOrWhiteSpaceExtension.cs" />
+    <Compile Include="CRM\Converter\MultiBooleanOperatorExtension.cs" />
+    <Compile Include="CRM\Converter\MultiBooleanToVisibilityExtension.cs" />
+    <Compile Include="CRM\Converter\NotInListExtension.cs" />
+    <Compile Include="CRM\Converter\OptionSuggestionProviderExtension.cs" />
+    <Compile Include="CRM\Converter\StartsWithExtension.cs" />
     <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
-    <Compile Include="CRM\Helper\BorderClip.cs" />
+    <Compile Include="CRM\Converter\ValueSelectorExtension.cs" />
+    <Compile Include="CRM\Converter\ValueToVisibilityExtension.cs" />
+    <Compile Include="CRM\Helper\BorderProxy.cs" />
     <Compile Include="CRM\Helper\CallActionMethod.cs" />
+    <Compile Include="CRM\Helper\ImageUtil.cs" />
+    <Compile Include="CRM\Helper\PopupProxy.cs" />
     <Compile Include="CRM\Helper\RoutedEventHandledAction.cs" />
+    <Compile Include="CRM\Helper\ScrollViewerProxy.cs" />
     <Compile Include="CRM\Helper\TextBoxProxy.cs" />
     <Compile Include="CRM\Helper\Toggle.cs" />
+    <Compile Include="CRM\Helper\ValueTypeUtils.cs" />
     <Compile Include="CRM\Helper\Visual.cs" />
     <Compile Include="CRM\Markup\FalseExtension.cs" />
     <Compile Include="CRM\Markup\TrueExtension.cs" />
+    <Compile Include="CRM\Provider\OptionSuggestionProvider.cs" />
     <Compile Include="CRM\SortBehavior\SortAdorner.cs" />
     <Compile Include="CRM\SortBehavior\SortBehavior.cs" />
     <Compile Include="CRM\SortBehavior\SortButton.xaml.cs">
@@ -146,6 +177,59 @@
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
+    <Compile Include="Global\Constants\DocumentType.cs" />
+    <Compile Include="Global\Constants\LookupType.cs" />
+    <Compile Include="Global\Constants\IsNew.cs" />
+    <Compile Include="Global\Constants\NonStandardLossNotice.cs" />
+    <Compile Include="Global\Constants\RecordStatus.cs" />
+    <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
+    <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
+    <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
+    <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
+    <Compile Include="Global\OptionLst\HighDepositLvlOptLst.cs" />
+    <Compile Include="Global\OptionLst\HighLevelOptLst.cs" />
+    <Compile Include="Global\OptionLst\MDYearLst.cs" />
+    <Compile Include="Global\OptionLst\ExpiryTypeLst.cs" />
+    <Compile Include="Global\OptionLst\HoldStatusLst.cs" />
+    <Compile Include="Global\OptionLst\HoldTypeLst.cs" />
+    <Compile Include="Global\OptionLst\IswMITypeOptionLst.cs" />
+    <Compile Include="Global\OptionLst\LogConditionOptLst.cs" />
+    <Compile Include="Global\OptionLst\LogTransferTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\LogBlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\LogTypeBlackListOptLst.cs" />
+    <Compile Include="Global\OptionLst\NationalityOptionLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\ChipCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerCommAmtTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerTableTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentPreLangOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerCapitalRemarkTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsRelatedCategoryOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsRoleStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentLevelOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentRecStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerNewsStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerLeaveRemarkTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerErrorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerOperatorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerOwnerOrMDBOSSPlaySelfOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerReserveStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerLeaveActionTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerCompOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerCurrCodeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerInsuranceStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerOutsRateOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerPlayerEndGameTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerPrivacyJoinOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAmtTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerPrivacyViewOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerRecTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerTranCentreStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerRollTypeCodeLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerTranTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerAgentRollOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerType.cs" />
     <Compile Include="Global\Constants\SMSTemplateType.cs" />
     <Compile Include="Global\Constants\Enum.cs" />
     <Compile Include="Global\Constants\LangType.cs" />
@@ -154,11 +238,55 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\IconFontFamilyExtension.cs" />
+    <Compile Include="Global\OptionLst\AgentLineGrpType.cs" />
+    <Compile Include="Global\OptionLst\AgentTypeLst.cs" />
+    <Compile Include="Global\OptionLst\APPSIPStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
+    <Compile Include="Global\OptionLst\EPlayTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
+    <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
+    <Compile Include="Global\OptionLst\KPIDevelopmentRateLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentFollowAssignTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentJobCategory.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentJobType.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDPeriodFollowOptLst.cs" />
     <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
+    <Compile Include="Global\OptionLst\Pit\RequestCustTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Pit\RequestActionLst.cs" />
+    <Compile Include="Global\OptionLst\Pit\RequestCashFlowLst.cs" />
+    <Compile Include="Global\OptionLst\Pit\RequestTranTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Pit\RequestStatusLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerSeatNumberList.cs" />
+    <Compile Include="Global\OptionLst\PromoterRefNoOptLst.cs" />
+    <Compile Include="Global\OptionLst\RecStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\AgentStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerGameStageOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerGameTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerPlayerStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Poker\PokerInsBettingResultOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
+    <Compile Include="Global\OptionLst\RemittanceMoneyChangerLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\McTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\RecStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\RemittanceTransTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Remittance\RecStatusExchangeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RollingCentreSpecialSetTypeLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
+    <Compile Include="Global\OptionLst\RollTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoveStoreTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoveTranTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
+    <Compile Include="Global\OptionLst\SeatNumberList.cs" />
+    <Compile Include="Global\OptionLst\SUNERPLookUpItem\LookUpItemRecStatusLst.cs" />
+    <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetBuyChipOptLst.cs" />
+    <Compile Include="Global\OptionLst\TeleBetGameHistBetResultOptLst.cs" />
+    <Compile Include="Global\OptionLst\TeleBetGameHistTranTypeCdOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetPropsChipTranResponseStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetPropsChipTranSysStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelebetTranSysStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TipsTranOptLst.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
     <Compile Include="Global\OptionLst\AgentAccountTypeLstV2.cs" />
@@ -167,6 +295,7 @@
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\BFItemGrpTypeLst.cs" />
+    <Compile Include="Global\OptionLst\CardExitOptLst.cs" />
     <Compile Include="Global\OptionLst\CRMContactTranStatusOpt.cs" />
     <Compile Include="Global\OptionLst\KPICommType.cs" />
     <Compile Include="Global\OptionLst\InstantDownLvOptLst.cs" />
@@ -180,7 +309,11 @@
     <Compile Include="Global\OptionLst\EnterpriseTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
     <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOURejectApprovedByOptLst.cs" />
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
+    <Compile Include="Global\OptionLst\IVRActionTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\IVRCurrCodeOptLst.cs" />
+    <Compile Include="Global\OptionLst\IVRTelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\LyncsonCreditRpStatusLst.cs" />
     <Compile Include="Global\OptionLst\LyncsonCreditRpTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\ChipTypeOptLst.cs" />
@@ -199,9 +332,15 @@
     <Compile Include="Global\OptionLst\KPIWinLossTypeLst.cs" />
     <Compile Include="Global\OptionLst\RateTypeOption.cs" />
     <Compile Include="Global\OptionLst\RelationOptLst.cs" />
+    <Compile Include="Global\OptionLst\RollingCentreDtlStatusLst.cs" />
+    <Compile Include="Global\OptionLst\RollingCentreTranTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RollingCentreTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOURejectReasonOptLst.cs" />
+    <Compile Include="Global\OptionLst\RollRefNoTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\ScaleOptLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
+    <Compile Include="Global\OptionLst\SourceTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SpecialAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SpecialDiscountAgentCagegoryOptLst.cs" />
@@ -220,7 +359,6 @@
     <Compile Include="Global\OptionLst\CreditTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\EasyBetCapitalTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\IOUTypeColorList.cs" />
-    <Compile Include="Global\OptionLst\IVRTelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\LangOpLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDAgentFollowEditTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDAgentFollowMainInChargeOptLst.cs" />
@@ -263,19 +401,25 @@
     <Compile Include="Global\OptionLst\CRMAgentAccountTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMAdviceStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TurnoverOptLst.cs" />
+    <Compile Include="Global\OptionLst\TypeCROptLst.cs" />
     <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\VIPAuthIdentityOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPCurrencyLst.cs" />
+    <Compile Include="Global\OptionLst\VIPInTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
+    <Compile Include="Helper\APIMsg.cs" />
     <Compile Include="Helper\BgWorker.cs" />
-    <Compile Include="Helper\Converters\DatePickerDateFormat.cs" />
-    <Compile Include="Helper\Converters\GuidConverter.cs" />
+    <Compile Include="Helper\CallApiRpMsg.cs" />
+    <Compile Include="Helper\Converters\AmountWordConvertorDec.cs" />
+    <Compile Include="Helper\Converters\CRM\CRMOptionProvider.cs" />
+    <Compile Include="Helper\Converters\IsSysTranConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMInputDatetimeConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMDateTimeOperationConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMGuestAttendVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMOptionConverter.cs" />
-    <Compile Include="Helper\Converters\IsNullEmptyWhiteSpaceConverter.cs" />
+    <Compile Include="CRM\Converter\IsNullOrWhiteSpaceExtension.cs" />
     <Compile Include="Helper\Converters\LookupConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMBookingStatusConverter.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMCommentTypeLst.cs" />
@@ -547,7 +691,6 @@
     <Compile Include="Global\OptionLst\ProvinceOptLst.cs" />
     <Compile Include="Global\OptionLst\ReadCardOrActCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\RemarkImportanceLst.cs" />
-    <Compile Include="Global\OptionLst\RemittanceTransTypeLst.cs" />
     <Compile Include="Global\OptionLst\ReturnedMarkerTypeLst.cs" />
     <Compile Include="Global\OptionLst\RoleOptLst.cs" />
     <Compile Include="Global\OptionLst\RollChipOptLst.cs" />
@@ -783,8 +926,12 @@
     <Compile Include="Helper\CustomException.cs" />
     <Compile Include="Helper\Data\DataRowAdapterFactory.cs" />
     <Compile Include="Helper\Data\IDataRowAdapter.cs" />
+    <Compile Include="Helper\GoogleTranslate\GoogleTranslate.cs" />
+    <Compile Include="Helper\GoogleTranslate\GoogleTranslateLang.cs" />
+    <Compile Include="Helper\GoogleTranslate\GoogleTranslateMsg.cs" />
     <Compile Include="Helper\IActiveReportFormat.cs" />
     <Compile Include="Helper\IEnumerableUtil.cs" />
+    <Compile Include="Helper\IVRMsg.cs" />
     <Compile Include="Helper\PasswordBoxAssistant.cs" />
     <Compile Include="Helper\RemoteMachineModels.cs" />
     <Compile Include="Helper\Report\ExportToExcel.cs" />
@@ -796,8 +943,11 @@
     <Compile Include="Helper\WebApiRpMsg.cs" />
     <Compile Include="Helper\XmlUtil.cs" />
     <Compile Include="Models\AgentAccountTypeOption.cs" />
+    <Compile Include="Models\AgentFollowImportV2Model.cs" />
     <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
+    <Compile Include="Models\APICallLoggingModel.cs" />
+    <Compile Include="Models\BlackListMatchModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartPieModel.cs" />
@@ -815,6 +965,7 @@
     <Compile Include="Models\CISCO\PushDataResultModel.cs" />
     <Compile Include="Models\CISCO\UpdateStatusModel.cs" />
     <Compile Include="Models\CISCO\UpdateStatusResultModel.cs" />
+    <Compile Include="Global\OptionLst\LoyaltyRatingOptLst.cs" />
     <Compile Include="Models\CounterRollingCheckOutModel.cs" />
     <Compile Include="Models\AgentAcTypeUDSubmitJobModel.cs" />
     <Compile Include="Models\AgentSummaryMonthModel.cs" />
@@ -829,9 +980,22 @@
     <Compile Include="Models\CRM\SC_LookUpByTypeModel.cs" />
     <Compile Include="Models\CRM\SC_TaskSheetModel.cs" />
     <Compile Include="Models\CRM\MultipleSelection.cs" />
+    <Compile Include="Models\CustBlackHitTranModel.cs" />
     <Compile Include="Models\DeviceModel.cs" />
     <Compile Include="Models\eAgentMDModel.cs" />
+    <Compile Include="Models\GetAgentIsCreateQualifiedCashChipModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRequestModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpResponseModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRpModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRtModel.cs" />
+    <Compile Include="Models\KPITeamTargetSetImportModel.cs" />
+    <Compile Include="Models\KPIRoleCommSetImportModel.cs" />
+    <Compile Include="Models\KPICommSetImportModel.cs" />
+    <Compile Include="Models\mCountryDtlModel.cs" />
+    <Compile Include="Models\mPokerCompanyModel.cs" />
+    <Compile Include="Models\mRollComboModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
+    <Compile Include="Models\PokerSyncEventIDModel.cs" />
     <Compile Include="Models\RegionModel.cs" />
     <Compile Include="Models\GetAgentTypeIdentityRtModel.cs" />
     <Compile Include="Models\GetCustWinLossTableStaffModel.cs" />
@@ -840,6 +1004,8 @@
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentPasswordActionModel.cs" />
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentProfileActionModel.cs" />
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentRollingActionModel.cs" />
+    <Compile Include="Models\IVR\SetIVRActionVerifyRequestDtlModel.cs" />
+    <Compile Include="Models\IVR\SetIVRActionVerifyRequestModel.cs" />
     <Compile Include="Models\mCageModel.cs" />
     <Compile Include="Models\mCompanyModel.cs" />
     <Compile Include="Models\MDTravelMeetUpModel.cs" />
@@ -871,6 +1037,14 @@
     <Compile Include="Models\CiscoModel.cs" />
     <Compile Include="Models\PlaceOfIssueModel.cs" />
     <Compile Include="Models\NationModel.cs" />
+    <Compile Include="Models\RollingCardCodeModel.cs" />
+    <Compile Include="Models\RollingCentreExchangeModel.cs" />
+    <Compile Include="Models\RollingCentrePokerModel.cs" />
+    <Compile Include="Models\RollingCentreRtnCurr_TransferModel.cs" />
+    <Compile Include="Models\RollingCentreExchange_TransferModel.cs" />
+    <Compile Include="Models\RollingCentreChipIDtlModel.cs" />
+    <Compile Include="Models\RollingCentreChipIModel.cs" />
+    <Compile Include="Models\RollingCentreModel.cs" />
     <Compile Include="Models\RollSourceModel.cs" />
     <Compile Include="Models\FinancialDisplayModel.cs" />
     <Compile Include="Models\FinancialTypeComboModel.cs" />
@@ -901,6 +1075,7 @@
     <Compile Include="Models\CountryCodeModel.cs" />
     <Compile Include="Models\CustWinLossModel.cs" />
     <Compile Include="Models\DualMonDataModel.cs" />
+    <Compile Include="Models\SMS\APISMSModel.cs" />
     <Compile Include="Models\SMS\CustWinLossRemarkModel.cs" />
     <Compile Include="Models\SMS\GetOperateTranDtl_PLACEModel.cs" />
     <Compile Include="Models\SMS\SetSMSCentreModel.cs" />
@@ -909,26 +1084,47 @@
     <Compile Include="Models\SMS\SMSAgentAuthModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowUpdModel.cs" />
+    <Compile Include="Models\SMS\SMSAgentSpecialCreateModel.cs" />
+    <Compile Include="Models\SMS\SMSAgentSpecialCreateRemindModel.cs" />
     <Compile Include="Models\SMS\SMSAgentTranLogModel.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeLvl4To9Model.cs" />
+    <Compile Include="Models\SMS\SMSAgentAccountTiersModel.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeUpNoticeModel.cs" />
+    <Compile Include="Models\SMS\SMSBirthdayReminderModel.cs" />
     <Compile Include="Models\SMS\SMSBirthDayRemindModel.cs" />
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />
+    <Compile Include="Models\SMS\SMSChangePwdModel.cs" />
     <Compile Include="Models\SMS\SMSCreditPresetModel.cs" />
     <Compile Include="Models\SMS\SMSCustWinLossGamblersTripModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetAgentDaily_CustModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetDailyModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetDaily_TypeModel.cs" />
+    <Compile Include="Models\SMS\SMSExpenseModel.cs" />
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />
+    <Compile Include="Models\SMS\SMSIOURejectModel.cs" />
     <Compile Include="Models\SMS\SMSIOUWarnOneDayToOverdueModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstDinnerMeetingModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstNotStandardContactModel.cs" />
     <Compile Include="Models\SMS\SMSOneTimePWModel.cs" />
     <Compile Include="Models\SMS\SMSOutStoreLimitModel.cs" />
     <Compile Include="Models\SMS\SMSOperateCustStatusModel.cs" />
     <Compile Include="Models\SMS\SMSOperateShareTelModel.cs" />
+    <Compile Include="Models\SMS\SMSRecoveryModel.cs" />
+    <Compile Include="Models\SMS\PokerSMSResultModel.cs" />
+    <Compile Include="Models\SMS\SMSSCMv3EasyBetAgentDailyModel.cs" />
+    <Compile Include="Models\SMS\SMSSCMv3EasyBetAgentDaily_CustModel.cs" />
+    <Compile Include="Models\SMS\SMSSCMv3EasyBetSunPeopleDailyModel.cs" />
+    <Compile Include="Models\SMS\SMSSCMv3EasyBetSunPeopleDaily_TypeModel.cs" />
+    <Compile Include="Models\SMS\SMSSCMv3SunPeopleEasyBetAssignPointModel.cs" />
+    <Compile Include="Models\SMS\SMSSCMv3SunPeopleEasyBetFundOutModel.cs" />
+    <Compile Include="Models\SMS\SMSSCMv3TelbAgentDailySumModel.cs" />
+    <Compile Include="Models\SMS\SMSSCMv3TelebetChangeZoneModel.cs" />
     <Compile Include="Models\SMS\SMSSpecialAgentCategoryModel.cs" />
+    <Compile Include="Models\SMS\SMSSCMv3StartTeleBettingModel.cs" />
     <Compile Include="Models\SMS\SMSTelBetStartModel.cs" />
     <Compile Include="Models\SMS\SMSSettleTranComplexModel.cs" />
     <Compile Include="Models\SMS\SMSTelbAgentDailySumModel.cs" />
@@ -938,12 +1134,19 @@
     <Compile Include="Models\SMS\SMSTelebetWalletAgentAssignPointModel.cs" />
     <Compile Include="Models\SMS\SMSTelebetWalletCustFundOutModel.cs" />
     <Compile Include="Models\SMS\SMSTransferCentreModel.cs" />
+    <Compile Include="Models\SMS\SMSRollTranExpiredHoldModel.cs" />
     <Compile Include="Models\SMS\SMSWinLossTripModel.cs" />
     <Compile Include="Models\SqlParamModel.cs" />
     <Compile Include="Models\LocationCodeToTitleModel.cs" />
     <Compile Include="Models\ModelBase.cs" />
     <Compile Include="Models\SUNAPP\SUNAppResultModel.cs" />
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
+    <Compile Include="Models\SUNERP\GetTelebetGameHistByAdmissionIDModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeHeaderModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranCageModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranModel.cs" />
+    <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
+    <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
     <Compile Include="Models\TransferModelExtend.cs" />
@@ -991,6 +1194,7 @@
     <Compile Include="Models\SMS\SMSWinLossModel.cs" />
     <Compile Include="Models\TransferModel.cs" />
     <Compile Include="Models\VIPAgentFollowImportModel.cs" />
+    <Compile Include="Models\VIPRealTimeWorkRecordHdrModel.cs" />
     <Compile Include="Models\vwCountryModel.cs" />
     <Compile Include="Models\mRoleModel.cs" />
     <Compile Include="Models\OptionItem.cs" />
@@ -1010,6 +1214,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Lang.resx</DependentUpon>
     </Compile>
+    <Compile Include="Resources\Lang.zh-SG.Designer.cs">
+      <DependentUpon>Lang.zh-SG.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Resources\MsgLang.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -1020,6 +1229,11 @@
     <EmbeddedResource Include="Resources\DbLang.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>DbLang.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Lang.zh-SG.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Lang.zh-SG.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\Lang.en-GB.resx">
@@ -1498,9 +1712,7 @@
     <Resource Include="Resources\Images\Calendar_Car.png" />
     <Resource Include="Resources\Images\Calendar_Complaints.png" />
     <Resource Include="Resources\Images\Calendar_Contact.png" />
-    <Resource Include="Resources\Images\Calendar_Flight.png" />
     <Resource Include="Resources\Images\Calendar_Gift.png" />
-    <Resource Include="Resources\Images\Calendar_Hotel.png" />
     <Resource Include="Resources\Images\Calendar_In.png" />
     <Resource Include="Resources\Images\Calendar_On.png" />
     <Resource Include="Resources\Images\Calendar_OnFloor.png" />
@@ -1561,7 +1773,7 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\Card_A.png" />
-    <Resource Include="Resources\Images\Card_G.png" />
+    <Resource Include="Resources\Images\Card_N.png" />
     <Resource Include="Resources\Images\Card_S.png" />
   </ItemGroup>
   <ItemGroup>
@@ -1571,6 +1783,10 @@
     <Page Include="CRM\Controls\Calendar.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CRM\Controls\MultiComboBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="CRM\Controls\PageNavigator.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1605,7 +1821,103 @@
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Constants\" />
+    <Folder Include="Models\GoogleTranslate\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\icoTranslateZhToEn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\icoCheckedDisEnable.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Cage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Card_G.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\lock_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\group-10.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Wynn.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_WynnJoli.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_OCHO.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Return_OCHO.png" />
+    <Resource Include="Resources\Images\IOU_Return_WynnJoli.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Return_Wynn.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\IOU_Return_Mac.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\groupContact.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Card_A01.jpg" />
+    <Resource Include="Resources\Images\Card_A02.jpg" />
+    <Resource Include="Resources\Images\Card_A03.jpg" />
+    <Resource Include="Resources\Images\Card_A04.jpg" />
+    <Resource Include="Resources\Images\Card_G01.jpg" />
+    <Resource Include="Resources\Images\Card_G03.jpg" />
+    <Resource Include="Resources\Images\Card_G05.jpg" />
+    <Resource Include="Resources\Images\Card_G06.jpg" />
+    <Resource Include="Resources\Images\Card_N01.jpg" />
+    <Resource Include="Resources\Images\Card_S01.jpg" />
+    <Resource Include="Resources\Images\Card_S02.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-consume%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-consume%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-consume.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-down-arrow-light-blue.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-Dropdown-Blue.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Advice.png" />
+    <Resource Include="Resources\Images\Calendar_Ferry.png" />
+    <Resource Include="Resources\Images\Calendar_Gaming.png" />
+    <Resource Include="Resources\Images\Calendar_Helicopter.png" />
+    <Resource Include="Resources\Images\Calendar_Poker.png" />
+    <Resource Include="Resources\Images\Calendar_Request.png" />
+    <Resource Include="Resources\Images\Calendar_Restaurant.png" />
+    <Resource Include="Resources\Images\Calendar_Star.png" />
+    <Resource Include="Resources\Images\Calendar_Ticket.png" />
+    <Resource Include="Resources\Images\Calendar_Train.png" />
+    <Resource Include="Resources\Images\Calendar_Vip.png" />
+    <Resource Include="Resources\Images\Calendar_Yacht.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-inprogress-agent_activity_mark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-up-arrow-light-blue.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Card_G02.jpg" />
+    <Resource Include="Resources\Images\Card_G04.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Flight.png" />
+    <Resource Include="Resources\Images\Calendar_Hotel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\ChipReceipt2.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>

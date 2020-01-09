@@ -43,6 +43,9 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         #region PRIVATE FIELD
+        private bool __isMDAgent; // MD轉介玩家戶口
+        private bool __isMDFollow; // MD跟進戶口
+
         private Task __loadTask;
         private IShareRepository __repository;
         private List<GetAgentAuthListsResult> __tmpassistantBookerLst;
@@ -141,10 +144,13 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => ComboText, ref __comboText, value);
                 IsDirty = true;
                 if (__tmpassistantBookerLst != null) {
-                    if (!string.IsNullOrEmpty(value))
+                    if (!string.IsNullOrEmpty(value)) {
                         AssistantBookerLst = new ObservableCollection<GetAgentAuthListsResult>(__tmpassistantBookerLst.Where(item => item.wCName.ToLower().IndexOf(value.ToLower()) >= 0));
-                    else
+                    } else {
                         AssistantBookerLst = new ObservableCollection<GetAgentAuthListsResult>(__tmpassistantBookerLst);
+                        wAssistantBookerPhn = string.Empty;
+                    }
+
                 }
             }
         }
@@ -270,6 +276,12 @@ namespace CRM.Share.ViewModel.UserControls {
             set { Set(() => IsVisibleDebitSerCounter, ref __isVisibleDebitSerCounter, value); }
         }
 
+        private bool __isAutoCompleteCoordinator = false;
+        public bool IsAutoCompleteCoordinator {
+            get { return __isAutoCompleteCoordinator; }
+            set { Set(() => IsAutoCompleteCoordinator, ref __isAutoCompleteCoordinator, value); }
+        }
+
         private decimal __wDepositAmt;
         public decimal wDepositAmt {
             get { return __wDepositAmt; }
@@ -278,7 +290,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
         private DateTime? __wDepositDebitDate = DateTime.Now.Date;
         public DateTime? wDepositDebitDate {
-            get { return __wDepositDebitDate; }
+            get { return (__wDepositDebitDate == DateTime.MinValue ? default(DateTime?) : __wDepositDebitDate) ?? (__wDepositDebitDate = DateTime.Today); }
             set { Set(() => wDepositDebitDate, ref __wDepositDebitDate, value); }
         }
 
@@ -346,8 +358,18 @@ namespace CRM.Share.ViewModel.UserControls {
                 wStaffRequested = value?.KeyID.ToString() ?? "0";
 
                 StaffReqID = value?.Key != null ? value.wDescr : string.Empty;
+
+                //OP#32969，自動填入要求客人
+                if (!this.IsInitState && this.IsAutoCompleteCoordinator && this.SelectedDepartment.Key != "ROOM") {
+                    this.wCoordinator = (value?.Title).IsNull(wCoordinator);
+                }
+
+                // OP#25327 Booking SMS 抬頭優化
+                if (!this.IsInitState && !this.__isMDAgent && this.__isMDFollow && (wDepartmentRequested == "DEVELOP" || wDepartmentRequested == "HOUSEKEEPER" || wDepartmentRequested == "FRONT"))
+                    this.wCoordinator = (value?.Title).IsNull(wCoordinator);
             }
         }
+
 
         private StaffSuggestionProvider __staffFollstProvide;
         public StaffSuggestionProvider StaffFollProvide {
@@ -362,6 +384,10 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => SelectStaffFoll, ref __selectStaffFoll, value);
                 wStaffFollwedRid = value != null ? Convert.ToInt64(value.KeyID) : 0;
                 StaffFollwedText = value != null ? value.Key : string.Empty;
+
+                // OP#25327 Booking SMS 抬頭優化
+                if (!this.IsInitState && this.__isMDAgent)
+                    wCoordinator = (value?.Title).IsNull(wCoordinator);
             }
         }
 
@@ -430,11 +456,14 @@ namespace CRM.Share.ViewModel.UserControls {
                         if (!string.IsNullOrEmpty(wAssistantBookerId)) {
                             var agentAuthListDtl = __repository.GetAgentAuthListDtl_ByAgentCodeIn(new GetAgentAuthListDtl_ByAgentCodeIn_ShareRt { pAgentCodeIn = wAssistantBookerId, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                             if (agentAuthListDtl.msg.Equals("OK") && agentAuthListDtl.wRecordCount > 0) {
-                                wAssistantBookerPhn = string.IsNullOrEmpty(wAssistantBookerPhn) ? agentAuthListDtl.wLst[0].wTel : wAssistantBookerPhn;
+                                wAssistantBookerPhn = agentAuthListDtl.wLst[0].wTel;
                             }
                         }
+                    } else {
+                        wAssistantBookerPhn = string.Empty;
                     }
                 }
+
             }
         }
 
@@ -866,7 +895,7 @@ namespace CRM.Share.ViewModel.UserControls {
             get { return __staffFollLst; }
             set {
                 Set(() => StaffFollLst, ref __staffFollLst, value);
-                this.StaffFollProvide = new StaffSuggestionProvider(value?.Select(item => new Option { Key = item.wCName, Title = item.wCName + item.Ename, KeyID = item.RowID }));
+                this.StaffFollProvide = new StaffSuggestionProvider(value?.Select(item => new Option { Key = item.wCName, Title = item.wCName + (item.wCName != item.Ename ? item.Ename : string.Empty), KeyID = item.RowID }));
             }
         }
 
@@ -1006,6 +1035,11 @@ namespace CRM.Share.ViewModel.UserControls {
         public ICommand GetDebitClientRequestedCommand {
             get { return __getDebitClientRequestedCommand ?? (__getDebitClientRequestedCommand = new RelayCommand<object>((param) => OnGetDebitClientRequestedCommand((param as string)))); }
         }
+
+        private ICommand __cleanAssistantBookerPhnCommand;
+        public ICommand CleanAssistantBookerPhnCommand {
+            get { return __cleanAssistantBookerPhnCommand ?? (__cleanAssistantBookerPhnCommand = new RelayCommand<object>((param) => OnCleanAssistantBookerPhnCommand())); }
+        }
         #endregion
 
         public UcStrCounterAndAccountViewModel(Visibility isVisibleDebitAccount, bool isUpdate, bool isDebitAgentEnabled) {
@@ -1099,6 +1133,10 @@ namespace CRM.Share.ViewModel.UserControls {
                 cmbDebitClientText = string.Empty;
                 ShowMessage(DialogType.Warning, Lang.wDebitClientRequestedNotExists);
             }
+        }
+
+        public void OnCleanAssistantBookerPhnCommand() {
+            wAssistantBookerPhn = string.Empty;
         }
 
         private async void SearchDebitAccountInfo() {
@@ -1263,7 +1301,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 FollowUpDeptCd = DepartmentLst.FirstOrDefault(item => item.Key == _result.wDeptCode);
                 wStaffFollwedRid = _result.wUsrRid;
                 if (__AllstaffFollLst?.Count > 0 && wStaffFollwedRid > 0)
-                    SelectStaffFoll = __AllstaffFollLst.Select(item => new Option { Key = item.wCName, Title = item.wCName + item.Ename, KeyID = item.RowID }).FirstOrDefault(item => item.KeyID == wStaffFollwedRid);
+                    SelectStaffFoll = __AllstaffFollLst.Select(item => new Option { Key = item.wCName, Title = item.wCName + (item.wCName != item.Ename ? item.Ename : string.Empty), KeyID = item.RowID }).FirstOrDefault(item => item.KeyID == wStaffFollwedRid);
 
             } else {
                 FollowUpDeptCd = null;
@@ -1286,15 +1324,18 @@ namespace CRM.Share.ViewModel.UserControls {
 
         #region Event
 
-        private async void UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+        private void UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             if (e.PropertyName == "AgentData") {
                 if (sender != null) {
                     this.IsBusy2 = true;
 
+                    // 異步加載戶口代理跟進人RollsMary.dbo.mAgentFollow
+                    this.LoadAgentFollow(UcAgentVM.AgentData?.wAgentCodeIn);
+
                     if (UcAgentVM.AgentData?.wAgentCodeIn != null) {
                         wAccountRequested = UcAgentVM.AgentData.wAgentCodeIn;
-
-                        AccountRequestAgentLst = await Task.Factory.StartNew(() => __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
+                        // 此處不能用異步處理，否則如果Get使用戶口比較慢，扣數戶口比較快的時候，使用戶口會把扣數戶口覆蓋掉
+                        AccountRequestAgentLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                         if (AccountRequestAgentLst.msg == "OK") {
                             //Get the account owner
                             var accountOwner = AccountRequestAgentLst.wLst.FirstOrDefault(item => item.wAuthIdentity == AUTH_IDENTITY.OWNER);
@@ -1313,9 +1354,7 @@ namespace CRM.Share.ViewModel.UserControls {
                             wAssistantBooker = string.Empty;
                             wAssistantBookerPhn = string.Empty;
                             if (!string.IsNullOrWhiteSpace(_accountOwnerName)) {
-                                ComboText = (!string.IsNullOrWhiteSpace(ComboText)) ? ComboText : accountOwner.wCName;
-                                wAssistantBooker = (!string.IsNullOrWhiteSpace(ComboText)) ? wAssistantBooker : accountOwner.wCName;
-                                wAssistantBookerPhn = (!string.IsNullOrWhiteSpace(wAssistantBookerPhn)) ? wAssistantBookerPhn : accountOwner.wTel;
+                                SelectedAssistantBooker = AssistantBookerLst.Where(q => q.wCName == _accountOwnerName && q.wAuthIdentity == AUTH_IDENTITY.OWNER).FirstOrDefault();
                             }
 
                             // Client Requested
@@ -1411,14 +1450,15 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
-        private async void UcAgentVM1_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcAgentVM1_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "AgentData") {
                 if (sender != null) {
                     if (UcAgentVM1.AgentData != null && UcAgentVM1.AgentData.wAgentCodeIn != null) {
                         IsEnableClientReqDetail = true;
                         wDebitAccount = UcAgentVM1.AgentData.wAgentCodeIn;
                         wDebitAccountName = UcAgentVM1.AgentData.wCName;
-                        DebitAccountRequestLst = await Task.Factory.StartNew(() => __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM1.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }));
+                        // 此處不能用異步處理，否則如果Get使用戶口比較慢，扣數戶口比較快的時候，使用戶口會把扣數戶口覆蓋掉
+                        DebitAccountRequestLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM1.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                         if (DebitAccountRequestLst.msg.Equals("OK") && DebitAccountRequestLst.wRecordCount > 0) {
                             GetAgentAuthList_ByAgentCodeInResult accountOwner = DebitAccountRequestLst.wLst.Where(obj => obj.wAuthIdentity == AUTH_IDENTITY.OWNER).FirstOrDefault();
                             string accountOwnerName = (accountOwner != null && !string.IsNullOrWhiteSpace(accountOwner.wCName)) ? accountOwner.wCName : string.Empty;
@@ -1623,7 +1663,7 @@ namespace CRM.Share.ViewModel.UserControls {
             //if (StaffFollLst != null && StaffFollLst.Count > 0 && wStaffFollwedRid > 0)
             //    SelectStaffFoll = StaffFollLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.KeyID == wStaffFollwedRid).FirstOrDefault();
             if (__AllstaffFollLst?.Count > 0 && wStaffFollwedRid > 0)
-                SelectStaffFoll = __AllstaffFollLst.Select(item => new Option { Key = item.wCName, Title = item.wCName + item.Ename, KeyID = item.RowID }).FirstOrDefault(item => item.KeyID == wStaffFollwedRid);
+                SelectStaffFoll = __AllstaffFollLst.Select(item => new Option { Key = item.wCName, Title = item.wCName + (item.wCName != item.Ename ? item.Ename : string.Empty), KeyID = item.RowID }).FirstOrDefault(item => item.KeyID == wStaffFollwedRid);
             wStaffTelephone = pStaffTelephone;
             wOwnerAuthTelephone = pOwnerAuthTelephone;
             wAssistantBookerPhn = pAssBookerTel;
@@ -1767,5 +1807,27 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         #endregion Event
+
+        private void LoadAgentFollow(string pAgentCodeIn) {
+            this.__isMDAgent = false;
+            this.__isMDFollow = false;
+
+            if (!string.IsNullOrWhiteSpace(pAgentCodeIn)) {
+                var _rt = new GetAgentFollowLstRt {
+                    pAgentCodeLst = new[] { pAgentCodeIn },
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = __repository.GetAgentFollowLst(_rt);
+
+                if (_rp?.wLst?.Length > 0) {
+                    // MD轉介玩家
+                    this.__isMDAgent = _rp.wLst.Any(item => item.wAgentType == "GAMBLERS" && item.wDeptCd == "DEVELOP");
+                    // MD跟進戶口
+                    this.__isMDFollow = true; //_rp.wLst.Any(item => item.wDeptCd == "DEVELOP");
+                }
+            }
+        }
     }
 }

@@ -10,6 +10,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
         public string agent_name { get; set; }
         public string agent_tel { get; set; }
         public string agent_type { get; set; }
+        //public string agent_tiers { get; set; }
         public LIMO_AgentInfo() {
             this.Reset();
         }
@@ -48,6 +49,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string AgentCodeOld { get; set; }
             public string AgentCodeSrc { get; set; }
             public string LineGrp { get; set; }
+            public string Sex { get; set; }
             public string IsShareholder { get; set; }
             public int AgentLevel { get; set; }
             public string MarketLevelType { get; set; }
@@ -70,7 +72,23 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string HiddenBossName { get; set; }
             public string wAuthIdentity { get; set; }
             public string AgentType { get; set; }
-
+            public string MthendName { get; set; }
+            public string MthendSubname { get; set; }
+            public string MthendCode { get; set; }
+            public char? Arrears100Days { get; set; }
+            public string MembershipDueDateTime { get; set; }
+            public string MembershipLevelDueDateTime { get; set; }
+            public char? BigPlayer1000 { get; set; }
+            public char? BigPlayer3000 { get; set; }
+            public char? BigPlayer5000 { get; set; }
+            public string AccountTypeName { get; set; }
+            public string AccountTypeSubName { get; set; }
+            public char? IsAuthFreeCar { get; set; }
+            public char? IsAuthChargedCar { get; set; }
+            public char? DeFreezeGift { get; set; }
+            public char? DeFreezeService { get; set; }
+            public char? FreezeGift { get; set; }
+            public char? FreezeService { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {
@@ -112,6 +130,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string AgentCodeOld { get; set; }
             public string AgentCodeSrc { get; set; }
             public string LineGrp { get; set; }
+            public string Sex { get; set; }
             public string IsShareholder { get; set; }
             public int AgentLevel { get; set; }
             public string MarketLevelType { get; set; }
@@ -120,6 +139,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string Status { get; set; }
             public string UpdDatetime { get; set; }
             public string AccountType { get; set; }
+            public string AgentTeirs { get; set; }
             public string IsNewAccount { get; set; }
             public string AuthType { get; set; }
             public string UpLvlAgentId { get; set; }
@@ -134,6 +154,23 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string HiddenBossName { get; set; }
             public string wAuthIdentity { get; set; }
             public string AgentType { get; set; }
+            public string MthendName { get; set; }
+            public string MthendSubname { get; set; }
+            public string MthendCode { get; set; }
+            public char? Arrears100Days { get; set; }
+            public string MembershipDueDateTime { get; set; }
+            public string MembershipLevelDueDateTime { get; set; }
+            public char? BigPlayer1000 { get; set; }
+            public char? BigPlayer3000 { get; set; }
+            public char? BigPlayer5000 { get; set; }
+            public string AccountTypeName { get; set; }
+            public string AccountTypeSubName { get; set; }
+            public char? IsAuthFreeCar { get; set; }
+            public char? IsAuthChargedCar { get; set; }
+            public char? DeFreezeGift { get; set; }
+            public char? DeFreezeService { get; set; }
+            public char? FreezeGift { get; set; }
+            public char? FreezeService { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {
@@ -171,12 +208,17 @@ namespace RollsMary.WebAPI.LIMO.Models {
         public class LIMO_CustomerDailyRolling {
             public string AgentId { get; set; }
             public string Period { get; set; }
-            public int RollHeadCount { get; set; }
+            public int RollHeadCount_Current { get; set; }
+            public int RollHeadCount_LastMth { get; set; }
+            public decimal LocalRollingMth { get; set; }
+            public decimal ForeignRollingMth { get; set; }
             public List<Rolling> RollList { get; set; }
 
             public class Rolling {
                 public string Date { get; set; }
-                public decimal HKDRolling { get; set; }
+                public int RollHeadCount { get; set; }
+                public decimal LocalRolling { get; set; }
+                public decimal ForeignRolling { get; set; }
                 public string UpdDatetime { get; set; }
             }
         }

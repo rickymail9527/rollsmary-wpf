@@ -1,9 +1,10 @@
 ﻿using RollsMary.Share.IM.IMChatService;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace RollsMary.Share.IM.Service {
     public interface IIMChatRepository {
-        ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt);
+        List<ofMessageArchive> GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt);
 
         List<ofMessageArchive> GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt);
 
@@ -15,6 +16,8 @@ namespace RollsMary.Share.IM.Service {
 
         int GetUnreadMessageCount(GetUnreadMessageCountRt pRt);
 
+        int GetUnreadMessageCount_User(GetUnreadMessageCountRt pRt);
+
         List<string> GetUserRoom(GetUserRoomRt pRt);
 
         //bool EditMessage(EditMessageRt pRt);
@@ -22,5 +25,9 @@ namespace RollsMary.Share.IM.Service {
         List<eFile> GetChatFiles(GetChatFilesRt pRt);
 
         bool SetChatFiles(SetChatFilesRt pRt);
+
+        Task<bool> SetXmppLog(SetXmppLogRt pRt);
+
+        SetDeptRoomSunPeopleIMMessageRp SetDeptRoomSunPeopleIMMessage(SetDeptRoomSunPeopleIMMessageRt pRt);
     }
 }

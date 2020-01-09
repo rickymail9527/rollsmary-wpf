@@ -8,6 +8,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -294,6 +295,8 @@ namespace RollsMary.Agent.ViewModel {
         #region public functions
         public override void Preload() {
             bool _isCorrectParam = false;
+            ShowCRMTopBar = false;
+            ShowCRMRightBar = false;
 
             //DICJ
             if (LoginInfo.wIsDICJ) {
@@ -351,9 +354,11 @@ namespace RollsMary.Agent.ViewModel {
                             ShowCRMTopBar = ShowCRMRightBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar);
                         }
                     }
+                    CheckAgentIsCreateQualified();
                     LoadAgentSummaryMain();
                 }
             }
+            ShowCRMTopBar = ShowCRMRightBar = false;
 
         }
         public override void Run_SaveCommand() {
@@ -380,6 +385,7 @@ namespace RollsMary.Agent.ViewModel {
         #region private functions
         private void OnRightBarClickCommand() {
 
+
             if (CheckCRMBar_Special_Right(__PageAgentCodeIn)) {
                 if (!ShowCRMRightBar) {
                     Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
@@ -387,7 +393,11 @@ namespace RollsMary.Agent.ViewModel {
                     ShowCRMRightBar = !ShowCRMRightBar;
                 }
             } else {
-                ShowCRMRightBar = !ShowCRMRightBar;
+                if (!ShowCRMRightBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SCHEDULE");
+                } else {
+                    ShowCRMRightBar = !ShowCRMRightBar;
+                }
             }
 
             if (__crmBarV2_OnOff && __loadCRMAfterExpandRightBar) {
@@ -406,7 +416,13 @@ namespace RollsMary.Agent.ViewModel {
                     ShowCRMTopBar = !ShowCRMTopBar;
                 }
             } else {
-                ShowCRMTopBar = !ShowCRMTopBar;
+                if (!ShowCRMTopBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SCHEDULE");
+                } else {
+                    ShowCRMTopBar = !ShowCRMTopBar;
+                }
+
+
             }
 
             if (__crmBarV2_OnOff && __loadCRMAfterExpandRightBar) {
@@ -537,6 +553,24 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        private void CheckAgentIsCreateQualified() {
+            //2018-09-04 OP#20576,會計開戶條件，每次入查数易都需要check
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SPECIALCREATEACCT", "") == "Y") {
+                try {
+                    SetBaseRp _rp = __repository.CheckAgentIsCreateQualified(new CheckAgentIsCreateQualifiedRt {
+                        pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn
+                    });
+
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, _rp.msg);
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                    throw ex;
+                }
+            }
+        }
+
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
@@ -549,6 +583,15 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
             }
+
+            if (pFunctionCd == "CRMBAR_SCHEDULE") {
+                if (pParam.bPageActionType.ToString() == "SHOWCRMRIGHTBAR") {
+                    ShowCRMRightBar = true;
+                } else if (pParam.bPageActionType.ToString() == "SHOWCRMTOPBAR") {
+                    ShowCRMTopBar = true;
+                }
+            }
+
 
             base.px_ProcessAction(pFunctionCd, pActionType, pParam);
         }

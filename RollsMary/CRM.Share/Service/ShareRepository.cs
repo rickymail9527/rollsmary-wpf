@@ -208,32 +208,6 @@ namespace CRM.Share.Service {
         }
         #endregion
 
-        #region HotelRoom
-        public async Task<GetHotelRoom_ShareRp> GetHotelRoomAsync(GetHotelRoom_ShareRt GetHotelRoomRt) {
-            GetHotelRoom_ShareRp _rtn = new GetHotelRoom_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetHotelRoomAsync(GetHotelRoomRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetHotelRoom_ShareRp GetHotelRoom(GetHotelRoom_ShareRt GetHotelRoomRt) {
-            GetHotelRoom_ShareRp _rtn = new GetHotelRoom_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetHotelRoom(GetHotelRoomRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        #endregion
-
         #region RoomAllotment
         public async Task<GetRoomAllotment_ShareRp> GetRoomAllotmentAsync(GetRoomAllotment_ShareRt GetRoomAllotmentRt) {
             GetRoomAllotment_ShareRp _rtn = new GetRoomAllotment_ShareRp();
@@ -588,6 +562,17 @@ namespace CRM.Share.Service {
             }
             return _rtn;
         }
+        public GetSMSLangByAgentCodeInRp GetSMSLangByAgentCodeIn(GetSMSLangByAgentCodeInRt pRt) {
+            GetSMSLangByAgentCodeInRp _rtn = new GetSMSLangByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSLangByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
 
         #region SMS Template By Prefix
@@ -632,6 +617,18 @@ namespace CRM.Share.Service {
         public GetSMSSendToSunPeopleForInventoryRp GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt) {
             using (var _client = CreateClient()) {
                 return _client.GetSMSSendToSunPeopleForInventory(pRt);
+            }
+        }
+
+        public string GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetFollowUsrToSunPeople(pRt);
+            }
+        }
+
+        public GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetAgentAuthTelByCodeIn(pRt);
             }
         }
         #endregion
@@ -925,6 +922,18 @@ namespace CRM.Share.Service {
                 return client.GetHotelRequestNoForShare(pRt);
             }
         }
+
+        public GetPurchaseLotNoForShareRp GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetPurchaseLotNoForShare(pRt);
+            }
+        }
+
+        public GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetStockSalesRefNoForShare(pRt);
+            }
+        }
         #endregion
 
         #region get static AirportList
@@ -999,6 +1008,26 @@ namespace CRM.Share.Service {
             }
 
             return response;
+        }
+
+        public GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt) {
+            GetServiceCounterDeptTel_ShareRp _rtn = new GetServiceCounterDeptTel_ShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetServiceCounterDeptTel(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+
+        #region 戶口跟進人
+        public GetAgentFollowLstRp GetAgentFollowLst(GetAgentFollowLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetAgentFollowLst(pRt);
+            }
         }
         #endregion
     }

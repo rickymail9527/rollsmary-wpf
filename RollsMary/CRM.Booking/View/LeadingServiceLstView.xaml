@@ -11,7 +11,7 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
         <convert:OptionConverter x:Key="OptionConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
@@ -19,50 +19,33 @@
 
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock
-                DockPanel.Dock="Top"
-                Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.typeLEADINGSERVICELST_Core}" />
-            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-            <uc:UcPagerView
-                x:Name="pvTourGuide"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}"
-                DockPanel.Dock="Bottom" />
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeLEADINGSERVICELST_Core}" />
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM, Mode=OneWay}" />
+            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM, Mode=OneWay}" />
             <DockPanel>
                 <b:ListViewEx
-                    x:Name="lvTourGuideInfo"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
+                    x:Name="lvBookingLeading"
                     b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                     b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                     b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                    b:GridViewSort.PagerObj="{Binding ElementName=lvTourGuideInfo}"
+                    b:GridViewSort.PagerObj="{Binding ElementName=lvBookingLeading}"
                     ContextMenu="{StaticResource Template_ContextMenu_All}"
-                    ItemsSource="{Binding BookingLeadingData}"
+                    ItemsSource="{Binding BookingLeadingLst, Mode=OneWay}"
                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="lvTourGuideResult">
+                    ScrollViewer.VerticalScrollBarVisibility="Visible">
                     <b:ListViewEx.View>
                         <GridView>
                             <GridViewColumn Header="{x:Static lang:Lang.wAction}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
+                                            <Button Command="{Binding Path=DataContext.EditBookingLeadingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                             <Button
-                                                Command="{Binding Path=DataContext.editBookingLeading, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                            <Button
-                                                Command="{Binding Path=DataContext.removeBookingLeading, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                Command="{Binding Path=DataContext.RemoveBookingLeadingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                 CommandParameter="{Binding}"
                                                 IsEnabled="False"
                                                 Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                            <Button
-                                                Command="{Binding Path=DataContext.sendSMS, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_SMS}" />
+                                            <Button Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_SMS}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -94,7 +77,7 @@
                             <!--  代訂人名稱  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wAsstBooker}" Header="{x:Static lang:Lang.txtQueryAsstBooker}" />
                             <!--  付款方式  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverter}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
                             <!--  單號  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.txtQueryOrderNo}" />
                             <!--  供應商  -->
@@ -108,12 +91,9 @@
                             <!--  消費按金  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDepositAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryDepositAmt}" />
                             <!--  狀態  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='LEADING_SERVICE_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='LEADING_SERVICE_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                             <!--  經手人  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wUpdByCName"
-                                DisplayMemberBinding="{Binding wUpdByCName}"
-                                Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" b:GridViewSort.PropertyName="wUpdByCName" />
                             <!--  經手日期  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                             <!--  活動代碼  -->

@@ -1,4 +1,4 @@
-var apiBaseUri = process.env.API_BASE_URL || 'http://192.168.240.21:1270/RollsMary.WebAPI.SUN/ApiSUNMDKPI/V1/'
+var apiBaseUri = window.baseURL; //process.env.REACT_APP_API_BASE_URL || 'http://RollsMary.WebAPI.SUN/ApiSUNMDKPI/V1/'
 
 var config = {
     APP_VERSION: '0.10720',

@@ -119,6 +119,8 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             if (((Model.ActionByModel)ParamIn).pIsStoreOutCheck) {
                 __actionCodeType = ActionCodeType.STOREOUTAUTHCODE;
+            } else if (((Model.ActionByModel)ParamIn).ActionType == "PLACE_UPDATE") {
+                __actionCodeType = ActionCodeType.PLACEUPDATE;
             }
 
             await ProcessReadStaffCard(_token, __actionCodeType);
@@ -267,6 +269,8 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             if (pActionCodeType.HasFlag(ActionCodeType.STOREOUTAUTHCODE)) {
                 ReadCardText = Lang.global_msgPlaceCardForCardReader + ("(" + Lang.txtStoreOutCheck + ")");
+            } else if (pActionCodeType.HasFlag(ActionCodeType.PLACEUPDATE)) {
+                ReadCardText = Lang.global_msgPlaceCardForCardReader + ("(" + Lang.action_PLACE_UPDATE_type + ")");
             }
 
             //if (pActionCodeType.HasFlag(ActionCodeType.SECOND))
@@ -292,7 +296,13 @@ namespace RollsMary.Base.ViewModel.Popup {
                             if (_detectCardResult == 0) {
 
                                 string _errMsg = "";
-                                string _encryptData = _c.ReadStaffCard(pReadCardCodeType, null, ref _errMsg, true);
+                                string _encryptData = "";
+                                if (pActionCodeType == ActionCodeType.PLACEUPDATE) {
+                                    _encryptData = _c.ReadStaffCard(pReadCardCodeType, _c.GetCardReaderName, ref _errMsg, true);
+                                    __cts.Cancel();
+                                } else {
+                                    _encryptData = _c.ReadStaffCard(pReadCardCodeType, null, ref _errMsg, true);
+                                }
 
                                 if (__cnt == 0)
                                     _c.SetBuzzer(true);

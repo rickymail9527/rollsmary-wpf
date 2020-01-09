@@ -81,6 +81,18 @@
                                         <TextBlock Text="{Binding AllSettledCommission}" Style="{StaticResource MoneyStyle}" Foreground="Green" />
                                     </StackPanel>
                                 </Border>
+                                <Border Name="bdHoldSpecCommission" BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0">
+                                    <StackPanel Margin="10">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtHoldSpecCommission}" FontSize="16" />
+                                        <TextBlock Text="{Binding AllHoldSpecCommission}" Style="{StaticResource MoneyStyle}"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Name="bdExpireSpecCommission" BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0">
+                                    <StackPanel Margin="10">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtExpireSpecCommission}" FontSize="16" />
+                                        <TextBlock Text="{Binding AllExpireSpecCommission}" Style="{StaticResource MoneyStyle}"/>
+                                    </StackPanel>
+                                </Border>
                             </StackPanel>
                         </Grid>
                     </TabItem>
@@ -105,6 +117,18 @@
                                         <TextBlock Text="{Binding AllSettledCommission_Positive}" Style="{StaticResource MoneyStyle}" Foreground="Green" />
                                     </StackPanel>
                                 </Border>
+                                <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0">
+                                    <StackPanel Margin="10">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtHoldSpecCommission}" FontSize="16" />
+                                        <TextBlock Text="{Binding AllHoldSpecCommission_Positive}" Style="{StaticResource MoneyStyle}"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0">
+                                    <StackPanel Margin="10">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtExpireSpecCommission}" FontSize="16" />
+                                        <TextBlock Text="{Binding AllExpireSpecCommission_Positive}" Style="{StaticResource MoneyStyle}"/>
+                                    </StackPanel>
+                                </Border>
                             </StackPanel>
                         </Grid>
                     </TabItem>
@@ -127,6 +151,18 @@
                                     <StackPanel Margin="10">
                                         <TextBlock Text="{x:Static lang:Lang.global_txtSettledCommission}" FontSize="16" />
                                         <TextBlock Text="{Binding AllSettledCommission_Negative}" Style="{StaticResource MoneyStyle}" Foreground="Green" />
+                                    </StackPanel>
+                                </Border>
+                                <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0">
+                                    <StackPanel Margin="10">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtHoldSpecCommission}" FontSize="16" />
+                                        <TextBlock Text="{Binding AllHoldSpecCommission_Negative}" Style="{StaticResource MoneyStyle}"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0">
+                                    <StackPanel Margin="10">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtExpireSpecCommission}" FontSize="16" />
+                                        <TextBlock Text="{Binding AllExpireSpecCommission_Negative}" Style="{StaticResource MoneyStyle}"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>

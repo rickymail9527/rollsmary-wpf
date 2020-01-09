@@ -256,12 +256,12 @@ AS
                     SET     
                             [wRoomBookingRid] = TMP.wRoomBookingRid ,
                             [wCasinoCardRid] = TMP.wCasinoCardRid ,
-                            [wClientTicketNo] = TMP.wClientTicketNo ,
-                            [wDepartFlightNo] = TMP.wDepartFlightNo ,
+                            [wClientTicketNo] = ISNULL(TMP.wClientTicketNo, '') ,
+                            [wDepartFlightNo] = ISNULL(TMP.wDepartFlightNo, '') ,
                             [wTakeOffDt] = TMP.wTakeOffDt ,
-                            [wDestination] = TMP.wDestination ,
-                            [wRequesterAcc] = TMP.wRequesterAcc ,
-                            [wPersonRid] = TMP.wPersonRid ,
+                            [wDestination] = ISNULL(TMP.wDestination, '') ,
+                            [wRequesterAcc] = ISNULL(TMP.wRequesterAcc, 0) ,
+                            [wPersonRid] = ISNULL(TMP.wPersonRid, 0) ,
                             [wRemark] = TMP.wRemark ,
                             [wStatus] = TMP.wStatus ,
                             [wUpdDt] = dbo.fnUTC8Now() ,
@@ -881,7 +881,7 @@ AS
                                OR (tmp.wPassengerBookingStatus = 'RF' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'RF')
                                OR (tmp.wOriPassengerBookingStatus = 'C' AND tmp.wPassengerBookingStatus = 'C')
                                OR (tmp.wOriPassengerBookingStatus = 'RF' AND tmp.wPassengerBookingStatus = 'RF'))
-                           AND tmp.wType = 'AIRTICKET' AND tmp.RowID > 0 AND bat.wPaymentMethod = 'GC' )
+                           AND tmp.wType = 'AIRTICKET' AND tmp.RowID > 0 AND (bat.wPaymentMethod = 'GC' OR bat.wPaymentMethod = 'GC0') )
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
                                                 tmp.wBookingRid AS wRefBookingRid ,
@@ -897,7 +897,8 @@ AS
                                                 b.wReqAgentCodeIn AS wReqAgentCodeIn ,
                                                 wDate = CASE WHEN g.RowID IS NULL THEN GETDATE() ELSE g.wDate END,
                                                 a.wCName AS wRecipient ,
-                                                'HKD' AS wCurrCode ,
+                                                -- 'HKD' AS wCurrCode , --2018-12-14： OP#24284，送禮特批中的金額貨幣現在默認為HKD，應該跟Booking中的貨幣
+                                                bat.wCurrCode AS wCurrCode,
                                                 wAmount = CASE WHEN g.RowID IS NULL THEN (CASE tmp.wPassengerBookingStatus WHEN 'RF' THEN -1 ELSE 1 END) * tmp.wAmount ELSE g.wAmount END,
                                                 '02' AS wType , --送禮
                                                 '0228' AS wSubType , --機票
@@ -923,7 +924,7 @@ AS
                                      INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
                                      LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRid AND g.wStatus = 'A' AND ((tmp.wOriPassengerBookingStatus = 'C' AND tmp.wPassengerBookingStatus = 'C') OR (tmp.wOriPassengerBookingStatus = 'RF' AND tmp.wPassengerBookingStatus = 'RF')) -- 只有Update才能Join舊數據
                                      INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = b.wApprovalAgentCodeIn AND a.wStatus = 'A'
-                                     WHERE tmp.wType = 'AIRTICKET' AND tmp.RowID > 0 AND bat.wPaymentMethod = 'GC'
+                                     WHERE tmp.wType = 'AIRTICKET' AND tmp.RowID > 0 AND (bat.wPaymentMethod = 'GC' OR bat.wPaymentMethod = 'GC0')
                                      FOR XML RAW('Record') , ROOT('DataSet'));
 
                     EXEC spa.SetGift @sXMLeGift, -- xml

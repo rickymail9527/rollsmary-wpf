@@ -109,5 +109,53 @@ namespace RollsMary.TeleBet.Service {
         Task<SetTelebetAgentWalletCashoutRp> SetTelebetAgentWalletCashoutAsync(SetTelebetAgentWalletCashoutRt pRt);
         Task<GetTelebetAgentWalletBalByAgentCodeInRp> GetTelebetAgentWalletBalByAgentCodeInAsync(GetTelebetAgentWalletBalByAgentCodeInRt pRt);
         Task<GetTelebetCustomerIDAmountInfoRp> GetTelebetCustomerIDAmountInfoAsync(GetTelebetCustomerIDAmountInfoRt pRt);
+        Task<GetTelebetRequestAccountLstRp> GetTelebetRequestAccountLstAsync(GetTelebetRequestAccountLstRt pRt);
+
+        Task<GetTelebetWalletTranListRp> GetTelebetWalletTranListAsync(GetTelebetWalletTranListRt pRt);
+        Task<GetTelebetWalletTranByRowIDRp> GetTelebetWalletTranByRowIDAsync(GetTelebetWalletTranByRowIDRt pRt);
+        Task<GetTelebetWalletBalByAgentCodeInRp> GetTelebetWalletBalByAgentCodeInAsync(GetTelebetWalletBalByAgentCodeInRt pRt);
+        Task<SetProcessTelebetWalletTranRp> SetProcessTelebetWalletTranAsync(SetProcessTelebetWalletTranRt pRt);
+        Task<SetTelebetRequestAccountStatusRp> SetTelebetRequestAccountStatusAsync(SetTelebetRequestAccountStatusRt pRt);
+        Task<SetTelebetWalletCashoutRp> SetTelebetWalletCashoutAsync(SetTelebetWalletCashoutRt pRt);
+        Task<GetTelebetWalletTranAmountInfoRp> GetTelebetWalletTranAmountInfoAsync(GetTelebetWalletTranAmountInfoRt pRt);
+        Task<GetDocumentByRefRidRp> GetDocumentByRefRidAsync(GetDocumentByRefRidRt pRt);
+        Task<GetTelebetTranFundInRequestRp> GetTelebetTranFundInRequestAsync(GetTelebetTranFundInRequestRt pRt);
+        Task<CallFundInCompleteRp> CallFundInCompleteAsync(CallFundInCompleteRt pRt);
+        Task<GetTelebetTranFundInRequestByRowIDRp> GetTelebetTranFundInRequestByRowIDAsync(GetTelebetTranFundInRequestByRowIDRt pRt);
+        Task<CallFundInRequestRp> CallFundInRequestAsync(CallFundInRequestRt pRt);
+        Task<GetTelebetTranPlayTypeInfoListRp> GetTelebetTranPlayTypeInfoListAsync(GetTelebetTranPlayTypeInfoListRt pRt);
+        Task<SetProcessTelebetTranPlayTypeInfoRp> SetProcessTelebetTranPlayTypeInfoAsync(SetProcessTelebetTranPlayTypeInfoRt pRt);
+        Task<GetTelebetTranListRp> GetTelebetTranListAsync(GetTelebetTranListRt pRt);
+        GetTelebetTranDtlLst_ByAdmissionIDRp GetTelebetTranDtlLst_ByAdmissionID(GetTelebetTranDtlLst_ByAdmissionIDRt pRt);
+        Task<GetTelebetTranList_ByAdmissionIDRp> GetTelebetTranList_ByAdmissionIDAsync(GetTelebetTranList_ByAdmissionIDRt pRt);
+        Task<SetProcessTelebetAdjustRollingRp> SetProcessTelebetAdjustRollingAsync(SetProcessTelebetAdjustRollingRt pRt);
+        Task<SendTelebetSMSRp> SendTelebetSMSAsync(SendTelebetSMSRt pRt);
+
+        Task<SCMv3_ActionTelebetExchangeRp> SCMv3_ActionTelebetExchangeAsync(SCMv3_ActionTelebetExchangeRt pRt);
+
+        Task<GetTelebetTranDtlTransferAllTranRp> GetTelebetTranDtlTransferAllTranAsync(GetTelebetTranDtlTransferAllTranRt pRt);
+
+        Task<GetTelebetGameHistByAdmissionIDRp> GetTelebetGameHistByAdmissionIDAsync(GetTelebetGameHistByAdmissionIDRt pRt);
+
+        Task<GetTeleBetGameRollingHistByAdmissionIDRp> GetTeleBetGameRollingHistByAdmissionIDAsync(GetTeleBetGameRollingHistByAdmissionIDRt pRt);
+
+        Task<SCMv3_SetTelebetTranDtlRp> SCMv3_SetTelebetTranDtlAsync(SCMv3_SetTelebetTranDtlRt pRt);
+
+        Task<GetTelbCustAvailCreditRp> GetTelbCustAvailCreditAsync(GetTelbCustAvailCreditRt pRt);
+
+        Task<GetTelebetTranCheckOutByAdmissionIDRp> GetTelebetTranCheckOutByAdmissionIDAsync(GetTelebetTranCheckOutByAdmissionIDRt pRt);
+
+        Task<RetryTeleBetApprovalFundInCompleteRp> RetryTeleBetApprovalFundInCompleteAsync(RetryTeleBetApprovalFundInCompleteRt pRt);
+
+        Task<SCMv3_ActionExtGrpConfirmRp> SCMv3_ActionExtGrpConfirmAsync(SCMv3_ActionExtGrpConfirmRt pRt);
+
+        Task<SetTelebetTranDtlExtRp> SetTelebetTranDtlExtAsync(SetTelebetTranDtlExtRt pRt);
+
+        Task<GetTelebetPropsChipTranListRp> GetTelebetPropsChipTranListAsync(GetTelebetPropsChipTranListRt pRt);
+        Task<GetTelebetPropsChipTranListRequestRp> GetTelebetPropsChipTranListRequestAsync(GetTelebetPropsChipTranListRequestRt pRt);
+        Task<GetTelebetPropsChipTranListByRowIDRp> GetTelebetPropsChipTranListByRowIDAsync(GetTelebetPropsChipTranListByRowIDRt pRt);
+        
+        Task<CallPropsChipCompleteRp> CallPropsChipCompleteAsync(CallPropsChipCompleteRt pRt);
+        Task<CallRetryTelebetPropsChipApprovalCallOutCompleteRp> CallRetryTelebetPropsChipApprovalCallOutCompleteAsync(CallRetryTelebetPropsChipApprovalCallOutCompleteRt pRt);        
     }
 }

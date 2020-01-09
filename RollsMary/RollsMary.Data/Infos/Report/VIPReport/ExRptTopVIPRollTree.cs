@@ -45,11 +45,13 @@ namespace RollsMary.Data.Infos.Report {
             List<GetRptTopVIPRollTreeResult> _allLst = _info.GetTopVIPRollTree(pCompNo, pCageCodeIn, pLineGrp, pAgentCodeIn, pVIP, pVVIP, pHolder, pGolden, pNormal);
             Dictionary<string, List<GetRptTopVIPRollTreeResult>> _dict = new Dictionary<string, List<GetRptTopVIPRollTreeResult>>();
             if (_allLst.Count() > 0) {
+                string _curCode = "";
                 foreach (GetRptTopVIPRollTreeResult _rec in _allLst) {
-                    if (_dict.ContainsKey(_rec.wCurrCode)) {
-                        _dict[_rec.wCurrCode].Add(_rec);
+                    _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                    if (_dict.ContainsKey(_curCode)) {
+                        _dict[_curCode].Add(_rec);
                     } else {
-                        _dict.Add(_rec.wCurrCode, new List<GetRptTopVIPRollTreeResult>() { _rec });
+                        _dict.Add(_curCode, new List<GetRptTopVIPRollTreeResult>() { _rec });
                     }
                 }
             }
@@ -109,7 +111,7 @@ namespace RollsMary.Data.Infos.Report {
                 int _tempStartRow = 5;
 
                 foreach (KeyValuePair<string, List<GetRptTopVIPRollTreeResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     _ws.Cells["C3"].Value = Lang.wCurrCode + ":";
                     _ws.Cells["D3"].Value = _itemLst.Key;
                     List<GetRptTopVIPRollTreeResult> _List = _itemLst.Value;
@@ -139,11 +141,11 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["M" + _rowNumStr].Value = item.rLast1TreeAmt;
                         _ws.Cells["N" + _rowNumStr].Value = item.rLast2TreeAmt;
                         _ws.Cells["O" + _rowNumStr].Value = item.rLast3TreeAmt;
-                        _ws.Cells["P" + _rowNumStr].Value = item.wTel;
+                        //_ws.Cells["P" + _rowNumStr].Value = item.wTel;
                         //_ws.Cells["M" + _rowNumStr].Style.WrapText = true;
-                        _ws.Cells["Q" + _rowNumStr].Value = item.wBonusPoint;
-                        _ws.Cells["R" + _rowNumStr].Value = item.wBonusHotel;
-                        _ws.Cells["S" + _rowNumStr].Value = item.wLang1;
+                        _ws.Cells["P" + _rowNumStr].Value = item.wBonusPoint;
+                        _ws.Cells["Q" + _rowNumStr].Value = item.wBonusHotel;
+                        _ws.Cells["R" + _rowNumStr].Value = item.wLang1;
 
                         char[] _ALChars = "HIJKLMNO".ToCharArray();
                         foreach (char _c in _ALChars) {
@@ -151,7 +153,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_c + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                         }
 
-                        char[] _ALCharsALL = "ABCDEFGHIJKLMNOPQRS".ToCharArray();
+                        char[] _ALCharsALL = "ABCDEFGHIJKLMNOPQR".ToCharArray();
                         foreach (char _c in _ALCharsALL) {
                             _ws.Cells[_c + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         }

@@ -1258,6 +1258,7 @@ Print convert(varchar(30), getdate(),121);
 	DECLARE @sLoopExpTypeStart INT
 	DECLARE @sGuid BIGINT, @sGuid_Suffix VARCHAR(12)
 	DECLARE @sLoopDeductPriority INT -- will cancel
+	DECLARE @sLineGrp_Replace VARCHAR(10) = REPLACE(@pLineGrp, N'外', '') -- 外OW問題 ... 因為SettleTranNo係varchar
 	
 	----
 	SET @sLocationName = isnull((Select wTitle from vwCountry Where wLocationGrp = @pLocationGrp),'')
@@ -1279,7 +1280,7 @@ Print convert(varchar(30), getdate(),121);
 	Select @sEndDateStr= Convert(varchar(8), wEndDate, 112) From mSettlePeriod 
 			Where wCompNo=@sDefaultMainCompNo AND wCageCodeIn = @sDefaultMainCageCodeIn And wYear + wMonth = @pYearMth		
 	SET @sGuid = FORMAT(DATEADD(HOUR, 8, GETUTCDATE()), 'yyyyMMddHHmmssfff') 
-	SET @sGuid_Suffix = + '_' + Left(convert(nvarchar(4), @sDefaultMainCompNo) +'00',4) + '_' + 'MTD' + (CASE WHEN @pLineGrp !='' THEN '_' + @pLineGrp ELSE '' END)
+	SET @sGuid_Suffix = + '_' + Left(convert(nvarchar(4), @sDefaultMainCompNo) +'00',4) + '_' + 'MTD' --+ (CASE WHEN @pLineGrp !='' THEN '_' + @pLineGrp ELSE '' END)
 	----
 	Set @sLocationCurrCode = isnull((Select top 1 wCurrCode from mCompany Where wCompNo=@sDefaultMainCompNo), '')
 	INSERT INTO #sCompCurrCode
@@ -1555,7 +1556,7 @@ Print convert(varchar(30), getdate(),121);
 			) as mc ON lc.wLocationGrp = mc.wLocationGrp 
 	
 	--- set wSettleTranNo, wSettleCageCodeIn (use when create eSettleTran, eSettleTranDtl , eBFTran - wSettleTranNo, wCageCodeIn)
-	UPDATE #sLocCompList SET wSettleTranNo =  CAST(wCompNoMain  as varchar(2)) + '_' + @pYearMth + '_M' + @pLineGrp 
+	UPDATE #sLocCompList SET wSettleTranNo =  CAST(wCompNoMain  as varchar(2)) + '_' + @pYearMth + '_M' + @sLineGrp_Replace 
 	UPDATE #sLocCompList SET wSettleCageCodeIn =  CAST(wCompNoMain  as varchar(2)) + '00000001'
 
 --Select wLocationGrp, wCompNo, wCompNoMain, wMainCompNo_Share, wMainCompNo_NonShare, wLastCompNo_Share, wLastCompNo_NonShare, wSettleTranNo, wSettleCageCodeIn, wCName from #sLocCompList lc Order by lc.wLocationGrp, lc.wCompNo
@@ -1674,7 +1675,7 @@ Print convert(varchar(30), getdate(),121);
 		EXEC spaGetRowID @sCompNoMain, 'eSettleTranDTl_TryRun', @sRecCount, @rtn = @sRID output;
 		SET @sStartRID = @sRID - (@sRecCount-1)
 		Insert into eSettleTranDtl_TryRun
-				(RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wAgentCodeIn, wDnAgentCodeIn, 
+				(RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wSettleCageCodeIn, wAgentCodeIn, wDnAgentCodeIn, 
 				wTableType, wCurrCode, wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal, 
 				wC_RollOrg, wC_Roll, wC_CommRate, wC_DrinkRate, wC_Comm, wC_Drink, wS_RollOrg, wS_Roll, wS_CommRate, wS_DrinkRate, wS_Comm, wS_Drink, wI_RollOrg, wI_Roll, wI_CommRate, 
 				wI_DrinkRate, wI_Comm, wI_Drink, wCI_CommRate, wCI_DrinkRate, wCI_RollOrg, wCI_Roll, wCI_Comm, wCI_Drink, wBFDrink, wBFDrinkDeduct, wBFExp, wBFExpDeduct, 
@@ -1685,7 +1686,7 @@ Print convert(varchar(30), getdate(),121);
 				wDrinkToCashRate, wLocationGrp,wPlayType,wChipCode,wCustType,wShowType, 
 				wC_CommOrg, wC_DrinkOrg, wS_CommOrg, wS_DrinkOrg, wI_CommOrg, wI_DrinkOrg, wCI_CommOrg, wCI_DrinkOrg)
 			Select @sStartRID + (ROW_NUMBER() over (order by RowID)) as RowID, 
-				wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wAgentCodeIn, wDnAgentCodeIn, 
+				wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wSettleCageCodeIn, wAgentCodeIn, wDnAgentCodeIn, 
 				wTableType, wCurrCode, wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal,
 				wC_RollOrg, wC_Roll, wC_CommRate, wC_DrinkRate, wC_Comm, wC_Drink, wS_RollOrg, wS_Roll, wS_CommRate, wS_DrinkRate, wS_Comm, wS_Drink, wI_RollOrg, wI_Roll, wI_CommRate, 
 				wI_DrinkRate, wI_Comm, wI_Drink, wCI_CommRate, wCI_DrinkRate, wCI_RollOrg, wCI_Roll, wCI_Comm, wCI_Drink, wBFDrink, wBFDrinkDeduct, wBFExp, wBFExpDeduct, 
@@ -5439,7 +5440,7 @@ goto SPReturn;
 							----
 						From #sBFDrinkList
 						Group by wCompNo, wCageCodeIn, wAgentCodeIn) as b 
-				   on b.wCompNo=m.wCompNo And b.wAgentCodeIn=m.wAgentCodeIn
+				   on b.wCompNo=m.wCompNo AND b.wCageCodeIn = m.wCageCodeIn And b.wAgentCodeIn=m.wAgentCodeIn
 			Where b.wCompNo is not null
 
 		---- update Free Expense to Drink, Total Normal Expense (include free expense [負Expense]), Total Card Expense
@@ -5522,7 +5523,7 @@ goto SPReturn;
 					 wExpRemainFinal_Card= round(isnull(b.wExpRemainFinal_Card,0) + ISNULL(c.wDrink_NegativeRemainFinal_Card,0),0)
 			From #sMthEndLst m 
 			Left Join 
-				(Select lc.wLastCompNo_Share as wCompNo, wAgentCodeIn, 
+				(Select lc.wLastCompNo_Share as wCompNo, lc.wLastCageCodeIn_Share AS wCageCodeIn, wAgentCodeIn, 
 						round(SUM((CASE WHEN wType='BF_EXP' And wExpGroup != 'UO' THEN wExpShareRemain+ wExpNonShareRemain ELSE 0 END)),2) as wBFExpRemain_Normal,
 						round(SUM((CASE WHEN wType='BF_EXP' And wExpGroup = 'UO' THEN wExpShareRemain+ wExpNonShareRemain ELSE 0 END)),2) as wBFExpRemain_Card,
 						round(SUM((CASE WHEN wType='BF_EXP' And wExpGroup != 'UO' THEN wExpShareRemain_Final+ wExpNonShareRemain_Final ELSE 0 END)),2) as wBFExpRemainFinal_Normal,
@@ -5532,12 +5533,12 @@ goto SPReturn;
 						round(SUM((CASE WHEN wType='CUR_EXP' And wExpGroup != 'UO' THEN wExpShareRemain_Final+ wExpNonShareRemain_Final ELSE 0 END)),2) as wExpRemainFinal_Normal,
 						round(SUM((CASE WHEN wType='CUR_EXP' And wExpGroup = 'UO' THEN wExpShareRemain_Final+ wExpNonShareRemain_Final ELSE 0 END)),2) as wExpRemainFinal_Card
 					From #sExpSummaryList e
-					INNER JOIN (SELECT wLocationGrp,wLastCompNo_Share FROM 	#sLocCompList GROUP BY wLocationGrp,wLastCompNo_Share)
+					INNER JOIN (SELECT wLocationGrp,wLastCompNo_Share, wLastCageCodeIn_Share FROM 	#sLocCompList GROUP BY wLocationGrp,wLastCompNo_Share, wLastCageCodeIn_Share)
 					lc ON e.wLocationGrp = lc.wLocationGrp
 					 Where wType In ('BF_EXP','CUR_EXP') And wFreeExp='N' And wCompNo Not In (Select wCompNo From #sLocCompList Where wDrinkGrp=1) 
-					Group by wAgentCodeIn,lc.wLastCompNo_Share
+					Group by wAgentCodeIn,lc.wLastCompNo_Share, lc.wLastCageCodeIn_Share
 				 union all
-				 Select lc.wLastCompNo_NonShare as wCompNo, wAgentCodeIn, 
+				 Select lc.wLastCompNo_NonShare as wCompNo, lc.wLastCageCodeIn_NonShare AS wCageCodeIn, wAgentCodeIn, 
 						round(SUM((CASE WHEN wType='BF_EXP' And wExpGroup != 'UO' THEN wExpShareRemain+ wExpNonShareRemain ELSE 0 END)),2) as wBFExpRemain_Normal,
 						round(SUM((CASE WHEN wType='BF_EXP' And wExpGroup = 'UO' THEN wExpShareRemain+ wExpNonShareRemain ELSE 0 END)),2) as wBFExpRemain_Card,
 						round(SUM((CASE WHEN wType='BF_EXP' And wExpGroup != 'UO' THEN wExpShareRemain_Final+ wExpNonShareRemain_Final ELSE 0 END)),2) as wBFExpRemainFinal_Normal,
@@ -5547,46 +5548,46 @@ goto SPReturn;
 						round(SUM((CASE WHEN wType='CUR_EXP' And wExpGroup != 'UO' THEN wExpShareRemain_Final+ wExpNonShareRemain_Final ELSE 0 END)),2) as wExpRemainFinal_Normal,
 						round(SUM((CASE WHEN wType='CUR_EXP' And wExpGroup = 'UO' THEN wExpShareRemain_Final+ wExpNonShareRemain_Final ELSE 0 END)),2) as wExpRemainFinal_Card
 					From #sExpSummaryList e 
-					INNER JOIN (SELECT wLocationGrp,wLastCompNo_NonShare FROM 	#sLocCompList GROUP BY wLocationGrp,wLastCompNo_NonShare)
+					INNER JOIN (SELECT wLocationGrp,wLastCompNo_NonShare, wLastCageCodeIn_NonShare FROM 	#sLocCompList GROUP BY wLocationGrp,wLastCompNo_NonShare, wLastCageCodeIn_NonShare)
 					lc ON e.wLocationGrp = lc.wLocationGrp
 					Where wType In ('BF_EXP','CUR_EXP') And wFreeExp='N' And wCompNo In (Select wCompNo From #sLocCompList Where wDrinkGrp=1)
-					Group by wAgentCodeIn,lc.wLastCompNo_NonShare
+					Group by wAgentCodeIn,lc.wLastCompNo_NonShare, lc.wLastCageCodeIn_NonShare
 
 				) as b
-				on b.wCompNo=m.wCompNo And b.wAgentCodeIn=m.wAgentCodeIn
+				on b.wCompNo=m.wCompNo AND b.wCageCodeIn = m.wCageCodeIn And b.wAgentCodeIn=m.wAgentCodeIn
 			Left Join 
-				(Select lc.wLastCompNo_Share as wCompNo, wAgentCodeIn, 
+				(Select lc.wLastCompNo_Share as wCompNo, lc.wLastCageCodeIn_Share AS wCageCodeIn, wAgentCodeIn, 
 						round(SUM(wDrinkShare_NegativeRemain + wDrinkNonShare_NegativeRemain),2) * -1 as wDrink_NegativeRemain_Normal,
 						round(SUM(wDrinkShare_NegativeRemain_Final + wDrinkNonShare_NegativeRemain_Final),2) * -1 as wDrink_NegativeRemainFinal_Normal,
 						0 as wDrink_NegativeRemain_Card, 0 as wDrink_NegativeRemainFinal_Card
 					From #sCommList e
-					INNER JOIN (SELECT wLocationGrp,wLastCompNo_Share FROM 	#sLocCompList GROUP BY wLocationGrp,wLastCompNo_Share)
+					INNER JOIN (SELECT wLocationGrp,wLastCompNo_Share, wLastCageCodeIn_Share FROM 	#sLocCompList GROUP BY wLocationGrp,wLastCompNo_Share, wLastCageCodeIn_Share)
 					lc ON e.wLocationGrp = lc.wLocationGrp
 					Where wDrinkShare+ wDrinkNonShare < 0 
 						And wCompNo Not In (Select wCompNo From #sLocCompList Where wDrinkGrp=1) 
-					Group by wAgentCodeIn,lc.wLastCompNo_Share
+					Group by wAgentCodeIn,lc.wLastCompNo_Share, lc.wLastCageCodeIn_Share
 				 union all
-				 Select lc.wLastCompNo_NonShare as wCompNo, wAgentCodeIn, 
+				 Select lc.wLastCompNo_NonShare as wCompNo, lc.wLastCageCodeIn_NonShare AS wCageCodeIn, wAgentCodeIn, 
 						round(SUM(wDrinkShare_NegativeRemain + wDrinkNonShare_NegativeRemain),2) * -1 as wDrink_NegativeRemain_Normal,
 						round(SUM(wDrinkShare_NegativeRemain_Final + wDrinkNonShare_NegativeRemain_Final),2) * -1 as wDrink_NegativeRemainFinal_Normal,
 						0 as wDrink_NegativeRemain_Card, 0 as wDrink_NegativeRemainFinal_Card
 					From #sCommList e
-					INNER JOIN (SELECT wLocationGrp,wLastCompNo_NonShare FROM 	#sLocCompList GROUP BY wLocationGrp,wLastCompNo_NonShare)
+					INNER JOIN (SELECT wLocationGrp,wLastCompNo_NonShare, wLastCageCodeIn_NonShare FROM 	#sLocCompList GROUP BY wLocationGrp,wLastCompNo_NonShare, wLastCageCodeIn_NonShare)
 					lc ON e.wLocationGrp = lc.wLocationGrp
 					WHERE wDrinkShare+ wDrinkNonShare < 0 
 						And wCompNo In (Select wCompNo From #sLocCompList Where wDrinkGrp=1)
-					Group by wAgentCodeIn,lc.wLastCompNo_NonShare
+					Group by wAgentCodeIn,lc.wLastCompNo_NonShare, lc.wLastCageCodeIn_NonShare
 				) as c 
-				on c.wCompNo=m.wCompNo And c.wAgentCodeIn=m.wAgentCodeIn
+				on c.wCompNo=m.wCompNo AND c.wCageCodeIn = m.wCageCodeIn And c.wAgentCodeIn=m.wAgentCodeIn
 			Left Join 
-				(Select lc.wLastCompNo_Share as wCompNo, wAgentCodeIn, 
+				(Select lc.wLastCompNo_Share as wCompNo, lc.wLastCageCodeIn_Share AS wCageCodeIn, wAgentCodeIn, 
 						round(SUM(wComm - wCommExpSettle - wCommBFExpSettle - wCommPenaltySettle - wCommExternalExpSettle),2) * -1 as wComm_NegativeRemainFinal_Normal
 					From #sCommList b 
-					INNER JOIN (SELECT wLocationGrp,wLastCompNo_Share FROM 	#sLocCompList GROUP BY wLocationGrp,wLastCompNo_Share)
+					INNER JOIN (SELECT wLocationGrp,wLastCompNo_Share, wLastCageCodeIn_Share FROM 	#sLocCompList GROUP BY wLocationGrp,wLastCompNo_Share, wLastCageCodeIn_Share)
 					lc ON b.wLocationGrp = lc.wLocationGrp
-					Group by wAgentCodeIn,lc.wLastCompNo_Share Having round(sum(wComm - wCommExpSettle - wCommBFExpSettle - wCommPenaltySettle - wCommExternalExpSettle),2)<0
+					Group by wAgentCodeIn,lc.wLastCompNo_Share, lc.wLastCageCodeIn_Share Having round(sum(wComm - wCommExpSettle - wCommBFExpSettle - wCommPenaltySettle - wCommExternalExpSettle),2)<0
 				) as ncomm
-				on ncomm.wCompNo=m.wCompNo And ncomm.wAgentCodeIn=m.wAgentCodeIn
+				on ncomm.wCompNo=m.wCompNo AND ncomm.wCageCodeIn = m.wCageCodeIn And ncomm.wAgentCodeIn=m.wAgentCodeIn
 			Where b.wCompNo is not null or c.wCompNo is not null or ncomm.wCompNo is not null
 
 --select 'A', wExpRemain, wExpRemainFinal_Normal, wExpRemainFinal_Card, * from #sMthEndLst;
@@ -6143,7 +6144,7 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 	step 13  -> Create Record to DB
 	****************************************************/	
 	SET @sCurDateTime = getdate();
-	Set @sSettleTranNo = CAST(@sCompNoMain as varchar(2)) + '_' + @pYearMth + '_M' + @pLineGrp; 
+	Set @sSettleTranNo = CAST(@sCompNoMain as varchar(2)) + '_' + @pYearMth + '_M' + @sLineGrp_Replace; 
 	---------------------------------
     -- Create Record or Preview
 	DECLARE @sBeginTranCount INT
@@ -6177,7 +6178,7 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 				---
 
 				Insert into eSettleTranDtl
-						(RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wAgentCodeIn, wDnAgentCodeIn, 
+						(RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wSettleCageCodeIn, wAgentCodeIn, wDnAgentCodeIn, 
 						 wTableType, wCurrCode, wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal,
 						 wC_RollOrg, wC_Roll, wC_CommRate, wC_DrinkRate, wC_Comm, wC_Drink, 
 						 wS_RollOrg, wS_Roll, wS_CommRate, wS_DrinkRate, wS_Comm, wS_Drink, 
@@ -6190,7 +6191,7 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 						 wFxRateCurrToHKD, wFxRateDivideCurrToHKD, wCommissionCutoffHKD, wUpdBy, wUpdDt, wPlayType,wChipCode,wCustType, wShowType,
 						 wC_CommOrg, wC_DrinkOrg, wS_CommOrg, wS_DrinkOrg, wI_CommOrg, wI_DrinkOrg, wCI_CommOrg, wCI_DrinkOrg)
 					Select @sStartRID +wRowId, 
-						 mc.wCompNoMain, mc.wSettleCageCodeIn, mc.wSettleTranNo, @pYearMth, @sSettleDate, @sCurDateTime, '3', 'M', e.wCompNo, e.wAgentCodeIn, wDnAgentCodeIn, 
+						 mc.wCompNoMain, mc.wSettleCageCodeIn, mc.wSettleTranNo, @pYearMth, @sSettleDate, @sCurDateTime, '3', 'M', e.wCompNo, e.wCageCodeIn, e.wAgentCodeIn, wDnAgentCodeIn, 
 						 wTableType, wCurrCode, wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal,
 						 wC_RollOrg, wC_Roll, wC_CommRate, wC_DrinkRate, wC_Comm, wC_Drink, 
 						 wS_RollOrg, wS_Roll, wS_CommRate, wS_DrinkRate, wS_Comm, wS_Drink, 
@@ -6742,7 +6743,7 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 				---
 				--SELECT * FROM #sMthEndLst ORDER BY wRowId RETURN				
 				Insert into eSettleTranDtl_TryRun
-					(RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wAgentCodeIn, wDnAgentCodeIn, 
+					(RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wSettleCageCodeIn, wAgentCodeIn, wDnAgentCodeIn, 
 						wTableType, wCurrCode, wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal,
 						wC_RollOrg, wC_Roll, wC_CommRate, wC_DrinkRate, wC_Comm, wC_Drink, 
 						wS_RollOrg, wS_Roll, wS_CommRate, wS_DrinkRate, wS_Comm, wS_Drink, 
@@ -6756,7 +6757,7 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 						wFxRateCurrToHKD, wFxRateDivideCurrToHKD, wCommissionCutoffHKD, wUpdBy, wUpdDt, wPlayType,wChipCode,wCustType,wShowType,
 						wC_CommOrg, wC_DrinkOrg, wS_CommOrg, wS_DrinkOrg, wI_CommOrg, wI_DrinkOrg, wCI_CommOrg, wCI_DrinkOrg)
 				Select @sStartRID +wRowId, 
-						mc.wCompNoMain, mc.wSettleCageCodeIn, mc.wSettleTranNo, @pYearMth, @sSettleDate, @sCurDateTime, '3', 'M', e.wCompNo, e.wAgentCodeIn, wDnAgentCodeIn, 
+						mc.wCompNoMain, mc.wSettleCageCodeIn, mc.wSettleTranNo, @pYearMth, @sSettleDate, @sCurDateTime, '3', 'M', e.wCompNo, e.wCageCodeIn, e.wAgentCodeIn, wDnAgentCodeIn, 
 						wTableType, e.wCurrCode, wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal,
 						wC_RollOrg, wC_Roll, wC_CommRate, wC_DrinkRate, wC_Comm, wC_Drink, 
 						wS_RollOrg, wS_Roll, wS_CommRate, wS_DrinkRate, wS_Comm, wS_Drink, 

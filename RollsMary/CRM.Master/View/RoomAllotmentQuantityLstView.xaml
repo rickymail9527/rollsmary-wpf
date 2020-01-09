@@ -7,55 +7,39 @@
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-        <convert:CRMStatusConverter x:Key="StatusConverterKey" />
-        <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
-        <convert:MultiBooleanConverter x:Key="MultiBooleanConverter" />
         <convert:BoolYNConverter x:Key="BoolYNConverter" />
+        <convert:MultiBooleanConverter x:Key="MultiBooleanConverter" />
+        <convert:CRMStatusConverter x:Key="StatusConverterKey" />
     </local:BaseCore.Resources>
+
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock
-                DockPanel.Dock="Top"
-                Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.typeROOMALLOTMENTQUANTITYLST_Core}" />
-            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
-            <uc:UcPagerView
-                DockPanel.Dock="Bottom"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeROOMALLOTMENTQUANTITYLST_Core}" />
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM, Mode=OneWay}" />
+            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM, Mode=OneWay}" />
             <b:ListViewEx
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                 b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                b:GridViewSort.PagerObj="{Binding RelativeSource={RelativeSource Self}}"
-                ItemsSource="{Binding RoomAllotmentQuantityResultData}"
-                VirtualizingPanel.IsVirtualizing="False"
+                ItemsSource="{Binding RoomAllotmentQuantityLst, Mode=OneWay}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
-                SelectionMode="Single"
-                Tag="RoomAllotmentQuantityData">
+                VirtualizingPanel.ScrollUnit="Pixel">
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button
-                                            Command="{Binding Path=DataContext.EditRoomAllotmentQuantity, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
-                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                        <Button
-                                            Command="{Binding Path=DataContext.RemoveRoomAllotmentQuantity, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                            CommandParameter="{Binding}"
-                                            Style="{StaticResource ButtonStyle_ListView_Del}">
+                                        <Button Command="{Binding Path=DataContext.EditRoomAllotmentQuantityCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button Command="{Binding Path=DataContext.RemoveRoomAllotmentQuantityCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}">
                                             <Button.IsEnabled>
                                                 <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
-                                                    <Binding Path="wStatus" Converter="{StaticResource CRMStatusIsDisableKey}" />
-                                                    <Binding Path="wIsSpecialDate" Converter="{StaticResource BoolYNConverter}" />
+                                                    <Binding Path="wStatus" Converter="{Comparison}" ConverterParameter="A" />
+                                                    <Binding Path="wIsSpecialDate" Converter="{Comparison}" ConverterParameter="Y" />
                                                 </MultiBinding>
                                             </Button.IsEnabled>
                                         </Button>
@@ -64,15 +48,9 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  酒店名稱  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wHotelName"
-                            DisplayMemberBinding="{Binding wHotelName}"
-                            Header="{x:Static lang:Lang.txtQueryHotelName}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wHotelName" DisplayMemberBinding="{Binding wHotelName}" Header="{x:Static lang:Lang.txtQueryHotelName}" />
                         <!--  房間類型  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wRoomName"
-                            DisplayMemberBinding="{Binding wRoomName}"
-                            Header="{x:Static lang:Lang.txtQueryRoomName}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wRoomName" DisplayMemberBinding="{Binding wRoomName}" Header="{x:Static lang:Lang.txtQueryRoomName}" />
                         <!--  房間配額名稱  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wRoomAllotmentName}" Header="{x:Static lang:Lang.txtQueryRoomAllotmentName}" />
                         <!--  特別日子  -->
@@ -88,30 +66,15 @@
                         <!--  結束日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wEndDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryEndDt}" />
                         <!--  狀態  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wStatus"
-                            DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}"
-                            Header="{x:Static lang:Lang.txtQueryStatus}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wStatus" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}" Header="{x:Static lang:Lang.txtQueryStatus}" />
                         <!--  排序  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wSeqNo"
-                            DisplayMemberBinding="{Binding wSeqNo}"
-                            Header="{x:Static lang:Lang.txtQuerySeqNo}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wSeqNo" DisplayMemberBinding="{Binding wSeqNo}" Header="{x:Static lang:Lang.txtQuerySeqNo}" />
                         <!--  建立日期  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wCrtDt"
-                            DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
-                            Header="{x:Static lang:Lang.txtQueryCrtDt}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wCrtDt" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryCrtDt}" />
                         <!--  經手人  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wUpdByCName"
-                            DisplayMemberBinding="{Binding wUpdByCName}"
-                            Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                         <!--  經手日期  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wUpdDt"
-                            DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
-                            Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wUpdDt" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         <!--  週一  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wMonQty}" Header="{x:Static lang:Lang.txtQueryMonQty}" />
                         <!--  週二  -->
@@ -127,10 +90,7 @@
                         <!--  週日  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wSunQty}" Header="{x:Static lang:Lang.txtQuerySunQty}" />
                         <!--  服務櫃台  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wCounterRidByName"
-                            DisplayMemberBinding="{Binding wCounterRidByName}"
-                            Header="{x:Static lang:Lang.txtQueryCounterRidByName}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wCounterRidByName" DisplayMemberBinding="{Binding wCounterRidByName}" Header="{x:Static lang:Lang.txtQueryCounterRidByName}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

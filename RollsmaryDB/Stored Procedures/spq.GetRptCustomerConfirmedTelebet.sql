@@ -40,14 +40,25 @@ BEGIN
 	RETURN;
 	--*/
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDateTime)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFmDateTime)
 
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchBPlayTran  VARCHAR(1);
+
+
+		SET @sTable = 'eBPlayTran';
+		SET @sDateTime = @pFmDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchBPlayTran  OUTPUT;	--varchar(1)
     ;With cteAllBPlayTran AS
     (
 	   SELECT wRefNo, wTelebetSessionID FROM dbo.eBPlayTran AS ebpt
 	   UNION ALL
-	   SELECT wRefNo, wTelebetSessionID FROM arch.vwBPlayTran AS vbpt WHERE @sUseArch = 'Y'
+	   SELECT wRefNo, wTelebetSessionID FROM arch.vwBPlayTran AS vbpt WHERE @sUseArchBPlayTran  = 'Y'
     )
     SELECT
 	   mctl.RowID,

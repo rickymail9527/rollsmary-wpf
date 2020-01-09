@@ -21,7 +21,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    DECLARE @sUseArch VARCHAR(1);
+    --DECLARE @sUseArch VARCHAR(1);
 
     --   --返回的table
     --DECLARE  @sRtnTable AS TABLE (
@@ -41,31 +41,35 @@ BEGIN
     --RETURN;
 
 
-    DECLARE
-	   @sCurYearMth		   VARCHAR(6),
-	   @sCurDateTime		   DATETIME2(7),
-	   @sCurMonthStartDateTime  DATETIME2(7),
-	   @sCurMonthEndDateTime	   DATETIME2(7),
-	   @sCurMonthStartDate	   DATE,
-	   @sCurMonthEndDate	   DATE,
-	   @sIsCurrent			   VARCHAR(1)	  = 'Y',
-	   @sTeamMemberCnt		   INT,
-	   @sTotalAgentCnt		   INT,
-	   @sTotalRollingHKD	   NUMERIC(18, 4),
-	   @sDefaultMainCompNo	   INT		  = 95, --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
-	   @sDefaultMainCageCodeIn  VARCHAR(14)	  = '9500000001',
-	   @sCurYearMthBeforeSixMth VARCHAR(6),
-	   @sCurYearMthFm		   DATETIME2,
-	   @sCurYearMthTo		   DATETIME2,
-	   @sGroupID			   NVARCHAR(100), --AGENT / PLAYER
-	   @sLeaderRid			   BIGINT; 
+	DECLARE @sCurYearMth VARCHAR(6),
+			@sCurDateTime DATETIME2(7),
+			@sCurMonthStartDateTime DATETIME2(7),
+			@sCurMonthEndDateTime DATETIME2(7),
+			@sCurMonthStartDate DATE,
+			@sCurMonthEndDate DATE,
+			@sIsCurrent VARCHAR(1) = 'Y',
+			@sTeamMemberCnt INT,
+			@sTotalAgentCnt INT,
+			@sTotalRollingHKD NUMERIC(18, 4),
+			@sDefaultMainCompNo INT = 95, --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
+			@sDefaultMainCageCodeIn VARCHAR(14) = '9500000001',
+			@sCurYearMthBeforeSixMth VARCHAR(6),
+			@sCurYearMthFm DATETIME2,
+			@sCurYearMthTo DATETIME2,
+			@sGroupID NVARCHAR(100),      --AGENT / PLAYER
+			@sLeaderRid BIGINT,
+			@sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheAgentContact VARCHAR(1),
+			@sUseArcheIOUTran VARCHAR(1),
+			@sUseArcheSpecialIOUTran VARCHAR(1);
 
     --跟進戶口連下線
     CREATE TABLE #sTmpAgentFollow (
 	   [wTeamRID]		 BIGINT,
 	   [wGroupID]		 NVARCHAR(100),
 	   [wUsrRiD]		 BIGINT,
-	   [wRole]		 VARCHAR(10),
+	   [wRole]		 VARCHAR(30),
 	   [wLvlAgentCodeIn] VARCHAR(14),
 	   [wAgentCodeIn]	 VARCHAR(14),
 	   [wIsFollow]		 VARCHAR(1)
@@ -224,6 +228,23 @@ BEGIN
 	    @sIsCurrent = wIsCurrent
     FROM dbo.fnGetMD_MthPeriod(@pYearMth);
 
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@sCurMonthEndDate,'1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheIOUTran OUTPUT;
+
+		SET @sTable = 'eSpecialIOUTran';
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheSpecialIOUTran OUTPUT;
+
+		SET @sTable = 'eAgentContact';
+		SET @sDateTime = @sCurMonthStartDateTime;
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheAgentContact OUTPUT;
+
     SELECT @sGroupID = mt.wGroupID, @pTeamRID = mt.wOrgRID
     FROM dbo.mTeam mt
     INNER JOIN dbo.eTeamMembers AS etm ON etm.wTeamRID = mt.RowID
@@ -238,7 +259,7 @@ BEGIN
 
     SELECT TOP 1 @sLeaderRid = etm.wUsrRID FROM dbo.eTeamMembers AS etm WHERE etm.wTeamRID = @pTeamRID AND etm.wStatus = 'A' AND etm.wRole = 'LEADER';
 
-    SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'));
+    --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'));
 
 
     --當前所有貨幣換成港幣的匯率
@@ -454,7 +475,7 @@ BEGIN
 			 (DATEDIFF(DAY, iou.wCurDateTime, @sCurMonthEndDate) - ISNULL(iou.wCreditDay, 0) + 1) AS wDayPassed
 		  FROM #sTmpAgentListAmt tala
 		  INNER JOIN dbo.eIOUTran iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
-											  AND iou.wTranType IN ('SO', 'IO', 'CIO')
+											  AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 											  AND (	iou.wLastSettleDate > @sCurMonthEndDate
 													OR iou.wStatus = 'O'
 												 )
@@ -470,9 +491,9 @@ BEGIN
 			 ) AS wIsOverdue,
 			 (DATEDIFF(DAY, aiou.wCurDateTime, @sCurMonthEndDate) - ISNULL(aiou.wCreditDay, 0) + 1) AS wDayPassed
 		  FROM #sTmpAgentListAmt tala
-		  INNER JOIN arch.vwIOUTran aiou WITH (NOLOCK) ON dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+		  INNER JOIN arch.vwIOUTran aiou WITH (NOLOCK) ON @sUseArcheIOUTran = 'Y'
 												AND tala.wAgentCodeIn = aiou.wAgentCodeIn
-												AND aiou.wTranType IN ('SO', 'IO', 'CIO')
+												AND aiou.wTranType IN ('SO', 'IO', 'CIO','PO')
 												AND (   aiou.wLastSettleDate > @sCurMonthEndDate
 													   OR aiou.wStatus = 'O'
 												    )
@@ -597,7 +618,7 @@ BEGIN
     BEGIN
 	   --判斷Agent是否接觸過
 
-	   SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
+	   --SELECT @sUseArch = dbo.fnGetUseArch(@sCurMonthStartDateTime);
 	   WITH cteAgentContactCurrentMonth AS
 	   (
 		  SELECT ac.wAgentCodeIn
@@ -611,7 +632,7 @@ BEGIN
 		  SELECT ac.wAgentCodeIn
 		  FROM arch.vwAgentContact ac
 		  INNER JOIN #sTmpAgentList_KPI tal ON tal.wAgentCodeIn = ac.wAgentCodeIn
-		  WHERE @sUseArch = 'Y'
+		  WHERE @sUseArcheAgentContact = 'Y'
 			   AND ac.wContactDateTime
 			   BETWEEN @sCurMonthStartDateTime AND @sCurMonthEndDateTime
 			   AND ac.wStatus = 'A'
@@ -1006,7 +1027,7 @@ BEGIN
 		  (	 SELECT SUM(eit.wAmountHKD) AS wAmountHKD
 			 FROM dbo.eIOUTran AS eit
 			 INNER JOIN #sTmpAllTeamFollowAgent AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 				  AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -1014,11 +1035,11 @@ BEGIN
 			 SELECT SUM(eit.wAmountHKD) AS wAmountHKD
 			 FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 			 INNER JOIN #sTmpAllTeamFollowAgent AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
+			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
 				  AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
-				  AND dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+				  AND @sUseArcheAgentContact = 'Y'
 			 UNION ALL
 			 SELECT SUM(eit.wAmountHKD) AS wAmountHKD
 			 FROM dbo.eSpecialIOUTran AS eit
@@ -1035,7 +1056,7 @@ BEGIN
 				  AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
-				  AND dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+				  AND @sUseArcheSpecialIOUTran = 'Y'
 		  ) AS rtn
 	   ),
 		   cteAllMarker AS
@@ -1045,7 +1066,7 @@ BEGIN
 		  (	 SELECT SUM(eit.wAmountHKD) AS wAmountHKD
 			 FROM dbo.eIOUTran AS eit
 			 INNER JOIN #sTmpAllTeamFollowAgent AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 				  --AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -1053,11 +1074,11 @@ BEGIN
 			 SELECT SUM(eit.wAmountHKD) AS wAmountHKD
 			 FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 			 INNER JOIN #sTmpAllTeamFollowAgent AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
+			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
 				  --AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
-				  AND dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+				  AND @sUseArcheIOUTran = 'Y'
 			 UNION ALL
 			 SELECT SUM(eit.wAmountHKD) AS wAmountHKD
 			 FROM dbo.eSpecialIOUTran AS eit

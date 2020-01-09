@@ -11,7 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
 
-namespace RollsMary.WebAPILIMO.Controllers.V1 {
+namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
 
     public class ApiLIMOController : ApiController {
         LimoWebApiInfo _webApiInfo = new LimoWebApiInfo();
@@ -19,6 +19,7 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
         private string __dtFormat = "yyyy-MM-dd HH:mm:ss";
         private string __dFormat = "yyyy-MM-dd";
         private string __dtFormat_detail = "yyyy-MM-dd HH:mm:ss.fff";
+        private string __dtFormat_full = "yyyy-MM-dd HH:mm:ss.fffffff";
 
         [HttpPost]
         public string GetVersion() {
@@ -107,6 +108,8 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                     _rtn.agent_name = _info.wAgentCName;
                     _rtn.agent_tel = _info.wTel;
                     _rtn.agent_type = _info.wAccountType;
+                    /*_rtn.agent_tiers = _info.wAgentTiers*/
+                    ;
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
                 }
@@ -163,13 +166,16 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                 AgentCodeOld = _item.AgentCodeOld,
                                 AgentCodeSrc = _item.AgentCodeSrc,
                                 LineGrp = _item.LineGrp,
+                                Sex = _item.Sex.ToString(),
                                 IsShareholder = _item.IsShareholder,
                                 AgentLevel = _item.AgentLevel.GetValueOrDefault(),
                                 MarketLevelType = _item.MarketLevelType,
                                 StopExp = _item.StopExp.ToString(),
                                 PhoneNo = _item.PhoneNo,
                                 Status = _item.Status.ToString(),
-                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat),
+                                //2019-01-31 因有OP#24942, OP#25336  bug， 爲避免出錯，時間加上毫秒 __dtFormat --> __dtFormat_detail
+                                //2019-07-07 ____dtFormat_detail --> __dtFormat_full
+                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat_full),
                                 AccountType = _item.wAccountType,
                                 IsNewAccount = (System.DateTime.UtcNow.AddHours(8).Subtract((DateTime)_item.wCreateDate).Days < 15) ? "Y" : "N",
                                 AuthType = _item.wType,
@@ -185,6 +191,23 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                 HiddenBossName = _item.wHiddenBossName,
                                 wAuthIdentity = _item.wAuthIdentity,
                                 AgentType = _item.wAgentType,
+                                MthendName = _item.wMthendName,
+                                MthendSubname = _item.wMthendSubname,
+                                MthendCode = _item.wMthendCode,
+                                Arrears100Days = _item.wArrears100Days,
+                                MembershipDueDateTime = (_item.wMembershipDueDateTime == null) ? null : ((DateTime)_item.wMembershipDueDateTime).ToString(__dtFormat_full),
+                                MembershipLevelDueDateTime = (_item.wMembershipLevelDueDateTime == null) ? null : ((DateTime)_item.wMembershipLevelDueDateTime).ToString(__dtFormat_full),
+                                BigPlayer1000 = _item.wBigPlayer1000,
+                                BigPlayer3000 = _item.wBigPlayer3000,
+                                BigPlayer5000 = _item.wBigPlayer5000,
+                                AccountTypeName = _item.wAccountTypeName,
+                                AccountTypeSubName = _item.wAccountTypeSubName,
+                                IsAuthFreeCar = _item.wIsAuthFreeCar,
+                                IsAuthChargedCar = _item.wIsAuthChargedCar,
+                                DeFreezeGift = _item.wDeFreezeGift,
+                                DeFreezeService = _item.wDeFreezeService,
+                                FreezeGift = _item.wFreezeGift,
+                                FreezeService = _item.wFreezeService,
                                 RemarkHistoryList = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile.RemarkHistory>(),
                                 TelList = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile.TelModel>()
                             };
@@ -286,14 +309,18 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                 AgentCodeSrc = _item.AgentCodeSrc,
                                 AgentType = _item.wAgentType,
                                 LineGrp = _item.LineGrp,
+                                Sex = _item.Sex.ToString(),
                                 IsShareholder = _item.IsShareholder,
-                                AgentLevel = _item.AgentLevel,
+                                AgentLevel = _item.AgentLevel.GetValueOrDefault(),
                                 MarketLevelType = _item.MarketLevelType,
                                 StopExp = _item.StopExp.ToString(),
                                 PhoneNo = _item.PhoneNo,
                                 Status = _item.Status.ToString(),
-                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat),
+                                //2019-01-31 因有OP#24942, OP#25336  bug， 爲避免出錯，時間加上毫秒 __dtFormat --> __dtFormat_detail
+                                //2019-07-07 ____dtFormat_detail --> __dtFormat_full
+                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat_full),
                                 AccountType = _item.wAccountType,
+                                //AgentTeirs = _item.wAgentTiers,
                                 IsNewAccount = (System.DateTime.UtcNow.AddHours(8).Subtract((DateTime)_item.wCreateDate).Days < 15) ? "Y" : "N",
                                 AuthType = _item.wType,
                                 UpLvlAgentId = _item.wUpLvlAgentCodeIn,
@@ -307,8 +334,24 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                 IsPatron = _item.wIsPatron.ToString(),
                                 HiddenBossName = _item.wHiddenBossName,
                                 wAuthIdentity = _item.wAuthIdentity,
+                                MthendName = _item.wMthendName,
+                                MthendSubname = _item.wMthendSubname,
+                                MthendCode = _item.wMthendCode,
+                                Arrears100Days = _item.wArrears100Days,
+                                MembershipDueDateTime = (_item.wMembershipDueDateTime == null) ? null : ((DateTime)_item.wMembershipDueDateTime).ToString(__dtFormat_full),
+                                MembershipLevelDueDateTime = (_item.wMembershipLevelDueDateTime == null) ? null : ((DateTime)_item.wMembershipLevelDueDateTime).ToString(__dtFormat_full),
+                                BigPlayer1000 = _item.wBigPlayer1000,
+                                BigPlayer3000 = _item.wBigPlayer3000,
+                                BigPlayer5000 = _item.wBigPlayer5000,
+                                AccountTypeName = _item.wAccountTypeName,
+                                AccountTypeSubName = _item.wAccountTypeSubName,
+                                IsAuthFreeCar = _item.wIsAuthFreeCar,
+                                IsAuthChargedCar = _item.wIsAuthChargedCar,
 
-
+                                DeFreezeGift = _item.wDeFreezeGift,
+                                DeFreezeService = _item.wDeFreezeService,
+                                FreezeGift = _item.wFreezeGift,
+                                FreezeService = _item.wFreezeService,
                                 RemarkHistoryList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.RemarkHistory>(),
                                 TelList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.TelModel>()
                             };
@@ -387,29 +430,41 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
 
                     foreach (var _item in _info) {
                         // Check if it should create an new object
-                        if (_item.AgentId != _preAgentPeriod.AgentId || _item.Period != _preAgentPeriod.Period) {
+                        if (_item.wAgentId != _preAgentPeriod.AgentId || _item.wPeriod != _preAgentPeriod.Period) {
                             var _temp = new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling() {
-                                AgentId = _item.AgentId,
-                                Period = _item.Period,
-                                RollHeadCount = _item.RollHeadCount,
+                                AgentId = _item.wAgentId,
+                                Period = _item.wPeriod,
+                                RollHeadCount_Current = _item.wRollHeadCnt_Curr ?? 0,
+                                RollHeadCount_LastMth = _item.wRollHeadCnt_LastMth ?? 0,
+                                LocalRollingMth = _item.wLocalRollingMth,
+                                ForeignRollingMth = _item.wForeignRollingMth,
                                 RollList = new List<LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling>()
                             };
-                            if (_item.Date != null) {
+                            if (_item.wDate != null) {
                                 _temp.RollList.Add(new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling() {
-                                    Date = ((DateTime)_item.Date).ToString(__dFormat),
-                                    HKDRolling = _item.HKDRolling,
-                                    UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat)
+                                    Date = ((DateTime)_item.wDate).ToString(__dFormat),
+                                    RollHeadCount = _item.wRollHeadCnt ?? 0,
+                                    LocalRolling = _item.wLocalRolling,
+                                    ForeignRolling = _item.wForeignRolling,
+                                    //2019-01-31 OP#24942, OP#25336  戶口轉碼數Limo & Mary不一致， 經check原因是時間少傳了最後毫秒fff
+                                    //__dtFormat--> __dtFormat_detail
+                                    //2019-07-07 ____dtFormat_detail --> __dtFormat_full
+                                    UpdDatetime = ((DateTime)_item.wUpdDatetime).ToString(__dtFormat_full)
                                 });
                             }
                             _rtn.Data.Add(_temp);
                             _preAgentPeriod = _temp;
                         } else {
                             _preAgentPeriod.RollList.Add(new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling() {
-                                Date = ((DateTime)_item.Date).ToString(__dFormat),
-                                HKDRolling = _item.HKDRolling,
-                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat)
+                                Date = ((DateTime)_item.wDate).ToString(__dFormat),
+                                RollHeadCount = _item.wRollHeadCnt ?? 0,
+                                LocalRolling = _item.wLocalRolling,
+                                ForeignRolling = _item.wForeignRolling,
+                                //2019-01-31 OP#24942, OP#25336  戶口轉碼數Limo & Mary不一致， 經check原因是時間少傳了最後毫秒fff
+                                //__dtFormat--> __dtFormat_detail
+                                //2019-07-07 ____dtFormat_detail --> __dtFormat_full
+                                UpdDatetime = ((DateTime)_item.wUpdDatetime).ToString(__dtFormat_full)
                             });
-                            _preAgentPeriod.RollHeadCount += _item.RollHeadCount;
                         }
                     }
 
@@ -542,7 +597,8 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                 if (ModelState.IsValid) {
                     DateTime? _info = _webApiInfo.LIMO_GetLimoOrderMaxUpdDt(ref __errMsg);
                     if (__errMsg == "OK") {
-                        _rtn.maxUpdDt = _info == null ? null : ((DateTime)_info).ToString(__dtFormat_detail);
+                        ////2019-07-07 ____dtFormat_detail --> __dtFormat_full
+                        _rtn.maxUpdDt = _info == null ? null : ((DateTime)_info).ToString(__dtFormat_full);
                         _rtn.wSuccess = true;
                         _rtn.wMsg = "";
                     } else {
@@ -590,9 +646,9 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                             DeptRid = _item.wDeptRid,
                             Type = _item.wType,
                             Value = _item.wValue,
-                            CurDateTime = ((DateTime)_item.wCurDateTime).ToString(__dtFormat_detail),
+                            CurDateTime = ((DateTime)_item.wCurDateTime).ToString(__dtFormat_full),//2019-07-07 ____dtFormat_detail --> __dtFormat_full
                             UpdBy = _item.wUpdBy,
-                            UpdDt = ((DateTime)_item.wUpdDt).ToString(__dtFormat_detail),
+                            UpdDt = ((DateTime)_item.wUpdDt).ToString(__dtFormat_full),//2019-07-07 ____dtFormat_detail --> __dtFormat_full
                             Remark = _item.wRemark
 
                         };
@@ -636,9 +692,9 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                             CounterCd = _item.CounterCd,
                             CounterName = _item.CounterName,
                             SeqNo = _item.SeqNo,
-                            DateCreated = _item.DateCreated.ToString(__dtFormat_detail),
+                            DateCreated = _item.DateCreated.ToString(__dtFormat_full),//2019-07-07 ____dtFormat_detail --> __dtFormat_full
                             CreatedBy = _item.CreatedBy,
-                            DateUpdated = _item.DateUpdated.ToString(__dtFormat_detail),
+                            DateUpdated = _item.DateUpdated.ToString(__dtFormat_full),//2019-07-07 ____dtFormat_detail --> __dtFormat_full
                             UpdatedBy = _item.UpdatedBy,
                             State = _item.State,
                             CompNo = _item.CompNo,

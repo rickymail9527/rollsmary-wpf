@@ -37,7 +37,7 @@ AS
 	   IF @sIsOnline = 'N'
 	   BEGIN
 		  SELECT TOP 1 @sBatchID = RowID
-		  FROM dbo.eOfflineTranBatch
+		  FROM RollsMary_Offline.dbo.eOfflineTranBatch
 		  WHERE wStatus = 'O'
 		  ORDER BY wOfflineDateTime DESC
 	   END;
@@ -51,4 +51,5 @@ AS
 
         RETURN;
     END;
+
 GO

@@ -282,7 +282,7 @@ namespace RollsMary.BPlay.ViewModel {
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             switch (pFunctionCd) {
                 case ViewModelCode.BPLAY_DTL:
-                    Load_Data();
+                    Run_Base_Command(CommandLst.SearchCommand);
                     break;
             }
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);

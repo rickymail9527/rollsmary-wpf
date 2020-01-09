@@ -48,6 +48,10 @@ namespace RollsMary.Store.ViewModel {
             set { Set(() => CapitalTranLstResult, ref __CapitalTranLstResult, value); }
         }
         public ObservableCollection<GetIOU_OSListResult> IOU_OSListResult { get { return __IOU_OSListResult; } set { Set(() => IOU_OSListResult, ref __IOU_OSListResult, value); } }
+
+        private bool __iswMIType = false;
+        public bool IswMIType { get { return __iswMIType; } set { Set(() => IswMIType, ref __iswMIType, value); } }
+
         private struct CapitalAction {
             public const string WITHDRAWAL = "WITHDRAWAL";
             public const string DEPOSIT = "DEPOSIT";
@@ -581,6 +585,7 @@ namespace RollsMary.Store.ViewModel {
                                 wMType = wMType,
                                 wRate = (decimal)CapitalTranResult.wRate,
                                 wDayIssueInterest = (short)CapitalTranResult.wDayIssueInterest,
+                                wMIType = IswMIType ? "PHP_XIGANG" : "",
                                 wTelbSessionID = CapitalTranResult.wTelbSessionID,
                                 wTelebetRid = CapitalTranResult.wTelebetRid,
                                 wTelebetSessionID = CapitalTranResult.wTelebetSessionID,
@@ -696,6 +701,7 @@ namespace RollsMary.Store.ViewModel {
                                 wMType = wMType,
                                 wRate = (decimal)CapitalTranResult.wRate,
                                 wDayIssueInterest = (short)DateTime.UtcNow.AddHours(8).Day,
+                                wMIType = IswMIType ? "PHP_XIGANG" : "",
                                 wTelbSessionID = CapitalTranResult.wTelbSessionID,
                                 wTelebetRid = CapitalTranResult.wTelebetRid,
                                 wTelebetSessionID = CapitalTranResult.wTelebetSessionID,
@@ -729,6 +735,7 @@ namespace RollsMary.Store.ViewModel {
                                 wForeignRefNo = CapitalTranResult.wForeignRefNo,
                                 wOperateRefNo = CapitalTranResult.wOperateRefNo,
                                 wDayIssueInterest = (short)CapitalTranResult.wDayIssueInterest,
+                                wMIType = IswMIType ? "PHP_XIGANG" : "",
                                 wRate = (decimal)CapitalTranResult.wRate,
                                 wMType = wMType,
                                 wIOURefNo = CapitalTranResult.wIOURefNo,
@@ -745,6 +752,7 @@ namespace RollsMary.Store.ViewModel {
                 }
                 #endregion
                 pTCM.pTM = pTM;
+
                 bool _RtnResult = Set_Transfer(ref pTCM, true);
                 //__CustomerRID = pTCM.TransferCentreResult.Where(x => x.wTranType == CapitalTranResult.wTranType).FirstOrDefault().wCustomerRID.ToString();
                 if (_RtnResult && this.capitalType == 'S') {
@@ -788,39 +796,42 @@ namespace RollsMary.Store.ViewModel {
         }
 
         private async void BecomeShareHolderSMS() {
-            GetCreditTranCapitalAmtRt pCreditTranCapitalAmtRt = new GetCreditTranCapitalAmtRt() {
-                pAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                pCurrCode = UcAmountVM.wCurrCode,
-                pStatus = 'O'
-            };
-            GetCreditTranCapitalAmtRp _u = await __repository.GetCreditTranCapitalAmtAsync(pCreditTranCapitalAmtRt);
-            GetCreditTranCapitalAmtResult capitalAmtResult = _u.wLst.FirstOrDefault();
-            if(SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_BECOMESHAREHOLDER_V2", "") == "Y") {//2018-03-13 R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
-                if ((capitalAmtResult.wCapitalAmt - capitalAmtResult.wCapitalAmtDiff) == 0 && (capitalAmtResult.wForeignCapitalAmt - capitalAmtResult.wForeignCapitalAmtDiff) == 0 && 
-                     (capitalAmtResult.wCapitalAmtDiff + capitalAmtResult.wForeignCapitalAmtDiff) >= 5000000) {// 當股本由0增加至500萬或以上時，系統自動發出這則訊息，股本包括海外股本
-                    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+            if (SysInfo.GetLoginInfoSysParam("IS_SEND_SMS_BECOMESHAREHOLDER", "") == "Y") {//2019-10-15 R#63634,OP#34381停止发送股東新入股SMS,因為SUNERP會籍已升級SMS中尊皇已經有SMS,所以需要取代它了
+                GetCreditTranCapitalAmtRt pCreditTranCapitalAmtRt = new GetCreditTranCapitalAmtRt() {
+                    pAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                    pCurrCode = UcAmountVM.wCurrCode,
+                    pStatus = 'O'
+                };
+                GetCreditTranCapitalAmtRp _u = await __repository.GetCreditTranCapitalAmtAsync(pCreditTranCapitalAmtRt);
+                GetCreditTranCapitalAmtResult capitalAmtResult = _u.wLst.FirstOrDefault();
 
-                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-                    _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
-                    _smsModel.SMSType = SMSTemplateType.SMS_BECOMESHAREHOLDER;
-                    _smsModel.wCurrCode = UcAmountVM.wCurrCode;
-                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                    smsModelList.Add(_smsModel);
-                    BaseSetSMS(smsModelList);
-                }
-            } else {
-                if ((capitalAmtResult.wCapitalAmt - capitalAmtResult.wCapitalAmtDiff) == 0 && capitalAmtResult.wCapitalAmtDiff > 0) {
-                    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_BECOMESHAREHOLDER_V2", "") == "Y") {//2018-03-13 R#45461，OP#16177,新開戶及新會籍SMS,新入股股東部分
+                    if ((capitalAmtResult.wCapitalAmt - capitalAmtResult.wCapitalAmtDiff) == 0 && (capitalAmtResult.wForeignCapitalAmt - capitalAmtResult.wForeignCapitalAmtDiff) == 0 &&
+                         (capitalAmtResult.wCapitalAmtDiff + capitalAmtResult.wForeignCapitalAmtDiff) >= 5000000) {// 當股本由0增加至500萬或以上時，系統自動發出這則訊息，股本包括海外股本
+                        List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-                    _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
-                    _smsModel.SMSType = SMSTemplateType.SMS_BECOMESHAREHOLDER;
-                    _smsModel.wCurrCode = UcAmountVM.wCurrCode;
-                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                    smsModelList.Add(_smsModel);
-                    BaseSetSMS(smsModelList);
+                        Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                        _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                        _smsModel.SMSType = SMSTemplateType.SMS_BECOMESHAREHOLDER;
+                        _smsModel.wCurrCode = UcAmountVM.wCurrCode;
+                        _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                        _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                        smsModelList.Add(_smsModel);
+                        BaseSetSMS(smsModelList);
+                    }
+                } else {
+                    if ((capitalAmtResult.wCapitalAmt - capitalAmtResult.wCapitalAmtDiff) == 0 && capitalAmtResult.wCapitalAmtDiff > 0) {
+                        List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                        Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                        _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                        _smsModel.SMSType = SMSTemplateType.SMS_BECOMESHAREHOLDER;
+                        _smsModel.wCurrCode = UcAmountVM.wCurrCode;
+                        _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                        _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                        smsModelList.Add(_smsModel);
+                        BaseSetSMS(smsModelList);
+                    }
                 }
             }
         }
@@ -939,6 +950,7 @@ namespace RollsMary.Store.ViewModel {
                     UcCompanyVM.wCompNo = _u.wLst.wCompNo;
                     UcCompanyVM.wCageCodeIn = _u.wLst.wCageCodeIn;
 
+                    IswMIType = (_u.wLst.wMIType == "PHP_XIGANG") ? true : false;
                     if (capitalType == 'H' && !string.IsNullOrEmpty(_u.wLst.wIOURefNo)) {
                         IsEnableBtnWithdraw = false;
                     }
@@ -957,9 +969,13 @@ namespace RollsMary.Store.ViewModel {
                     //Input from Flow, Set default value
                     switch (((Model.CapitalModel)ParamIn).bFlowCd) {
                         case "BPlay":
+                        case "SCMv3_BPlay":
                             CapitalTranResult.wBPlayRefNo = ((Model.CapitalModel)ParamIn).wBPlayRefNo;
                             //Sql return 出怪獸...改住先..
                             CapitalTranResult.wRemark = ((Model.CapitalModel)ParamIn).wRemark.Replace("<Ratio>", Lang.txtBPlayRatio);
+                            if (((Model.CapitalModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
+                                wTelebetTranDtlRowID = ((Model.CapitalModel)ParamIn).wTelebetTranDtlRowID;
+                            }
                             break;
                         case "Telebet":
                             CapitalTranResult.wTelbSessionID = ((Model.CapitalModel)ParamIn).wSessionIDStr + "_" + ((Model.CapitalModel)ParamIn).wTelebetRowID;

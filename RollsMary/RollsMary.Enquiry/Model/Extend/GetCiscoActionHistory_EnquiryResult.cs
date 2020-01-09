@@ -8,7 +8,7 @@ namespace RollsMary.Enquiry.EnquiryService {
         private string __wDurationStr;
         public string wDurationStr {
             get {
-                if (wDurationField==null) {
+                if (wDurationField == null) {
                     return string.Empty;
                 }
                 TimeSpan s = new TimeSpan(0, 0, wDurationField ?? 0);

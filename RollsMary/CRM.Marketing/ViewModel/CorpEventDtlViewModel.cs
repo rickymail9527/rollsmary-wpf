@@ -331,8 +331,7 @@ namespace CRM.Marketing.ViewModel {
 
         #region Constructor
         static CorpEventDtlViewModel() {
-            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
-            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
+            CRM.Share.Helper.ExportExcel.Initial();
         }
         #endregion
         public override void Set_ViewModel() {
@@ -823,7 +822,7 @@ namespace CRM.Marketing.ViewModel {
                                 }
 
                                 //分組取出每組的第一條數據,移除原先相同戶口的記錄，重新賦值
-                                foreach (var __agentLst in CorpEventImportLst.GroupBy(a => a.wAgentCodeIn).SelectMany(group => new[] { group.FirstOrDefault() }, (group, value) => value)) {
+                                foreach (var __agentLst in CorpEventImportLst.Where(item => !string.IsNullOrWhiteSpace(item.wAgentCodeIn)).GroupBy(a => a.wAgentCodeIn).SelectMany(group => new[] { group.FirstOrDefault() }, (group, value) => value)) {
                                     if (CorpEventAgentLstData != null)
                                         CorpEventAgentLstData.Remove(CorpEventAgentLstData.Where(c => c.wAgentCodeIn == __agentLst.wAgentCodeIn)?.FirstOrDefault());
 

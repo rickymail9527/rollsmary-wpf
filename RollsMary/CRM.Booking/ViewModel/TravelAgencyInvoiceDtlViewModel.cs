@@ -44,7 +44,6 @@ namespace CRM.Booking.ViewModel {
         #region FIELD
         private IBookingRepository __repository;
         private GetTravelAgencyInvoiceResult __travelAgencyInvoiceOldData;
-        private ObservableCollection<Option> __hotelAllLst;
         #endregion
 
         #region PROPERTY
@@ -170,16 +169,7 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> __hotelLst;
         public ObservableCollection<Option> HotelLst {
             get { return __hotelLst; }
-            set {
-                Set(() => HotelLst, ref __hotelLst, value);
-                this.HotelSupplier = new Provider.HotelTravelAgencySuggestionProvider(value?.Select(hotelsupplier => new Option { Key = hotelsupplier.Key, Title = hotelsupplier.Title }).ToList());
-            }
-        }
-
-        private Provider.HotelTravelAgencySuggestionProvider __hotelSupplier;
-        public Provider.HotelTravelAgencySuggestionProvider HotelSupplier {
-            get { return __hotelSupplier; }
-            set { Set(() => HotelSupplier, ref __hotelSupplier, value); }
+            set { Set(() => HotelLst, ref __hotelLst, value); }
         }
 
         private ObservableCollection<Option> _statusLst;
@@ -244,7 +234,7 @@ namespace CRM.Booking.ViewModel {
 
             IsActive = true;
             TravelAgencyInvoiceResult = (GetTravelAgencyInvoiceResult)ParamIn.bData;
-            NumberOfRoom = TravelAgencyInvoiceResult.wNumberOfRoom == -1 ? null : TravelAgencyInvoiceResult.wNumberOfRoom.ToString();
+            NumberOfRoom = TravelAgencyInvoiceResult?.wNumberOfRoom.ToString();
 
             await this.LoadDropDown(TravelAgencyInvoiceResult?.wAgentCode);
 
@@ -258,7 +248,7 @@ namespace CRM.Booking.ViewModel {
             UcUpdatedbyVM.wUpdDt = TravelAgencyInvoiceResult.wUpdDt;
             UcUpdatedbyVM.wCreateDate = TravelAgencyInvoiceResult.wCrtDt;
             UcUpdatedbyVM.wCreatedByCName = TravelAgencyInvoiceResult.wCrtByName;
-            UcUpdatedbyVM.IsShow = true;
+            UcUpdatedbyVM.IsShow = ParamIn.bActionType == ActionType.UPDATE;
             AgentCodeIn = TravelAgencyInvoiceResult.wAgentCode;
             TravelAgencyRid = TravelAgencyInvoiceResult.wTravelAgencyRid;
             BedType = TravelAgencyInvoiceResult.wBedType;
@@ -271,7 +261,6 @@ namespace CRM.Booking.ViewModel {
                     StartDate = TravelAgencyInvoiceResult.wStartDate;
                 if (TravelAgencyInvoiceResult?.wEndDate != null)
                     EndDate = TravelAgencyInvoiceResult.wEndDate;
-                UcUpdatedbyVM.IsShow = false;
             } else {
                 StartDate = TravelAgencyInvoiceResult.wStartDate;
                 if (StartDate.Equals(DateTime.MinValue))
@@ -364,7 +353,15 @@ namespace CRM.Booking.ViewModel {
                     Set_ViewModel();
                     TravelAgencyInvoiceResult.RowID = _rp.wTravelAgencyRid;
                     this.LoadTravelAgencyInvoiceCallback(await Task.Factory.StartNew(() => LoadTravelAgencyInvoice(_rp.wTravelAgencyRid)));
+
+                    UcUpdatedbyVM.wUpdByCName = TravelAgencyInvoiceResult.wUpdByName;
+                    UcUpdatedbyVM.wUpdDt = TravelAgencyInvoiceResult.wUpdDt;
+                    UcUpdatedbyVM.wCreateDate = TravelAgencyInvoiceResult.wCrtDt;
+                    UcUpdatedbyVM.wCreatedByCName = TravelAgencyInvoiceResult.wCrtByName;
+                    UcUpdatedbyVM.IsShow = ParamIn.bActionType == ActionType.UPDATE;
+
                     KeepOldValues();
+
                     ShowMessage(DialogType.Information, string.Format("{0}- {1}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, Lang.Msg_SaveSuccess));
                 }
             } catch (Exception ex) {
@@ -472,11 +469,8 @@ namespace CRM.Booking.ViewModel {
 
         private GetHotelListRp LoadHotel() {
             var _rt = new GetHotelListRt() {
-                pIsLoadBaseHotel = '0',
-                bLangCd = LoginInfo.wUsrSysLang,
+                pOnlyBaseHotel = 'N',
                 pBookingRid = TravelAgencyInvoiceResult.wBookingRid,
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -486,16 +480,11 @@ namespace CRM.Booking.ViewModel {
         private void LoadHotelCallback(GetHotelListRp _rp) {
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "-1" } };
-                var _hotelAllLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "-1" } };
-
-                _hotelLst.AddRange(_rp.wLst.Where(obj => obj.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-                _hotelAllLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+                _hotelLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
                 HotelLst = _hotelLst;
-                __hotelAllLst = _hotelAllLst;
 
-                if (__hotelAllLst?.Count > 0 && TravelAgencyInvoiceResult?.wHotelRid > 0)
-                    SelectedHotel = __hotelAllLst.FirstOrDefault(item => item.Key == TravelAgencyInvoiceResult.wHotelRid.ToString());
+                SelectedHotel = _hotelLst.FirstOrDefault(item => item.Key == TravelAgencyInvoiceResult.wHotelRid.ToString());
             }
         }
 
@@ -631,8 +620,7 @@ namespace CRM.Booking.ViewModel {
 
                 DataRow dr = dt.NewRow();
 
-                var excel = new ExportExcel();
-                excel.ExportToExcel(System.IO.Path.Combine(PathUtils.CurrentPath(), @"Templates\TravelAgencyInvoiceTemplate.xlsx"), dataItems, true, 2, 12, GetInvoiceTable(), result.wInvoiceNo);
+                ExportExcel.ExportToExcel("TravelAgencyInvoiceTemplate.xlsx", dataItems, true, 2, 12, GetInvoiceTable(), result.wInvoiceNo);
             }
         }
 

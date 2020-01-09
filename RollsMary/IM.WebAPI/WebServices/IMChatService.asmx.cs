@@ -1,6 +1,7 @@
 ﻿using IM.Data.Infos;
 using IM.WebAPI.DataContext;
 using IM.WebAPI.RequestModels;
+using IM.WebAPI.ResponseModels;
 using System.Collections.Generic;
 using System.Web.Script.Services;
 using System.Web.Services;
@@ -19,13 +20,13 @@ namespace IM.WebAPI.WebServices {
 
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt, ref string pMsg) {
+        public List<ofMessageArchive> GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt, ref string pMsg) {
             if (TOKEN != pRt.pToken) {
                 pMsg = "Invalid Token";
                 throw new System.Exception(pMsg);
             }
             IMInfo _imInfo = new IMInfo();
-            ofMessageArchive _rtn = _imInfo.GetLastMessageInChatRoom(pRt, ref pMsg);
+            List<ofMessageArchive> _rtn = _imInfo.GetLastMessageInChatRoom(pRt, ref pMsg);
             return _rtn;
         }
 
@@ -50,6 +51,18 @@ namespace IM.WebAPI.WebServices {
             }
             IMInfo _imInfo = new IMInfo();
             var _rtn = _imInfo.GetUnreadMessageCount(pRt, ref pMsg);
+            return _rtn;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public int GetUnreadMessageCount_User(GetUnreadMessageCountRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
+            IMInfo _imInfo = new IMInfo();
+            var _rtn = _imInfo.GetUnreadMessageCount_User(pRt, ref pMsg);
             return _rtn;
         }
 
@@ -134,6 +147,25 @@ namespace IM.WebAPI.WebServices {
             }
             IMInfo _imInfo = new IMInfo();
             _imInfo.SetChatFiles(pRt, ref pMsg);
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public void SetXmppLog(SetXmppLogRt pRt) {
+            if (TOKEN != pRt.pToken) {
+                //pMsg = "Invalid Token";
+                throw new System.Exception("Invalid Token");
+            }
+            IMInfo _imInfo = new IMInfo();
+            _imInfo.SetXmppLog(pRt);
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public SetDeptRoomSunPeopleIMMessageRp SetDeptRoomSunPeopleIMMessage(SetDeptRoomSunPeopleIMMessageRt pRt) {
+            Utils.WebAPI.SendSunPeopleIMMessage(pRt?.pRequestNo, pRt?.pSender);
+
+            return new SetDeptRoomSunPeopleIMMessageRp { wMsg = "OK" };
         }
     }
 }

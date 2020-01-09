@@ -103,10 +103,18 @@ namespace RollsMary.TeleBet.ViewModel {
                 //改用 Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options 顯示 20180518
                 List<Option> _lst = new List<Option>();
                 int _wCompNo = LoginInfo.wCompNo;
-                SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
+
+                //2018-09-13 OP#20969,好e投錢包管理貨幣
+                if (_wCompNo == 30) {
+                    _lst = Share.Global.OptionLst.CurrCodeLst.OptionsForComp30;
+                } else if (LoginInfo.wLocation == "philippines") {
+                    _lst = Share.Global.OptionLst.CurrCodeLst.OptionsForPHI;
+                } else {
+                    SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
+                }
                 return _lst;
                 //因為Logout后登入不同的公司, 不能Refresh,所以不能從Share來讀取
-              //  return Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options;
+                //  return Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options;
             }
         }
 
@@ -268,6 +276,21 @@ namespace RollsMary.TeleBet.ViewModel {
                 ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtProportion);
                 return false;
             }
+
+            //OP#20970, [好e投] 錢包提取金額必須為5千倍數或全部提取
+            if (TelebetAgentWalletTranByRowID.wTranType == "CR") {
+                decimal remainAmount = 0;
+                if (TelebetAgentWalletBalByAgentCodeIn != null) {
+                    remainAmount = TelebetAgentWalletBalByAgentCodeIn.Where(w => w.wCurrCode == TelebetAgentWalletTranByRowID.wCurrCode && w.wRatio == TelebetAgentWalletTranByRowID.wRatio).Sum(s => s.wRemainAmount) ?? 0;
+                }
+                if (remainAmount != TelebetAgentWalletTranByRowID.wAmount) {
+                    if ((TelebetAgentWalletTranByRowID.wAmount % 5000) != 0) {
+                        ShowMessage(DialogType.Warning, Lang.msgAmountMustMultipleOf5k);
+                        return false;
+                    }
+                }
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -313,6 +336,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         TelebetAgentWalletTranByRowID.RecordState = "U";
                         UcAgentCdVM.wAgentCodeIn = TelebetAgentWalletTranByRowID.wAgentCodeIn;
                         IsEditEnabled = TelebetAgentWalletTranByRowID.wStatus == "C" ? false : true;
+                        TelebetAgentWalletTranByRowID.SetOrgValue();
 
                     } else {
                         TelebetAgentWalletTranByRowID = new GetTelebetAgentWalletTranByRowIDResult();
@@ -336,6 +360,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         TelebetAgentWalletTranByRowID.wCurDateTime = DateTime.UtcNow.AddHours(8);
                         TelebetAgentWalletTranByRowID.RecordState = "I";
                     }
+
 
                     if (TelebetAgentWalletTranByRowID != null) {
                         //TelebetAgentWalletTranByRowID.PropertyChanged -= TelebetAgentWalletTranByRowID_PropertyChanged;
@@ -390,6 +415,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     TelebetAgentWalletTranByRowID.RaiseAmountActualChanged();
                     break;
                 case "wCurrCode":
+                case "wTranType":
                     TelebetAgentWalletTranByRowID.wRatio = -1;
                     TelebetAgentWalletTranByRowID.RaiseRatioLstChanged();
                     break;

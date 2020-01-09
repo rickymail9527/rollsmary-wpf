@@ -37,6 +37,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             VisSeachBtn = Visibility.Visible;
             ListViewHeight = 1000;
             wCurrCode = "";
+            IsEnableEdit = false;
         }
 
         #region DataBinding
@@ -93,6 +94,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return __VisSeachBtn; }
             set { Set(() => VisSeachBtn, ref __VisSeachBtn, value); }
         }
+
+        private bool __IsEnableEdit = true;
+        public bool IsEnableEdit { get { return __IsEnableEdit; } set { Set(() => IsEnableEdit, ref __IsEnableEdit, value); } }
 
         private int __ListViewHeight;
         public int ListViewHeight {
@@ -199,6 +203,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         MthEndFxRateLst = new DataList<GetMthEndFxRateResult>(_u.wLst);
+
+                        foreach (GetMthEndFxRateResult item in MthEndFxRateLst) {
+                            item.wIsEnableEdit = IsEnableEdit;
+                        }
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);

@@ -86,9 +86,9 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (var _Curr in _CurLocGrplst) {
                     _sheet = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _sheet = __excel.Worksheets.AddCopy(_Curr.wTitle, _sheet);
+                        _sheet = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.wTitle) ? "NIL" : _Curr.wTitle, _sheet);
                     } else {
-                        _sheet.Name = _Curr.wTitle;
+                        _sheet.Name = string.IsNullOrWhiteSpace(_Curr.wTitle) ? "NIL" : _Curr.wTitle;
                     }
                     _CurWorksheets++;
                 }
@@ -136,6 +136,11 @@ namespace RollsMary.Data.Infos.Report {
                             int currImpCommCount = _dtlSumLst.Where(q => q.wComm > 0 && q.wTranType == "H_ImpComm").GroupBy(p => new { p.wCurrCode, p.wRelateLocationGrp }).Count();
                             int currExpCommCount = _dtlSumLst.Where(q => q.wComm > 0 && q.wTranType == "H_ExpComm").GroupBy(p => new { p.wCurrCode, p.wRelateLocationGrp }).Count();
 
+                            List<GetRptSalary_SettleTranIOUSpecialCommResult> _dtlSpecialCommLst = _info.GetRptSalary_SettleTranIOUSpecialComm(pYearMth, pAgentCodeIns, pLineGrp, _locationGrp, (pTryRunMode == "1" ? "Y" : "")).ToList();
+                            int currHoldSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "HOLD_COMM").GroupBy(p => new { p.wCurrCode}).Count();
+                            int currBfSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_COMM").GroupBy(p => new { p.wCurrCode }).Count();
+                            int currExpireSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Count();
+                            int currBfExpireSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Count();
 
                             //_sheet.Columns[40].InsertCopy(currCommCount, _sheet.Columns[40]);
                             int _reCord = 42;
@@ -147,6 +152,40 @@ namespace RollsMary.Data.Infos.Report {
                             int _iCol = 41;
                             foreach (var _data in _dataCommLst.GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
                                 _sheet.Cells[3, _iCol + 1].Value = Lang.txtCutoffTotal + "(" + _data.wCurrCode + ")";
+                                _sheet.Columns[_iCol + 1].AutoFit();
+                                _sheet.Columns[_iCol + 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                                _iCol++;
+                            }
+
+                            // 保留佣金差額
+                            foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "HOLD_COMM").GroupBy(p => new { p.wCurrCode}).Select(a => a.First())) {
+                                _sheet.Cells[3, _iCol + 1].Value = Lang.txtHoldSpecialComm + "(" + _data.wCurrCode + ")";
+                                _sheet.Columns[_iCol + 1].AutoFit();
+                                _sheet.Columns[_iCol + 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                                _iCol++;
+                            }
+
+                            // 前佣金差額
+                            foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
+                                _sheet.Cells[3, _iCol + 1].Value = Lang.txtBfSpecialComm + "(" + _data.wCurrCode + ")";
+                                _sheet.Columns[_iCol + 1].AutoFit();
+                                _sheet.Columns[_iCol + 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                                _iCol++;
+                            }
+
+                            // 過期佣金差額
+                            foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
+                                _sheet.Cells[3, _iCol + 1].Value = Lang.txtExpireSpecialComm + "(" + _data.wCurrCode + ")";
+                                _sheet.Columns[_iCol + 1].AutoFit();
+                                _sheet.Columns[_iCol + 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                                _iCol++;
+                            }
+
+                            // 前過期佣金差額
+                            foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
+                                _sheet.Cells[3, _iCol + 1].Value = Lang.txtBfExpireSpecialComm + "(" + _data.wCurrCode + ")";
+                                _sheet.Columns[_iCol + 1].AutoFit();
+                                _sheet.Columns[_iCol + 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                                 _iCol++;
                             }
 
@@ -238,6 +277,45 @@ namespace RollsMary.Data.Infos.Report {
                                 }
 
                                 _iCol = _iStartCol + currCommCount;
+
+                                for (int i = 0; i <= currHoldSpecialCommCount - 1; i++) {
+                                    foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "HOLD_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
+                                        if (_sheet.Cells[3, i + _iCol].Value.ToString() == Lang.txtHoldSpecialComm + "(" + _data.wCurrCode + ")") {
+                                            _sheet.Cells[_endRow - 1, i + _iCol].Value = _dtlSpecialCommLst.Where(q => q.wAgentCodeIn == _rec.wAgentCodeIn && q.wLocationGrp == _rec.wLocationGrp && q.wRecType == "HOLD_COMM" && q.wCurrCode == _data.wCurrCode).Sum(q => q.wSpecialComm??0);
+                                        }
+                                    }
+                                }
+
+                                _iCol += currHoldSpecialCommCount;
+
+                                for (int i = 0; i <= currBfSpecialCommCount - 1; i++) {
+                                    foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
+                                        if (_sheet.Cells[3, i + _iCol].Value.ToString() == Lang.txtBfSpecialComm + "(" + _data.wCurrCode + ")") {
+                                            _sheet.Cells[_endRow - 1, i + _iCol].Value = _dtlSpecialCommLst.Where(q => q.wAgentCodeIn == _rec.wAgentCodeIn && q.wLocationGrp == _rec.wLocationGrp && q.wRecType == "BF_COMM" && q.wCurrCode == _data.wCurrCode).Sum(q => q.wSpecialComm ?? 0);
+                                        }
+                                    }
+                                }
+
+                                _iCol += currBfSpecialCommCount;
+
+                                for (int i = 0; i <= currExpireSpecialCommCount - 1; i++) {
+                                    foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
+                                        if (_sheet.Cells[3, i + _iCol].Value.ToString() == Lang.txtExpireSpecialComm + "(" + _data.wCurrCode + ")") {
+                                            _sheet.Cells[_endRow - 1, i + _iCol].Value = _dtlSpecialCommLst.Where(q => q.wAgentCodeIn == _rec.wAgentCodeIn && q.wLocationGrp == _rec.wLocationGrp && q.wRecType == "EXPIRE_COMM" && q.wCurrCode == _data.wCurrCode).Sum(q => q.wSpecialComm ?? 0);
+                                        }
+                                    }
+                                }
+
+                                _iCol += currExpireSpecialCommCount;
+                                for (int i = 0; i <= currBfExpireSpecialCommCount - 1; i++) {
+                                    foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
+                                        if (_sheet.Cells[3, i + _iCol].Value.ToString() == Lang.txtBfExpireSpecialComm + "(" + _data.wCurrCode + ")") {
+                                            _sheet.Cells[_endRow - 1, i + _iCol].Value = _dtlSpecialCommLst.Where(q => q.wAgentCodeIn == _rec.wAgentCodeIn && q.wLocationGrp == _rec.wLocationGrp && q.wRecType == "BF_EXPIRE_COMM" && q.wCurrCode == _data.wCurrCode).Sum(q => q.wSpecialComm ?? 0);
+                                        }
+                                    }
+                                }
+
+                                _iCol += currBfExpireSpecialCommCount;
                                 for (int i = 0; i <= currImpPointCount - 1; i++) {
                                     foreach (var _data in _dtlSumLst.Where(q => q.wPoint > 0 && q.wTranType == "H_ImpPoint").GroupBy(p => new { p.wCurrCode, p.wRelateLocationGrp }).Select(a => a.First())) {
                                         if (_sheet.Cells[3, i + _iCol].Value.ToString() == Lang.btnImport + "(" + _data.wCurrCode + ")" + Lang.txtPoint + Lang.txtFr + "(" + _data.wRelateLocation + ")") {
@@ -306,9 +384,9 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (var _Curr in _CurLocGrplst) {
                     _sheet = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _sheet = __excel.Worksheets.AddCopy(_Curr.wTitle, _sheet);
+                        _sheet = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_Curr.wTitle) ? "NIL" : _Curr.wTitle, _sheet);
                     } else {
-                        _sheet.Name = _Curr.wTitle;
+                        _sheet.Name = string.IsNullOrWhiteSpace(_Curr.wTitle) ? "NIL" : _Curr.wTitle;
                     }
                     _CurWorksheets++;
                 }

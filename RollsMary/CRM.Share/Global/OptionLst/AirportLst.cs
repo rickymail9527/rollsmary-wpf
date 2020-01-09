@@ -39,14 +39,9 @@ namespace CRM.Share.Global.OptionLst {
             }
 
             var _airportLst = new ObservableCollection<Option>();
-            GetAirportListForShareResult[] _lst = null;
 
             if (__airportLst?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __airportLst?.Where(item => item.wLangCd.ToLower() == LoginInfo.wUsrSysLang.ToLower() && item.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __airportLst.Where(item => item.wLangCd.ToLower() == LoginInfo.wUsrSysLang.ToLower())?.ToArray();
-                }
+                var _lst = __airportLst?.Where(item => string.Compare(item.wLangCd, LoginInfo.wUsrSysLang, true) == 0 && (isIncludeTerminate || item.wStatus == 'A'))?.ToArray();
 
                 _airportLst.AddRange(_lst?.Select(item => new Option { Title = item.wCode.Trim() + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? item.wCName : item.wEName) + ", " + item.wCity.Trim(), Key = item.RowID.ToString() }));
             }

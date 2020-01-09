@@ -6,7 +6,7 @@
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        mc:Ignorable="d ignore"  Width="230" Loaded="BaseCore_Loaded">
+        mc:Ignorable="d ignore"  Width="300" Loaded="BaseCore_Loaded">
 
     <Grid>
         <Border BorderThickness="2" >

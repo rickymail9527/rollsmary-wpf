@@ -1,10 +1,10 @@
 ﻿using Newtonsoft.Json;
-using RollsMary.Share.Helper;
+using RollsMary.Share.WebAPI.Models;
 using RollsMary.WebAPI.SCM.DataContext;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
-    public class GetCustSummaryRp : WebApiRpMsg {
+    public class GetCustSummaryRp : LegacyResponseBaseModel {
 
         private GetCustSummaryDataModel _wData = new GetCustSummaryDataModel();
         [JsonProperty(PropertyName = "data")]

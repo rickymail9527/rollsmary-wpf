@@ -21,8 +21,26 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleTran VARCHAR(1),
+				@sUseArchExpTran VARCHAR(1);
+
+		SET @sTable = 'eSettleTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
 
 		DECLARE @sAgentUnShowList table
 		(	
@@ -95,7 +113,7 @@ BEGIN
 			    UNION ALL
 			    SELECT wYearMth, wCurrCode, wC_Roll, wC_Comm, wS_Roll, wS_Comm, wI_Roll, wI_Comm, wCI_Roll, wCI_Comm, wCompNo,
 			    wCageCodeIn, wAgentCodeIn, wStatus, wSettleLineGrp, wLocationGrp, wMI_Roll, wBFDrink, wCurTotComm, wCurTotDrink, wBFExpDeduct,
-			    wPenaltyDeduct, wCurTotExp, wCurTotExp_Card, wCommissionCutoff FROM arch.vwSettleTran AS vst WITH (NOLOCK) WHERE @sUseArch = 'Y'
+			    wPenaltyDeduct, wCurTotExp, wCurTotExp_Card, wCommissionCutoff FROM arch.vwSettleTran AS vst WITH (NOLOCK) WHERE @sUseArchSettleTran = 'Y'
 	   		)
 			INSERT INTO @sSettleTranList (wYearMth,wCompCName, wCageCName, wCurrCode ,wC_Roll, wC_Comm, wS_Roll,wS_Comm,wI_Roll,wI_Comm,wCI_Roll,wCI_Comm)
 					SELECT		esttr.wYearMth ,
@@ -166,7 +184,7 @@ BEGIN
 				vet.wCustName, vet.wVoucherNo,vet.wRoomNo, vet.wExpTypeCode, vet.wUnit, vet.wRoomExpAmt, vet.wRoomBookDt, vet.wPrice,
 				vet.wRoomCheckInDt, vet.wRoomDeptDt, vet.wRoomCfmCode, vet.wVoucherDt, vet.wCompNo, vet.wCageCodeIn, vet.wAgentCodeIn,
 				vet.wExpSite, vet.wAmountActual_CRM, vet.wInvoiceDateTime_CRM, vet.wExtUpdBy, vet.wExpDesc, vet.wExpGroup, vet.wUpdBy, vet.wPeriodCodeIn,
-				vet.wCardCodeIn, vet.wExpTargetCode, vet.wExpCode, vet.wExpSubCode1 FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArch = 'Y'
+				vet.wCardCodeIn, vet.wExpTargetCode, vet.wExpCode, vet.wExpSubCode1 FROM arch.vwExpTran AS vet WITH (NOLOCK) WHERE @sUseArchExpTran = 'Y'
 			),
 			cteView2 AS(
 				SELECT   e.RowID,sp.wYear + sp.wMonth AS wYearMth,e.wCurCode,e.wAmount, e.wCurDateTime,ac.wCardNo AS wMemberCardNo,a.wAgentCode,a.wCName AS wAgentCName,e.wShopName,e.wTranNo, 

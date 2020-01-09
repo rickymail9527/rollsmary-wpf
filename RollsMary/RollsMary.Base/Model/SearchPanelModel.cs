@@ -100,6 +100,10 @@ namespace RollsMary.Base.Model {
         private bool _pIsShowDoubleIdentity = false;
 
         public bool pIsShowDoubleIdentity { get { return _pIsShowDoubleIdentity; } set { _pIsShowDoubleIdentity = value; } }
+
+        private bool _pIsShowAllCurrency = false;
+
+        public bool pIsShowAllCurrency { get { return _pIsShowAllCurrency; } set { _pIsShowAllCurrency = value; } }
         #endregion Company
 
         #region Date
@@ -149,24 +153,26 @@ namespace RollsMary.Base.Model {
         #endregion
 
         #region UcList
-
-        private UcListShowType _pUcList_ShowType = UcListShowType.ListBox;
-
-        public UcListShowType pUcList_ShowType { get { return _pUcList_ShowType; } set { _pUcList_ShowType = value; } }
+        private bool _pUcList_IsShowAllOption = false;
 
         private string _pUcList_ItemListName = "";
-
-        public string pUcList_ItemListName { get { return _pUcList_ItemListName; } set { _pUcList_ItemListName = value; } }
-
         private string _pUcPhotoUploadVM_Title = "";
-        public string pUcPhotoUploadVM_Title { get { return _pUcPhotoUploadVM_Title; } set { _pUcPhotoUploadVM_Title = value; } }
-
 
         private List<Option> _pUcList_ItemList;
 
-        public List<Option> pUcList_ItemList { get { return _pUcList_ItemList; } set { _pUcList_ItemList = value; } }
+        private UcListShowType _pUcList_ShowType = UcListShowType.ListBox;
 
         private System.Windows.Controls.SelectionMode _pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single;
+
+
+        public bool pUcList_IsShowAllOption { get { return _pUcList_IsShowAllOption; } set { _pUcList_IsShowAllOption = value; } }
+
+        public string pUcList_ItemListName { get { return _pUcList_ItemListName; } set { _pUcList_ItemListName = value; } }
+        public string pUcPhotoUploadVM_Title { get { return _pUcPhotoUploadVM_Title; } set { _pUcPhotoUploadVM_Title = value; } }
+
+        public List<Option> pUcList_ItemList { get { return _pUcList_ItemList; } set { _pUcList_ItemList = value; } }
+
+        public UcListShowType pUcList_ShowType { get { return _pUcList_ShowType; } set { _pUcList_ShowType = value; } }
 
         public System.Windows.Controls.SelectionMode pUcList_SelectionMode { get { return _pUcList_SelectionMode; } set { _pUcList_SelectionMode = value; } }
 

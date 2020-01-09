@@ -482,6 +482,13 @@ namespace RollsMary.Share.Global {
         }
 
         public static string GetLoginInfoSysParam(string pItemCode, string pLineGrp) {
+            //2019-03-20 想做一個test mode 去live 測試，只有特定的User(Admin 01權限)才會開啓 
+            if (pItemCode == "IS_ENABLE_SCMV3") {
+                //Admin 01權限才開啓
+                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3_IN_TEST_MODE", "") == "Y" && LoginInfo.wRoleCd != "Administrator") {
+                    return "N";
+                }
+            }
             if (!string.IsNullOrEmpty(pLineGrp)) {
                 pItemCode = pItemCode + "_" + pLineGrp;
             }
@@ -677,12 +684,39 @@ namespace RollsMary.Share.Global {
 
         public static List<RollComboModel> RollCombo {
             get {
+                //2019-02-20，如果SCMV3 OFF，去除TB, EC, NEB
+                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "N") {
+                    return __RollCombo.Where(w => w.wChipCode != "TB" && w.wChipCode != "EC" && w.wChipCode != "NEB").ToList();
+                }
+
                 return __RollCombo;
             }
             set {
                 __RollCombo = value;
             }
         }
+
+        private static List<mRollComboModel> __RollComboAll = new List<mRollComboModel>();
+
+        public static List<mRollComboModel> RollComboAll {
+            get {
+                return __RollComboAll;
+            }
+            set {
+                __RollComboAll = value;
+            }
+        }
+        private static List<mPokerCompanyModel> __PokerCompanyLst;
+
+        public static List<mPokerCompanyModel> PokerCompanyLst {
+            get {
+                return __PokerCompanyLst;
+            }
+            set {
+                __PokerCompanyLst = value;
+            }
+        }
+
 
         public static string ApplicationPath { get; set; }
 
@@ -825,6 +859,22 @@ namespace RollsMary.Share.Global {
         }
 
         public static DateTime? UcMDMthSchdleCurrMth { get; set; }
+
+
+        private static List<mCountryDtlModel> __CountryDtlModel = new List<mCountryDtlModel>();
+        public static List<mCountryDtlModel> CountryDtlModel {
+            get {
+                return __CountryDtlModel;
+            }
+            set {
+                __CountryDtlModel = value;
+            }
+        }
+
+        public static string PopupDtlTitle { get; set; }
+
+        public static bool IsTelB { get { return (SysInfo.mSysTable.Where(x => x.wItemCode == "ON_TELB" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N") == "Y"; } }
+        
 
         //private static List<RollsMary.Share.Models.GlDeptModel> __GlDept = new List<RollsMary.Share.Models.GlDeptModel>();
 

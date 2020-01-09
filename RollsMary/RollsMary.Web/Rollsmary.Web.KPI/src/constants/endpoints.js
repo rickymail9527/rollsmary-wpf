@@ -1,5 +1,8 @@
 const Endpoints = {
-    GetAgentSummary: 'GetAgentSummaryDetail'    
+    GetAgentSummary: 'GetAgentSummaryDetail',
+    GetAgentInLost: 'GetAgentInLost',
+    GetToken: 'GenToken',
+    GetAgentMarker: 'GetAgentMarker'
 }
 
 export function formatUrl( url, map ) {

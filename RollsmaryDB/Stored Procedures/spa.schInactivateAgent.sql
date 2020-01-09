@@ -11,7 +11,7 @@ BEGIN
 	/*
 		- 六個月內沒有 以下交易 (包括In, out)
 			轉碼
-			存卡 (唔包 存款回贈)
+			存卡 (唔包 回贈)
 			存單
 			個人借貸
 			月息單
@@ -233,62 +233,62 @@ BEGIN
 		/*************************************************/
 		/******* Sync to CRM API  2015                   */
 		/************************************************/
-		IF isnull((Select count(*) from #tmpAgentCodeIn),0)> 0 BEGIN
-			declare @dAgentCodeIn varchar(14)
-			declare @dSyncCRMUrl nvarchar(3000)
-			declare @dSyncUrl nvarchar(3000)		
-			declare @dXmlRowId bigint
-			declare @pErrCode int
-			declare @pErrMsg  nvarchar(200)
-			declare @pActionType varchar(1)
-			declare 
-					@dCRMLicKey				AS varchar(40) = '',
-					@dApiName				AS varchar(50) = 'CRM_API_',
-					@dDataXml				AS xml,								
-					@dDataStr				AS nvarchar(max) = ''
-			set @dXmlRowId=null
-			set @dSyncCRMUrl =null
-			set @pErrCode =0
-			set @pErrMsg =''
-			set @pActionType='U'
-			set @dSyncCRMUrl =null
-			set @dCRMLicKey  =null
-			SELECT TOP 1 @dSyncCRMUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL';
-			SELECT TOP 1 @dCRMLicKey = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY';
-			IF @dSyncCRMUrl IS NOT NULL	and @dCRMLicKey is not null
-			BEGIN	
-				SET @dApiName = @dApiName + 'Agent'				
-				-- WRITE API LOG for CRM
-				DECLARE curLog CURSOR FOR 
-					SELECT wAgentCodeIn, RowID FROM #tmpAgentCodeIn		
-				OPEN curLog
-				FETCH NEXT FROM curLog INTO @dAgentCodeIn, @dXmlRowId
-				WHILE @@FETCH_STATUS = 0 BEGIN			
-					SET @dSyncUrl = @dSyncCRMUrl + '/api/updateAgent'+'?key='+@dCRMLicKey						
-					SET @dDataStr = '{"AgentId":"'+@dAgentCodeIn+'"}'
-					EXEC spa.WriteApiLog 
-						@pCompNo = 10,
-						@pApiName = @dApiName,
-						@pQueryStr = @dSyncUrl,
-						@pPostData = @dDataStr,
-						@pTranType = 'O',
-						@pSrc = 'MARY',
-						@pResponse = '',
-						@pFailCnt = 0,
-						@pReferRID = @dXmlRowId,
-						@pStatus = 'O',
-						@pActionDt = NULL,
-						@pType = 'SYNC',
-						@pRtnCode = @pErrCode OUTPUT,
-						@pErrMsg = @pErrMsg OUTPUT
+		--IF isnull((Select count(*) from #tmpAgentCodeIn),0)> 0 BEGIN
+		--	declare @dAgentCodeIn varchar(14)
+		--	declare @dSyncCRMUrl nvarchar(3000)
+		--	declare @dSyncUrl nvarchar(3000)		
+		--	declare @dXmlRowId bigint
+		--	declare @pErrCode int
+		--	declare @pErrMsg  nvarchar(200)
+		--	declare @pActionType varchar(1)
+		--	declare 
+		--			@dCRMLicKey				AS varchar(40) = '',
+		--			@dApiName				AS varchar(50) = 'CRM_API_',
+		--			@dDataXml				AS xml,								
+		--			@dDataStr				AS nvarchar(max) = ''
+		--	set @dXmlRowId=null
+		--	set @dSyncCRMUrl =null
+		--	set @pErrCode =0
+		--	set @pErrMsg =''
+		--	set @pActionType='U'
+		--	set @dSyncCRMUrl =null
+		--	set @dCRMLicKey  =null
+		--	SELECT TOP 1 @dSyncCRMUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL';
+		--	SELECT TOP 1 @dCRMLicKey = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY';
+		--	IF @dSyncCRMUrl IS NOT NULL	and @dCRMLicKey is not null
+		--	BEGIN	
+		--		SET @dApiName = @dApiName + 'Agent'				
+		--		-- WRITE API LOG for CRM
+		--		DECLARE curLog CURSOR FOR 
+		--			SELECT wAgentCodeIn, RowID FROM #tmpAgentCodeIn		
+		--		OPEN curLog
+		--		FETCH NEXT FROM curLog INTO @dAgentCodeIn, @dXmlRowId
+		--		WHILE @@FETCH_STATUS = 0 BEGIN			
+		--			SET @dSyncUrl = @dSyncCRMUrl + '/api/updateAgent'+'?key='+@dCRMLicKey						
+		--			SET @dDataStr = '{"AgentId":"'+@dAgentCodeIn+'"}'
+		--			EXEC spa.WriteApiLog 
+		--				@pCompNo = 10,
+		--				@pApiName = @dApiName,
+		--				@pQueryStr = @dSyncUrl,
+		--				@pPostData = @dDataStr,
+		--				@pTranType = 'O',
+		--				@pSrc = 'MARY',
+		--				@pResponse = '',
+		--				@pFailCnt = 0,
+		--				@pReferRID = @dXmlRowId,
+		--				@pStatus = 'O',
+		--				@pActionDt = NULL,
+		--				@pType = 'SYNC',
+		--				@pRtnCode = @pErrCode OUTPUT,
+		--				@pErrMsg = @pErrMsg OUTPUT
 
 				
-					FETCH NEXT FROM curLog INTO @dAgentCodeIn, @dXmlRowId
-				END 
-				CLOSE curLog;
-				DEALLOCATE curLog;
-			END
-		END
+		--			FETCH NEXT FROM curLog INTO @dAgentCodeIn, @dXmlRowId
+		--		END 
+		--		CLOSE curLog;
+		--		DEALLOCATE curLog;
+		--	END
+		--END
 		/**********************************************************/    
 	
 	COMMIT 	
@@ -296,4 +296,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tmpAgentCodeIn') IS NOT NULL
 		DROP TABLE #tmpAgentCodeIn
 END
+
 GO

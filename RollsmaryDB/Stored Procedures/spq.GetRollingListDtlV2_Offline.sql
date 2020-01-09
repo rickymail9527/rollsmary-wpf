@@ -2,16 +2,17 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
-
 /*
 	轉碼細數列表
+  2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE (Save到eCounterBal.wShowType='BE')
 */
 CREATE PROCEDURE [spq].[GetRollingListDtlV2_Offline]
 (
-	@pAgentCodeIn 		AS VARCHAR(14) = '',
-	@pShowSubLevel		AS VARCHAR(1),  -- Y = 下線 / N = 單一
-    @pCompNo			AS VARCHAR(200) = '',
+	@pAgentCodeIn 		AS varchar(14) = '',
+	@pShowSubLevel		as varchar(1),  -- Y = 下線 / N = 單一
+	@pCompNoXML				XML,
+    --@pCompNo			AS VARCHAR(200) = '',
+	@pCageXML			AS	XML,
     @pShiftDate			AS DATETIME = NULL,
 	@pShift	            AS VARCHAR(1) ,
 	@pFDate				AS DATETIME = NULL,
@@ -24,38 +25,51 @@ CREATE PROCEDURE [spq].[GetRollingListDtlV2_Offline]
 	@pRtnCur	  		AS VARCHAR(3) = 'HKD',
 	@pLocationGrp		AS 	VARCHAR(15) = 'mac01',
 	@pCounterChipCode	AS	VARCHAR(10) = '',
-	@pShowType			AS	VARCHAR(3)=''			-- ''=正常, 'B'=B數	
+	@pShowType			AS	VARCHAR(3)=''			-- ''=正常, B=B數, EAB=好E投(但Save到eCounterBal.wShowType='BE')  
 )
 AS
 BEGIN
 	SET NOCOUNT ON
 	--SET TRANSACTION ISOLATION LEVEL Read uncommitted  
 	
-	--DECLARE @result TABLE
-	--(
-	--		wCompName nvarchar(20)
-	--		,wAgentCode nvarchar(20)
-	--		,wAgentCode_Display nvarchar(20)
-	--		,wCardCode nvarchar(20)
-	--		,wAgentName nvarchar(30)
-	--		,wDate datetime
-	--		,wShift nvarchar(2)
-	--		,wRollDateTime datetime
-	--		,wRolling numeric(18,4)
-	--		,wCashAmt numeric(18,4)
-	--		,wCapitalAmt numeric(18,4)
-	--		,wIOUAmt numeric(18,4)
-	--		,wCIOUAmt numeric(18,4)
-	--		,wMIOURoll numeric(18,4)
-	--		, wUpdateUser  nvarchar(20)
-	--		, wCurrCode  nvarchar(20)
-	--);	
+	DECLARE @result TABLE
+	(
+			wCompName nvarchar(20)
+			,wAgentCode nvarchar(20)
+			,wAgentCode_Display nvarchar(20)
+			,wCardCode nvarchar(20)
+			,wAgentName nvarchar(30)
+			,wDate datetime
+			,wShift nvarchar(2)
+			,wRollDateTime datetime
+			,wRolling numeric(18,4)
+			,wCashAmt numeric(18,4)
+			,wCapitalAmt numeric(18,4)
+			,wIOUAmt numeric(18,4)
+			,wCIOUAmt numeric(18,4)
+			,wMIOURoll numeric(18,4)
+			, wUpdateUser  nvarchar(20)
+			, wCurrCode  nvarchar(20)
+	);	
 
-	--SELECT * FROM @result
-	--return
+	SELECT * FROM @result
+	return
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = ISNULL(@pFDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
+	DECLARE	@sDocHandle INT;
 
 	SELECT 
 	wLocationGrp
@@ -76,6 +90,11 @@ BEGIN
         wCompNo int primary key
     );
     
+	DECLARE @sCageList TABLE
+    (
+		wCageCodeIn VARCHAR(14) PRIMARY KEY
+	);
+
    	Create table #TmpExcludeAgentLst
 	(
 		rCompNo			INT,
@@ -110,12 +129,52 @@ BEGIN
     ---------------------------------------------------------------------
     --Declare @sAgentCount int, @sEndDateTime as datetime
     IF (@pIncludeOthLineGrp = 'N') begin
+		--INSERT INTO #TmpExcludeAgentLst(rAgentCodeIn,rCompNo)
+		--	SELECT rAgentCodeIn,rCompNo FROM dbo.fnCounterExcludeLineGrpByStr(@pCompNo)
 		INSERT INTO #TmpExcludeAgentLst(rAgentCodeIn,rCompNo)
-			SELECT rAgentCodeIn,rCompNo FROM RollsMary.dbo.fnCounterExcludeLineGrpByStr(@pCompNo)
+			SELECT rAgentCodeIn,rCompNo FROM RollsMary.dbo.fnCounterExcludeLineGrpByStr((SELECT stuff( (SELECT ','+ CONVERT(varchar(15),c.wCompNo)
+				   FROM @sCompList c
+				   FOR XML PATH(''), TYPE).value('.', 'varchar(200)'),1,1,'')))
 	END
 	--
-    Insert into @sCompList Select distinct item from RollsMary.dbo.fnSplit(@pCompNo, ',');
-    Delete from @sCompList Where wCompNo is null;
+    --Insert into @sCompList Select distinct item from dbo.fnSplit(@pCompNo, ',');
+    --Delete from @sCompList Where wCompNo is null;
+
+	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pCompNoXML;
+	    
+	INSERT INTO
+		@sCompList
+	SELECT distinct
+		*	
+	FROM
+		OPENXML (@sDocHandle, 'DataSet/Record', 1)
+		WITH (
+			wCompNo INT
+	    );
+
+	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pCageXML;
+	    
+	INSERT INTO
+		@sCageList
+	SELECT distinct
+		*	
+	FROM
+		OPENXML (@sDocHandle, 'DataSet/Record', 1)
+		WITH (
+			wCageCodeIn VARCHAR(14)
+	    );
+
+	delete from @sCompList where wCompNo = '';
+	delete from @sCageList where wCageCodeIn = '';
+
+	--Handle No Cage Input 
+	IF NOT EXISTS (SELECT 1 from @sCageList) 
+	BEGIN
+		INSERT INTO @sCageList
+		SELECT distinct ca.wCageCodeIn
+		from RollsMary.dbo.mCage ca
+		inner join @sCompList sc ON sc.wCompNo = ca.wCompNo
+	END
     ---------------------------------------------------------------------
 
 	-- SHR_MODE ----------------------------------------------------------------
@@ -226,50 +285,52 @@ BEGIN
 	-- All Roll Tran
 	;With cteAllWriteRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wChipCode, wCardCode, wCurrCode, wFxRate from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo,wCageCodeIn, wChipCode, wCardCode, wCurrCode, wFxRate from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wChipCode, wCardCode, wCurrCode, wFxRate from RollsMary_Offline.dbo.eRollTran WITH (nolock)
+		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo,wCageCodeIn, wChipCode, wCardCode, wCurrCode, wFxRate from RollsMary_Offline.dbo.eRollTran WITH (nolock)
 	), cteAllReadRollTran AS
 	(
-		Select vrt.RowID, vrt.wAgentCodeIn, vrt.wTranNo, vrt.wShowType, vrt.wCompNo, vrt.wChipCode, vrt.wCardCode, vrt.wCurrCode, vrt.wFxRate from RollsMary.arch.vwRollTran vrt WITH (nolock) 
+		Select vrt.RowID, vrt.wAgentCodeIn, vrt.wTranNo, vrt.wShowType, vrt.wCompNo,vrt.wCageCodeIn, vrt.wChipCode, vrt.wCardCode, vrt.wCurrCode, vrt.wFxRate from RollsMary.arch.vwRollTran vrt WITH (nolock) 
 		LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo	
 		WHERE wrt.wTranNo IS NULL
-		AND @sUseArch = 'Y'
+		AND @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select ert.RowID, ert.wAgentCodeIn, ert.wTranNo, ert.wShowType, ert.wCompNo, ert.wChipCode, ert.wCardCode, ert.wCurrCode, ert.wFxRate from RollsMary.dbo.eRollTran ert WITH (nolock)
+		Select ert.RowID, ert.wAgentCodeIn, ert.wTranNo, ert.wShowType, ert.wCompNo,ert.wCageCodeIn, ert.wChipCode, ert.wCardCode, ert.wCurrCode, ert.wFxRate from RollsMary.dbo.eRollTran ert WITH (nolock)
 		LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = ert.wTranNo	
 		WHERE wrt.wTranNo IS NULL
 	), cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wChipCode, wCardCode, wCurrCode, wFxRate from cteAllWriteRollTran
+		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo,wCageCodeIn, wChipCode, wCardCode, wCurrCode, wFxRate from cteAllWriteRollTran
 		UNION ALL
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wChipCode, wCardCode, wCurrCode, wFxRate from cteAllReadRollTran
+		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo,wCageCodeIn, wChipCode, wCardCode, wCurrCode, wFxRate from cteAllReadRollTran
 	),
 	cteAllRollTranDtlForeign AS (
 		SELECT wTranNo FROM RollsMary.dbo.eRollTranDtlForeign AS ertdf
 		UNION ALL
-		SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+		SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
      )
 	SELECT rt.* INTO #sAllRollTran
 	FROM #sTmpLevelList v
 	INNER JOIN cteAllRollTran rt  on v.wAgentCodeIn = rt.wAgentCodeIn
-	INNER JOIn @sCompList c ON c.wCompNo = rt.wCompNo
+	INNER JOIN @sCompList c ON c.wCompNo = rt.wCompNo
+	INNER JOIN @sCageList ca ON ca.wCageCodeIn = rt.wCageCodeIn
 	WHERE (@pShowTour ='' or 
 					(@pShowTour ='N' and rt.wTranNo not in (Select distinct wTranNo from cteAllRollTranDtlForeign)) or
 					(@pShowTour ='T' and rt.wTranNo in (Select distinct wTranNo from cteAllRollTranDtlForeign)) )
 	AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
-		OR (@pShowType<>'' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+		    OR ((@pShowType = 'EAB' OR @pShowType = 'TAB') and   rt.wShowType IN ('BE', 'E') ) -- 2018-08-13 OP#20985 好E投櫃數表
+		OR (@pShowType<>'' AND @pShowType <> 'EAB' AND @pShowType <> 'TAB' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
 
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wYear, wMonth, wDate, wRollDateTime, wShift, wCurrCode, wCompNo, wUpdBy, wRolling 
-		from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wYear, wMonth, wDate, wRollDateTime, wShift, wCurrCode, wCompNo, wUpdBy, wRolling 
 		from RollsMary.dbo.eRollTranDtl WITH (nolock)
 		UNION ALL
 		Select RowID, wTranNo, wYear, wMonth, wDate, wRollDateTime, wShift, wCurrCode, wCompNo, wUpdBy, wRolling 
-		from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wYear, wMonth, wDate, wRollDateTime, wShift, wCurrCode, wCompNo, wUpdBy, wRolling 
 		from RollsMary_Offline.dbo.eRollTranDtl WITH (nolock)
@@ -289,16 +350,16 @@ BEGIN
 		;WITH cteAllRollTranDtlForeign AS (
 		    SELECT wTranNo FROM RollsMary.dbo.eRollTranDtlForeign AS ertdf
 		    UNION ALL
-		    SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+		    SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 	     ),
 		cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'            
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'            
 	     ),
 		RollRatioSum AS (
 			SELECT wReferRID, 
@@ -318,7 +379,8 @@ BEGIN
 			WHERE 
 			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
 			AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') AND @pShowType ='') 
-				OR (@pShowType<>'' AND ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+				OR ((@pShowType = 'EAB' OR @pShowType = 'TAB') and  rt.wShowType   IN ('BE', 'E') ) ----2018-08-13 OP#20985 好E投櫃數表
+				OR (@pShowType<>''  AND @pShowType <> 'EAB' AND @pShowType <> 'TAB'  and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
 			GROUP BY wReferRID ,rd.wCurrCode
 			)
 		SELECT c.wCName AS wCompName, ag.wAgentCode, ag.wAgentCode_Display, rt.wCardCode, ag.wCName AS wAgentName, rd.wDate, rd.wShift, 
@@ -332,9 +394,11 @@ BEGIN
 			INNER JOIN #sTmpLevelList AS v ON v.wAgentCodeIn=rt.wAgentCodeIn
 			INNER JOIN RollsMary.dbo.mCompany mc ON rd.wCompNo = mc.wCompNo
 			INNER JOIN #sRollCombo rc ON rc.wLocationGrp = mc.wLocationGrp AND rc.wChipCode = rt.wChipCode AND rc.wCurrCode = rt.wCurrCode AND rc.wShowType = ISNULL(rt.wShowType,'')
+			INNER JOIN @sCompList cp ON cp.wCompNo = rt.wCompNo
+			INNER JOIN @sCageList ca ON ca.wCageCodeIn = rt.wCageCodeIn
 		WHERE
 			ag.wType = 'agent'
-		AND	(ISNULL(@pCompNo,'') = '' OR rt.wCompNo IN (SELECT wCompNo FROM @sCompList))
+		--AND	(ISNULL(@pCompNo,'') = '' OR rt.wCompNo In (Select wCompNo From @sCompList))
 		AND	(@pShiftDate IS NULL OR (rd.wDate = @pShiftDate AND rd.wShift = @pShift))
 		AND rd.wYear = (CASE WHEN @sYear = '' THEN rd.wYear ELSE @sYear END)
 		AND rd.wMonth = (CASE WHEN @sMonth = '' THEN rd.wMonth ELSE @sMonth END)
@@ -348,7 +412,9 @@ BEGIN
 					(@pShowTour ='T' AND rt.wTranNo IN (SELECT DISTINCT wTranNo FROM cteAllRollTranDtlForeign)) )
 		AND (rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
 		AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') AND @pShowType ='') 
-			OR (@pShowType<>'' AND ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+			OR ((@pShowType = 'EAB' OR @pShowType = 'TAB')  and rt.wShowType IN ('BE', 'E') ) --2018-08-13 OP#20985 好E投櫃數表
+			OR (@pShowType<>''  AND @pShowType <> 'EAB' AND @pShowType <> 'TAB'  and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+
 		ORDER BY rd.wRollDateTime DESC, ag.wAgentCode 
 	END
 	ELSE BEGIN  
@@ -356,16 +422,16 @@ BEGIN
 		;WITH cteAllRollTranDtlForeign AS (
 		    SELECT wTranNo FROM RollsMary.dbo.eRollTranDtlForeign AS ertdf
 		    UNION ALL
-		    SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArch = 'Y'
+		    SELECT wTranNo FROM RollsMary.arch.vwRollTranDtlForeign AS vrtdf WHERE @sUseArchRollTran = 'Y'
 	     ),
 		cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'            
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'            
 	     ),
 		RollRatioSum AS (
 			SELECT wReferRID, 
@@ -384,7 +450,8 @@ BEGIN
 			WHERE 
 			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
 			AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') AND @pShowType ='') 
-				OR (@pShowType<>'' AND ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+				OR ((@pShowType = 'EAB' OR @pShowType = 'TAB') and  rt.wShowType   IN ('BE', 'E') )--2018-08-13 OP#20985 好E投櫃數表
+				OR (@pShowType<>''  AND @pShowType <> 'EAB' AND @pShowType <> 'TAB'  and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
 			GROUP BY wReferRID,rd.wCurrCode)
 		SELECT c.wCName AS wCompName
 			,ag.wAgentCode
@@ -412,23 +479,26 @@ BEGIN
 
 			LEFT JOIN RollsMary.dbo.mUsr usr  ON usr.RowID = rd.wUpdBy  
 			INNER JOIN #sTmpLevelList AS v ON v.wAgentCodeIn=rt.wAgentCodeIn			
+			INNER JOIN @sCompList cp ON cp.wCompNo = rt.wCompNo
+			INNER JOIN @sCageList ca ON ca.wCageCodeIn = rt.wCageCodeIn		
 		WHERE
 			ag.wType = 'agent'
-		AND	(ISNULL(@pCompNo,'') = '' OR rt.wCompNo IN (SELECT wCompNo FROM @sCompList))
-		AND	(@pShiftDate IS NULL OR (rd.wDate = @pShiftDate AND rd.wShift = @pShift))
-		AND rd.wYear = (CASE WHEN @sYear = '' THEN rd.wYear ELSE @sYear END)
-		AND rd.wMonth = (CASE WHEN @sMonth = '' THEN rd.wMonth ELSE @sMonth END)
-		AND	 (@pYearMth <> '' OR (@pFDate IS NULL OR (rd.wRollDateTime BETWEEN @pFDate AND @pTDate)))
-		AND	((@pLineGrp = '' AND NOT EXISTS 
-			(SELECT * FROM #TmpExcludeAgentLst t 
-				WHERE t.rAgentCodeIn = rt.wAgentCodeIn AND t.rCompNo = rt.wCompNo))
+		--AND	(ISNULL(@pCompNo,'') = '' OR rt.wCompNo In (Select wCompNo From @sCompList))
+		AND	(@pShiftDate is null or (rd.wDate = @pShiftDate and rd.wShift = @pShift))
+		AND rd.wYear = (case when @sYear = '' then rd.wYear else @sYear end)
+		AND rd.wMonth = (case when @sMonth = '' then rd.wMonth else @sMonth end)
+		AND	 (@pYearMth <> '' OR (@pFDate is null or (rd.wRollDateTime between @pFDate and @pTDate)))
+		AND	((@pLineGrp = '' AND not exists 
+			(select * from #TmpExcludeAgentLst t 
+				where t.rAgentCodeIn = rt.wAgentCodeIn and t.rCompNo = rt.wCompNo))
 			OR ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
 		AND (@pShowTour ='' OR 
 					(@pShowTour ='N' AND rt.wTranNo NOT IN (SELECT DISTINCT wTranNo FROM cteAllRollTranDtlForeign)) OR
 					(@pShowTour ='T' AND rt.wTranNo IN (SELECT DISTINCT wTranNo FROM cteAllRollTranDtlForeign)) )
 		AND (rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
 		AND ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') AND @pShowType ='') 
-			OR (@pShowType<>'' AND ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
+			OR ((@pShowType = 'EAB' OR @pShowType = 'TAB') and  rt.wShowType  IN ('BE', 'E') ) --2018-08-13 OP#20985 好E投櫃數表
+			OR (@pShowType<>''  AND @pShowType <> 'EAB' AND @pShowType <> 'TAB'  and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
 		GROUP BY c.wCName, ag.wAgentCode_Display, ag.wAgentCode, ag.wCName, rd.wDate, rd.wShift, 
 			rd.wRollDateTime, 
 			usr.wCName,rs.wCurrCode

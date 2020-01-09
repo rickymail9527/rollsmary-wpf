@@ -262,6 +262,58 @@
         </Style.Triggers>
     </Style>
 
+    <Style
+        x:Key="ButtonStyle_ListView_Edit_V3"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_btnEdit}" />
+        <Setter Property="MinWidth" Value="30" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock
+                        Foreground="{StaticResource Brush_PathForeground}"
+                        Style="{StaticResource FontAwesome}"
+                        Text="&#xf040;" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <TextBlock
+                                Foreground="SkyBlue"
+                                Style="{StaticResource FontAwesome}"
+                                Text="&#xf040;" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <TextBlock
+                                Foreground="Gray"
+                                Style="{StaticResource FontAwesome}"
+                                Text="&#xf040;" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <!--  Grid Assign Button  -->
     <Style
         x:Key="ButtonStyle_ListView_Assign"
@@ -970,9 +1022,9 @@
                                 Height="25"
                                 Source="/RollsMary.Share;Component/Resources/images/Marketing/icon_md_previous_over.png" />
                             <!--<Path Height="16" Stretch="Uniform" UseLayoutRounding="False"
-										  Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Data="{StaticResource ArrowUpGeometry}" />-->
+                                          Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Data="{StaticResource ArrowUpGeometry}" />-->
                         </DataTemplate>
                     </Setter.Value>
                 </Setter>
@@ -1154,21 +1206,21 @@
                 <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}" />
                 <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
                 <!--<Setter Property="Effect">
-					<Setter.Value>
-						<DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="1" Opacity="0.5" />
-					</Setter.Value>
-				</Setter>-->
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="1" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>-->
             </Trigger>
             <!--<Trigger Property="IsPressed" Value="True">
-				<Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
-				<Setter Property="BorderBrush" Value="{StaticResource BackgroundBrush}" />
-				<Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-				<Setter Property="Effect">
-					<Setter.Value>
-						<DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="1" Opacity="0.5" />
-					</Setter.Value>
-				</Setter>
-			</Trigger>-->
+                <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BackgroundBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="1" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>-->
         </Style.Triggers>
     </Style>
 
@@ -1580,10 +1632,10 @@
                 <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
                 <Setter Property="BorderThickness" Value="0" />
                 <!--<Setter Property="Effect">
-					<Setter.Value>
-						<DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="3" Opacity="0.5" />
-					</Setter.Value>
-				</Setter>-->
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="3" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>-->
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -1708,9 +1760,9 @@
                                 Height="30"
                                 Source="/RollsMary.Share;Component/Resources/images/icoPrevious_blue.png" />
                             <!--<Path Height="16" Stretch="Uniform" UseLayoutRounding="False"
-										  Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Data="{StaticResource ArrowUpGeometry}" />-->
+                                          Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Data="{StaticResource ArrowUpGeometry}" />-->
                         </DataTemplate>
                     </Setter.Value>
                 </Setter>
@@ -1801,9 +1853,9 @@
                                 Height="30"
                                 Source="/RollsMary.Share;Component/Resources/images/icoPrevious_blue.png" />
                             <!--<Path Height="16" Stretch="Uniform" UseLayoutRounding="False"
-										  Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
-										  Data="{StaticResource ArrowUpGeometry}" />-->
+                                          Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Data="{StaticResource ArrowUpGeometry}" />-->
                         </DataTemplate>
                     </Setter.Value>
                 </Setter>
@@ -4106,7 +4158,78 @@
         x:Key="ButtonStyle_ListView_AppointDinner"
         BasedOn="{StaticResource {x:Type Button}}"
         TargetType="Button">
-        <Setter Property="ToolTip" Value="{x:Static lang:Lang.txtAppointDinner}" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.RptMDAGENTINFODTL}" />
+        <Setter Property="MinWidth" Value="30" />
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <!--<TextBlock
+                        Foreground="{StaticResource Brush_PathForeground}"
+                        Style="{StaticResource FontAwesome}"
+                        Text="&#xf0f5;" />-->
+                    <TextBlock>
+                        <Image
+                            Width="20"
+                            Height="20"
+                            Source="/RollsMary.Share;Component/Resources/images/group-10.png" />
+                    </TextBlock>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <!--<TextBlock
+                                Foreground="SkyBlue"
+                                Style="{StaticResource FontAwesome}"
+                                Text="&#xf0f5;" />-->
+                            <TextBlock Foreground="SkyBlue">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Source="/RollsMary.Share;Component/Resources/images/group-10.png" />
+                            </TextBlock>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <!--<TextBlock
+                                Foreground="Gray"
+                                Style="{StaticResource FontAwesome}"
+                                Text="&#xf0f5;" />-->
+                            <TextBlock Foreground="Gray">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    Source="/RollsMary.Share;Component/Resources/images/group-10.png" />
+                            </TextBlock>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style
+        x:Key="ButtonStyle_ListView_GiftManage"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.txtGiftManage}" />
         <Setter Property="MinWidth" Value="30" />
         <Setter Property="MinHeight" Value="30" />
         <Setter Property="BorderThickness" Value="0" />
@@ -4120,7 +4243,7 @@
                     <TextBlock
                         Foreground="{StaticResource Brush_PathForeground}"
                         Style="{StaticResource FontAwesome}"
-                        Text="&#xf0f5;" />
+                        Text="&#xf06b;" />
                 </DataTemplate>
             </Setter.Value>
         </Setter>
@@ -4134,7 +4257,7 @@
                             <TextBlock
                                 Foreground="SkyBlue"
                                 Style="{StaticResource FontAwesome}"
-                                Text="&#xf0f5;" />
+                                Text="&#xf06b;" />
                         </DataTemplate>
                     </Setter.Value>
                 </Setter>
@@ -4147,7 +4270,7 @@
                             <TextBlock
                                 Foreground="Gray"
                                 Style="{StaticResource FontAwesome}"
-                                Text="&#xf0f5;" />
+                                Text="&#xf06b;" />
                         </DataTemplate>
                     </Setter.Value>
                 </Setter>
@@ -4301,6 +4424,132 @@
         </Setter>
     </Style>
 
+    <Style
+        x:Key="ButtonStyle_MDSearch"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+        <Setter Property="Width" Value="100" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Background" Value="#3093d6" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+        <Setter Property="Cursor" Value="Hand" />
 
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="border"
+                        Background="#3093d6"
+                        BorderThickness="1"
+                        CornerRadius="2">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#36a3ed" />
+                            <Setter Property="Cursor" Value="Hand" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock>
+                        <TextBlock.Inlines>
+                            <Run
+                                FontWeight="Bold"
+                                Foreground="White"
+                                Text="{x:Static lang:Lang.txtSearch}" />
+                        </TextBlock.Inlines>
+                    </TextBlock>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  TextBox Translate Button  -->
+    <Style
+        x:Key="ButtonStyle_TranslateThToEn"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+        <Setter Property="MinWidth" Value="30" />
+        <Setter Property="BorderThickness" Value="0,1,1,1" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush_SearchBorder_Button}" />
+        <Setter Property="Background" Value="{StaticResource Brush_Search_Button}" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoTranslateZhToEn.png" Stretch="None" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="BorderThickness" Value="0,1,1,1" />
+                <Setter Property="BorderBrush" Value="{StaticResource Brush_SearchBorder_Button}" />
+                <Setter Property="Background" Value="{StaticResource Brush_Search_Button}" />
+                <Setter Property="Cursor" Value="Hand" />
+            </Trigger>
+        </Style.Triggers>
+
+    </Style>
+
+    <Style
+        x:Key="GridGroupContactButton"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_groupContact}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image
+                        Width="20"
+                        HorizontalAlignment="Center"
+                        Source="/RollsMary.Share;Component/Resources/images/groupContact.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <Image
+                                Width="20"
+                                HorizontalAlignment="Center"
+                                Source="/RollsMary.Share;Component/Resources/images/groupContact.png" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <Image
+                                Width="20"
+                                HorizontalAlignment="Center"
+                                Source="/RollsMary.Share;Component/Resources/images/groupContact.png" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
 
 </ResourceDictionary>

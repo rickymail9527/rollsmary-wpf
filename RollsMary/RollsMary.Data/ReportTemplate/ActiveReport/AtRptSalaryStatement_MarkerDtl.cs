@@ -62,8 +62,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ChangeOutputFormat(wPenalty);
 			ChangeOutputFormat(wAmount);
 			ChangeOutputFormat(wOutstanding);
+            ChangeOutputFormat(wTotIOURateDiff);
 
-			BindingLangList();
+            BindingLangList();
 		}
 		
 		private void BindingLangList() {
@@ -100,7 +101,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 			txtLoanAmount.Text = __LangList.Where(w => w.wFieldName == "txtLoanAmount").Select(s => s.wValue).FirstOrDefault() ?? "";
 			txtAmountNotYetReturn.Text = __LangList.Where(w => w.wFieldName == "txtAmountNotYetReturn").Select(s => s.wValue).FirstOrDefault() ?? "";
 			txtLoanBalance.Text = __LangList.Where(w => w.wFieldName == "txtLoanBalance").Select(s => s.wValue).FirstOrDefault() ?? "";
-		}
+            txtTotIOURateDiff.Text = __LangList.Where(w => w.wFieldName == "txtTotIOURateDiff").Select(s => s.wValue).FirstOrDefault() ?? "";
+        }
 
 		private void ChangeOutputFormat(TextBox txb) {
 			if (txb == null || txb.Text == null) return;

@@ -10,7 +10,7 @@ namespace QueryBuilder {
             //txtSQL.AutoPostBack = true;
             //query.Visible = true;
             if (!IsPostBack && !IsCallback) {
-                if (!Page.User.Identity.IsAuthenticated || Session["LoginType"] == null) {
+                if (!Page.User.Identity.IsAuthenticated && Session["LoginType"] == null) {
                     FormsAuthentication.RedirectToLoginPage();
                     return;
                 }

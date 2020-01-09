@@ -312,11 +312,23 @@ namespace RollsMary.Settlement.Service {
             }
         }
 
-        public async Task<GetSettleItemDrinkSetLstRp> GetSettleItemDrinkSetLst(GetSettleItemDrinkSetLstRt pRt) {
+        public async Task<GetSettleItemDrinkSetLstRp> GetSettleItemDrinkSetLstAsync(GetSettleItemDrinkSetLstRt pRt) {
             GetSettleItemDrinkSetLstRp _rtnList = new GetSettleItemDrinkSetLstRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtnList = await _client.GetSettleItemDrinkSetLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
+        public GetSettleItemDrinkSetLstRp GetSettleItemDrinkSetLst(GetSettleItemDrinkSetLstRt pRt) {
+            GetSettleItemDrinkSetLstRp _rtnList = new GetSettleItemDrinkSetLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = _client.GetSettleItemDrinkSetLst(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -1697,11 +1709,11 @@ namespace RollsMary.Settlement.Service {
             return _rtn;
         }
 
-        public async Task<GetChip_ByCompNoRp> GetChip_ByCompNo(GetChip_ByCompNoRt pRt) {
+        public GetChip_ByCompNoRp GetChip_ByCompNo(GetChip_ByCompNoRt pRt) {
             GetChip_ByCompNoRp _rtnList = new GetChip_ByCompNoRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtnList = await _client.GetChip_ByCompNoAsync(pRt);
+                    _rtnList = _client.GetChip_ByCompNo(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -1732,5 +1744,73 @@ namespace RollsMary.Settlement.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetSettleInstant_ChipTranGuidRp> GetSettleInstant_ChipTranGuid(GetSettleInstant_ChipTranGuidRt pRt) {
+            GetSettleInstant_ChipTranGuidRp _rtn = new GetSettleInstant_ChipTranGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleInstant_ChipTranGuidAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentWynnPointSpecialSetLstRp> GetAgentWynnPointSpecialSetLst(GetAgentWynnPointSpecialSetLstRt pRt) {
+            GetAgentWynnPointSpecialSetLstRp _rtn = new GetAgentWynnPointSpecialSetLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentWynnPointSpecialSetLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+
+        }
+
+        public async Task<GetAgentWynnPointSpecialSetByRowIDRp> GetAgentWynnPointSpecialSetByRowIDRp(GetAgentWynnPointSpecialSetByRowIDRt pRt) {
+            GetAgentWynnPointSpecialSetByRowIDRp _rtn = new GetAgentWynnPointSpecialSetByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentWynnPointSpecialSetByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessAgentWynnPointSpecialSetRp> SetProcessAgentWynnPointSpecialSetRp(List<GetAgentWynnPointSpecialSetByRowIDResult> pDate, char pReturnResultSet) {
+            SetProcessAgentWynnPointSpecialSetRp _rtn = new SetProcessAgentWynnPointSpecialSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessAgentWynnPointSpecialSetAsync(
+                        new SetProcessAgentWynnPointSpecialSetRt() {
+                            pData = pDate.ToArray(),
+                            pReturnResultSet = pReturnResultSet
+                        }
+                            );
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetWynnPointByAgentRp> GetWynnPointByAgent(GetWynnPointByAgentRt pRt) {
+            GetWynnPointByAgentRp _rtn = new GetWynnPointByAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetWynnPointByAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

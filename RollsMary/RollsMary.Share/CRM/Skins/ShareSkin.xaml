@@ -1,4 +1,8 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editors="http://wpfcontrols.com/">
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper"
+    xmlns:editors="http://wpfcontrols.com/">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/Brush.xaml" />
     </ResourceDictionary.MergedDictionaries>
@@ -117,15 +121,21 @@
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="40" />
         <Setter Property="Margin" Value="2" />
-        <Setter Property="Border.CornerRadius" Value="4" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="4" />
         <Setter Property="ToolTipService.ShowDuration" Value="60000" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Label}">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding Border.CornerRadius}">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding Content}" />
-                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding Tag}" />
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding Content}" />
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding Tag}" />
                         </StackPanel>
                     </Border>
                 </ControlTemplate>
@@ -147,13 +157,13 @@
                     </ControlTemplate.Resources>
                     <DockPanel>
                         <Path
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Data="M16,-1 L24,10 32,-1"
                             DockPanel.Dock="Bottom"
                             Fill="{TemplateBinding Background}"
                             Stroke="{TemplateBinding BorderBrush}"
-                            StrokeThickness="1"
-                            Data="M16,-1 L24,10 32,-1"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Top">
+                            StrokeThickness="1">
                             <Path.Clip>
                                 <RectangleGeometry Rect="0,-1 40,32" />
                             </Path.Clip>
@@ -161,14 +171,14 @@
                         <Grid>
                             <Rectangle
                                 Fill="{TemplateBinding Background}"
-                                Stroke="{TemplateBinding BorderBrush}"
-                                StrokeThickness="1"
                                 RadiusX="5"
                                 RadiusY="5"
-                                RenderTransformOrigin="0.5,0.5">
+                                RenderTransformOrigin="0.5,0.5"
+                                Stroke="{TemplateBinding BorderBrush}"
+                                StrokeThickness="1">
                                 <Rectangle.OpacityMask>
                                     <MultiBinding Converter="{StaticResource BorderGapMaskConverter}" ConverterParameter="16">
-                                        <Binding Path="ActualWidth" ElementName="PART_Mask" />
+                                        <Binding ElementName="PART_Mask" Path="ActualWidth" />
                                         <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
                                         <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}" />
                                     </MultiBinding>
@@ -177,13 +187,16 @@
                                     <ScaleTransform ScaleY="-1" />
                                 </Rectangle.RenderTransform>
                             </Rectangle>
-                            <Rectangle x:Name="PART_Mask" Width="16" Height="1" />
+                            <Rectangle
+                                x:Name="PART_Mask"
+                                Width="16"
+                                Height="1" />
                             <Border
+                                Margin="1"
                                 Padding="{TemplateBinding Padding}"
                                 Background="{TemplateBinding Background}"
-                                CornerRadius="5"
-                                Margin="1">
-                                <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                                CornerRadius="5">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                             </Border>
                         </Grid>
                     </DockPanel>
@@ -199,9 +212,10 @@
         <Setter Property="BorderBrush" Value="{x:Null}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Foreground" Value="White" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Margin" Value="2,0" />
         <Setter Property="RenderTransformOrigin" Value=".5, .5" />
-        <Setter Property="Border.CornerRadius" Value="3" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="3" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
@@ -210,20 +224,24 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding Border.CornerRadius}">
-                        <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
+                        <ContentPresenter
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <Style x:Key="ColseButtonStyle" TargetType="{x:Type Button}">
+    <Style x:Key="CloseButtonStyle" TargetType="{x:Type Button}">
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Width" Value="28" />
         <Setter Property="Height" Value="25" />
         <Setter Property="Background" Value="#FFD74153" />
         <Setter Property="Foreground" Value="White" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
         <Setter Property="Template">
             <Setter.Value>
@@ -239,6 +257,9 @@
             </Setter.Value>
         </Setter>
         <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5" />
+            </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="#FFDC2E43" />
             </Trigger>
@@ -257,12 +278,13 @@
         <Setter Property="Width" Value="220" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
-        <Setter Property="Border.CornerRadius" Value="23" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="23" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding Border.CornerRadius}">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Border>
                 </ControlTemplate>
@@ -291,6 +313,15 @@
         <Setter Property="RenderTransformOrigin" Value=".5,.5" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="0" />
+        <Setter Property="crm_util:Toggle.TrueBackground" Value="Transparent" />
+        <Setter Property="crm_util:Toggle.FalseBackground" Value="Transparent" />
+        <Setter Property="crm_util:Toggle.TrueBorderBrush" Value="{x:Null}" />
+        <Setter Property="crm_util:Toggle.FalseBorderBrush" Value="{x:Null}" />
+        <Setter Property="crm_util:Toggle.TrueForeground" Value="Black" />
+        <Setter Property="crm_util:Toggle.FalseForeground" Value="Black" />
+        <Setter Property="crm_util:Toggle.TrueContent" Value="{x:Null}" />
+        <Setter Property="crm_util:Toggle.FalseContent" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
@@ -298,15 +329,33 @@
                         Padding="{TemplateBinding Padding}"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}">
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="False">
+                <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseBackground), Mode=OneWay}" />
+                <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseBorderBrush), Mode=OneWay}" />
+                <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseForeground), Mode=OneWay}" />
+                <Setter Property="Content" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseContent), Mode=OneWay}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueBackground), Mode=OneWay}" />
+                <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueBorderBrush), Mode=OneWay}" />
+                <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueForeground), Mode=OneWay}" />
+                <Setter Property="Content" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueContent), Mode=OneWay}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
-    <Style x:Key="DropDownToggleButtonStyle" BasedOn="{StaticResource StandardToggleButtonStyle}" TargetType="{x:Type ToggleButton}">
+    <Style
+        x:Key="DropDownToggleButtonStyle"
+        BasedOn="{StaticResource StandardToggleButtonStyle}"
+        TargetType="{x:Type ToggleButton}">
         <Setter Property="IsTabStop" Value="True" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
@@ -314,7 +363,10 @@
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
                     <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
                         <Border Height="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}" VerticalAlignment="Top">
-                            <ContentPresenter x:Name="PART_Content" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            <ContentPresenter
+                                x:Name="PART_Content"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                         </Border>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -341,23 +393,23 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type CheckBox}">
                     <Border
-                        Height="16"
                         Width="16"
+                        Height="16"
+                        Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        Background="{TemplateBinding Background}">
+                        BorderThickness="{TemplateBinding BorderThickness}">
                         <Path
                             x:Name="optionMark"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
                             Data="M 11,1 L5,9 L1,5"
                             Opacity="0"
                             Stroke="{TemplateBinding BorderBrush}"
-                            StrokeThickness="2"
-                            VerticalAlignment="Center"
-                            HorizontalAlignment="Center" />
+                            StrokeThickness="2" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="true">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="1" />
+                            <Setter TargetName="optionMark" Property="Opacity" Value="1" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -414,7 +466,10 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type RepeatButton}">
-                            <Rectangle Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" Fill="{TemplateBinding Background}" />
+                            <Rectangle
+                                Width="{TemplateBinding Width}"
+                                Height="{TemplateBinding Height}"
+                                Fill="{TemplateBinding Background}" />
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -450,8 +505,14 @@
                         </Style>
                     </ControlTemplate.Resources>
                     <Grid>
-                        <Rectangle Width="2" Fill="{TemplateBinding Background}" SnapsToDevicePixels="True" />
-                        <Track x:Name="PART_Track" IsDirectionReversed="true" IsEnabled="{TemplateBinding IsMouseOver}">
+                        <Rectangle
+                            Width="2"
+                            Fill="{TemplateBinding Background}"
+                            SnapsToDevicePixels="True" />
+                        <Track
+                            x:Name="PART_Track"
+                            IsDirectionReversed="true"
+                            IsEnabled="{TemplateBinding IsMouseOver}">
                             <Track.DecreaseRepeatButton>
                                 <RepeatButton Command="{x:Static ScrollBar.PageUpCommand}" />
                             </Track.DecreaseRepeatButton>
@@ -524,7 +585,10 @@
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <Rectangle Grid.Row="1" Grid.Column="1" Fill="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
+                        <Rectangle
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Fill="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
                         <ScrollContentPresenter
                             x:Name="PART_ScrollContentPresenter"
                             Margin="{TemplateBinding Padding}"
@@ -564,40 +628,30 @@
 
     <Style TargetType="{x:Type TextBox}">
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-        <Setter Property="AllowDrop" Value="True" />
-        <Setter Property="Background" Value="White" />
         <Setter Property="BorderBrush" Value="{StaticResource Faded_LightGray_FFE0E0E0}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="FontSize" Value="14" />
         <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Padding" Value="0" />
+        <Setter Property="Padding" Value="1" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="Border.CornerRadius" Value="3" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="3" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type TextBox}">
                     <Border
-                        CornerRadius="{TemplateBinding Border.CornerRadius}"
+                        Padding="{TemplateBinding Padding}"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        Padding="{TemplateBinding Padding}"
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}"
                         SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                         UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
                         <ScrollViewer
                             x:Name="PART_ContentHost"
-                            Focusable="False"
-                            Background="{TemplateBinding Background}"
                             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
-                            <ScrollViewer.Template>
-                                <ControlTemplate TargetType="{x:Type ScrollViewer}">
-                                    <ScrollContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                </ControlTemplate>
-                            </ScrollViewer.Template>
-                        </ScrollViewer>
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Background="{TemplateBinding Background}"
+                            Focusable="False" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -614,11 +668,11 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type TextBox}">
                             <TextBlock
-                                TextTrimming="CharacterEllipsis"
-                                Text="{TemplateBinding Text}"
-                                TextWrapping="{TemplateBinding TextWrapping}"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                                Text="{TemplateBinding Text}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="{TemplateBinding TextWrapping}" />
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -631,12 +685,9 @@
         <Style.Resources>
             <Style TargetType="{x:Type ToggleButton}">
                 <Setter Property="OverridesDefaultStyle" Value="True" />
-                <Setter Property="IsTabStop" Value="False" />
                 <Setter Property="Focusable" Value="False" />
                 <Setter Property="ClickMode" Value="Press" />
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="BorderBrush" Value="#FFE0E0E0" />
-                <Setter Property="BorderThickness" Value="0" />
                 <Setter Property="RenderTransformOrigin" Value=".5,.5" />
                 <Setter Property="HorizontalContentAlignment" Value="Left" />
                 <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -648,13 +699,13 @@
                                 <DockPanel>
                                     <Path
                                         x:Name="PART_DropDown"
-                                        DockPanel.Dock="Right"
+                                        Margin="2"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        RenderTransformOrigin=".5,.5"
-                                        Margin="2"
                                         Data="M0,0 H12 L6,10 Z"
-                                        Fill="{TemplateBinding BorderBrush}" />
+                                        DockPanel.Dock="Right"
+                                        Fill="{TemplateBinding BorderBrush}"
+                                        RenderTransformOrigin=".5,.5" />
                                     <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                                 </DockPanel>
                             </Border>
@@ -673,26 +724,21 @@
             </Style>
 
             <Style TargetType="{x:Type TextBox}">
-                <Setter Property="OverridesDefaultStyle" Value="True" />
-                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                <Setter Property="AllowDrop" Value="True" />
-                <Setter Property="Background" Value="Red" />
-                <Setter Property="BorderBrush" Value="{x:Null}" />
-                <Setter Property="BorderThickness" Value="0" />
-                <Setter Property="Padding" Value="2,0" />
                 <Setter Property="CaretBrush" Value="Black" />
-                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="OverridesDefaultStyle" Value="True" />
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
                 <Setter Property="SnapsToDevicePixels" Value="True" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type TextBox}">
                             <ScrollViewer
                                 x:Name="PART_ContentHost"
-                                Focusable="False"
-                                Background="{TemplateBinding Background}"
                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Background="{TemplateBinding Background}"
+                                Focusable="False">
                                 <ScrollViewer.Template>
                                     <ControlTemplate TargetType="{x:Type ScrollViewer}">
                                         <ScrollContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
@@ -706,46 +752,43 @@
         </Style.Resources>
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Background" Value="White" />
-        <Setter Property="BorderBrush" Value="#FFE0E0E0" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Foreground" Value="#FF3A3F4B" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="BorderBrush" Value="{StaticResource Faded_LightGray_FFE0E0E0}" />
+        <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
         <Setter Property="Padding" Value="2" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="Border.CornerRadius" Value="3" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="3" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ComboBox}">
                     <Border
-                        x:Name="PART_Root"
-                        CornerRadius="{TemplateBinding Border.CornerRadius}"
                         Padding="{TemplateBinding Padding}"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}">
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <ContentPresenter
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                             Content="{TemplateBinding SelectionBoxItem}"
                             ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
                             ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
-                            ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
-                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="BorderBrush" Value="#FF569DE5" />
-            </Trigger>
-            <Trigger Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="#FF569DE5" />
+                <Setter Property="BorderBrush" Value="{StaticResource Faded_Blue_FF569DE5}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Background" Value="{x:Null}" />
                 <Setter Property="BorderBrush" Value="{x:Null}" />
+            </Trigger>
+            <Trigger Property="IsReadOnly" Value="True">
+                <Setter Property="IsHitTestVisible" Value="False" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -768,7 +811,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{TemplateBinding Border.CornerRadius}"
+                                CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}"
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
                                 <Grid>
@@ -796,7 +839,7 @@
                                         <Border
                                             MinWidth="{Binding ActualWidth, ElementName=PART_Root}"
                                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                            Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                                            Background="{TemplateBinding Background}"
                                             BorderBrush="{TemplateBinding BorderBrush}"
                                             BorderThickness="{TemplateBinding BorderThickness}">
                                             <ScrollViewer>
@@ -817,7 +860,7 @@
                                     <Setter TargetName="PART_Popup" Property="Height" Value="64" />
                                 </Trigger>
                                 <Trigger SourceName="PART_EditableTextBox" Property="IsKeyboardFocused" Value="True">
-                                    <Setter Property="BorderBrush" Value="#FF569DE5" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource Faded_Blue_FF569DE5}" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -839,7 +882,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{TemplateBinding Border.CornerRadius}"
+                                CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}"
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                                 UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
                                 <Grid>
@@ -862,7 +905,7 @@
                                         <Border
                                             MinWidth="{Binding ActualWidth, ElementName=PART_Root}"
                                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                            Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                                            Background="{TemplateBinding Background}"
                                             BorderBrush="{TemplateBinding BorderBrush}"
                                             BorderThickness="{TemplateBinding BorderThickness}">
                                             <ScrollViewer>
@@ -888,29 +931,21 @@
     <Style TargetType="{x:Type editors:AutoCompleteTextBox}">
         <Style.Resources>
             <Style TargetType="{x:Type Button}">
-                <Setter Property="OverridesDefaultStyle" Value="True" />
-                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Padding" Value="2" />
                 <Setter Property="Focusable" Value="False" />
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="BorderBrush" Value="#FFE0E0E0" />
-                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="OverridesDefaultStyle" Value="True" />
                 <Setter Property="RenderTransformOrigin" Value=".5,.5" />
-                <Setter Property="HorizontalContentAlignment" Value="Left" />
-                <Setter Property="VerticalContentAlignment" Value="Center" />
                 <Setter Property="SnapsToDevicePixels" Value="True" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type Button}">
-                            <Border Background="{TemplateBinding Background}">
+                            <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
                                 <Path
-                                    x:Name="PART_DropDown"
-                                    Margin="2"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     Data="M0,0 H12 L6,10 Z"
-                                    DockPanel.Dock="Right"
-                                    Fill="{TemplateBinding BorderBrush}"
-                                    RenderTransformOrigin=".5,.5" />
+                                    Fill="{TemplateBinding BorderBrush}" />
                             </Border>
                         </ControlTemplate>
                     </Setter.Value>
@@ -918,17 +953,11 @@
             </Style>
 
             <Style TargetType="{x:Type TextBox}">
-                <Setter Property="OverridesDefaultStyle" Value="True" />
-                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                <Setter Property="AllowDrop" Value="True" />
-                <Setter Property="Background" Value="Red" />
-                <Setter Property="BorderBrush" Value="{x:Null}" />
-                <Setter Property="BorderThickness" Value="0" />
-                <Setter Property="Focusable" Value="True" />
-                <Setter Property="Padding" Value="2,0" />
                 <Setter Property="CaretBrush" Value="Black" />
-                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="OverridesDefaultStyle" Value="True" />
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
                 <Setter Property="SnapsToDevicePixels" Value="True" />
                 <Setter Property="Template">
                     <Setter.Value>
@@ -937,7 +966,8 @@
                                 x:Name="PART_ContentHost"
                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Background="{TemplateBinding Background}">
+                                Background="{TemplateBinding Background}"
+                                Focusable="False">
                                 <ScrollViewer.Template>
                                     <ControlTemplate TargetType="{x:Type ScrollViewer}">
                                         <ScrollContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
@@ -949,16 +979,11 @@
                 </Setter>
             </Style>
         </Style.Resources>
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-        <Setter Property="IsTabStop" Value="False" />
-        <Setter Property="Background" Value="White" />
-        <Setter Property="BorderBrush" Value="#FFE0E0E0" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Foreground" Value="#FF3A3F4B" />
-        <Setter Property="FontSize" Value="14" />
         <Setter Property="Padding" Value="2" />
-        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Faded_LightGray_FFE0E0E0}" />
+        <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="3" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
@@ -969,45 +994,30 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="3">
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock
-                                x:Name="PART_Watermark"
-                                Foreground="LightGray"
-                                Text="{TemplateBinding Watermark}"
-                                Visibility="Collapsed" />
-                            <TextBox
-                                x:Name="PART_Editor"
-                                VerticalAlignment="Center"
-                                Focusable="True"
-                                Text="{Binding Text, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock x:Name="PART_Watermark" Visibility="Collapsed" />
+                            <TextBox x:Name="PART_Editor" Text="{Binding Text, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
                             <Button
                                 x:Name="arrowBtn"
                                 Grid.Column="1"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                Focusable="False" />
+                                BorderBrush="{TemplateBinding BorderBrush}" />
                             <Popup
                                 x:Name="PART_Popup"
                                 Grid.ColumnSpan="2"
                                 MaxHeight="300"
                                 AllowsTransparency="True"
-                                Focusable="False"
                                 IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                                Placement="Bottom"
-                                PlacementTarget="{Binding ElementName=PART_Root}"
-                                PopupAnimation="Slide"
-                                StaysOpen="False">
+                                PlacementTarget="{Binding ElementName=PART_Root}">
                                 <ListBox
                                     x:Name="PART_Selector"
                                     MinWidth="{Binding ActualWidth, ElementName=PART_Root}"
-                                    Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
-                                    Focusable="False"
                                     ItemTemplate="{TemplateBinding ItemTemplate}"
                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                     ScrollViewer.VerticalScrollBarVisibility="Auto">
@@ -1017,7 +1027,10 @@
                                                 <Setter.Value>
                                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                                         <Border Background="{TemplateBinding Background}">
-                                                            <ContentPresenter Content="{TemplateBinding Content}" ContentStringFormat="{TemplateBinding ContentStringFormat}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                                            <ContentPresenter
+                                                                Content="{TemplateBinding Content}"
+                                                                ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                                                ContentTemplate="{TemplateBinding ContentTemplate}" />
                                                         </Border>
                                                         <ControlTemplate.Triggers>
                                                             <Trigger Property="IsMouseOver" Value="True">
@@ -1040,6 +1053,13 @@
                     <ControlTemplate.Triggers>
                         <Trigger SourceName="PART_Editor" Property="IsKeyboardFocused" Value="True">
                             <Setter Property="BorderBrush" Value="#FF569DE5" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="arrowBtn" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsReadOnly" Value="True">
+                            <Setter TargetName="arrowBtn" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_Root" Property="IsEnabled" Value="False" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

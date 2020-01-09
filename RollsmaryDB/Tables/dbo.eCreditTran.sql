@@ -47,7 +47,12 @@ CREATE TABLE [dbo].[eCreditTran]
 [wShareDate] [date] NULL,
 [wCreditExpiryDate] [date] NULL,
 [wExtGrpCreditAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wExtGrpCreditAmt] DEFAULT ('0'),
-[wExtGrpCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wExtGrpCreditAmtDiff] DEFAULT ('0')
+[wExtGrpCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wExtGrpCreditAmtDiff] DEFAULT ('0'),
+[wCentralCreditUpdBy] [bigint] NULL,
+[wCentralCreditUpdDt] [datetime2] NULL,
+[wCreditPresetAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wPresetAmt] DEFAULT ((0)),
+[wPokerCreditAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wPokerCreditAmt] DEFAULT ((0)),
+[wPokerCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wPokerCreditAmtDiff] DEFAULT ((0))
 ) ON [PRIMARY]
 GO
 SET QUOTED_IDENTIFIER ON

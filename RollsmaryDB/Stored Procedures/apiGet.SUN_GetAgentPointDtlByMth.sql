@@ -30,7 +30,7 @@ BEGIN
 	--	wCompCName				nvarchar(30),	
 	--	wAgentCodeIn			varchar(14),
 	--	wAgentCode				nvarchar(20),
-	--	wAgentCName				nvarchar(30),	
+	--	wAgentCName				nvarchar(50),	
 	--	wCurrCode_TT			varchar(50),						--	wCurrCode translate type		
 	--	wCurrCode				VARCHAR(3),							-- 貨幣
 	--	wDrinkAmt				numeric(18,4),

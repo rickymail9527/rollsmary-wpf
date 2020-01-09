@@ -1,4 +1,5 @@
 ﻿using CRM.Data.Infos.Inventory;
+using CRM.Data.Infos.Report;
 using CRM.Data.RequestModels.Inventory;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Inventory;
@@ -509,23 +510,7 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
-        public SetStockAdjustmentDtlRp SetStockAdjustmentDtl(SetStockAdjustmentDtlRt pRt) {
-            SetStockAdjustmentDtlRp _rp = new SetStockAdjustmentDtlRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                InventoryInfo _info = new InventoryInfo();
-                _rp.wLst = _info.SetStockAdjustmentDtl(pRt, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
+
         public SetStockAdjustmentItemRp SetStockAdjustmentItem(SetStockAdjustmentItemRt pRt) {
             SetStockAdjustmentItemRp _rp = new SetStockAdjustmentItemRp();
             string _msg = String.Empty;
@@ -883,24 +868,6 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public SetStockMovementDtlRp SetStockMovementDtl(SetStockMovementDtlRt pRt) {
-            SetStockMovementDtlRp _rp = new SetStockMovementDtlRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                InventoryInfo _info = new InventoryInfo();
-                _rp.wLst = _info.SetStockMovementDtl(pRt, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
         public SetStockMovementItemRp SetStockMovementItem(SetStockMovementItemRt pRt) {
             SetStockMovementItemRp _rp = new SetStockMovementItemRp();
             string _msg = String.Empty;
@@ -1033,30 +1000,84 @@ namespace CRM.Wcf.Services {
             }
         }
 
-        public byte[] GetRptGetPurchase(GetPurchaseLstRt pRt) {
-            try {
-                string _msg = String.Empty;
-                InventoryInfo _info = new InventoryInfo();
-                byte[] _byte = _info.GetRptGetPurchase(pRt, ref _msg);
-                return _byte;
+        public GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt) {
+            var _rp = new GetPurchaseReportRp();
+            var _msg = string.Empty;
 
-            } catch (Exception _ex) {
-                throw new Exception(_ex.Message);
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetPurchaseReport(pRt.pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
             }
+
+            return _rp;
         }
 
-        public byte[] GetRptStockSales(GetStockSalesLstRt pRt) {
-            try {
-                string _msg = String.Empty;
-                InventoryInfo _info = new InventoryInfo();
-                byte[] _byte = _info.GetRptStockSales(pRt, ref _msg);
-                return _byte;
+        public GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt) {
+            var _rp = new GetStockAdjustmentReportRp();
+            var _msg = string.Empty;
 
-            } catch (Exception _ex) {
-                throw new Exception(_ex.Message);
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetStockAdjustmentReport(pRt.pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
             }
+
+            return _rp;
         }
 
+        public GetStockSalesReportRp GetStockSalesReport(GetStockSalesReportRt pRt) {
+            var _rp = new GetStockSalesReportRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetStockSalesReport(pRt.pXMLFilter, pRt.bLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
+        public GetPurchaseByLotNoRp GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt) {
+            GetPurchaseByLotNoRp _rp = new GetPurchaseByLotNoRp();
+            string _msg = String.Empty;
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _rp.wLst = _info.GetPurchaseByLotNo(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetStockMovementReportRp GetStockMovementReport(GetStockMovementReportRt pRt) {
+            var _rp = new GetStockMovementReportRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetStockMovementReport(pRt.pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
         #endregion
 
         #region User Maser

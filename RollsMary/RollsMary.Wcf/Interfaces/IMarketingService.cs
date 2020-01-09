@@ -21,6 +21,9 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgent_MDMonthlyReport")]
         GetAgent_MDMonthlyReportRp GetAgent_MDMonthlyReport(GetAgent_MDMonthlyReportRt pRt);
 
+
+
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTeam_MDMonthlyReport")]
@@ -65,6 +68,8 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentMD")]
         GetAgentMDRp GetAgentMD(GetAgentMDRt pRt);
+
+
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -438,6 +443,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByCategoryType_Marketing")]
+        GetDocumentByCategoryType_MarketingRp GetDocumentByCategoryType_Marketing(GetDocumentByCategoryType_MarketingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetDocument_Marketing")]
         SetDocument_MarketingRp SetDocument_Marketing(SetDocument_MarketingRt pRt);
 
@@ -507,6 +517,12 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetKPIReturnMCommSet")]
         GetKPIReturnMCommSetRp GetKPIReturnMCommSet(GetKPIReturnMCommSetRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamMemberList_ByDeptCode")]
+        GetTeamMemberList_ByDeptCodeRp GetTeamMemberList_ByDeptCode(GetTeamMemberList_ByDeptCodeRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowByIsComm")]
+        GetAgentFollowByIsCommRp GetAgentFollowByIsComm(GetAgentFollowByIsCommRt pRt);
+
         [WebInvoke(Method = "POST", UriTemplate = "/GetKPICommSet")]
         GetKPICommSetRp GetKPICommSet(GetKPICommSetRt pRt);
 
@@ -524,5 +540,29 @@ namespace RollsMary.Wcf.Interfaces {
 
         [WebInvoke(Method = "POST", UriTemplate = "/SetKPITeamTarget")]
         SetKPITeamTargetRp SetKPITeamTarget(SetKPITeamTargetRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/GetGiftLst")]
+        GetGiftLstRp GetGiftLst(GetGiftLstRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPAgentFollowMovementDtl_Import")]
+        GetVIPAgentFollowMovementDtl_ImportRp GetVIPAgentFollowMovementDtl_Import(GetVIPAgentFollowMovementDtl_ImportRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentFollowInfoByDate")]
+        SetAgentFollowInfoByDateRp SetAgentFollowInfoByDate(SetAgentFollowInfoByDateRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDAgentFollowMovementDtl_ImportV2")]
+        GetMDAgentFollowMovementDtl_ImportV2Rp GetMDAgentFollowMovementDtl_ImportV2(GetMDAgentFollowMovementDtl_ImportV2Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessMDAgentFollowMovementV2")]
+        ResponseModels.SetBaseRp SetProcessMDAgentFollowMovementDtlV2(SetProcessMDAgentFollowMovementDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEAgentMDCompInfo_ByRowID")]
+        GetEAgentMDCompInfoByRowIDRp GetEAgentMDCompInfo_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
     }
 }

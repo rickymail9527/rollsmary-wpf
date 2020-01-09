@@ -191,10 +191,10 @@ namespace RollsMary.Wcf.Services {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentByAgentCodeUC")]
         GetAgentByAgentCodeUCRp GetAgentByAgentCodeUC(GetAgentByAgentCodeUCRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentRelation_ByAgentCodeIn")]
-        GetAgentRelation_ByAgentCodeInRp GetAgentRelation_ByAgentCodeIn(GetAgentRelation_ByAgentCodeInRt pRt);
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetAgentRelation_ByAgentCodeIn")]
+        //GetAgentRelation_ByAgentCodeInRp GetAgentRelation_ByAgentCodeIn(GetAgentRelation_ByAgentCodeInRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

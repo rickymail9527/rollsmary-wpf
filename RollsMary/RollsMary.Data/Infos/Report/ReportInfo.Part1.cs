@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
+using RollsMary.Data.DataContext.Report_SUNERPDataContext;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
@@ -28,17 +29,91 @@ namespace RollsMary.Data.Infos {
         }
 
         public List<GetRptBPlayWinLossCustResult> GetRptBPlayWinLossCustList(int? pCompNo, string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pShowCompWinLoss, string pShowType,
-                int? pIntroduceModel, long pBPlayCompRID, string pShowCustWinLoss, string pIsCompSummary, string pRollTranYearMth, string pLineGrp, string pShowEasyBetBOnly) {
+                int? pIntroduceModel, long pBPlayCompRID, string pShowCustWinLoss, string pIsCompSummary, string pRollTranYearMth, string pLineGrp, string pShowEasyBetBOnly, string pShowSCMv3BOnly = "N", string pIncludeInactiveAccount = "Y") {
             try {
                 List<GetRptBPlayWinLossCustResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _return = _spDbCtx.GetRptBPlayWinLossCust(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceModel, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly).ToList();
+                    _return = _spDbCtx.GetRptBPlayWinLossCust(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceModel, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pShowSCMv3BOnly, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetRptPokerAgentRollAndWinLossResult> GetRptPokerAgentRollAndWinLoss(string AgentCodeIn, DateTime? FmDate, DateTime? ToDate, int CompNo, string CageCodeIn, string CurrCode) {
+            try {
+                List<GetRptPokerAgentRollAndWinLossResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
+                    _return = _spDbCtx.GetRptPokerAgentRollAndWinLoss(AgentCodeIn, FmDate, ToDate, CompNo, CageCodeIn, CurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptPokerMthWinLossResult> GetRptPokerMthWinLoss(string pAgentCodeIn, string pShowSubLevel, string pLocation, string pYearMth, int pCompNo, string pCageCodeIn, string pCurrCode) {
+            try {
+                List<GetRptPokerMthWinLossResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
+                    _return = _spDbCtx.GetRptPokerMthWinLoss(pAgentCodeIn, pShowSubLevel, pLocation, pYearMth, pCompNo, pCageCodeIn, pCurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptPokerAgentTotalRollingResult> GetRptPokerAgentTotalRolling(string pAgentCodeIn, string pShowSubLevel, string pLocation, string pYearMth, int pCompNo, string pCageCodeIn, string pCurrCode) {
+            try {
+                List<GetRptPokerAgentTotalRollingResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
+                    _return = _spDbCtx.GetRptPokerAgentTotalRolling(pAgentCodeIn, pShowSubLevel, pLocation, pYearMth, pCompNo, pCageCodeIn, pCurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptPokerSettleCommResult> GetRptPokerSettleComm(string pYearMth, string pAgentCodeIn, string pShowSubLevel, DateTime? pFDate, DateTime? pTDate) {
+            try {
+                List<GetRptPokerSettleCommResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString)) {
+                    _return = _spDbCtx.GetRptPokerSettleComm(pYearMth, pAgentCodeIn, pShowSubLevel, pFDate, pTDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public DataContext.SUNERP.ReportContext.GetRptPokerCounterBalResult GetRptPokerCounterBal(string pType, int? pCompNo, string pCageCodeIn, DateTime? pDate, string pShift) {
+            DataContext.SUNERP.ReportContext.GetRptPokerCounterBalResult _rtn = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _rtn = _dc.GetRptPokerCounterBal(pType, pCompNo, pCageCodeIn, pDate, pShift, "1", "", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "", "", "POKER", null).ToList().FirstOrDefault();
+                }
+                return _rtn;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptPokerCounterBal", e);
+                throw new Exception(e.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.ReportContext.GetRptPokerAgentRollInfoResult> GetRptPokerAgentRollInfo(int? pCompNo, string pCageCodeIn, DateTime? pDate, string pShift) {
+            List<DataContext.SUNERP.ReportContext.GetRptPokerAgentRollInfoResult> _lst = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _lst = _dc.GetRptPokerAgentRollInfo(pCompNo, pCageCodeIn, pDate, pShift, "", "").ToList();
+                }
+                return _lst;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetRptPokerCounterBal", e);
+                throw new Exception(e.Message);
+            }
+        }
+
 
         public List<GetRptAgentLockResult> GetRptAgentLockList(int? pCompNo, DateTime? pFDate, DateTime? pTDate, string pActionCode, string pLineGrp) {
             try {
@@ -88,11 +163,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptRemittanceTranResult> GetRptRemittanceTranList(int pCompNo, string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pType, string pLineGrp) {
+        public List<GetRptRemittanceTranResult> GetRptRemittanceTranList(int pCompNo, string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pType, string pLineGrp, string pIncludeInactiveAccount = "Y") {
             try {
                 List<GetRptRemittanceTranResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _return = _spDbCtx.GetRptRemittanceTran(pCompNo, pFDate, pTDate, pType, pAgentCodeIn, pLineGrp).ToList();
+                    _return = _spDbCtx.GetRptRemittanceTran(pCompNo, pFDate, pTDate, pType, pAgentCodeIn, pLineGrp, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -136,11 +211,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptFreezePenaltySettleResult> GetRptFreezePenaltySettle(string pLocation, string pLocationGrp, int pCompNo, DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn, string pLineGrp, string pMType) {
+        public List<GetRptFreezePenaltySettleResult> GetRptFreezePenaltySettle(string pLocation, string pLocationGrp, int pCompNo, DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn, string pLineGrp, string pMType, string pIncludeInactiveAccount = "Y") {
             try {
                 List<GetRptFreezePenaltySettleResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _return = _spDbCtx.GetRptFreezePenaltySettle(pLocation, pLocationGrp, pCompNo, pFromDate, pToDate, pAgentCodeIn, pLineGrp, pMType).ToList();
+                    _return = _spDbCtx.GetRptFreezePenaltySettle(pLocation, pLocationGrp, pCompNo, pFromDate, pToDate, pAgentCodeIn, pLineGrp, pMType, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -274,13 +349,13 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetSpecialIOUPenalty_DtlResult> GetSpecialIOUPenalty_Dtl(int pCompMainNo, int pCompNo, string pAgentCodeIn, string pRefNo, DateTime? pGenerateDate,
+        public List<GetSpecialIOUPenalty_DtlResult> GetSpecialIOUPenalty_Dtl(int pCompMainNo, int pCompNo, string pMainCageCodeIn, string pCageCodeIn, string pAgentCodeIn, string pRefNo, DateTime? pGenerateDate,
                             string pYearMth, DateTime? pStartDate, DateTime? pCutOffDate, string pLineGrp, string pShowDisable, string pShowRemainPenalty, string pShowLineGrp,
                             string pPreview, long? pUpdBy, string pPenaltyType) {
             try {
                 List<GetSpecialIOUPenalty_DtlResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _return = _spDbCtx.GetSpecialIOUPenalty_Dtl(pCompMainNo, pCompNo, pAgentCodeIn, pRefNo, pGenerateDate, pYearMth,
+                    _return = _spDbCtx.GetSpecialIOUPenalty_Dtl(pCompMainNo, pCompNo, pMainCageCodeIn, pCageCodeIn, pAgentCodeIn, pRefNo, pGenerateDate, pYearMth,
                                                         pStartDate, pCutOffDate, pLineGrp, pShowDisable, pShowRemainPenalty, pShowLineGrp, pPreview, pUpdBy, pPenaltyType).ToList();
                 }
                 return _return;
@@ -475,7 +550,7 @@ namespace RollsMary.Data.Infos {
                     }
                 }
                 string _rtnBatchNo = "";
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     if (pConfirmUpdate == "Y" || pGenerateData == "Y") {
                         char? pViewOnly = null;
                         string pRecalAgentCode = null;
@@ -552,7 +627,7 @@ namespace RollsMary.Data.Infos {
             using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                 _spDbCtx.GetRptSettlePeriodMaxYearMonth(dt, ref _return);
             }
-            
+
             if (pYearMth != "") {
                 if (pCompNo != -1 || pCompNo == 0) {
                     _mainCompNo = GetMainCompNo(pCompNo, "");
@@ -565,7 +640,7 @@ namespace RollsMary.Data.Infos {
                     _toDate = _rec.wEndDate;
                 }
             }
-            
+
             _fromDate = Convert.ToDateTime(_fromDate);
             _toDate = Convert.ToDateTime(_toDate);
             */
@@ -713,7 +788,8 @@ namespace RollsMary.Data.Infos {
 
         public List<GetRptRollingSumDailyResult> GetRollingSumDaily(int pAgentLevel, string pAgentCodeIn, string pCageCodeIn, string pShowLineGrp, string pShowSubLevel, string pCompNo,
                 DateTime? pDate, string pIncludeOthLineGrp, string pLineGrp, string pGroupByCardCode, string pShowTour, string pRtnCur, string pLocationGrp, string pChipType,
-                string pChipCode, string pCurrCode, string pPlayType, string pCustType, string pIsCompAcc, string pAgentCodeIn_CompRelate, string pLang) {
+                string pChipCode, string pCurrCode, string pPlayType, string pCustType, string pIsCompAcc, string pAgentCodeIn_CompRelate, string pLang, string pIsIncludeSecLine,
+                string pIncludeInactiveAccount = "Y", string pIsExcludePropsChipAcctRolling = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -721,7 +797,7 @@ namespace RollsMary.Data.Infos {
                 List<GetRptRollingSumDailyResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetRptRollingSumDaily(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pDate, pIncludeOthLineGrp, pLineGrp, pGroupByCardCode,
-                        pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLang).ToList();
+                        pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLang, pIsIncludeSecLine, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -765,7 +841,7 @@ namespace RollsMary.Data.Infos {
                 List<GetCounterBalV2Result> _return = null;
                 DateTime _date = DateTime.Now.Date;
                 DateTime.TryParse(pDate, out _date);
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetCounterBalV2(pType, pCompNo, bCageCodeIn, _date, pShift, pCounter, pTranNo, pNNChip_Cur, pNNChip_Safes, pCChip_Cur, pCChip_Safes,
                             pCompCapital, pCompCapital_Lend, pStoreChip_Lend, pCash, pCheque, pIOU, pLineGrp, pCurrCode, pShowType, pShipCode).ToList();
                 }
@@ -782,7 +858,7 @@ namespace RollsMary.Data.Infos {
                 List<SetCounterBalV3Result> _return = null;
                 DateTime _date = DateTime.Now.Date;
                 DateTime.TryParse(pDate, out _date);
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.SetCounterBalV3(pType, pCompNo, bCageCodeIn, _date, pShift, pCounter, pTranNo, pNNChip_Cur, pNNChip_Safes, pCChip_Cur, pCChip_Safes,
                             pCompCapital, pCompCapital_Lend, pStoreChip_Lend, pCash, pCheque, pIOU, pLineGrp, pShowType, pCounterChipCode, 0).ToList();
                 }
@@ -796,7 +872,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetCounterRollInfoV2Result> _return = null;
 
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetCounterRollInfoV2(pCompNo, bCageCodeIn, pDate, pShift, pLineGrp, pGroupByCardCode, pCounterChipCode, pShowType).ToList();
                 }
                 return _return;
@@ -823,7 +899,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptCounterBalV2Result> _return = null;
 
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetRptCounterBalV2(pCompanies, pCageCodeIn, pDate, pLineGrp, pIsAllLine, pIsViewAll, pCurrCode, pShowType).ToList();
                 }
                 return _return;
@@ -836,7 +912,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptCounterBalRollInfoV2Result> _return = null;
 
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetRptCounterBalRollInfoV2(pCompanies, pCages, pDate, pLineGrp, pIsAllLine, pIsViewAll, pCurrCode, pShowType).ToList();
                 }
                 return _return;
@@ -849,7 +925,7 @@ namespace RollsMary.Data.Infos {
                                                         string pCommRateLst, string pMode, string pSettleTranNo, string pUpdBy, int pDeductExpOpt,
                                                         string pInstantCardCodeIn, string pPaidAtMacau, decimal pCommToHKDFxRate, string pLocationGrp, decimal pGlobalPointFxRate, string pCurrLst, long? pCustomerRid, string pRemark,
                                                         string pSettleType, string pDrinkRateLst, string pInstantCardCodeInBPlay, string pPlayTypeCardLst, string pCompCurrencyLst, string pCommRateMILst) {
-            using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                 int _backup = 0;
                 try {
                     List<SetSettleInstantResult> _rslt;
@@ -883,7 +959,7 @@ namespace RollsMary.Data.Infos {
                                                          string pMode, string pSettleTranNo, string pUpdBy, int pDeductExpOpt,
                                                          string pInstantCardCodeIn, string pPaidAtMacau, decimal pCommToHKDFxRate, string pLocationGrp, decimal pGlobalPointFxRate, string pCurrLst, long? pCustomerRid, string pRemark,
                                                          string pSettleType, string pInstantCardCodeInBPlay, string pCompCurrencyLst, string pAuthBy, string pCageCodeIn, string pCounter) {
-            using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                 int _backup = 0;
                 try {
                     List<SetSettleInstantV2Result> _rslt;
@@ -914,7 +990,7 @@ namespace RollsMary.Data.Infos {
             }
         }
         public List<GetSettleInstantPrintOutResult> GetSettleInstantRpt(string pYearMth, string pLineGrp, string pShowType, string pSettleTranNo, string pLocationGrp) {
-            using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                 int _backup = 0;
                 try {
                     List<GetSettleInstantPrintOutResult> _rslt;
@@ -930,7 +1006,7 @@ namespace RollsMary.Data.Infos {
             }
         }
         public List<GetSettleInstantPrintOutV2Result> GetSettleInstantRptV2(string pYearMth, string pLineGrp, string pShowType, string pSettleTranNo, string pLocationGrp) {
-            using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                 int _backup = 0;
                 try {
                     List<GetSettleInstantPrintOutV2Result> _rslt;
@@ -952,7 +1028,7 @@ namespace RollsMary.Data.Infos {
                                                                              string pPlayTypeCardLst, string pCompCurrencyLst, string pCommRateMILst) {
             try {
                 List<SetSettleInstantResult> _rslt;
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                     long? _updBy = Convert.ToInt64(pUpdBy);
                     pCurrLst = string.IsNullOrEmpty(pCurrLst) ? "<ArrayOfSettlementCurrList><SettlementCurrList/></ArrayOfSettlementCurrList>" : pCurrLst;
                     XElement _pEle = XElement.Parse(pCurrLst);
@@ -978,7 +1054,7 @@ namespace RollsMary.Data.Infos {
                                                                               string pCompCurrencyLst, string pAuthBy, string pCageCodeIn, string pCounter) {
             try {
                 List<SetSettleInstantV2Result> _rslt;
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                     long? _updBy = Convert.ToInt64(pUpdBy);
                     long? _authBy = _authBy = string.IsNullOrEmpty(pAuthBy) ? 0 : Convert.ToInt64(pAuthBy);
                     pCurrLst = string.IsNullOrEmpty(pCurrLst) ? "<ArrayOfSettlementCurrList><SettlementCurrList/></ArrayOfSettlementCurrList>" : pCurrLst;
@@ -1098,12 +1174,22 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-
-        public List<GetRptChipTranDtlResult> GetRptChipTranDtl(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pLangCode = "zh-TW") {
+        public List<GetRptChipTranDtl_WithoutLineGrpResult> GetRptChipTranDtl_NoGrp(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pLangCode = "zh-TW") {
+            try {
+                List<GetRptChipTranDtl_WithoutLineGrpResult> _rslt = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                    _rslt = _spDbCtx.GetRptChipTranDtl_WithoutLineGrp(pCompNo, pAgentCodeIn, pFromDate, pToDate, pIBType, pLineGrp, pRefNo, pIsInternal, pLocation, pCustomerRid, pLangCode, pIsSysTran, pIncludeInactiveAccount).ToList();
+                }
+                return _rslt;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetRptChipTranDtlResult> GetRptChipTranDtl(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pLangCode = "zh-TW") {
             try {
                 List<GetRptChipTranDtlResult> _rslt = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _rslt = _spDbCtx.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFromDate, pToDate, pIBType, pLineGrp, pRefNo, pIsInternal, pLocation, pCustomerRid, pLangCode).ToList();
+                    _rslt = _spDbCtx.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFromDate, pToDate, pIBType, pLineGrp, pRefNo, pIsInternal, pLocation, pCustomerRid, pLangCode, pIsSysTran, pIncludeInactiveAccount).ToList();
                 }
                 return _rslt;
             } catch (Exception _ex) {
@@ -1120,7 +1206,7 @@ namespace RollsMary.Data.Infos {
 
                     _spDbCtx.CommandTimeout = 600;
                     _rslt = _spDbCtx.GetRollEnq_Grp(pAgentCodeIn, pCompStr, "", pStartDate, pEndDate, pYearMth,
-                                                    pRollingAmt, pShowLevel, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType, "", "N")
+                                                    pRollingAmt, pShowLevel, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType, "", "N", "N", "")
                                                     .Where(w => pRecType == "" || w.wRecType == pRecType).ToList();
                     return _rslt;
                 } catch (Exception _ex) {
@@ -1141,7 +1227,7 @@ namespace RollsMary.Data.Infos {
                     _spDbCtx.CommandTimeout = 600;
                     List<GetRollEnqResult> _rslt = null;
 
-                    _rslt = _spDbCtx.GetRollEnq(pAgentCodeIn, pCompStr, "", pFromDate, pToDate, pYearMth, pRollingAmt, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType, "N")
+                    _rslt = _spDbCtx.GetRollEnq(pAgentCodeIn, pCompStr, "", pFromDate, pToDate, pYearMth, pRollingAmt, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType, "N", "N", "")
                         .Where(w => pRecType == "" || w.wRecType == pRecType).ToList();
 
                     return _rslt;
@@ -1213,7 +1299,7 @@ namespace RollsMary.Data.Infos {
         }
 
         public List<GetRptMthEnd_V2Result> GetMthEndRptHeader_V2(int? pCompNo, string pCageCodeIn, string pYearMonth, string pAgentCodeIn, string pLineGrp, string pIsSHRMode, string pLocationGrp, string pTryRunMode) {
-            using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                 int _backup = _spDbCtx.CommandTimeout;
                 try {
                     List<GetRptMthEnd_V2Result> _rslt = null;
@@ -1230,7 +1316,7 @@ namespace RollsMary.Data.Infos {
         }
 
         public List<GetRptMthEnd_V2Result> GetMthEndRptDetail_V2(int? pCompNo, string pCageCodeIn, string pYearMonth, string pAgentCodeIn, string pLineGrp, string pIsSHRMode, string pLocationGrp, string pTryRunMode) {
-            using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                 int _backup = _spDbCtx.CommandTimeout;
                 try {
                     List<GetRptMthEnd_V2Result> _rslt = null;
@@ -1313,7 +1399,7 @@ namespace RollsMary.Data.Infos {
         public List<GetRptCompWinLossRollingTranResult> GetRptCompWinLossRollingTran(string pLocation, int pCompNo, string pCageCodeIn, string pYearMth, string pCurrCode) {
             try {
                 List<GetRptCompWinLossRollingTranResult> _return = null;
-                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _spDbCtx.GetRptCompWinLossRollingTran(pCompNo, pCageCodeIn, pLocation, pYearMth, pCurrCode).ToList();
                 }
                 return _return;
@@ -1337,8 +1423,31 @@ namespace RollsMary.Data.Infos {
         public List<GetRptPlaceDtlChangeResult> GetRptPlaceDtlChange(string pLocation, string pLocationGrp, int pCompNo, DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn, string pUsrID, string pUsrCName, char pStatus, string pCageCodeIn, string pLineGrp, string pPlayType, string pChipType) {
             try {
                 List<GetRptPlaceDtlChangeResult> _return = null;
-                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _spDbCtx.GetRptPlaceDtlChange(pLocation, pLocationGrp, pCompNo, pFromDate, pToDate, pAgentCodeIn, pUsrID, pUsrCName, pStatus, pCageCodeIn, pLineGrp, pPlayType, pChipType).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetRptPitFollowerResult> GetRptPitFollower(int pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate) {
+            try {
+                List<GetRptPitFollowerResult> _return = null;
+                using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
+                    _return = _spDbSUNERPCtx.GetRptPitFollower(pCompNo, pCageCodeIn, pFromDate, pToDate).ToList();
+
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetRptPitContactResult> GetRptPitContact(int pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate) {
+            try {
+                List<GetRptPitContactResult> _return = null;
+                using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
+                    _return = _spDbSUNERPCtx.GetRptPitContact(pCompNo, pCageCodeIn, pFromDate, pToDate).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

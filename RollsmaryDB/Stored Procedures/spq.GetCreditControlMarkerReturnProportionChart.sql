@@ -17,8 +17,17 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheIOUTran VARCHAR(1);
+
+	SET @sTable = 'eIOUTran';
+	SET @sDateTime =CONCAT(@pYearMth, '01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheIOUTran OUTPUT;
 
 	/*
     DECLARE @sRtnLst TABLE
@@ -44,7 +53,7 @@ BEGIN
 		  UNION ALL
 		  SELECT RowID, wCreditDay, wCheckOutDateTime, wCurDateTime, wRefNo, wPeriodCodeIn, wTranType, wAgentCodeIn, wReturnType,
 		  wIsVoid  
-		  FROM arch.vwIOUTran AS vit WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  FROM arch.vwIOUTran AS vit WITH (NOLOCK) WHERE @sUseArcheIOUTran = 'Y'
 		)
 		INSERT INTO #sRtnLst
 		SELECT 

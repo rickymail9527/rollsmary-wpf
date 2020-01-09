@@ -105,7 +105,7 @@ BEGIN
 			From eIOUTran e
         	inner join (Select * from #sTmpLevelList) va on va.wAgentCodeIn = e.wAgentCodeIn
 		WHERE
-        	e.wTranType IN ('SO','IO','CIO') 
+        	e.wTranType IN ('SO','IO','CIO','PO') 
 			And e.wStatus = 'O'
 		Union all
 		Select (CASE WHEN e.wTranType In ('SO','TSO', 'CWO') THEN 'SO' ELSE e.wTranType END), e.wAmountHKD as wAmount, e.wTotSetAmt, e.wCreditDay, e.wCurDateTime, e.wAgentCodeIn, 
@@ -182,6 +182,7 @@ BEGIN
 		DROP TABLE #sTmpLevelList
 
 END
+
 
 
 

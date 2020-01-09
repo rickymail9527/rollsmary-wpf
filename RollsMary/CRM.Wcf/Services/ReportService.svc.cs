@@ -157,6 +157,55 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
+        public GetEventLstRp GetEventLst(GetEventLstRt pRt) {
+            var response = new GetEventLstRp();
+            try {
+                string msg = string.Empty;
+                var info = new ReportInfo();
+                var list = info.GetEventLst(pRt, ref msg);
+                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+                response.wLst = response.msg == "OK" ? list : null;
+            } catch (RequestException e) {
+                string param = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                if (string.IsNullOrWhiteSpace(e.errorLog))
+                    param += ",@ip=" + e.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GetEventLst", e, param);
+                response.msg = e.Message;
+                response.wLst = null;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GetEventLst", e, string.Format("@rt={0}", JsonConvert.SerializeObject(pRt)));
+                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                response.msgInfo = AcsUtils.GetExceptionMsg(e);
+                response.wLst = null;
+            }
+
+            return response;
+        }
+
+        public GetCompanyLstRp GetCompanyLst(GetCompanyLstRt pRt) {
+            var response = new GetCompanyLstRp();
+            try {
+                string msg = string.Empty;
+                var info = new ReportInfo();
+                var list = info.GetCompanyLst(pRt, ref msg);
+                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+                response.wLst = response.msg == "OK" ? list : null;
+            } catch (RequestException e) {
+                string param = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                if (string.IsNullOrWhiteSpace(e.errorLog))
+                    param += ",@ip=" + e.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GetCompanyLst", e, param);
+                response.msg = e.Message;
+                response.wLst = null;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GetCompanyLst", e, string.Format("@rt={0}", JsonConvert.SerializeObject(pRt)));
+                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                response.msgInfo = AcsUtils.GetExceptionMsg(e);
+                response.wLst = null;
+            }
+
+            return response;
+        }
 
         public GetAccessTokenRp GetAccessToken(GetAccessTokenRt pRt) {
             var response = new GetAccessTokenRp();

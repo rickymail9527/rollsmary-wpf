@@ -1041,6 +1041,98 @@ namespace RollsMary.Marker.Service {
             return _rtn;
         }
 
+        public async Task<CheckAgentIsCanCancelCreditRp> CheckAgentIsCanCancelCredit(CheckAgentIsCanCancelCreditRt pRt) {
+            CheckAgentIsCanCancelCreditRp _rtn = new CheckAgentIsCanCancelCreditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.CheckAgentIsCanCancelCreditAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetIVRActionVerifyRequestDtlByRidRp> GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt) {
+            GetIVRActionVerifyRequestDtlByRidRp _rtn = new GetIVRActionVerifyRequestDtlByRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetIVRActionVerifyRequestDtlByRidAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt) {
+            SetIVRActionVerifyRequestDtlRp _rtn = new SetIVRActionVerifyRequestDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetIVRActionVerifyRequestDtlAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
 
+        public async Task<GetBPlayTranDtl_MarkerRp> GetBPlayTranDtl_MarkerAsync(GetBPlayTranDtl_MarkerRt pRt) {
+            GetBPlayTranDtl_MarkerRp _rtn = new GetBPlayTranDtl_MarkerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranDtl_MarkerAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
+            GetBlackListInfoByMatchKeyRp _rtn = new GetBlackListInfoByMatchKeyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackListInfoByMatchKeyAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        #region "SUNERP"
+        public GetTelebetWalletTranByRowIDRp GetTelebetWalletTranByRowID(GetTelebetWalletTranByRowIDRt pRt) {
+            GetTelebetWalletTranByRowIDRp _rtn = new GetTelebetWalletTranByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTelebetWalletTranByRowID(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetProcessTelebetWalletTranRp SetProcessTelebetWalletTran(SetProcessTelebetWalletTranRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.SetProcessTelebetWalletTran(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+        }
+
+        public async Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
+            GetAgentOverdueMarkerSummaryByAgentCodeInRp _rtn = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentOverdueMarkerSummaryByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
     }
 }

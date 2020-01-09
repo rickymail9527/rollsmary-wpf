@@ -173,14 +173,56 @@ namespace RollsMary.Data.RequestModels.SMS {
 
         [DataMember]
         public DateTime? pActionDt { get; set; }
-		
-		[DataMember]
+
+        [DataMember]
         public string pTripTableName { get; set; }
 
+        [DataMember]
+        public SMSIOURejectModel pSMSIOURejectModel { get; set; }
 
         [DataMember]
         public bool pResend { get; set; }
 
+        [DataMember]
+        public string pRemindAgentType { get; set; }
 
+        [DataMember]
+        public string pRemindType { get; set; }
+
+        [DataMember]
+        public SMSMDMonitorLstModel pSMSMDMonitorLstModel { get; set; }
+
+        [DataMember]
+        public SMSBirthdayReminderModel pSMSBirthdayReminderModel { get; set; }
+
+        [DataMember]
+        public SMSRecoveryModel pSMSRecoveryModel { get; set; }
+
+        [DataMember]
+        public string pFlowCd { get; set; }
+
+        [DataMember]
+        public string pStatus { get; set; }
+
+        [DataMember]
+        public string pTableName { get; set; }
+
+        [DataMember]
+        public decimal pRollingCentreCashAmt { get; set; }
+
+        [DataMember]
+        public SMSExpenseModel pSMSExpenseModel { get; set; }
+
+        [DataMember]
+        public int pFromMarkerReturnDay { get; set; }
+
+        [DataMember]
+        public int pToMarkerReturnDay { get; set; }
+
+        [DataMember]
+        public string pYearMth { get; set; }
+
+        [DataMember]
+        public string pIsSendVIPFollow { get; set; }
     }
 }

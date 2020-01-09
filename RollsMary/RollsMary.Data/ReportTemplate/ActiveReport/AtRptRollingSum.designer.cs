@@ -72,6 +72,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pRollOver = new DataDynamics.ActiveReports.TextBox();
             this.txtPrintDate = new DataDynamics.ActiveReports.TextBox();
             this.pPrintDate = new DataDynamics.ActiveReports.TextBox();
+            this.wAgentType = new DataDynamics.ActiveReports.Label();
             this.detail = new DataDynamics.ActiveReports.Detail();
             this.tbCardCode = new DataDynamics.ActiveReports.TextBox();
             this.tbIsMthInterestRoll = new DataDynamics.ActiveReports.TextBox();
@@ -87,6 +88,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.tbTotRollAmt = new DataDynamics.ActiveReports.TextBox();
             this.tbMIOURoll = new DataDynamics.ActiveReports.TextBox();
             this.tbAgentCode_Display = new DataDynamics.ActiveReports.TextBox();
+            this.tbAgentType = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.tbCompName = new DataDynamics.ActiveReports.TextBox();
@@ -100,8 +102,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtTotalTotRoll = new DataDynamics.ActiveReports.TextBox();
             this.groupHeader2 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter2 = new DataDynamics.ActiveReports.GroupFooter();
-            this.wAgentType = new DataDynamics.ActiveReports.Label();
-            this.tbAgentType = new DataDynamics.ActiveReports.TextBox();
+            this.txtEnterCompany = new DataDynamics.ActiveReports.Label();
             ((System.ComponentModel.ISupportInitialize)(this.txtRptName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtLocation)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtChip)).BeginInit();
@@ -146,6 +147,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             ((System.ComponentModel.ISupportInitialize)(this.pRollOver)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPrintDate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pPrintDate)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wAgentType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbCardCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbIsMthInterestRoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbIsLocalCapital)).BeginInit();
@@ -160,6 +162,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             ((System.ComponentModel.ISupportInitialize)(this.tbTotRollAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbMIOURoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbAgentCode_Display)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbAgentType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbCompName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCompTotal)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalCashRollC)).BeginInit();
@@ -168,8 +171,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalCIOURoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalMIOURoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalTotRoll)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wAgentType)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbAgentType)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtEnterCompany)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -219,8 +221,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pRollOver,
             this.txtPrintDate,
             this.pPrintDate,
-            this.wAgentType});
-            this.pageHeader.Height = 2.491833F;
+            this.wAgentType,
+            this.txtEnterCompany});
+            this.pageHeader.Height = 2.825166F;
             this.pageHeader.Name = "pageHeader";
             this.pageHeader.Format += new System.EventHandler(this.pageHeader_Format);
             // 
@@ -242,7 +245,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtLocation.Name = "txtLocation";
             this.txtLocation.Style = "font-family: PMingLiU; text-align: right";
             this.txtLocation.Text = "地區:";
-            this.txtLocation.Top = 0.396F;
+            this.txtLocation.Top = 0.7360001F;
             this.txtLocation.Width = 0.687F;
             // 
             // txtChip
@@ -252,7 +255,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtChip.Name = "txtChip";
             this.txtChip.Style = "font-family: PMingLiU; text-align: right";
             this.txtChip.Text = "籌碼:";
-            this.txtChip.Top = 0.596F;
+            this.txtChip.Top = 0.936F;
             this.txtChip.Width = 0.687F;
             // 
             // txtCompany
@@ -262,7 +265,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtCompany.Name = "txtCompany";
             this.txtCompany.Style = "font-family: PMingLiU; text-align: right";
             this.txtCompany.Text = "公司:";
-            this.txtCompany.Top = 1.419F;
+            this.txtCompany.Top = 1.759F;
             this.txtCompany.Width = 0.687F;
             // 
             // pLocation
@@ -272,7 +275,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pLocation.Name = "pLocation";
             this.pLocation.Style = "vertical-align: middle";
             this.pLocation.Text = "@pLocation";
-            this.pLocation.Top = 0.396F;
+            this.pLocation.Top = 0.7360001F;
             this.pLocation.Width = 1.841F;
             // 
             // pChip
@@ -283,7 +286,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pChip.OutputFormat = "yyyy-MM-dd";
             this.pChip.Style = "vertical-align: middle";
             this.pChip.Text = "@pChip";
-            this.pChip.Top = 0.596F;
+            this.pChip.Top = 0.936F;
             this.pChip.Width = 1.841F;
             // 
             // pCompanies
@@ -292,7 +295,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pCompanies.Left = 1.374F;
             this.pCompanies.Name = "pCompanies";
             this.pCompanies.Text = "@pCompanies";
-            this.pCompanies.Top = 1.421F;
+            this.pCompanies.Top = 1.761F;
             this.pCompanies.Width = 8.075001F;
             // 
             // txtLevel
@@ -302,7 +305,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtLevel.Name = "txtLevel";
             this.txtLevel.Style = "font-family: PMingLiU; text-align: right";
             this.txtLevel.Text = "層:";
-            this.txtLevel.Top = 0.7960001F;
+            this.txtLevel.Top = 1.136F;
             this.txtLevel.Width = 0.687F;
             // 
             // pLevel
@@ -313,7 +316,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pLevel.OutputFormat = "yyyy-MM-dd";
             this.pLevel.Style = "vertical-align: middle";
             this.pLevel.Text = "@pLevel";
-            this.pLevel.Top = 0.7960001F;
+            this.pLevel.Top = 1.136F;
             this.pLevel.Width = 1.841F;
             // 
             // txtAgentCode
@@ -323,7 +326,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtAgentCode.Name = "txtAgentCode";
             this.txtAgentCode.Style = "font-family: PMingLiU; text-align: right";
             this.txtAgentCode.Text = "戶口:";
-            this.txtAgentCode.Top = 0.9860001F;
+            this.txtAgentCode.Top = 1.326F;
             this.txtAgentCode.Width = 0.687F;
             // 
             // pAgentCode
@@ -334,7 +337,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pAgentCode.OutputFormat = "yyyy-MM-dd";
             this.pAgentCode.Style = "vertical-align: middle";
             this.pAgentCode.Text = "@pAgentCode";
-            this.pAgentCode.Top = 0.9860001F;
+            this.pAgentCode.Top = 1.326F;
             this.pAgentCode.Width = 1.841F;
             // 
             // txtCurrCode
@@ -344,7 +347,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtCurrCode.Name = "txtCurrCode";
             this.txtCurrCode.Style = "font-family: PMingLiU; text-align: right";
             this.txtCurrCode.Text = "貨幣:";
-            this.txtCurrCode.Top = 0.396F;
+            this.txtCurrCode.Top = 0.7360001F;
             this.txtCurrCode.Width = 0.687F;
             // 
             // txtPlayType
@@ -354,7 +357,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtPlayType.Name = "txtPlayType";
             this.txtPlayType.Style = "font-family: PMingLiU; text-align: right";
             this.txtPlayType.Text = "投注方法:";
-            this.txtPlayType.Top = 0.596F;
+            this.txtPlayType.Top = 0.936F;
             this.txtPlayType.Width = 0.687F;
             // 
             // pCurrCode
@@ -364,7 +367,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pCurrCode.Name = "pCurrCode";
             this.pCurrCode.Style = "vertical-align: middle";
             this.pCurrCode.Text = "@pCurrCode";
-            this.pCurrCode.Top = 0.396F;
+            this.pCurrCode.Top = 0.7360001F;
             this.pCurrCode.Width = 1.458F;
             // 
             // pPlayType
@@ -375,7 +378,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pPlayType.OutputFormat = "yyyy-MM-dd";
             this.pPlayType.Style = "vertical-align: middle";
             this.pPlayType.Text = "@pPlayType";
-            this.pPlayType.Top = 0.596F;
+            this.pPlayType.Top = 0.936F;
             this.pPlayType.Width = 1.458F;
             // 
             // txtYearMth
@@ -385,7 +388,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtYearMth.Name = "txtYearMth";
             this.txtYearMth.Style = "font-family: PMingLiU; text-align: right";
             this.txtYearMth.Text = "週期:";
-            this.txtYearMth.Top = 0.7959999F;
+            this.txtYearMth.Top = 1.136F;
             this.txtYearMth.Width = 0.687F;
             // 
             // pYearMth
@@ -396,7 +399,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pYearMth.OutputFormat = "yyyy-MM-dd";
             this.pYearMth.Style = "vertical-align: middle";
             this.pYearMth.Text = "@pYearMth";
-            this.pYearMth.Top = 0.7959999F;
+            this.pYearMth.Top = 1.136F;
             this.pYearMth.Width = 1.458F;
             // 
             // txtCustType
@@ -406,7 +409,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtCustType.Name = "txtCustType";
             this.txtCustType.Style = "font-family: PMingLiU; text-align: right";
             this.txtCustType.Text = "雙重身份:";
-            this.txtCustType.Top = 0.596F;
+            this.txtCustType.Top = 0.936F;
             this.txtCustType.Width = 0.687F;
             // 
             // pCustType
@@ -416,7 +419,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pCustType.Name = "pCustType";
             this.pCustType.Style = "vertical-align: middle";
             this.pCustType.Text = "@pCustType";
-            this.pCustType.Top = 0.596F;
+            this.pCustType.Top = 0.936F;
             this.pCustType.Width = 1.458F;
             // 
             // wCName
@@ -429,7 +432,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wCName.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wCName.Text = "中文名稱";
-            this.wCName.Top = 1.967F;
+            this.wCName.Top = 2.307F;
             this.wCName.Width = 1.161F;
             // 
             // wNonDoubleIdentity
@@ -442,7 +445,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wNonDoubleIdentity.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wNonDoubleIdentity.Text = "雙重身份";
-            this.wNonDoubleIdentity.Top = 1.967F;
+            this.wNonDoubleIdentity.Top = 2.307F;
             this.wNonDoubleIdentity.Width = 0.8860003F;
             // 
             // wForeignCashRolling
@@ -455,7 +458,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wForeignCashRolling.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wForeignCashRolling.Text = "海外本地現金出碼";
-            this.wForeignCashRolling.Top = 1.967F;
+            this.wForeignCashRolling.Top = 2.307F;
             this.wForeignCashRolling.Width = 1.614001F;
             // 
             // wChipType
@@ -468,7 +471,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wChipType.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wChipType.Text = "數類";
-            this.wChipType.Top = 1.967F;
+            this.wChipType.Top = 2.307F;
             this.wChipType.Width = 0.5420004F;
             // 
             // wBettingMethod
@@ -481,7 +484,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wBettingMethod.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wBettingMethod.Text = "投注方法";
-            this.wBettingMethod.Top = 1.967F;
+            this.wBettingMethod.Top = 2.307F;
             this.wBettingMethod.Width = 0.9379998F;
             // 
             // wCashAmt
@@ -494,7 +497,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wCashAmt.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wCashAmt.Text = "現金(萬)";
-            this.wCashAmt.Top = 1.967F;
+            this.wCashAmt.Top = 2.307F;
             this.wCashAmt.Width = 1.116F;
             // 
             // wShowShareCredit
@@ -507,7 +510,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wShowShareCredit.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wShowShareCredit.Text = "股本(萬)";
-            this.wShowShareCredit.Top = 1.967F;
+            this.wShowShareCredit.Top = 2.307F;
             this.wShowShareCredit.Width = 1.157F;
             // 
             // wIOURoll
@@ -520,7 +523,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wIOURoll.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wIOURoll.Text = "IOU(萬)";
-            this.wIOURoll.Top = 1.967F;
+            this.wIOURoll.Top = 2.307F;
             this.wIOURoll.Width = 1.146005F;
             // 
             // wCIOURoll
@@ -533,7 +536,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wCIOURoll.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wCIOURoll.Text = "公司U(萬)";
-            this.wCIOURoll.Top = 1.967F;
+            this.wCIOURoll.Top = 2.307F;
             this.wCIOURoll.Width = 1.229F;
             // 
             // wMIOURoll
@@ -546,7 +549,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wMIOURoll.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wMIOURoll.Text = "月息(萬)";
-            this.wMIOURoll.Top = 1.967F;
+            this.wMIOURoll.Top = 2.307F;
             this.wMIOURoll.Width = 1.058F;
             // 
             // wtotalRolling
@@ -559,7 +562,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wtotalRolling.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wtotalRolling.Text = "總轉碼(萬)";
-            this.wtotalRolling.Top = 1.967F;
+            this.wtotalRolling.Top = 2.307F;
             this.wtotalRolling.Width = 1.086001F;
             // 
             // wAccountNo
@@ -571,7 +574,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wAccountNo.Name = "wAccountNo";
             this.wAccountNo.Style = "background-color: #D9D9D9; font-family: PMingLiU; vertical-align: bottom";
             this.wAccountNo.Text = "戶口號碼";
-            this.wAccountNo.Top = 1.967F;
+            this.wAccountNo.Top = 2.307F;
             this.wAccountNo.Width = 1.26F;
             // 
             // wCompany
@@ -583,7 +586,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wCompany.Name = "wCompany";
             this.wCompany.Style = "background-color: #D9D9D9; font-family: PMingLiU; vertical-align: bottom";
             this.wCompany.Text = "公司";
-            this.wCompany.Top = 1.967F;
+            this.wCompany.Top = 2.307F;
             this.wCompany.Width = 0.615F;
             // 
             // wCardNo
@@ -595,7 +598,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wCardNo.Name = "wCardNo";
             this.wCardNo.Style = "background-color: #D9D9D9; font-family: PMingLiU; vertical-align: bottom";
             this.wCardNo.Text = "卡號";
-            this.wCardNo.Top = 1.967F;
+            this.wCardNo.Top = 2.307F;
             this.wCardNo.Width = 0.386F;
             // 
             // wMCash
@@ -608,7 +611,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.wMCash.Style = "background-color: #D9D9D9; font-family: PMingLiU; text-align: center; vertical-al" +
     "ign: bottom";
             this.wMCash.Text = "M現金";
-            this.wMCash.Top = 1.967F;
+            this.wMCash.Top = 2.307F;
             this.wMCash.Width = 0.594F;
             // 
             // txtChipType
@@ -618,7 +621,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtChipType.Name = "txtChipType";
             this.txtChipType.Style = "font-family: PMingLiU; text-align: right";
             this.txtChipType.Text = "數類:";
-            this.txtChipType.Top = 0.596F;
+            this.txtChipType.Top = 0.936F;
             this.txtChipType.Width = 1.052F;
             // 
             // txtLineGrp
@@ -628,7 +631,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtLineGrp.Name = "txtLineGrp";
             this.txtLineGrp.Style = "font-family: PMingLiU; text-align: right";
             this.txtLineGrp.Text = "組別:";
-            this.txtLineGrp.Top = 0.7960001F;
+            this.txtLineGrp.Top = 1.136F;
             this.txtLineGrp.Width = 1.052F;
             // 
             // pChipType
@@ -638,7 +641,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pChipType.Name = "pChipType";
             this.pChipType.Style = "vertical-align: middle";
             this.pChipType.Text = "@pChipType";
-            this.pChipType.Top = 0.596F;
+            this.pChipType.Top = 0.936F;
             this.pChipType.Width = 2.506F;
             // 
             // pLineGrp
@@ -649,7 +652,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pLineGrp.OutputFormat = "yyyy-MM-dd";
             this.pLineGrp.Style = "vertical-align: middle";
             this.pLineGrp.Text = "@pLineGrp";
-            this.pLineGrp.Top = 0.7960001F;
+            this.pLineGrp.Top = 1.136F;
             this.pLineGrp.Width = 2.506F;
             // 
             // txtTypeGrp
@@ -659,7 +662,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtTypeGrp.Name = "txtTypeGrp";
             this.txtTypeGrp.Style = "font-family: PMingLiU; text-align: right";
             this.txtTypeGrp.Text = "類別(團):";
-            this.txtTypeGrp.Top = 0.996F;
+            this.txtTypeGrp.Top = 1.336F;
             this.txtTypeGrp.Width = 1.052F;
             // 
             // pTypeGrp
@@ -670,7 +673,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pTypeGrp.OutputFormat = "yyyy-MM-dd";
             this.pTypeGrp.Style = "vertical-align: middle";
             this.pTypeGrp.Text = "@pTypeGrp";
-            this.pTypeGrp.Top = 0.996F;
+            this.pTypeGrp.Top = 1.336F;
             this.pTypeGrp.Width = 2.506F;
             // 
             // txtRollOver
@@ -680,7 +683,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtRollOver.Name = "txtRollOver";
             this.txtRollOver.Style = "font-family: PMingLiU; text-align: right";
             this.txtRollOver.Text = "轉碼超過(萬):";
-            this.txtRollOver.Top = 1.186F;
+            this.txtRollOver.Top = 1.526F;
             this.txtRollOver.Width = 1.052F;
             // 
             // pRollOver
@@ -691,7 +694,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pRollOver.OutputFormat = "yyyy-MM-dd";
             this.pRollOver.Style = "vertical-align: middle";
             this.pRollOver.Text = "@pRollOver";
-            this.pRollOver.Top = 1.186F;
+            this.pRollOver.Top = 1.526F;
             this.pRollOver.Width = 2.506F;
             // 
             // txtPrintDate
@@ -701,7 +704,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtPrintDate.Name = "txtPrintDate";
             this.txtPrintDate.Style = "font-family: PMingLiU; text-align: right";
             this.txtPrintDate.Text = "列印日期:";
-            this.txtPrintDate.Top = 1.386F;
+            this.txtPrintDate.Top = 1.726F;
             this.txtPrintDate.Width = 1.052F;
             // 
             // pPrintDate
@@ -712,8 +715,20 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pPrintDate.OutputFormat = "yyyy-MM-dd";
             this.pPrintDate.Style = "vertical-align: middle";
             this.pPrintDate.Text = "@pPrintDate";
-            this.pPrintDate.Top = 1.386F;
+            this.pPrintDate.Top = 1.726F;
             this.pPrintDate.Width = 2.506F;
+            // 
+            // wAgentType
+            // 
+            this.wAgentType.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.wAgentType.Height = 0.5019999F;
+            this.wAgentType.HyperLink = null;
+            this.wAgentType.Left = 1.885F;
+            this.wAgentType.Name = "wAgentType";
+            this.wAgentType.Style = "background-color: #D9D9D9; font-family: PMingLiU; vertical-align: bottom";
+            this.wAgentType.Text = "類型";
+            this.wAgentType.Top = 2.307F;
+            this.wAgentType.Width = 1.17F;
             // 
             // detail
             // 
@@ -889,7 +904,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.tbTotRollAmt.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
             this.tbTotRollAmt.Text = null;
             this.tbTotRollAmt.Top = 0F;
-            this.tbTotRollAmt.Width = 1.095969F;
+            this.tbTotRollAmt.Width = 1.041971F;
             // 
             // tbMIOURoll
             // 
@@ -915,6 +930,17 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.tbAgentCode_Display.Text = null;
             this.tbAgentCode_Display.Top = 0F;
             this.tbAgentCode_Display.Width = 1.26F;
+            // 
+            // tbAgentType
+            // 
+            this.tbAgentType.DataField = "wAgentType";
+            this.tbAgentType.Height = 0.2F;
+            this.tbAgentType.Left = 1.885F;
+            this.tbAgentType.Name = "tbAgentType";
+            this.tbAgentType.Style = "font-family: PMingLiU; text-justify: distribute-all-lines";
+            this.tbAgentType.Text = null;
+            this.tbAgentType.Top = 0F;
+            this.tbAgentType.Width = 1.17F;
             // 
             // pageFooter
             // 
@@ -1071,7 +1097,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtTotalTotRoll.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
             this.txtTotalTotRoll.Text = null;
             this.txtTotalTotRoll.Top = 0F;
-            this.txtTotalTotRoll.Width = 1.049001F;
+            this.txtTotalTotRoll.Width = 1.042F;
             // 
             // groupHeader2
             // 
@@ -1084,28 +1110,16 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.groupFooter2.Height = 0F;
             this.groupFooter2.Name = "groupFooter2";
             // 
-            // wAgentType
+            // txtEnterCompany
             // 
-            this.wAgentType.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.wAgentType.Height = 0.5019999F;
-            this.wAgentType.HyperLink = null;
-            this.wAgentType.Left = 1.885F;
-            this.wAgentType.Name = "wAgentType";
-            this.wAgentType.Style = "background-color: #D9D9D9; font-family: PMingLiU; vertical-align: bottom";
-            this.wAgentType.Text = "類型";
-            this.wAgentType.Top = 1.967F;
-            this.wAgentType.Width = 1.17F;
-            // 
-            // tbAgentType
-            // 
-            this.tbAgentType.DataField = "wAgentType";
-            this.tbAgentType.Height = 0.2F;
-            this.tbAgentType.Left = 1.885F;
-            this.tbAgentType.Name = "tbAgentType";
-            this.tbAgentType.Style = "font-family: PMingLiU; text-justify: distribute-all-lines";
-            this.tbAgentType.Text = null;
-            this.tbAgentType.Top = 0F;
-            this.tbAgentType.Width = 1.17F;
+            this.txtEnterCompany.Height = 0.242F;
+            this.txtEnterCompany.HyperLink = null;
+            this.txtEnterCompany.Left = 0.097F;
+            this.txtEnterCompany.Name = "txtEnterCompany";
+            this.txtEnterCompany.Style = "font-family: PMingLiU; font-size: 14pt; font-weight: normal; text-align: center";
+            this.txtEnterCompany.Text = "太陽城博彩中介一人有限公司 (博彩中介人准照編號：E281)\t\t\t\t\t\t\t\t\t\t\t\t\t";
+            this.txtEnterCompany.Top = 0.325F;
+            this.txtEnterCompany.Width = 13.378F;
             // 
             // AtRptRollingSum
             // 
@@ -1169,6 +1183,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             ((System.ComponentModel.ISupportInitialize)(this.pRollOver)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPrintDate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pPrintDate)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wAgentType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbCardCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbIsMthInterestRoll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbIsLocalCapital)).EndInit();
@@ -1183,6 +1198,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             ((System.ComponentModel.ISupportInitialize)(this.tbTotRollAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbMIOURoll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbAgentCode_Display)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbAgentType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbCompName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCompTotal)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalCashRollC)).EndInit();
@@ -1191,8 +1207,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalCIOURoll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalMIOURoll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalTotRoll)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wAgentType)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbAgentType)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtEnterCompany)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -1270,5 +1285,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
         private DataDynamics.ActiveReports.TextBox tbCompName;
         private DataDynamics.ActiveReports.Label wAgentType;
         private DataDynamics.ActiveReports.TextBox tbAgentType;
+        private DataDynamics.ActiveReports.Label txtEnterCompany;
     }
 }

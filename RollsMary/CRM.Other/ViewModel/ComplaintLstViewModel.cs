@@ -123,10 +123,11 @@ namespace CRM.Other.ViewModel {
                 var _rp = await Task.Factory.StartNew(() => __repository.GetRptComplaint(_rt));
 
                 if (_rp.msg == "OK") {
-                    if (_rp.pData == null || _rp.pData.Length == 0) {
-                        throw new CustomException(Lang.global_msgNoRecord);
+                    if (_rp.wData?.Length > 0) {
+                        Open_Files(_rp.wData, FunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
-                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }

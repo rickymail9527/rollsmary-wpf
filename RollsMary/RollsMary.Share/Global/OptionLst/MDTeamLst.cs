@@ -10,8 +10,8 @@ namespace RollsMary.Share.Global.OptionLst {
         static MDTeamLst() {
             __lst.Add(new Option() { Key = "AGENT", Title = Lang.txtTeamAGENT });
             __lst.Add(new Option() { Key = "PLAYER", Title = Lang.txtTeamPLAYER });
-
-            __lstAll.Add(new Option() { Key = string.Empty, Title = Lang.global_txtAll });
+            __lst.Add(new Option() { Key = string.Empty, Title = Lang.txtOtherGroup });
+            __lstAll.Add(new Option() { Key = string.Empty, Title = Lang.txtOther });
             __lstAll.AddRange(__lst);
 
         }

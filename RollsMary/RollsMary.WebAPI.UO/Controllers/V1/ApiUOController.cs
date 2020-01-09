@@ -29,7 +29,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
 
         // 1.1   Get Agent Summary (戶口概況)
         [HttpPost]
-        public AgentSummaryLst GetAgentSummary(string pData) {
+        public AgentSummaryLst GetAgentSummary(string pData, Boolean IsUnitTestMode) {
             AgentSummaryLst _rtn = new AgentSummaryLst();
             List<AgentSummary> _list = new List<AgentSummary>();
             bool _isValid = true;
@@ -47,7 +47,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
                         _rp.yearmth = "";
                 }
                 if (_isValid) {
-                    List<UO_GetAgentSummaryResult> _resultLst = _webApiInfo.UO_GetAgentSummary(_rp, ref __errMsg);
+                    List<UO_GetAgentSummaryResult> _resultLst = _webApiInfo.UO_GetAgentSummary(_rp, ref __errMsg, IsUnitTestMode);
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -327,7 +327,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
         }
         // 1.7  Get Agent Current Month Detail Summary (本月積分明細)
         [HttpPost]
-        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData) {
+        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData, Boolean pIsUnitTestMode) {
             AgentPointDtlByMthLst _rtn = new AgentPointDtlByMthLst();
             List<AgentPointDtlByMth> _list = new List<AgentPointDtlByMth>();
             bool _isValid = true;
@@ -357,7 +357,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
 
                 if (_isValid) {
 
-                    List<UO_GetAgentPointDtlByMthResult> _resultLst = _webApiInfo.UO_GetAgentPointDtlByMth(_rp, ref __errMsg);
+                    List<UO_GetAgentPointDtlByMthResult> _resultLst = _webApiInfo.UO_GetAgentPointDtlByMth(_rp, ref __errMsg, pIsUnitTestMode);
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -523,7 +523,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
         // 1.10   Get Agent Point Summary (積分概況)
         #region 1.10   Get Agent Point Summary (積分概況)
         [HttpPost]
-        public AgentPointLst GetAgentPoint(string pData) {
+        public AgentPointLst GetAgentPoint(string pData, Boolean pIsUnitTestMode) {
             AgentPointLst _rtn = new AgentPointLst();
             List<AgentPoint> _list = new List<AgentPoint>();
             bool _isValid = true;
@@ -543,7 +543,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<UO_GetAgentPointResult> _resultLst = _webApiInfo.UO_GetAgentPoint(_rp, ref __errMsg);
+                    List<UO_GetAgentPointResult> _resultLst = _webApiInfo.UO_GetAgentPoint(_rp, ref __errMsg, pIsUnitTestMode);
 
                     #region      //OP#11788 需要ROLLBACK 到之前的版本然後 把卡消費的數字*1.25 再扣  20180323
                     //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224 
@@ -2446,6 +2446,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
                         _rtn.gender = _result.wSex.ToString();
                         _rtn.account_type_code_TT = _result.wAccountTypeCode_TT;
                         _rtn.account_type_code = _result.wAccountTypeCode;
+                        _rtn.agent_tiers = _result.wAgentTiers;
                         _rtn.account_type = _result.wAccountType;
                         _rtn.create_date = _result.wCreateDate;
                         _rtn.phone_no = _result.wTel;
@@ -2523,7 +2524,7 @@ namespace RollsMary.WebAPI.UO.Controllers.V1 {
             }
             if (_isValid) {
                 _resultLst = _webApiInfo.UO_GetAgentPhotoByAgentCodeInWithType(_rp.agent_codein, "ID", ref __errMsg);
-                if (_resultLst.wFileData != null)
+                if (_resultLst != null && _resultLst.wFileData != null)
                     _rtnArr = _resultLst.wFileData.ToArray();
 
             }

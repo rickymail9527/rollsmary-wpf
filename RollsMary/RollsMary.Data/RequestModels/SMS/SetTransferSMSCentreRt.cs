@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Runtime.Serialization;
-using RollsMary.Share.Models.SMS;
-using RollsMary.Share.Global.Constants;
 using System.Collections.Generic;
+using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.SMS {
 
@@ -46,8 +44,8 @@ namespace RollsMary.Data.RequestModels.SMS {
         public bool pSendUpAgent { get; set; }
 
         [DataMember]
-        public string pGuid{ get; set; }
-		
+        public string pGuid { get; set; }
+
         [DataMember]
         public bool pPreviewMode { get; set; }
 
@@ -65,5 +63,10 @@ namespace RollsMary.Data.RequestModels.SMS {
 
         [DataMember]
         public string pIsVoid { get; set; }
+        [DataMember]
+        public long pTelebetWalletRowID { get; set; }
+
+        [DataMember]
+        public string pFlowCd { get; set; }
     }
 }

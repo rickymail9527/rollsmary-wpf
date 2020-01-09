@@ -11,8 +11,15 @@
     [wUpdDt]         DATETIME2 (7)   NOT NULL,
     [wUpdBy]         BIGINT          NOT NULL,
     [wUnitPriceHKD]  NUMERIC (18, 4) NOT NULL,
+    [wLotNo]         VARCHAR (50)    DEFAULT ('') NULL,
     CONSTRAINT [PK_eStockSalesDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 
 
+
+
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'批次號碼', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eStockSalesDtl', @level2type = N'COLUMN', @level2name = N'RowID';
 

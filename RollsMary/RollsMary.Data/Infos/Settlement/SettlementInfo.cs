@@ -12,8 +12,9 @@ using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.Settlement {
     public class SettlementInfo {
-        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private readonly string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private readonly string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private readonly string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
         #region SettleItemLst
         public List<GetChipResult> GetChip(GetChipRt pRt, ref string pMsg) {
@@ -384,7 +385,7 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetSettleItemDrinkSetLst(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pLineGrp, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetSettleItemDrinkSetLst(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pLineGrp, pRt.pIsDefault, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -454,10 +455,10 @@ namespace RollsMary.Data.Infos.Settlement {
         public List<GetBFTranResult> GetBFTran(GetBFTranRt pRt, ref string pMsg) {
             List<GetBFTranResult> _rtnList = null;
             try {
-                using (SettlementDataContext _dc = new SettlementDataContext()) {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    var _lineGrp = "";
-                    _dc.GetLineGrp(String.IsNullOrWhiteSpace(pRt.bUsrId) ? pRt.bFromIPadUserId : pRt.bUsrId, ref _lineGrp);
+                    string _lineGrp = "";
+                    _dc.GetLineGrp(string.IsNullOrWhiteSpace(pRt.bUsrId) ? pRt.bFromIPadUserId : pRt.bUsrId, ref _lineGrp);
                     pRt.pLineGrp = _lineGrp;
                     _rtnList = _dc.GetBFTran(pRt.pCompLocation, pRt.pCompLocationGrp, pRt.pCurrCode, pRt.pCompNo, pRt.pCageCodeIn, pRt.pItemGrp,
                         pRt.pActionType, pRt.pAgentCodeIn, pRt.pYearMth, pRt.pYearMth_Process, pRt.pIsShowCurrentMth, pRt.pShowType,
@@ -475,10 +476,10 @@ namespace RollsMary.Data.Infos.Settlement {
         public GetBFTran_ByRowIDResult GetBFTran_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
             GetBFTran_ByRowIDResult _rtn = null;
             try {
-                using (SettlementDataContext _dc = new SettlementDataContext()) {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    var _lineGrp = "";
-                    _dc.GetLineGrp(String.IsNullOrWhiteSpace(pRt.bUsrId) ? pRt.bFromIPadUserId : pRt.bUsrId, ref _lineGrp);
+                    string _lineGrp = "";
+                    _dc.GetLineGrp(string.IsNullOrWhiteSpace(pRt.bUsrId) ? pRt.bFromIPadUserId : pRt.bUsrId, ref _lineGrp);
                     _rtn = _dc.GetBFTran_ByRowID(pRt.RowID).Where(q => _lineGrp == "" || q.wLineGrp == _lineGrp || q.wViewGrp == _lineGrp).FirstOrDefault();
                 }
                 pMsg = "OK";
@@ -493,7 +494,7 @@ namespace RollsMary.Data.Infos.Settlement {
         public List<GetBFTranRtn_ByBFRIDResult> GetBFTranRtn_ByBFRID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
             List<GetBFTranRtn_ByBFRIDResult> _rtnList = null;
             try {
-                using (SettlementDataContext _dc = new SettlementDataContext()) {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetBFTranRtn_ByBFRID(pRt.RowID).ToList();
                 }
@@ -509,7 +510,7 @@ namespace RollsMary.Data.Infos.Settlement {
         public GetBFTranOutStandingResult GetBFTranOutStanding(GetBFTranOutStandingRt pRt, ref string pMsg) {
             GetBFTranOutStandingResult _rtn = null;
             try {
-                using (SettlementDataContext _dc = new SettlementDataContext()) {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetBFTranOutStanding(pRt.pCompNo, pRt.pCageCodeIn, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pItemGrp, pRt.pCurrCode, pRt.pPointType).FirstOrDefault();
                 }
@@ -524,13 +525,13 @@ namespace RollsMary.Data.Infos.Settlement {
 
         public string SetBFTran(SetBFTranRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
-                using (SettlementDataContext _dc = new SettlementDataContext()) {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     if (pRt.pBFTranData.Count == 1 && (pRt.bActionType == 'I' || pRt.bActionType == 'R')) {
-                        var pRec = pRt.pBFTranData[0];
+                        GetBFTran_ByRowIDResult pRec = pRt.pBFTranData[0];
                         pRec.wUpdDt = pRt.pBFTranData[0].wCurDateTime = DateTime.UtcNow.AddHours(8);
-                        pRec.wPeriodCodeIn = String.IsNullOrWhiteSpace(pRec.wPeriodCodeIn) ? pRec.wCompNo.ToString() + "_" + pRec.wYearMth + "_00" : pRec.wPeriodCodeIn;
+                        pRec.wPeriodCodeIn = string.IsNullOrWhiteSpace(pRec.wPeriodCodeIn) ? pRec.wCompNo.ToString() + "_" + pRec.wYearMth + "_00" : pRec.wPeriodCodeIn;
                         pRec.wPeriodCodeIn_Process = (pRec.wActionType == "") ? GetNextPeriodCodeIn(pRec.wCompNo, pRec.wYearMth) :
                                                         pRec.wCompNo.ToString() + "_" + pRec.wYearMth + "_00";
                     }
@@ -1104,7 +1105,7 @@ namespace RollsMary.Data.Infos.Settlement {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _temp = _dc.GetMthEndRecCount(pRt.pLocationGrp, pRt.pYearMth, pRt.pLineGrp).ToList();
                     _rtn[0] = _temp.FirstOrDefault().RowNum.ToString();
-                    if (!String.IsNullOrEmpty(_temp.FirstOrDefault().wCurrCode)) {
+                    if (!string.IsNullOrEmpty(_temp.FirstOrDefault().wCurrCode)) {
                         _locationCurr = _temp.FirstOrDefault().wCurrCode;
                         if (_locationCurr != "HKD") {
                             _currLst = _dc.GetCurrList(_locationCurr, "", pRt.pYearMth, pRt.pLineGrp).ToList();
@@ -1523,7 +1524,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetShiftAuthHasRightResult> GetShiftAuthHasRight(GetShiftAuthHasRighRt pRt, ref string pMsg) {
-            var _result = new List<GetShiftAuthHasRightResult>();
+            List<GetShiftAuthHasRightResult> _result = new List<GetShiftAuthHasRightResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetShiftAuthHasRight(pRt.wAuthCompNo, pRt.wDate, pRt.wShift, pRt.wCiphers, pRt.wAuthEntry, pRt.wLineGrp).ToList();
@@ -1538,7 +1539,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetAgentCommByDrinkGrpResult> GetAgentCommByDrinkGrp(GetAgentCommByDrinkGrpRt pRt, ref string pMsg) {
-            var _result = new List<GetAgentCommByDrinkGrpResult>();
+            List<GetAgentCommByDrinkGrpResult> _result = new List<GetAgentCommByDrinkGrpResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetAgentCommByDrinkGrp(pRt.wYearMth, pRt.wAgentCodeIn, pRt.wLocationGrp).ToList();
@@ -1552,7 +1553,7 @@ namespace RollsMary.Data.Infos.Settlement {
             return _result;
         }
         public List<GetSettleInstantPointExpenseResult> GetSettleInstantPointExpense(GetSettleInstantPointExpenseRt pRt, ref string pMsg) {
-            var _result = new List<GetSettleInstantPointExpenseResult>();
+            List<GetSettleInstantPointExpenseResult> _result = new List<GetSettleInstantPointExpenseResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetSettleInstantPointExpense(pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLocationGrp, pRt.pLineGrp).ToList();
@@ -1567,7 +1568,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetCustomerByAgentCodeInResult> GetCustomerByAgentCodeIn(GetCustomerByAgentCodeInRt pRt, ref string pMsg) {
-            var _result = new List<GetCustomerByAgentCodeInResult>();
+            List<GetCustomerByAgentCodeInResult> _result = new List<GetCustomerByAgentCodeInResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetCustomerByAgentCodeIn(pRt.pAgentCodeIn, pRt.pRollTranNo, pRt.pGroup, pRt.bPageSize, pRt.bPageNum).ToList();
@@ -1582,7 +1583,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetSMSSentSuccessfulResult> GetSMSSentSuccessful(GetSMSSentSuccessfulRt pRt, ref string pMsg) {
-            var _result = new List<GetSMSSentSuccessfulResult>();
+            List<GetSMSSentSuccessfulResult> _result = new List<GetSMSSentSuccessfulResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetSMSSentSuccessful(pRt.pType, pRt.pReferRid).ToList();
@@ -1597,7 +1598,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetSettleInstantSetManilaResult> GetSettleInstantSetManila(GetSettleInstantSetManilaRt pRt, ref string pMsg) {
-            var _result = new List<GetSettleInstantSetManilaResult>();
+            List<GetSettleInstantSetManilaResult> _result = new List<GetSettleInstantSetManilaResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetSettleInstantSetManila(pRt.pPlayType, pRt.pAgentCodeIn, pRt.pYearMth, pRt.pLocationGrpLst).ToList();
@@ -1612,7 +1613,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetSettlePeriodListResult> GetSettlePeriodList(GetSettlePeriodListRt pRt, ref string pMsg) {
-            var _result = new List<GetSettlePeriodListResult>();
+            List<GetSettlePeriodListResult> _result = new List<GetSettlePeriodListResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetSettlePeriodList(pRt.pCompNo, pRt.pShowType).ToList();
@@ -1626,7 +1627,7 @@ namespace RollsMary.Data.Infos.Settlement {
             return _result;
         }
 
-        #region 存款回贈
+        #region 回贈
         //dbo  schemas name，並且以spa作為前綴的全部不改
         // e.g.  [dbo].[spaDeleteAdjustRollingByTranNo]
         public List<CalcChipTranInterestResult> GetCalcChipTranInterest(GetCalcChipTranInterestRt pRt, ref string reBatchNo, ref int? retCode, ref string pMsg) {
@@ -1634,30 +1635,31 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
 
                 DateTime? pUpdDt = DateTime.UtcNow.AddHours(8);
-                var _model = new RollsMary.Data.Extension.Settlement.CalcChipTranInterestSubmitJobModel();
-                _model.pYear = pRt.pYear;
-                _model.pMonth = pRt.pMonth;
-                _model.pConfirmUpdate = pRt.pConfirmUpdate;
-                _model.pGenerateData = pRt.pGenerateData;
-                _model.pRowCompNo = pRt.pRowCompNo;
-                _model.pUpdBy = pRt.pUpdBy;
-                _model.pUpdDt = pUpdDt;
-                _model.pAgentCodeIn = pRt.pAgentCodeIn;
-                _model.pUserLineGrp = pRt.pUserLineGrp;
-                _model.pBatchNo = pRt.pBatchNo;
+                Extension.Settlement.CalcChipTranInterestSubmitJobModel _model = new RollsMary.Data.Extension.Settlement.CalcChipTranInterestSubmitJobModel {
+                    pYear = pRt.pYear,
+                    pMonth = pRt.pMonth,
+                    pConfirmUpdate = pRt.pConfirmUpdate,
+                    pGenerateData = pRt.pGenerateData,
+                    pRowCompNo = pRt.pRowCompNo,
+                    pUpdBy = pRt.pUpdBy,
+                    pUpdDt = pUpdDt,
+                    pAgentCodeIn = pRt.pAgentCodeIn,
+                    pUserLineGrp = pRt.pUserLineGrp,
+                    pBatchNo = pRt.pBatchNo
+                };
 
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     if (pRt.pConfirmUpdate == "Y") {
                         string _debitCard = string.Empty;
                         if (pRt.pUserLineGrp == "") {
                             //_debitCard = ObjectContext.mSysTable.Where(q => q.wItemCode == "IR_SYSDEBUCTACC").FirstOrDefault().wValue;
-                            var sysTable = _dc.GetSysTable_ByItemCode("IR_SYSDEBUCTACC").FirstOrDefault();
+                            GetSysTable_ByItemCodeResult sysTable = _dc.GetSysTable_ByItemCode("IR_SYSDEBUCTACC").FirstOrDefault();
                             if (sysTable != null) {
                                 _debitCard = sysTable.wValue;
                             }
                         } else {
                             //_debitCard = ObjectContext.mSysTable.Where(q => q.wItemCode == "IR_SYSDEBUCTACC_" + pUserLineGrp).FirstOrDefault().wValue;
-                            var sysTable = _dc.GetSysTable_ByItemCode("IR_SYSDEBUCTACC_" + pRt.pUserLineGrp).FirstOrDefault();
+                            GetSysTable_ByItemCodeResult sysTable = _dc.GetSysTable_ByItemCode("IR_SYSDEBUCTACC_" + pRt.pUserLineGrp).FirstOrDefault();
                             if (sysTable != null) {
                                 _debitCard = sysTable.wValue;
                             }
@@ -1678,24 +1680,29 @@ namespace RollsMary.Data.Infos.Settlement {
                     } else {
                         //var _q = _dc.CalcChipTranInterest(ref retCode, ref pMsg, pRt.pYear, pRt.pMonth, pRt.pConfirmUpdate, pRt.pGenerateData, pRt.pRowCompNo, pRt.pUpdBy, pUpdDt, 'N', pRt.pAgentCodeIn,
                         //                                           pRt.pUserLineGrp, "", pRt.pBatchNo).ToList();
-                        var _q = _dc.CalcChipTranInterest(pRt.pYear, pRt.pMonth, pRt.pConfirmUpdate, pRt.pGenerateData, pRt.pRowCompNo, pRt.pRowCageCodeIn, pRt.pUpdBy, pUpdDt, 'N', pRt.pAgentCodeIn,
+                        List<CalcChipTranInterestResult> _q = _dc.CalcChipTranInterest(pRt.pYear, pRt.pMonth, pRt.pConfirmUpdate, pRt.pGenerateData, pRt.pRowCompNo, pRt.pRowCageCodeIn, pRt.pUpdBy, pUpdDt, 'N', pRt.pAgentCodeIn,
                                     pRt.pUserLineGrp, "", pRt.pBatchNo, ref reBatchNo, ref retCode, ref pMsg).ToList();
                         if (_q.Any()) {
                             _rtnList = _q.ToList();
-                            if (retCode != null)
-                                if (retCode != 0)
+                            if (retCode != null) {
+                                if (retCode != 0) {
                                     throw new Exception(pMsg);
+                                }
+                            }
                         } else {
                             _rtnList = new List<CalcChipTranInterestResult>();
-                            if (retCode != null)
-                                if (retCode != 0)
+                            if (retCode != null) {
+                                if (retCode != 0) {
                                     throw new Exception(pMsg);
+                                }
+                            }
                         }
                     }
                 }
 
-                if (pMsg == "")
+                if (pMsg == "") {
                     pMsg = "OK";
+                }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("CalcChipTranInterest", _ex);
@@ -1709,9 +1716,10 @@ namespace RollsMary.Data.Infos.Settlement {
             int? retCode = 0;
             try {
                 DateTime? pUpdDt = DateTime.UtcNow.AddHours(8);
-                var _model = new RollsMary.Data.Extension.Settlement.GetChipIntTmpBatchNoSubmitJobModel();
-                _model.pYear = pRt.pYear;
-                _model.pMonth = pRt.pMonth;
+                Extension.Settlement.GetChipIntTmpBatchNoSubmitJobModel _model = new RollsMary.Data.Extension.Settlement.GetChipIntTmpBatchNoSubmitJobModel {
+                    pYear = pRt.pYear,
+                    pMonth = pRt.pMonth
+                };
 
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     XElement Xml = null;
@@ -1721,8 +1729,9 @@ namespace RollsMary.Data.Infos.Settlement {
                     _dc.SetQueProcsChipIntTmpBatchNo("CHIPINTGRP", Xml, ref retCode, ref pMsg);
                 }
 
-                if (pMsg == "")
+                if (pMsg == "") {
                     pMsg = "OK";
+                }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("ChipIntTmpBatchNo", _ex);
@@ -1762,7 +1771,7 @@ namespace RollsMary.Data.Infos.Settlement {
         //}
 
         public List<GetChipTranForInterestResult> GetChipTranForInterest(GetChipTranForInterestRt pRt, ref string pMsg) {
-            var _result = new List<GetChipTranForInterestResult>();
+            List<GetChipTranForInterestResult> _result = new List<GetChipTranForInterestResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetChipTranForInterest(pRt.pYearMth, pRt.pLineGrp, pRt.pLocationGrp).ToList();
@@ -1777,7 +1786,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetChipTranForChkDuplicateRunInterestResult> GetChipTranForChkDuplicateRunInterest(GetChipTranForChkDuplicateRunInterestRt pRt, ref string pMsg) {
-            var _result = new List<GetChipTranForChkDuplicateRunInterestResult>();
+            List<GetChipTranForChkDuplicateRunInterestResult> _result = new List<GetChipTranForChkDuplicateRunInterestResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetChipTranForChkDuplicateRunInterest(pRt.pYearMth, pRt.pLineGrp, pRt.pLocationGrp, pRt.pBatchNo).ToList();
@@ -1792,7 +1801,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetInterestRateResult> GetInterestRate(GetInterestRateRt pRt, ref string pMsg) {
-            var _result = new List<GetInterestRateResult>();
+            List<GetInterestRateResult> _result = new List<GetInterestRateResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetInterestRate(pRt.pUserLineGrp).ToList();
@@ -1807,7 +1816,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetChipTranInterestResult> GetChipTranInterest(GetChipTranInterestRt pRt, ref string pMsg) {
-            var _result = new List<GetChipTranInterestResult>();
+            List<GetChipTranInterestResult> _result = new List<GetChipTranInterestResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetChipTranInterest(pRt.pYearMth, pRt.pUserLineGrp).ToList();
@@ -1823,7 +1832,7 @@ namespace RollsMary.Data.Infos.Settlement {
         #endregion
 
         public List<GetAgentByCodeInResult> GetAgentByCodeIn(GetAgentByCodeInRt pRt, ref string pMsg) {
-            var _result = new List<GetAgentByCodeInResult>();
+            List<GetAgentByCodeInResult> _result = new List<GetAgentByCodeInResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetAgentByCodeIn(pRt.pAgentCodeIn).ToList();
@@ -1839,7 +1848,7 @@ namespace RollsMary.Data.Infos.Settlement {
 
         #region 月結-->贈送積分管理
         public List<GetBonusPointsResult> GetBonusPoints(GetBonusPointsRt pRt, ref string pMsg) {
-            var _result = new List<GetBonusPointsResult>();
+            List<GetBonusPointsResult> _result = new List<GetBonusPointsResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetBonusPoints(pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp).ToList();
@@ -1894,7 +1903,7 @@ namespace RollsMary.Data.Infos.Settlement {
         #endregion
 
         public List<GetBonusPointsLogResult> GetBonusPointsLog(GetBonusPointsLogRt pRt, ref string pMsg) {
-            var _result = new List<GetBonusPointsLogResult>();
+            List<GetBonusPointsLogResult> _result = new List<GetBonusPointsLogResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetBonusPointsLog(pRt.pYearMth, pRt.pStatusA, pRt.pIsApprove, pRt.pLineGrp, pRt.bPageNum, pRt.bPageSize).ToList();
@@ -1936,7 +1945,7 @@ namespace RollsMary.Data.Infos.Settlement {
                 pMsg = "OK";
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    var result = _dc.GenBonusPoints(pRt.pYearMth, pRt.pCompNo, pRt.pCageCodeIn).FirstOrDefault();
+                    GenBonusPointsResult result = _dc.GenBonusPoints(pRt.pYearMth, pRt.pCompNo, pRt.pCageCodeIn).FirstOrDefault();
                     if (result != null && result.wResult != "Successful") {
                         pMsg = result.wResult;
                     }
@@ -1951,7 +1960,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetComplexCommSummaryResult> GetComplexCommSummary(GetComplexCommSummaryRt pRt, ref string pMsg) {
-            var _result = new List<GetComplexCommSummaryResult>();
+            List<GetComplexCommSummaryResult> _result = new List<GetComplexCommSummaryResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {
                     _result = _dc.GetComplexCommSummary(pRt.pYearMth, pRt.pUserLineGrp, pRt.pAgentCodeIn, pRt.pAgentCName, pRt.pPaidCompNo, pRt.pPaidDtFrom, pRt.pPaidDtTo, pRt.pStatus, pRt.pShowType, pRt.pIsTryRun).ToList();
@@ -1966,7 +1975,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetSettleTranComplexLstResult> GetSettleTranComplexLst(GetSettleTranComplexRt pRt, ref string pMsg) {
-            var _result = new List<GetSettleTranComplexLstResult>();
+            List<GetSettleTranComplexLstResult> _result = new List<GetSettleTranComplexLstResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {
                     _result = _dc.GetSettleTranComplexLst(pRt.pYearMth, pRt.pUserLineGrp, pRt.pAgentCodeIn, pRt.pAgentCName, pRt.pPaidCompNo, pRt.pPaidCageCodeIn, pRt.pPaidDtFrom, pRt.pPaidDtTo, pRt.pStatus, pRt.pShowType, pRt.pIsTryRun, pRt.bSort, pRt.bPageSize, pRt.bPageNum, ref pMsg).ToList();
@@ -2180,7 +2189,7 @@ namespace RollsMary.Data.Infos.Settlement {
 
         #region 月結-->積分調整管理
         public List<GetBFTranLstResult> GetBFTranLst(GetBFTranLstRt pRt, ref string pMsg) {
-            var _result = new List<GetBFTranLstResult>();
+            List<GetBFTranLstResult> _result = new List<GetBFTranLstResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetBFTranLst(pRt.pCompLocation, pRt.pCompLocationGrp, pRt.pCurrCode, pRt.pIsShare, pRt.pPointType, pRt.pAgentCodeIn, pRt.pYearMth).ToList();
@@ -2210,7 +2219,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetBFTranTransferLstResult> GetBFTranTransferLst(GetBFTranTransferLstRt pRt, ref string pMsg) {
-            var _result = new List<GetBFTranTransferLstResult>();
+            List<GetBFTranTransferLstResult> _result = new List<GetBFTranTransferLstResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetBFTranTransferLst(pRt.pCompLocation, pRt.pCompLocationGrp, pRt.pFrAgentCodeIn, pRt.pToAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, pRt.pIsShare, pRt.pPointType, pRt.pLineGrp, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
@@ -2255,7 +2264,7 @@ namespace RollsMary.Data.Infos.Settlement {
         }
 
         public List<GetBFTran_ByGuidResult> GetBFTran_ByGuid(GetBFTran_ByGuidRt pRt, ref string pMsg) {
-            var _result = new List<GetBFTran_ByGuidResult>();
+            List<GetBFTran_ByGuidResult> _result = new List<GetBFTran_ByGuidResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetBFTran_ByGuid(pRt.pGuid).ToList();
@@ -2271,7 +2280,7 @@ namespace RollsMary.Data.Infos.Settlement {
         #endregion
         #region 綜合出糧-->找本月消費
         public List<GetSettleTranExpenseResult> GetSettleTranExpense(GetSettleTranExpenseRt pRt, ref string pMsg) {
-            var _result = new List<GetSettleTranExpenseResult>();
+            List<GetSettleTranExpenseResult> _result = new List<GetSettleTranExpenseResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _result = _dc.GetSettleTranExpense(pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp).ToList();
@@ -2326,7 +2335,7 @@ namespace RollsMary.Data.Infos.Settlement {
             string _errMsg = string.Empty;
 
             using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
-                _dc.CommandTimeout = 15;
+                _dc.CommandTimeout = 180;
 
                 _syncURL = _dc.GetSysTable_ByItemCode("Telebet_API_URL").Select(s => s.wValue).FirstOrDefault();
                 try {
@@ -2353,7 +2362,7 @@ namespace RollsMary.Data.Infos.Settlement {
             int? _errCode = 0;
 
             using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
-                _dc.CommandTimeout = 15;
+                _dc.CommandTimeout = 180;
 
                 try {
                     XElement pXML = null;
@@ -2409,18 +2418,20 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
 
                 DateTime? pUpdDt = DateTime.UtcNow.AddHours(8);
-                var _model = new RollsMary.Data.Extension.Settlement.SetEasyBetMthEndSettleModel();
-                _model.pYearMth = pRt.pYearMth;
-                _model.pUpdBy = pRt.pUpdBy;
-                _model.pUpdDt = pUpdDt;
+                Extension.Settlement.SetEasyBetMthEndSettleModel _model = new RollsMary.Data.Extension.Settlement.SetEasyBetMthEndSettleModel {
+                    pYearMth = pRt.pYearMth,
+                    pUpdBy = pRt.pUpdBy,
+                    pUpdDt = pUpdDt
+                };
 
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
 
                     _dc.SetQueProcsEasyBetSettle(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, "", pRt.pYearMth, pRt.pUpdBy, ref retCode, ref pMsg);
                 }
 
-                if (pMsg == "")
+                if (pMsg == "") {
                     pMsg = "OK";
+                }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("EasyBetMthEndSettle", _ex);
@@ -2551,13 +2562,13 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetSettleInstantCardSetLst_ByAgent(pRt.pAgentCodeIn).ToList();
+                    _rtn = _dc.GetSettleInstantCardSetLst_ByAgent(pRt.pAgentCodeIn, pRt.pLocationGrp).ToList();
                     pMsg = "OK";
 
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetSettleInstantRollingV2", _ex);
+                AcsUtils.WriteEvtLog("GetSettleInstantCardSetLst_ByAgent", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtn;
@@ -2568,39 +2579,18 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    // XML1
-                    List<eCurrLst> _tempLst = new List<eCurrLst>();
-                    XElement _XML = null;
-                    string _XMLStr;
-                    if (pRt.pCurrLst != null) {
-                        _tempLst.AddRange(pRt.pCurrLst.ToList());
-                        _XML = null;
-                        _XMLStr = AcsUtils.ToXML<eCurrLst>(_tempLst, "ArrayOfSettlementCurrList", "SettlementCurrList").InnerXml;
-                    } else {
-                        _XMLStr = "<ArrayOfSettlementCurrList><SettlementCurrList/></ArrayOfSettlementCurrList>";
-                    }
-                    _XML = XElement.Parse(_XMLStr);
-                    // XML2
-                    string _XMLRateStr;
-                    XElement _XMLRate = null;
-                    List<eCommRateLstV3> _tempRateLst = new List<eCommRateLstV3>();
-                    if (pRt.pCommLst != null) {
-                        _tempRateLst.AddRange(pRt.pCommLst.ToList());
-                        _XMLRateStr = AcsUtils.ToXML<eCommRateLstV3>(_tempRateLst, "ArrayOfSettleCommRateLst", "SettleCommRateLst").InnerXml;
-                    } else {
-                        _XMLRateStr = "<ArrayOfSettleCommRateLst><SettleCommRateLst/></ArrayOfSettleCommRateLst>";
-                    }
-                    _XMLRate = XElement.Parse(_XMLRateStr);
 
+                    XElement _pCurrXML = XElement.Parse(string.IsNullOrEmpty(pRt.pCurrLst) ? "<CurrList><Curr/></CurrList>" : pRt.pCurrLst);
+                    XElement _pCommXML = XElement.Parse(string.IsNullOrEmpty(pRt.pCommLst) ? "<CommSetLst><CommSet/></CommSetLst>" : pRt.pCommLst);
 
                     _rtn = _dc.SetSettleInstantV3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pShowType,
                         pRt.pCreateRec, pRt.pMode, pRt.pSettleTranNo, pRt.pUpdBy, pRt.pDeductExpOpt, pRt.pInstantCardCodeIn, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
-                        pRt.pCustomerRid, pRt.pAuthBy, pRt.pCounter, pRt.pRemark, pRt.pSettleType, pRt.pHavePoint, _XML, _XMLRate, pRt.pGuid).ToList();
+                        pRt.pCustomerRid, pRt.pAuthBy, pRt.pCounter, pRt.pRemark, pRt.pSettleType, pRt.pHavePoint, _pCurrXML, _pCommXML, pRt.pGuid).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetSettleInstantV2", _ex);
+                AcsUtils.WriteEvtLog("SetSettleInstantV3", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtn;
@@ -2644,8 +2634,24 @@ namespace RollsMary.Data.Infos.Settlement {
         }
         #endregion
 
+        public List<GetSettleTranMthForOpenTranRequestResult> GetSettleTranMthForOpenTranRequest(GetSettleTranMthForOpenTranRequestRt pRt, ref string pMsg) {
+            List<GetSettleTranMthForOpenTranRequestResult> _result = new List<GetSettleTranMthForOpenTranRequestResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetSettleTranMthForOpenTranRequest(pRt.pAgentCodeIn, pRt.pYearMthFrom, pRt.pYearMthTo, pRt.pPaidCompNo, pRt.pPaidCageCodeIn, pRt.bPageSize, pRt.bPageNum).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleTranMthForOpenTranRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
         public List<GetSettleTranComplexLst_HKDResult> GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt, ref string pMsg) {
-            var _result = new List<GetSettleTranComplexLst_HKDResult>();
+            List<GetSettleTranComplexLst_HKDResult> _result = new List<GetSettleTranComplexLst_HKDResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {
                     _result = _dc.GetSettleTranComplexLst_HKD(pRt.pYearMth, pRt.pUserLineGrp, pRt.pAgentCodeIn, pRt.pAgentCName, pRt.pPaidCompNo, pRt.pPaidCageCodeIn, pRt.pPaidDtFrom, pRt.pPaidDtTo, pRt.pStatus, pRt.pShowType, pRt.pIsTryRun, pRt.bSort, pRt.bPageSize, pRt.bPageNum, ref pMsg).ToList();
@@ -2658,5 +2664,90 @@ namespace RollsMary.Data.Infos.Settlement {
             }
             return _result;
         }
+        public List<GetSettleInstant_ChipTranGuidResult> GetSettleInstant_ChipTranGuid(GetSettleInstant_ChipTranGuidRt pRt, ref string pMsg) {
+            List<GetSettleInstant_ChipTranGuidResult> _rtn = new List<GetSettleInstant_ChipTranGuidResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetSettleInstant_ChipTranGuid(pRt.pSettleTranNo).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleInstant_ChipTranGuid", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+        public List<RollsMary.Data.DataContext.SUNERP.SettlementDataContext.GetAgentWynnPointSpecialSetLstResult> GetAgentWynnPointSpecialSetLst(GetAgentWynnPointSpecialSetLstRt pRt) {
+            {
+                List<RollsMary.Data.DataContext.SUNERP.SettlementDataContext.GetAgentWynnPointSpecialSetLstResult> _result = new List<RollsMary.Data.DataContext.SUNERP.SettlementDataContext.GetAgentWynnPointSpecialSetLstResult>();
+                try {
+                    using (RollsMary.Data.DataContext.SUNERP.SettlementDataContext.SettlementDataContext _dc = new RollsMary.Data.DataContext.SUNERP.SettlementDataContext.SettlementDataContext(connectionString_sunerp)) {
+                        _result = _dc.GetAgentWynnPointSpecialSetLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pRecStatus, pRt.pFDate, pRt.pTDate, pRt.bPageSize, pRt.bPageNum, pRt.bSort).ToList();
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("GetAgentWynnPointSpecialSetLst", _ex);
+                    throw new Exception(_ex.Message);
+                }
+                return _result;
+            }
+        }
+
+        public RollsMary.Data.DataContext.SUNERP.SettlementDataContext.SetProcessAgentWynnPointSpecialSetResult SetProcessAgentWynnPointSpecialSet(SetProcessAgentWynnPointSpecialSetRt pRt, ref int? pErrCode, ref string pErrMsg) {
+            RollsMary.Data.DataContext.SUNERP.SettlementDataContext.SetProcessAgentWynnPointSpecialSetResult _result = new RollsMary.Data.DataContext.SUNERP.SettlementDataContext.SetProcessAgentWynnPointSpecialSetResult();
+            try {
+                using (RollsMary.Data.DataContext.SUNERP.SettlementDataContext.SettlementDataContext _dc = new RollsMary.Data.DataContext.SUNERP.SettlementDataContext.SettlementDataContext(connectionString_sunerp)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<RollsMary.Data.DataContext.SUNERP.SettlementDataContext.GetAgentWynnPointSpecialSetByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _result = _dc.SetProcessAgentWynnPointSpecialSet(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, pRt.pReturnResultSet, ref pErrCode, ref pErrMsg).FirstOrDefault();
+
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentWynnPointSpecialSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        public RollsMary.Data.DataContext.SUNERP.SettlementDataContext.GetAgentWynnPointSpecialSetByRowIDResult GetAgentWynnPointSpecialSetByRowIDRp(GetAgentWynnPointSpecialSetByRowIDRt pRt) {
+            RollsMary.Data.DataContext.SUNERP.SettlementDataContext.GetAgentWynnPointSpecialSetByRowIDResult _result = new RollsMary.Data.DataContext.SUNERP.SettlementDataContext.GetAgentWynnPointSpecialSetByRowIDResult();
+            try {
+                using (RollsMary.Data.DataContext.SUNERP.SettlementDataContext.SettlementDataContext _dc = new RollsMary.Data.DataContext.SUNERP.SettlementDataContext.SettlementDataContext(connectionString_sunerp)) {
+                    _result = _dc.GetAgentWynnPointSpecialSetByRowID(pRt.pRowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentWynnPointSpecialSetByRowIDRp", _ex);
+                throw new Exception(_ex.Message);
+
+            }
+            return _result;
+
+        }
+
+        public List<GetWynnPointByAgentResult> GetWynnPointByAgent(GetWynnPointByAgentRt pRt, ref string pMsg) {
+            List<GetWynnPointByAgentResult> _rtnList = new List<GetWynnPointByAgentResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetWynnPointByAgent(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetOutstandingBFPointListByAgent_Settlement", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
     }
 }
+
+
+
+

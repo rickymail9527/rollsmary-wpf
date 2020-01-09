@@ -18,22 +18,25 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-    internal class BookingPrivatePlaneLstViewModel : ViewModelBase {
+    public class BookingPrivatePlaneLstViewModel : ViewModelBase {
         #region CLEANUP
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
-            if (UcPagerVM != null) {
-                UcPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
-                UcPagerVM.Cleanup();
+            if (__ucPagerVM != null) {
+                __ucPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
+                __ucPagerVM.Cleanup();
             }
+
             SearchPanelVM.Cleanup();
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<BookingPrivatePlaneLstViewModel>(TypeKey);
@@ -43,12 +46,10 @@ namespace CRM.Booking.ViewModel {
 
         #region PRIVATE VARIABLES
         private IBookingRepository __repository;
-        private DateTime? __arrivalDtKey;
-        private DateTime? __fromDebitDtKey = DateTime.MinValue;
-        private DateTime? __takeOffDtKey;
-        private DateTime? __toDebitDtKey = DateTime.MaxValue;
-        private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
-        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
+
+        // 刷新操作是否已執行
+        private bool __isResetSearchDone = false;
+
         private long? __arrivalAirportRidKey = 0;
         private long? __departureAirportRidKey = 0;
         private long? __supplierKey = 0;
@@ -60,7 +61,13 @@ namespace CRM.Booking.ViewModel {
         private string __refNoKey = string.Empty;
         private string __reqAgentCodeInKey = string.Empty;
         private string __reqDeptCodeKey = string.Empty;
-        #endregion PRIVATE VARIABLES
+        private DateTime? __arrivalDtKey;
+        private DateTime? __fromDebitDtKey = DateTime.MinValue;
+        private DateTime? __takeOffDtKey;
+        private DateTime? __toDebitDtKey = DateTime.MaxValue;
+        private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
+        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
+        #endregion
 
         #region PROPERTY
         private SearchPanelViewModel __searchPanelVM;
@@ -82,7 +89,7 @@ namespace CRM.Booking.ViewModel {
         public UcPagerViewModel UcPagerVM {
             get {
                 if (__ucPagerVM == null) {
-                    __ucPagerVM = new UcPagerViewModel { PageSize = 100, PageNum = 1 };
+                    __ucPagerVM = new UcPagerViewModel { PageNum = 1, PageSize = 100 };
                     __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
 
@@ -90,10 +97,10 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private ObservableCollection<Option> __airportLst;
-        public ObservableCollection<Option> AirportLst {
-            get { return __airportLst; }
-            set { Set(() => AirportLst, ref __airportLst, value); }
+        private ObservableCollection<GetBookingPrivatePlaneLstResult> __bookingPrivatePlaneLst;
+        public ObservableCollection<GetBookingPrivatePlaneLstResult> BookingPrivatePlaneLst {
+            get { return __bookingPrivatePlaneLst; }
+            set { Set(() => BookingPrivatePlaneLst, ref __bookingPrivatePlaneLst, value); }
         }
 
         private ObservableCollection<Option> __departmentLst;
@@ -120,16 +127,16 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => SupplierLst, ref __supplierLst, value); }
         }
 
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return __statusLst; }
-            set { Set(() => StatusLst, ref __statusLst, value); }
+        private ObservableCollection<Option> __airportLst;
+        public ObservableCollection<Option> AirportLst {
+            get { return __airportLst; }
+            set { Set(() => AirportLst, ref __airportLst, value); }
         }
 
-        private ObservableCollection<GetBookingPrivatePlaneLstResult> __bookingPrivatePlaneLst;
-        public ObservableCollection<GetBookingPrivatePlaneLstResult> BookingPrivatePlaneLst {
-            get { return __bookingPrivatePlaneLst; }
-            set { Set(() => BookingPrivatePlaneLst, ref __bookingPrivatePlaneLst, value); }
+        private ObservableCollection<Option> __bookingStatusLst;
+        public ObservableCollection<Option> BookingStatusLst {
+            get { return __bookingStatusLst; }
+            set { Set(() => BookingStatusLst, ref __bookingStatusLst, value); }
         }
 
         #region Custom Query
@@ -162,22 +169,22 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value); }
         }
         #endregion
-        #endregion PROPERTY
+        #endregion
 
         #region ICOMMAND
         private ICommand __editBookingPrivatePlaneCommand;
         public ICommand EditBookingPrivatePlaneCommand {
-            get { return __editBookingPrivatePlaneCommand ?? (__editBookingPrivatePlaneCommand = new RelayCommand<GetBookingPrivatePlaneLstResult>(param => EditBookingPrivatePlane(param))); }
+            get { return __editBookingPrivatePlaneCommand ?? (__editBookingPrivatePlaneCommand = new RelayCommand<GetBookingPrivatePlaneLstResult>(EditBookingPrivatePlane)); }
         }
 
         private ICommand __removeBookingPrivatePlaneCommand;
         public ICommand RemoveBookingPrivatePlaneCommand {
-            get { return __removeBookingPrivatePlaneCommand ?? (__removeBookingPrivatePlaneCommand = new RelayCommand<GetBookingPrivatePlaneLstResult>(param => RemoveBookingPrivatePlane(param))); }
+            get { return __removeBookingPrivatePlaneCommand ?? (__removeBookingPrivatePlaneCommand = new RelayCommand<GetBookingPrivatePlaneLstResult>(RemoveBookingPrivatePlane)); }
         }
 
         private ICommand __sendSMSCommand;
         public ICommand SendSMSCommand {
-            get { return __sendSMSCommand ?? (__sendSMSCommand = new RelayCommand<GetBookingPrivatePlaneLstResult>(param => SendSMS(param))); }
+            get { return __sendSMSCommand ?? (__sendSMSCommand = new RelayCommand<GetBookingPrivatePlaneLstResult>(SendSMS)); }
         }
         #endregion
 
@@ -185,11 +192,10 @@ namespace CRM.Booking.ViewModel {
         public BookingPrivatePlaneLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
         }
-        #endregion CONSTRUCTOR
+        #endregion
 
         #region OVERRIDE FUNCTIONS
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.PRIVATEPLANETICKETBOOKINGLST;
             ModuleTitle = "PRIVATEPLANETICKETBOOKINGLST";
             TitleName = Lang.typePRIVATEPLANETICKETBOOKINGLST_Core;
@@ -199,6 +205,8 @@ namespace CRM.Booking.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
+
+            this.SearchStr = null;
 
             this.OnLoaded();
         }
@@ -216,41 +224,38 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
+        public override void Run_AddCommand() {
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+            CreatePopup(typeof(BookingPrivatePlaneDtlView), string.Empty, _param, true, ActionType.INSERT);
+
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+
         public override void Run_ResetCommand() {
+            this.__isResetSearchDone = false;
+
             SearchPanelVM.Reset();
 
-            #region Custom Query
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingPrivatePlaneLstResult));
-
-            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
-            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
-            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
-
-            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
-            #endregion Custom Query
-
+            this.ResetCustomQuery();
             this.SetDateCustomQuery();
+
+            // 如果ResetCustomQuery已經搜索過一次，就不再進行搜索
+            if (!this.__isResetSearchDone)
+                Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
-            SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
-            SearchStr_Org = SearchPanelVM.GetSearchStr();
+            SearchStr = SearchPanelVM.GetSearchStr();
+
             UcPagerVM.PageNum = 1;
-        }
-
-        public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bData = new ActionBookingPrivatePlaneRt() { bIp = LoginInfo.wCurrentIp }, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
-            CreatePopup(typeof(BookingPrivatePlaneDtlView), "", _param, true, ActionType.INSERT);
-
-            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ListViewExportAllCommand(object pListView) {
             try {
                 this.IsBusy = true;
 
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetBookingPrivatePlaneLstResult>(pListView as ListView, list);
@@ -262,9 +267,9 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            this.DeleteBookingPrivatePlane(pParam.bData as GetBookingPrivatePlaneLstResult);
+            OnDeleteBookingPrivatePlane(pParam.bData as GetBookingPrivatePlaneLstResult);
         }
-        #endregion OVERRIDE FUNCTIONS
+        #endregion
 
         #region PROPERTY CHANGED EVENTS
         private async void UcPagerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
@@ -272,7 +277,8 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+                    if (SearchStr != SearchPanelVM.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
                     } else {
                         this.IsBusy = true;
@@ -287,29 +293,30 @@ namespace CRM.Booking.ViewModel {
         #region ASYNC CALLS
         private async Task LoadSearchPanelData() {
             try {
-                ObservableCollection<Option> _statusLst = null;
-                ObservableCollection<Option> _paymentMethodLst = null;
                 ObservableCollection<Option> _serviceCounterLst = null;
                 ObservableCollection<Option> _departmentLst = null;
-                ObservableCollection<Option> _airportLst = null;
                 ObservableCollection<Option> _supplierLst = null;
+                ObservableCollection<Option> _airportLst = null;
+                ObservableCollection<Option> _paymentMethodLst = null;
+                ObservableCollection<Option> _bookingStatusLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _statusLst = Helper.Utils.GetLookupList("PRIVATE_PLANE_BOOKING_STATUS", false),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
+                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
+                        () => _supplierLst = this.LoadSupplier(),
                         () => _airportLst = this.LoadAirport(),
-                        () => _supplierLst = this.LoadSupplier());
+                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = Helper.Utils.GetLookupList("PRIVATE_PLANE_BOOKING_STATUS", false));
                 });
 
-                StatusLst = _statusLst;
-                PaymentMethodLst = _paymentMethodLst;
                 ServiceCounterLst = _serviceCounterLst;
                 DepartmentLst = _departmentLst;
-                AirportLst = _airportLst;
                 SupplierLst = _supplierLst;
+                AirportLst = _airportLst;
+                PaymentMethodLst = _paymentMethodLst;
+                BookingStatusLst = _bookingStatusLst;
 
                 this.SearchPanelVM = this.GetSearchPanelVM();
             } catch (Exception e) {
@@ -331,37 +338,30 @@ namespace CRM.Booking.ViewModel {
             return _departmentLst;
         }
 
-        private ObservableCollection<Option> LoadAirport() {
-            var _airportLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-
-            var _rt = new GetAirportListForBookingRt() {
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = __repository.GetAirportList(_rt);
-            var list = _rp?.wLst?.Where(item => string.Compare(item.wLangCd, LoginInfo.wUsrSysLang, true) == 0 && item.wStatus != 'T');
-            _airportLst.AddRange(list?.Select(item => new Option { Title = item.wCode.Trim() + ", " + (string.Compare(LoginInfo.wUsrSysLang, "zh-tw", true) == 0 ? item.wCName : item.wEName) + ", " + item.wCity.Trim(), Key = item.RowID.ToString() }));
-
-            return _airportLst;
-        }
-
         private ObservableCollection<Option> LoadSupplier() {
-            var _supplierLst = new ObservableCollection<Option>();
-            _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(false);
-
-            var _hRp = CRM.Booking.Helper.OptionLst.HotelLst.Get();
+            // 供應商（旅行社）
+            var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(false);
+            // 供應商（酒店）
+            var _hRp = CRM.Share.Global.OptionLst.HotelLst.Get('A');
             _supplierLst.AddRange(_hRp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _supplierLst;
         }
 
+        private ObservableCollection<Option> LoadAirport() {
+            var _airportLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _airportLst.AddRange(CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(false));
+
+            return _airportLst;
+        }
+
         private async Task LoadData() {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     BookingPrivatePlaneLst = new ObservableCollection<GetBookingPrivatePlaneLstResult>(list);
-                    UcPagerVM.RecordCount = BookingPrivatePlaneLst.FirstOrDefault()?.wRecordCount ?? 0;
+                    UcPagerVM.RecordCount = BookingPrivatePlaneLst.First().wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
                 } else {
@@ -408,7 +408,7 @@ namespace CRM.Booking.ViewModel {
         private GetBookingPrivatePlaneLstResult[] LoadDataCallback(GetBookingPrivatePlaneLstRp _rp) {
             GetBookingPrivatePlaneLstResult[] list = null;
 
-            if (_rp.msg == "OK") {
+            if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
                     list = _rp.wLst;
 
@@ -417,12 +417,12 @@ namespace CRM.Booking.ViewModel {
                         item.wDepartureAirportAndCity = item.wDepartureAirport + _cityLst.FirstOrDefault(x => x.Key == item.wDepartAirportCityCd)?.Title;
                         item.wArrivalAirportAndCity = item.wArrivalAirport + _cityLst.FirstOrDefault(x => x.Key == item.wArrivalAirportCityCd)?.Title;
                     });
-
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, _rp.msg);
             }
 
             return list;
@@ -431,8 +431,12 @@ namespace CRM.Booking.ViewModel {
 
         #region PRIVATE FUNCTIONS
         private async void EditBookingPrivatePlane(GetBookingPrivatePlaneLstResult result) {
-            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PRIVATEPLANETICKETBOOKINGLST };
-            CreatePopup(typeof(BookingPrivatePlaneDtlView), "", _param, true, ActionType.UPDATE);
+            ModelBase _param = new ModelBase() {
+                bRowID = result.wBookingRid,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = ViewModelCode.PRIVATEPLANETICKETBOOKINGLST
+            };
+            CreatePopup(typeof(BookingPrivatePlaneDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
             this.IsBusy = true;
             await this.LoadData();
@@ -445,79 +449,71 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void SendSMS(GetBookingPrivatePlaneLstResult result) {
-            try {
-                // Send SMS
-                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
-                    bPageActionType = SMSTemplateType.SMS_CRM_PRIVATEPLANEBOOKING,
-                    bRowID = result.wBookingRid,
-                    bRefNo = "SMS_CRM_PRIVATEPLANEBOOKING"
-                }, true);
-                //-----------------------------------------------------------------
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Show Ticket Booking", ex.Message));
-            }
-        }
-
-        private async void DeleteBookingPrivatePlane(GetBookingPrivatePlaneLstResult result) {
-            if (result?.wBookingRid > 0) {
+        private async void OnDeleteBookingPrivatePlane(GetBookingPrivatePlaneLstResult result) {
+            if (result?.RowID > 0 && result?.wBookingRid > 0) {
                 try {
-                    this.IsBusy = true;
-
-                    var _rt = new ActionBookingPrivatePlaneRt();
-                    _rt.pBookingResult = new SetBookingResult() {
-                        RowID = result.wBookingRid,
-                        wUpdBy = base.UpdateUserRid ?? 0,
-                        wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(),
-                        wBookingStatus = "DL"
-                    };
-                    _rt.pBookingPrivatePlaneResult = this.GetBookingPrivatPlaneDetails(result);
-                    _rt.pVoucherLst = await this.LoadVoucher(result.wBookingRid);
-                    _rt.bActionType = 'D';
-                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                    _rt.bNonceToken = __nonceGuid;
-                    _rt.bIp = LoginInfo.wCurrentIp;
-
-                    if (_rt.pBookingPrivatePlaneResult.wStatus == '\0')
-                        _rt.pBookingPrivatePlaneResult.wStatus = 'T';
-
-                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingPrivatePlane(_rt, result.wBookingRid, ActionType.DELETE));
-                    if (_rp.msg != "OK") {
-                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Private Plane Booking Delete", _rp.msg));
+                    // Check經手人，如果沒有，提示經手人錯誤
+                    long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                    if (_wUpdBy <= 0) {
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
                     } else {
-                        await this.LoadData();
+                        this.IsBusy = true;
+
+                        var _rt = new ActionBookingPrivatePlaneRt {
+                            bActionType = 'D',
+                            bNonceToken = __nonceGuid,
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            bIp = LoginInfo.wCurrentIp
+                        };
+                        _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
+                        _rt.pBookingPrivatePlaneResult = SetBookingPrivatePlaneResult(result, _wUpdBy);
+                        _rt.pVoucherLst = null; // 傳空值，刪除所有使用的消費券
+
+                        var _rp = await Task.Run(() => __repository.ActionBookingPrivatePlane(_rt, result.wBookingRid, ActionType.DELETE));
+                        if (_rp.msg != "OK") {
+                            ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Private Plane Delete", _rp.msg));
+                        } else {
+                            await this.LoadData();
+                        }
                     }
                 } catch (Exception e) {
-                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Private Plane Booking Delete", e.Message));
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Private Plane Delete", e.Message));
                 } finally {
                     this.IsBusy = false;
                 }
             }
         }
 
-        private async Task<SeteVoucherResult[]> LoadVoucher(long pBookingRid) {
-            var _rt = new GetVoucherByBookingRidRt() {
-                pBookingRid = pBookingRid,
-                bIp = LoginInfo.wCurrentIp
+        private SetBookingResult SetBookingResult(GetBookingPrivatePlaneLstResult result, long pUpdBy) {
+            return result == null ? null : new SetBookingResult {
+                RowID = result.wBookingRid,
+                wCancelBy = pUpdBy,
+                wUpdBy = pUpdBy,
+                wBookingStatus = "DL"
             };
-
-            var _rp = await Task.Factory.StartNew(() => __repository.GetVoucherByBookingRid(_rt));
-            return _rp?.wLst?.Length > 0 ? _rp.wLst.Select(item => new SeteVoucherResult {
-                RowID = item.RowID,
-                wBookingRid = item.wBookingRid,
-                wVoucherRid = item.wVoucherRid,
-                wStatus = "T",
-                wUpdBy = item.wUpdBy
-            }).ToArray() : null;
         }
 
-        private GetBookingPrivatePlaneResult GetBookingPrivatPlaneDetails(GetBookingPrivatePlaneLstResult result) {
+        private GetBookingPrivatePlaneResult SetBookingPrivatePlaneResult(GetBookingPrivatePlaneLstResult result, long pUpdBy) {
             return result == null ? null : new GetBookingPrivatePlaneResult {
                 RowID = result.RowID,
-                wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL",
-                wIsUseBlackCard = 'N',
-                wUpdBy = base.UpdateUserRid ?? 0
+                wBookingRid = result.wBookingRid,
+                wBookingStatus = string.Compare(result.wBookingStatus, "C", true) == 0 ? "RF" : "CL",
+                wOldBookingStatus = result.wBookingStatus, // 此值不能为空
+                wStatus = 'T',
+                wUpdBy = pUpdBy
             };
+        }
+
+        private void SendSMS(GetBookingPrivatePlaneLstResult result) {
+            try {
+                CreatePopup(typeof(PopupCRMSMSPreviewView), string.Empty, new ModelBase() {
+                    bPageActionType = result.wBookingStatus == "RF" ? SMSTemplateType.SMS_CRM_PRIVATEPLANEBOOKING_CANCEL : SMSTemplateType.SMS_CRM_PRIVATEPLANEBOOKING,
+                    bRowID = result.wBookingRid,
+                    bRefNo = "SMS_CRM_PRIVATEPLANEBOOKING"
+                }, true);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Booking Private Plane", e.Message));
+            }
         }
 
         private void GetFilterResult(bool pIsInit) {
@@ -562,21 +558,9 @@ namespace CRM.Booking.ViewModel {
                 if (SearchPanelVM.UcDate2VM.wDate != null)
                     __arrivalDtKey = SearchPanelVM.UcDate2VM.wDate.Value.Date;
 
-                SearchPanelVM.UcList1VM.ItemList.Where(item => item.IsSelected == true).Foreach(item => __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(item.Key) }));
+                SearchPanelVM.UcList1VM.ItemList.Where(item => item.IsSelected).Foreach(item => __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(item.Key) }));
 
-                SearchPanelVM.UcList8VM.ItemList.Where(item => item.IsSelected == true).Foreach(item => __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = item.Key }));
-            }
-        }
-
-        private void SetDateCustomQuery() {
-            if (SearchPanelVM.SelectedItem?.Key == "PRIVATEPLANETICKETBOOKINGLST_CURRENTMONTH") {
-                double _tmpDoubleVal, _tmpDoubleVal2;
-                double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
-                DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
-                double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
-
-                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
-                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
+                SearchPanelVM.UcList8VM.ItemList.Where(item => item.IsSelected).Foreach(item => __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = item.Key }));
             }
         }
 
@@ -758,7 +742,7 @@ namespace CRM.Booking.ViewModel {
                     pVisibility = true,
                     pSeq = 15,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = StatusLst.ToList(),
+                    pUcList_ItemList = BookingStatusLst.ToList(),
                     pUcList_SelectionMode = SelectionMode.Multiple,
                     pUcList_ShowType = UcListShowType.ListBox
                 });
@@ -798,14 +782,36 @@ namespace CRM.Booking.ViewModel {
             SearchPanelVM.PropertyChanged -= SPVM_PropertyChanged;
             SearchPanelVM.PropertyChanged += SPVM_PropertyChanged;
 
-            if (SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
+            if (SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) != null)
                 AddPropertyChangedForColumnCheckBox();
 
             SortedCustomQueryColumn = CustomQueryData.SortedColumn;
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-            GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
+        }
+
+        private void ResetCustomQuery() {
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingPrivatePlaneLstResult));
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
+        }
+
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "PRIVATEPLANETICKETBOOKINGLST_CURRENTMONTH") {
+                double _tmpDoubleVal, _tmpDoubleVal2;
+                double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
+            }
         }
 
         /// <summary>
@@ -814,15 +820,15 @@ namespace CRM.Booking.ViewModel {
         private void AddPropertyChangedForColumnCheckBox() {
             try {
                 //過濾器中顯示欄位 有的不起作用 不要顯示英文
-                SearchPanelVM.UcList9VM.ItemList.Where(obj => obj.Key == "wArrivalAirportAndCity" || obj.Key == "wBookingRid1" || obj.Key == "wDepartureAirportAndCity" || obj.Key == "wPassengerName")
+                SearchPanelVM.UcList9VM.ItemList.Where(item => item.Key == "wArrivalAirportAndCity" || item.Key == "wBookingRid1" || item.Key == "wDepartureAirportAndCity" || item.Key == "wPassengerName")
                     .Foreach(item => { item.IsEnabled = false; item.IsSelected = false; });
 
                 foreach (Option _item in SearchPanelVM.UcList9VM.ItemList.ToList()) {
                     _item.PropertyChanged -= OnUcList9VMItemPropertyChanged;
                     _item.PropertyChanged += OnUcList9VMItemPropertyChanged;
                 }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
 
@@ -844,7 +850,10 @@ namespace CRM.Booking.ViewModel {
 
                 SearchPanelVM.RefreshLayout();
                 this.SetDateCustomQuery();
+
                 Run_Base_Command(CommandLst.SearchCommand);
+
+                this.__isResetSearchDone = true;
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
@@ -857,12 +866,7 @@ namespace CRM.Booking.ViewModel {
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void OnUcList9VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
-            try {
-                VisibleCustomColumn = null;
-                VisibleCustomColumn = sender as Option;
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
-            }
+            VisibleCustomColumn = sender as Option;
         }
 
         /// <summary>
@@ -880,7 +884,7 @@ namespace CRM.Booking.ViewModel {
             _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
         }
 
-        #endregion Custom Query
+        #endregion
         #endregion
     }
 }

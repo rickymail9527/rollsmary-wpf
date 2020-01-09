@@ -8,9 +8,11 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Threading;
 
@@ -60,7 +62,7 @@ namespace RollsMary.Base.ViewModel {
         }
 
         public bool CreatePopup(Type pViewType, string pRtnToken, ModelBase pParam, bool IsPopupButton = false, ActionType pActionType = ActionType.NONE, bool IsPopupAutoLocation = true, bool IsPassAuthorized = true, bool IsPopupFullScreen = false, ScrollBarVisibility pScrollBarVisibility = ScrollBarVisibility.Auto) {
-            if (pViewType == typeof(RollsMary.Base.View.Popup.PopupIVRView)) {
+            if (pViewType == typeof(RollsMary.Base.View.Popup.PopupIVRView) || pViewType == typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView)) {
                 if ((SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid) && SysInfo.CiscoIn.IsWaitingIVR)
                     || (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid) && SysInfo.CiscoOut.IsWaitingIVR)) {
                     ShowMessage(DialogType.Warning, "IVR in progress");
@@ -531,15 +533,59 @@ namespace RollsMary.Base.ViewModel {
             });
         }
 
-        public void CreatePopup_AgentRemark(string wAgentCodeIn, GetAgentRemarkHisForAgentSummayResult[] AgentRemarkList) {
-            GetAgentLabelRp _u = _repository.GetAgentLabel(new GetByAgentCodeIn_Base() { pAgentCodeIn = wAgentCodeIn, pType = "AGENTSUMMARY", pLang = "zh-TW" });
+        public async void CreatePopup_AgentRemark(string wAgentCodeIn, GetAgentRemarkHisForAgentSummayResult[] AgentRemarkList) {
 
-            if (_u.wRecordCount > 0 || AgentRemarkList.Length > 0) {
-                CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = _u.wLst.ToList() }, bAgentCodeIn = wAgentCodeIn });
+            var _Task_agentlabel = _repository.GetAgentLabelAsync(new GetByAgentCodeIn_Base() { pAgentCodeIn = wAgentCodeIn, pType = "AGENTSUMMARY", pLang = "zh-TW" });
+            var _Task_agentlabelMD = _repository.GetAgentLabelMDAsync(new GetAgentLabelMDRt() { pAgentCodeIn = wAgentCodeIn, pFunctionCd = "AGENT_SUMMARY", pLang = "zh-TW" });
+
+            await Task.WhenAll(_Task_agentlabel, _Task_agentlabelMD);
+
+            GetAgentLabelRp _u = await _Task_agentlabel;
+            GetAgentLabelMDRp _umd = await _Task_agentlabelMD;
+
+            if (_u.msg == "OK" && _umd.msg == "OK") {
+                List<GetAgentLabelResult> _aglst = _u.wLst.ToList();
+
+                if (_umd.wRecordCount > 0 && _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").Count() > 0) {
+                    var hv = _umd.wLst.Where(q => q.wLabel == "HIGHLY_VALUED").FirstOrDefault();
+
+                    _aglst.Add(new GetAgentLabelResult() {
+                        wAgentCodeIn = wAgentCodeIn,
+                        wLabel = hv.wLabel,
+                        wColorA = hv.wColorA,
+                        wColorB = hv.wColorB,
+                        wSeq = 10000,
+                        wTitle = hv.wTitle,
+                        wTextColor = hv.wTextColor
+
+                    });
+                }
+
+                if (_aglst.Count() > 0 || AgentRemarkList.Length > 0) {
+                    CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = _aglst }, bAgentCodeIn = wAgentCodeIn });
+                }
+            } else {
+                var msg = (_u.msg == "OK" ? "" : _u.msg) + "  " + (_umd.msg == "OK" ? "" : _umd.msg);
+                ShowMessage(DialogType.Error, msg);
             }
         }
 
-
+        public void CreatePopup_MDAgentInfo(string pAgentCodeIn) {
+            Messenger.Default.Send(new Model.FunctionMessage {
+                pLibraryName = "RollsMary.Marketing.dll",
+                pNamespace = "RollsMary.Marketing.View.MDAgentInfoDtlView",
+                pRtnToken = "",
+                pAuthorized = null,
+                pParentTypeKey = TypeKey,
+                pCallMethod = CallMethod.Popup,
+                IsPopupButton = true,
+                pActionType = ActionType.INSERT,
+                IsPopupAutoLocation = false,
+                pScrollBarVisibility = ScrollBarVisibility.Disabled,
+                IsPopupFullScreen = true,
+                pParam = new ModelBase() { bAgentCodeIn = pAgentCodeIn }
+            });
+        }
 
         #endregion Special Popup
 

@@ -260,6 +260,7 @@ BEGIN
 						@sRoomPrice NUMERIC(18,4) = 0,
 						@sBreakfastPrice NUMERIC(18,4) = 0,
 						@sRoomCost NUMERIC(18,4) = 0,
+						@sExtraBedPrice NUMERIC(18, 4) = 0,
 						@wAllotmentGroupRid BIGINT = 0,
 						@sRecordCnt INT = 0,
 						@sIsSpecialDate CHAR(1)='N';
@@ -282,6 +283,7 @@ BEGIN
 					SET @sRoomPrice = 0;
 					SET @sBreakfastPrice = 0;
 					SET @sRoomCost = 0;
+					SET @sExtraBedPrice = 0;
 					SET @sRecordCnt = 0;
 					
 					SELECT @sRecordCnt = COUNT (1)
@@ -310,7 +312,15 @@ BEGIN
 						WHEN 5 THEN wThuRoomCost
 						WHEN 6 THEN wFriRoomCost
 						WHEN 7 THEN wSatRoomCost
-						END,0)
+						END,0),
+					@sExtraBedPrice = ISNULL(CASE DATEPART(dw, @sDate) WHEN 1 THEN wSunExtraBedPrice 
+						WHEN 2 THEN wMonExtraBedPrice
+						WHEN 3 THEN wTueExtraBedPrice
+						WHEN 4 THEN wWedExtraBedPrice
+						WHEN 5 THEN wThuExtraBedPrice
+						WHEN 6 THEN wFriExtraBedPrice
+						WHEN 7 THEN wSatExtraBedPrice
+						END, 0)
 					FROM dbo.eHotelRoomPricing WHERE wHotelRoomRid = @sRoomRid AND @sDate BETWEEN wStartDate AND wEndDate AND wIsSpecialDate='Y' AND wStatus='A' ORDER BY wUpdDt DESC;
 
 					IF (@sRecordCnt) <= 0
@@ -338,7 +348,15 @@ BEGIN
 							WHEN 5 THEN wThuRoomCost
 							WHEN 6 THEN wFriRoomCost
 							WHEN 7 THEN wSatRoomCost
-							END,0)
+							END,0),
+						@sExtraBedPrice = ISNULL(CASE DATEPART(dw, @sDate) WHEN 1 THEN wSunExtraBedPrice 
+							WHEN 2 THEN wMonExtraBedPrice
+							WHEN 3 THEN wTueExtraBedPrice
+							WHEN 4 THEN wWedExtraBedPrice
+							WHEN 5 THEN wThuExtraBedPrice
+							WHEN 6 THEN wFriExtraBedPrice
+							WHEN 7 THEN wSatExtraBedPrice
+                            END, 0)
 						FROM dbo.eHotelRoomPricing 
 						WHERE wHotelRoomRid = @sRoomRid AND 
 							  (@sDate BETWEEN wStartDate AND ISNULL(wEndDate, '9999-12-31')) AND wIsSpecialDate='N' AND wStatus='A' 
@@ -353,6 +371,7 @@ BEGIN
 							[wRoomPrice] = @sRoomPrice,
 							[wRoomCost] = @sRoomCost,
 							[wBreakfastPrice] = @sBreakfastPrice,
+							[wExtraBedPrice] = @sExtraBedPrice,
 							[wCurrCode]	= @sCurCode,
 							[wUpdDt] = dbo.fnUTC8Now(),
 							[wUpdBy] = @sUpdBy
@@ -380,6 +399,7 @@ BEGIN
 							[wRoomPrice],
 							[wBreakfastPrice],
 							[wRoomCost],
+							[wExtraBedPrice],
 							[wIsCustomized],
 							[wStatus],
 							[wCrtDt],
@@ -406,6 +426,7 @@ BEGIN
 								@sRoomPrice,
 								@sBreakfastPrice,
 								@sRoomCost,
+								@sExtraBedPrice,
 								'N',
 								'A',
 								dbo.fnUTC8Now(),

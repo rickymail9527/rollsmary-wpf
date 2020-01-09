@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
+using RollsMary.Data.DataContext.Rolling_SUNERPContext;
 using RollsMary.Data.DataContext.RollingContext;
 using RollsMary.Data.RequestModels.Rolling;
 using RollsMary.Share;
@@ -17,6 +18,43 @@ using System.Xml.Linq;
 namespace RollsMary.Data.Infos.Rolling {
     public class RollingInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+
+        public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt, ref string pMsg) {
+            int? _errorCode = 0;
+            object _obj;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _obj = _dc.SetRollingCentreSourceStatus(pRt.BaseJsonString, pRt.jsonString, pRt.bMainCompNo, pRt.ReturnResultSet, ref _errorCode, ref pMsg);
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreSourceStatus", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+        public List<GetRollingCenterPitLstResult> GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt, ref string pMsg) {
+            List<GetRollingCenterPitLstResult> _rtnList = new List<GetRollingCenterPitLstResult>();
+
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCenterPitLst(pRt.pJson).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPitTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         public List<GetRollTranForUpdateByCageResult> GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt, ref string pMsg) {
             List<GetRollTranForUpdateByCageResult> _rtnList = new List<GetRollTranForUpdateByCageResult>();
 
@@ -707,6 +745,37 @@ namespace RollsMary.Data.Infos.Rolling {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetRollTranDtlByTranNo_PrintResult> GetRollTranDtlByTranNo_Print(GetRollingTranDtlByTranNoRt pRt, ref string pMsg) {
+            List<GetRollTranDtlByTranNo_PrintResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranDtlByTranNo_Print(pRt.pTranNo, pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollTranDtlByTranNo_CheckOutResult> GetRollTranDtlByTranNo_CheckOut(GetRollingTranDtlByTranNoRt pRt, ref string pMsg) {
+            List<GetRollTranDtlByTranNo_CheckOutResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranDtlByTranNo_CheckOut(string.IsNullOrEmpty(pRt.pTranNo) ? "-1" : pRt.pTranNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         public List<GetCounterRollingPrincipalDtlResult> GetCounterRollingPrincipalDtl(GetCounterRollingPrincipalDtlRt pRt, ref string pMsg) {
             List<GetCounterRollingPrincipalDtlResult> _rtnList = null;
@@ -716,6 +785,112 @@ namespace RollsMary.Data.Infos.Rolling {
                     _rtnList = _dc.GetCounterRollingPrincipalDtl(string.IsNullOrEmpty(pRt.pTranNo) ? "-1" : pRt.pTranNo).ToList();
                 }
                 pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public class OPReTryModel {
+            public string wTranNo { get; set; }
+            public string wOperateRefNo { get; set; }
+            public long wOperateRefRid { get; set; }
+            public long wRollTranDtlRID { get; set; }
+        }
+
+
+        public List<SetRollingV2Result> SetRollingV2(SetRollingBatchRt pRt, ref int? pErrCode, ref string pMsg) {
+            string _queryStr = string.Empty;
+            string _msg = "";
+            List<OPReTryModel> _opList = new List<OPReTryModel>();
+
+            List<SetRollingV2Result> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+
+                    NationModel NationData = pRt.pNationModel;
+                    if (NationData.wProvinceCode == "" && // 無入
+                        NationData.wNationality == "CHN" && // 要係中國先check
+                                                            //pRt.pRollingModel.RollingDtl.FirstOrDefault().wRefNoOperate == "" && // 唔係營運數
+                                                            //pRt.pRollingModel.RollingDtl.FirstOrDefault().wRefNoForeign == "" && // 唔係海外數
+                                                            //pRt.pRollingModel.RollingDtl.FirstOrDefault().wTelbSessionID == null && // 唔係電投數
+                        pRt.pRollingModel.RollingHdr.FirstOrDefault().wIsSkipNation == 'N') {
+                        pMsg = Lang.txtMissingNationErrMsg;
+                    } else {
+                        _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                        List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult> list = new List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>();
+
+                        if (pRt.pRollingModel.RollingDtl.Where(q => string.IsNullOrEmpty(q.wRefNoOperate) == false).Count() > 0) {
+                            foreach (var item in pRt.pRollingModel.RollingDtl.Where(q => string.IsNullOrEmpty(q.wRefNoOperate) == false)) {
+                                try {
+                                    _msg = "";
+                                    list = OPDB_GetValue_eRollTranRecordInsertXML(new WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLRt() {
+                                        pTranNo = item.wTranNo,
+                                        pRefNoOperate = item.wRefNoOperate
+                                    }, ref _queryStr, ref _msg);
+
+                                    if (list.Count() == 0) {
+                                        pMsg = "營運單不正確";
+                                        throw new Exception(pMsg);
+                                    }
+                                    //else {
+                                    //    _opList.Add(new OPReTryModel() { wTranNo = item.wTranNo, pRollTranDtlRID = item.wTranRowID, wOperateRefNo = item.wRefNoOperate, wOperateRefRid = list.FirstOrDefault().RowID });
+                                    //}
+                                } catch {
+                                    pMsg = "營運單不正確";
+                                    throw new Exception(pMsg);
+                                }
+                            }
+                        }
+
+                        List<RollingHeaderModel> _rollHdrLst = new List<RollingHeaderModel>();
+                        List<RollingDetailModel> _rollDtlLst = new List<RollingDetailModel>();
+                        List<PitRequestModel> _pitRequest = new List<PitRequestModel>();
+
+                        _rollHdrLst = pRt.pRollingModel.RollingHdr;
+                        _rollDtlLst = pRt.pRollingModel.RollingDtl;
+                        _pitRequest = pRt.pRollingModel.PitRequest;
+
+                        XElement pHeaderXML = null;
+                        XElement pDetailXML = null;
+                        XElement pPitRequest = null;
+                        XElement pOpListXML = null;
+
+                        string _pHdrXMLStr = Transform.ToXML<RollingHeaderModel>(_rollHdrLst).InnerXml;
+                        string _pDtlXMLStr = Transform.ToXML<RollingDetailModel>(_rollDtlLst).InnerXml;
+                        string _pOPXMLStr = Transform.ToXML<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>(list).InnerXml;
+
+                        pHeaderXML = XElement.Parse(_pHdrXMLStr);
+                        pDetailXML = XElement.Parse(_pDtlXMLStr);
+                        pOpListXML = XElement.Parse(_pOPXMLStr);
+
+                        if (_pitRequest != null) {
+                            string _pPitXMLStr = Transform.ToXML<PitRequestModel>(_pitRequest).InnerXml;
+                            pPitRequest = XElement.Parse(_pPitXMLStr);
+                        }
+
+
+                        _rtnList = _dc.SetRollingV2(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pBatchGuid, ref pHeaderXML, ref pDetailXML, pPitRequest, pOpListXML, ref pErrCode, ref pMsg).ToList();
+
+                        if (pMsg == "") {
+                            string _action = pRt.pNationModel.wActionType ?? "";
+                            if (_action != "") {
+                                pRt.pNationModel.wRollCompNo = pRt.pCompNo;
+
+                                UpdateAgentNation(pRt.pNationModel, pRt.bMainCompNo ?? 0, ref pMsg);
+                            }
+                        }
+                    }
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -1370,6 +1545,10 @@ namespace RollsMary.Data.Infos.Rolling {
                         //_sessionID = pRt.pSessionID ?? -1;
                     }
 
+                    if (_callBackStatus == 'S' && pRt.pRefNoOperate != "") {
+                        CallUpdateOpTelbSession(pRt.pSessionID, pRt.pTelebetRid);
+                    }
+
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _dc.UpdateTelbStatus(pRt.pLogType, pRt.pTelebetRid, pRt.pOperateType, pRt.pTelbCustId, pRt.pSessionID, pRt.pRollTranID,
                         pRt.pRolling, pRt.pRtnStatus, pRt.pRtnResponse, pRt.pUpdBy, pRt.pCurrCode, _callBackStatus, _isSCGunner, ref pCode, ref pMsg);
@@ -1388,12 +1567,25 @@ namespace RollsMary.Data.Infos.Rolling {
 
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     //Call SCM Fundin PropsChip
-                    _scmAPIModel = CallPreFundInForZone(pRt.pCompNo, pRt.pCageCodeIn, pRt.pRollTranRid, pRt.pFundInTranRid, pRt.pTranType, pRt.pAmount, pRt.pCurrCode, pRt.pChipCode);
+                    //2019-03-31 加上越南皇冠 HKDCNYB Call V3
+                    if (pRt.pIsEnableSCMv3 == "Y" && (pRt.pChipCode == "EB" || pRt.pChipCode == "TB" || pRt.pChipCode == "EC" || pRt.pChipCode == "NEB" ||
+                                (pRt.pCompNo == 51 && pRt.pChipCode == "HKDCNYB"))) {
+                        //2019-01-30 R#55062 Fix Bug 發現AdminFundInProgZoneWallet取值是現金碼， 而實際上應該是泥碼， 所以將現金碼&泥碼調換（regularChip 是現金碼, rollingChip 是泥碼）
+                        //2019-01-31    R#55062 Fix Bug 發現AdminFundInProgZoneWallet 有重複fundInOutId, 所以改 pRollTranRid-->pFundInTranRid 
+                        //2019-02-19  OP#25666  加上pChipCode = "EC" 或 "NEB"時 Call CallPreFundInForZoneSCMv3 API 參數systemCd = "V2"
+                        //_scmAPIModel = CallPreFundInForZoneSCMv3(pRt.pCompNo, pRt.pCageCodeIn, (pRt.pChipCode == "EB" || pRt.pChipCode == "EC" || pRt.pChipCode == "NEB") ? "V2" : "V1", pRt.pFundInTranRid, 0, pRt.pAmount, pRt.pEPlayType);
+                        //2019-03-06  原本跟pChipCode， 改爲跟EPlayType
+                        _scmAPIModel = CallPreFundInForZoneSCMv3(pRt.pCompNo, pRt.pCageCodeIn, (pRt.pEPlayType == "EB") ? "V2" : "V1", pRt.pFundInTranRid, 0, pRt.pAmount, pRt.pEPlayType);
+
+                        //_scmAPIModel = CallPreFundInForZoneSCMv3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pChipCode == "EB" ? "V2" : "V1", pRt.pRollTranRid, pRt.pAmount, 0);
+                    } else {
+                        _scmAPIModel = CallPreFundInForZone(pRt.pCompNo, pRt.pCageCodeIn, pRt.pRollTranRid, pRt.pFundInTranRid, pRt.pTranType, pRt.pAmount, pRt.pCurrCode, pRt.pChipCode, pRt.pEPlayType);
+                    }
 
                     //Update PropsChipTran Status and rollTranRid
                     List<GetPropsChipTranResult> _lst = new List<GetPropsChipTranResult>();
                     GetPropsChipTranResult _data = new GetPropsChipTranResult();
-                    _data = _dc.GetPropsChipTran(pRt.pCompNo, pRt.pCageCodeIn, null, null, pRt.pChipCode, pRt.pCurrCode).Where(w => w.RowID == pRt.pFundInTranRid).FirstOrDefault();
+                    _data = _dc.GetPropsChipTran(pRt.pCompNo, pRt.pCageCodeIn, null, null, pRt.pChipCode, pRt.pCurrCode, null, null, 1, int.MaxValue).Where(w => w.RowID == pRt.pFundInTranRid).FirstOrDefault();
                     _data.wRollTranRid = pRt.pRollTranRid;
 
                     if (_scmAPIModel.errCd == 0) {
@@ -1493,7 +1685,7 @@ namespace RollsMary.Data.Infos.Rolling {
                     AcsUtils.WriteEvtLog("CallTelebet_RollingInfo", _ex);
                     throw new Exception(_ex.Message);
                     //Add_ErrorLog(GetCompMainNo(), GetCompNo(), "Telebet" + pApiName, "pSessionId: " + pSessionId + ", " + "pRollTranId: " + pRollTranId + ", " +
-                    //			 ex.InnerException.Message + ", StackTrace:" + (ex.StackTrace));
+                    //           ex.InnerException.Message + ", StackTrace:" + (ex.StackTrace));
                 }
 
                 if (!_res.StartsWith("[Err]")) {
@@ -1562,7 +1754,7 @@ namespace RollsMary.Data.Infos.Rolling {
                 } catch (Exception ex) {
                     AcsUtils.WriteEvtLog("CallPreFundInFastSuccess", ex);
                     //Add_ErrorLog(GetCompMainNo(), GetCompNo(), "TelebetPreFundIn", "pSessionId: " + pSessionId + ", " + "pRollTranId: " + pRollTranId + ", " +
-                    //			 ex.InnerException.Message + ", StackTrace:" + (ex.StackTrace));
+                    //           ex.InnerException.Message + ", StackTrace:" + (ex.StackTrace));
                 }
                 if (!_res.StartsWith("[Err]")) {
                     ApiResponseObj _resObj = JsonConvert.DeserializeObject<ApiResponseObj>(_res);
@@ -1584,7 +1776,37 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
-        public SCMv2APIRespModel CallPreFundInForZone(int pCompNo, string pCageCodeIn, long pRollTranRid, long pFundInTranRid, string pTranType, decimal? pAmount, string pCurrCode, string pChipCode) {
+        public void CallUpdateOpTelbSession(long? pSessionId, long pRequestId) {
+            Dictionary<string, string> _dict = new Dictionary<string, string>();
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+
+            using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                _syncURL = _dc.GetSysTable().Where(w => w.wItemCode == "Telebet_API_URL").Select(s => s.wValue).FirstOrDefault();
+
+                _syncURL += "/api/Rollex/updateOperationMemberSession";
+                try {
+                    _dict.Add("sessionId", pSessionId.ToString());
+
+                    _res = Utils.PostDataToRESTSimple2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog("UpdateOpTelbSession", ex);
+                }
+                if (!_res.StartsWith("[Err]")) {
+                    OpTelbApiResponseObj _resObj = JsonConvert.DeserializeObject<OpTelbApiResponseObj>(_res);
+                    if (_resObj != null) {
+                        _dc.SCM_OpTeleBetMonitoringSMS("BUYCHIP", pSessionId, _resObj.tableDesc, pRequestId);
+                    }
+                }
+                int? __errorCode = 0;
+                string __errMsg = "";
+
+                _dc.WriteApiLog(99, "UpdateOpTelbSession", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, pRequestId, "C", DateTime.UtcNow.AddHours(8), "", ref __errorCode, ref __errMsg);
+
+            }
+        }
+        //OP#25666 加多遊戲類 pEPlayType
+        public SCMv2APIRespModel CallPreFundInForZone(int pCompNo, string pCageCodeIn, long pRollTranRid, long pFundInTranRid, string pTranType, decimal? pAmount, string pCurrCode, string pChipCode, string pEPlayType) {
             SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
             XElement _dataXML = new XElement("X", "X");
             Dictionary<string, string> _dict = new Dictionary<string, string>();
@@ -1634,6 +1856,50 @@ namespace RollsMary.Data.Infos.Rolling {
                 return _rtn;
             }
         }
+        //OP#25666 加多遊戲類 pEPlayType
+        public SCMv2APIRespModel CallPreFundInForZoneSCMv3(int pCompNo, string pCageCodeIn, string pSystemCd, long pPundInOutId, decimal pRegularChip, decimal pRollingChip, string pEPlayType) {
+            SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
+            Dictionary<string, string> _dict = new Dictionary<string, string>();
+            List<DataContext.SUNERP.RollingContext.GetTelebetCompSet_RollingResult> _telebetCompSetList = new List<DataContext.SUNERP.RollingContext.GetTelebetCompSet_RollingResult>();
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            string _zoneCd = string.Empty;
+
+            using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                _syncURL = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dcSun = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _telebetCompSetList = _dcSun.GetTelebetCompSet_Rolling(pCompNo, pCageCodeIn, "").ToList();
+                }
+                //_telebetCompSetList = _dc.GetTelebetCompSet_Rolling(pCompNo, pCageCodeIn, "").ToList();
+                if (_telebetCompSetList.Any()) {
+                    _zoneCd = _telebetCompSetList.Select(s => s.ZoneCD).FirstOrDefault() ?? "";
+                }
+
+                //_syncURL += "/api/v3/admin/propZoneWallet/fundIn";
+                bool rp = false;
+                FundInRt _rt = null;
+                try {
+                    _rt = new FundInRt() { systemCd = pSystemCd, zoneCd = _zoneCd, fundInOutId = pPundInOutId, regularChip = pRegularChip, rollingChip = pRollingChip };
+                    rp = Utils.CallApi(_syncURL, "/api/v3/admin/propZoneWallet/fundIn", _rt);
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog("CallPreFundInForZoneSCMv3", ex);
+                }
+                if (rp) {
+                    _rtn.errCd = 0;
+                }
+
+                int? __errorCode = 0;
+                string __errMsg = "";
+                try {
+                    _dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(_rt));
+                } catch {
+
+                }
+                _dc.WriteApiLog(99, "CallPreFundInForZoneSCMv3", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, pPundInOutId, "C", DateTime.UtcNow.AddHours(8), "", ref __errorCode, ref __errMsg);
+                return _rtn;
+            }
+        }
+
 
 
         public List<GetCustomerTelbRollingResult> GetTbRolling(GetRollTranTBListRt pRt, ref int? pCode, ref string pMsg) {
@@ -1866,6 +2132,33 @@ namespace RollsMary.Data.Infos.Rolling {
 
         }
 
+        private void CallApi_BindingOperateRefNo(string pSpName, string pRollTranNo, long pRollTranDtlRID, string pRefNoOperate, int pCompNo, long pUpdBy, ref int? pErrCode, ref string pMsg) {
+            try {
+                WS_OPDB.OperateDbSoapClient _opDbS = new WS_OPDB.OperateDbSoapClient();
+                string _QueryStr = _opDbS.Endpoint.ListenUri.ToString();
+
+                Dictionary<string, string> _parameters = new Dictionary<string, string>();
+                _parameters.Add("pSpName", pSpName);
+                _parameters.Add("pRollTranNo", pRollTranNo);
+                _parameters.Add("pRollTranDtlRID", pRollTranDtlRID.ToString());
+                _parameters.Add("pRefNoOperate", pRefNoOperate);
+                _parameters.Add("pUpdBy", pUpdBy.ToString());
+                var populatedEndPoint = CreateFormattedPostRequest(_parameters);
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.WriteSysRetryProcess(pCompNo, "RollsMary_to_OP_BindingOperateRefNo", null, pRollTranNo, pRefNoOperate, _QueryStr, populatedEndPoint, String.Empty, 0, 'O', ref pErrCode, ref pMsg);
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CallApi_BindingOperateRefNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
         public List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult> OPDB_GetValue_eRollTranRecordInsertXML(WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLRt pRt, ref string pQueryStr, ref string pMsg) {
             var _rtnList = new List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>();
             WS_OPDB.OperateDbSoapClient _opDbS = new WS_OPDB.OperateDbSoapClient();
@@ -2079,6 +2372,765 @@ namespace RollsMary.Data.Infos.Rolling {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetCounterBalV3_RollingAmtResult> GetCounterBalV3_RollingAmt(GetCounterBalV3_RollingAmtRt pRt, ref string pMsg) {
+            List<GetCounterBalV3_RollingAmtResult> _rtnList = new List<GetCounterBalV3_RollingAmtResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCounterBalV3_RollingAmt(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pLineGrp, pRt.pShowType, pRt.pCounterChipCode, pRt.pRangeType).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCounterBalV3_RollingAmt", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public GetAgentIsCreateQualifiedResult GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt, ref string pMsg) {
+            GetAgentIsCreateQualifiedResult _rtn = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement _pCashChipXML = null;
+                    if (pRt.pCashChipXML != null) {
+                        string _pXMLStr = Transform.ToXML<GetAgentIsCreateQualifiedCashChipModel>(pRt.pCashChipXML).InnerXml;
+                        _pCashChipXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtn = _dc.GetAgentIsCreateQualified(pRt.pAgentCodeIn, pRt.pCheckType, _pCashChipXML).FirstOrDefault();
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentIsCreateQualified", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetRollingCenterLstResult> GetRollingCenterLst(GetRollingCenterLstRt pRt, ref string pMsg) {
+            List<GetRollingCenterLstResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCenterLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pStartDate, pRt.pEndDate, pRt.pRefNo, pRt.pStatus, pRt.pShowOutStanding, pRt.pPageSize, pRt.pPageNum, pRt.pCurrCode, pRt.pRefTranNo, pRt.bSort).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingCenterLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetRollingCenterDetailsLstResult> GetRollingCenterDetailsLst(GetRollingCenterDetailsLstRt pRt, ref string pMsg) {
+            List<GetRollingCenterDetailsLstResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreGuidModel>(pRt.pGuidBatch).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCenterDetailsLst(pXML).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingCenterLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetRollingCenterSourceHistoryResult> GetRollingCenterSourceHistory(GetRollingCenterSourceHistoryRt pRt, ref string pMsg) {
+            List<GetRollingCenterSourceHistoryResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCenterSourceHistory(pRt.pBatchGuid).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingCenterSourceHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetRollingCenterSourceHistory_RollingCardResult> GetRollingCenterSourceHistory_RollingCard(GetRollingCenterSourceHistoryRt pRt, ref string pMsg) {
+            List<GetRollingCenterSourceHistory_RollingCardResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCenterSourceHistory_RollingCard(pRt.pBatchGuid, pRt.pWithCheckout).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingCenterSourceHistory_RollingCard", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetRollingCentreAgentIOUResult> GetRollingCentreAgentIOU(GetRollingCentreAgentIOURt pRt, ref string pMsg) {
+            List<GetRollingCentreAgentIOUResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCentreAgentIOU(pRt.pAgentCodeIn, pRt.pRateType, pRt.pCurrCode).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingCentreAgentIOU", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetRollingCentreInfoResult> GetRollingCentreInfo(GetRollingCentreInfoRt pRt, ref string pMsg) {
+            List<GetRollingCentreInfoResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCentreInfo(pRt.pBatchGuid).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingCentreInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetRollingBatchGuidByTranNoResult> GetRollingBatchGuidByTranNo(GetRollingBatchGuidByTranNoRt pRt, ref string pMsg) {
+            List<GetRollingBatchGuidByTranNoResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingBatchGuidByTranNo(pRt.pTranNo, pRt.pType).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingBatchGuidByTranNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<SetRollingCentreChipIResult> SetRollingCentreChipI(SetRollingCentreChipIRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreChipIResult> _rtnList = new List<SetRollingCentreChipIResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreChipIModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetRollingCentreChipI(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreChipI", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollingCenterSourceHistoryICR_RollingCardResult> GetRollingCenterSourceHistoryICR_RollingCard(GetRollingCenterSourceHistoryICR_RollingCardRt pRt, ref string pMsg) {
+            List<GetRollingCenterSourceHistoryICR_RollingCardResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCenterSourceHistoryICR_RollingCard(pRt.pBatchGuid, pRt.pRefNo, pRt.pSourceType).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingCenterSourceHistoryICR_RollingCard", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<SetRollingCentreChipI_WithdrawResult> SetRollingCentreChipI_Withdraw(SetRollingCentreChipI_WithdrawRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreChipI_WithdrawResult> _rtnList = new List<SetRollingCentreChipI_WithdrawResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreChipIModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    XElement pRollingDtlXML = null;
+                    string _pXMLDtlStr = Transform.ToXML<RollingCentreChipIDtlModel>(pRt.pRollingDtlXML).InnerXml;
+                    pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
+
+                    _rtnList = _dc.SetRollingCentreChipI_Withdraw(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreChipI_Withdraw", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetIOUOutstandingByAgentResult> GetIOUOutstandingByAgent(GetIOUOutstandingByAgentRt pRt, ref string pMsg) {
+            List<GetIOUOutstandingByAgentResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _rtnList = _dc.GetIOUOutstandingByAgent(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pLocationGrp, pRt.pLineGrp, pRt.pCurrCode, pRt.pShowSubsidiary).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetRollingCentreExchangeResult> SetRollingCentreExchange(SetRollingCentreExchangeRt pRt, ref XElement pTransferXml, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreExchangeResult> _rtnList = new List<SetRollingCentreExchangeResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreExchangeModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    XElement pRollingDtlXML = null;
+                    string _pXMLDtlStr = Transform.ToXML<RollingCentreExchange_TransferModel>(pRt.pTransferXML).InnerXml;
+                    pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
+
+                    XElement pTransferResultXml = null;
+
+                    _rtnList = _dc.SetRollingCentreExchange(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, ref pTransferXml, ref pTransferResultXml, pRt.bNonceToken, pRt.pTryRun, 'Y', ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreExchange", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetRollingCentreExchangeV2Result> SetRollingCentreExchangeV2(SetRollingCentreExchangeV2Rt pRt, ref XElement pTransferXml, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreExchangeV2Result> _rtnList = new List<SetRollingCentreExchangeV2Result>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreExchangeModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    XElement pRollingTransferXML = null;
+                    string _pXMLTransferStr = Transform.ToXML<RollingCentreExchange_TransferModel>(pRt.pTransferXML).InnerXml;
+                    pRollingTransferXML = XElement.Parse(_pXMLTransferStr);
+
+                    XElement pTransferResultXml = null;
+
+                    _rtnList = _dc.SetRollingCentreExchangeV2(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingTransferXML, ref pTransferXml, ref pTransferResultXml, pRt.bNonceToken, pRt.pTryRun, 'Y', ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreExchange", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCardCodeV2Result> GetCardCodeV2(GetCardCodeV2Rt pRt, ref string pMsg) {
+            List<GetCardCodeV2Result> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    XElement pCardCodeXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCardCodeModel>(pRt.pCardCodeXML).InnerXml;
+                    pCardCodeXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.GetCardCodeV2(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pType, pRt.pRefNo, pCardCodeXML).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCardCodeV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCounterRollingPrincipalDtlForRollingCentreResult> GetCounterRollingPrincipalDtlForRollingCentre(GetCounterRollingPrincipalDtlForRollingCentreRt pRt, ref string pMsg) {
+            List<GetCounterRollingPrincipalDtlForRollingCentreResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCounterRollingPrincipalDtlForRollingCentre(pRt.pBatchGuid, pRt.pTranNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPitRequestListResult> GetPitRequestList(GetPitRequestListRt pRt, ref string pMsg) {
+            List<GetPitRequestListResult> _rtnList = null;
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetPitRequestList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPitRequestListCountResult> GetPitRequestListCount(GetPitRequestListCountRt pRt, ref string pMsg) {
+            List<GetPitRequestListCountResult> _rtnList = null;
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetPitRequestListCount(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetPitRequestCageAction(SetPitRequestCageActionRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetPitRequestCageAction(pRt.pCompNo, pRt.pRequestRID, pRt.pResponseRemark, pRt.pAction, pRt.pSettleUUID, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetPitRequestCageIVR(SetPitRequestCageIVRRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetPitRequestCageIVR(pRt.pCompNo, pRt.pRequestRID, pRt.pIVR, pRt.pSettleUUID, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetRollingCentreRtnLastMthRollingResult> SetRollingCentreRtnLastMthRolling(SetRollingCentreRtnLastMthRollingRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreRtnLastMthRollingResult> _rtnList = new List<SetRollingCentreRtnLastMthRollingResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreChipIModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetRollingCentreRtnLastMthRolling(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreRtnLastMthRolling", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollingCentreExchangeLogResult> GetRollingCentreExchangeLog(GetRollingCentreExchangeLogRt pRt, ref string pMsg) {
+            List<GetRollingCentreExchangeLogResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRollingCentreExchangeLog(pRt.pGuid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollingCentreExchangeCurrResult> GetRollingCentreExchangeCurr(GetRollingCentreInfoRt pRt, ref string pMsg) {
+            List<GetRollingCentreExchangeCurrResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRollingCentreExchangeCurr(pRt.pBatchGuid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetRollingCentreRtnCurrResult> SetRollingCentreRtnCurr(SetRollingCentreRtnCurrRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreRtnCurrResult> _rtnList = new List<SetRollingCentreRtnCurrResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pTransferXML = null;
+                    string _pXMLDtlStr = Transform.ToXML<RollingCentreRtnCurr_TransferModel>(pRt.pTransferXML).InnerXml;
+                    pTransferXML = XElement.Parse(_pXMLDtlStr);
+
+                    _rtnList = _dc.SetRollingCentreRtnCurr(pRt.pBatchGuid, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pTransferXML, pRt.bNonceToken, pRt.pTryRun, pRt.pUpdBy, pRt.pAuthBy, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreRtnCurr", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPitRequestDtlResult> GetPitRequestDtl(GetPitRequestDtlRt pRt, ref string pMsg) {
+            List<GetPitRequestDtlResult> _rtnList = null;
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetPitRequestDtl(pRt.pPitTranRequestRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollingCentreSpecialRatioCheckResult> GetRollingCentreSpecialRatioCheck(GetRollingCentreSpecialRatioCheckRt pRt, ref string pMsg) {
+            List<GetRollingCentreSpecialRatioCheckResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRollingCentreSpecialRatioCheck(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollingCentreRatioResult> GetRollingCentreRatio(GetRollingCentreInfoRt pRt, ref string pMsg) {
+            List<GetRollingCentreRatioResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRollingCentreRatio(pRt.pBatchGuid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollingCentreInOutResult> GetRollingCentreInOut(GetRollingCentreInOutRt pRt, ref string pMsg) {
+            List<GetRollingCentreInOutResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRollingCentreInOut(pRt.pBatchGuid, pRt.pTranNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetRollingCentreInOutResult> SetRollingCentreInOut(SetRollingCentreInOutRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreInOutResult> _rtnList = new List<SetRollingCentreInOutResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetRollingCentreInOutResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetRollingCentreInOut(pXML, pRt.bMainCompNo, 0, "", 'Y', ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreInOut", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetRollingCentreResumeResult> SetRollingCentreResume(SetRollingCentreResumeRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreResumeResult> _rtnList = new List<SetRollingCentreResumeResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    _rtnList = _dc.SetRollingCentreResume(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter
+                        , pRt.pCompNo, pRt.pCageCodeIn, pRt.pCounter
+                        , pRt.pBatchGuid, pRt.pTranNo, pRt.pUpdBy, "", ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreResume", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollingCentrePreCheckOutResult> GetRollingCentrePreCheckOut(GetRollingCentrePreCheckOutRt pRt, ref string pMsg) {
+            List<GetRollingCentrePreCheckOutResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRollingCentrePreCheckOut(pRt.pBatchGuid, pRt.pTranNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollTranDtl_ByGuidResult> GetRollTranDtl_ByGuid(GetRollTranDtl_ByGuidRt pRt, ref string pMsg) {
+            List<GetRollTranDtl_ByGuidResult> _rtnList = new List<GetRollTranDtl_ByGuidResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranDtl_ByGuid(pRt.pGuid).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollTranDtl_ByGuid", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public GetRollingSummaryByTranNoResult GetRollingSummaryByTranNo(GetRollingSummaryByTranNoRt pRt, ref string pMsg) {
+            GetRollingSummaryByTranNoResult _rtnList = new GetRollingSummaryByTranNoResult();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingSummaryByTranNo(pRt.pTranNo, pRt.pBatchGuid).FirstOrDefault();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingSummaryByTranNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SetRollingCentrePokerResult> SetRollingCentrePoker(SetRollingCentrePokerRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentrePokerResult> _rtnList = new List<SetRollingCentrePokerResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentrePokerModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetRollingCentrePoker(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreChipI", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #region sunerp
+
+        public List<DataContext.SUNERP.RollingContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentOverdueMarkerSummaryByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentOverdueMarkerSummaryByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.RollingContext.GetAgentProfileConditionSetByAgentCodeInResult> GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetAgentProfileConditionSetByAgentCodeInResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetAgentProfileConditionSetByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentProfileConditionSetByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetTelebetPropsChipTranByRowId(SetTelebetPropsChipTranByRowIdRt pRt, ref int? pErrCode, ref string pMsg) {
+            string _apiMsg = string.Empty;
+            bool _apiSuccess = false;
+            string _SCMEndPoint = string.Empty;
+            decimal _availCredit = 0;
+
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dcSUNERP = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _dcSUNERP.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    //改為直接call sp
+
+                    _dcSUNERP.SetTelebetPropChipByRowId(
+                        pRt.pRowID
+                        , pRt.pUuidChipB
+                        , pRt.pUuidRolling
+                        , pRt.pIsUuidChipB
+                        , pRt.pIsUuidRolling
+                        , pRt.pUpdBy
+                        , 0
+                        , ref pErrCode
+                        , ref pMsg);
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    if (_apiSuccess) {
+                        pMsg = "OK";
+                    } else {
+                        pMsg = _apiMsg;
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTelebetPropsChipTranByRowId_Rolling", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.RollingContext.GetPokerAgentRollInfoResult> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt) {
+            List<DataContext.SUNERP.RollingContext.GetPokerAgentRollInfoResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPokerAgentRollInfo(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pLineGrp, pRt.pCounterChipCode).ToList();
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetPokerCommRateByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        #endregion
 
     }
 }

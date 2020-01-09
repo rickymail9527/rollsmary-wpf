@@ -22,13 +22,22 @@ BEGIN
 	SET NOCOUNT ON
 	--戶口積分消費比例
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pFYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pFYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheExpTran VARCHAR(1);
+
+	SET @sTable = 'eExpTran';
+	SET @sDateTime = CONCAT(@pFYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
 
 	;WITH cteAllExpTran AS (
 		  SELECT wAgentCodeIn, wExpType, wAmount, wPeriodCodeIn, wExpGroup FROM dbo.eExpTran AS eet
 		  UNION ALL
-		  SELECT wAgentCodeIn, wExpType, wAmount, wPeriodCodeIn, wExpGroup FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
+		  SELECT wAgentCodeIn, wExpType, wAmount, wPeriodCodeIn, wExpGroup FROM arch.vwExpTran AS vet WHERE @sUseArcheExpTran = 'Y'
 	),
 	cteExpense AS (
 		SELECT 

@@ -2,6 +2,7 @@
 using RollsMary.Base.ViewModel;
 using RollsMary.Master.MasterService;
 using RollsMary.Master.Service;
+using RollsMary.Master.ViewModel.UsersControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -120,6 +121,45 @@ namespace RollsMary.Master.ViewModel {
             }
         }
 
+        public bool wExcludeMDKPI {
+            get { return (Team != null) ? Team.wExcludeMDKPI.Equals('Y') : false; }
+            set {
+                Team.wExcludeMDKPI = value ? 'Y' : 'N';
+                RaisePropertyChanged("wExcludeMDKPI");
+            }
+        }
+
+        public bool wIncludeCreditRatioTarget {
+            get { return (Team != null) ? Team.wIncludeCreditRatioTarget.Equals('Y') : false; }
+            set {
+                Team.wIncludeCreditRatioTarget = value ? 'Y' : 'N';
+                RaisePropertyChanged("wIncludeCreditRatioTarget");
+            }
+        }
+
+        private UcTelInputViewModel __UcTelInputVM;
+
+        public UcTelInputViewModel UcTelInputVM {
+            get {
+                if (__UcTelInputVM == null) {
+                    __UcTelInputVM = new UcTelInputViewModel();
+                }
+                return __UcTelInputVM;
+            }
+        }
+
+        private DataList<GetTeamTelByRidResult> __inputDataListOriginal;
+
+        public DataList<GetTeamTelByRidResult> InputDataListOriginal {
+            get {
+                if (__inputDataListOriginal == null) {
+                    __inputDataListOriginal = new DataList<GetTeamTelByRidResult>();
+                }
+
+                return __inputDataListOriginal;
+            }
+        }
+
         private Visibility _isMDGroupVis = Visibility.Collapsed;
         public Visibility IsMDGroupVis {
             get { return _isMDGroupVis; }
@@ -141,23 +181,28 @@ namespace RollsMary.Master.ViewModel {
             MemberListData = new ObservableCollection<GetTeamMemberListResult>();
             NonMemberListData = new ObservableCollection<GetNonTeamMemberListResult>();
             Team = new GetTeamListResult { wStatus = 'S' };
-
+            UcTelInputVM.InputDataList = new DataList<GetTeamTelByRidResult>();
             if (ParamIn != null) {
                 switch (ParamIn.bActionType) {
                     case ActionType.UPDATE:
                         Team = ParamIn.bData as GetTeamListResult;
                         IsTeamActivate = Team.wStatus.Equals('A');
+                        wExcludeMDKPI = Team.wExcludeMDKPI.Equals('Y');
+                        wIncludeCreditRatioTarget = Team.wIncludeCreditRatioTarget.Equals('Y');
                         //DeptCode = Team.wDeptCode ?? string.Empty;
                         DeptRID = Team.wDept.ToString();
                         DeptName = Team.wDeptName ?? "";
                         IstbTeamNameEnable = true;
                         LoadTeamMembersList();
+                        LoadTeamTel_ByRid(Team.RowID);
                         Set_CommandEnable(CommandLst.DelCommand, false);
                         break;
                     case ActionType.INSERT:
                         IstbTeamNameEnable = true;
                         Set_CommandEnable(CommandLst.DelCommand, false);
                         IsTeamActivate = true;
+                        wExcludeMDKPI = true;
+                        DeptRID = (LoginInfo.wDeptRid ?? 0).ToString();
                         break;
                 }
             }
@@ -177,17 +222,17 @@ namespace RollsMary.Master.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtCRMTeam));
                 return false;
 
-            } else if (Team.wGroupID == null || string.IsNullOrEmpty(Team.wGroupID.Trim())) {
-                //Group ID is missing
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
-                return false;
+                //} else if (Team.wGroupID == null || string.IsNullOrEmpty(Team.wGroupID.Trim())) {
+                //    //Group ID is missing
+                //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
+                //    return false;
 
-            } else if (SysInfo.Department.Where(s => s.RowID == Team.wDept).Select(s => s.wCode).FirstOrDefault().Equals("DEVELOP") && !MDTeamLst.Options.Any(s => s.Key == Team.wGroupID)) {
-                //Group ID is wrong.
-                Team.wGroupID = string.Empty;
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
-                return false;
-            } else if (Team.wSunPeopleID == null || string.IsNullOrEmpty(Team.wSunPeopleID.Trim())) {
+            //} else if (SysInfo.Department.Where(s => s.RowID == Team.wDept).Select(s => s.wCode).FirstOrDefault().Equals("DEVELOP") && !MDTeamLst.Options.Any(s => s.Key == Team.wGroupID)) {
+            //    //Group ID is wrong.
+            //    Team.wGroupID = string.Empty;
+            //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
+            //    return false;
+            } else if (UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count() == 0) {
                 //Group ID is missing
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtSunPeopleGrp));
                 return false;
@@ -238,17 +283,21 @@ namespace RollsMary.Master.ViewModel {
                         TeamMemberTransaction.Add(new SetTeamMemberDTL { wUsrRID = (long)Member.wUsrRID, wTeamRID = ParamIn.bRowID, RecordState = 'I', wStatus = 'A', RowID = 0, wRole = Member.wRole });
                 }
 
-                List<SetTeamResult> list = new List<SetTeamResult>();
-                list.Add(new SetTeamResult {
+                List<GetTeamListResult> list = new List<GetTeamListResult>();
+                list.Add(new GetTeamListResult {
                     RowID = Team.RowID,
                     wName = Team.wName ?? "",
-                    wDeptRID = Team.wDept,
+                    wDept = Team.wDept,
                     //, wDeptCode = Team.wDeptCode
-                    wUpdBy = LoginInfo.wUserRid ?? 0,
+                    // wUpdBy = LoginInfo.wUserRid ?? 0,
                     wStatus = Team.wStatus,
                     wGroupID = Team.wGroupID,
-                    wSunPeopleID = Team.wSunPeopleID,
+                    wSunPeopleID = "",
                     wLocation = Team.wLocation,
+                    wExcludeMDKPI = Team.wExcludeMDKPI,
+                    wKPIDevelopmentRateType = Team.wKPIDevelopmentRateType,
+                    wIncludeCreditRatioTarget = Team.wIncludeCreditRatioTarget,
+                    wUpdBy = LoginInfo.wUserRid ?? 0
                 });
 
                 rt.pLst = list.ToArray();
@@ -256,9 +305,80 @@ namespace RollsMary.Master.ViewModel {
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _u = _repository.SetTeam(rt, type);
 
+                SetUsrSMSTel1Rt pRt = new SetUsrSMSTel1Rt();
+                List<GetTeamTelByRidResult> tmpData = new List<GetTeamTelByRidResult>();
+
                 if (_u.msg == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    base.Run_CloseCommand();
+                    GetTeamTelByRidRp _rp = _repository.GetTeamTelByRid(new GetTeamTelByRidRt() {
+                        pTeamRid = (long)Team.RowID
+                    });
+
+                    if (_rp.msg == "OK") {
+                        __inputDataListOriginal = new DataList<GetTeamTelByRidResult>(_rp.wLst.Where(w => !string.IsNullOrWhiteSpace(w.Tel)).ToList());
+                        foreach (GetTeamTelByRidResult UsrTel_Display in UcTelInputVM.InputDataList.Where(m => !string.IsNullOrWhiteSpace(m.Tel))) {
+                            if (UsrTel_Display.RowID == 0) {
+                                tmpData.Add(new GetTeamTelByRidResult() { RowID = 0, FlowType = "FOLLOW", UserLineGrp = "", DialCode = "", Tel = UsrTel_Display.Tel, SMSGrp = "", Seq = 0, SunBinding = 'N', RefTable = "mTeam", RefRID = Team.RowID, RecipientType = 5, IsHoldable = 'N', RecordState = "I" });
+                            } else {
+                                if (UsrTel_Display.Tel != InputDataListOriginal.Where(m => m.RowID == UsrTel_Display.RowID).FirstOrDefault().Tel) {
+                                    tmpData.Add(new GetTeamTelByRidResult() {
+                                        RowID = UsrTel_Display.RowID,
+                                        AgentCodeIn = UsrTel_Display.AgentCodeIn,
+                                        CustomerRID = UsrTel_Display.CustomerRID,
+                                        FlowType = UsrTel_Display.FlowType,
+                                        UserLineGrp = UsrTel_Display.UserLineGrp,
+                                        DialCode = UsrTel_Display.DialCode,
+                                        Tel = UsrTel_Display.Tel,
+                                        SMSGrp = UsrTel_Display.SMSGrp,
+                                        ManageLvlAgentCodeIn = UsrTel_Display.ManageLvlAgentCodeIn,
+                                        Seq = UsrTel_Display.Seq,
+                                        CountryCode = UsrTel_Display.CountryCode,
+                                        SunBinding = UsrTel_Display.SunBinding,
+                                        Lang = UsrTel_Display.Lang,
+                                        RefTable = UsrTel_Display.RefTable,
+                                        RefRID = UsrTel_Display.RefRID,
+                                        RecipientType = UsrTel_Display.RecipientType,
+                                        IsHoldable = UsrTel_Display.IsHoldable,
+                                        RecordState = "U"
+                                    });
+                                }
+                            }
+                        }
+                        foreach (GetTeamTelByRidResult UsrTel_Delete in UcTelInputVM.DeleteDataList.Where(m => !string.IsNullOrWhiteSpace(m.Tel))) {
+                            if (UsrTel_Delete.RowID != 0) {
+                                tmpData.Add(new GetTeamTelByRidResult() {
+                                    RowID = UsrTel_Delete.RowID,
+                                    AgentCodeIn = UsrTel_Delete.AgentCodeIn,
+                                    CustomerRID = UsrTel_Delete.CustomerRID,
+                                    FlowType = UsrTel_Delete.FlowType,
+                                    UserLineGrp = UsrTel_Delete.UserLineGrp,
+                                    DialCode = UsrTel_Delete.DialCode,
+                                    Tel = UsrTel_Delete.Tel,
+                                    SMSGrp = UsrTel_Delete.SMSGrp,
+                                    ManageLvlAgentCodeIn = UsrTel_Delete.ManageLvlAgentCodeIn,
+                                    Seq = UsrTel_Delete.Seq,
+                                    CountryCode = UsrTel_Delete.CountryCode,
+                                    SunBinding = UsrTel_Delete.SunBinding,
+                                    Lang = UsrTel_Delete.Lang,
+                                    RefTable = UsrTel_Delete.RefTable,
+                                    RefRID = UsrTel_Delete.RefRID,
+                                    RecipientType = UsrTel_Delete.RecipientType,
+                                    IsHoldable = UsrTel_Delete.IsHoldable,
+                                    RecordState = "D"
+                                });
+                            }
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
+                    pRt.pData = tmpData.ToArray();
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    string _rtn_Tel = _repository.SetUsrSMSTel1(pRt);
+                    if (_rtn_Tel == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        base.Run_CloseCommand();
+                    } else {
+                        ShowMessage(DialogType.Error, _rtn_Tel);
+                    }
                 } else {
                     ShowMessage(DialogType.Error, _u.msg);
                 }
@@ -321,6 +441,19 @@ namespace RollsMary.Master.ViewModel {
             }
 
         }
+
+        private async void LoadTeamTel_ByRid(long? __pTeamRid) {
+            GetTeamTelByRidRp _rp = await _repository.GetTeamTelByRidAsync(new GetTeamTelByRidRt() {
+                pTeamRid = (long)__pTeamRid
+            });
+
+            if (_rp.msg == "OK") {
+                UcTelInputVM.InputDataList = new DataList<GetTeamTelByRidResult>(_rp.wLst.Where(w => !string.IsNullOrWhiteSpace(w.Tel)).ToList());
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
+        }
+
         #endregion
 
         private string _wSearchText;
@@ -371,6 +504,23 @@ namespace RollsMary.Master.ViewModel {
                 return _addMember;
             }
         }
+
+        public ICommand __addTelCommand;
+
+        public ICommand AddTelCommand {
+            get {
+                if (__addTelCommand == null) {
+                    __addTelCommand = new RelayCommand(() => this.OnAddTelCommand(), () => true);
+                }
+
+                return __addTelCommand;
+            }
+        }
+
+        private void OnAddTelCommand() {
+            UcTelInputVM.AddData(new GetTeamTelByRidResult() { Tel = "" });
+        }
+
 
         private void RemoveMember(object pRecord) {
             try {

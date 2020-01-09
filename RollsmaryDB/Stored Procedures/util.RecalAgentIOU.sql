@@ -90,7 +90,7 @@ BEGIN
 			LEFT JOIN
 				#sAgentCodeIn a ON iou.wAgentCodeIn = a.wAgentCodeIn
 			WHERE
-				iou.wTranType IN ('IO','SO','CIO')
+				iou.wTranType IN ('IO','SO','CIO','PO')
 			AND
 				iou.wStatus = 'O'
 			AND
@@ -197,7 +197,7 @@ BEGIN
 			LEFT JOIN
 				#sAgentCodeIn a ON iou.wAgentCodeIn = a.wAgentCodeIn
 			WHERE
-				iou.wTranType IN ('IO','SO','CIO')
+				iou.wTranType IN ('IO','SO','CIO','PO')
 			AND
 				(@pAgentCodeInCSV = '' OR a.wAgentCodeIn IS NOT NULL)
 			GROUP BY
@@ -239,11 +239,11 @@ BEGIN
 			FROM
 				cteAllIOUTran iou (NOLOCK)
 			INNER JOIN
-				cteAllIOUTran iouCs (NOLOCK) ON iouCs.wTranType IN ('IO','SO','CIO') AND iou.wRefNo = iouCs.wRefNo
+				cteAllIOUTran iouCs (NOLOCK) ON iouCs.wTranType IN ('IO','SO','CIO','PO') AND iou.wRefNo = iouCs.wRefNo
 			LEFT JOIN
 				#sAgentCodeIn a ON iou.wAgentCodeIn = a.wAgentCodeIn
 			WHERE
-				iou.wTranType IN ('IR','SR','CIR')
+				iou.wTranType IN ('IR','SR','CIR','PR')
 			AND
 				ISNULL(iou.wIsVoid, 'N') = 'N'
 			AND
@@ -331,6 +331,7 @@ BEGIN
 		IF object_id('tempdb..#sUpdAgentExt') IS NOT NULL
 			DROP TABLE #sUpdAgentExt
 END
+
 
 
 

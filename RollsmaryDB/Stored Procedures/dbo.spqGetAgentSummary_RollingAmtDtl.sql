@@ -28,12 +28,15 @@ BEGIN
 
 	SELECT ertd.wCompNo,
 		mc.wCName,
+		mcg.wCName AS wCageCName,
 		SUM(isnull(ertd.wRolling, 0)) AS wRollingAmt
 	FROM dbo.eRollTran ert
 	LEFT JOIN dbo.eRollTranDtl ertd
 		ON ert.wTranNo = ertd.wTranNo
 	LEFT JOIN dbo.mCompany mc
 		ON mc.wCompNo = ertd.wCompNo
+	LEFT JOIN dbo.mCage mcg 
+		ON mcg.wCageCodeIn = ert.wCageCodeIn
 	WHERE ert.wAgentCodeIn = @pAgentCodeIn
 		AND ertd.wYear = @sYear
 		AND ertd.wMonth = @sMonth
@@ -62,7 +65,8 @@ BEGIN
 			OR @pChipCode = ''
 			)
 	GROUP BY ertd.wCompNo,
-		mc.wCName
+		mc.wCName,
+		mcg.wCName
 END
 
 

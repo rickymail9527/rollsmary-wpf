@@ -17,7 +17,7 @@ BEGIN
 			arh.wExpireDatetime, arh.wCrtBy, arh.wUserLineGrp, arh.wType, arh.wUpdBy, arh.wUpdDt, arh.wCrtDept, arh.wForFunction,
 			c.wCName AS wForCompCName, a.wAgentCode, 
 			a.wCName AS wAgentCName, uc.wCName AS wCrtByCName, uu.wCName AS wUpdByCName, uc.wUsrId
-			,a.wLineGrp, a.wAgentCode_Display
+			,a.wLineGrp, a.wAgentCode_Display, arh.wIsIncludeSubLevel
 		FROM         
 			dbo.mAgentRemarkHis AS arh 
 		LEFT JOIN
@@ -32,7 +32,7 @@ BEGIN
 	SELECT RowID,wCompNo,wCageCodeIn,wAgentCodeIn,wCurDateTime,wForCompNo,wRemark,wLocation,wImportance,wExpireDatetime
 		,wCrtBy,wUserLineGrp,wType,wUpdBy,wUpdDt,wCrtDept,wForCompCName,wAgentCode, wAgentCName,wCrtByCName
 		,wUpdByCName,wUsrId, wLineGrp,wAgentCode_Display, wForFunction
-		,ISNULL(wForCompCName,N'集團') AS wForCompCNameForDG
+		,ISNULL(wForCompCName,N'集團') AS wForCompCNameForDG, wIsIncludeSubLevel
 		 FROM vwView 
 	WHERE RowID = @pRowID;
 END

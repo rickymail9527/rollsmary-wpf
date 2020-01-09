@@ -2,6 +2,7 @@
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models.SMS;
@@ -57,6 +58,16 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private string __wDepartmentCode;
+        public string wDepartmentCode {
+            get { return __wDepartmentCode; }
+            set {
+                Set(() => wDepartmentCode, ref __wDepartmentCode, value);
+
+            }
+        }
+
+
         private long __DeptRid = 0;
         public long DeptRid {
             get { return __DeptRid; }
@@ -70,6 +81,41 @@ namespace RollsMary.Agent.ViewModel {
                 }
             }
         }
+
+        private string __wIsCopy;
+        public string wIsCopy {
+            get { return __wIsCopy; }
+            set {
+                Set(() => wIsCopy, ref __wIsCopy, value);
+                if (value == "Y")
+                    wIsCopyEnable = true;
+                else
+                    wIsCopyEnable = false;
+            }
+        }
+
+        private bool __wIsCopyEnable = false;
+        public bool wIsCopyEnable {
+            get { return __wIsCopyEnable; }
+            set { Set(() => wIsCopyEnable, ref __wIsCopyEnable, value); }
+        }
+
+        private bool __wCanSelect = false;
+        public bool wCanSelect {
+            get { return __wCanSelect; }
+            set { Set(() => wCanSelect, ref __wCanSelect, value); }
+        }
+
+        private string __wSubsidiary;
+        public string wSubsidiary {
+            get { return __wSubsidiary; }
+            set {
+                Set(() => wSubsidiary, ref __wSubsidiary, value);
+            }
+        }
+
+
+
         //Save data
         private ObservableCollection<GetAgentFollowResult> __AgentFollowList = new ObservableCollection<GetAgentFollowResult>();
         public ObservableCollection<GetAgentFollowResult> AgentFollowList { get { return __AgentFollowList; } set { Set(() => AgentFollowList, ref __AgentFollowList, value); } }
@@ -96,6 +142,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (SelectedAgentFollowData != null) {
                     GetTeamMemberList(SelectedAgentFollowData.wTeamRid);
                     AgentFollowDtlList = new ObservableCollection<GetAgentFollowDtlResult>(AgentFollowDtlListFinal.Where(w => w.wAgentFollowRid == SelectedAgentFollowData.RowID && w.wStatus == 'A'));
+                    UcCopyDepartmentVM.wTeamRid = SelectedAgentFollowData.wTeamRid;
                 }
             }
         }
@@ -103,8 +150,8 @@ namespace RollsMary.Agent.ViewModel {
         private ObservableCollection<GetAgentFollowDtlResult> __AgentFollowDtlList = new ObservableCollection<GetAgentFollowDtlResult>();
         public ObservableCollection<GetAgentFollowDtlResult> AgentFollowDtlList { get { return __AgentFollowDtlList; } set { Set(() => AgentFollowDtlList, ref __AgentFollowDtlList, value); } }
 
-        private ObservableCollection<GetAgentFollowDtlResult> __AgentFollowDtlListFinal = new ObservableCollection<GetAgentFollowDtlResult>();
-        public ObservableCollection<GetAgentFollowDtlResult> AgentFollowDtlListFinal { get { return __AgentFollowDtlListFinal; } set { Set(() => AgentFollowDtlListFinal, ref __AgentFollowDtlListFinal, value); } }
+        private DataList<GetAgentFollowDtlResult> __AgentFollowDtlListFinal = new DataList<GetAgentFollowDtlResult>();
+        public DataList<GetAgentFollowDtlResult> AgentFollowDtlListFinal { get { return __AgentFollowDtlListFinal; } set { Set(() => AgentFollowDtlListFinal, ref __AgentFollowDtlListFinal, value); } }
 
         //Team
         private ObservableCollection<GetTeamList_AgentResult> __AllTeamList = new ObservableCollection<GetTeamList_AgentResult>();
@@ -125,6 +172,19 @@ namespace RollsMary.Agent.ViewModel {
 
         private ObservableCollection<GetTeamMemberList_AgentResult> __NonTeamMemList = new ObservableCollection<GetTeamMemberList_AgentResult>();
         public ObservableCollection<GetTeamMemberList_AgentResult> NonTeamMemList { get { return __NonTeamMemList; } set { Set(() => NonTeamMemList, ref __NonTeamMemList, value); } }
+
+        public bool SelectTakeOverVis { get; set; }
+
+        private UcDepartmentViewModel __UcCopyDepartmentVM;
+        public UcDepartmentViewModel UcCopyDepartmentVM {
+            get {
+                if (__UcCopyDepartmentVM == null) {
+                    __UcCopyDepartmentVM = new UcDepartmentViewModel();
+                    //__UcDepartmentVM.PropertyChanged += __UcDepartmentVM_PropertyChanged;
+                }
+                return __UcCopyDepartmentVM;
+            }
+        }
 
         #endregion
 
@@ -177,6 +237,38 @@ namespace RollsMary.Agent.ViewModel {
                 return _SelectMainInChargeCommand;
             }
         }
+
+        private ICommand _SetTakeOverCommand;
+        public ICommand SetTakeOverCommand {
+            get {
+                if (_SetTakeOverCommand == null) {
+                    _SetTakeOverCommand = new RelayCommand(() => SetTakeOver());
+                }
+                return _SetTakeOverCommand;
+            }
+        }
+
+        private ICommand _IsNewCommCheckedCommand;
+        public ICommand IsNewCommCheckedCommand {
+            get {
+                if (_IsNewCommCheckedCommand == null) {
+                    _IsNewCommCheckedCommand = new RelayCommand<object>((param) => OnIsNewCommCheckedCommand(param));
+                }
+                return _IsNewCommCheckedCommand;
+            }
+        }
+
+        private ICommand _IsCommCheckedCommand;
+        public ICommand IsCommCheckedCommand {
+            get {
+                if (_IsCommCheckedCommand == null) {
+                    _IsCommCheckedCommand = new RelayCommand<object>((param) => OnIsCommCheckedCommand(param));
+                }
+                return _IsCommCheckedCommand;
+            }
+        }
+
+
         #endregion
 
         #region public function
@@ -201,14 +293,20 @@ namespace RollsMary.Agent.ViewModel {
                         UcAgentCodeVM.wAgentCodeIn = AgentFollowData.wAgentCodeIn;
                         UcAgentCodeVM.wIsEnabled = false;
                         EnableDepartmentLst = false;
+                        wDepartmentCode = AgentFollowData.wDepartmentCode;
 
+                        UcCopyDepartmentVM.wDepartmentRid = DeptRid;
                         //LoadData();
                         //LoadTeamList();
+                        SelectTakeOverVis = true;
+                        RaisePropertyChanged("SelectTakeOverVis");
+
                         break;
                     case ActionType.INSERT:
                         UcAgentCodeVM.wIsEnabled = true;
                         EnableDepartmentLst = true;
                         DeptRid = LoginInfo.wDeptRid ?? 0;
+                        wDepartmentCode = LoginInfo.wDept;
                         break;
                 }
                 base.Preload();
@@ -308,10 +406,12 @@ namespace RollsMary.Agent.ViewModel {
                                         wAgentFollowRid = item.wAgentFollowRid,
                                         wStatus = item.wStatus,
                                         wIsMainInCharge = item.wIsMainInCharge,
+                                        wIsComm = item.wIsComm,
                                         wUsrRid = item.wUsrRid,
                                         wCName = item.wCName,
                                         wUpdBy = item.wUpdBy,
                                         wUpdDt = item.wUpdDt,
+
                                         RecordState = 'N'
                                     });
                                 }
@@ -550,15 +650,12 @@ namespace RollsMary.Agent.ViewModel {
 
         private void SelectMainInCharge(object pRecord) {
             var _r = pRecord as GetAgentFollowDtlResult;
-            //_r.RecordState = 'U';
 
-            //if (_r.wIsMainInCharge == 'Y') {
-            //    AgentFollowDtlListFinal.Where(_dtl => _dtl.wAgentFollowRid == _r.wAgentFollowRid && _dtl.wUsrRid == _r.wUsrRid && _dtl.RowID > 0)
-            //    .ToList().ForEach(s => { s.wIsMainInCharge = 'Y'; s.RecordState = 'U'; });
-
-            //    AgentFollowDtlListFinal.Where(_dtl => _dtl.wAgentFollowRid == _r.wAgentFollowRid && _dtl.wUsrRid == _r.wUsrRid && _dtl.RowID <= 0)
-            //    .ToList().ForEach(s => { s.wIsMainInCharge = 'Y'; s.RecordState = 'I'; });
-            //}
+            if (AgentFollowDtlListFinal.Where(a => a.wIsMainInCharge == 'Y' && a.wAgentFollowRid == _r.wAgentFollowRid).Count() > 1) {
+                AgentFollowDtlListFinal.Where(a => a.wIsMainInCharge == 'Y' && a.wAgentFollowRid == _r.wAgentFollowRid).ToList().ForEach(s => { s.wIsMainInCharge = 'N'; s.RecordState = 'U'; });
+                _r.wIsMainInCharge = 'Y';
+                _r.RecordState = 'U';
+            }
 
             AgentFollowDtlListFinal.Where(_dtl => _dtl.wAgentFollowRid == _r.wAgentFollowRid && _dtl.wUsrRid == _r.wUsrRid && _dtl.RowID > 0)
                 .ToList().ForEach(s => { s.wIsMainInCharge = _r.wIsMainInCharge; s.RecordState = 'U'; });
@@ -583,6 +680,8 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+
+
         private async void SaveData(bool isPrint = false) {
             IsBusy = true;
             try {
@@ -593,11 +692,20 @@ namespace RollsMary.Agent.ViewModel {
                     item.wAgentCodeIn = UcAgentCodeVM.wAgentCodeIn;
                 }
 
+                //foreach (var item in AgentFollowDtlListFinal.GetChange()) {
+                //    item.RecordState = 'U';
+                //}
+
                 foreach (var item in AgentFollowDtlListFinal) {
                     if (item.RowID <= 0) {
                         item.RecordState = 'I';
                     }
+
+                    item.wIsComm = item.wIsComm == '\0' ? 'N' : item.wIsComm;
+                    item.wIsNewComm = string.IsNullOrEmpty(item.wIsNewComm) ? "N" : item.wIsNewComm;
                 }
+
+
 
                 SetAgentFollowInfoRt _agentFollowInfoRt = new SetAgentFollowInfoRt();
                 _agentFollowInfoRt.pData = AgentFollowListFinal.ToArray();
@@ -669,7 +777,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private void ResetAllDataList() {
             AgentFollowDtlList = new ObservableCollection<GetAgentFollowDtlResult>();
-            AgentFollowDtlListFinal = new ObservableCollection<GetAgentFollowDtlResult>();
+            AgentFollowDtlListFinal = new DataList<GetAgentFollowDtlResult>();
             AllTeamList = new ObservableCollection<GetTeamList_AgentResult>();
             TeamList = new ObservableCollection<GetTeamList_AgentResult>();
             NonTeamList = new ObservableCollection<GetTeamList_AgentResult>();
@@ -729,6 +837,108 @@ namespace RollsMary.Agent.ViewModel {
                 }
             });
         }
+
+        private void SetTakeOver() {
+            if (UcCopyDepartmentVM.SelectedTeamMember == null || UcCopyDepartmentVM.SelectedTeamMember.wUsrRID == null || UcCopyDepartmentVM.SelectedTeamMember.wUsrRID == 0) {
+                ShowMessage(DialogType.Error, string.Format(Lang.global_msgInfoFieldSelectMissing, Lang.txtStaff));
+                return;
+            }
+
+            if (UcCopyDepartmentVM.SelectedTeam == null) {
+                ShowMessage(DialogType.Error, string.Format(Lang.global_msgInfoFieldSelectMissing, Lang.global_txtTeam));
+                return;
+            }
+
+            var _takeOverUsrRid = UcCopyDepartmentVM.wTeamMemberRid;
+            var _takeOverUsrCName = "(" + UcCopyDepartmentVM.SelectedTeamName + ") " + UcCopyDepartmentVM.SelectedTeamMember.wCName;
+
+            foreach (GetAgentFollowDtlResult item in AgentFollowDtlList) {
+                //if (item.wIsSelect == 1) {
+                //    if (UcDepartmentVM.SelectedDepartment.Key == UcCopyDepartmentVM.SelectedDepartment.Key &&
+                //        UcDepartmentVM.SelectedTeam.RowID == UcCopyDepartmentVM.SelectedTeam.RowID &&
+                //        UcDepartmentVM.SelectedTeamMember.wUsrRID == UcCopyDepartmentVM.SelectedTeamMember.wUsrRID) {
+
+                //        item.wDeptRid = UcDepartmentVM.wDepartmentRid;
+                //        item.wTeamRid = UcDepartmentVM.wTeamRid;
+                //        item.wTakeOverUsrRid = 0;
+                //        item.wTakeOverCName = "";
+                //    } else {
+                //        item.wDeptRid = UcCopyDepartmentVM.wDepartmentRid;
+                //        item.wTeamRid = UcCopyDepartmentVM.wTeamRid;
+                //        item.wTakeOverUsrRid = _takeOverUsrRid;
+                //        item.wTakeOverCName = _takeOverUsrCName;
+                //        item.wIsNewCommEnabled = true;
+                //    }
+                //}
+
+                //item.wDeptRid = UcCopyDepartmentVM.wDepartmentRid;
+                //item.wTeamRid = UcCopyDepartmentVM.wTeamRid;
+
+
+                if (item.wIsSelect == 1) {
+                    item.wTakeOverUsrRid = _takeOverUsrRid;
+                    item.wTakeOverCName = _takeOverUsrCName;
+                    item.wIsNewCommEnabled = true;
+                }
+
+            }
+        }
+
+        private void OnIsNewCommCheckedCommand(object obj) {
+            var _list = (GetAgentFollowDtlResult)obj;
+            AgentFollowDtlListFinal.Where(a => a.wIsNewComm == "Y").ToList().ForEach(s => { s.wIsNewComm = "N"; s.RecordState = 'U'; });
+            AgentFollowDtlList.Where(a => a.wIsNewComm == "Y").ToList().ForEach(s => { s.wIsNewComm = "N"; s.RecordState = 'U'; });
+
+            _list.wIsNewComm = "Y";
+            _list.RecordState = 'U';
+
+
+            AgentFollowDtlListFinal.Where(a => a.RowID == _list.RowID).FirstOrDefault().wIsNewComm = _list.wIsNewComm;
+            AgentFollowDtlListFinal.Where(a => a.RowID == _list.RowID).FirstOrDefault().RecordState = _list.RecordState;
+
+            AgentFollowDtlList.Where(a => a.RowID == _list.RowID).FirstOrDefault().wIsNewComm = _list.wIsNewComm;
+            AgentFollowDtlList.Where(a => a.RowID == _list.RowID).FirstOrDefault().RecordState = _list.RecordState;
+
+            if (_list.wIsNewComm == "Y") {
+                _list.wIsComm = 'N';
+            }
+        }
+
+        private void OnIsCommCheckedCommand(object obj) {
+
+            var _list = (GetAgentFollowDtlResult)obj;
+
+            if (wDepartmentCode == "DEVELOP") {
+                //市場拓展部 
+                AgentFollowDtlListFinal.Where(_dtl => _dtl.wIsComm == 'Y').ToList().ForEach(s => {
+                    s.wIsComm = 'N';
+                    s.RecordState = 'U';
+                });
+                AgentFollowDtlList.Where(_dtl => _dtl.wIsComm == 'Y').ToList().ForEach(s => {
+                    s.wIsComm = 'N';
+                    s.RecordState = 'U';
+                });
+                _list.wIsComm = _list.wIsComm == 'Y' ? 'N' : 'Y';
+                _list.RecordState = 'U';
+                AgentFollowDtlListFinal.Where(_dtl => _dtl.wUsrRid == _list.wUsrRid).ToList().ForEach(s => { s.wIsComm = _list.wIsComm; });
+            } else {
+                AgentFollowDtlListFinal.Where(_dtl => _dtl.wIsComm == 'Y' && _dtl.wAgentFollowRid == _list.wAgentFollowRid).ToList().ForEach(s => {
+                    s.wIsComm = 'N';
+                    s.RecordState = 'U';
+                });
+                AgentFollowDtlList.Where(_dtl => _dtl.wIsComm == 'Y' && _dtl.wAgentFollowRid == _list.wAgentFollowRid).ToList().ForEach(s => {
+                    s.wIsComm = 'N';
+                    s.RecordState = 'U';
+                });
+                _list.wIsComm = _list.wIsComm == 'Y' ? 'N' : 'Y';
+                _list.RecordState = 'U';
+
+                AgentFollowDtlListFinal.Where(_dtl => _dtl.wUsrRid == _list.wUsrRid && _dtl.wAgentFollowRid == _list.wAgentFollowRid).ToList().ForEach(s => { s.wIsComm = _list.wIsComm; });
+            }
+
+        }
+
+
         #endregion
 
     }

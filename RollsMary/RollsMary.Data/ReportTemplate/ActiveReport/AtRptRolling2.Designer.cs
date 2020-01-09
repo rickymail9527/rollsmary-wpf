@@ -64,6 +64,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.tbPlayType = new DataDynamics.ActiveReports.TextBox();
             this.textBox19 = new DataDynamics.ActiveReports.TextBox();
             this.lblMIOU = new DataDynamics.ActiveReports.Label();
+            this.lblShowType = new DataDynamics.ActiveReports.Label();
             this.detail = new DataDynamics.ActiveReports.Detail();
             this.wSumRoll = new DataDynamics.ActiveReports.TextBox();
             this.textBox4 = new DataDynamics.ActiveReports.TextBox();
@@ -72,7 +73,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox10 = new DataDynamics.ActiveReports.TextBox();
             this.line37 = new DataDynamics.ActiveReports.Line();
             this.textBox12 = new DataDynamics.ActiveReports.TextBox();
-            this.wRemark = new DataDynamics.ActiveReports.TextBox();
             this.wSetType = new DataDynamics.ActiveReports.TextBox();
             this.line18 = new DataDynamics.ActiveReports.Line();
             this.line19 = new DataDynamics.ActiveReports.Line();
@@ -85,6 +85,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line84 = new DataDynamics.ActiveReports.Line();
             this.textBox1 = new DataDynamics.ActiveReports.TextBox();
             this.line28 = new DataDynamics.ActiveReports.Line();
+            this.wRemark = new DataDynamics.ActiveReports.TextBox();
+            this.wShowType = new DataDynamics.ActiveReports.TextBox();
+            this.line41 = new DataDynamics.ActiveReports.Line();
             this.wDate = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
@@ -115,10 +118,12 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line5 = new DataDynamics.ActiveReports.Line();
             this.textBox16 = new DataDynamics.ActiveReports.TextBox();
             this.line17 = new DataDynamics.ActiveReports.Line();
+            this.line39 = new DataDynamics.ActiveReports.Line();
             this.groupHeader2 = new DataDynamics.ActiveReports.GroupHeader();
             this.line4 = new DataDynamics.ActiveReports.Line();
             this.line21 = new DataDynamics.ActiveReports.Line();
             this.line79 = new DataDynamics.ActiveReports.Line();
+            this.line2 = new DataDynamics.ActiveReports.Line();
             this.line6 = new DataDynamics.ActiveReports.Line();
             this.line9 = new DataDynamics.ActiveReports.Line();
             this.line10 = new DataDynamics.ActiveReports.Line();
@@ -146,6 +151,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
             this.textBox11 = new DataDynamics.ActiveReports.TextBox();
             this.line16 = new DataDynamics.ActiveReports.Line();
+            this.line35 = new DataDynamics.ActiveReports.Line();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.wSumTotalCIOURoll = new DataDynamics.ActiveReports.TextBox();
@@ -165,8 +171,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line57 = new DataDynamics.ActiveReports.Line();
             this.line58 = new DataDynamics.ActiveReports.Line();
             this.line27 = new DataDynamics.ActiveReports.Line();
+            this.line40 = new DataDynamics.ActiveReports.Line();
             this.groupHeader3 = new DataDynamics.ActiveReports.GroupHeader();
             this.line15 = new DataDynamics.ActiveReports.Line();
+            this.line3 = new DataDynamics.ActiveReports.Line();
             this.groupFooter3 = new DataDynamics.ActiveReports.GroupFooter();
             this.lblSubTotal_Daily = new DataDynamics.ActiveReports.Label();
             this.textBox7 = new DataDynamics.ActiveReports.TextBox();
@@ -185,6 +193,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line85 = new DataDynamics.ActiveReports.Line();
             this.line1 = new DataDynamics.ActiveReports.Line();
             this.textBox3 = new DataDynamics.ActiveReports.TextBox();
+            this.line30 = new DataDynamics.ActiveReports.Line();
+            this.label1 = new DataDynamics.ActiveReports.Label();
             ((System.ComponentModel.ISupportInitialize)(this.lblTitle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbDate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbCompany)).BeginInit();
@@ -218,15 +228,17 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             ((System.ComponentModel.ISupportInitialize)(this.tbPlayType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox19)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblMIOU)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lblShowType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSumRoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox10)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox12)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wRemark)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSetType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wRemark)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wShowType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wDate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCardCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSumAgentCashRollC)).BeginInit();
@@ -258,6 +270,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             ((System.ComponentModel.ISupportInitialize)(this.wSumCashRoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSumDay)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -297,8 +310,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox17,
             this.tbPlayType,
             this.textBox19,
-            this.lblMIOU});
-            this.pageHeader.Height = 1.832F;
+            this.lblMIOU,
+            this.lblShowType,
+            this.label1});
+            this.pageHeader.Height = 2.217417F;
             this.pageHeader.Name = "pageHeader";
             this.pageHeader.Format += new System.EventHandler(this.pageHeader_Format);
             // 
@@ -321,7 +336,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.tbDate.Name = "tbDate";
             this.tbDate.Style = "font-family: PMingLiU; text-align: right";
             this.tbDate.Text = "日期:";
-            this.tbDate.Top = 0.32F;
+            this.tbDate.Top = 0.71F;
             this.tbDate.Width = 0.652F;
             // 
             // tbCompany
@@ -331,7 +346,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.tbCompany.Name = "tbCompany";
             this.tbCompany.Style = "font-family: PMingLiU; text-align: right";
             this.tbCompany.Text = "公司:";
-            this.tbCompany.Top = 1.119F;
+            this.tbCompany.Top = 1.509F;
             this.tbCompany.Width = 0.652F;
             // 
             // pDate
@@ -343,7 +358,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pDate.OutputFormat = "yyyy-MM-dd";
             this.pDate.Style = "font-family: PMingLiU; vertical-align: middle";
             this.pDate.Text = "@pDate";
-            this.pDate.Top = 0.32F;
+            this.pDate.Top = 0.71F;
             this.pDate.Width = 2.088F;
             // 
             // pCompanies
@@ -354,7 +369,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pCompanies.Name = "pCompanies";
             this.pCompanies.Style = "font-family: PMingLiU";
             this.pCompanies.Text = "@pCompanies";
-            this.pCompanies.Top = 1.119F;
+            this.pCompanies.Top = 1.509F;
             this.pCompanies.Width = 5.938F;
             // 
             // lblPrintDate
@@ -365,7 +380,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblPrintDate.Name = "lblPrintDate";
             this.lblPrintDate.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
             this.lblPrintDate.Text = "列印日期: ";
-            this.lblPrintDate.Top = 0.319F;
+            this.lblPrintDate.Top = 0.7090001F;
             this.lblPrintDate.Width = 1.033999F;
             // 
             // lblPage
@@ -376,7 +391,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblPage.Name = "lblPage";
             this.lblPage.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
             this.lblPage.Text = "頁數: ";
-            this.lblPage.Top = 0.719F;
+            this.lblPage.Top = 1.109F;
             this.lblPage.Width = 1.034F;
             // 
             // reportInfo2
@@ -387,7 +402,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.reportInfo2.MultiLine = false;
             this.reportInfo2.Name = "reportInfo2";
             this.reportInfo2.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
-            this.reportInfo2.Top = 0.319F;
+            this.reportInfo2.Top = 0.7090001F;
             this.reportInfo2.Visible = false;
             this.reportInfo2.Width = 1.228F;
             // 
@@ -399,7 +414,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.reportInfo1.MultiLine = false;
             this.reportInfo1.Name = "reportInfo1";
             this.reportInfo1.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
-            this.reportInfo1.Top = 0.7220001F;
+            this.reportInfo1.Top = 1.112F;
             this.reportInfo1.Width = 1.254001F;
             // 
             // lblDate
@@ -411,7 +426,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblDate.Name = "lblDate";
             this.lblDate.Style = "font-family: PMingLiU; vertical-align: bottom";
             this.lblDate.Text = "日期";
-            this.lblDate.Top = 1.439F;
+            this.lblDate.Top = 1.829F;
             this.lblDate.Width = 1.501001F;
             // 
             // tbAgent
@@ -421,7 +436,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.tbAgent.Name = "tbAgent";
             this.tbAgent.Style = "font-family: PMingLiU; text-align: right";
             this.tbAgent.Text = "代理:";
-            this.tbAgent.Top = 0.522F;
+            this.tbAgent.Top = 0.9119999F;
             this.tbAgent.Width = 0.652F;
             // 
             // pAgent
@@ -432,7 +447,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pAgent.Name = "pAgent";
             this.pAgent.Style = "font-family: PMingLiU";
             this.pAgent.Text = "@pAgent";
-            this.pAgent.Top = 0.52F;
+            this.pAgent.Top = 0.9099998F;
             this.pAgent.Width = 2.524F;
             // 
             // lblCapital
@@ -444,7 +459,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblCapital.Name = "lblCapital";
             this.lblCapital.Style = "font-family: PMingLiU; text-align: right; vertical-align: bottom";
             this.lblCapital.Text = "股本(萬)";
-            this.lblCapital.Top = 1.439F;
+            this.lblCapital.Top = 1.829F;
             this.lblCapital.Width = 0.9F;
             // 
             // lblCIOU
@@ -456,7 +471,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblCIOU.Name = "lblCIOU";
             this.lblCIOU.Style = "font-family: PMingLiU; text-align: right; vertical-align: bottom";
             this.lblCIOU.Text = "公司U(萬) ";
-            this.lblCIOU.Top = 1.439F;
+            this.lblCIOU.Top = 1.829F;
             this.lblCIOU.Width = 0.9F;
             // 
             // lblIOU
@@ -468,7 +483,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblIOU.Name = "lblIOU";
             this.lblIOU.Style = "font-family: PMingLiU; text-align: right; vertical-align: bottom";
             this.lblIOU.Text = "IOU(萬)";
-            this.lblIOU.Top = 1.439F;
+            this.lblIOU.Top = 1.829F;
             this.lblIOU.Width = 0.9F;
             // 
             // lblTotal
@@ -480,7 +495,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Style = "font-family: PMingLiU; text-align: right; vertical-align: bottom";
             this.lblTotal.Text = "總計(萬) ";
-            this.lblTotal.Top = 1.439F;
+            this.lblTotal.Top = 1.829F;
             this.lblTotal.Width = 0.9F;
             // 
             // lblCash
@@ -492,7 +507,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblCash.Name = "lblCash";
             this.lblCash.Style = "font-family: PMingLiU; text-align: right; vertical-align: bottom";
             this.lblCash.Text = "現金(萬)";
-            this.lblCash.Top = 1.439F;
+            this.lblCash.Top = 1.829F;
             this.lblCash.Width = 0.9F;
             // 
             // lblRemark
@@ -500,12 +515,12 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblRemark.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.lblRemark.Height = 0.38F;
             this.lblRemark.HyperLink = null;
-            this.lblRemark.Left = 7.517F;
+            this.lblRemark.Left = 8.427F;
             this.lblRemark.Name = "lblRemark";
             this.lblRemark.Style = "font-family: PMingLiU; text-align: left; vertical-align: bottom";
             this.lblRemark.Text = "備註";
-            this.lblRemark.Top = 1.439F;
-            this.lblRemark.Width = 2.448001F;
+            this.lblRemark.Top = 1.829F;
+            this.lblRemark.Width = 1.547001F;
             // 
             // lblCardCode
             // 
@@ -516,7 +531,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblCardCode.Name = "lblCardCode";
             this.lblCardCode.Style = "font-family: PMingLiU; vertical-align: bottom";
             this.lblCardCode.Text = "卡類";
-            this.lblCardCode.Top = 1.439F;
+            this.lblCardCode.Top = 1.829F;
             this.lblCardCode.Width = 0.585F;
             // 
             // line81
@@ -551,7 +566,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtPrtDateTime.Name = "txtPrtDateTime";
             this.txtPrtDateTime.Style = "font-family: PMingLiU";
             this.txtPrtDateTime.Text = "@pPrtDateTime";
-            this.txtPrtDateTime.Top = 0.319F;
+            this.txtPrtDateTime.Top = 0.7090001F;
             this.txtPrtDateTime.Width = 1.257F;
             // 
             // txtPrintedSite
@@ -562,7 +577,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.txtPrintedSite.Name = "txtPrintedSite";
             this.txtPrintedSite.Style = "font-family: PMingLiU";
             this.txtPrintedSite.Text = "@pPrtSiteCName";
-            this.txtPrintedSite.Top = 0.5190001F;
+            this.txtPrintedSite.Top = 0.909F;
             this.txtPrintedSite.Width = 1.257001F;
             // 
             // lblPrintedSite
@@ -574,7 +589,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblPrintedSite.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle; ddo-char-set: 1" +
     "";
             this.lblPrintedSite.Text = "列印地點: ";
-            this.lblPrintedSite.Top = 0.5190001F;
+            this.lblPrintedSite.Top = 0.909F;
             this.lblPrintedSite.Width = 1.034F;
             // 
             // tbTypeGrp
@@ -584,7 +599,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.tbTypeGrp.Name = "tbTypeGrp";
             this.tbTypeGrp.Style = "font-family: PMingLiU; text-align: right";
             this.tbTypeGrp.Text = "類別(團): ";
-            this.tbTypeGrp.Top = 0.522F;
+            this.tbTypeGrp.Top = 0.9119999F;
             this.tbTypeGrp.Width = 1.329001F;
             // 
             // textBox13
@@ -595,7 +610,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox13.Name = "textBox13";
             this.textBox13.Style = "font-family: PMingLiU";
             this.textBox13.Text = "@pShowTourDesc";
-            this.textBox13.Top = 0.5190001F;
+            this.textBox13.Top = 0.909F;
             this.textBox13.Width = 2.085001F;
             // 
             // lblChipCode
@@ -606,7 +621,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblChipCode.Name = "lblChipCode";
             this.lblChipCode.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
             this.lblChipCode.Text = "籌碼:";
-            this.lblChipCode.Top = 0.7220001F;
+            this.lblChipCode.Top = 1.112F;
             this.lblChipCode.Width = 0.652F;
             // 
             // textBox14
@@ -618,7 +633,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox14.Name = "textBox14";
             this.textBox14.Style = "font-family: PMingLiU";
             this.textBox14.Text = "@pChipCode";
-            this.textBox14.Top = 0.726F;
+            this.textBox14.Top = 1.116F;
             this.textBox14.Width = 0.792F;
             // 
             // lblCurrCode
@@ -629,7 +644,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblCurrCode.Name = "lblCurrCode";
             this.lblCurrCode.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
             this.lblCurrCode.Text = "貨幣:";
-            this.lblCurrCode.Top = 0.919F;
+            this.lblCurrCode.Top = 1.309F;
             this.lblCurrCode.Width = 0.652F;
             // 
             // textBox15
@@ -641,7 +656,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox15.Name = "textBox15";
             this.textBox15.Style = "font-family: PMingLiU";
             this.textBox15.Text = "@pCurrCode";
-            this.textBox15.Top = 0.919F;
+            this.textBox15.Top = 1.309F;
             this.textBox15.Width = 0.792F;
             // 
             // tbChipType
@@ -651,7 +666,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.tbChipType.Name = "tbChipType";
             this.tbChipType.Style = "font-family: PMingLiU; text-align: right";
             this.tbChipType.Text = "數類: ";
-            this.tbChipType.Top = 0.7259999F;
+            this.tbChipType.Top = 1.116F;
             this.tbChipType.Width = 1.329001F;
             // 
             // textBox17
@@ -662,7 +677,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox17.Name = "textBox17";
             this.textBox17.Style = "font-family: PMingLiU";
             this.textBox17.Text = "@pChipType";
-            this.textBox17.Top = 0.723F;
+            this.textBox17.Top = 1.113F;
             this.textBox17.Width = 2.085001F;
             // 
             // tbPlayType
@@ -672,7 +687,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.tbPlayType.Name = "tbPlayType";
             this.tbPlayType.Style = "font-family: PMingLiU; text-align: right";
             this.tbPlayType.Text = "投注方法: ";
-            this.tbPlayType.Top = 0.919F;
+            this.tbPlayType.Top = 1.309F;
             this.tbPlayType.Width = 1.329001F;
             // 
             // textBox19
@@ -683,7 +698,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox19.Name = "textBox19";
             this.textBox19.Style = "font-family: PMingLiU";
             this.textBox19.Text = "@pPlayType";
-            this.textBox19.Top = 0.9160001F;
+            this.textBox19.Top = 1.306F;
             this.textBox19.Width = 2.085F;
             // 
             // lblMIOU
@@ -695,8 +710,20 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.lblMIOU.Name = "lblMIOU";
             this.lblMIOU.Style = "font-family: PMingLiU; text-align: right; vertical-align: bottom";
             this.lblMIOU.Text = "月息(萬) ";
-            this.lblMIOU.Top = 1.439F;
+            this.lblMIOU.Top = 1.829F;
             this.lblMIOU.Width = 0.9F;
+            // 
+            // lblShowType
+            // 
+            this.lblShowType.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.lblShowType.Height = 0.38F;
+            this.lblShowType.HyperLink = null;
+            this.lblShowType.Left = 7.517F;
+            this.lblShowType.Name = "lblShowType";
+            this.lblShowType.Style = "font-family: PMingLiU; text-align: right; vertical-align: bottom";
+            this.lblShowType.Text = "數類";
+            this.lblShowType.Top = 1.829F;
+            this.lblShowType.Width = 0.9F;
             // 
             // detail
             // 
@@ -721,8 +748,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line84,
             this.textBox1,
             this.line28,
-            this.wRemark});
-            this.detail.Height = 0.1813333F;
+            this.wRemark,
+            this.wShowType,
+            this.line41});
+            this.detail.Height = 0.2F;
             this.detail.KeepTogether = true;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
@@ -813,18 +842,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox12.Text = "wdateRatio";
             this.textBox12.Top = 0F;
             this.textBox12.Width = 0.9849999F;
-            // 
-            // wRemark
-            // 
-            this.wRemark.DataField = "wRemark";
-            this.wRemark.Height = 0.2F;
-            this.wRemark.Left = 7.517F;
-            this.wRemark.Name = "wRemark";
-            this.wRemark.OutputFormat = "";
-            this.wRemark.Style = "font-family: PMingLiU; text-align: left";
-            this.wRemark.Text = "wRemark";
-            this.wRemark.Top = 0F;
-            this.wRemark.Width = 2.437998F;
             // 
             // wSetType
             // 
@@ -999,6 +1016,45 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line28.X2 = 0F;
             this.line28.Y1 = 0F;
             this.line28.Y2 = 0.2F;
+            // 
+            // wRemark
+            // 
+            this.wRemark.DataField = "wRemark";
+            this.wRemark.Height = 0.2F;
+            this.wRemark.Left = 8.427F;
+            this.wRemark.Name = "wRemark";
+            this.wRemark.OutputFormat = "";
+            this.wRemark.Style = "font-family: PMingLiU; text-align: left";
+            this.wRemark.Text = "wRemark";
+            this.wRemark.Top = 0F;
+            this.wRemark.Width = 1.527998F;
+            // 
+            // wShowType
+            // 
+            this.wShowType.DataField = "wShowType";
+            this.wShowType.Height = 0.2F;
+            this.wShowType.Left = 7.518F;
+            this.wShowType.Name = "wShowType";
+            this.wShowType.OutputFormat = "#,##0.####";
+            this.wShowType.Style = "font-family: PMingLiU; text-align: right";
+            this.wShowType.Text = "wShowType";
+            this.wShowType.Top = 0F;
+            this.wShowType.Width = 0.9F;
+            // 
+            // line41
+            // 
+            this.line41.AnchorBottom = true;
+            this.line41.Height = 0.2F;
+            this.line41.Left = 8.417001F;
+            this.line41.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
+            this.line41.LineWeight = 1F;
+            this.line41.Name = "line41";
+            this.line41.Top = 0F;
+            this.line41.Width = 0F;
+            this.line41.X1 = 8.417001F;
+            this.line41.X2 = 8.417001F;
+            this.line41.Y1 = 0F;
+            this.line41.Y2 = 0.2F;
             // 
             // wDate
             // 
@@ -1175,8 +1231,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line87,
             this.line5,
             this.textBox16,
-            this.line17});
-            this.groupFooter1.Height = 0.198611F;
+            this.line17,
+            this.line39});
+            this.groupFooter1.Height = 0.2F;
             this.groupFooter1.Name = "groupFooter1";
             this.groupFooter1.Format += new System.EventHandler(this.groupFooter1_Format);
             // 
@@ -1279,7 +1336,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pSumAgent.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
             this.pSumAgent.Text = "pSumAgent";
             this.pSumAgent.Top = 0F;
-            this.pSumAgent.Width = 0.9F;
+            this.pSumAgent.Width = 0.9000001F;
             // 
             // line42
             // 
@@ -1360,14 +1417,14 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             // 
             this.line47.AnchorBottom = true;
             this.line47.Height = 0.2F;
-            this.line47.Left = 6.617F;
+            this.line47.Left = 6.606F;
             this.line47.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
             this.line47.LineWeight = 1F;
             this.line47.Name = "line47";
             this.line47.Top = 0F;
             this.line47.Width = 0F;
-            this.line47.X1 = 6.617F;
-            this.line47.X2 = 6.617F;
+            this.line47.X1 = 6.606F;
+            this.line47.X2 = 6.606F;
             this.line47.Y1 = 0F;
             this.line47.Y2 = 0.2F;
             // 
@@ -1414,7 +1471,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox16.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
             this.textBox16.Text = "Sum(wMIOURoll)";
             this.textBox16.Top = 0F;
-            this.textBox16.Width = 0.9F;
+            this.textBox16.Width = 0.8860005F;
             // 
             // line17
             // 
@@ -1431,6 +1488,21 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line17.Y1 = 0F;
             this.line17.Y2 = 0.2F;
             // 
+            // line39
+            // 
+            this.line39.AnchorBottom = true;
+            this.line39.Height = 0.2F;
+            this.line39.Left = 8.417001F;
+            this.line39.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
+            this.line39.LineWeight = 1F;
+            this.line39.Name = "line39";
+            this.line39.Top = 0F;
+            this.line39.Width = 0F;
+            this.line39.X1 = 8.417001F;
+            this.line39.X2 = 8.417001F;
+            this.line39.Y1 = 0F;
+            this.line39.Y2 = 0.2F;
+            // 
             // groupHeader2
             // 
             this.groupHeader2.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
@@ -1445,7 +1517,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line77,
             this.line78,
             this.line79,
-            this.line82});
+            this.line82,
+            this.line2});
             this.groupHeader2.DataField = "wCardCode";
             this.groupHeader2.Height = 0.2F;
             this.groupHeader2.Name = "groupHeader2";
@@ -1495,6 +1568,21 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line79.X2 = 7.517F;
             this.line79.Y1 = 0.01F;
             this.line79.Y2 = 0.21F;
+            // 
+            // line2
+            // 
+            this.line2.AnchorBottom = true;
+            this.line2.Height = 0.2F;
+            this.line2.Left = 8.417001F;
+            this.line2.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
+            this.line2.LineWeight = 1F;
+            this.line2.Name = "line2";
+            this.line2.Top = -1.862645E-09F;
+            this.line2.Width = 0F;
+            this.line2.X1 = 8.417001F;
+            this.line2.X2 = 8.417001F;
+            this.line2.Y1 = -1.862645E-09F;
+            this.line2.Y2 = 0.2F;
             // 
             // line6
             // 
@@ -1636,7 +1724,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line86,
             this.textBox2,
             this.textBox11,
-            this.line16});
+            this.line16,
+            this.line35});
             this.groupFooter2.Height = 0.2104166F;
             this.groupFooter2.Name = "groupFooter2";
             this.groupFooter2.Format += new System.EventHandler(this.groupFooter2_Format);
@@ -1740,7 +1829,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pSumCard.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
             this.pSumCard.Text = "pSumCard";
             this.pSumCard.Top = 0F;
-            this.pSumCard.Width = 0.9F;
+            this.pSumCard.Width = 0.9000001F;
             // 
             // line29
             // 
@@ -1836,14 +1925,14 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             // 
             this.line38.AnchorBottom = true;
             this.line38.Height = 0.2F;
-            this.line38.Left = 6.617F;
+            this.line38.Left = 6.607F;
             this.line38.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
             this.line38.LineWeight = 1F;
             this.line38.Name = "line38";
             this.line38.Top = 0F;
             this.line38.Width = 0F;
-            this.line38.X1 = 6.617F;
-            this.line38.X2 = 6.617F;
+            this.line38.X1 = 6.607F;
+            this.line38.X2 = 6.607F;
             this.line38.Y1 = 0F;
             this.line38.Y2 = 0.2F;
             // 
@@ -1891,7 +1980,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox11.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
             this.textBox11.Text = "Sum(wMIOURoll)";
             this.textBox11.Top = 0F;
-            this.textBox11.Width = 0.9F;
+            this.textBox11.Width = 0.8760003F;
             // 
             // line16
             // 
@@ -1907,6 +1996,21 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line16.X2 = 7.517F;
             this.line16.Y1 = 0F;
             this.line16.Y2 = 0.2F;
+            // 
+            // line35
+            // 
+            this.line35.AnchorBottom = true;
+            this.line35.Height = 0.2F;
+            this.line35.Left = 8.417001F;
+            this.line35.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
+            this.line35.LineWeight = 1F;
+            this.line35.Name = "line35";
+            this.line35.Top = 0F;
+            this.line35.Width = 0F;
+            this.line35.X1 = 8.417001F;
+            this.line35.X2 = 8.417001F;
+            this.line35.Y1 = 0F;
+            this.line35.Y2 = 0.2F;
             // 
             // reportHeader1
             // 
@@ -1932,7 +2036,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line56,
             this.line57,
             this.line58,
-            this.line27});
+            this.line27,
+            this.line40});
             this.reportFooter1.Height = 0.2F;
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
@@ -1975,7 +2080,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox18.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.textBox18.Text = "Sum(wMIOURoll)";
             this.textBox18.Top = 0F;
-            this.textBox18.Width = 0.9F;
+            this.textBox18.Width = 0.8860005F;
             // 
             // wSumTotalIOURoll
             // 
@@ -2060,7 +2165,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.pSumTotal.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.pSumTotal.Text = "pSumTotal";
             this.pSumTotal.Top = 0F;
-            this.pSumTotal.Width = 0.9F;
+            this.pSumTotal.Width = 0.9000001F;
             // 
             // line50
             // 
@@ -2186,14 +2291,14 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             // 
             this.line58.AnchorBottom = true;
             this.line58.Height = 0.2F;
-            this.line58.Left = 6.617F;
+            this.line58.Left = 6.607F;
             this.line58.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
             this.line58.LineWeight = 1F;
             this.line58.Name = "line58";
             this.line58.Top = 0F;
             this.line58.Width = 0F;
-            this.line58.X1 = 6.617F;
-            this.line58.X2 = 6.617F;
+            this.line58.X1 = 6.607F;
+            this.line58.X2 = 6.607F;
             this.line58.Y1 = 0F;
             this.line58.Y2 = 0.2F;
             // 
@@ -2212,6 +2317,21 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line27.Y1 = 0F;
             this.line27.Y2 = 0.2F;
             // 
+            // line40
+            // 
+            this.line40.AnchorBottom = true;
+            this.line40.Height = 0.2F;
+            this.line40.Left = 8.417001F;
+            this.line40.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
+            this.line40.LineWeight = 1F;
+            this.line40.Name = "line40";
+            this.line40.Top = 0F;
+            this.line40.Width = 0F;
+            this.line40.X1 = 8.417001F;
+            this.line40.X2 = 8.417001F;
+            this.line40.Y1 = 0F;
+            this.line40.Y2 = 0.2F;
+            // 
             // groupHeader3
             // 
             this.groupHeader3.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
@@ -2224,7 +2344,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line13,
             this.line14,
             this.line15,
-            this.line83});
+            this.line83,
+            this.line3});
             this.groupHeader3.DataField = "wDate";
             this.groupHeader3.Height = 0.2104167F;
             this.groupHeader3.Name = "groupHeader3";
@@ -2243,6 +2364,21 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line15.X2 = 7.517F;
             this.line15.Y1 = 0F;
             this.line15.Y2 = 0.2F;
+            // 
+            // line3
+            // 
+            this.line3.AnchorBottom = true;
+            this.line3.Height = 0.2F;
+            this.line3.Left = 8.417001F;
+            this.line3.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
+            this.line3.LineWeight = 1F;
+            this.line3.Name = "line3";
+            this.line3.Top = 0F;
+            this.line3.Width = 0F;
+            this.line3.X1 = 8.417001F;
+            this.line3.X2 = 8.417001F;
+            this.line3.Y1 = 0F;
+            this.line3.Y2 = 0.2F;
             // 
             // groupFooter3
             // 
@@ -2263,7 +2399,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.line69,
             this.line85,
             this.line1,
-            this.textBox3});
+            this.textBox3,
+            this.line30});
             this.groupFooter3.Height = 0.2020833F;
             this.groupFooter3.Name = "groupFooter3";
             this.groupFooter3.Format += new System.EventHandler(this.groupFooter3_Format);
@@ -2519,11 +2656,38 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             this.textBox3.Top = 0F;
             this.textBox3.Width = 0.9000001F;
             // 
+            // line30
+            // 
+            this.line30.AnchorBottom = true;
+            this.line30.Height = 0.2F;
+            this.line30.Left = 8.417001F;
+            this.line30.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
+            this.line30.LineWeight = 1F;
+            this.line30.Name = "line30";
+            this.line30.Top = 0F;
+            this.line30.Width = 0F;
+            this.line30.X1 = 8.417001F;
+            this.line30.X2 = 8.417001F;
+            this.line30.Y1 = 0F;
+            this.line30.Y2 = 0.2F;
+            // 
+            // label1
+            // 
+            this.label1.DataField = "=param:pInterCompany";
+            this.label1.Height = 0.242F;
+            this.label1.HyperLink = null;
+            this.label1.Left = 0.018F;
+            this.label1.Name = "label1";
+            this.label1.Style = "font-family: PMingLiU; font-size: 14pt; font-weight: bold; text-align: center";
+            this.label1.Text = "[@pInterCompany]";
+            this.label1.Top = 0.32F;
+            this.label1.Width = 8.863F;
+            // 
             // AtRptRolling2
             // 
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 9.964998F;
+            this.PrintWidth = 9.965001F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);
@@ -2575,15 +2739,17 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             ((System.ComponentModel.ISupportInitialize)(this.tbPlayType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox19)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblMIOU)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lblShowType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSumRoll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox10)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox12)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wRemark)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSetType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wRemark)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wShowType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wDate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCardCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSumAgentCashRollC)).EndInit();
@@ -2615,6 +2781,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
             ((System.ComponentModel.ISupportInitialize)(this.wSumCashRoll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSumDay)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -2774,5 +2941,15 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport
         private DataDynamics.ActiveReports.Line line27;
         private DataDynamics.ActiveReports.Line line57;
         private DataDynamics.ActiveReports.Line line28;
+        private DataDynamics.ActiveReports.Label lblShowType;
+        private DataDynamics.ActiveReports.TextBox wShowType;
+        private DataDynamics.ActiveReports.Line line39;
+        private DataDynamics.ActiveReports.Line line2;
+        private DataDynamics.ActiveReports.Line line35;
+        private DataDynamics.ActiveReports.Line line40;
+        private DataDynamics.ActiveReports.Line line3;
+        private DataDynamics.ActiveReports.Line line30;
+        private DataDynamics.ActiveReports.Line line41;
+        private DataDynamics.ActiveReports.Label label1;
     }
 }

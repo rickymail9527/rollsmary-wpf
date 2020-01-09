@@ -318,6 +318,9 @@
     <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GetOutstandingBFExpListByAgent_ExpenseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.SetExpTranCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\ExpenseService\" />

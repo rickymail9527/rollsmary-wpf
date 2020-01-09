@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
@@ -17,6 +18,8 @@
     MaxWidth="1200">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+        <OptionSuggestionProvider x:Key="OptionSuggestionProvider" />
         <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
@@ -39,13 +42,33 @@
             <Setter Property="Width" Value="160" />
         </Style>
     </local:BaseCore.Resources>
+    <!--  禁用 Popup Window ScrollViewer Bar（不顯示）  -->
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="SizeChanged">
+            <i:Interaction.Behaviors>
+                <ei:ConditionBehavior>
+                    <ei:ConditionalExpression ForwardChaining="And">
+                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" Operator="NotEqual" RightOperand="{x:Null}" />
+                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}" Operator="NotEqual" RightOperand="{x:Null}" />
+                    </ei:ConditionalExpression>
+                </ei:ConditionBehavior>
+            </i:Interaction.Behaviors>
+            <ei:ChangePropertyAction PropertyName="VerticalScrollBarVisibility" TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" Value="Disabled" />
+            <ei:ChangePropertyAction PropertyName="HorizontalScrollBarVisibility" TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" Value="Disabled" />
+            <ei:ChangePropertyAction PropertyName="Height" TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}" Value="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}, Path=ActualHeight}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
 
     <AdornerDecorator>
-        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <DockPanel Margin="10">
+        <ScrollViewer
+            Padding="10,10,0,10"
+            HorizontalScrollBarVisibility="Disabled"
+            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.ShowTicketBookingDetails}" />
                 <!--  Row 1  -->
-                <DockPanel DockPanel.Dock="Top" Margin="0,10,0,0">
+                <DockPanel DockPanel.Dock="Top" Margin="0,10,10,10">
                     <TextBlock DockPanel.Dock="Right" Style="{StaticResource TextStyle_Data}">
                         <Run Text="{x:Static lang:Lang.wStatus}" />
                         <Run Text="{Binding BookingShowResult.wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='PERFORMANCE_TICKET_STATUS'}" />
@@ -55,7 +78,7 @@
                         <Run Text="{Binding BookingResult.wRefNo}" />
                     </TextBlock>
                     <Button
-                        Margin="10,0,0.4,-0.4"
+                        Margin="10,0"
                         Command="{Binding CopyBookingCommand}"
                         ToolTip="{x:Static lang:Lang.global_txtCopy}"
                         Visibility="{Binding IsShowCopy}">
@@ -64,11 +87,7 @@
                             <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                         </TextBlock>
                     </Button>
-                    <TextBlock
-                        Margin="10,0,0,0"
-                        Foreground="Red"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{Binding AddionalExpInProgressMsg}" />
+                    <TextBlock Foreground="Red" Style="{StaticResource TextStyle_Data}" Text="{Binding AddionalExpInProgressMsg}" />
                 </DockPanel>
                 <!--  Row 2  -->
                 <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsCounterViewEnable}">
@@ -141,18 +160,10 @@
                             HorizontalAlignment="Left"
                             CharacterCasing="Upper"
                             DisplayMember="Title"
-                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                            Provider="{Binding SupplierSuggestionProvider, Mode=OneWay, IsAsync=True}"
                             Text="{Binding SupplierName, Mode=TwoWay}"
-                            Watermark="">
-                            <editors:AutoCompleteTextBox.SelectedItem>
-                                <Binding
-                                    Mode="TwoWay"
-                                    Path="SelectedSupplier"
-                                    UpdateSourceTrigger="PropertyChanged"
-                                    ValidatesOnDataErrors="True" />
-                            </editors:AutoCompleteTextBox.SelectedItem>
-                        </editors:AutoCompleteTextBox>
+                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                            Provider="{Binding TravelAgencyLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
+                            SelectedItem="{Binding SelectedSupplier, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
@@ -167,18 +178,10 @@
                             CharacterCasing="Upper"
                             DisplayMember="Title"
                             IsEnabled="{Binding IsEnableShow}"
-                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                            Provider="{Binding ShowProvider, Mode=OneWay, IsAsync=True}"
                             Text="{Binding ShowTextName, Mode=TwoWay}"
-                            Watermark="">
-                            <editors:AutoCompleteTextBox.SelectedItem>
-                                <Binding
-                                    Mode="TwoWay"
-                                    Path="SelectedShow"
-                                    UpdateSourceTrigger="PropertyChanged"
-                                    ValidatesOnDataErrors="True" />
-                            </editors:AutoCompleteTextBox.SelectedItem>
-                        </editors:AutoCompleteTextBox>
+                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                            Provider="{Binding ShowLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
+                            SelectedItem="{Binding SelectedShow, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                         <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal" Visibility="{Binding IsShowExtraName, Converter={StaticResource BoolToVisibilityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right">
                                 <Run Text="{x:Static lang:Lang.wOtherName}" />
@@ -207,6 +210,21 @@
                             <i:Interaction.Behaviors>
                                 <basebehav:ClickSelectAllBehavior />
                             </i:Interaction.Behaviors>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <ei:ChangePropertyAction TargetObject="{Binding}" PropertyName="IsShowDtValid" Value="{x:True}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:Interaction.Behaviors>
+                                        <ei:ConditionBehavior>
+                                            <ei:ConditionalExpression>
+                                                <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource AncestorType=TextBox}, Path=Text, Converter={IsNullOrWhiteSpace}}" RightOperand="{x:True}" />
+                                            </ei:ConditionalExpression>
+                                        </ei:ConditionBehavior>
+                                    </i:Interaction.Behaviors>
+                                    <ei:ChangePropertyAction TargetObject="{Binding}" PropertyName="IsShowDtValid" Value="{x:False}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
                         </TextBox>
                         <TextBox
                             Width="220"
@@ -218,6 +236,21 @@
                             <i:Interaction.Behaviors>
                                 <basebehav:ClickSelectAllBehavior />
                             </i:Interaction.Behaviors>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <ei:ChangePropertyAction TargetObject="{Binding}" PropertyName="IsShowDtValid" Value="{x:True}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:Interaction.Behaviors>
+                                        <ei:ConditionBehavior>
+                                            <ei:ConditionalExpression>
+                                                <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource AncestorType=TextBox}, Path=Text, Converter={IsNullOrWhiteSpace}}" RightOperand="{x:True}" />
+                                            </ei:ConditionalExpression>
+                                        </ei:ConditionBehavior>
+                                    </i:Interaction.Behaviors>
+                                    <ei:ChangePropertyAction TargetObject="{Binding}" PropertyName="IsShowDtValid" Value="{x:False}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
                         </TextBox>
                     </StackPanel>
                 </StackPanel>
@@ -237,18 +270,10 @@
                             Margin="5,0,0,0"
                             CharacterCasing="Upper"
                             DisplayMember="Title"
-                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                            Provider="{Binding TCPSuggestionProvider, Mode=OneWay, IsAsync=True}"
                             Text="{Binding CollPointName, Mode=TwoWay}"
-                            Watermark="">
-                            <editors:AutoCompleteTextBox.SelectedItem>
-                                <Binding
-                                    Mode="TwoWay"
-                                    Path="SelectedCollPoint"
-                                    UpdateSourceTrigger="PropertyChanged"
-                                    ValidatesOnDataErrors="True" />
-                            </editors:AutoCompleteTextBox.SelectedItem>
-                        </editors:AutoCompleteTextBox>
+                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                            Provider="{Binding TicketCollectionPointLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
+                            SelectedItem="{Binding SelectedCollPoint, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsTicketCollected}" />
                         <CheckBox Margin="5,0,200,0" IsChecked="{Binding TicketCollectionResult.wIsCollected}" IsEnabled="False" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTicketCollectionDateTime}" TextAlignment="Right" />
@@ -529,6 +554,6 @@
                     <ucShare:UcBookingRelatedExpTranLstView DataContext="{Binding UcBookingRelatedExpTranVM}" />
                 </DockPanel>
             </DockPanel>
-        </DockPanel>
+        </ScrollViewer>
     </AdornerDecorator>
 </local:BaseCore>

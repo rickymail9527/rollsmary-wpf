@@ -1440,6 +1440,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
+        public GetMDContactNotesByRefRIDRp GetMDContactNotesByRefRID(GetMDContactNotesByRefRIDRt pRt) {
+            GetMDContactNotesByRefRIDRp _rp = new GetMDContactNotesByRefRIDRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetMDContactNotesByRefRID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
         public GetMDBossPhoto_ByAgentCodeInRp GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt) {
             GetMDBossPhoto_ByAgentCodeInRp _rp = new GetMDBossPhoto_ByAgentCodeInRp();
             string _msg = string.Empty;
@@ -1628,11 +1644,137 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetOpenTranRequestLstRp GetOpenTranRequestLst(GetOpenTranRequestLstRt pRt) {
+            GetOpenTranRequestLstRp _rp = new GetOpenTranRequestLstRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetOpenTranRequestLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetOpenTranRequestDtlLstRp GetOpenTranRequestDtlLst(GetOpenTranRequestDtlLstRt pRt) {
+            GetOpenTranRequestDtlLstRp _rp = new GetOpenTranRequestDtlLstRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetOpenTranRequestDtlLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetOpenTranRequestRp GetOpenTranRequest(GetOpenTranRequestRt pRt) {
+            GetOpenTranRequestRp _rp = new GetOpenTranRequestRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetOpenTranRequest(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetOpenTranRequestRp SetOpenTranRequest(SetOpenTranRequestRt pRt) {
+            SetOpenTranRequestRp _rp = new SetOpenTranRequestRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.SetOpenTranRequest(pRt, ref _errCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.msg = _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetMDContactNotesAgentTypeRatioRp GetMDContactNotesAgentTypeRatio(GetMDContactNotesAgentTypeRatioRt pRt) {
+            GetMDContactNotesAgentTypeRatioRp _rp = new GetMDContactNotesAgentTypeRatioRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetMDContactNotesAgentTypeRatio(pRt);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetPitGamingInfoTotalAmtRp GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt) {
+            GetPitGamingInfoTotalAmtRp _rp = new GetPitGamingInfoTotalAmtRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wResult = _info.GetPitGamingInfoTotalAmt(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+
+            return _rp;
+        }
+
+        public CallCreateLiveGameAdmissionRp CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt) {
+            CallCreateLiveGameAdmissionRp _rp = new CallCreateLiveGameAdmissionRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wAdmissionID = _info.CallCreateLiveGameAdmission(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public GetTelebetCompSetRp GetTelebetCompSet(GetTelebetCompSetRt pRt) {
+            GetTelebetCompSetRp _rp = new GetTelebetCompSetRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wResult = _info.GetTelebetCompSet(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+
+            return _rp;
+        }
     }
-
-
-
-
-
-
 }

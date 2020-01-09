@@ -10,9 +10,8 @@ namespace CRM.Data.RequestModels.Booking {
         [DataMember]
         public SetBookingResult pBookingResult { get; set; }
 
-#warning 暫時先用GetBookingHeliByBookingRidResult，要改回GetBookingHeliResult
         [DataMember]
-        public GetBookingHeliByBookingRidResult pBookingHeliResult { get; set; }
+        public GetBookingHeliResult pBookingHeliResult { get; set; }
 
         [DataMember]
         public List<GetPassengerDetailsResult> pPassengerLst { get; set; }

@@ -23,5 +23,9 @@ CREATE NONCLUSTERED INDEX [PI_mSettlePeriod01] ON [dbo].[mSettlePeriod] ([wCompN
 GO
 CREATE NONCLUSTERED INDEX [PI_mSettlePeriod02] ON [dbo].[mSettlePeriod] ([wCompNo], [wStartDateTime], [wEndDateTime]) ON [PRIMARY]
 GO
+CREATE NONCLUSTERED INDEX [PI_mSettlePeriod_03] ON [dbo].[mSettlePeriod] ([wPeriodCodeIn]) INCLUDE ([wMonth], [wYear]) ON [PRIMARY]
+GO
 CREATE NONCLUSTERED INDEX [IX_mSettlePeriod_wStartDate_RowID_wCompNo_wPeriodCodeIn_wYear_wMonth_wPeriod_wEndDate_wUpdBy_wUpdDt] ON [dbo].[mSettlePeriod] ([wStartDate]) INCLUDE ([RowID], [wCompNo], [wEndDate], [wMonth], [wPeriod], [wPeriodCodeIn], [wUpdBy], [wUpdDt], [wYear]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_mSettlePeriod03] ON [dbo].[mSettlePeriod] ([wStartDateTime], [wEndDateTime]) INCLUDE ([wMonth]) ON [PRIMARY]
 GO

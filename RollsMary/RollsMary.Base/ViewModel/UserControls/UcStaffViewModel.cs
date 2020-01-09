@@ -52,6 +52,22 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private long? _wTeamRid;
+        public long? wTeamRid {
+            get { return _wTeamRid; }
+            set {
+                Set(() => wTeamRid, ref _wTeamRid, value);
+            }
+        }
+
+        private string _wTeamName;
+        public string wTeamName {
+            get { return _wTeamName; }
+            set {
+                Set(() => wTeamName, ref _wTeamName, value);
+            }
+        }
+
         private string _wDepositor;
         public string wDepositor {
             get { return _wDepositor; }
@@ -72,6 +88,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => isVisCName, ref _isVisCName, value); }
         }
 
+        private Visibility _VisStaffTextV2 = Visibility.Visible;
+        public Visibility VisStaffTextV2 {
+            get { return _VisStaffTextV2; }
+            set { Set(() => VisStaffTextV2, ref _VisStaffTextV2, value); }
+        }
+
+        private Visibility _isVisCNameV2 = Visibility.Visible;
+        public Visibility isVisCNameV2 {
+            get { return _isVisCNameV2; }
+            set { Set(() => isVisCNameV2, ref _isVisCNameV2, value); }
+        }
 
 
 
@@ -111,6 +138,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (wUsrRid != (UsrData == null ? "" : UsrData.wUsrId)) {
                     GetStaffInfo();
                     MoveNext();
+                    //  VisStaffTextV2 = Visibility.Visible;
+                    //   isVisCNameV2 = Visibility.Visible;
                 }
             } else {
                 UsrData = null;
@@ -141,6 +170,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
             UsrData = null;
             wUsrRid = string.Empty;
             wDepositor = string.Empty;
+            wTeamRid = null;
+            wTeamName = string.Empty;
 
         }
 
@@ -153,10 +184,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 null;
                 wRowId = 0;
 
+                wTeamRid = null;
+                wTeamName = string.Empty;
+
             } else {
                 wUsrRid = UsrData.wUsrId;
                 wDepositor = UsrData.wCName;
                 wRowId = UsrData.RowID;
+
+                wTeamRid = UsrData.wTeamRid;
+                wTeamName = UsrData.wTeamName;
 
 
             }

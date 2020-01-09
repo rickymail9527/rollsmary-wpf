@@ -1,5 +1,4 @@
 ﻿using CRM.Booking.BookingService;
-using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.ViewModel;
@@ -52,9 +51,10 @@ namespace CRM.Booking.ViewModel {
             RaisePropertyChanged("UcUpdatedbyViewModel" + "_" + e.PropertyName);
         }
 
-        private FerryRouteSuggestionProvider __ferryRouteSuggestionProvider;
-        public FerryRouteSuggestionProvider FerryRouteSuggestionProvider {
-            get { return __ferryRouteSuggestionProvider ?? (__ferryRouteSuggestionProvider = new FerryRouteSuggestionProvider()); }
+        private ObservableCollection<Option> __ferryRouteLst;
+        public ObservableCollection<Option> FerryRouteLst {
+            get { return __ferryRouteLst; }
+            set { Set(() => FerryRouteLst, ref __ferryRouteLst, value); }
         }
 
         private bool __isAddMode;
@@ -189,11 +189,11 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private ObservableCollection<Option> __strCounterLst;
-        public ObservableCollection<Option> StrCounterLst {
-            get { return this.__strCounterLst; }
+        private ObservableCollection<Option> __serviceCounterLst;
+        public ObservableCollection<Option> ServiceCounterLst {
+            get { return this.__serviceCounterLst; }
             set {
-                Set(() => StrCounterLst, ref __strCounterLst, value);
+                Set(() => ServiceCounterLst, ref __serviceCounterLst, value);
             }
         }
 
@@ -239,7 +239,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public async override void Preload() {
-            await Task.Factory.StartNew(() => this.FerryRouteSuggestionProvider.LoadData());
+            this.FerryRouteLst = await Task.Run(() => CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst(false));
 
             Set_CommandEnable(CommandLst.SearchCommand, false);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
@@ -300,8 +300,8 @@ namespace CRM.Booking.ViewModel {
                 IsAddMode = true;
                 IsRemarkVisible = true;
             }
-            if (StrCounterLst != null && StrCounterLst.Count > 0 && !string.IsNullOrEmpty(_serviceCounterId)) {
-                SelectedServiceCounter = StrCounterLst.Where(obj => obj.Key == _serviceCounterId).FirstOrDefault();
+            if (ServiceCounterLst != null && ServiceCounterLst.Count > 0 && !string.IsNullOrEmpty(_serviceCounterId)) {
+                SelectedServiceCounter = ServiceCounterLst.Where(obj => obj.Key == _serviceCounterId).FirstOrDefault();
             }
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                 (string.Equals(AllotmentsofFerryRecordResultData.wAllotmentStatusCode.ToString(), "N", StringComparison.OrdinalIgnoreCase)));
@@ -357,15 +357,15 @@ namespace CRM.Booking.ViewModel {
         private bool ValidateAutoComplete() {
             //場館
             if (SelectedServiceCounter == null) {
-                if (!string.IsNullOrWhiteSpace(ServiceCounterName) && StrCounterLst != null && StrCounterLst.Count > 0) {
-                    if (StrCounterLst.Where(obj => obj.Title == ServiceCounterName).ToList().Count == 0) {
+                if (!string.IsNullOrWhiteSpace(ServiceCounterName) && ServiceCounterLst != null && ServiceCounterLst.Count > 0) {
+                    if (ServiceCounterLst.Where(obj => obj.Title == ServiceCounterName).ToList().Count == 0) {
                         ServiceCounterName = string.Empty;
                         ShowMessage(DialogType.Warning, Lang.msgServiceCounterError);
                         return false;
                     } else {
-                        SelectedServiceCounter = StrCounterLst.Where(dl => dl.Title == ServiceCounterName).FirstOrDefault();
+                        SelectedServiceCounter = ServiceCounterLst.Where(dl => dl.Title == ServiceCounterName).FirstOrDefault();
                     }
-                } else if (!string.IsNullOrWhiteSpace(ServiceCounterName) && (StrCounterLst == null || StrCounterLst.Count == 0)) {
+                } else if (!string.IsNullOrWhiteSpace(ServiceCounterName) && (ServiceCounterLst == null || ServiceCounterLst.Count == 0)) {
                     ServiceCounterName = string.Empty;
                     ShowMessage(DialogType.Warning, Lang.msgServiceCounterError);
                     return false;
@@ -549,7 +549,7 @@ namespace CRM.Booking.ViewModel {
                     strCounterList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
                 }
             }
-            StrCounterLst = strCounterList;
+            ServiceCounterLst = strCounterList;
         }
 
 

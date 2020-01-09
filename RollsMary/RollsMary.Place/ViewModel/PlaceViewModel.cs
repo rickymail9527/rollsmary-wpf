@@ -547,6 +547,61 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => txtNumberOfCustomerOut, ref __txtNumberOfCustomerOut, value); }
         }
 
+        private string _txtNumberOfTelbet = "0";
+        public string txtNumberOfTelbet {
+            get { return _txtNumberOfTelbet; }
+            set { Set(() => txtNumberOfTelbet, ref _txtNumberOfTelbet, value); }
+        }
+
+        private string _txtNumberOfTelbetIn = "0";
+        public string txtNumberOfTelbetIn {
+            get { return _txtNumberOfTelbetIn; }
+            set { Set(() => txtNumberOfTelbetIn, ref _txtNumberOfTelbetIn, value); }
+        }
+
+        private string _txtNumberOfTelbetOut = "0";
+        public string txtNumberOfTelbetOut {
+            get { return _txtNumberOfTelbetOut; }
+            set { Set(() => txtNumberOfTelbetOut, ref _txtNumberOfTelbetOut, value); }
+        }
+
+        private string _txtNumberOfLive = "0";
+        public string txtNumberOfLive {
+            get { return _txtNumberOfLive; }
+            set { Set(() => txtNumberOfLive, ref _txtNumberOfLive, value); }
+        }
+
+        private string _txtNumberOfLiveIn = "0";
+        public string txtNumberOfLiveIn {
+            get { return _txtNumberOfLiveIn; }
+            set { Set(() => txtNumberOfLiveIn, ref _txtNumberOfLiveIn, value); }
+        }
+
+        private string _txtNumberOfLiveOut = "0";
+        public string txtNumberOfliveOut {
+            get { return _txtNumberOfLiveOut; }
+            set { Set(() => txtNumberOfliveOut, ref _txtNumberOfLiveOut, value); }
+        }
+
+        private string _txtNumberOfEasyBet = "0";
+        public string txtNumberOfEasyBet {
+            get { return _txtNumberOfEasyBet; }
+            set { Set(() => txtNumberOfEasyBet, ref _txtNumberOfEasyBet, value); }
+        }
+
+        private string _txtNumberOfEasyBetIn = "0";
+        public string txtNumberOfEasyBetIn {
+            get { return _txtNumberOfEasyBetIn; }
+            set { Set(() => txtNumberOfEasyBetIn, ref _txtNumberOfEasyBetIn, value); }
+        }
+
+        private string _txtNumberOfEasyBetOut = "0";
+        public string txtNumberOfEasyBetOut {
+            get { return _txtNumberOfEasyBetOut; }
+            set { Set(() => txtNumberOfEasyBetOut, ref _txtNumberOfEasyBetOut, value); }
+        }
+
+
         private bool __showTelbDet;
         public bool ShowTelbDet {
             get {
@@ -819,6 +874,7 @@ namespace RollsMary.Place.ViewModel {
             GetCustomerCountTelebetTran();
             LoadOperateNotifyCount();
             LoadPlaceNotifyCount();
+            LoadCustWinLossTran();
         }
 
         private void RegisterMessage() {
@@ -1031,6 +1087,20 @@ namespace RollsMary.Place.ViewModel {
                     txtNumberOfCustomerIn = _wlRp.wLst.Where(q => q.wStatus == 'O').Count().ToString();
                     txtNumberOfCustomerOut = _wlRp.wLst.Where(q => q.wStatus == 'C').Count().ToString();
 
+                    IEnumerable<GetCustWinLossTranByCompResult> _teleBetlst = _wlRp.wLst.Where(q => q.wPlayType != null && q.wPlayType.Contains("TEL"));
+                    IEnumerable<GetCustWinLossTranByCompResult> _liveLst = _wlRp.wLst.Where(q => q.wPlayType == null || q.wPlayType.Contains("LIVE") || q.wPlayType == "");
+                    IEnumerable<GetCustWinLossTranByCompResult> _easyBetLst = _wlRp.wLst.Where(q => q.wPlayType == "EASYBET");
+
+
+                    txtNumberOfTelbet = _teleBetlst.Count().ToString();
+                    txtNumberOfTelbetIn = _teleBetlst.Where(q => q.wStatus == 'O').Count().ToString();
+                    txtNumberOfTelbetOut = _teleBetlst.Where(q => q.wStatus == 'C').Count().ToString();
+                    txtNumberOfLive = _liveLst.Count().ToString();
+                    txtNumberOfLiveIn = _liveLst.Where(q => q.wStatus == 'O').Count().ToString();
+                    txtNumberOfliveOut = _liveLst.Where(q => q.wStatus == 'C').Count().ToString();
+                    txtNumberOfEasyBet = _easyBetLst.Count().ToString();
+                    txtNumberOfEasyBetIn = _easyBetLst.Where(q => q.wStatus == 'O').Count().ToString();
+                    txtNumberOfEasyBetOut = _easyBetLst.Where(q => q.wStatus == 'C').Count().ToString();
                 } else {
                     if (CustWinLossTranByCompDataList != null)
                         CustWinLossTranByCompDataList.Clear();
@@ -1227,7 +1297,7 @@ namespace RollsMary.Place.ViewModel {
                     wCompNo = LoginInfo.wCompNo,
                     wCageCodeIn = LoginInfo.wCageCodeIn,
                     wAgentCodeIn = pRollTran.wAgentCodeIn,
-                    wCustName = pRollTran.wCName,
+                    //wCustName = pRollTran.wCName, // OP#20894
                     wCurrCode = pRollTran.wCurrCode,
                     wChipCode = pRollTran.wChipCode,
                     wRollTranNo = pRollTran.wTranNo,

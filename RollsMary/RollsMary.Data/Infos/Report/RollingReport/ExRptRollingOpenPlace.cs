@@ -21,11 +21,12 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             if (__valCollect["pShareGrpStr"] is string) pShareGrpStr = __valCollect["pShareGrpStr"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             ReportInfo _info = new ReportInfo();
             try {
 
-                List<GetRptRollingSummaryByShareGrpResult> allList = _info.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr);
+                List<GetRptRollingSummaryByShareGrpResult> allList = _info.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr, pIncludeInactiveAccount);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\AtRptRollingOpenPlace.xlsx";
                 __excel.LoadXlsx(_templatePath, XlsxOptions.None);
@@ -33,13 +34,16 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
                 string _companiesStr = "";
                 if (pShareGrpStr.Contains("XX")) {
-                    _companiesStr += "XX" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "21,25,26", StatusType.ALL) + "], ";
+                    _companiesStr += "XX" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "21,25,26,80", StatusType.ALL) + "], ";
                 }
                 if (pShareGrpStr.Contains("ZZ")) {
-                    _companiesStr += "ZZ" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "85", StatusType.ALL) + "], ";
+                    _companiesStr += "ZZ" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "80,85", StatusType.ALL) + "], ";
                 }
                 if (pShareGrpStr.Contains("JJ")) {
                     _companiesStr += "JJ" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "36,43", StatusType.ALL) + "], ";
+                }
+                if (pShareGrpStr.Contains("EO")) {
+                    _companiesStr += "EO" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "54", StatusType.ALL) + "], ";
                 }
                 if (_companiesStr != "") {
                     pCompaniesStr = _companiesStr.Substring(0, _companiesStr.Length - 2);

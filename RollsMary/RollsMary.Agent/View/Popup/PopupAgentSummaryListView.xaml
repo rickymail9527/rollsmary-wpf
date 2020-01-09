@@ -9,6 +9,8 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore"  
         d:DesignWidth="660"
         d:DesignHeight="500"
@@ -79,6 +81,20 @@
                     </StackPanel>-->
                     <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
                         <TextBlock Text="{x:Static lang:Lang.txtAgentSummaryDetail}" Style="{StaticResource TextStyle_Header_Sub}" Visibility="{Binding VisSubHeader}" />
+                        <StackPanel Visibility="{Binding VisDepositType}" Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.txtCash}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{Binding wChip_S_Cash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{x:Static lang:Lang.txtCashTypeCC}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{Binding wChip_S_CashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{x:Static lang:Lang.txtCashierCheck}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{Binding wChip_S_Cheque, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{x:Static lang:Lang.txtRemittanceTran}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{Binding wChip_W_Remittance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{x:Static lang:Lang.global_txtCommission}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{Binding wChip_W_Comm, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{x:Static lang:Lang.typeChip_Win}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                            <TextBlock Text="{Binding wChip_W_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Header_Sub}" Margin="5,0,0,0" Foreground="red" />
+                        </StackPanel>
                     </StackPanel>
                     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="5,0,0,0">
                         <StackPanel>
@@ -92,6 +108,8 @@
                                                 <DataTrigger Binding="{Binding wIsInternal}" Value="Y">
                                                     <Setter Property="Background" Value="LightBlue" />
                                                 </DataTrigger>
+                                                <DataTrigger Binding="{Binding wIsSysTran}" Value="Y">
+                                                </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
                                     </b:ListViewEx.ItemContainerStyle>
@@ -100,6 +118,7 @@
                         </StackPanel>
                     </ScrollViewer>
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <CheckBox Content="{x:Static lang:Lang.global_txtIsSystemProcess}" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding IsThisSysTran}" Visibility="{Binding VisIsSysTran}"></CheckBox>
                         <CheckBox Content="{x:Static lang:Lang.txtShowInternalTran}" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding IsShowInternalTran}" Visibility="{Binding VisShowInternalTran}"></CheckBox>
                         <!--VisShowInternalTran-->
                         <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>

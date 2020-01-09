@@ -6,6 +6,7 @@ using RollsMary.Agent.View;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -61,6 +62,8 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => AgentRemarkResult, ref _agentRemarkResult, value); }
         }
 
+
+
         //Search Panel Binding
         private SearchPanelViewModel _spvm;
         public SearchPanelViewModel SearchPanelVM {
@@ -69,9 +72,9 @@ namespace RollsMary.Agent.ViewModel {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = DepartmentLst.OptionsAll, pUcList_ItemListName = Lang.wCrtDept, pUcList_ShowType = UcListShowType.ComboBox });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 2, pVisibility = !BaseIsTelB, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = DepartmentLst.OptionsAll, pUcList_ItemListName = Lang.wCrtDept, pUcList_ShowType = UcListShowType.ComboBox });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = CompanyLst.OptionsAll, pUcList_ItemListName = Lang.wCrtCompNo, pUcList_ShowType = UcListShowType.ComboBox });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList3, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = DepartmentLst.OptionsAll, pUcList_ItemListName = Lang.txtReadDept, pUcList_ShowType = UcListShowType.ComboBox });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList3, pSeq = 4, pVisibility = !BaseIsTelB, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = DepartmentLst.OptionsAll, pUcList_ItemListName = Lang.txtReadDept, pUcList_ShowType = UcListShowType.ComboBox });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList4, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = CompanyLst.OptionsAll, pUcList_ItemListName = Lang.wForCompNo, pUcList_ShowType = UcListShowType.ComboBox });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList5, pSeq = 6, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = ImportanceLst.Options, pUcList_ItemListName = Lang.wImportance, pUcList_ShowType = UcListShowType.ListBox });
 
@@ -115,7 +118,7 @@ namespace RollsMary.Agent.ViewModel {
 
         //Command Function
         public override void Run_AddCommand() {
-            ModelBase _param = new EditAgentRemarkHisMessage() { RowId = -1, bActionType = ActionType.INSERT, pActionType = 'I' };
+            ModelBase _param = new Base.Model.EditAgentRemarkHisMessage() { RowId = -1, bActionType = ActionType.INSERT, pActionType = 'I' };
             CreatePageAgentRemarkHisDtl(_param);
             base.Run_AddCommand();
         }
@@ -169,6 +172,97 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            //IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await _repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new Share.Helper.CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (Share.Helper.CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                //  IsBusy = false;
+            }
+        }
+        private async void OnExportExcel() {
+
+            GetAgentRemarkHisLstRt AgentRemarkHisLstRt = new GetAgentRemarkHisLstRt();
+            AgentRemarkHisLstRt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
+
+            AgentRemarkHisLstRt.pCrtDept = _spvm.UcList1VM.SelectedItem == null ? String.Empty : _spvm.UcList1VM.SelectedItem.Key;
+            AgentRemarkHisLstRt.pCompNo = _spvm.UcList2VM.SelectedItem == null ? 0 : Convert.ToInt32(_spvm.UcList2VM.SelectedItem.Key);
+            AgentRemarkHisLstRt.pLocation = _spvm.UcList3VM.SelectedItem == null ? String.Empty : _spvm.UcList3VM.SelectedItem.Key;
+            if (_spvm.UcList4VM.SelectedItem != null && _spvm.UcList4VM.SelectedItem.Key != "0") {
+                AgentRemarkHisLstRt.pForCompNo = Convert.ToInt32(_spvm.UcList4VM.SelectedItem.Key);
+            } else {
+                AgentRemarkHisLstRt.pForCompNo = null;
+            }
+            if (_spvm.UcList5VM.SelectedItem != null && _spvm.UcList5VM.SelectedItem.Key != "0") {
+                AgentRemarkHisLstRt.pImportance = Convert.ToInt32(_spvm.UcList5VM.SelectedItem.Key);
+            } else {
+                AgentRemarkHisLstRt.pImportance = null;
+            }
+
+            AgentRemarkHisLstRt.pExpireDatetime = _spvm.UcDateVM.wDate;
+            AgentRemarkHisLstRt.pLineGrp = LoginInfo.wLineGrp;
+            AgentRemarkHisLstRt.pForFunc = _spvm.UcList6VM.SelectedItem.Key;
+            AgentRemarkHisLstRt.pKeyWords = _spvm.wText3;
+
+            AgentRemarkHisLstRt.bPageNum = _UcPagerVM.PageNum;
+            AgentRemarkHisLstRt.bPageSize = _UcPagerVM.PageSize;
+            AgentRemarkHisLstRt.bSort = _UcPagerVM.SortParam;
+
+
+
+            AgentRemarkHisLstRt.pFUpdDt = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wFmDate : null; ;
+            AgentRemarkHisLstRt.pTUpdDt = (_spvm.UcDateTimePeriodVM != null) ? _spvm.UcDateTimePeriodVM.wToDate : null; ;
+            AgentRemarkHisLstRt.pUpdByCName = _spvm.wText2;
+
+            AgentRemarkHisLstRt.pStatus = "B";
+            if ((_spvm.wCheckBox1 ?? "N").Equals("Y") && (_spvm.wCheckBox2 ?? "N").Equals("N"))
+                AgentRemarkHisLstRt.pStatus = "A";
+            else if ((_spvm.wCheckBox1 ?? "N").Equals("N") && (_spvm.wCheckBox2 ?? "N").Equals("Y"))
+                AgentRemarkHisLstRt.pStatus = "T";
+
+            AgentRemarkHisLstRt.pAgentStatus = _spvm.UcList7VM.SelectedItem.Key;
+            String strExtend = string.Format("pReport={0}&pLineGrp={1}&pAgentCodeIn={2}&pLocation={3}&pForCompNo={4}&pCrtDept={5}&pCompNo={6}&pImportance={7}&pExpireDatetime={8}&pFUpdDt={9}" +
+                                             "&pTUpdDt={10}&pCrtByCName={11}&pUpdByCName={12}&pForFunc={13}&pStatus={14}&pAgentStatus={15}&pKeyWords={16}&pSort={17}"
+                                              , "AGENTREMARKHIS", AgentRemarkHisLstRt.pLineGrp, AgentRemarkHisLstRt.pAgentCodeIn, AgentRemarkHisLstRt.pLocation, AgentRemarkHisLstRt.pForCompNo,
+                                               AgentRemarkHisLstRt.pCrtDept, AgentRemarkHisLstRt.pCompNo, AgentRemarkHisLstRt.pImportance,
+                                               Utils.DateTimeToString(AgentRemarkHisLstRt.pExpireDatetime, ConstantString.STR_DATETIME),
+                                               Utils.DateTimeToString(AgentRemarkHisLstRt.pFUpdDt, ConstantString.STR_DATETIME),
+                                               Utils.DateTimeToString(AgentRemarkHisLstRt.pTUpdDt, ConstantString.STR_DATETIME),
+                                               AgentRemarkHisLstRt.pCrtByCName, AgentRemarkHisLstRt.pUpdByCName, AgentRemarkHisLstRt.pForFunc, AgentRemarkHisLstRt.pStatus,
+                                               AgentRemarkHisLstRt.pAgentStatus, AgentRemarkHisLstRt.pKeyWords, AgentRemarkHisLstRt.bSort);
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        public override void Run_ExportCommand() {
+
+            if (_spvm.UcDateVM.wYearMth != null) {
+                OnExportExcel();
+                base.Run_ExportCommand();
+
+
+            } else {
+                ShowMessage(DialogType.Warning, Lang.txtMDWinLossReportWarningMsg);
+            }
+
+        }
+
         #region Function
         private async void LoadData() {
             try {
@@ -212,7 +306,6 @@ namespace RollsMary.Agent.ViewModel {
                     _rt.pStatus = "T";
 
                 _rt.pAgentStatus = _spvm.UcList7VM.SelectedItem.Key;
-
                 GetAgentRemarkHisLstRp _rp = await _repository.GetAgentRemarkHisLst(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.mLst.Any()) {
@@ -237,12 +330,12 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void EditData(object pRecord) {
-            Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() { RowId = ((GetAgentRemarkHisResult)pRecord).RowID, pActionType = 'U', bActionType = ActionType.EDIT });
+            Check_ActionCodeProcess("EDIT", new Base.Model.EditAgentRemarkHisMessage() { RowId = ((GetAgentRemarkHisResult)pRecord).RowID, pActionType = 'U', bActionType = ActionType.EDIT });
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             // Core View
-            if (pActionType == "SEARCH") {                
+            if (pActionType == "SEARCH") {
                 LoadData();
             } else {
                 CreatePageAgentRemarkHisDtl(pParam);
@@ -258,7 +351,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private void PreloadData() {
             SearchStr_Org = _spvm.GetSearchStr();
-            Check_ActionCodeProcess("SEARCH", new EditAgentRemarkHisMessage() { bActionType = ActionType.SEARCH });
+            Check_ActionCodeProcess("SEARCH", new Base.Model.EditAgentRemarkHisMessage() { bActionType = ActionType.SEARCH });
         }
 
         void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {

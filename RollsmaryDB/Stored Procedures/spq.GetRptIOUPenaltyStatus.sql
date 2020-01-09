@@ -9,7 +9,7 @@ GO
 CREATE PROCEDURE [spq].[GetRptIOUPenaltyStatus]
 (
 	/*
-		exec spq.GetRptIOUPenaltyStatus '', '2017', '01', 'Y', '', '', 'IOU', 'N'
+		exec spq.GetRptIOUPenaltyStatus '', '2017', '01', 'Y', '', '', 'IOU', 'N','N'
 	
 	*/
 	@pAgentCodeIn varchar(14),
@@ -19,7 +19,8 @@ CREATE PROCEDURE [spq].[GetRptIOUPenaltyStatus]
 	@pLineGrp nvarchar(10),
 	@pShowLineGrp nvarchar(10),		-- 只顯示 one line Group (A-Z)	
 	@pMType varchar(10),			-- IOU =Month End IOU, F=海外, Y=營運
-	@pShowSubLevel 	varchar(1)	-- N = 單一 / Y = 包括下線 (顯示下線名) 
+	@pShowSubLevel 	varchar(1),	-- N = 單一 / Y = 包括下線 (顯示下線名) 
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 AS
 BEGIN
@@ -80,50 +81,50 @@ BEGIN
 		wSettleAmt			numeric(30, 4)
 	)
     -- use for generate class mode at wcf    
-  --  Declare @sPenalty Table
-  --  (
+ /*  Declare @sPenalty Table
+   (
 		 
-		--wYearMth varchar(6) default '',
-		--wPenaltyRID bigint,
-		--wDisPerm varchar(1) default '',
-		--wDisCur varchar(1) default '',
-		--wCompLocation NVARCHAR(15),
-		--wAgentCode nvarchar(20) default '',
-		--wAgentName nvarchar(30) default '',
-		--wAgentCode_Display nvarchar(30) default '',
-		--wBorrower nvarchar(100) default '',
-		--wSiteCName nvarchar(30),	
-		--wRefNo varchar(15),
-		--wCreateDate datetime,
-		--wIOUAmount NUMERIC(18,4),
-		--wIOUSettleAmt NUMERIC(18,4),		
-		--wPenaltyStartDate datetime,
-		--wCreditDay int,		
-		--wBFRemain NUMERIC(18,4),
-		--wRtnAmt NUMERIC(18,4),
-		--wRemainAmt NUMERIC(18,4),
-		--wPassDays int,
-		--wPenaltyDays int,
-		--wPenaltyRate NUMERIC(18,4),
-		--wTotPenalty NUMERIC(18,4),
-		--wRemainPenalty NUMERIC(18,4),
-		--wLastGenDate datetime,
+		wYearMth varchar(6) default '',
+		wPenaltyRID bigint,
+		wDisPerm varchar(1) default '',
+		wDisCur varchar(1) default '',
+     	wCompLocation NVARCHAR(15),
+		wAgentCode nvarchar(20) default '',
+		wAgentName nvarchar(30) default '',
+		wAgentCode_Display nvarchar(30) default '',
+		wBorrower nvarchar(100) default '',
+		wSiteCName nvarchar(30),	
+		wRefNo varchar(15),
+		wCreateDate datetime,
+		wIOUAmount NUMERIC(18,4),
+		wIOUSettleAmt NUMERIC(18,4),		
+		wPenaltyStartDate datetime,
+		wCreditDay int,		
+		wBFRemain NUMERIC(18,4),
+		wRtnAmt NUMERIC(18,4),
+		wRemainAmt NUMERIC(18,4),
+		wPassDays int,
+		wPenaltyDays int,
+		wPenaltyRate NUMERIC(18,4),
+		wTotPenalty NUMERIC(18,4),
+		wRemainPenalty NUMERIC(18,4),
+		wLastGenDate datetime,
 		 
-		--wBFRemain_Dtl NUMERIC(18,4),
-		--wRtnAmt_Dtl NUMERIC(18,4),
-		--wRtnDate_Dtl datetime,
-		--wPenaltyDays_Dtl int,
-		--wPenaltyRate_Dtl NUMERIC(18,4),
-		--wCurPenalty_Dtl NUMERIC(18,4),
-		--wRemainAmt_Dtl NUMERIC(18,4),
+		wBFRemain_Dtl NUMERIC(18,4),
+		wRtnAmt_Dtl NUMERIC(18,4),
+		wRtnDate_Dtl datetime,
+		wPenaltyDays_Dtl int,
+		wPenaltyRate_Dtl NUMERIC(18,4),
+		wCurPenalty_Dtl NUMERIC(18,4),
+		wRemainAmt_Dtl NUMERIC(18,4),
 		 
-		--wSettleRID bigint,
-		--wSettleAmt NUMERIC(18,4),
-		--wSettleDate datetime,
-		--wRemark nvarchar(150),
-		--wCurrCode varchar(3) NULL DEFAULT ''			
-  --  );
-  --  Select * from @sPenalty
+		wSettleRID bigint,
+		wSettleAmt NUMERIC(18,4),
+		wSettleDate datetime,
+		wRemark nvarchar(150),
+		wCurrCode varchar(3) NULL DEFAULT ''			
+    );
+    Select * from @sPenalty   --*/
     
 	--------------------------------------------------------------------------------------
 	-- Get Line Group Info
@@ -236,6 +237,7 @@ BEGIN
 				And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 				And (@pShowLineGrp='' or ag.wLineGrp=@pShowLineGrp)	-- filter Show LineGrp
 				And ip.wMType =@pMType 
+				AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
 			Group by ip.RowID, ag.wAgentCode_Display, ag.wAgentCode, ag.wCName, ip.wCurPenalty
 			Having (isnull(ip.wCurPenalty,0)- isnull(SUM(s.wTotSetAmt),0))<>0
 		
@@ -348,6 +350,7 @@ BEGIN
 				And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 				And (@pShowLineGrp='' or ag.wLineGrp=@pShowLineGrp)	-- filter Show LineGrp
 				And ip.wMType =@pMType 
+				AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
 			Group by ip.RowID, ag.wAgentCode_Display, ag.wAgentCode, ag.wCName, ip.wCurPenalty
 			Having (isnull(ip.wCurPenalty,0)- isnull(SUM(s.wTotSetAmt),0))<>0
 		

@@ -5,6 +5,7 @@ using RollsMary.Data.Infos.Report.MarketingReport;
 using RollsMary.Data.Infos.Report.OtherReport;
 using RollsMary.Data.Infos.Report.Rolling;
 using RollsMary.Data.Infos.Report.Store;
+using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Web;
@@ -66,6 +67,7 @@ namespace RollsMary.Data.Infos {
 
                 // 借貸還款列表 (rpt link)    --ok
                 case "RMARKERLSTTRANRPT":
+                case "RCOMMARKERLSTTRANRPT":     //2018-07-23,OP#18515,新增綜合借貸現況報表
                     _rpt = new ExRptMarkerLstTran(__valCollect);
                     //  _rtnArr = ExportRptMarkerLstTranReport(pIsReturnStream);
                     break;
@@ -116,6 +118,30 @@ namespace RollsMary.Data.Infos {
                 case "RFORSPECMARKLSTRPT":
                     _rpt = new ExRptSpecialMarkerLstReport(__valCollect, "F");
                     // _rtnArr = ExportRptIOUPenaltyStatus(pIsReturnStream);
+                    break;
+                #endregion
+
+                #region 綜合借貸現況報表   2018-07-23 OP#18515,新增綜合借貸現況報表
+                //借貸現況報表
+                case "RCOMMARKERRPT":
+                    _rpt = new ExRptComMarkerReport(__valCollect);
+                    break;
+
+                //借貸提存表
+                case "RCOMMARKERTRANRPT":
+                    _rpt = new ExRptComMarkerTran(__valCollect);
+                    break;
+                //借貸現況列表
+                case "RCOMMARKERLSTRPT":
+                    _rpt = new ExRptComMarkerLst(__valCollect);
+                    break;
+                //借貸還款列表
+                //case "RCOMMARKERLSTTRANRPT":
+                //    _rpt = new ExRptMarkerLstTran(__valCollect);
+                //    break;
+                //借貸歸還類別報表
+                case "RCOMMARKRETTYLSTRPT":
+                    _rpt = new ExRptComMarkerReturnTypeList(__valCollect);
                     break;
                 #endregion
 
@@ -177,6 +203,20 @@ namespace RollsMary.Data.Infos {
                 // 會籍部綜合報表        
                 case "RMEMBERSHIPCOMPLEXRPT":
                     _rpt = new ExRptMembershipComplex(__valCollect);
+                    break;
+                #endregion
+
+                #region 會籍部報表(RMEMBERSHIPRPT)
+                // 2019-10-08 OP#28419 Add 報表: 食津累數報表->會籍部報表  
+                case "RMEMBERSHIPRPT":
+                    _rpt = new ExRptMembership(__valCollect);
+                    break;
+                #endregion
+
+                #region 月結總積分報表(RMONTHTOTALPOINTRPT)
+                // 2019-11-07 OP#34731 Add 報表: 食津累數報表->月結總積分報表  
+                case "RMONTHTOTALPOINTRPT":
+                    _rpt = new ExRptMonthTotalPoint(__valCollect);
                     break;
                 #endregion
 
@@ -388,6 +428,14 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAgentNegativeStore(__valCollect);
                     break;
                 #endregion
+                #region 戶口狀態變動報表(AGENTSTATUSRPT)
+                case "AGENTSTATUSRPT":
+                    _rpt = new ExRptAgentStatus(__valCollect);
+                    // _rtnArr = ExportRptAgentInfo(pIsReturnStream);
+                    break;
+
+
+                #endregion
 
                 #region 戶口身份級別報表(RAGENTLEVELINFORPT)
                 case "RAGENTLEVELINFORPT":
@@ -427,8 +475,19 @@ namespace RollsMary.Data.Infos {
                 case "CALAGENTTYPERPT":
                     _rpt = new ExRptCalAgentType(__valCollect);
                     break;
+                // 客戶備註報表
+                case "AGENTREMARKHIS":
+                    _rpt = new ExRptAgentRemarkHis(__valCollect);
+                    break;
 
-                #endregion 
+                #endregion
+
+                #region 操作日誌報表(RAGENT_AGENTPROFILELOG_RPT)
+                // 2019-07-12 OP#31598 Add 報表: 股東下線設定->操作日誌報表  
+                case "RAGENT_AGENTPROFILELOG_RPT":
+                    _rpt = new ExRptAgentProfileLog(__valCollect);
+                    break;
+                #endregion
 
                 #region 賬房銀頭報表(RCOUNTERBALAUDITRPT)
                 //賬房銀頭報表
@@ -490,6 +549,14 @@ namespace RollsMary.Data.Infos {
 
                 #endregion GrpReport_RoveTranReprt
 
+                //2019-10-14 Add OP#34160, FEATURE 巨額交易報告書()
+                #region 巨額交易資料報表Rove(RROVETRANDETAILRPT)
+                //巨額交易資料報表Rove                 
+                case "RROVETRANDETAILRPT":
+                    _rpt = new ExRptRoveTranDetail(__valCollect);
+                    break;
+                #endregion 
+
                 #region 私營報表(ROPERATEEXTERNALRPT)
 
                 //私營報表                  --ok
@@ -497,6 +564,17 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptOperateExternal(__valCollect);
                     //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
                     break;
+
+                #endregion "GrpReport_OperateExternalReport"
+
+                #region 私營報表V2(ROPERATEEXTERNALRPT)
+
+                //私營報表                  --ok
+                case "ROPERATEEXTERNALV2RPT":
+                    _rpt = new ExRptOperateExternalV2(__valCollect);
+                    //  _rtnArr = ExportRptOperateExternal(pIsReturnStream);
+                    break;
+
 
                 #endregion "GrpReport_OperateExternalReport"
 
@@ -602,6 +680,14 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptRemittanceReport(__valCollect);
                     //_rtnArr = ExportRptRemittance(pIsReturnStream);
                     break;
+                case "RREMITTANCERPTV2":
+                    _rpt = new ExRptRemittanceReportV2(__valCollect);
+                    //_rtnArr = ExportRptRemittance(pIsReturnStream);
+                    break;
+                case "RREMITTANCERPTV2Cage":
+                    _rpt = new ExRptRemittanceReportV2_Cage(__valCollect);
+                    //_rtnArr = ExportRptRemittance(pIsReturnStream);
+                    break;
 
                 #endregion GrpReport_Remittance
 
@@ -633,11 +719,27 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-                #region 枱號跟單人報表(RIOUPENASETTLERPT)
+                #region 枱號跟單人報表(RTABLEFOLLOWERRPT)
                 // 枱號跟單人報表
                 case "RTABLEFOLLOWERRPT":
                     _rpt = new ExRptTableFollower(__valCollect);
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
+                    break;
+                #endregion
+
+                #region 埸面跟單人報表(RIOUPENASETTLERPT)
+                // 埸面跟單人報表
+                case "RPITTRANFOLLOWERRPT":
+                    _rpt = new ExRptPitFollower(__valCollect);
+                    //  _rtnArr = ExportRptFollower(pIsReturnStream);
+                    break;
+                #endregion
+
+                #region 埸面接觸報表(RIOUPENASETTLERPT)
+                // 埸面接觸報表
+                case "RPITCONTACTRPT":
+                    _rpt = new ExRptPitContact(__valCollect);
+                    //  _rtnArr = ExRptPitContact(pIsReturnStream);
                     break;
                 #endregion
 
@@ -703,6 +805,14 @@ namespace RollsMary.Data.Infos {
                 // MD - 殺數報表V3 RMDWINLOSSRPTV3
                 case "RMDWINLOSSRPTV3":
                     _rpt = new ExRptMDWinLossV3(__valCollect, "EXCEL");
+                    break;
+                // MD - 殺數報表V4 RMDWINLOSSRPTV4
+                case "RMDWINLOSSRPTV4":
+                    _rpt = new ExRptMDWinLossV4(__valCollect, "EXCEL");
+                    break;
+                // MD - 客戶報表V2 RMDWINLOSSRPTV5
+                case "RMDWINLOSSRPTV5":
+                    _rpt = new ExRptMDWinLossV5(__valCollect, "EXCEL");
                     break;
                 // MD - 客戶數據表 
                 case "RAGENTDATARPT":
@@ -794,6 +904,38 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region e城
+                //日結報表(e城)
+                case "RETELEBTDAILYRPTSCMV3":
+                    _rpt = new ExRptTelebetDailySCMv3(__valCollect);
+                    break;
+                //太陽城錢包出入數 (e城) 報表
+                case "TELEBWALLETTRAN_SCMV3_RPT":
+                    _rpt = new ExRptTelebWalletTran_SCMv3(__valCollect);
+                    break;
+
+                //e城點數轉移 報表
+                case "TELEBETTRANTRANSFERFUND_SCMV3_RPT":
+                    _rpt = new ExRptTelebetTranTransferFundSCMV3(__valCollect);
+                    break;
+                //E城報表
+                case "RETELEBTSCMV3RPT":
+                    _rpt = new ExRptTelebetSCMv3(__valCollect);
+                    break;
+                //E城轉碼月結報表
+                case "RETELEBETROLLINGSUMSCMV3RPT":
+                    _rpt = new ExRptTelebetRollingSumSCMv3(__valCollect);
+                    break;
+                //E城好E投結餘點報表
+                case "RTELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT":
+                    _rpt = new ExRTelebWalletTranRemainAmountSCMv3(__valCollect);
+                    break;
+                //水錢(e城) 報表
+                case "RTELEBETTIPSSCMV3RPT":
+                    _rpt = new ExRptTelebetTipsSCMv3(__valCollect);
+                    break;
+
+                #endregion
                 case "RAGENTPOINTDTL":
                     _rpt = new Report.ExpenseReport.ExRptAgentPointDtl(__valCollect);
                     break;
@@ -833,7 +975,7 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptSettleItemSet(__valCollect);
                     // _rtnArr = ExportAtRptSettleItemSet(pIsReturnStream);
                     break;
-                // 月結出總量表            --ok
+                // 月結出糧總表            --ok
                 case "RSALARYSETTLELSTRPT":
                     _rpt = new ExRptSalarySettlementLst(__valCollect);
                     // _rtnArr = ExportAtRptSalarySettlementLst(pIsReturnStream);
@@ -846,6 +988,10 @@ namespace RollsMary.Data.Infos {
                 // 未出糧報表
                 case "ROUTSTANDINGCOMMISSIONRPT":
                     _rpt = new ExRptOutstandingCommission(__valCollect);
+                    break;
+                // M特批佣金報表
+                case "REXTRACOMMISSIONBYIOURPT":
+                    _rpt = new ExRptExtraCommissionByIOU(__valCollect);
                     break;
                 // 月結->出糧管理->碼佣糧單
                 case "rSalarySummary":
@@ -981,6 +1127,11 @@ namespace RollsMary.Data.Infos {
                 case "RACCTYPEUPDNRPT":
                     _rpt = new ExRptAccTypeUpDn(__valCollect);
                     // _rtnArr = ExportRptAccTypeUpDn(pIsReturnStream);
+                    break;
+
+                //2019-10-24 OP#34547 查詢-->大額名單報表 ->列印
+                case "RHIGHDEPOSITAGENTLSTRPT":
+                    _rpt = new ExRptHighDepositAgent(__valCollect);
                     break;
 
                 // 有消費沒轉碼戶口列表
@@ -1123,6 +1274,9 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptLineGrpRollingReport(__valCollect);
                     break;
 
+                case "RREMITTANCETRANLISTREPORT":
+                    _rpt = new ExRptRemittanceTranListReport(__valCollect);
+                    break;
                 #endregion Accounting Report
 
                 #region GrpReport_Operate
@@ -1151,6 +1305,11 @@ namespace RollsMary.Data.Infos {
                     } else {
                         _rpt = new ExRptOperateCapitalTranMonthlyReport(__valCollect);
                     }
+                    break;
+
+                // 營運系統-->營運報表
+                case "ROPERATERPT":
+                    _rpt = new ExRptOperateReport(__valCollect);
                     break;
                 #endregion GrpReport_Operate
 
@@ -1293,9 +1452,17 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptMDAgentInfo(__valCollect);
                     break;
                 #endregion
+
+                #region 客戶背景資料報告查詢報表(記錄查詢過的員工)
+                case "MDAGENTINFOENQUIRYHISTORYRPT":
+                    _rpt = new ExRptMDAgentInfoEnquiryHistory(__valCollect);
+                    break;
+                #endregion
+
                 #region MD戶口批量編輯Sample
                 //MDAGENTINFO
                 case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
+                case "ExVIPAGENTFOLLOWMOVEMENTDTL_Template":
                     _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
                     break;
                 #endregion
@@ -1306,6 +1473,14 @@ namespace RollsMary.Data.Infos {
 
                     break;
 
+                #endregion
+
+                #region KPI 業績佣金設置 Template / KPI 職級佣金佔成設定 Template / KPI回M及開發目標設定
+                case "ExKPICommSet_Template": // KPI 業績佣金設置
+                case "ExKPIRoleCommSet_Template": // KPI 職級佣金佔成設定
+                case "ExKPITeamTargetCommSet_Template": // KPI回M及開發目標設定
+                    _rpt = new ExAllKPICommSetTemplate(__valCollect);
+                    break;
                 #endregion
 
                 #region 回M佣金報表
@@ -1322,10 +1497,35 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region MD戶口週期跟進
+                case "MDPERIODFOLLOW":
+                    _rpt = new ExRptMDPeriodFollow(__valCollect);
+                    break;
+                #endregion
+
                 #region MD約會/接觸報表
                 case "RMDCONTACTTRANLSTRPT":
                     _rpt = new ExRptMDContactTranList(__valCollect);
                     break;
+                #endregion
+
+                #region VIP水錢/服務/見客/工作 記錄報表
+                case "ROLLTRANINTOUCHRPT": //見客
+                    _rpt = new ExRptRollTranInTouch(__valCollect);
+                    break;
+
+                case "VIPSERVICERECORDRPT": //VIP服務記錄報表
+                    _rpt = new ExRptServiceRecord(__valCollect);
+                    break;
+
+                case "VIPREALTIMEWORKRPT": //VIP工作記錄報表
+                    _rpt = new ExRptRealTimeWorkRecord(__valCollect);
+                    break;
+
+                case "VIPTIPSTRANRPT": //水錢
+                    _rpt = new ExRptTipsTranReport(__valCollect);
+                    break;
+
                 #endregion
 
                 #region KPI報表
@@ -1333,20 +1533,124 @@ namespace RollsMary.Data.Infos {
                     _rpt = new KPIMDACHIEVEMENTDTLRPT(__valCollect);
                     break;
 
+
                 case "KPIMDMARKERDTLRPT": //MD MARKER 明細報表
-                    _rpt = new KPIMDMARKERDTLRPT(__valCollect);
+                    _rpt = new KPIMDMARKERDTLRPT(__valCollect, "");
+                    break;
+                case "KPIMDMARKERDTLRPT_OP": //MD MARKER 明細報表
+                    _rpt = new KPIMDMARKERDTLRPT(__valCollect, "Y");
                     break;
 
                 case "KPIMDCOMMISSIONDTLRPT": //MD佣金明細報表
-                    _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect);
+                    _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect, "");
                     break;
-
+                case "KPIMDCOMMISSIONDTLRPT_OP": //MD佣金明細報表(營運)
+                    _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect, "Y");
+                    break;
                 case "KPIMDCOMMISSIONSUMMARYRPT": //MD佣金總表
                     _rpt = new KPIMDCOMMISSIONSUMMARYRPT(__valCollect);
                     break;
 
+                case "KPIMDAGENTYEARMTHRETURNLOSTRPT": //KPI 週期回頭及流失戶口報表
+                    _rpt = new ExRptAgentYearMthReturnLostRpt(__valCollect);
+                    break;
+
                 #endregion
 
+                #region 尊悅會升降級報表(AGENTACCTYPEGUPDOWNLEVELRPT)
+                // 2019-10-10 OP#31166 Add 報表: MD報表->尊悅會升降級報表  
+                case "AGENTACCTYPEGUPDOWNLEVELRPT":
+                    _rpt = new ExRptAgentAccTypeGUpDownLevel(__valCollect);
+                    break;
+                #endregion
+
+                #region 尊悅卡（內部條件）報表(RAGENTACCTYPEGINTERNALCONDRPT)
+                // 2019-11-18 OP#34955 Add 報表: MD報表->尊悅卡（內部條件）報表  
+                case "RAGENTACCTYPEGINTERNALCONDRPT":
+                    _rpt = new ExRptAgentAccTypeGInternalCond(__valCollect);
+                    break;
+                #endregion
+
+                #region 特批開戶報表
+                case "RAGENTSPECIALCREATERPT": //特批開戶報表
+                    _rpt = new ExRptAgentSpecialCreate(__valCollect);
+                    break;
+                #endregion
+                #region 業績歸屬報表
+                case "MDCOMMFOLLOWRPT": //業績歸屬報表
+                    _rpt = new ExRptMDCOMMRpt(__valCollect);
+                    break;
+                #endregion
+
+                #region MD 批額轉碼倍數報表
+                case "KPIMDCREDITROLLINGRATIORPT": //MD 批額轉碼倍數報表
+                    _rpt = new ExRptCreditRollingRatioRpt(__valCollect);
+                    break;
+                #endregion
+
+                #region MD 組別管理業績數據報表
+                case "MDTEAMACHIEVEDATARPT": //MD 組別管理業績數據報表
+                    _rpt = new ExRptTeamAchieveData(__valCollect);
+                    break;
+                #endregion
+
+
+                #region VIP飯局/約會/應酬報表
+                case "VIPCONTACTTRANRPT":
+                    _rpt = new ExRptCRMContactTran(__valCollect);
+                    break;
+                #endregion
+
+                #region VIP見客管理報表
+                case "VIPROllTRANINTOUCHMANAGEMENTRPT":
+                    _rpt = new ExRptRollTranInTouchManagement(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 玩家出碼及上下數報表
+                case "POKERAGENTROLLANDWINLOSSRPT":
+                    _rpt = new ExRptPokerAgentRollAndWinLoss(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 上下數月結總表
+                case "POKERMTHWINLOSSRPT":
+                    _rpt = new ExRptPokerMthWinLoss(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 出碼總數表
+                case "POKERAGENTTOTALROLLING":
+                    _rpt = new ExRptRptPokerTotalRolling(__valCollect);
+                    break;
+                #endregion
+
+                #region Poker 簽碼戶口及上線佣金報表
+                case "POKERAGENTANDUPLVLAGENTCOMMAMT":
+                    _rpt = new ExRptPokerAgentAndUpLvlAgentCommAmt(__valCollect);
+                    break;
+                #endregion
+
+
+                #region 
+                case "POKERCOUNTERBAL":
+                    _rpt = new ExRptRptPokerCounterBal(__valCollect);
+                    break;
+                #endregion
+
+                #region 一條龍服務管理
+                case "rRollingCenterListReport":
+                    _rpt = new ExRptRollingCenterListReport(__valCollect);
+                    break;
+                #endregion
+
+                #region 黑名單報表 
+                //OP#26107,2019-08-26 黑名單報表
+                case "RCUSTBLACKLISTTRANLOGRPT":
+                    _rpt = new ExRptBlackListTranLog(__valCollect);
+                    break;
+                #endregion
+				
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);
@@ -1361,4 +1665,6 @@ namespace RollsMary.Data.Infos {
 
         #endregion "Excel Entrance"
     }
+
+
 }

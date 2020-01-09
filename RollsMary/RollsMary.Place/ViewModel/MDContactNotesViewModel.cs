@@ -357,6 +357,7 @@ namespace RollsMary.Place.ViewModel {
 
         private async void SaveData() {
             GetMDContactNotesLstResult _model = MDContactNotesLstResult.FirstOrDefault();
+            var _IsEditByMDFollow = 'N';
             //_model.wTravelPeriodFromDt = MDContactNotesLst.Select(s => s.wTravelPeriodFromDt).FirstOrDefault();
             //_model.wTravelPeriodToDt = MDContactNotesLst.Select(s => s.wTravelPeriodToDt).FirstOrDefault();
             _model.wMDUpdBy = base.UpdateUserRid ?? 0;
@@ -367,6 +368,7 @@ namespace RollsMary.Place.ViewModel {
                 _model.wOnSiteContactBy = _model.wMDUpdBy;
             } else {
                 _model.wMDFollowBy = _model.wMDUpdBy;
+                _IsEditByMDFollow = 'Y';
             }
             _model.wOnSiteContactBy = _model.wOnSiteContactBy ?? 0;
             _model.wMDFollowBy = _model.wMDFollowBy ?? 0;
@@ -392,6 +394,7 @@ namespace RollsMary.Place.ViewModel {
             SetProcessMDContactNotesRt _rt = new SetProcessMDContactNotesRt();
             _rt.pLst = pLst.ToArray();
             _rt.pDltLst = pDtlLst.ToArray();
+            _rt.pIsEditbyMDFollow = _IsEditByMDFollow;
             _rt.bActionType = _model.wMDContactRID == null ? 'I' : 'U';
             _rt.bMainCompNo = LoginInfo.wCompMainNo;
 

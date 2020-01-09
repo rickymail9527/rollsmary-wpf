@@ -60,6 +60,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         private TextBox __tbAgentCode;
         private string __focusTextBox = string.Empty;
+        private bool __needAuth = false;
         #endregion
 
         public SettleItemSetLstViewModel(ISettlementRepository pRepository) {
@@ -614,6 +615,33 @@ namespace RollsMary.Settlement.ViewModel {
                 }
             }
 
+            // OP#29505, 公U佣金條件鎖定 (3.09) 今轉唔上住
+            //if (SettleItemSetLst.Select(s => s.wRollTypeCode).FirstOrDefault() == "CI") {
+            //    foreach (GetSettleItemSetResult s in SettleItemSetLst) {
+            //        // Check 公司佣金係咪0
+            //        if (s.wCompCommRate == 0) {
+            //            __needAuth = true;
+            //            break;
+            //        }
+
+            //        // check 代理佣金率是否高過公司預設
+            //        SettleItemSetDef = GetSettleItemSetDef(s.wCurrCode, s.wChipCode, s.wPlayTypeCode ?? "");
+            //        decimal _commRate = 0;
+            //        _commRate = s.wAgentCodeIn == s.wAgentCodeIn10 ? (s.wCommRate10 ?? 0) : (s.wCommRate02 ?? 0);
+            //        if (SettleItemSetDef != null) {
+            //            if (SettleItemSetDef.wCommRate10 < _commRate) {
+            //                __needAuth = true;
+            //                break;
+            //            }
+            //        }
+            //    }
+
+            //    if (__needAuth) {
+            //        Check_ActionCodeProcess("UPDATE_CI_COMM", new ModelBase(), this.FunctionCd);
+            //        return false;
+            //    }
+            //}
+
             return base.Before_SaveCommand();
         }
 
@@ -635,7 +663,12 @@ namespace RollsMary.Settlement.ViewModel {
             base.Run_SearchCommand();
         }
 
-
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
+            if (pActionType == "UPDATE_CI_COMM") {
+                SaveData();
+            }
+        }
         //public override void Run_ListViewExportCommand(object pListView) {
         //    base.Base_ListViewExport<GetSettleItemSetResult>(pListView);
         //}
@@ -704,7 +737,7 @@ namespace RollsMary.Settlement.ViewModel {
         private async void LoadData() {
             await Task.Run(() => HideColumnSetting());
             //HideColumnSetting();
-
+            __needAuth = false;
             LoadSettleDefSet();
             LoadSettleSet();
         }
@@ -729,7 +762,7 @@ namespace RollsMary.Settlement.ViewModel {
                 //__periodCodeIn = ucYearMth.BindingPeriodCodeIn;
                 string __rollTypeCode = rollTypeCode.wRollTypeCode;
                 //__playTypeCode = SysInfo.IsManilaComp(__pxCompNo) ? playTypeCode.Key : null;
-                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? ChipCodeLst.Where(e => e.wCurrCodeRelate == chipCode).Select(e => e.wChipCode).FirstOrDefault() : null;
+                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? chipCode : null;
                 __currCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) || _locationGrp == "mac01" ? currCode : null;
                 GetSettleItemSetRt _rt = new GetSettleItemSetRt() {
                     pCompNo = __pxCompNo,
@@ -805,7 +838,7 @@ namespace RollsMary.Settlement.ViewModel {
                 //__periodCodeIn = ucYearMth.BindingPeriodCodeIn;
                 string __rollTypeCode = rollTypeCode == null ? "" : rollTypeCode.wRollTypeCode;
                 //__playTypeCode = SysInfo.IsManilaComp(__pxCompNo) ? playTypeCode.Key : null;
-                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? ChipCodeLst.Where(e => e.wCurrCodeRelate == chipCode).Select(e => e.wChipCode).FirstOrDefault() : null;
+                __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? chipCode : null;
                 __currCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) || _locationGrp == "mac01" ? currCode : null;
                 string _status = _spvm.UcList3VM.SelectedItem.Key;
                 string _agentCodeIn = (_spvm.UcAgentCodeVM.AgentData != null) ? _spvm.UcAgentCodeVM.wAgentCodeIn : "";
@@ -1089,7 +1122,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private async void SaveData() {
-
+            __needAuth = false;
             if (SettleItemSetLst != null) {
                 foreach (var item in SettleItemSetLst) {
                     var _current = __SettleItemSetTot.Where(s => s.RowID == item.RowID).FirstOrDefault();
@@ -1219,28 +1252,31 @@ namespace RollsMary.Settlement.ViewModel {
                 14 <-- (股東,代理) 回現金%
                 16 <-- 澳門結算
 
-                HideColumns:
+                HideColumns: 2019-08-08 12:44:51 加了第4列, HideColumns後面的都要往後加 1
                 1  <-- 籌碼代號
                 2  <-- 貨幣
                 3  <-- 投注方法
-                5  <-- txtAgentCode08D
-                13 <-- 公司
-                18 <-- 澳門結算
+                6  <-- txtAgentCode08D
+                14 <-- 公司
+                19 <-- 澳門結算
             */
 
             if (SysInfo.IsAllSelectRollModeComp(_spvm.UcCompanyVM.wCompNo)) {
                 // 馬尼拉 case
                 HideColumnsDef = "4,12,14,16";
-                HideColumns = "5,13,18";
+                // HideColumns = "5,13,18";
+                HideColumns = "6,14,19";
             } else {
                 if (_locationGrp == "mac01") {
                     // 澳門 case
                     HideColumnsDef = "0,2,4,12,14,16";
-                    HideColumns = "1,3,5,13,18";
+                    // HideColumns = "1,3,5,13,18";
+                    HideColumns = "1,3,6,14,19";
                 } else {
                     // 非 馬尼拉 & 澳門 case
                     HideColumnsDef = "0,1,2,4,12,13";
-                    HideColumns = "1,2,3,5,13";
+                    //HideColumns = "1,2,3,5,13";
+                    HideColumns = "1,2,3,6,14";
                 }
             }
 
@@ -1249,8 +1285,11 @@ namespace RollsMary.Settlement.ViewModel {
                 HideColumnsDef = HideColumnsDef.Replace(",4", "");
                 HideColumnsDef = HideColumnsDef.Replace(",12", "");
 
-                HideColumns = HideColumns.Replace(",5", "");
-                HideColumns = HideColumns.Replace(",13", "");
+                //HideColumns = HideColumns.Replace(",5", "");
+                //HideColumns = HideColumns.Replace(",13", "");
+
+                HideColumns = HideColumns.Replace(",6", "");
+                HideColumns = HideColumns.Replace(",14", "");
             }
 
             // Roll Type 現金 case 出返
@@ -1269,7 +1308,7 @@ namespace RollsMary.Settlement.ViewModel {
                 __pxCageCodeIn = _spvm.UcCompanyVM.wCageCodeIn;
             }
             //__playTypeCode = SysInfo.IsManilaComp(__pxCompNo) ? playTypeCode.Key : null;
-            __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? ChipCodeLst.Where(e => e.wCurrCodeRelate == chipCode).Select(e => e.wChipCode).FirstOrDefault() : null;
+            __chipCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) && !string.IsNullOrEmpty(chipCode) ? chipCode : null;
             __currCode = SysInfo.IsAllSelectRollModeComp(__pxCompNo) ? currCode : null;
             string _status = _spvm.UcList3VM.SelectedItem.Key;
             string _agentCodeIn = (_spvm.UcAgentCodeVM.AgentData != null) ? _spvm.UcAgentCodeVM.wAgentCodeIn : "";

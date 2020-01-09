@@ -24,5 +24,15 @@
         public long wBPlayTranRID { get; set; }
 
         public string wCurrCode { get; set; }
+
+        public decimal wCapital { get; set; }
+
+        public decimal wRatio { get; set; }
+
+        public string wSourceCurrCode { get; set; }
+
+        public string wIsAddCapital { get; set; }
+
+        public string wChipCode { get; set; }
     }
 }

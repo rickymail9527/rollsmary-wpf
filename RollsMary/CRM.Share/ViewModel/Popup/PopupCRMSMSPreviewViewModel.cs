@@ -5,6 +5,7 @@ using RollsMary.Base.BaseService;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -31,12 +32,11 @@ namespace CRM.Share.ViewModel.Popup {
         private Int64 __ReferRid = 0;
         private string __ReferData = string.Empty;
         private bool _isSendToSunProple;
+        private bool _isFirstLoad = true;
 
         //private DateTime? __SMSActionDt;
         private string __action = string.Empty;
 
-        private List<RollsMary.Share.Models.SMS.eSMSExten> __eSMSLst = new List<RollsMary.Share.Models.SMS.eSMSExten>();
-        private List<RollsMary.Share.Models.SMS.eSMSMessage> __smsMsgLst = new List<RollsMary.Share.Models.SMS.eSMSMessage>();
         private List<GetSMSTemplateByPrefixResult> __smsTemplateLst = new List<GetSMSTemplateByPrefixResult>();
         private string __Guid = string.Empty;
         private string __agentCodeIn = "";
@@ -44,7 +44,7 @@ namespace CRM.Share.ViewModel.Popup {
         // Send SunPeople需要用到戶口，SMS不需要
         // 保存一份緩存 
         GetAgentByAgentCodeResult __agent;
-        private string AgentCodeDisplayName => __agent == null ? null : $"{Lang.txtSMSAgentCode}{__agent.wAgentCode} {__agent.wCName}";
+        private string AgentCodeDisplayName => __agent == null ? null : $"[{__agent.wAgentCode_Display}](rollsmary://{__agent.wAgentCodeIn}){__agent.wCName}";
 
         public PopupCRMSMSPreviewViewModel() {
             //SendCommand = new RelayCommand(OnSendCommand);
@@ -85,6 +85,12 @@ namespace CRM.Share.ViewModel.Popup {
         public Visibility IsExtraNumberVisible {
             get { return __isExtraNumberVisible; }
             set { Set(() => IsExtraNumberVisible, ref __isExtraNumberVisible, value); }
+        }
+
+        private Visibility __isAgentAuthTelVisible;
+        public Visibility IsAgentAuthTelVisible {
+            get { return __isAgentAuthTelVisible; }
+            set { Set(() => IsAgentAuthTelVisible, ref __isAgentAuthTelVisible, value); }
         }
 
 
@@ -180,6 +186,14 @@ namespace CRM.Share.ViewModel.Popup {
             set { Set(() => SMSTemplateByPrefixData, ref __SMSTemplateByPrefixData, value); }
         }
 
+        private ObservableCollection<GetAgentAuthTelByCodeInResult> __agentAuthTelListData;
+
+        public ObservableCollection<GetAgentAuthTelByCodeInResult> AgentAuthTelListData {
+            get { return __agentAuthTelListData; }
+            set { Set(() => AgentAuthTelListData, ref __agentAuthTelListData, value); }
+        }
+
+
         private GetSMSHistoryResult _SMSHistoryRec;
 
         public GetSMSHistoryResult SMSHistoryRec {
@@ -191,9 +205,22 @@ namespace CRM.Share.ViewModel.Popup {
                 SelectedTemplateType = SMSHistoryRec.wType;
                 SelectedLang = CountryCodeToLangCode(SMSHistoryRec.wLang);
                 if (!__SmsTemplateType.ToString().ToUpper().Contains("REFUND")) {
-                    wMessage = CountryCodeToLangCode(SMSHistoryRec.wMessage);
+                    // 用歷史記錄重發SMS，要將SMS嘅戶口鏟走佐佢
+                    wMessage = this.Trim(CountryCodeToLangCode(SMSHistoryRec.wMessage), this.AgentCodeDisplayName);
+                    if (wMessage.Contains(Lang.txtTitle_MDFollow)) {
+                        string[] sArray = wMessage.Split(new string[] { Lang.txtTitle_MDFollow }, StringSplitOptions.RemoveEmptyEntries);
+                        wMessage = sArray[0].TrimEnd(new[] { ' ', '\r', '\n' });
+                    }
                 }
             }
+        }
+
+        private string Trim(string input, string replace) {
+            if (!string.IsNullOrWhiteSpace(input) && !string.IsNullOrWhiteSpace(replace)) {
+                return input.StartsWith(replace) ? Trim(input.Substring(replace.Length).TrimStart(new[] { ' ', '\r', '\n' }), replace) : input;
+            }
+
+            return input;
         }
 
         #endregion Data Binding
@@ -220,6 +247,10 @@ namespace CRM.Share.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                 return false;
             }
+            if (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER && (AgentAuthTelListData == null || AgentAuthTelListData?.Count <= 0 || string.IsNullOrWhiteSpace(string.Join(",", AgentAuthTelListData.Select(s => s.wTel))))) {
+                ShowMessage(DialogType.Error, Lang.msgInfoIVRMissingTelExt);
+                return false;
+            }
             return base.Before_SMSCommand();
         }
 
@@ -234,7 +265,8 @@ namespace CRM.Share.ViewModel.Popup {
             //Set_CommandEnable(CommandLst.SMSCommand, true);
 
             IsVisWarningMsg = Visibility.Collapsed;
-            IsTelNoVisible = ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_INVENTORY_PURCHASE ? Visibility.Collapsed : Visibility.Visible;
+            IsTelNoVisible = (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_INVENTORY_PURCHASE || ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER) ? Visibility.Collapsed : Visibility.Visible;
+            IsAgentAuthTelVisible = ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER ? Visibility.Visible : Visibility.Collapsed;
             SelectedTemplateType = "";
             string _templateType = "";
             if (ParamIn.bPageActionType != null && (!string.IsNullOrEmpty(ParamIn.bRefNo) || !string.IsNullOrEmpty(ParamIn.bGuid))) {
@@ -263,7 +295,20 @@ namespace CRM.Share.ViewModel.Popup {
                 }
 
                 // Default Language
-                __SmsLang = "zh-TW";
+                if (ParamIn.bRefNo == "SMS_CRM_PURCHASE_REMINDER" && !string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
+                    var _rp = __repository.GetSMSLangByAgentCodeIn(new GetSMSLangByAgentCodeInRt() { pAgentCodeIn = ParamIn.bAgentCodeIn });
+                    if (_rp?.wRecordCount > 0)
+                        __SmsLang = _rp.wLst.FirstOrDefault().wLangCd;
+                    if (__SmsLang == "jp-JP" || __SmsLang == "th-TH")
+                        __SmsLang = "en-US";
+                    var _telRp = __repository.GetServiceCounterDeptTel(new GetServiceCounterDeptTel_ShareRt() { pRowID = LoginInfo.wServiceCounterRid, pDeptCd = "MEMBER" });
+                    if (_telRp.wLst.Count() > 0)
+                        __ReferData = _telRp.wLst.FirstOrDefault().wServiceCounterTel;
+
+                } else {
+                    __SmsLang = "zh-TW";
+                }
+
                 //------------------------------------------------------
                 LoadTemplateType(__SmsTemplateMainTypeKey);
                 if (ParamIn.bRefNo == "SMS_CRM_HOTELCHANGE") {
@@ -432,8 +477,34 @@ namespace CRM.Share.ViewModel.Popup {
                         wEName = _sms.wAgentEName,
                         wAgentCodeIn = _sms.wAgentCodeIn,
                         wAgentCode = _sms.wAgentCode,
-                        wTelSMS = _sms.wTelNo
+                        wTelSMS = _sms.wTelNo,
+                        wAgentCode_Display = _sms.wAgentCode_Display
                     };
+
+                    if (IsAgentAuthTelVisible == Visibility.Visible && _isFirstLoad) {
+                        if (!string.IsNullOrEmpty(__agentCodeIn)) {
+                            GetAgentAuthTelByCodeInRp _agentRp = __repository.GetAgentAuthTelByCodeIn(new GetAgentAuthTelByCodeInRt() { pAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
+                            if (_agentRp.wLst?.Count() > 0) {
+                                AgentAuthTelListData = new ObservableCollection<GetAgentAuthTelByCodeInResult>(_agentRp.wLst);
+                            }
+                        }
+                        //庫存採購 短訊預覽界面 添加貨到通知人
+                        if (!string.IsNullOrWhiteSpace(ParamIn.bMsg)) {
+
+                            GetAgentAuthTelByCodeInResult _rec = new GetAgentAuthTelByCodeInResult() {
+                                wAuthIdentityName = "",
+                                wCName = ParamIn.bMsg,
+                                wTel = string.IsNullOrWhiteSpace(_sms?.wTelNo) ? "" : _sms.wTelNo
+                            };
+
+                            if (AgentAuthTelListData == null)
+                                AgentAuthTelListData = new ObservableCollection<ShareService.GetAgentAuthTelByCodeInResult>();
+
+                            AgentAuthTelListData.Add(_rec);
+                        }
+                        _isFirstLoad = false;
+                    }
+
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgErrSMS + ex.Message);
@@ -479,13 +550,20 @@ namespace CRM.Share.ViewModel.Popup {
             string _smsStatusBase = string.Empty;
             string _smsMessage = string.Empty;
             string _sendNumber = string.Empty;
+            List<RollsMary.Share.Models.SMS.eSMSExten> __eSMSLst = new List<RollsMary.Share.Models.SMS.eSMSExten>();
+            List<RollsMary.Share.Models.SMS.eSMSMessage> __smsMsgLst = new List<RollsMary.Share.Models.SMS.eSMSMessage>();
 
             //char? _smsSingleRoom = 'N';
             _smsMessage = wMessage;
             _smsStatusBase = _smsStatus = __action;
             List<RollsMary.Share.Models.SMS.eSMSTelDtl> _agentTelList = new List<RollsMary.Share.Models.SMS.eSMSTelDtl>();
             _sendNumber = wExtraNumber;
-            _sendNumber += (!string.IsNullOrEmpty(wExtraNumber) && !string.IsNullOrEmpty(wExtraTelNo)) ? "," + wExtraTelNo : wExtraTelNo;
+            if (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER) {
+                _sendNumber = string.Join(",", AgentAuthTelListData.Select(s => s.wTel));
+            } else {
+                _sendNumber += (!string.IsNullOrEmpty(wExtraNumber) && !string.IsNullOrEmpty(wExtraTelNo)) ? "," + wExtraTelNo : wExtraTelNo;
+            }
+
             if (!string.IsNullOrEmpty(_sendNumber)) {
                 string[] extraNumberLst = _sendNumber.Split(',');
                 foreach (string number in extraNumberLst) {
@@ -551,133 +629,144 @@ namespace CRM.Share.ViewModel.Popup {
                 pDataSMSTelDtl = _eSMSTelDtlLst
             };
 
-            RollsMary.SMS.ViewModel.SMSProcess sms = new RollsMary.SMS.ViewModel.SMSProcess();
             string _u = string.Empty;
-            _u = await sms.SendSMS(_rt);
+            _u = await SendSMS(_rt);
 
-            //酒店房間和房間相關的其他消費要發送到sunpeople 其他訂務不要發送到sunpeople
-            if (ParamIn?.bRefNo != null && (ParamIn.bRefNo.Contains("SMS_CRM_RESTAURANT") || ParamIn.bRefNo.Contains("SMS_CRM_FERRY") || ParamIn.bRefNo.Contains("SMS_CRM_HELI")
+            if (ParamIn.bPageActionType?.ToString() != SMSTemplateType.SMS_CRM_PURCHASE_REMINDER) {
+                //酒店房間和房間相關的其他消費要發送到sunpeople 其他訂務不要發送到sunpeople
+                if (ParamIn?.bRefNo != null && (ParamIn.bRefNo.Contains("SMS_CRM_RESTAURANT") || ParamIn.bRefNo.Contains("SMS_CRM_FERRY") || ParamIn.bRefNo.Contains("SMS_CRM_HELI")
                 || ParamIn.bRefNo.Contains("SMS_CRM_SHOW") || ParamIn.bRefNo.Contains("SMS_CRM_AIRTICK") || ParamIn.bRefNo.Contains("SMS_CRM_PRIVATEPLANE")
                 || ParamIn.bRefNo.Contains("SMS_CRM_LEADING") || ParamIn.bRefNo.Contains("SMS_CRM_VISA") || ParamIn.bRefNo.Contains("SMS_CRM_PICKUP") || ParamIn.bRefNo.Contains("SMS_CRM_TRAVELPACKAGE")
                 || ParamIn.bRefNo.Contains("SMS_CRM_TOURGUID") || ParamIn.bRefNo.Contains("SMS_CRM_CHECKIN"))) {
 
-                _isSendToSunProple = false;
-
-            } else if (ParamIn.bRefNo.Contains("SMS_CRM_ADDITIONALEXPENSES")) {
-                //其他消費要判斷是否是房間的其他消費，如果是就要添加發送到 sunpeople 否則不用
-                if (ParamIn?.bMsg != null && Convert.ToInt64(ParamIn.bMsg) > 0)
-                    _isSendToSunProple = true;
-                else
                     _isSendToSunProple = false;
-            } else {
-                _isSendToSunProple = true;
-            }
 
+                } else if (ParamIn.bRefNo.Contains("SMS_CRM_ADDITIONALEXPENSES")) {
+                    //其他消費要判斷是否是房間的其他消費，如果是就要添加發送到 sunpeople 否則不用
+                    if (ParamIn?.bMsg != null && Convert.ToInt64(ParamIn.bMsg) > 0)
+                        _isSendToSunProple = true;
+                    else
+                        _isSendToSunProple = false;
+                } else {
+                    _isSendToSunProple = true;
+                }
 
-            // 添加發送到 sunpeople 的功能 navin --2018-01-05
-            GetSMSSendToSunPeopleRp _rp = __repository.GetSMSSendToSunPeople(new GetSMSSendToSunPeopleRt() { pReqAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
-            if (_rp != null && _rp.wRecordCount > 0) {
-                string _names = string.Join(",", _rp.wLst.Select(p => p.wADAccount));
-                _eSMSTelDtlLst.Clear();
-                __eSMSLst.Clear();
-                _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = _names, wIsSunPeopleID = 'A' });
+                // 添加發送到 sunpeople 的功能 navin --2018-01-05
+                GetSMSSendToSunPeopleRp _rp = __repository.GetSMSSendToSunPeople(new GetSMSSendToSunPeopleRt() { pReqAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
+                if (_rp != null && _rp.wRecordCount > 0) {
+                    string _names = string.Join(",", _rp.wLst.Select(p => p.wADAccount));
+                    _eSMSTelDtlLst.Clear();
+                    __eSMSLst.Clear();
+                    _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = _names, wIsSunPeopleID = 'A' });
 
-                RollsMary.Share.Models.SMS.eSMSExten _sundata = new RollsMary.Share.Models.SMS.eSMSExten() {
-                    wCompNo = LoginInfo.wCompNo,
-                    wCageCodeIn = LoginInfo.wCageCodeIn,
-                    wLineGrp = LoginInfo.wLineGrp,
-                    wDate = DateTime.UtcNow.AddHours(8),
-                    wCurDateTime = DateTime.UtcNow.AddHours(8),
-                    wMessage = $"{this.AgentCodeDisplayName}\r\n{wMessage}",
-                    wSendGrp = _names,
-                    wAgentLevel = 99,
-                    wRelatedAgentCodeIn = "",
-                    wSendDateTime = DateTime.UtcNow.AddHours(8),
-                    wShift = LoginInfo.wInputShift,
-                    wType = SelectedTemplateType,            //      __SmsTemplateType.ToString(),
-                    wStatus = _smsStatusBase,
-                    wRoomId = null,
-                    wIsSentUpLvl = 'N',
-                    wBatchNo = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_TRAN_BATCHNO),
-                    wReferRid = __ReferRid,
-                    wActionDt = null,  //__SMSActionDt,
-                    wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.UtcNow.AddHours(8),
-                    wSendType = "MANAGE"
-                };
-
-                __eSMSLst.Add(_sundata);
-
-                if (_isSendToSunProple) {
-                    //--- 添加 group 的 Dtl 從 db 讀取 sunpeople 的 group id 會靈活很多
-                    string _manageSMSType = "SMS_CRM_MDFOLLOW_SUNPEOPLE";
-                    List<CRM_GetUsrSMSGroupBySMSTypeResult> _GetUsrSMSGroupBySMSTypeLst = new List<CRM_GetUsrSMSGroupBySMSTypeResult>();
-                    _GetUsrSMSGroupBySMSTypeLst = __repository.CRM_GetUsrSMSGroupBySMSType(new CRM_GetUsrSMSGroupBySMSTypeRt() { pType = "MANAGE", pCompNo = 0, pSMSType = _manageSMSType }).wLst?.ToList();
-                    //如有管理層
-                    if (_GetUsrSMSGroupBySMSTypeLst.Count > 0) {
-                        //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
-                        List<CRM_GetUsrSMSTel_ForManageResult> _ManageSMSTelList = new List<CRM_GetUsrSMSTel_ForManageResult>();
-                        _ManageSMSTelList = __repository.CRM_GetUsrSMSTel_ForManage(new ShareService.CRM_GetUsrSMSTel_ForManageRt() { pUserLineGrp = LoginInfo.wLineGrp, pSMSType = _manageSMSType, pLvlAgentCodeIn = __agentCodeIn, pCompNo = LoginInfo.wCompNo }).wLst?.ToList();
-
-                        foreach (var _telRecord in _ManageSMSTelList) {
-                            _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl {
-                                wTelNo = _telRecord.wTel,
-                                wSMSGrp = _telRecord.wSMSGrp,
-                                wIsIntApp = _telRecord.wIsIntApp,
-                                wIsSunPeople = _telRecord.wIsSunPeople,
-                                wIsUOApp = _telRecord.wIsUOApp,
-                                wIsUOSMS = _telRecord.wIsUOSMS
-                            });
+                    //有發送到Sunpeople 跟進人的預訂SMS 都要加上客戶及user的特別code
+                    if (!string.IsNullOrEmpty(__agentCodeIn)) {
+                        wMessage = $"{this.AgentCodeDisplayName}\r\n{wMessage}";
+                        var _followUsr = __repository.GetFollowUsrToSunPeople(new GetFollowUsrToSunPeopleRt() { pAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
+                        if (!string.IsNullOrEmpty(_followUsr)) {
+                            _followUsr = _followUsr.Replace("\\r\\n", "\r\n");
+                            wMessage = $"{wMessage}\r\n{_followUsr}";
                         }
                     }
-                    //--- 添加 group 的 dtl
-                }
-                //為smsdtl的wLang賦值
-                foreach (string _l in _lang) {
-                    foreach (RollsMary.Share.Models.SMS.eSMSTelDtl _agentTel in _eSMSTelDtlLst) {
-                        _agentTel.wLang = _l;
+
+                    RollsMary.Share.Models.SMS.eSMSExten _sundata = new RollsMary.Share.Models.SMS.eSMSExten() {
+                        wCompNo = LoginInfo.wCompNo,
+                        wCageCodeIn = LoginInfo.wCageCodeIn,
+                        wLineGrp = LoginInfo.wLineGrp,
+                        wDate = DateTime.UtcNow.AddHours(8),
+                        wCurDateTime = DateTime.UtcNow.AddHours(8),
+                        wMessage = wMessage,
+                        wSendGrp = _names,
+                        wAgentLevel = 99,
+                        wRelatedAgentCodeIn = "",
+                        wSendDateTime = DateTime.UtcNow.AddHours(8),
+                        wShift = LoginInfo.wInputShift,
+                        wType = SelectedTemplateType,            //      __SmsTemplateType.ToString(),
+                        wStatus = _smsStatusBase,
+                        wRoomId = null,
+                        wIsSentUpLvl = 'N',
+                        wBatchNo = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_TRAN_BATCHNO),
+                        wReferRid = __ReferRid,
+                        wActionDt = null,  //__SMSActionDt,
+                        wUpdBy = base.UpdateUserRid ?? 0,
+                        wUpdDt = DateTime.UtcNow.AddHours(8),
+                        wSendType = "MANAGE"
+                    };
+
+                    __eSMSLst.Add(_sundata);
+
+                    if (_isSendToSunProple) {
+                        //--- 添加 group 的 Dtl 從 db 讀取 sunpeople 的 group id 會靈活很多
+                        string _manageSMSType = "SMS_CRM_MDFOLLOW_SUNPEOPLE";
+                        List<CRM_GetUsrSMSGroupBySMSTypeResult> _GetUsrSMSGroupBySMSTypeLst = new List<CRM_GetUsrSMSGroupBySMSTypeResult>();
+                        _GetUsrSMSGroupBySMSTypeLst = __repository.CRM_GetUsrSMSGroupBySMSType(new CRM_GetUsrSMSGroupBySMSTypeRt() { pType = "MANAGE", pCompNo = 0, pSMSType = _manageSMSType }).wLst?.ToList();
+                        //如有管理層
+                        if (_GetUsrSMSGroupBySMSTypeLst.Count > 0) {
+                            //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
+                            List<CRM_GetUsrSMSTel_ForManageResult> _ManageSMSTelList = new List<CRM_GetUsrSMSTel_ForManageResult>();
+                            _ManageSMSTelList = __repository.CRM_GetUsrSMSTel_ForManage(new ShareService.CRM_GetUsrSMSTel_ForManageRt() { pUserLineGrp = LoginInfo.wLineGrp, pSMSType = _manageSMSType, pLvlAgentCodeIn = __agentCodeIn, pCompNo = LoginInfo.wCompNo }).wLst?.ToList();
+
+                            foreach (var _telRecord in _ManageSMSTelList) {
+                                _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl {
+                                    wTelNo = _telRecord.wTel,
+                                    wSMSGrp = _telRecord.wSMSGrp,
+                                    wIsIntApp = _telRecord.wIsIntApp,
+                                    wIsSunPeople = _telRecord.wIsSunPeople,
+                                    wIsUOApp = _telRecord.wIsUOApp,
+                                    wIsUOSMS = _telRecord.wIsUOSMS
+                                });
+                            }
+                        }
+                        //--- 添加 group 的 dtl
                     }
-                }
+                    //為smsdtl的wLang賦值
+                    foreach (string _l in _lang) {
+                        foreach (RollsMary.Share.Models.SMS.eSMSTelDtl _agentTel in _eSMSTelDtlLst) {
+                            _agentTel.wLang = _l;
+                        }
+                    }
 
-                //__eSMSLst與__smsMsgLst值必須一樣
-                // 把__eSMSLst的數據複製到__smsMsgLst
-                /***********************************************************/
-                __smsMsgLst.Clear();
-                foreach (var item in __eSMSLst) {
-                    __smsMsgLst.Add(new RollsMary.Share.Models.SMS.eSMSMessage {
-                        wMessage = item.wMessage,
-                        wRefRowID = 0
-                    });
-                }
+                    //__eSMSLst與__smsMsgLst值必須一樣
+                    // 把__eSMSLst的數據複製到__smsMsgLst
+                    /***********************************************************/
+                    __smsMsgLst.Clear();
+                    foreach (var item in __eSMSLst) {
+                        __smsMsgLst.Add(new RollsMary.Share.Models.SMS.eSMSMessage {
+                            wMessage = item.wMessage,
+                            wRefRowID = 0
+                        });
+                    }
 
-                foreach (string _l in _lang) {
-                    __smsMsgLst.ForEach(item => item.wLang = _l);
-                }
-                /****************************************************************/
+                    foreach (string _l in _lang) {
+                        __smsMsgLst.ForEach(item => item.wLang = _l);
+                    }
+                    /****************************************************************/
 
-                RollsMary.Share.Models.SMS.SetProcessSMSModel _sunRt = new RollsMary.Share.Models.SMS.SetProcessSMSModel() {
-                    pDataSMS = __eSMSLst,
-                    pDataSMSMsg = __smsMsgLst,
-                    pMainCompNo = LoginInfo.wCompNo,
-                    pDataSMSTelDtl = _eSMSTelDtlLst
-                };
-                _u = string.Empty;
-                _u = await sms.SendSMS(_sunRt);
+                    RollsMary.Share.Models.SMS.SetProcessSMSModel _sunRt = new RollsMary.Share.Models.SMS.SetProcessSMSModel() {
+                        pDataSMS = __eSMSLst,
+                        pDataSMSMsg = __smsMsgLst,
+                        pMainCompNo = LoginInfo.wCompNo,
+                        pDataSMSTelDtl = _eSMSTelDtlLst
+                    };
+                    _u = string.Empty;
+                    _u = await SendSMS(_sunRt);
+                }
+                // end 添加發送到 sunpeople 的功能 navin --2018-01-05
             }
-            // end 添加發送到 sunpeople 的功能 navin --2018-01-05
-
 
             if (_u == "OK") {
                 ShowMessage(DialogType.Information, Lang.txtSendSMSSuccess);
                 base.PopupClose(true);
             } else {
-                ShowMessage(DialogType.Error, Lang.txtSendSMSFail + "\n" + sms.SendSMS(_rt));
+                ShowMessage(DialogType.Error, Lang.txtSendSMSFail + "\n" + _u);
             }
             IsBusy = false;
             IsSendEnable = true;
         }
 
         private async void SendSMSForInventory() {
+            List<RollsMary.Share.Models.SMS.eSMSExten> __eSMSLst = new List<RollsMary.Share.Models.SMS.eSMSExten>();
+            List<RollsMary.Share.Models.SMS.eSMSMessage> __smsMsgLst = new List<RollsMary.Share.Models.SMS.eSMSMessage>();
             var _sendSunPeople = false;
 
             var _rp = __repository.GetSMSSendToSunPeopleForInventory(new GetSMSSendToSunPeopleForInventoryRt() { pReqAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
@@ -697,7 +786,7 @@ namespace CRM.Share.ViewModel.Popup {
                 var _smsStatusBase = __action;
                 var _lang = __langStr.Split(new char[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
                 var _u = string.Empty;
-                var sms = new RollsMary.SMS.ViewModel.SMSProcess();
+                //var sms = new RollsMary.SMS.ViewModel.SMSProcess();
 
                 var _names = string.Join(",", _rp.wLst.Where(item => !string.IsNullOrWhiteSpace(item.wADAccount)).Select(p => p.wADAccount));
                 var _eSMSTelDtlLst = new List<RollsMary.Share.Models.SMS.eSMSTelDtl>();
@@ -730,9 +819,19 @@ namespace CRM.Share.ViewModel.Popup {
 
                 //為smsdtl的wLang賦值
                 foreach (string _l in _lang) {
-                    foreach (var item in _eSMSTelDtlLst) {
-                        item.wLang = _l;
-                    }
+                    _eSMSTelDtlLst.ForEach(item => item.wLang = _l);
+                }
+
+                __smsMsgLst.Clear();
+                foreach (var item in __eSMSLst) {
+                    __smsMsgLst.Add(new RollsMary.Share.Models.SMS.eSMSMessage {
+                        wMessage = item.wMessage,
+                        wRefRowID = 0
+                    });
+                }
+
+                foreach (string _l in _lang) {
+                    __smsMsgLst.ForEach(item => item.wLang = _l);
                 }
 
                 var _sunRt = new RollsMary.Share.Models.SMS.SetProcessSMSModel() {
@@ -741,7 +840,7 @@ namespace CRM.Share.ViewModel.Popup {
                     pMainCompNo = LoginInfo.wCompNo,
                     pDataSMSTelDtl = _eSMSTelDtlLst
                 };
-                _u = await sms.SendSMS(_sunRt);
+                _u = await SendSMS(_sunRt);
 
                 if (_u == "OK") {
                     ShowMessage(DialogType.Information, Lang.txtSendSMSSuccess);
@@ -897,5 +996,6 @@ namespace CRM.Share.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
         }
+
     }
 }

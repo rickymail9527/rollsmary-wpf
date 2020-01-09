@@ -866,6 +866,11 @@ namespace RollsMary.Base.ViewModel {
             Messenger.Default.Send<BtnEnableMessage>(new BtnEnableMessage() { pbutton = "IsEnable" + pCommand.ToString() });
         }
 
+        public void SetCloseCommandEnable(bool isEnable) {
+            _Enable_CloseCommand = isEnable;
+            Messenger.Default.Send<BtnEnableMessage>(new BtnEnableMessage() { pbutton = "IsEnableCloseCommand" });
+        }
+
         public void Set_CommandVisibilty() {
             foreach (CommandLst command in Enum.GetValues(typeof(CommandLst))) {
                 Set_CommandVisibilty(command);
@@ -876,6 +881,10 @@ namespace RollsMary.Base.ViewModel {
             Messenger.Default.Send<BtnVisibleMessage>(new BtnVisibleMessage() { pbutton = "Vis" + pCommand.ToString().Remove(pCommand.ToString().Length - 7, 7) });
             Messenger.Default.Send<BtnVisibleMessage>(new BtnVisibleMessage() { pbutton = "CoreLabel" + pCommand.ToString().Remove(pCommand.ToString().Length - 7, 7) });
             Messenger.Default.Send<BtnVisibleMessage>(new BtnVisibleMessage() { pbutton = "Core" + pCommand.ToString().Remove(pCommand.ToString().Length - 7, 7) + "Source" });
+        }
+
+        public void ReBinding_Command(CommandLst pCommand) {
+            Messenger.Default.Send<BtnCommandMessage>(new BtnCommandMessage() { pbutton = "Core" + pCommand.ToString() });
         }
 
         private void Run_Command(CommandLst pCommand) {

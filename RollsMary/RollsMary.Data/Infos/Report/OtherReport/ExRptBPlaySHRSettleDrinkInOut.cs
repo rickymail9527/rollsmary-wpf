@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pIsTryMonthEnd"] is string) pIsTryMonthEnd = __valCollect["pIsTryMonthEnd"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptBPlaySHRSettleDrinkInOut.xlsx";
 
@@ -36,7 +37,7 @@ namespace RollsMary.Data.Infos.Report {
                 __excel = ExcelFile.Load(_templatePath);
                 //ExcelWorksheet _ws = __excel.Worksheets[0];
 
-                List<GetRptBPlaySHRSettleDrinkInOutResult> _list = _info.GetRptBPlaySHRSettleDrinkInOutResult(pYearMth, pAgentCodeIn, pLocationGrp, pIsTryMonthEnd, pLineGrp);
+                List<GetRptBPlaySHRSettleDrinkInOutResult> _list = _info.GetRptBPlaySHRSettleDrinkInOutResult(pYearMth, pAgentCodeIn, pLocationGrp, pIsTryMonthEnd, pLineGrp, pIncludeInactiveAccount);
 
                 if (_list.Count > 0) {
                     int __LocationCount = _list.Select(x => x.wLocation).Distinct().Count();

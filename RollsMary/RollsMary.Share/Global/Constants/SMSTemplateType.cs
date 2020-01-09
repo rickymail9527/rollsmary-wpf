@@ -91,6 +91,7 @@
         public const string SMS_FOREIGN_ADDCAPITAL = "SMS_FOREIGN_ADDCAPITAL";
         public const string SMS_FOREIGN_SETTLE_CU = "SMS_FOREIGN_SETTLE_CU";
         public const string SMS_FOREIGN_SETTLEPROCESS = "SMS_FOREIGN_SETTLEPROCESS";
+        public const string SMS_FOREIGN_OPENCONTADDCAPITAL = "SMS_FOREIGN_OPENCONTADDCAPITAL";
 
         //BP Play
         public const string SMS_BPLAY_OPEN = "SMS_BPLAY_OPEN";
@@ -140,6 +141,7 @@
         public const string SMS_MONTH_END_SETTLE_CANCEL_COMPLEX = "SMS_MONTH_END_SETTLE_CANCEL_COMPLEX";
 
         public const string SMS_EXPDAILY_COMPLEX = "SMS_EXPDAILY_COMPLEX";
+        public const string SMS_EXPDAILY_V3 = "SMS_EXPDAILY_V3";
 
         public const string SMS_IOU_HOLDCARD = "SMS_IOU_HOLDCARD";
         public const string SMS_IOURTN_HOLDCARD = "SMS_IOURTN_HOLDCARD";
@@ -228,8 +230,12 @@
 
         //庫存
         public const string SMS_CRM_INVENTORY_PURCHASE = "SMS_CRM_INVENTORY_PURCHASE";
+        public const string SMS_CRM_PURCHASE_REMINDER = "SMS_CRM_PURCHASE_REMINDER";
         //客戶入場存貨提示
         public const string SMS_CRM_INV_CUSTWINLOSS_OPEN = "SMS_CRM_INV_CUSTWINLOSS_OPEN";
+
+        //酒店訂房
+        public const string SMS_CRM_DEPTRESPROOM = "SMS_CRM_DEPTRESPROOM";
 
         // 會計每天集團SMS
         public const string SMS_DAILY_ACCOUNT = "SMS_DAILY_ACCOUNT";
@@ -288,5 +294,160 @@
 
         //SunPeople 新玩家TRIP訊息
         public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
+
+        //OP#20576 特批開戶訊息
+        public const string SMS_AGENT_SPECIALCREATE = "SMS_AGENT_SPECIALCREATE";
+
+        //OP#20576 特批開戶不達標提醒
+        public const string SMS_AGENT_SPECIALCREATE_REMIND = "SMS_AGENT_SPECIALCREATE_REMIND";
+        //OP#7072 出M不成功
+        public const string SMS_IOU_REJECT = "SMS_IOU_REJECT";
+
+
+        //OP#12361 戶主/授權人修改密碼
+        public const string SMS_CHANGEPWD = "SMS_CHANGEPWD";
+
+        //SunPeople MD 通報SMS
+        public const string SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT = "SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT";
+        public const string SMS_MDMONITORLST_AGENT_DINNERMEETING = "SMS_MDMONITORLST_AGENT_DINNERMEETING";
+        public const string SMS_MDMONITORLST_PLAYER_DINNERMEETING = "SMS_MDMONITORLST_PLAYER_DINNERMEETING";
+        public const string SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT = "SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT";
+
+        //OP#16177 生日讯息
+        public const string SMS_VIP_BIRTHDAY = "SMS_VIP_BIRTHDAY";
+        //OP#16177 生日訊息(系統發送給華哥)
+        public const string SMS_VIP_BIRTHDAY_BOSS = "SMS_VIP_BIRTHDAY_BOSS";
+        //OP#16177 生日訊息(系統發送給華哥及太陽城集團高層)
+        public const string SMS_VIP_BIRTHDAY_MANAGE = "SMS_VIP_BIRTHDAY_MANAGE";
+        //OP#16177 生日訊息(公司發送給生日之客戶)
+        public const string SMS_VIP_BIRTHDAY_CLIENT = "SMS_VIP_BIRTHDAY_CLIENT";
+        //OP#18743 [SUNPEOPLE] 提醒客戶生日訊息
+        public const string SMS_BIRTHDAY_REMINDER_FOLLOW = "SMS_BIRTHDAY_REMINDER_FOLLOW";
+
+        public const string SMS_STORE_CRM_CASHTRANSFER = "SMS_STORE_CRM_CASHTRANSFER";
+
+        public const string SMS_SETTLE_TRAN_INSTANT_TO = "SMS_SETTLE_TRAN_INSTANT_TO";
+
+        public const string SMS_SETTLE_TRAN_INSTANT_CANCEL_TO = "SMS_SETTLE_TRAN_INSTANT_CANCEL_TO";
+
+        public const string SMS_ROLLTRAN_EXPIRED_HOLD = "SMS_ROLLTRAN_EXPIRED_HOLD";
+
+        //R#52776,OP#23490 第一口電投訊息SMS(E城)
+        public const string SMS_SCMV3_TELB_STARTBET = "SMS_SCMV3_TELB_STARTBET";
+
+        //R#54757,OP#23490 重發密碼（代理戶口/電投戶口）（E城）
+        public const string SMS_SCMV3_TELB_RESENDPW = "SMS_SCMV3_TELB_RESENDPW";
+
+        //R#54659,OP#23490, 重設密碼(代理戶口/電投戶口)（E城）
+        public const string SMS_SCMV3_TELB_RESETPW = "SMS_SCMV3_TELB_RESETPW";
+
+        //R#54658,OP#23490 新增客人(代理戶口/電投戶口)（E城）
+        public const string SMS_SCMV3_TELB_NEWCUSTOMER = "SMS_SCMV3_TELB_NEWCUSTOMER";
+
+        //R#52777,OP#23490, 代理登入密碼（代理戶口）（E城）
+        public const string SMS_SCMV3_TELB_AGENT_WEBPW = "SMS_SCMV3_TELB_AGENT_WEBPW";
+
+        //R#52777,OP#23490, 重設代理登入密碼（代理戶口）（E城）
+        public const string SMS_SCMV3_TELB_AGENT_RESET_WEBPW = "SMS_SCMV3_TELB_AGENT_RESET_WEBPW";
+
+        //R#54739,OP#23490, 電投存卡（代理戶口）（E城）
+        public const string SMS_SCMV3_CUSTSTORE = "SMS_SCMV3_CUSTSTORE";
+
+        //R#54740,OP#23490, 代理存入錢包（E城）
+        public const string SMS_SCMV3_TELB_WALLET = "SMS_SCMV3_TELB_WALLET";
+
+        //R#52772,OP#23490, 買碼（E城）
+        public const string SMS_SCMV3_TELB_BUYCHIP = "SMS_SCMV3_TELB_BUYCHIP";
+
+        //R#52774,OP#23490, 離場（E城）
+        public const string SMS_SCMV3_TELB_EXIT = "SMS_SCMV3_TELB_EXIT";
+
+        //R#54742,OP#23490, 電投戶口錢包(好E投買點)（E城）
+        public const string SMS_SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT = "SMS_SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT";
+
+        //R#54743, OP#23490, 電投戶口錢包(好E投客人退點)（E城）
+        public const string SMS_SCMV3_TELB_WALLET_CUST_FUND_OUT = "SMS_SCMV3_TELB_WALLET_CUST_FUND_OUT";
+
+        //R#54744, OP#23490, 好E投錢包至電投賬戶（E城）
+        public const string SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET = "SMS_SCMV3_TELB_FUND_IN_FROM_EASYBET";
+        public const string SMS_SCMV3_CUSTWINLOSS_OPEN = "SMS_SCMV3_CUSTWINLOSS_OPEN";
+
+        //R#54745, OP#23490, 電投賬戶至好E投錢包（E城）
+        public const string SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET = "SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET";
+
+        //R#52773, OP#23490, 每日電投總結(代理戶口)（E城）
+        public const string SMS_SCMV3_TELB_AGENT_DAILY_SUM = "SMS_SCMV3_TELB_AGENT_DAILY_SUM";
+
+        //R#52773, OP#23490, 每日電投總結(代理戶口)（E城）
+        public const string SMS_SCMV3_EASYBET_AGENT_DAILY = "SMS_SCMV3_EASYBET_AGENT_DAILY";
+
+        //R#52773, OP#23490, 每日電投總結(代理戶口)（E城）
+        public const string SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY = "SMS_SCMV3_EASYBET_SUNPEOPLE_DAILY";
+
+        //R#56404, OP#25066, [SCM V3]SunPeople好E投訊息(買點)（E城）
+        public const string SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT = "SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT";
+
+        //R#56404, OP#25066, [SCM V3]SunPeople好E投訊息(退點)（E城）
+        public const string SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT = "SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT";
+
+        //--R#55695, OP#23490, 轉場的入場/離場（E城）
+        public const string SMS_SCMV3_TELEBET_CHANGE_ZONE = "SMS_SCMV3_TELEBET_CHANGE_ZONE";
+
+        //電投買點（E城）
+        public const string SMS_SCMV3_TELB_AGENT_BUYPOINT = "SMS_SCMV3_TELB_AGENT_BUYPOINT";
+
+        //R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
+        public const string SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY = "SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY";
+
+
+        public const string SMS_CRM_DEPTRESPROOM_CL2 = "SMS_CRM_DEPTRESPROOM_CL2";
+        public const string SMS_CRM_DEPTRESPROOM_CL3 = "SMS_CRM_DEPTRESPROOM_CL3";
+        public const string SMS_CRM_DEPTRESPROOM_CSAHC = "SMS_CRM_DEPTRESPROOM_CSAHC";
+
+        public const string SMS_AGENT_TIERS = "SMS_AGENT_TIERS";
+
+        //SUNERP SMS
+        public const string MD_TRIP = "MD_TRIP";
+        public const string PITTRAN_CHECKOUT = "PITTRAN_CHECKOUT";
+        public const string PITTRAN_CHECKIN = "PITTRAN_CHECKIN";
+        public const string PITTRAN_TRIP = "PITTRAN_TRIP";
+        public const string TABLEROLL = "TABLEROLL";
+        public const string POKER_CHECKIN = "POKER_CHECKIN";
+        public const string POKER_CHECKOUT = "POKER_CHECKOUT";
+        public const string POKERTRAN_CHECKIN = "POKERTRAN_CHECKIN";
+        public const string POKERTRAN_CHECKOUT = "POKERTRAN_CHECKOUT";
+        public const string ACCOUNTTYPE_UP = "ACCOUNTTYPE_UP";
+        public const string ACCOUNTTYPE_KEEP = "ACCOUNTTYPE_KEEP";
+        public const string ACCOUNTTYPE_REMIND = "ACCOUNTTYPE_REMIND";
+        public const string ACCOUNTTYPE_UP_COMP = "ACCOUNTTYPE_UP_COMP";
+        public const string ROLLINGDAILY_V3 = "ROLLINGDAILY_V3";
+
+        //OP#30626 卡消費管理增加發送信息功能
+        public const string SMS_EXPENSE = "SMS_EXPENSE";
+
+        //R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
+        public const string SMS_AGENTPROFILECREDITSET = "SMS_AGENTPROFILECREDITSET";
+
+        //R#61423,OP#32467，股東下線設定 - 個人設天期 SMS
+        public const string SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY = "SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY";
+
+        //OP#33678, 相關聯欠M戶口訊息
+        public const string SMS_IOU_RELATED_AGENT = "SMS_IOU_RELATED_AGENT";
+        public const string PITTRAN_RELATED_AGENT = "PITTRAN_RELATED_AGENT";
+
+
+        //匯款系統訊息
+        public const string REMITTANCETRAN = "REMITTANCETRAN";
+
+        //R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS
+        public const string SMS_AGENTACCOUNTTYPE_G = "SMS_AGENTACCOUNTTYPE_G";
+
+        public const string IOU_OVER_OUTSTANDING_HALF = "IOU_OVER_OUTSTANDING_HALF";
+
+        public const string CREDIT_CONTROL_CONTACT_RESPONSE = "CREDIT_CONTROL_CONTACT_RESPONSE";
+        public const string CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL = "CREDIT_CONTROL_TEAM_PERFORMANCE_TOTAL";
+        public const string CREDIT_CONTROL_NOTICE = "CREDIT_CONTROL_NOTICE";
+
+        public const string CREDIT_APPLICATION = "CREDIT_APPLICATION";
     }
 }

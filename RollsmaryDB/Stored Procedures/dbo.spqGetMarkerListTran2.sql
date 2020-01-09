@@ -32,6 +32,33 @@ CREATE PROCEDURE [dbo].[spqGetMarkerListTran2]
 AS
 BEGIN
 	SET NOCOUNT ON
+	--Declare  @MarkerListTran table(
+	--	wCName nvarchar(30),
+	--	wAgentCode varchar(18),
+	--	wAgentCode_Display nvarchar(40),
+	--	wAgentCName nvarchar(40),
+	--	wBorrower nvarchar(100),
+	--	wCurDateTime datetime,
+	--	wRefNo nvarchar(15),
+	--	wAmount NUMERIC(18,4),
+	--	wAmountHKD NUMERIC(18,4),
+	--	wTotSetAmt NUMERIC(18,4),		
+	--	wTotSetAmtHKD NUMERIC(18,4),		
+	--	wOutstanding NUMERIC(18,4),
+	--	wOutstandingHKD NUMERIC(18,4),
+	--	wParentAgent nvarchar(51),
+	--	wTranType nvarchar(5),
+	--	wTranTypeDesc nvarchar(50),
+	--	wRemark nvarchar(500),
+	--	wLastSettleDate datetime,
+	--	wGuarantor nvarchar(30),
+	--	--wSort1 nvarchar(30),
+	--	--wSort2 nvarchar(30),
+	--	--wSort3 nvarchar(30),
+	--	wCurrCode	VARCHAR(3) NULL DEFAULT ''
+	--)
+	--SELECT * FROM @MarkerListTran mlt RETURN
+
 	create table #sCompList
     (
         wCompNo int primary key,
@@ -50,6 +77,7 @@ BEGIN
 		wCurDateTime	dateTime,
 		wLastSettleDate datetime,
 		wTotSetAmt		NUMERIC(18,4) ,
+		wTotSetAmtHKD		NUMERIC(18,4) ,
 		wCurrCode	VARCHAR(3) NULL DEFAULT ''
 		)
 	
@@ -61,6 +89,7 @@ BEGIN
 		wLastSettleDate datetime,
 
 		wTotSetAmt		NUMERIC(18,4),
+		wTotSetAmtHKD		NUMERIC(18,4),
 		wCurrCode	VARCHAR(3) NULL DEFAULT ''
 		)
 		
@@ -69,7 +98,9 @@ BEGIN
 		wCurDateTime datetime,
 		wTranType varchar(5),
 		wAmount NUMERIC(18,4),
+		wAmountHKD NUMERIC(18,4),
 		wPreviousOutAmt NUMERIC(18,4),
+		wPreviousOutAmtHKD NUMERIC(18,4),
 		wRefNo		varchar(15),
 		wCurrCode	VARCHAR(3) NULL DEFAULT ''
 	);
@@ -79,7 +110,9 @@ BEGIN
 		wCurDateTime datetime,
 		wTranType varchar(5),
 		wAmount NUMERIC(18,4),
+		wAmountHKD NUMERIC(18,4),
 		wPreviousOutAmt NUMERIC(18,4),
+		wPreviousOutAmtHKD NUMERIC(18,4),
 		wRefNo	varchar(15),
 		wCurrCode	VARCHAR(3) NULL DEFAULT ''
 	);
@@ -94,6 +127,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wCurDateTime dateTime,
 		wPreviousOutAmt NUMERIC(18,4),
+		wPreviousOutAmtHKD NUMERIC(18,4),
 		wCurrCode	VARCHAR(3) NULL DEFAULT ''
 	);
 
@@ -101,7 +135,9 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wCurDateTime dateTime,
 		wPreviousOutAmt NUMERIC(18,4),
+		wPreviousOutAmtHKD NUMERIC(18,4),
 		wPreviousOutAmt_S NUMERIC(18,4),
+		wPreviousOutAmt_SHKD NUMERIC(18,4),
 		wTotal NUMERIC(18,4),
 		wCurrCode	VARCHAR(3) NULL DEFAULT ''
 	);
@@ -115,8 +151,11 @@ BEGIN
 		wCurDateTime datetime,
 		wRefNo varchar(15),
 		wAmount NUMERIC(18,4),
+		wAmountHKD NUMERIC(18,4),
 		wTotSetAmt NUMERIC(18,4),		
+		wTotSetAmtHKD NUMERIC(18,4),		
 		wOutstanding NUMERIC(18,4),
+		wOutstandingHKD NUMERIC(18,4),
 		wParentAgent nvarchar(51),
 		wTranType varchar(5),
 		wTranTypeDesc nvarchar(50),
@@ -128,27 +167,7 @@ BEGIN
 		wSort3 nvarchar(20),
 		wCurrCode	VARCHAR(3) NULL DEFAULT ''
 	);
-	----Declare  @MarkerListTran table(
-	----	wCName nvarchar(30),
-	----	wAgentCode varchar(18),
-	----	wAgentCode_Display nvarchar(40),
-	----	wAgentCName nvarchar(40),
-	----	wBorrower nvarchar(100),
-	----	wCurDateTime datetime,
-	----	wRefNo nvarchar(15),
-	----	wAmount NUMERIC(18,4),
-	----	wTotSetAmt NUMERIC(18,4),		
-	----	wOutstanding NUMERIC(18,4),
-	----	wParentAgent nvarchar(51),
-	----	wTranType nvarchar(5),
-	----	wTranTypeDesc nvarchar(50),
-	----	wRemark nvarchar(500),
-	----	wLastSettleDate datetime,
-	----	wGuarantor nvarchar(30),
-	----	wSort1 nvarchar(30),
-	----	wSort2 nvarchar(30),
-	----	wSort3 nvarchar(30)
-	----)
+	
     ---------------------------------------------------------------------------------------------------	
 	Declare @iouBF NUMERIC(18,4)
 	Declare @speicalIouBF NUMERIC(18,4)
@@ -162,8 +181,10 @@ BEGIN
 
     ----------------------------------------------------------------------------
 	----
-	INSERT INTO #TmpExcludeAgentLst(rAgentCodeIn,rCompNo)
-		SELECT rAgentCodeIn,rCompNo FROM dbo.fnCounterExcludeLineGrpByStr(@pCompNo)
+	IF (@pLineGrp = '') BEGIN
+		INSERT INTO #TmpExcludeAgentLst(rAgentCodeIn,rCompNo)
+			SELECT rAgentCodeIn,rCompNo FROM dbo.fnCounterExcludeLineGrpByStr(@pCompNo)
+	END 
     ----
     if (@pCompNo != '') BEGIN
 		Insert into #sCompList Select item, '' from dbo.fnSplit(@pCompNo, ',');
@@ -188,28 +209,32 @@ BEGIN
 	if (@pAgentCodeIn = '') begin
 		Insert #sTmpLevelList 
 			Select vs.wAgentCodeIn, vs.wLvlAgentCodeIn, 0 From mAgentLevel vs
+			INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = vs.wAgentCodeIn
 			Where (wEffectYearMth <= @sYearMth And (wExpireYearMth ='' Or wExpireYearMth >= @sYearMth))And
-					((@pShowSubLevel = 'N' And wAgentCodeIn = wLvlAgentCodeIn) Or 
+					((@pShowSubLevel = 'N' And vs.wAgentCodeIn = wLvlAgentCodeIn) Or 
 					@pShowSubLevel In ('Y'))
+					AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 	end
 	else begin
 	-------------SHR--MODE-------------------
 		Insert into #sTmpLevelList
-		Select wAgentCodeIn, wLvlAgentCodeIn, 0 as wLevel
-		From dbo.fnGetLevelListWithFilter(null, @sYearMth, 'N', 'N','',@pAgentCodeIn,'0','Y')
+		Select vs.wAgentCodeIn, wLvlAgentCodeIn, 0 as wLevel
+		From dbo.fnGetLevelListWithFilter(null, @sYearMth, 'N', 'N','',@pAgentCodeIn,'0','Y') vs
+		INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = vs.wAgentCodeIn
 		where
-			((@pShowSubLevel = 'N' And wAgentCodeIn = wLvlAgentCodeIn And wLvlAgentCodeIn = @pAgentCodeIn) Or
+			((@pShowSubLevel = 'N' And vs.wAgentCodeIn = wLvlAgentCodeIn And wLvlAgentCodeIn = @pAgentCodeIn) Or
 			(@pShowSubLevel In ('Y') And wLvlAgentCodeIn = @pAgentCodeIn))
+			AND (@pLineGrp = '' OR ma.wLineGrp = @pLineGrp OR ISNULL(ma.wViewGrp, '') = @pLineGrp)
 	------------------------------------------
 	end
 	---------------------------------------------------------------------------------------------------
 	-- found those iou made payment within the selected period
-	insert into #taRtnList (wAgentCodeIn, wRefNo,wTranType,wCurDateTime, wLastSettleDate, wTotSetAmt, wCurrCode )
-		select iou.wAgentCodeIn, iou.wRefNo,iou.wTranType,iou.wCurDateTime, iou.wCurDateTime as wLastSettleDate, isnull(iou.wAmount,0), wCurrCode
+	insert into #taRtnList (wAgentCodeIn, wRefNo,wTranType,wCurDateTime, wLastSettleDate, wTotSetAmt, wTotSetAmtHKD, wCurrCode )
+		select iou.wAgentCodeIn, iou.wRefNo,iou.wTranType,iou.wCurDateTime, iou.wCurDateTime as wLastSettleDate, isnull(iou.wAmount,0), isnull(iou.wAmountHKD,0), wCurrCode
 			from eIOUTran iou
 				inner join #sTmpLevelList v on v.wAgentCodeIn=iou.wAgentCodeIn
 				inner join #sCompList c on c.wCompNo = iou.wCompNo
-			where wTranType in ('SR', 'IR', 'CIR')
+			where wTranType in ('SR', 'IR', 'CIR','PR')
 			AND
 				convert(date, iou.wCurDateTime) between @pFDate and @pTDate 
 			AND
@@ -235,7 +260,7 @@ BEGIN
 			from eIOUTran iou
 				inner join #sTmpLevelList v on v.wAgentCodeIn=iou.wAgentCodeIn
 				inner join #sCompList c on c.wCompNo = iou.wCompNo
-			where iou.wTranType in ('SO', 'IO', 'CIO')
+			where iou.wTranType in ('SO', 'IO', 'CIO','PO')
 			and
 		 		--(iou.wStatus = 'O' AND ( convert(date, iou.wLastSettleDate) is null or (convert(date, iou.wLastSettleDate) between @pFDate and  @pTDate))) 
 				   ((iou.wStatus in ('O') AND  (convert(date, iou.wCurDateTime) between @pFDate and  @pTDate) AND convert(date, iou.wLastSettleDate) is null ) OR 
@@ -259,18 +284,20 @@ BEGIN
 	--select * from OsIOU --to get the O record where is not settled totally or settled partly or totally
 	------------------------------------------------------------------------------------------------------------------------
 			-- found those unsettled iou but not paid within the selected period
-	insert into #taRtnList (wAgentCodeIn, wRefNo,wTranType,wCurDateTime, wLastSettleDate, wTotSetAmt, wCurrCode )	
+	insert into #taRtnList (wAgentCodeIn, wRefNo,wTranType,wCurDateTime, wLastSettleDate, wTotSetAmt, wTotSetAmtHKD, wCurrCode )	
 		select os.wAgentCodeIn, os.wRefNo,os.wTranType, os.wCurDateTime,
 				(CASE WHEN RIGHT(os.wTranType,1) = 'O' THEN null ELSE rtn.wCurDateTime END ) as wLastSettleDate, 
-				(CASE WHEN RIGHT(os.wTranType,1) = 'O' THEN 0 ELSE isnull(rtn.wAmount,0) END )  as wTotSetAmt, os.wCurrCode
+				(CASE WHEN RIGHT(os.wTranType,1) = 'O' THEN 0 ELSE isnull(rtn.wAmount,0) END )  as wTotSetAmt, 
+				(CASE WHEN RIGHT(os.wTranType,1) = 'O' THEN 0 ELSE isnull(rtn.wAmountHKD,0) END )  as wTotSetAmtHKD, 
+				os.wCurrCode
 			from OsIOU os
 				left join (
-					select a.wAgentCodeIn, a.wRefNo, a.wCurDateTime, a.wAmount, a.wCurrCode
+					select a.wAgentCodeIn, a.wRefNo, a.wCurDateTime, a.wAmount, a.wAmountHKD, a.wCurrCode
 					from eIOUTran a 
 					where wCurDateTime = (
 						select max(b.wCurDateTime)
 						from eIOUTran b
-						where b.wTranType in ('SR', 'IR', 'CIR') and convert(date, b.wCurDateTime) <= @pTDate 
+						where b.wTranType in ('SR', 'IR', 'CIR','PR') and convert(date, b.wCurDateTime) <= @pTDate 
 						--where b.wTranType in ('SR', 'IR', 'CIR') and convert(date, b.wCurDateTime) between @pFDate and @pTDate
 						and b.wAgentCodeIn = a.wAgentCodeIn
 						and b.wRefNo = a.wRefNo 
@@ -286,8 +313,8 @@ BEGIN
 
 	-- Special Marker
 	IF (@sSHRInterfaceOn ='Y') BEGIN
-		insert into #taSpecialRtnList (wAgentCodeIn, wRefNo,wTranType,wCurDateTime, wLastSettleDate, wTotSetAmt, wCurrCode )
-			select iou.wAgentCodeIn, iou.wRefNo,iou.wTranType,iou.wCurDateTime, iou.wCurDateTime as wLastSettleDate, ISNULL(iou.wAmount, 0) AS wAmount, iou.wCurrCode as wCurrCode
+		insert into #taSpecialRtnList (wAgentCodeIn, wRefNo,wTranType,wCurDateTime, wLastSettleDate, wTotSetAmt, wTotSetAmtHKD, wCurrCode )
+			select iou.wAgentCodeIn, iou.wRefNo,iou.wTranType,iou.wCurDateTime, iou.wCurDateTime as wLastSettleDate, ISNULL(iou.wAmount, 0) AS wAmount, ISNULL(iou.wAmountHKD, 0) AS wAmountHKD, iou.wCurrCode as wCurrCode
 				from eSpecialIOUTran iou
 					inner join #sTmpLevelList v on v.wAgentCodeIn=iou.wAgentCodeIn
 					inner join #sCompList c on c.wCompNo = iou.wCompNo
@@ -327,16 +354,17 @@ BEGIN
 				--			And l.wEffectYearMth <= dbo.fnGetPeriodCodeInYearMth(iou.wPeriodCodeIn, 'N', 'N') 
 				--			And (l.wExpireYearMth='' or l.wExpireYearMth>= dbo.fnGetPeriodCodeInYearMth(iou.wPeriodCodeIn,'N','N')) )))					
 			)
-		insert into #taSpecialRtnList (wAgentCodeIn, wRefNo,wTranType,wCurDateTime, wLastSettleDate, wTotSetAmt, wCurrCode )	
+		insert into #taSpecialRtnList (wAgentCodeIn, wRefNo,wTranType,wCurDateTime, wLastSettleDate, wTotSetAmt, wTotSetAmtHKD, wCurrCode )	
 			select os.wAgentCodeIn, os.wRefNo,os.wTranType,os.wCurDateTime, 
 					--os.wCurDateTime,rtn.wCurDateTime as wLastSettleDate, --remark on 20131121
 					--isnull(rtn.wAmount,0) as wTotSetAmt --remark on 20131121
 					(CASE WHEN RIGHT(os.wTranType,1) = 'O' THEN null ELSE rtn.wCurDateTime END ) as wLastSettleDate, 
 				    (CASE WHEN RIGHT(os.wTranType,1) = 'O' THEN 0 ELSE isnull(rtn.wAmount,0) END )  as wTotSetAmt,
+					(CASE WHEN RIGHT(os.wTranType,1) = 'O' THEN 0 ELSE isnull(rtn.wAmountHKD,0) END )  as wTotSetAmtHKD,
 					os.wCurrCode as wCurrCode					
 				from OSSpecialIOU os
 					left join (
-						select a.wAgentCodeIn, a.wRefNo, a.wCurDateTime, a.wAmount  
+						select a.wAgentCodeIn, a.wRefNo, a.wCurDateTime, a.wAmount, a.wAmountHKD  
 						from eSpecialIOUTran a 
 						where wCurDateTime = (
 							select max(b.wCurDateTime)
@@ -354,8 +382,8 @@ BEGIN
 --------------------------------------------------------------------------------------------------------------------------
 	-- get iou which relate base on taRtnList
 	--- Normal Marker
-	insert into #sTmpIOUList (wAgentCodeIn , wCurDateTime , wTranType, wAmount, wPreviousOutAmt, wRefNo, wCurrCode)
-		Select distinct e.wAgentCodeIn, e.wCurDateTime, e.wTranType, e.wAmount,0,r.wRefNo, r.wCurrCode from eIOUTran e
+	insert into #sTmpIOUList (wAgentCodeIn , wCurDateTime , wTranType, wAmount, wAmountHKD, wPreviousOutAmt, wRefNo, wCurrCode)
+		Select distinct e.wAgentCodeIn, e.wCurDateTime, e.wTranType, e.wAmount, e.wAmountHKD,0,r.wRefNo, r.wCurrCode from eIOUTran e
 			inner join #taRtnList r on r.wAgentCodeIn=e.wAgentCodeIn And r.wRefNo=e.wRefNo 
 			    -- where ((convert(date,r.wCurDateTime) between @pFDate and @pTDate) or (convert(date,r.wLastSettleDate) between @pFDate and @pTDate)) 
 				 where ((convert(date,e.wLastSettleDate) between @pFDate and @pTDate and right(e.wTranType,1) = 'O') 
@@ -369,7 +397,7 @@ BEGIN
 			--Select distinct e.wAgentCodeIn, e.wCurDateTime, e.wTranType, e.wAmount,0,r.wRefNo from eSpecialIOUTran e
 			--	inner join #taSpecialRtnList r on r.wAgentCodeIn=e.wAgentCodeIn And r.wRefNo=e.wRefNo
 			--Where e.wType In ('F','Y') order by e.wCurDateTime
-			Select distinct e.wAgentCodeIn, e.wCurDateTime, e.wTranType, e.wAmount as wAmount,0,r.wRefNo, e.wCurrCode as wCurrCode from eSpecialIOUTran e
+			Select distinct e.wAgentCodeIn, e.wCurDateTime, e.wTranType, e.wAmount as wAmount, e.wAmountHKD,0,r.wRefNo, e.wCurrCode as wCurrCode from eSpecialIOUTran e
 				inner join #taSpecialRtnList r on r.wAgentCodeIn=e.wAgentCodeIn And r.wRefNo=e.wRefNo
 			Where e.wType In ('F','Y') 
 			  and ((convert(date,e.wLastSettleDate) between @pFDate and @pTDate and right(e.wTranType,1) = 'O') 
@@ -388,20 +416,34 @@ BEGIN
 	----add on 20131105 for calculate the brought forward of each agent from the #sTmpIOUList
 	--------------------------------------------------------------------------------------------------------------------
 	insert into #sTmpIouBfList
-	  select distinct e.wAgentCodeIn, min(e.wCurDateTime), 0, e.wCurrCode from #sTmpIOUList e group by e.wAgentCodeIn, e.wCurrCode order by e.wAgentCodein
+	  select distinct e.wAgentCodeIn, min(e.wCurDateTime), 0, 0, e.wCurrCode from #sTmpIOUList e group by e.wAgentCodeIn, e.wCurrCode order by e.wAgentCodein
 --------------------------------------------------------------------------------------------------------------------	
 	--select * from #sTmpIouBfList order by wAgentCodeIn -- to get the agentCodeIn with min wCurDAteTime from #sTmpIOUList
 --------------------------------------------------------------------------------------------------------------------	
 	
 	---------------------------------------------------------------------------------------------------------------
 	  --to calculate the bf for the each agent in the #sTmpIouBfList(eIOUTran)
-    update s set s.wPreviousOutAmt = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * e.wAmount),0) from eIOUTran e
+    update s set s.wPreviousOutAmt = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * e.wAmount),0) from eIOUTran e
 									 where e.wCurDateTime < s.wCurDateTime and e.wAgentCodeIn = s.wAgentCodeIn and e.wCurrCode = s.wCurrCode
 									 group by e.wAgentCodeIn)
 	from #sTmpIouBfList s 
 
-	update #sTmpIouBfList set wPreviousOutAmt =isnull(wPreviousOutAmt,0) 
-    update s set s.wPreviousOutAmt = (select sum((case when wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * wAmount) from eIOUTran e
+	update s set s.wPreviousOutAmtHKD = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * e.wAmountHKD),0) from eIOUTran e
+									 where e.wCurDateTime < s.wCurDateTime and e.wAgentCodeIn = s.wAgentCodeIn and e.wCurrCode = s.wCurrCode
+									 group by e.wAgentCodeIn)
+	from #sTmpIouBfList s 
+
+	update #sTmpIouBfList set wPreviousOutAmt =isnull(wPreviousOutAmt,0), wPreviousOutAmtHKD = ISNULL(wPreviousOutAmtHKD, 0)
+    update s set s.wPreviousOutAmt = (select sum((case when wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * wAmount) from eIOUTran e
+									 where  e.wCurDateTime >= convert(datetime,mi.wCurDateTime_Min) and e.wCurDateTime <= convert(datetime,mx.wCurDateTime_Max) and e.wAgentCodeIn = s.wAgentCodeIn  and e.wCurrCode = s.wCurrCode
+									 group by e.wAgentCodeIn) + bf.wPreviousOutAmt
+   from #sTmpIOUList s 
+   left join  (Select wAgentCodeIn,min(wCurDateTime) as wCurDateTime_Min, wCurrCode from #sTmpIOUList group by wAgentCodeIn, wCurrCode) as  mi on mi.wAgentCodeIn = s.wAgentCodeIn and mi.wCurrCode = s.wCurrCode
+   right join  (Select wAgentCodeIn,wCurDateTime as wCurDateTime_Max,wRefNo, wCurrCode from #sTmpIOUList group by wAgentCodeIn,wRefno,wCurDateTime, wCurrCode) as  mx 
+          on  mx.wAgentCodeIn = s.wAgentCodeIn and mx.wCurDateTime_Max = s.wCurDateTime and mx.wRefNo =s.wRefNo  and mx.wCurrCode = s.wCurrCode
+   inner join  #sTmpIouBfList bf on s.wAgentCodeIn = bf.wAgentCodeIn
+
+   update s set s.wPreviousOutAmtHKD = (select sum((case when wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * wAmountHKD) from eIOUTran e
 									 where  e.wCurDateTime >= convert(datetime,mi.wCurDateTime_Min) and e.wCurDateTime <= convert(datetime,mx.wCurDateTime_Max) and e.wAgentCodeIn = s.wAgentCodeIn  and e.wCurrCode = s.wCurrCode
 									 group by e.wAgentCodeIn) + bf.wPreviousOutAmt
    from #sTmpIOUList s 
@@ -426,38 +468,36 @@ BEGIN
 --	--	----------------------------------------------------------------------------------------------------------------
 ----	---- Normal Marker
 	Insert into #MarkerListTran (wCName, wAgentCode, wAgentCode_Display, wAgentCName, wBorrower, wCurDateTime, wRefNo, 
-								 wAmount, wTotSetAmt, wOutstanding, wParentAgent, wTranType, wTranTypeDesc, wRemark, 
+								 wAmount, wAmountHKD, wTotSetAmt, wTotSetAmtHKD, wOutstanding, wOutstandingHKD, wParentAgent, wTranType, wTranTypeDesc, wRemark, 
 								 wLastSettleDate, wGuarantor,wSort1, wSort2, wSort3, wCurrCode)
 		SELECT 
 			comp.wCName, ag.wAgentCode, ag.wAgentCode_Display, ag.wCName as wAgentCName,isnull(mc.wCustCName,'') as wBorrower, 
-			iou.wCurDateTime, iou.wRefNo, iou.wAmount, s.wTotSetAmt,
+			iou.wCurDateTime, iou.wRefNo, iou.wAmount, iou.wAmountHKD, s.wTotSetAmt, s.wTotSetAmtHKD,
 			wOutstanding = (case
-				when s.wLastSettleDate is null then 
-					--(select  sum((case when tot.wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * tot.wAmount) from #sTmpIOUList tot
-					--	where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime<=iou.wCurDateTime)
-					--(select  tot.wPreviousOutAmt from #sTmpIOUList tot
-					--	where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime = iou.wCurDateTime and tot.wRefNo = iou.wRefNo )
+				when s.wLastSettleDate is null then 					
 					(select  sum(tot.wPreviousOutAmt) from #sTmpIOUList tot
-						where tot.wAgentCodeIn=s.wAgentCodeIn and tot.wCurDateTime = s.wCurDateTime and tot.wRefNo = s.wRefNo and tot.wTranType = s.wTranType)
-							
-				else
-					--(select sum((case when tot.wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * tot.wAmount) from #sTmpIOUList tot
-					--	where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime<=s.wLastSettleDate) 
-					--(select tot.wPreviousOutAmt from #sTmpIOUList tot
-					 --where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime = s.wLastSettleDate and tot.wRefNo = iou.wRefNo ) 
+						where tot.wAgentCodeIn=s.wAgentCodeIn and tot.wCurDateTime = s.wCurDateTime and tot.wRefNo = s.wRefNo and tot.wTranType = s.wTranType)							
+				else					
 					 (select sum(tot.wPreviousOutAmt) from #sTmpIOUList tot
 						where tot.wAgentCodeIn=s.wAgentCodeIn and tot.wCurDateTime = s.wLastSettleDate and tot.wRefNo = s.wRefNo  and tot.wTranType = s.wTranType)
 					
 				end ),
-			--iou.wAmount - s.wTotSetAmt as wOutstanding,
-			--(case when agParent.wAgentCode = agParent.wCName then agParent.wAgentCode 
-			--		else agParent.wAgentCode + '/' + agParent.wCName end) as wParentAgent,
+			wOutstandingHKD = (case
+				when s.wLastSettleDate is null then 					
+					(select  sum(tot.wPreviousOutAmtHKD) from #sTmpIOUList tot
+						where tot.wAgentCodeIn=s.wAgentCodeIn and tot.wCurDateTime = s.wCurDateTime and tot.wRefNo = s.wRefNo and tot.wTranType = s.wTranType)							
+				else					
+					 (select sum(tot.wPreviousOutAmtHKD) from #sTmpIOUList tot
+						where tot.wAgentCodeIn=s.wAgentCodeIn and tot.wCurDateTime = s.wLastSettleDate and tot.wRefNo = s.wRefNo  and tot.wTranType = s.wTranType)
+					
+				end ),
+			
 			(case when agParent.wAgentCode = agParent.wCName then agParent.wAgentCode_Display 
 					else agParent.wAgentCode_Display + '/' + agParent.wCName end) as wParentAgent,
 			iou.wTranType, 
 			(CASE WHEN REPLACE(iou.wTranType, 'R', 'O') = 'CIO' THEN N'公司 U'	 
 				  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'IO' THEN N'IOU'
-				  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'SO' THEN N'股本' ELSE iou.wTranType END) as wTranTypeDesc,
+				  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'SO' THEN N'股本'  ELSE iou.wTranType END) as wTranTypeDesc,
 			iou.wRemark,	
 			(case when s.wLastSettleDate is not null then s.wLastSettleDate else iou.wCurDateTime end) as wLastSettleDate,	
 			usr.wCName as wGuarantor,ag.wSort1, ag.wSort2, ag.wSort3, iou.wCurrCode
@@ -476,7 +516,7 @@ BEGIN
 			left join mUsr usr on iou.wUpdBy = usr.RowID 
 			LEFT JOIN dbo.mCustomer mc on iou.wCustomerRid=mc.RowID
 		WHERE
-			iou.wTranType in ('SO', 'IO', 'CIO')
+			iou.wTranType in ('SO', 'IO', 'CIO','PO')
 		--AND
 		--	s.wLastSettleDate is not null and s.wLastSettleDate between @pFDate and @pTDate 
 		AND
@@ -484,7 +524,7 @@ BEGIN
 				(select * from #TmpExcludeAgentLst t 
 					where t.rAgentCodeIn = iou.wAgentCodeIn and t.rCompNo = iou.wCompNo))
 				OR (ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp))
-		And	(iou.wTranType In ('IO','CIO') or  
+		And	(iou.wTranType In ('IO','CIO','PO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 		And 
 			(@pType ='' Or iou.wIOUType = @pType)
@@ -507,16 +547,22 @@ BEGIN
 	--select * from #sTmpSpecialIouBfList order by wAgentCodeIn
 --	-------------------------------------------------------------------------------------------------------
 	
-	  update s set s.wPreviousOutAmt = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * e.wAmount),0) from eIOUTran e
+	  update s set s.wPreviousOutAmt = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * e.wAmount),0) from eIOUTran e
 									 where e.wCurDateTime < convert(datetime,s.wCurDateTime) and e.wAgentCodeIn = s.wAgentCodeIn  and e.wCurrCode = s.wCurrCode
 									 group by e.wAgentCodeIn),
-			   s.wPreviousOutAmt_S = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO','TSO','CWO') then 1 else -1 end) * e.wAmount),0) from eSpecialIOUTran e
+				s.wPreviousOutAmtHKD = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * e.wAmountHKD),0) from eIOUTran e
+									 where e.wCurDateTime < convert(datetime,s.wCurDateTime) and e.wAgentCodeIn = s.wAgentCodeIn  and e.wCurrCode = s.wCurrCode
+									 group by e.wAgentCodeIn),
+			     s.wPreviousOutAmt_S = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO','TSO','CWO') then 1 else -1 end) * e.wAmount),0) from eSpecialIOUTran e
+									 where e.wCurDateTime < convert(datetime,s.wCurDateTime) and e.wAgentCodeIn = s.wAgentCodeIn and e.wType in ('F','Y') and e.wCurrCode = s.wCurrCode
+									 group by e.wAgentCodeIn, wCurrCode),
+			  s.wPreviousOutAmt_SHKD = (select isnull(sum((case when e.wTranType in ('SO', 'IO', 'CIO','TSO','CWO') then 1 else -1 end) * e.wAmountHKD),0) from eSpecialIOUTran e
 									 where e.wCurDateTime < convert(datetime,s.wCurDateTime) and e.wAgentCodeIn = s.wAgentCodeIn and e.wType in ('F','Y') and e.wCurrCode = s.wCurrCode
 									 group by e.wAgentCodeIn, wCurrCode)
 
 	from #sTmpSpecialIouBfList s 
 
-	update  #sTmpSpecialIouBfList set wPreviousOutAmt = isnull(wPreviousOutAmt,0), wPreviousOutAmt_S = isnull(wPreviousOutAmt_S,0)
+	update  #sTmpSpecialIouBfList set wPreviousOutAmt = isnull(wPreviousOutAmt,0), wPreviousOutAmtHKD = ISNULL(wPreviousOutAmtHKD, 0), wPreviousOutAmt_S = isnull(wPreviousOutAmt_S,0), wPreviousOutAmt_SHKD = ISNULL(wPreviousOutAmt_SHKD, 0)
 
 	------------------------------------------------------------------------------------------------------------------------
 	--select * from #sTmpSpecialIouBfList
@@ -529,10 +575,22 @@ BEGIN
 	------------------------------------------------------------------------------------------------------------------
 	IF (@sSHRInterfaceOn ='Y') BEGIN
 		
-		 update s set s.wPreviousOutAmt = (isnull((select sum((case when wTranType in ('SO', 'IO', 'CIO') then 1 else -1 end) * wAmount) from eIOUTran e
+		 update s set s.wPreviousOutAmt = (isnull((select sum((case when wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * wAmount) from eIOUTran e
 									 where  e.wCurDateTime >= convert(datetime,mi.wCurDateTime_Min) and e.wCurDateTime <= convert(datetime,mx.wCurDateTime_Max) and e.wAgentCodeIn = s.wAgentCodeIn and e.wCurrCode = s.wCurrCode
 									 group by e.wAgentCodeIn),0) + 
 									 isnull((select sum((case when wTranType in ('SO', 'IO', 'CIO','TSO','CWO') then 1 else -1 end) * wAmount) from eSpecialIOUTran e
+									 where  e.wCurDateTime >= convert(datetime,mi.wCurDateTime_Min) and e.wCurDateTime <= convert(datetime,mx.wCurDateTime_Max) and e.wAgentCodeIn = s.wAgentCodeIn  and e.wCurrCode = s.wCurrCode
+									 group by e.wAgentCodeIn),0) + bf.wPreviousOutAmt + bf.wPreviousOutAmt_S)
+		from #sTmpSpecialIOUList s 
+		left join  (Select wAgentCodeIn,min(wCurDateTime) as wCurDateTime_Min, wCurrCode from #sTmpSpecialIOUList group by wAgentCodeIn, wCurrCode) as  mi on mi.wAgentCodeIn = s.wAgentCodeIn 
+		right join  (Select wAgentCodeIn,wCurDateTime as wCurDateTime_Max,wRefNo, wCurrCode from #sTmpSpecialIOUList group by wAgentCodeIn,wRefno,wCurDateTime, wCurrCode) as  mx 
+          on  mx.wAgentCodeIn = s.wAgentCodeIn and mx.wCurDateTime_Max = s.wCurDateTime and mx.wRefNo =s.wRefNo and mx.wCurrCode = s.wCurrCode
+		inner join  #sTmpSpecialIouBfList bf on s.wAgentCodeIn = bf.wAgentCodeIn and bf.wCurrCode = s.wCurrCode
+
+		update s set s.wPreviousOutAmtHKD = (isnull((select sum((case when wTranType in ('SO', 'IO', 'CIO','PO') then 1 else -1 end) * wAmountHKD) from eIOUTran e
+									 where  e.wCurDateTime >= convert(datetime,mi.wCurDateTime_Min) and e.wCurDateTime <= convert(datetime,mx.wCurDateTime_Max) and e.wAgentCodeIn = s.wAgentCodeIn and e.wCurrCode = s.wCurrCode
+									 group by e.wAgentCodeIn),0) + 
+									 isnull((select sum((case when wTranType in ('SO', 'IO', 'CIO','TSO','CWO') then 1 else -1 end) * wAmountHKD) from eSpecialIOUTran e
 									 where  e.wCurDateTime >= convert(datetime,mi.wCurDateTime_Min) and e.wCurDateTime <= convert(datetime,mx.wCurDateTime_Max) and e.wAgentCodeIn = s.wAgentCodeIn  and e.wCurrCode = s.wCurrCode
 									 group by e.wAgentCodeIn),0) + bf.wPreviousOutAmt + bf.wPreviousOutAmt_S)
 		from #sTmpSpecialIOUList s 
@@ -552,25 +610,24 @@ BEGIN
 		Insert into #MarkerListTran
 		SELECT 
 				comp.wCName, ag.wAgentCode, ag.wAgentCode_Display, ag.wCName as wAgentCName,isnull(mc.wCustCName,'') as wBorrower, 
-				iou.wCurDateTime, iou.wRefNo, iou.wAmount, s.wTotSetAmt,
+				iou.wCurDateTime, iou.wRefNo, iou.wAmount, iou.wAmountHKD, s.wTotSetAmt, s.wTotSetAmtHKD,
 				wOutstanding = (case 
-					when s.wLastSettleDate is null then 
-						--(select sum((case when tot.wTranType in ('SO', 'IO', 'CIO','TSO') then 1 else -1 end) * tot.wAmount) from #sTmpSpecialIOUList tot
-						--	where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime<=iou.wCurDateTime)
+					when s.wLastSettleDate is null then 						
 						(select  tot.wPreviousOutAmt from #sTmpSpecialIOUList tot
-						where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime =iou.wCurDateTime and tot.wRefNo = iou.wRefNo and tot.wTranType = iou.wTranType)
-						
-					else
-						--(select sum((case when tot.wTranType in ('SO', 'IO', 'CIO','TSO') then 1 else -1 end) * tot.wAmount) from #sTmpSpecialIOUList tot
-						--	where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime<=s.wLastSettleDate)
+						where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime =iou.wCurDateTime and tot.wRefNo = iou.wRefNo and tot.wTranType = iou.wTranType)						
+					else						
 						(select tot.wPreviousOutAmt from #sTmpSpecialIOUList tot
 						where (tot.wAgentCodeIn = s.wAgentCodeIn and tot.wCurDateTime = s.wCurDateTime AND tot.wRefNo = s.wRefNo and tot.wTranType = s.wTranType))
-					
-					
 					end ),
-				--iou.wAmount - s.wTotSetAmt as wOutstanding,
-				--(case when agParent.wAgentCode = agParent.wCName then agParent.wAgentCode 
-				--		else agParent.wAgentCode + '/' + agParent.wCName end) as wParentAgent,
+				wOutstandingHKD = (case 
+					when s.wLastSettleDate is null then 						
+						(select  tot.wPreviousOutAmtHKD from #sTmpSpecialIOUList tot
+						where tot.wAgentCodeIn=iou.wAgentCodeIn and tot.wCurDateTime =iou.wCurDateTime and tot.wRefNo = iou.wRefNo and tot.wTranType = iou.wTranType)						
+					else						
+						(select tot.wPreviousOutAmtHKD from #sTmpSpecialIOUList tot
+						where (tot.wAgentCodeIn = s.wAgentCodeIn and tot.wCurDateTime = s.wCurDateTime AND tot.wRefNo = s.wRefNo and tot.wTranType = s.wTranType))
+					end ),
+				
 				(case when agParent.wAgentCode = agParent.wCName then agParent.wAgentCode_Display 
 						else agParent.wAgentCode_Display + '/' + agParent.wCName end) as wParentAgent,
 				iou.wTranType, 
@@ -578,7 +635,7 @@ BEGIN
 					  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'IO' THEN N'IOU'
 					  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'TSO' THEN N'暫存'
 					  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'CWO' THEN N' 客人未取'
-					  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'SO' THEN N'股本' ELSE iou.wTranType END) as wTranTypeDesc,
+					  WHEN REPLACE(iou.wTranType, 'R', 'O') = 'SO' THEN N'股本'ELSE iou.wTranType END) as wTranTypeDesc,
 				iou.wRemark,	
 				(case when s.wLastSettleDate is not null then s.wLastSettleDate else iou.wCurDateTime end) as wLastSettleDate,	
 				usr.wCName as wGuarantor,ag.wSort1, ag.wSort2, ag.wSort3, iou.wCurrCode as wCurrCode
@@ -624,8 +681,11 @@ BEGIN
 			wCurDateTime ,
 			wRefNo ,
 			wAmount ,
-			wTotSetAmt ,		
+			wAmountHKD,
+			wTotSetAmt ,
+			wTotSetAmtHKD,
 			wOutstanding ,
+			wOutstandingHKD,
 			wParentAgent,
 			wTranType ,
 			wTranTypeDesc,
@@ -658,6 +718,8 @@ BEGIN
 	IF OBJECT_ID('tempdb..#MarkerListTran') IS NOT NULL
 		DROP TABLE #MarkerListTran
 END
+
+
 
 
 

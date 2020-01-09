@@ -170,6 +170,50 @@ namespace CRM.Inventory.ViewModel {
 
             this.IsBusy = false;
         }
+
+        public async override void Run_ExportCommand() {
+            try {
+                this.IsBusy = true;
+
+                this.GetFilterResult(false);
+
+                var _filterLst = new Dictionary<string, string>() {
+                    { "pOutFromDt",  SearchPanelVM.UcDateTimePeriodVM?.wFmDateTime?.ToString("yyyy-MM-dd")},
+                    { "pOutToDt", SearchPanelVM.UcDateTimePeriodVM?.wToDateTime?.ToString("yyyy-MM-dd") },
+                    { "pInFromDt",  SearchPanelVM.UcDateTimePeriod2VM?.wFmDateTime?.ToString("yyyy-MM-dd")},
+                    { "pInToDt", SearchPanelVM.UcDateTimePeriod2VM?.wToDateTime?.ToString("yyyy-MM-dd") },
+                    { "pMovementStatus", __movementstatusKey },
+                    { "pAgentCodeIn",  __agentCodeKey},
+                    { "pOutDepartmentCode", __outdepartmentKey},
+                    { "pInDepartmentCode", __indepartmentKey},
+                    { "pOutWarehouseRid", __outwarehouseRidXMLKeys?.Count > 0 ? string.Join(",", __outwarehouseRidXMLKeys.Select(item => item.SelectionItem)) : null},
+                    { "pInWarehouseRid", __inwarehouseRidXMLKeys?.Count > 0 ? string.Join(",", __inwarehouseRidXMLKeys.Select(item => item.SelectionItem)) : null},
+                    { "pStatus", __statusKey }
+                };
+
+                var _rt = new GetStockMovementReportRt() {
+                    pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Where(x => !string.IsNullOrWhiteSpace(x.Value)).Select(x => $"{x.Key}=\"{x.Value}\""))}/>",
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = await Task.Run(() => __repository.GetStockMovementReport(_rt));
+                if (_rp?.msg == "OK") {
+                    if (_rp.wData?.Length > 0) {
+                        Open_Files(_rp.wData, this.FunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    if (_rp != null)
+                        ShowMessage(DialogType.Error, _rp.msg);
+                }
+            } catch (Exception e) {
+                this.ShowMessage(DialogType.Error, e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
         #endregion
 
         #region GridCommand

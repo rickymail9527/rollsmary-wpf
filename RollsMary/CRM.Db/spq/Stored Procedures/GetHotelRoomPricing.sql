@@ -88,7 +88,14 @@ AS
                                 END AS wUpdByCName ,
                                 CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
                                      ELSE crusr.wCName
-                                END AS wCreatedByCName
+                                END AS wCreatedByCName,
+                                mhrp.wMonExtraBedPrice,
+                                mhrp.wTueExtraBedPrice,
+                                mhrp.wWedExtraBedPrice,
+                                mhrp.wThuExtraBedPrice,
+                                mhrp.wFriExtraBedPrice,
+                                mhrp.wSatExtraBedPrice,
+                                mhrp.wSunExtraBedPrice
                        FROM     dbo.eHotelRoomPricing mhrp
                                 INNER JOIN mHotelRoom mhr ON mhrp.wHotelRoomRid = mhr.RowID
                                                              AND mhr.wStatus = 'A'

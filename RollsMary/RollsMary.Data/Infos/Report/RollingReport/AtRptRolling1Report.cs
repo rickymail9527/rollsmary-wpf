@@ -37,13 +37,24 @@ namespace RollsMary.Data.Infos.Report {
             string pCustType = "";
 
             string pIsCompAcc = "";
+            string pIsSCMTelB = "";
+
+            string pIsSpecialCashAcc = "";
+            string pIsSpecialMAcc = "";
+
+            string pIsSpecAppMAcc = "";
+            string pIsEasyBet = "";
 
             string pIsFromAPI = "N";
-            string pIsSCMTelB = "";
+
+            string pIsIncludeSecLine = "";
 
             int pAgentLevel = 0;
             string pShowLineGrp = "";
             string pIncludeOthLineGrp = "";
+            string pIsExcludePropsChipAcctRolling = "";
+            string pIsShowInterCompanyInfo = "";
+            string txtInterCompany = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentCode = __valCollect["pAgentID"].ToString();
@@ -78,6 +89,14 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pIsCompAcc"] is string) pIsCompAcc = __valCollect["pIsCompAcc"].ToString();
             if (__valCollect["pIsSCMTelB"] is string) pIsSCMTelB = __valCollect["pIsSCMTelB"].ToString();
 
+            if (__valCollect["pIsSpecialCashAcc"] is string) pIsSpecialCashAcc = __valCollect["pIsSpecialCashAcc"].ToString();
+            if (__valCollect["pIsSpecialMAcc"] is string) pIsSpecialMAcc = __valCollect["pIsSpecialMAcc"].ToString();
+
+            if (__valCollect["pIsSpecAppMAcc"] is string) pIsSpecAppMAcc = __valCollect["pIsSpecAppMAcc"].ToString();
+            if (__valCollect["pIsEasyBet"] is string) pIsEasyBet = __valCollect["pIsEasyBet"].ToString();
+            if (__valCollect["pIsIncludeSecLine"] is string) pIsIncludeSecLine = __valCollect["pIsIncludeSecLine"].ToString();
+            if (__valCollect["pIsShowInterCompanyInfo"] is string) pIsShowInterCompanyInfo = __valCollect["pIsShowInterCompanyInfo"].ToString();
+
             if (string.IsNullOrEmpty(pLocation)) {
                 pLocation = "macau";
             }
@@ -89,6 +108,8 @@ namespace RollsMary.Data.Infos.Report {
 
             string _groupByMType = ConstantString.CHECKBOXVALUE_N;
             if (__valCollect["pGroupByMType"] is string) _groupByMType = __valCollect["pGroupByMType"].ToString();
+
+            if (__valCollect["pIsExcludePropsChipAcctRolling"] is string) pIsExcludePropsChipAcctRolling = __valCollect["pIsExcludePropsChipAcctRolling"].ToString();
 
             //string _template4Path = __currDirectory + "ExcelTemplate\\AtRptRolling1Temp.xlsx";
             ReportInfo _info = new ReportInfo();
@@ -103,6 +124,14 @@ namespace RollsMary.Data.Infos.Report {
             //    AddLookUpLangDict("TT_LINEGRP" + _rec.wCode, _rec.wTitle);
             //}
             //AddLookUpLangDict("TT_LOCATION", _info.GetLookUpTranslatedByCode(_lookUpLangLst, "TT_LOCATION", pLocation, pLangCode, pLocation));
+
+            //2019-08-23 OP#32994,抬頭加入博彩中介人公司名稱及編號
+            if (pIsShowInterCompanyInfo == "Y" && pCompanies != "" && pCompanies.Split(',').Length == 1) {
+                var _lookupRp = _info.GetLookUpByTypeByActive("INTER_COMPANY", pCompanies);
+                if (_lookupRp.Count > 0) {
+                    txtInterCompany = _lookupRp[0].wTitle;
+                }
+            }
 
             langDict = new Dictionary<string, string>();
             List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "rRolling1");
@@ -144,6 +173,7 @@ namespace RollsMary.Data.Infos.Report {
             AddLangDict("txtTotal", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtTotal", Lang.txtTotal));                                    //總計
             AddLangDict("txtMacau", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtMacau", Lang.txtMacau));
             AddLangDict("txtType", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtType", Lang.global_txtTypeCode));                            //類型
+            AddLangDict("txtInterCompany", txtInterCompany);                                                                                        //博彩中介人公司名稱及編號
 
             List<GetLookUpLangResult> _lookupLangList = _info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMPANY" ||
                                                                                                 q.wType == "TT_COMPANY_GRP").ToList();
@@ -184,9 +214,15 @@ namespace RollsMary.Data.Infos.Report {
 
             //if (companyList.Length > 0)
             //    pCompaniesStr = string.Join(",", companyList);
+
+            //2018-10-19 補全參數，跟匯出ExRptRolling1
             List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pYearMth,
                                                                        (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
-                                                                       pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pLangCode).ToList();
+                                                                       pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, "", pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc,
+                                                                       pIsEasyBet, pLangCode, pIsIncludeSecLine, pIsExcludePropsChipAcctRolling).ToList();
+            //List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pYearMth,
+            //                                                           (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
+            //                                                           pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pLangCode).ToList();
             //List<GetRptRollingSumResult> _allLst = _info.GetRollingSum(0, pAgentCodeIn, "", pShowSubLevel, pCompanies, pFDate, pTDate, pYearMth,
             //                                                       (pAmt * 10000), "Y", pLineGrp, _groupByCardCode, _groupByMType,"","","mac01","","","","","","N","N",pLangCode).ToList();
             Dictionary<string, List<GetRptRollingSumResult>> _dict = new Dictionary<string, List<GetRptRollingSumResult>>();
@@ -266,6 +302,7 @@ namespace RollsMary.Data.Infos.Report {
                         rptRolling1.Parameters.Add(new DataDynamics.ActiveReports.Parameter { Key = "txtTypeGrp", Value = langDict["txtTypeGrp"] + ":", PromptUser = false });
                         rptRolling1.Parameters.Add(new DataDynamics.ActiveReports.Parameter { Key = "txtRollOver", Value = langDict["txtRollOver"] + ":", PromptUser = false });
                         rptRolling1.Parameters.Add(new DataDynamics.ActiveReports.Parameter { Key = "txtPrintDate", Value = langDict["txtPrintDate"] + ":", PromptUser = false });
+                        rptRolling1.Parameters.Add(new DataDynamics.ActiveReports.Parameter { Key = "txtInterCompany", Value = langDict["txtInterCompany"], PromptUser = false });
 
                         rptRolling1.Parameters.Add(new DataDynamics.ActiveReports.Parameter { Key = "pCompGroupName", Value = (_lookupLangList.Where(q => q.wType == "TT_COMPANY_GRP").FirstOrDefault().wTitle ?? __compGroupName) + " " + langDict["txtTitle"], PromptUser = false });
                         rptRolling1.Parameters.Add(new DataDynamics.ActiveReports.Parameter { Key = "pLocation", Value = langDict["txtMacau"], PromptUser = false });
@@ -282,8 +319,10 @@ namespace RollsMary.Data.Infos.Report {
                         rptRolling1.Parameters.Add(new DataDynamics.ActiveReports.Parameter { Key = "pTypeGrp", Value = pShowTourDesc, PromptUser = false });
                         rptRolling1.Parameters.Add(new DataDynamics.ActiveReports.Parameter { Key = "pRollOver", Value = pAmt.Equals(0) ? string.Empty : pAmt.ToString(), PromptUser = false });
                         rptRolling1.Parameters.Add(new DataDynamics.ActiveReports.Parameter {
-                            Key = "pPrintDate", Value = string.Concat(__localDateTimeNow.ToString(ConstantString.STR_DATETIME),
-                            "(", _info.GetLookUpLang("TT_COMPANY", pCompMainNo.ToString(), pLangCode).FirstOrDefault().wTitle, ")"), PromptUser = false
+                            Key = "pPrintDate",
+                            Value = string.Concat(__localDateTimeNow.ToString(ConstantString.STR_DATETIME),
+                            "(", _info.GetLookUpLang("TT_COMPANY", pCompMainNo.ToString(), pLangCode).FirstOrDefault().wTitle, ")"),
+                            PromptUser = false
                         });
 
                         rptRolling1.Parameters.Add(new DataDynamics.ActiveReports.Parameter { Key = "wCompany", Value = langDict["txtCompany"], PromptUser = false });

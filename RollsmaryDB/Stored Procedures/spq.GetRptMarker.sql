@@ -47,7 +47,8 @@ CREATE PROCEDURE [spq].[GetRptMarker]
 			@pLineGrp = N'', -- nvarchar(10)
 			@pType = 'IOU', -- varchar(5)
 			@pRollSource = '', -- varchar(10)
-			@pLang = 'en-GB' -- varchar(10)
+			@pLang = 'en-GB', -- varchar(10)
+			@pIncludeInactiveAccount = ''
 			
 	*/
 
@@ -69,8 +70,10 @@ CREATE PROCEDURE [spq].[GetRptMarker]
 	@pOverDueDays			AS			INT,					--  (-5) 5 日後到期
 	@pLineGrp				AS			NVARCHAR(10),
 	@pType					AS			VARCHAR(5),				-- CH 現金借貸, IOU 借貸 CC 現金碼 '' 全部
-	@pRollSource			AS			VARCHAR(10),
-	@pLang					AS			VARCHAR(10)
+	@pRollSource			AS			VARCHAR(10),	
+	@pLang					AS			VARCHAR(10),
+	@pIncludeInactiveAccount AS			VARCHAR(1)
+
 )
 AS
 BEGIN
@@ -219,13 +222,14 @@ BEGIN
 		wUsrId nvarchar(15),
 		wRollSource VARCHAR(15),
 		wFreezeAmt NUMERIC(18,4) ,
-	     wRealCustName NVARCHAR(30)
+	    wRealCustName NVARCHAR(30),
+		wSettleCurrCode VARCHAR(3)
 		--ag1Sort1 nvarchar(20) ,
 		--ag1Sort2 nvarchar(20) ,
 		--ag1Sort3 nvarchar(20) ,
 		--ag2Sort1 nvarchar(20) ,
 		--ag2Sort2 nvarchar(20) ,
-		--ag2Sort3 nvarchar(20) 
+		--ag2Sort3 nvarchar(20) ,
 	);
 	  Select * from @MarkerReport;
 	return;
@@ -271,7 +275,8 @@ BEGIN
 		wUsrId nvarchar(15),
 		wRollSource VARCHAR(15),
 		wFreezeAmt NUMERIC(18,4),
-		wRealCustName NVARCHAR(30)
+		wRealCustName NVARCHAR(30),
+		wSettleCurrCode VARCHAR(3)
 		--ag1Sort1 nvarchar(20) ,
 		--ag1Sort2 nvarchar(20) ,
 		--ag1Sort3 nvarchar(20) ,
@@ -322,7 +327,8 @@ BEGIN
 		ag1Sort2 nvarchar(20) ,
 		ag1Sort3 nvarchar(20) ,
 		wRollSource VARCHAR(15) ,
-		wRealCustName NVARCHAR(30)
+		wRealCustName NVARCHAR(30),
+		wSettleCurrCode VARCHAR(3) --OP#25229，報表加入"結算貨幣"
 	);
     ---------------------------------------------------------------------
     Declare @sAgentCount int, @sEndDateTime as datetime
@@ -397,13 +403,30 @@ BEGIN
 	-- Get Return IOU List after the cutoffDate
 	-- Normal Marker
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+
+	DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchIOUTran VARCHAR(1),
+				@sUseArchSpecialIOUTran VARCHAR(1);
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchIOUTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSpecialIOUTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
 
     ;WITH cteAllIOUTran AS (
 		  SELECT wRefNo, wAgentCodeIn, wAmount, wTranType, wCurDateTime, wIOUType FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wRefNo, wAgentCodeIn, wAmount, wTranType, wCurDateTime, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+		  SELECT wRefNo, wAgentCodeIn, wAmount, wTranType, wCurDateTime, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 	)
     Insert into #sAfterRtnList
 		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmount) From cteAllIOUTran e
@@ -411,7 +434,7 @@ BEGIN
 		Where 
 			--(wDate > @pDate or (wDate = @pDate and wShift > @pShift))
 			Convert(date, e.wCurDateTime) > @pDate
-			And e.wTranType IN ('SR','IR','CIR') 
+			And e.wTranType IN ('SR','IR','CIR','PR') 
 			And (@pType = '' Or e.wIOUType = @pType)
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn
@@ -421,7 +444,7 @@ BEGIN
 		;WITH cteAllSpecialIOUTran AS (
 			SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wType, wCurDateTime, wCurrCode FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
-			SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wType, wCurDateTime, wCurrCode FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+			SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wType, wCurDateTime, wCurrCode FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		Insert into #sAfterSpecialRtnList
 			Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD) From cteAllSpecialIOUTran e
@@ -448,10 +471,10 @@ BEGIN
 		-- Normarl Marker
 		WITH cteAllIOUTran AS (
 			SELECT wDate, wCurDateTime, wCompNo, wCageCodeIn, wCreditDay, wCurrCode, wAmount, wTotSetAmt, wCheckOutDateTime, wRemark, wTranType, 
-			wRefNo, wIOUType, wAgentCodeIn, wAgentCodeInRoll, wUpdBy, wCustomerRid, wRollSource, wOrgDate, wStatus, wLastSettleDate FROM dbo.eIOUTran AS eit
+			wRefNo, wIOUType, wAgentCodeIn, wAgentCodeInRoll, wUpdBy, wCustomerRid, wRollSource, wOrgDate, wStatus, wLastSettleDate, wSourceCurrCode FROM dbo.eIOUTran AS eit
 			UNION ALL
 			SELECT wDate, wCurDateTime, wCompNo, wCageCodeIn, wCreditDay, wCurrCode, wAmount, wTotSetAmt, wCheckOutDateTime, wRemark, wTranType, 
-			wRefNo, wIOUType, wAgentCodeIn, wAgentCodeInRoll, wUpdBy, wCustomerRid, wRollSource, wOrgDate, wStatus, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+			wRefNo, wIOUType, wAgentCodeIn, wAgentCodeInRoll, wUpdBy, wCustomerRid, wRollSource, wOrgDate, wStatus, wLastSettleDate, wSourceCurrCode FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 		)
 		Insert into #MarkerReport
 			SELECT
@@ -471,7 +494,7 @@ BEGIN
 				--datediff(day, iou.wdate, getdate()) + 1 as wPassDays, 
 				datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCurrentDate) + 1 as wPassDays, 
 				 usr.wCName as wUpdateUser, usr.wUsrId, ag2.wSort1 as ag2Sort1, ag2.wSort2 as ag2Sort2, ag2.wSort3 as ag2Sort3, ag.wSort1 as ag1Sort1, ag.wSort2 as ag1Sort2, ag.wSort3 as ag1Sort3,
-				 iou.wRollSource, CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName
+				 iou.wRollSource, CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName, iou.wSourceCurrCode --OP#25229，報表加入"結算貨幣"
 			FROM
 				cteAllIOUTran iou		
 				inner join dbo.mCompany comp on iou.wCompNo = comp.wCompNo 
@@ -494,8 +517,8 @@ BEGIN
 				(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			AND
-				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO'))
-			AND
+				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO','PO'))
+			AND				
 				--(ISNULL(@pCompNo,'') = '' OR iou.wCompNo In (Select wCompNo From @sCompList)
 				--iou.wCompNo In (Select wCompNo From @sCompList)
 			--AND 
@@ -524,6 +547,8 @@ BEGIN
 				(@pType = '' Or iou.wIOUType = @pType)
 			AND 
 				(@pRollSource = '' OR iou.wRollSource = @pRollSource)
+			AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
+			--	AND (ag.wStatus='I' OR @pIncludeInactiveAccount)
 			--ORDER BY
 			--	ag.wSort1,ag.wSort2,ag.wSort3, dbo.fnIOUTranGroup(iou.wTranType), m2.wAgentCode, iou.wCurDateTime
 		-- Special Marker
@@ -532,13 +557,13 @@ BEGIN
 			;WITH cteAllSpecialIOUTran AS (
 				SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmountHKD, wTotSetAmt, wTranType, wRemark,
 				wCreditDay, wCurrCode, wAgentCodeIn, wCustomerRid, wType, wStatus, wLastSettleDate, wDate, wCheckOutDateTime, wOrgDate,
-				wAgentCodeInRoll, wUpdBy, wIOUType
+				wAgentCodeInRoll, wUpdBy, wIOUType, wSettleCurrCode
 				FROM dbo.eSpecialIOUTran AS esit
 				UNION ALL
 				SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmountHKD, wTotSetAmt, wTranType, wRemark,
 				wCreditDay, wCurrCode, wAgentCodeIn, wCustomerRid, wType, wStatus, wLastSettleDate, wDate, wCheckOutDateTime, wOrgDate,
-				wAgentCodeInRoll, wUpdBy, wIOUType
-				FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+				wAgentCodeInRoll, wUpdBy, wIOUType, wSettleCurrCode
+				FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 			)
 			Insert into #MarkerReport
 				SELECT
@@ -558,7 +583,7 @@ BEGIN
 					datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCurrentDate) + 1 as wPassDays, 
 					usr.wCName as wUpdateUser, usr.wUsrId,
 					ag2.wSort1 as ag2Sort1, ag2.wSort2 as ag2Sort2, ag2.wSort3 as ag2Sort3, ag.wSort1 as ag1Sort1, ag.wSort2 as ag1Sort2, ag.wSort3 as ag1Sort3,
-					iou.wRollSource, CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName
+					iou.wRollSource, CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName, iou.wSettleCurrCode --OP#25229，報表加入"結算貨幣"
 				FROM
 					cteAllSpecialIOUTran iou	
 					inner join dbo.mCompany comp on iou.wCompNo = comp.wCompNo 
@@ -609,6 +634,7 @@ BEGIN
 					(@pOverDueDays is null or (datediff(day, CONVERT(date, iou.wCurDateTime), @sCutOffDate)+1-iou.wCreditDay)=@pOverDueDays)
 				AND 
 					(@pRollSource = '' OR iou.wRollSource = @pRollSource)
+				AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
 			END
 
 
@@ -653,7 +679,8 @@ BEGIN
 						rpt.ag1Sort1,
 						rpt.ag1Sort2,
 						rpt.ag1Sort3,
-						rpt.wRealCustName
+						rpt.wRealCustName,
+						rpt.wSettleCurrCode
 				FROM #MarkerReport rpt
 					left join dbo.mLookUpLang curr on curr.wType = 'TT_CURRENCY' and curr.wCode = rpt.wCurrCode and curr.wLang = @pLang
 					left join dbo.mLookUpLang short on short.wType = 'TT_COMP' and short.wCode = rpt.wCompNo and short.wLang = @pLang
@@ -699,7 +726,8 @@ BEGIN
 						rpt.ag1Sort1,
 						rpt.ag1Sort2,
 						rpt.ag1Sort3,
-						rpt.wRealCustName
+						rpt.wRealCustName,
+						rpt.wSettleCurrCode
 			),cteAllCapitalTranFreezeDtl AS (
 				SELECT ectfd.RowID, ectfd.wIOURefNo, ectfd.wFreezeAmt, ectfd.wSettleAmt, ectfd.wCurrCode FROM dbo.eCapitalTranFreezeDtl AS ectfd WITH (nolock)
 				UNION ALL
@@ -748,7 +776,8 @@ BEGIN
 				rpt.wUsrId,
 				rpt.wRollSource,
 				SUM(ISNULL(ectfd.wFreezeAmt,0) - ISNULL(ectfd.wSettleAmt,0)) /10000 AS wFreezeAmt,
-				rpt.wRealCustName
+				rpt.wRealCustName,
+				rpt.wSettleCurrCode
 			from 
 				cteGroupResult rpt
 			LEFT JOIN cteAllCapitalTranFreezeDtl ectfd
@@ -791,7 +820,8 @@ BEGIN
 				rpt.wUsrId,
 				rpt.wRollSource,
 				rpt.ag1Sort1,rpt.ag1Sort2,rpt.ag1Sort3,
-				rpt.wRealCustName
+				rpt.wRealCustName,
+				rpt.wSettleCurrCode
 			ORDER BY
     			rpt.ag1Sort1,rpt.ag1Sort2,rpt.ag1Sort3, rpt.wAgentRoll, dbo.fnIOUTranGroup(rpt.wTranType), rpt.wCurDateTime
 	end
@@ -799,10 +829,10 @@ BEGIN
 		-- Normal Marker
 		WITH cteAllIOUTran AS (
 			SELECT wDate, wCurDateTime, wCompNo, wCageCodeIn, wCreditDay, wCurrCode, wAmount, wTotSetAmt, wCheckOutDateTime, wRemark, wTranType, 
-			wRefNo, wIOUType, wAgentCodeIn, wAgentCodeInRoll, wUpdBy, wCustomerRid, wRollSource, wOrgDate, wStatus, wLastSettleDate FROM dbo.eIOUTran AS eit
+			wRefNo, wIOUType, wAgentCodeIn, wAgentCodeInRoll, wUpdBy, wCustomerRid, wRollSource, wOrgDate, wStatus, wLastSettleDate, wSourceCurrCode FROM dbo.eIOUTran AS eit
 			UNION ALL
 			SELECT wDate, wCurDateTime, wCompNo, wCageCodeIn, wCreditDay, wCurrCode, wAmount, wTotSetAmt, wCheckOutDateTime, wRemark, wTranType, 
-			wRefNo, wIOUType, wAgentCodeIn, wAgentCodeInRoll, wUpdBy, wCustomerRid, wRollSource, wOrgDate, wStatus, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArch = 'Y'
+			wRefNo, wIOUType, wAgentCodeIn, wAgentCodeInRoll, wUpdBy, wCustomerRid, wRollSource, wOrgDate, wStatus, wLastSettleDate, wSourceCurrCode FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 		)
 		Insert into #MarkerReport
 			SELECT
@@ -824,7 +854,7 @@ BEGIN
 				--datediff(day, iou.wdate, getdate()) + 1 as wPassDays, 
 				datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCurrentDate) + 1 as wPassDays, 
 				usr.wCName as wUpdateUser, usr.wUsrId, ag2.wSort1 as ag2Sort1, ag2.wSort2 as ag2Sort2, ag2.wSort3 as ag2Sort3, ag.wSort1 as ag1Sort1, ag.wSort2 as ag1Sort2, ag.wSort3 as ag1Sort3,
-				iou.wRollSource, CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName
+				iou.wRollSource, CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName, iou.wSourceCurrCode --OP#25229，報表加入"結算貨幣"
 			FROM
 				cteAllIOUTran iou		
 				inner join dbo.mCompany comp on iou.wCompNo = comp.wCompNo 
@@ -847,7 +877,7 @@ BEGIN
 				(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			AND
-				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO'))
+				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO','PO'))
 			AND
 			--	(ISNULL(@pCompNo,'') = '' OR iou.wCompNo In (Select wCompNo From @sCompList)
 			--	iou.wCompNo In (Select wCompNo From @sCompList)
@@ -878,19 +908,20 @@ BEGIN
 			
 			AND 
 				(@pRollSource = '' OR iou.wRollSource = @pRollSource)
+			AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
 		-- Special Marker
         -- 外線不用 SHR 包含外海營運單
 		IF (@sSHRInterfaceOn = 'Y' AND ISNULL(@pLineGrp, '') = '') BEGIN
 			;WITH cteAllSpecialIOUTran AS (
 				SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmountHKD, wTotSetAmt, wTranType, wRemark,
 				wCreditDay, wCurrCode, wAgentCodeIn, wCustomerRid, wType, wStatus, wLastSettleDate, wDate, wCheckOutDateTime, wOrgDate,
-				wAgentCodeInRoll, wUpdBy, wIOUType
+				wAgentCodeInRoll, wUpdBy, wIOUType, wSettleCurrCode
 				FROM dbo.eSpecialIOUTran AS esit
 				UNION ALL
 				SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmountHKD, wTotSetAmt, wTranType, wRemark,
 				wCreditDay, wCurrCode, wAgentCodeIn, wCustomerRid, wType, wStatus, wLastSettleDate, wDate, wCheckOutDateTime, wOrgDate,
-				wAgentCodeInRoll, wUpdBy, wIOUType
-				FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArch = 'Y'
+				wAgentCodeInRoll, wUpdBy, wIOUType, wSettleCurrCode
+				FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 			)
 			Insert into #MarkerReport
 			SELECT
@@ -913,7 +944,8 @@ BEGIN
 				usr.wCName as wUpdateUser, usr.wUsrId,
 				ag2.wSort1 as ag2Sort1, ag2.wSort2 as ag2Sort2, ag2.wSort3 as ag2Sort3, ag.wSort1 as ag1Sort1, ag.wSort2 as ag1Sort2, ag.wSort3 as ag1Sort3,
 				iou.wRollSource,
-				CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName
+				CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName,
+				iou.wSettleCurrCode
 			FROM
 
 				cteAllSpecialIOUTran iou		
@@ -965,7 +997,8 @@ BEGIN
 				(@pOverDueDays is null or (datediff(day, CONVERT(date, iou.wCurDateTime), @sCutOffDate)+1-iou.wCreditDay)=@pOverDueDays)
 			AND 
 				(@pRollSource = '' OR iou.wRollSource = @pRollSource)
-
+		    AND (ag.wStatus='A' OR @pIncludeInactiveAccount='Y')
+			
 			--ORDER BY
 	  --  		(CASE WHEN @pShowSubLevel = 'G' THEN ag2.wSort1 ELSE ag.wSort1 END), 
 	  --  		(CASE WHEN @pShowSubLevel = 'G' THEN ag2.wSort2 ELSE ag.wSort2 END), 
@@ -1023,7 +1056,8 @@ BEGIN
 					rpt.ag2Sort2,
 					rpt.ag2Sort3,
 					SUM(ISNULL(ectfd.wFreezeAmt,0) - ISNULL(ectfd.wSettleAmt,0)) /10000 AS wFreezeAmt,
-					rpt.wRealCustName		
+					rpt.wRealCustName,
+					rpt.wSettleCurrCode		
 			FROM #MarkerReport rpt
 				left join dbo.mLookUpLang curr on curr.wType = 'TT_CURRENCY' and curr.wCode = rpt.wCurrCode and curr.wLang = @pLang
 				left join dbo.mLookUpLang short on short.wType = 'TT_COMP' and short.wCode = rpt.wCompNo and short.wLang = @pLang 
@@ -1074,7 +1108,8 @@ BEGIN
 					rpt.ag2Sort1,
 					rpt.ag2Sort2,
 					rpt.ag2Sort3,
-					rpt.wRealCustName
+					rpt.wRealCustName,
+					rpt.wSettleCurrCode
 		)
 
 		-- Return Result
@@ -1118,7 +1153,8 @@ BEGIN
 				cteGroupResult.wUsrId,
 				cteGroupResult.wRollSource,
 				cteGroupResult.wFreezeAmt,
-				cteGroupResult.wRealCustName
+				cteGroupResult.wRealCustName,
+				cteGroupResult.wSettleCurrCode
 		from 
 			cteGroupResult
 		ORDER BY			

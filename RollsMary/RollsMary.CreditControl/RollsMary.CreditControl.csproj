@@ -1,5 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.props" Condition="Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.props')" />
+  <Import Project="..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.props" Condition="Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.props')" />
+  <Import Project="..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props" Condition="Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props')" />
+  <Import Project="..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props" Condition="Exists('..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props')" />
+  <Import Project="..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props" Condition="Exists('..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -15,6 +20,9 @@
     <WarningLevel>4</WarningLevel>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <TargetFrameworkProfile />
+    <CefSharpAnyCpuSupport>true</CefSharpAnyCpuSupport>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -40,6 +48,10 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CefSharp.WinForms, Version=69.0.0.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\RollsMary.Core\bin\Debug\CefSharp.WinForms.dll</HintPath>
+    </Reference>
     <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\DevExpress\DevExpress.Data.v15.2.dll</HintPath>
@@ -89,9 +101,14 @@
     <Reference Include="GalaSoft.MvvmLight.Platform">
       <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation">
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Microstar.Navigator.MvvmSharp, Version=3.5.6409.25476, Culture=neutral, PublicKeyToken=null" />
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
@@ -100,6 +117,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Controls.DataVisualization.Toolkit, Version=3.5.40128.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\System.Windows.Controls.DataVisualization.Toolkit.dll</HintPath>
@@ -118,6 +136,7 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
     <Reference Include="Xceed.Wpf.DataGrid">
       <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.DataGrid.dll</HintPath>
     </Reference>
@@ -133,6 +152,10 @@
     <Compile Include="Design\AgentViewViewModel.cs" />
     <Compile Include="Design\CreditControlLstViewModel.cs" />
     <Compile Include="Design\FilterLabelViewViewModel.cs" />
+    <Compile Include="Helper\DownloadHandler.cs" />
+    <Compile Include="Helper\MaryToReactFunction.cs" />
+    <Compile Include="Helper\MenuHandler.cs" />
+    <Compile Include="Helper\SerializeStatic.cs" />
     <Compile Include="Model\AgentCreditControlModel.cs" />
     <Compile Include="Model\FilterCategoryModel.cs" />
     <Compile Include="Model\FilterAmountModel.cs" />
@@ -162,6 +185,7 @@
     </Compile>
     <Compile Include="Service\CreditControlRepository.cs" />
     <Compile Include="Service\ICreditControlRepository.cs" />
+    <Compile Include="ViewModel\AgentProfileCefCCViewModel.cs" />
     <Compile Include="ViewModel\CCAgentAccessHistoryV2ViewModel.cs" />
     <Compile Include="ViewModel\CCAgentAccessHistoryViewModel.cs" />
     <Compile Include="ViewModel\CCAgentChipAmountByCurrCodeViewModel.cs" />
@@ -172,6 +196,7 @@
     <Compile Include="ViewModel\CCAgentStoreViewModel.cs" />
     <Compile Include="ViewModel\CCAgentIOUReturnViewModel.cs" />
     <Compile Include="ViewModel\CCAgentCreditViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlV3FollowerManagementViewModel.cs" />
     <Compile Include="ViewModel\CreditControlAppointmentViewModel.cs" />
     <Compile Include="ViewModel\CreditControlAssessViewModel.cs" />
     <Compile Include="ViewModel\CreditControlContactV2ViewModel.cs" />
@@ -188,6 +213,8 @@
     <Compile Include="ViewModel\Popup\PopupCreditControlListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupCreditControlStoreListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupDocPreviewViewModel.cs" />
+    <Compile Include="ViewModel\SUNERPCefCreditControlV4ViewModel.cs" />
+    <Compile Include="ViewModel\SUNERPCefCreditTeamViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CreditControlDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CreditTabItemViewModel.cs" />
     <Compile Include="ViewModel\LyncsonCreditRptDtlViewModel.cs" />
@@ -199,7 +226,11 @@
     <Compile Include="ViewModel\UserControls\AgentViewModel.cs" />
     <Compile Include="ViewModel\CreditControlLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\FilterLabelViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentFollowViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\AgentProfileCefCCView.xaml.cs">
+      <DependentUpon>AgentProfileCefCCView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\CCAgentAssessHistoryV2View.xaml.cs">
       <DependentUpon>CCAgentAssessHistoryV2View.xaml</DependentUpon>
     </Compile>
@@ -229,6 +260,9 @@
     </Compile>
     <Compile Include="View\CCAgentCreditView.xaml.cs">
       <DependentUpon>CCAgentCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlV3FollowerManagementView.xaml.cs">
+      <DependentUpon>CreditControlV3FollowerManagementView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\CreditControlAppointmentView.xaml.cs">
       <DependentUpon>CreditControlAppointmentView.xaml</DependentUpon>
@@ -281,6 +315,12 @@
     <Compile Include="View\Popup\PopupDocPreviewView.xaml.cs">
       <DependentUpon>PopupDocPreviewView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\SUNERPCefCreditTeamView.xaml.cs">
+      <DependentUpon>SUNERPCefCreditTeamView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SUNERPCefCreditControlV4View.xaml.cs">
+      <DependentUpon>SUNERPCefCreditControlV4View.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\CreditControlDtlView.xaml.cs">
       <DependentUpon>CreditControlDtlView.xaml</DependentUpon>
     </Compile>
@@ -311,6 +351,9 @@
     <Compile Include="View\UserControls\FilterLabelView.xaml.cs">
       <DependentUpon>FilterLabelView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\UcAgentFollowView.xaml.cs">
+      <DependentUpon>UcAgentFollowView.xaml</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -318,6 +361,7 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -369,7 +413,13 @@
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentFollowDtl_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentFollowGroupDetailRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentFollowRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_BAmountByCurrCodeRp.datasource">
@@ -403,6 +453,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentDocumentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentFollowDtl_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentFollowRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentIOUOutstandingRp.datasource">
@@ -606,6 +662,9 @@
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetMonthlyInterestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetTeamMemberList_CreditControlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetCreditControlAppointmentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -650,8 +709,16 @@
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
       <Name>RollsMary.Share</Name>
     </ProjectReference>
+    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
+      <Project>{FE2515E9-941F-4A96-A592-B0D96A7A0DBE}</Project>
+      <Name>RollsMary.SMS</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\AgentProfileCefCCView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\CCAgentAssessHistoryV2View.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -689,6 +756,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\CCAgentCreditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlV3FollowerManagementView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -760,6 +831,14 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\SUNERPCefCreditTeamView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SUNERPCefCreditControlV4View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\CreditControlDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -800,6 +879,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\UserControls\UcAgentFollowView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
@@ -823,6 +906,22 @@
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props'))" />
+    <Error Condition="!Exists('..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.targets'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.props'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.props'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets'))" />
+  </Target>
+  <Import Project="..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.targets" Condition="Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.targets')" />
+  <Import Project="..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets" Condition="Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets')" />
+  <Import Project="..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets" Condition="Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

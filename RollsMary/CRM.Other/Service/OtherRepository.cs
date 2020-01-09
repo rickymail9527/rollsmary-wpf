@@ -142,6 +142,24 @@ namespace CRM.Other.Service {
                 return _client.GetRptAdvice(pRt);
             }
         }
+
+        //public SetAdviceFollowRp SetAdviceFollow(SetAdviceFollowRt pRt) {
+        //    using (var _client = CreateClient()) {
+        //        return _client.SetAdviceFollow(pRt);
+        //    }
+        //}
+
+        //public GetAdviceFollowRp GetAdviceFollow(GetAdviceFollowRt pRt) {
+        //    using (var _client = CreateClient()) {
+        //        return _client.GetAdviceFollow(pRt);
+        //    }
+        //}
+
+        //public GetAdviceFollowLstRp GetAdviceFollowLst(GetAdviceFollowLstRt pRt) {
+        //    using (var _client = CreateClient()) {
+        //        return _client.GetAdviceFollowLst(pRt);
+        //    }
+        //}
         #endregion
 
         #region 積分買賣管理

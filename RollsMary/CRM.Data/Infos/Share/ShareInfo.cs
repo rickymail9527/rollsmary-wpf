@@ -266,29 +266,13 @@ namespace CRM.Data.Infos.Share {
             try {
                 using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotel_Share(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetHotel_Share(pRt.pStatus, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetHotel", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public List<GetHotelRoomResult> GetHotelRoom(GetHotelRoom_ShareRt pRt, ref string pMsg) {
-            List<GetHotelRoomResult> _rtnList = null;
-            try {
-                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotelRoom(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetHotelRoom", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -501,6 +485,22 @@ namespace CRM.Data.Infos.Share {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetSMSLangByAgentCodeInResult> GetSMSLangByAgentCodeIn(GetSMSLangByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetSMSLangByAgentCodeInResult> _rtnList = null;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSLangByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSLangByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion
 
         #region SMS Template by Prefix
@@ -568,6 +568,39 @@ namespace CRM.Data.Infos.Share {
                 AcsUtils.WriteEvtLog("ShareInfo.GetSMSSendToSunPeopleForInventory", e);
                 throw new Exception(e.Message);
             }
+        }
+
+        public String GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt, ref string pMsg) {
+            var _pFollowUsr = string.Empty;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.GetFollowUsrToSunPeople(pRt.pAgentCodeIn, ref _pFollowUsr);
+                }
+                pMsg = "OK";
+                return _pFollowUsr;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetFollowUsrToSunPeople", e);
+                throw new Exception(e.Message);
+            }
+        }
+
+        public List<GetAgentAuthTelByCodeInResult> GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt, ref string pMsg) {
+            List<GetAgentAuthTelByCodeInResult> list = null;
+
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    list = dc.GetAgentAuthTelByCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetAgentAuthTelByCodeIn", e);
+            }
+
+            return list;
         }
         #endregion
 
@@ -1048,6 +1081,38 @@ namespace CRM.Data.Infos.Share {
 
             return list;
         }
+
+        public List<GetPurchaseLotNoForShareResult> GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt, ref string pMsg) {
+            List<GetPurchaseLotNoForShareResult> list = null;
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetPurchaseLotNoForShare(pRt.pPurchaseRid).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetPurchaseLotNoForShare", e);
+            }
+
+            return list;
+        }
+
+        public List<GetStockSalesRefNoForShareResult> GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt, ref string pMsg) {
+            List<GetStockSalesRefNoForShareResult> list = null;
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetStockSalesRefNoForShare(pRt.pStockSalesRid).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetStockSalesRefNoForShare", e);
+            }
+
+            return list;
+        }
         #endregion
 
         #region get static AirportList
@@ -1150,6 +1215,44 @@ namespace CRM.Data.Infos.Share {
                 pMsg = e.Message;
                 AcsUtils.WriteEvtLog("GetServiceCounter", e);
             }
+            return list;
+        }
+
+        public List<GetServiceCounterDeptTelResult> GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt, ref string pMsg) {
+            List<GetServiceCounterDeptTelResult> _rtnList = null;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetServiceCounterDeptTel(pRt.pRowID, pRt.pDeptCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetServiceCounterDeptTel", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+
+        #region 戶口跟進人
+        public GetAgentFollowLstResult[] GetAgentFollowLst(GetAgentFollowLstRt pRt, ref string pMsg) {
+            GetAgentFollowLstResult[] list = null;
+
+            try {
+                var _str = string.Join("", pRt?.pAgentCodeLst?.Select(item => $"<Record wAgentCodeIn=\"{item}\" />"));
+                var _xml = XElement.Parse($"<DataSet>{_str}</DataSet>");
+
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetAgentFollowLst(_xml, pRt.pLangCd).ToArray();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetAgentFollowLst", e);
+            }
+
             return list;
         }
         #endregion

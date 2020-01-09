@@ -46,13 +46,13 @@ namespace CRM.Share.ViewModel.UserControls {
 
         private DateTime? _wExpenseDateTime;
         public DateTime? wExpenseDateTime {
-            get { return _wExpenseDateTime; }
+            get { return (_wExpenseDateTime == DateTime.MinValue ? default(DateTime?) : _wExpenseDateTime) ?? (_wExpenseDateTime = DateTime.Now); }
             set { Set(() => wExpenseDateTime, ref _wExpenseDateTime, value); }
         }
 
         private DateTime? _wDebitDate;
         public DateTime? wDebitDate {
-            get { return _wDebitDate; }
+            get { return (_wDebitDate == DateTime.MinValue ? default(DateTime?) : _wDebitDate) ?? (_wDebitDate = DateTime.Today); }
             set { Set(() => wDebitDate, ref _wDebitDate, value); }
         }
 
@@ -191,11 +191,11 @@ namespace CRM.Share.ViewModel.UserControls {
         #endregion private methods
 
         public bool ValidateCancelStatus(string pStatus, string pBookingType) {
-            if (!string.IsNullOrEmpty(pStatus) && ((pStatus.ToLower().Equals("cl")) || (pStatus.ToLower().Equals("rf")) || (pStatus.ToLower().Equals("r")))) {
-                if (wCancelDate == null || wCancelDate == DateTime.MinValue) {
+            if (new[] { "CL", "RF", "R" }.Contains((pStatus ?? "").ToUpper())) {
+                if (wCancelDate.GetValueOrDefault() == DateTime.MinValue) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(pBookingType, " " + Lang.CancelDate)));
                     return false;
-                } else if (((pStatus.ToLower().Equals("rf")) || (pStatus.ToLower().Equals("r"))) && (wCancelDebitDate == null || wCancelDebitDate == DateTime.MinValue)) {
+                } else if (new[] { "RF", "R" }.Contains(pStatus.ToUpper()) && (wCancelDebitDate.GetValueOrDefault() == DateTime.MinValue)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(pBookingType, " " + Lang.CancelDebitDate)));
                     return false;
                 } else if (string.IsNullOrWhiteSpace(wCancelReason)) {
@@ -206,6 +206,7 @@ namespace CRM.Share.ViewModel.UserControls {
                     return false;
                 }
             }
+
             return true;
         }
 

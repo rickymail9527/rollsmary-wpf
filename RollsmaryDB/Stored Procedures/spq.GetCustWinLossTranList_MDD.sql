@@ -147,8 +147,29 @@ BEGIN TRY
     SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '|wStartTime_DESC|' ELSE @pSort END;
     SET @pPlayType = ISNULL(@pPlayType, '');
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pStartDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pStartDate, '1900-01-01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheBPlayTran VARCHAR(1),
+			@sUseArcheCustWinLossTran VARCHAR(1),
+			@sUseArcheRollTran VARCHAR(1);
+
+	SET @sTable = 'eBPlayTran';
+	SET @sDateTime = ISNULL(@pStartDate, '1900-01-01');
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime, -- varchar(20)
+						@pUseArch = @sUseArcheBPlayTran OUTPUT;
+
+	SET @sTable = 'eCustWinLossTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime, -- varchar(20)
+						@pUseArch = @sUseArcheCustWinLossTran OUTPUT;
+
+	SET @sTable = 'eRollTran';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime, -- varchar(20)
+						@pUseArch = @sUseArcheRollTran OUTPUT;
 
     ;WITH cteAgentBal AS
     (
@@ -165,7 +186,7 @@ BEGIN TRY
 	    cteAllRollTran AS
     (
 	   SELECT RowID, wAgentCodeIn, wTranNo, wCurrCode, wRefNoBPlay, wShowType, wIsOperateTran, wCardCode, wAgentStaffName 
-	   FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
 	   UNION ALL
 	   SELECT RowID, wAgentCodeIn, wTranNo, wCurrCode, wRefNoBPlay, wShowType, wIsOperateTran, wCardCode, wAgentStaffName 
 	   FROM dbo.eRollTran WITH (NOLOCK)
@@ -174,7 +195,7 @@ BEGIN TRY
     (
 	   SELECT RowID, wSeqNo FROM dbo.eBPlayTranDtl AS ebptd WITH (NOLOCK)
 	   UNION ALL
-	   SELECT RowID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT RowID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WITH (NOLOCK) WHERE @sUseArcheBPlayTran = 'Y'
     ),
 		cteAllCustWinLossTran AS 
 	(
@@ -186,7 +207,7 @@ BEGIN TRY
 		SELECT RowID, wCompNo, wCageCodeIn, wRollTranNo, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wCustRemark,
 		wLikeRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealStartTime, wRealEndTime, wCurrCode, wAgentType,
 		wOperateType, wPlayType, wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRollingAmt, wBatchNo, wRouteUsrID, wRouteSessionID 
-		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArcheCustWinLossTran = 'Y'
 	),
 	cteAllOperateTranDtl AS (
 		  SELECT eotd.RowID, eotd.wStatusOperate, eotd.wStatusPlace, eotd.wAmount, eotd.wRolling, eotd.wWinLoss, eotd.wRollTranNo FROM dbo.eOperateTranDtl AS eotd
@@ -196,7 +217,7 @@ BEGIN TRY
 	cteAllRollTranDtlBPlay AS (
 		  SELECT ertdbp.wTranNo, ertdbp.wBPlayTranDtlRID FROM dbo.eRollTranDtlBPlay AS ertdbp
 		  UNION ALL
-		  SELECT vrtdbp.wTranNo, vrtdbp.wBPlayTranDtlRID FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArch = 'Y'
+		  SELECT vrtdbp.wTranNo, vrtdbp.wBPlayTranDtlRID FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArcheBPlayTran = 'Y'
 	),
 	    cteData AS
     (

@@ -27,12 +27,18 @@ const PerformanceM = Loadable({
   loading: Loading,
 });
 
+const GetToken = Loadable({
+  loader: () => import('./containers/misc/getToken'),
+  loading: Loading,
+});
+
 // https://github.com/ReactTraining/react-router/tree/master/packages/react-router-config
 const routes = [
   { path: '/', name: 'Home', component: DefaultLayout, exact: true },
   { path: '/develop', name: 'Develop', component: Develop },
   { path: '/returnM', name: 'ReturnM', component: ReturnM },
-  { path: '/kpi', name: 'Summary', component: Summary },  
+  { path: '/kpi', name: 'Summary', component: Summary },
+  { path: '/getToken', name: 'Token', component: GetToken },
   { path: '/performanceM', name: 'PerformanceM', component: PerformanceM },
   { path: '/performanceC', name: 'PerformanceC', component: PerformanceM },
   { path: '/performanceL', name: 'PerformanceL', component: PerformanceM },

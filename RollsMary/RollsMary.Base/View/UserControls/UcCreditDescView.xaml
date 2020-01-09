@@ -11,6 +11,7 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
     FontSize="14">
     <local:BaseCore.Resources>
+        <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
         <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <uc:UcBusyCtrl x:Key="BusyCtrl_Comm" />
@@ -1274,9 +1275,9 @@
                 <StackPanel Orientation="Horizontal" Visibility="{Binding VisFoodDrinkV2}">
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
-                            <RowDefinition Height ="31.5"/>
-                            <RowDefinition Height ="32.5"/>
-                            <RowDefinition Height ="33"/>
+                            <RowDefinition Height="31.5" />
+                            <RowDefinition Height="32.5" />
+                            <RowDefinition Height="33" />
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
@@ -1521,22 +1522,1576 @@
                         </Border>
                     </Grid>
 
-                    <Grid Margin="5,5,5,0">
+                    <!--  澳門  -->
+                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                         <Grid.RowDefinitions>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition Height="0" />
+                            <RowDefinition Height="0" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MinWidth="130" />
+                            <ColumnDefinition MinWidth="130" />
+                            <ColumnDefinition MinWidth="130" />
+                            <ColumnDefinition MinWidth="130" />
+                            <ColumnDefinition MinWidth="130" />
+                            <ColumnDefinition MinWidth="130" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Foreground="White"
+                                Text="HKD" />
+                        </Border>
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Foreground="White"
+                                Text="CNY" />
+                        </Border>
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="4"
+                            Grid.ColumnSpan="1"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Foreground="White"
+                                Text="HKD" />
+                        </Border>
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="5"
+                            Grid.ColumnSpan="1"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Foreground="White"
+                                Text="CNY" />
+                        </Border>
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="6"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="White"
+                                Text="{x:Static lang:Lang.txtMacau}" />
+                        </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="1"
+                            BorderThickness="1,0,0,1"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="White"
+                                Text="{x:Static lang:Lang.txtCommon}" />
+                        </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Grid.ColumnSpan="1"
+                            BorderThickness="1,0,0,1"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="White"
+                                Text="{x:Static lang:Lang.txtWynnCommon}" />
+                        </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="1"
+                            BorderThickness="1,0,0,1"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="White"
+                                Text="{x:Static lang:Lang.txtCommon}" />
+                        </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="3"
+                            Grid.ColumnSpan="1"
+                            BorderThickness="1,0,0,1"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="White"
+                                Text="{x:Static lang:Lang.txtWynnCommon}" />
+                        </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="4"
+                            Grid.ColumnSpan="2"
+                            BorderThickness="0,0,0,1"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="White"
+                                Text="{x:Static lang:Lang.txtWynnNoCommon}" />
+                        </Border>
+
+
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wHKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wHKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wCNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wCNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wHKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wCNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_TELB_POINT_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="TELEBET_DRINK__0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BF_TELB_POINT_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="TELEBET_DRINK__0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BF_TELB_POINT_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="TELEBET_DRINK__1_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_TELB_POINT_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="_BFEXP__0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_TELB_POINT_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="TELEBET_DRINK__1_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_TELB_POINT_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="TELEBET_DRINK__1_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_POINT_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="NORMAL_DRINK__0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_POINT_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="WYNN_DRINK__0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_POINT_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="NORMAL_DRINK__0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BF_POINT_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="WYNN_DRINK__0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_POINT_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="WYNNNONSHARE_DRINK__1_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_POINT_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="WYNNNONSHARE_DRINK__1_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_MTHINT_POINT_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="MTHINT_DRINK__0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_MTHINT_POINT_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="MTHINT_DRINK__0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_MTHINT_POINT_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="MTHINT_DRINK__0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_MTHINT_POINT_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="MTHINT_DRINK__0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_MTHINT_POINT_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="MTHINT_DRINK__1_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_MTHINT_POINT_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="MTHINT_DRINK__1_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_TELB_POINT_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="Y_0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_TELB_POINT_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="Y_0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_TELB_POINT_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="Y_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_TELB_POINT_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="Y_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_TELB_POINT_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="Y_1_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_TELB_POINT_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="Y_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CURRENT_POINT_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="N_0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_CURRENT_POINT_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--  本月積分不會有永利通用分，所以就不給他click先  -->
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="N_0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CURRENT_POINT_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="N_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_CURRENT_POINT_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--  本月積分不會有永利通用分，所以就不給他click先  -->
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="N_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CURRENT_POINT_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="N_1_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CURRENT_POINT_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="N_1_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_EXP_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="_BFEXP__0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="_BFEXP__0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_EXP_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="_BFEXP__0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="_BFEXP__0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_EXP_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="_BFEXP__1_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_EXP_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="_BFEXP__1_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_EXP_CARD_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="__UO_0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_CARD_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="__UO_0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_EXP_CARD_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="__UO_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BF_EXP_CARD_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="__UO_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_EXP_CARD_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="__UO_1_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_EXP_CARD_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="__UO_1_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="11"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="_0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="11"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="_0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="11"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="11"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="11"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="_1_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="11"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="_1_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_CARD_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="UO_0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_CARD_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="UO_0_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_CARD_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="UO_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_CUR_EXP_CARD_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="UO_0_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_CARD_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="UO_1_HKD_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_CARD_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="UO_1_CNY_mac01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="14"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="14"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="14"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="14"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="14"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="14"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_EXP_REMAIN_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="15"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="15"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wMacau_HKD.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="15"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="15"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wMacau_CNY.wAmount_WynnShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="15"
+                            Grid.Column="4"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="15"
+                            Grid.Column="5"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{Binding FDBS_V2_POINT_REMAIN_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+
+                    </Grid>
+
+                    <!--  澳門  -->
+                    <Grid Margin="5,5,5,0" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
                             <RowDefinition Height="0" />
                             <RowDefinition Height="0" />
                         </Grid.RowDefinitions>
@@ -2413,10 +3968,7 @@
                             Grid.Column="0"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -2424,10 +3976,7 @@
                             Grid.Column="1"
                             Style="{StaticResource Border_Top_Right}">
                             <DockPanel LastChildFill="False">
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -2435,10 +3984,7 @@
                             Grid.Column="2"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -2446,10 +3992,7 @@
                             Grid.Column="3"
                             Style="{StaticResource Border_Top_Right}">
                             <DockPanel LastChildFill="False">
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -2614,6 +4157,7 @@
 
                     </Grid>
 
+                    <!--  菲律賓  -->
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
                             <RowDefinition />
@@ -3551,10 +5095,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_PHP.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_PHP.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -3564,10 +5105,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -3577,10 +5115,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -3589,10 +5124,7 @@
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_TWD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_TWD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -3781,7 +5313,8 @@
 
                     </Grid>
 
-                    <Grid Margin="5,5,5,0">
+                    <!--  澳洲  -->
+                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                         <Grid.RowDefinitions>
                             <RowDefinition />
                             <RowDefinition />
@@ -4542,10 +6075,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wAust_AUD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wAust_AUD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -4555,10 +6085,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wAust_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wAust_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -4568,10 +6095,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wAust_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wAust_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -4714,7 +6238,8 @@
                         </Border>
                     </Grid>
 
-                    <Grid Margin="5,5,5,0">
+                    <!--  韓國  -->
+                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                         <Grid.RowDefinitions>
                             <RowDefinition />
                             <RowDefinition />
@@ -5209,10 +6734,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wKorea_KRW.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wKorea_KRW.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -5222,10 +6744,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wKorea_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wKorea_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -5325,7 +6844,8 @@
 
                     </Grid>
 
-                    <Grid Margin="5,5,5,0">
+                    <!--  越南  -->
+                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                         <Grid.RowDefinitions>
                             <RowDefinition />
                             <RowDefinition />
@@ -5825,10 +7345,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -5838,10 +7355,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -5939,7 +7453,8 @@
                         </Border>
                     </Grid>
 
-                    <Grid Margin="5,5,5,0">
+                    <!--  柬埔寨  -->
+                    <Grid Margin="5,5,5,0" Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                         <Grid.RowDefinitions>
                             <RowDefinition />
                             <RowDefinition />
@@ -6700,10 +8215,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -6713,10 +8225,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
@@ -6726,10 +8235,7 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock
-                                    Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    TextAlignment="Center">
-                                </TextBlock>
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
 
@@ -6904,6 +8410,7 @@
                         </b:ListViewEx.View>
                     </b:ListViewEx>
                 </StackPanel>
+
                 <StackPanel Orientation="Horizontal">
                     <!--  積分餘額/超額一  -->
                     <StackPanel Visibility="{Binding IsNewLayOut, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
@@ -7014,7 +8521,8 @@
                                         Grid.RowSpan="2"
                                         Grid.Column="11"
                                         BorderBrush="Black"
-                                        BorderThickness="0,1,1,1">
+                                        BorderThickness="0,1,1,1"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <Border>
                                             <TextBlock
                                                 HorizontalAlignment="Center"
@@ -7048,7 +8556,7 @@
                                                 HorizontalAlignment="Center"
                                                 VerticalAlignment="Center"
                                                 FontSize="18"
-                                                Text="電投分" />
+                                                Text="活動分" />
                                         </Border>
                                     </Border>
                                     <Border
@@ -7101,7 +8609,7 @@
                                                 HorizontalAlignment="Center"
                                                 VerticalAlignment="Center"
                                                 FontSize="18"
-                                                Text="電投分" />
+                                                Text="活動分" />
                                         </Border>
                                     </Border>
                                     <Border
@@ -7280,7 +8788,8 @@
                                         Grid.Row="2"
                                         Grid.Column="11"
                                         BorderBrush="Black"
-                                        BorderThickness="0,0,1,1">
+                                        BorderThickness="0,0,1,1"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <Border>
                                             <TextBlock
                                                 HorizontalAlignment="Center"
@@ -7424,7 +8933,8 @@
                                         Grid.Row="3"
                                         Grid.Column="11"
                                         BorderBrush="Black"
-                                        BorderThickness="0,0,1,1">
+                                        BorderThickness="0,0,1,1"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <Border>
                                             <TextBlock
                                                 HorizontalAlignment="Center"
@@ -7568,7 +9078,8 @@
                                         Grid.Row="4"
                                         Grid.Column="11"
                                         BorderBrush="Black"
-                                        BorderThickness="0,0,1,1">
+                                        BorderThickness="0,0,1,1"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <Border>
                                             <TextBlock
                                                 HorizontalAlignment="Center"
@@ -7712,7 +9223,8 @@
                                         Grid.Row="5"
                                         Grid.Column="11"
                                         BorderBrush="Black"
-                                        BorderThickness="0,0,1,0">
+                                        BorderThickness="0,0,1,0"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <Border>
                                             <TextBlock
                                                 HorizontalAlignment="Center"
@@ -7884,7 +9396,8 @@
                                         Grid.Row="7"
                                         Grid.Column="11"
                                         BorderBrush="Black"
-                                        BorderThickness="0,1,1,0">
+                                        BorderThickness="0,1,1,0"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <Border>
                                             <TextBlock
                                                 HorizontalAlignment="Center"
@@ -8318,7 +9831,8 @@
                                         Grid.Row="11"
                                         Grid.Column="11"
                                         BorderBrush="Black"
-                                        BorderThickness="0,1,1,1">
+                                        BorderThickness="0,1,1,1"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <Border>
                                             <TextBlock
                                                 HorizontalAlignment="Center"
@@ -8591,7 +10105,8 @@
                                         Grid.Row="13"
                                         Grid.Column="11"
                                         BorderBrush="Black"
-                                        BorderThickness="0,0,1,1">
+                                        BorderThickness="0,0,1,1"
+                                        Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                         <Border>
                                             <TextBlock
                                                 HorizontalAlignment="Center"
@@ -9210,6 +10725,7 @@
                         </Grid>
                     </StackPanel>
                 </StackPanel>
+
                 <!--  積分餘額/超額2  -->
                 <StackPanel Visibility="{Binding IsNewLayOut, Converter={converter:ValueToVisibilityConverter IsInverse=False}}">
                     <StackPanel Margin="0,10,0,0">
@@ -9327,7 +10843,8 @@
                                 Grid.RowSpan="2"
                                 Grid.Column="11"
                                 BorderBrush="Black"
-                                BorderThickness="0,1,1,1">
+                                BorderThickness="0,1,1,1"
+                                Visibility="{Binding BaseIsTelB, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                 <Border>
                                     <TextBlock
                                         HorizontalAlignment="Center"
@@ -9361,7 +10878,7 @@
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         FontSize="18"
-                                        Text="電投分" />
+                                        Text="活動分" />
                                 </Border>
                             </Border>
                             <Border
@@ -9414,7 +10931,7 @@
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         FontSize="18"
-                                        Text="電投分" />
+                                        Text="活動分" />
                                 </Border>
                             </Border>
                             <Border
@@ -10759,9 +12276,11 @@
                     <Grid Margin="0,10,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="80" />
-                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="130" />
                             <ColumnDefinition Width="80" />
-                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="250" />
+                            <ColumnDefinition Width="80" />
+                            <ColumnDefinition Width="250" />
                             <ColumnDefinition Width="100" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
@@ -10782,7 +12301,7 @@
                         <Border
                             Grid.Row="0"
                             Grid.Column="0"
-                            Grid.ColumnSpan="5"
+                            Grid.ColumnSpan="7"
                             BorderBrush="Black"
                             BorderThickness="1">
                             <Grid>
@@ -10796,11 +12315,10 @@
                                     Text="{x:Static lang:Lang.txtExpCalculator}" />
                             </Grid>
                         </Border>
-
                         <Border
                             Grid.Row="1"
                             Grid.RowSpan="2"
-                            Grid.Column="4"
+                            Grid.Column="6"
                             BorderBrush="Black"
                             BorderThickness="0,0,1,1">
                             <Border>
@@ -10857,7 +12375,7 @@
                             BorderThickness="0,0,0,1">
                             <Border>
                                 <StackPanel
-                                    HorizontalAlignment="Center"
+                                    HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
                                     <TextBlock Text="{x:Static lang:Lang.Amount}" />
@@ -10924,6 +12442,34 @@
                                 </b:TextBoxEx>
                             </Border>
                         </Border>
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="4"
+                            BorderBrush="Black"
+                            BorderThickness="0,0,0,1">
+                            <Border>
+                                <StackPanel
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.txtPoint}" />
+                                    <TextBlock Text=" :" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="5"
+                            BorderBrush="Black"
+                            BorderThickness="0,0,1,1">
+                            <Border>
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="20"
+                                    Text="{Binding Points, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </Border>
+                        </Border>
 
                         <!--  Row 2  -->
                         <Border
@@ -10976,10 +12522,10 @@
                             BorderThickness="0,0,0,1">
                             <Border>
                                 <StackPanel
-                                    HorizontalAlignment="Center"
+                                    HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <TextBlock Text="{x:Static lang:Lang.txtOutstandAmt}" />
+                                    <TextBlock Text="{x:Static lang:Lang.txtOutstandPoint}" />
                                     <TextBlock Text=" :" />
                                 </StackPanel>
                             </Border>
@@ -10997,8 +12543,36 @@
                                     Text="{Binding OutstandingPoints, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="4"
+                            BorderBrush="Black"
+                            BorderThickness="0,0,0,1">
+                            <Border>
+                                <StackPanel
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.txtOutstandShoping}" />
+                                    <TextBlock Text=" :" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="5"
+                            BorderBrush="Black"
+                            BorderThickness="0,0,1,1">
+                            <Border>
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="20"
+                                    Text="{Binding OutstandingShoping, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </Border>
+                        </Border>
                     </Grid>
-                    <Grid Margin="620,0,0,0">
+                    <Grid Margin="320,0,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="90" />
                             <ColumnDefinition Width="80" />

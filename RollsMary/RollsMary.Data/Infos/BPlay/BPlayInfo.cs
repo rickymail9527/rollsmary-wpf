@@ -10,6 +10,7 @@ namespace RollsMary.Data.Infos.BPlay {
 
     public class BPlayInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         //Get
         public List<GetBPlaySetResult> GetBPlaySet(GetBPlaySetRt pRt, ref string pMsg) {
             List<GetBPlaySetResult> _rtnList = null;
@@ -127,6 +128,18 @@ namespace RollsMary.Data.Infos.BPlay {
             List<GetBPlayCommResult> _rtnList = null;
             try {
                 using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    var aa = _dc.GetBPlayComm(pRt.pCompNo,
+                        pRt.bCageCodeIn,
+                        pRt.pCapitalType,
+                        pRt.pCustType,
+                        pRt.pAgentRatio,
+                        pRt.pCurDateTime,
+                        pRt.pChipCode,
+                        pRt.pCurrCode,
+                        pRt.pPlayType,
+                        pRt.pAgentCodeIn,
+                        pRt.pIsSecretPlay
+                        );
                     _rtnList = _dc.GetBPlayComm(pRt.pCompNo,
                         pRt.bCageCodeIn,
                         pRt.pCapitalType,
@@ -264,6 +277,69 @@ namespace RollsMary.Data.Infos.BPlay {
                     pXML_BPlayTranDtlInOut = XElement.Parse(_pXMLStr_BPlayTranDtlInOut);
 
                     _rtnLst = _dc.SetBPlay(pXML_BPlayTranDtl, pXML_BPlayTranAgent, pXML_BPlayTranDtlInOut, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtnLst != null && _rtnLst.Count > 0 && pRt.pBPlayModelExtend != null) {
+                        if (pRt.pBPlayModelExtend.pFlowCd == "SCMv3_BPlay") {
+                            using (DataContext.SUNERP.BPlaytContext.BPlayDataContext _sunerpDc = new DataContext.SUNERP.BPlaytContext.BPlayDataContext(SUNERPConnectionString)) {
+                                List<DataContext.SUNERP.BPlaytContext.GetTelebetTranPlayTypeInfoByTelebetTranDtlRIDResult> _playTypeInfoList = _sunerpDc.GetTelebetTranPlayTypeInfoByTelebetTranDtlRID(pRt.pBPlayModelExtend.pTelebetTranDtlRowID).ToList();
+                                if (_playTypeInfoList != null && _playTypeInfoList.Count > 0) {
+                                    
+
+                                    string _BPlayRefNo = _rtnLst.Select(s => s.BPlayRefNo).FirstOrDefault();
+
+                                    if (!string.IsNullOrEmpty(_BPlayRefNo)) {
+                                        List<TelebetTranPlayTypeInfo> _TelebetTranPlayTypeInfoLst = new List<TelebetTranPlayTypeInfo>();
+                                        if (!_playTypeInfoList.Where(s => s.PlayType == "BPLAY").Any()) {//不存在才添加
+                                            DataContext.SUNERP.BPlaytContext.GetTelebetTranPlayTypeInfoByTelebetTranDtlRIDResult _playTypeInfo = _playTypeInfoList.FirstOrDefault();
+                                            if (_playTypeInfo != null) {
+                                                _TelebetTranPlayTypeInfoLst.Add(new TelebetTranPlayTypeInfo {
+                                                    RowID = 0,
+                                                    AdmissionID = _playTypeInfo.AdmissionID,
+                                                    PlayType = "BPLAY",
+                                                    RefNo = _BPlayRefNo,
+                                                    RecordState = "I"
+                                                });
+                                            }
+                                        } else {
+                                            DataContext.SUNERP.BPlaytContext.GetTelebetTranPlayTypeInfoByTelebetTranDtlRIDResult _BPlayTypeInfo = _playTypeInfoList.Where(s => s.PlayType == "BPLAY").FirstOrDefault();//一個入場編號只會一張B數單，每次修改的機會比較少，所以直接update了
+                                            if (_BPlayTypeInfo != null && _BPlayTypeInfo.RowID > 0 && (_BPlayTypeInfo.RefNo != _BPlayRefNo || _BPlayTypeInfo.BPlayRatio != _BPlayTypeInfo.Ratio)) { //B數單號變了，或者B數單的佔成和TelebetTran的Ratio不同，就需要update
+                                                _TelebetTranPlayTypeInfoLst.Add(new TelebetTranPlayTypeInfo {
+                                                    RowID = _BPlayTypeInfo.RowID ?? 0,
+                                                    AdmissionID = _BPlayTypeInfo.AdmissionID,
+                                                    PlayType = "BPLAY",
+                                                    RefNo = _BPlayRefNo,
+                                                    RecordState = "U"
+                                                });
+                                            }
+                                        }
+
+
+                                        if (_TelebetTranPlayTypeInfoLst.Count > 0) {
+                                            XElement pXML = null;
+                                            string _pXMLStr = Transform.ToXML<TelebetTranPlayTypeInfo>(_TelebetTranPlayTypeInfoLst).InnerXml;
+                                            pXML = XElement.Parse(_pXMLStr);
+                                            _sunerpDc.SetProcessTelebetTranPlayTypeInfo(pXML, pRt.bMainCompNo, 0, "", 'N', ref pErrCode, ref pMsg);
+                                        }
+                                    }
+                                    
+
+                                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                                        //2019-03-18 封頂數需要call api:
+                                        try {
+                                            string _SCMEndPoint = _dc.GetSysTable().Where(w => w.wItemCode == "SCMv3_API_URL").Select(s => s.wValue).FirstOrDefault();
+                                            Api.RequestModels.MemberMaxWinLimitRt _rt = new Api.RequestModels.MemberMaxWinLimitRt();
+                                            _rt.admissionId = _playTypeInfoList[0].AdmissionID;
+                                            _rt.maxWinLimit = pRt.pBPlayTranDtl_Lst[0].wCapLimitAmt.Value;
+
+                                            Share.Utils.CallApi(_SCMEndPoint, "/api/v3/common/memberMaxWinLimit", _rt, 5000, Share.Utils.CallApiMethod.PUT);
+                                        } catch (Exception) {
+                                            //如果call api失敗之後不要影響原先的操作
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -439,6 +515,84 @@ namespace RollsMary.Data.Infos.BPlay {
             return _rtnList;
         }
 
+        public List<GetBPlayTranCommRateHistoryResult> GetBPlayTranCommRateHistory(GetBPlayTranCommRateHistoryRt pRt, ref string pMsg) {
+            List<GetBPlayTranCommRateHistoryResult> _rtnLst = null;
 
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetBPlayTranCommRateHistory(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBPlayTranCommRateHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetBPlayTranCommRateHistoryLstResult> GetBPlayTranCommRateHistoryLst(GetBPlayTranCommRateHistoryLstRt pRt, ref string pMsg) {
+            List<GetBPlayTranCommRateHistoryLstResult> _rtnLst = null;
+
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetBPlayTranCommRateHistoryLst(pRt.pRefNo, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBPlayTranCommRateHistoryLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetBPlayTranCommRateHistoryResult> SetBPlayTranCommRateHistory(SetBPlayTranCommRateHistoryRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetBPlayTranCommRateHistoryResult> _rtnLst = null;
+
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _xml = null;
+                    string _xmlStr = Transform.ToXML<GetBPlayTranCommRateHistoryResult>(pRt.pLst).InnerXml;
+                    _xml = XElement.Parse(_xmlStr);
+                    _rtnLst = _dc.SetBPlayTranCommRateHistory(_xml, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetBPlayTranCommRateHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BPlaytContext.CheckCanBPlayMaxRatioResult> CheckCanBPlayMaxRatio(CheckCanBPlayMaxRatioRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.BPlaytContext.CheckCanBPlayMaxRatioResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BPlaytContext.BPlayDataContext _dc = new DataContext.SUNERP.BPlaytContext.BPlayDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<CheckCanBPlayMaxRatioModel>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.CheckCanBPlayMaxRatio(pXML).ToList();
+                    pMsg = "OK";
+                }
+
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CheckCanBPlayMaxRatio", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
     }
 }

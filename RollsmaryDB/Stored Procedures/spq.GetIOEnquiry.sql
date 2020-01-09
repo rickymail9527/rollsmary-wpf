@@ -7,7 +7,7 @@ GO
 */
 CREATE PROCEDURE [spq].[GetIOEnquiry]
 (
-	@pLocation		VARCHAR(5),
+	@pLocation		VARCHAR(50),
 	@pCompNo		INT,
 	@pCageCodeIn	VARCHAR(14) = null,
 	@pTranType		VARCHAR(4) = null,
@@ -58,6 +58,11 @@ BEGIN
 		SET @sTranType1 = 'CIR'
 		SET @sTranType2 = 'CIO'		
 	END
+	ELSE IF @pTranType = 'PO'
+	BEGIN
+		SET @sTranType1 = 'PR'
+		SET @sTranType2 = 'PO'		
+	END
 
 	;WITH cteAllIOUTran AS (
 		  SELECT RowID, wCompNo, wAgentCodeIn, wTranType, wAmount, wCageCodeIn, wDate FROM dbo.eIOUTran AS eit WITH (nolock)
@@ -80,10 +85,14 @@ BEGIN
 									CASE WHEN a.wTranType='CIR' THEN 
 										a.wAmount 
 									ELSE	
+										CASE WHEN a.wTranType='PR' THEN 
+											a.wAmount 
+										ELSE	
 										0 
 									END
 								END
-							END)),0)   AS rInBefAmt,
+							END
+						END)),0)   AS rInBefAmt,
 		ISNULL(SUM((CASE WHEN a.wTranType='SO' THEN 
 							a.wAmount 
 							ELSE 
@@ -93,10 +102,14 @@ BEGIN
 									CASE WHEN a.wTranType='CIO' THEN 
 										a.wAmount 
 									ELSE
+										CASE WHEN a.wTranType='PO' THEN 
+											a.wAmount 
+										ELSE
 										0 
 									END
 								END
-							END)),0)   AS rOutBefAmt,
+							END
+						END)),0)   AS rOutBefAmt,
 		ISNULL(SUM((CASE WHEN a.wTranType='SR' THEN 
 							a.wAmount * -1
 							ELSE 
@@ -104,6 +117,9 @@ BEGIN
 									a.wAmount  * -1
 								ELSE
 									CASE WHEN a.wTranType='CIR' THEN 
+										a.wAmount  * -1
+									ELSE	
+									CASE WHEN a.wTranType='PO' THEN 
 										a.wAmount  * -1
 									ELSE	
 										CASE WHEN a.wTranType='SO' THEN 
@@ -115,13 +131,18 @@ BEGIN
 												CASE WHEN a.wTranType='CIO' THEN 
 													a.wAmount 
 												ELSE
+												CASE WHEN a.wTranType='PO' THEN 
+													a.wAmount 
+												ELSE
 													0 
 												END
 											END
 										END  
 									END
 								END
-							END)),0)  
+							END
+						END
+					END)),0)  
 
 		 AS rSumAmt
 		,CONVERT(NUMERIC(18,4),0) AS rDeAmt FROM 
@@ -220,5 +241,6 @@ BEGIN
 	OFFSET @pPageSize * (@pPageNum - 1) ROWS
 	
 END
+
 
 GO

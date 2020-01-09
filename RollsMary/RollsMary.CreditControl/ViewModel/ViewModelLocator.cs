@@ -35,6 +35,7 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<CCAgentIOUOsViewModel>();
                 SimpleIoc.Default.Register<CCAgentIOUReturnViewModel>();
                 SimpleIoc.Default.Register<CCAgentStoreViewModel>();
+                SimpleIoc.Default.Register<AgentProfileCefCCViewModel>();
                 SimpleIoc.Default.Register<CreditControlContactViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstV2ViewModel>();
@@ -49,6 +50,8 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<CreditControlPenaltyProblemViewModel>();
                 SimpleIoc.Default.Register<CreditControlNoticeViewModel>();
                 SimpleIoc.Default.Register<CreditControlTmpCreditViewModel>();
+                SimpleIoc.Default.Register<SUNERPCefCreditControlV4ViewModel>();
+                SimpleIoc.Default.Register<SUNERPCefCreditTeamViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupCreditControlStoreListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupByCageItemViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
@@ -57,6 +60,7 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
                 SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
                 SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
+                SimpleIoc.Default.Register<CreditControlV3FollowerManagementViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<RollsMary.CreditControl.Service.ICreditControlRepository, RollsMary.CreditControl.Service.CreditControlRepository>();
@@ -67,10 +71,13 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<CCAgentIOUOsViewModel>();
                 SimpleIoc.Default.Register<CCAgentIOUReturnViewModel>();
                 SimpleIoc.Default.Register<CCAgentStoreViewModel>();
+                SimpleIoc.Default.Register<AgentProfileCefCCViewModel>();
                 SimpleIoc.Default.Register<CreditControlContactViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstV2ViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstV3ViewModel>();
+                SimpleIoc.Default.Register<SUNERPCefCreditControlV4ViewModel>();
+                SimpleIoc.Default.Register<SUNERPCefCreditTeamViewModel>();
                 SimpleIoc.Default.Register<CCAgentFreezeViewModel>();
                 SimpleIoc.Default.Register<CreditControlAssessViewModel>();
                 SimpleIoc.Default.Register<CCAgentAccessHistoryViewModel>();
@@ -89,6 +96,7 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
                 SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
                 SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
+                SimpleIoc.Default.Register<CreditControlV3FollowerManagementViewModel>();
             }
 
         }
@@ -113,6 +121,18 @@ namespace RollsMary.CreditControl.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static SUNERPCefCreditTeamViewModel SUNERPCefCreditTeam(string pKey) {
+            string _key = Func.Get_RealKey<CCAgentCreditViewModel>(pKey);
+            SUNERPCefCreditTeamViewModel _vm = ServiceLocator.Current.GetInstance<SUNERPCefCreditTeamViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static SUNERPCefCreditControlV4ViewModel SUNERPCefCreditControlV4(string pKey) {
+            string _key = Func.Get_RealKey<CCAgentCreditViewModel>(pKey);
+            SUNERPCefCreditControlV4ViewModel _vm = ServiceLocator.Current.GetInstance<SUNERPCefCreditControlV4ViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         public static CCAgentIOUOsViewModel CCAgentIOUOs(string pKey) {
             string _key = Func.Get_RealKey<CCAgentIOUOsViewModel>(pKey);
             CCAgentIOUOsViewModel _vm = ServiceLocator.Current.GetInstance<CCAgentIOUOsViewModel>(_key);
@@ -128,6 +148,12 @@ namespace RollsMary.CreditControl.ViewModel {
         public static CCAgentStoreViewModel CCAgentStore(string pKey) {
             string _key = Func.Get_RealKey<CCAgentStoreViewModel>(pKey);
             CCAgentStoreViewModel _vm = ServiceLocator.Current.GetInstance<CCAgentStoreViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static AgentProfileCefCCViewModel AgentProfileCefCC(string pKey) {
+            string _key = Func.Get_RealKey<AgentProfileCefCCViewModel>(pKey);
+            AgentProfileCefCCViewModel _vm = ServiceLocator.Current.GetInstance<AgentProfileCefCCViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -287,6 +313,13 @@ namespace RollsMary.CreditControl.ViewModel {
             return _vm;
         }
 
+
+        public static CreditControlV3FollowerManagementViewModel CreditControlV3FollowerManagement(string pKey) {
+            string _key = Func.Get_RealKey<CreditControlV3FollowerManagementViewModel>(pKey);
+            CreditControlV3FollowerManagementViewModel _vm = ServiceLocator.Current.GetInstance<CreditControlV3FollowerManagementViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -299,6 +332,7 @@ namespace RollsMary.CreditControl.ViewModel {
             SimpleIoc.Default.Unregister<CCAgentIOUOsViewModel>();
             SimpleIoc.Default.Unregister<CCAgentIOUReturnViewModel>();
             SimpleIoc.Default.Unregister<CCAgentStoreViewModel>();
+            SimpleIoc.Default.Unregister<AgentProfileCefCCViewModel>();
             SimpleIoc.Default.Unregister<CreditControlContactViewModel>();
             SimpleIoc.Default.Unregister<CreditControlLstViewModel>();
             SimpleIoc.Default.Unregister<CreditControlLstV2ViewModel>();
@@ -320,6 +354,7 @@ namespace RollsMary.CreditControl.ViewModel {
             SimpleIoc.Default.Unregister<LyncsonCreditRptDtlViewModel>();
             SimpleIoc.Default.Unregister<LyncsonCreditRptLstViewModel>();
             SimpleIoc.Default.Unregister<CCAgentIOUArViewModel>();
+            SimpleIoc.Default.Unregister<CreditControlV3FollowerManagementViewModel>();
         }
     }
 }

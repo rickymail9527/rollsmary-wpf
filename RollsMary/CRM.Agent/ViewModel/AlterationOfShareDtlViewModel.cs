@@ -142,12 +142,7 @@ namespace CRM.Agent.ViewModel {
         public override void Preload() {
             _oldAlterationOfShareResult = new GetAlterationOfShareResult();
             GetAlterationOfShareResult _result = ParamIn.bData as GetAlterationOfShareResult;
-            LoadUserList();
-            Set_CommandEnable(CommandLst.SearchCommand, false);
-            Set_CommandEnable(CommandLst.ResetCommand, false);
-            Set_CommandEnable(CommandLst.AddCommand, false);
-            Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
+            // LoadUserList();
             LoadDropDown();
             IsActive = true;
             AlterationOfShareResult = new GetAlterationOfShareResult();

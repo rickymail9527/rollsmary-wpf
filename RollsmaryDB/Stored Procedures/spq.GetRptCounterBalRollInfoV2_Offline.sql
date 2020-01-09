@@ -18,6 +18,8 @@ CREATE PROCEDURE [spq].[GetRptCounterBalRollInfoV2_Offline]
 			@pIsViewAll = 'T', -- varchar(1)
 			@pCounterChipCode = '', -- varchar(10)
 			@pShowType = '' -- varchar(3)
+
+	2018-08-13 OP#20985 好E投櫃數表  1. A,B櫃 的籌碼 不用FILTER 走E, BE 的SHOWTYPE  2.好E投 EB 籌碼 一定要包 E+BE 的SHOWTYPE(Save到eCounterBal.wShowType='BE')
 	*/
 	@pCompanies				VARCHAR(200),
 	@pCageCodeIn			VARCHAR(2000),
@@ -26,7 +28,7 @@ CREATE PROCEDURE [spq].[GetRptCounterBalRollInfoV2_Offline]
 	@pIsAllLine				VARCHAR(1) = 'N', -- 是否睇曬所有線
 	@pIsViewAll				VARCHAR(1) = 'N', --T/N 隱藏的..因為CHECK 到是會計才會可以看到所有 包括線/場
 	@pCounterChipCode		VARCHAR(10),	
-	@pShowType				VARCHAR(3)=''		-- ''=正常, 'B'=B數
+	@pShowType				VARCHAR(3)=''		-- ''=正常, 'B'=B數 , EAB=好E投(顯示'E','BE'的數據)  
 )
 AS
 BEGIN
@@ -116,6 +118,10 @@ BEGIN
 		wCageCodeIn VARCHAR(14) PRIMARY KEY
 	)
 	
+	CREATE TABLE #TmpGroupCompSet (
+		wCompNo				INT,
+		wCounterChipCode	VARCHAR(10)
+	)
 	
 	Insert into @sCompList Select distinct item from RollsMary.dbo.fnSplit(@pCompanies, ',');
     Delete from @sCompList Where wCompNo is NULL
@@ -124,7 +130,9 @@ BEGIN
     Delete from @sCageList Where wCageCodeIn is NULL
     -------------------------------------------------------------------------------
 
-	DECLARE @sYearMth VARCHAR(6)	
+	DECLARE @sYearMth					VARCHAR(6)
+	DECLARE @sIsGroupCompSet			VARCHAR(1) = ''
+	DECLARE @sGroupCount				INT
 
 	SELECT 
 		wLocationGrp
@@ -173,12 +181,42 @@ BEGIN
 	INSERT INTO @TmpExcludeLineGrp(rCompNo,rLineGrp)
 		SELECT rCompNo,rLineGrp FROM RollsMary.dbo.fnExcludeLineCompGrpByStr(@pCompanies, @sYearMth)
 	
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = CONCAT(@sYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+
+	-- OP#17948 華克/仁川/悉尼/墨爾本AB數入同一個櫃數表
+	-- 用Setting Table去Check, 之後加係table就可以, Set CompNo, 如果有指定ChipCode就入埋, 空白就全個Comp都去晒A櫃	
+
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  31, ''				-- 墨爾本皇冠
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  35, ''				-- 韓國華克
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  42, ''				-- 韓國仁川
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  52, 'HKDCNYT'		-- 柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+	INSERT INTO #TmpGroupCompSet ( wCompNo, wCounterChipCode )	 SELECT  53, ''				-- 悉尼星城
+
+	SELECT @sGroupCount = COUNT(*) FROM #TmpGroupCompSet tgcs
+	INNER JOIN @sCompList scl
+		ON scl.wCompNo = tgcs.wCompNo
+	WHERE 
+		(tgcs.wCounterChipCode = @pCounterChipCode 
+			OR tgcs.wCounterChipCode = '')
+
+	-- @sIsGroupCompSet 空白就係分開AB數, 'Y' 就只入A數櫃
+	IF (@sGroupCount > 0)
+		SET @sIsGroupCompSet = 'Y'
 
 	;with cteAllWriteRollTran AS
 	(
-		Select RowID, wTranNo, wCurrCode, wCounter, wRolling, wAgentCodeIn, wShowType, wCardCode, wCompNo, wChipCode from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wCurrCode, wCounter, wRolling, wAgentCodeIn, wShowType, wCardCode, wCompNo, wChipCode from RollsMary_Offline.arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCurrCode, wCounter, wRolling, wAgentCodeIn, wShowType, wCardCode, wCompNo, wChipCode  from RollsMary_Offline.dbo.eRollTran WITH (nolock)
 	), cteAllReadRollTran AS
@@ -187,7 +225,7 @@ BEGIN
 		FROM RollsMary.arch.vwRollTran vrt WITH (nolock) 
 		LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo
 		WHERE wrt.wTranNo IS NULL
-		AND @sUseArch = 'Y'
+		AND @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select ert.RowID, ert.wTranNo, ert.wCurrCode, ert.wCounter, ert.wRolling, ert.wAgentCodeIn, ert.wShowType, ert.wCardCode, ert.wCompNo, ert.wChipCode 
 		FROM RollsMary.dbo.eRollTran ert WITH (nolock)
@@ -202,7 +240,7 @@ BEGIN
 	(
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wRollDateTime, wCashType, wRolling, wDailyBal, 
                wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wSettleInstantTranNo, wPeriodCodeIn 
-		from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from RollsMary.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wRollDateTime, wCashType, wRolling, wDailyBal, 
                wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wSettleInstantTranNo, wPeriodCodeIn  
@@ -210,7 +248,7 @@ BEGIN
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wRollDateTime, wCashType, wRolling, wDailyBal, 
                wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wSettleInstantTranNo, wPeriodCodeIn 
-		from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from RollsMary_Offline.arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wRollDateTime, wCashType, wRolling, wDailyBal, 
                wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wSettleInstantTranNo, wPeriodCodeIn  
@@ -218,11 +256,11 @@ BEGIN
 	), cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM RollsMary.dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM RollsMary.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM RollsMary_Offline.dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'        
+		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM RollsMary_Offline.arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'        
 	),
 	cteRollTranDtl2 as (
 		SELECT        rtd.RowID, rtd.wCompNo, rtd.wCageCodeIn, rtd.wTranNo, rtd.wSeqNo, rtd.wDate, rtd.wShift, rtd.wRollDateTime, rtd.wCashType, rtd.wRolling, rtd.wDailyBal, 
@@ -246,9 +284,27 @@ BEGIN
                         LEFT OUTER JOIN cteAllRollTranDtlRatio AS rtdrMIO ON rtdrMIO.wReferRID = rtd.RowID AND rtdrMIO.wRollTypeCode = 'MI'
                         LEFT OUTER JOIN RollsMary.dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn AND a.wStatus = 'A' 
                         LEFT OUTER JOIN RollsMary.dbo.mUsr AS u WITH (NOLOCK) ON u.RowID = rtd.wUpdBy
-		WHERE ((ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') IN ('', 'E') and @pShowType ='') 
-			OR (@pShowType<>'' and ISNULL(CASE WHEN ((rt.wCompNo = 52 AND rt.wChipCode = 'HKDCNYT') OR (rt.wCompNo = 53)) THEN '' ELSE rt.wShowType END,'') NOT IN ('', 'E') ))
-				AND		(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
+		WHERE 
+			(rc.wCounterChipCode = @pCounterChipCode OR ISNULL(@pCounterChipCode,'') = '')
+			AND (
+					((
+						ISNULL(rt.wShowType, '') IN ('', 'E')
+						AND @pShowType = ''
+						AND @sIsGroupCompSet = ''
+						) OR 
+						(@sIsGroupCompSet = 'Y'
+							AND @pShowType = ''))
+				  OR (
+						(@pShowType = 'EAB' OR @pShowType = 'TAB')  --好E投
+						AND (ISNULL(rt.wShowType, '') = @pShowType OR ISNULL(rt.wShowType, '') in ('BE','E'))
+						AND @sIsGroupCompSet = ''
+						)
+					OR (
+						@pShowType <> ''
+						AND (ISNULL(rt.wShowType, '') = @pShowType OR ISNULL(rt.wShowType, '') in ('BX','BG','BE'))
+						AND @sIsGroupCompSet = ''
+						)					
+					)
 	)
 
 	INSERT INTO @TmpvwRollTranDtl2(wRolling,wDate,wShift,wCageCodeIn,wCompNo,wAgentCodeIn,
@@ -312,6 +368,8 @@ BEGIN
 		DROP TABLE #TmpRollTranDtl
 	IF OBJECT_ID('tempdb..#sRollCombo') IS NOT NULL 
 		DROP TABLE #sRollCombo
+	IF OBJECT_ID('tempdb..#TmpGroupCompSet') IS NOT NULL 
+		DROP TABLE #TmpGroupCompSet
 	IF OBJECT_ID('tempdb..#sSettlePeriod') IS NOT NULL 
 		DROP TABLE #sSettlePeriod
 		

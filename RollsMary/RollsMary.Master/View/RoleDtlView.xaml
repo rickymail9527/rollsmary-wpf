@@ -14,6 +14,7 @@
         xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         mc:Ignorable="d ignore" ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False" MinWidth="600">
     <DockPanel>
         <DockPanel.Resources>
@@ -59,6 +60,11 @@
                 </StackPanel>
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                     <uc:UcListView DataContext="{Binding UcListVM}"></uc:UcListView>
+                </StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wStatus}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox ItemsSource="{x:Static opt:RoleStatusLst.Options}" SelectedValuePath="Key" DisplayMemberPath="Title"
+                          SelectedValue="{Binding RoleResult.wStatus,Mode= TwoWay}"/>
                 </StackPanel>
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal" Visibility="{Binding IsVisClone,Converter={StaticResource BoolToVisibilityConverter}}">
                     <TextBlock Text="{x:Static lang:Lang.txtCopyRoleFunction}" Style="{StaticResource LabelStyle}"></TextBlock>

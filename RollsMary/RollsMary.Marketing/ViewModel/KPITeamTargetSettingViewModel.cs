@@ -5,13 +5,18 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Marketing.View;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
 using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel {
@@ -147,6 +152,28 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ICommand _ImportCommand;
+
+        public ICommand ImportCommand {
+            get {
+                if (_ImportCommand == null) {
+                    _ImportCommand = new RelayCommand(OnImportCommand);
+                }
+                return _ImportCommand;
+            }
+        }
+
+        private ICommand _ExportSampleCommand;
+
+        public ICommand ExportSampleCommand {
+            get {
+                if (_ExportSampleCommand == null) {
+                    _ExportSampleCommand = new RelayCommand(OnExcelReport);
+                }
+                return _ExportSampleCommand;
+            }
+        }
+
         #region Function
 
         private async void LoadData() {
@@ -193,7 +220,15 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            CreatePage(typeof(KPITeamTargetSettingDtlView).Module.Name, typeof(KPITeamTargetSettingDtlView).FullName, ViewModelCode.KPITEAMTARGETDTL, pParam, pParam.bActionType);
+            if (pFunctionCd == ViewModelCode.ROLETARGETDTL) {
+                switch (pActionType) {
+                    case "UPDATE":
+                        ImportData();
+                        break;
+                }
+            } else {
+                CreatePage(typeof(KPITeamTargetSettingDtlView).Module.Name, typeof(KPITeamTargetSettingDtlView).FullName, ViewModelCode.KPITEAMTARGETDTL, pParam, pParam.bActionType);
+            }
         }
 
         void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -256,6 +291,115 @@ namespace RollsMary.Marketing.ViewModel {
         //            break;
         //    }
         //}
+
+        private void OnImportCommand() {
+            Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                bActionType = ActionType.UPDATE
+            }, ViewModelCode.ROLETARGETDTL);
+        }
+
+        private async void ImportData() {
+            OpenFileDialog openFileDialog1 = new OpenFileDialog();
+            openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
+            DialogResult result = openFileDialog1.ShowDialog(); // Show the dialog.
+
+            if (result == DialogResult.OK) {
+                string file = openFileDialog1.FileName;
+                IsBusy = true;
+                try {
+                    List<KPITeamTargetSetImportModel> _import = await Task.Run(() => Utils.ImportFromExcelWithModelDesc<KPITeamTargetSetImportModel>(file));
+                    List<GetKPITeamTargetDtlResult> _list = new List<GetKPITeamTargetDtlResult>();
+
+                    foreach (var item in _import) {
+
+                        GetKPITeamTargetDtlResult data = new GetKPITeamTargetDtlResult() {
+                            RowID = 0,
+                            wGroupID = item.wGroupID,
+                            wYearMth = item.wYearMth,
+                            wDeptRid = item.wDeptRid,
+                            wPoint = item.wPoint,
+                            wAmount = item.wAmount,
+                            wTarget = item.wTarget,
+                            wTeamRid = _spvm.UcDepartmentVM.AllTeamResult.Where(m => m.wName == item.wTeamName).Select(s => s.RowID).FirstOrDefault(),
+                            wType = item.wType,
+                            wStatus = 'A',
+                            wUpdBy = UpdateUserRid ?? 0,
+                            wUpdDt = DateTime.UtcNow.AddHours(8),
+                            wKPIType = "RollComm_MD",
+                            RecordState = "I"
+                        };
+                        _list.Add(data);
+                    }
+
+                    if (!Validation(_list)) {
+                        return;
+                    }
+
+                    SetKPITeamTargetRp _u = await _repository.SetKPITeamTargetAsync(new SetKPITeamTargetRt() {
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        pData = _list.OrderBy(o => o.RecordState).ToArray()
+                    });
+
+                    if (_u.ErrCode == 0) {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        LoadData();
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
+                }
+            }
+        }
+
+        private void OnExcelReport() {
+            string strExtend = string.Empty;
+
+            strExtend = string.Format("pReport={0}"
+                                                , "ExKPITeamTargetCommSet_Template"
+                                                );
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await _repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private bool Validation(List<GetKPITeamTargetDtlResult> _lst) {
+            Dictionary<string, bool> _toChk = new Dictionary<string, bool>();
+            //_toChk.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), _lst.Any(o => o.wTeamRid == 0));
+            _toChk.Add(string.Format("{0} {1}", Lang.txtDepartment, Lang.global_txtIsRequired), _lst.Any(o => o.wDeptRid == 0));
+            _toChk.Add(string.Format("{0} {1}", Lang.txtGroupID, Lang.global_txtIsRequired), _lst.Any(m => string.IsNullOrEmpty(m.wGroupID)));
+            _toChk.Add(string.Format("{0} {1}", Lang.wRole, Lang.txtTargetType), _lst.Any(m => string.IsNullOrEmpty(m.wType)));
+
+            return DoValidation(_toChk);
+        }
+
         #endregion
 
     }

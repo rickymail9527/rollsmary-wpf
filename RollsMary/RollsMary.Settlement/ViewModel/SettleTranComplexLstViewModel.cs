@@ -192,6 +192,31 @@ namespace RollsMary.Settlement.ViewModel {
         private string __AllOutstandingCommission_Negative = "";
         public string AllOutstandingCommission_Negative { get { return __AllOutstandingCommission_Negative; } set { Set(() => AllOutstandingCommission_Negative, ref __AllOutstandingCommission_Negative, value); } }
 
+        //OP#23106, 綜合出糧管理加入特批佣金差資料 begin
+        private string __AllHoldSpecCommission = "";
+
+        public string AllHoldSpecCommission { get { return __AllHoldSpecCommission; } set { Set(() => AllHoldSpecCommission, ref __AllHoldSpecCommission, value); } }
+
+        private string __AllExpireSpecCommission = "";
+
+        public string AllExpireSpecCommission { get { return __AllExpireSpecCommission; } set { Set(() => AllExpireSpecCommission, ref __AllExpireSpecCommission, value); } }
+
+        private string __AllHoldSpecCommission_Positive = "";
+
+        public string AllHoldSpecCommission_Positive { get { return __AllHoldSpecCommission_Positive; } set { Set(() => AllHoldSpecCommission_Positive, ref __AllHoldSpecCommission_Positive, value); } }
+
+        private string __AllExpireSpecCommission_Positive = "";
+
+        public string AllExpireSpecCommission_Positive { get { return __AllExpireSpecCommission_Positive; } set { Set(() => AllExpireSpecCommission_Positive, ref __AllExpireSpecCommission_Positive, value); } }
+
+        private string __AllHoldSpecCommission_Negative = "";
+
+        public string AllHoldSpecCommission_Negative { get { return __AllHoldSpecCommission_Negative; } set { Set(() => AllHoldSpecCommission_Negative, ref __AllHoldSpecCommission_Negative, value); } }
+
+        private string __AllExpireSpecCommission_Negative = "";
+
+        public string AllExpireSpecCommission_Negative { get { return __AllExpireSpecCommission_Negative; } set { Set(() => AllExpireSpecCommission_Negative, ref __AllExpireSpecCommission_Negative, value); } }
+
         private bool __IsPeriodBusy;
         public bool IsPeriodBusy { get { return __IsPeriodBusy; } set { Set(() => IsPeriodBusy, ref __IsPeriodBusy, value); } }
 
@@ -765,7 +790,7 @@ namespace RollsMary.Settlement.ViewModel {
 
             strExtend = string.Format("pReport={0}&pAgentCodeIns={1}&pYearMth={2}&pCompNo={3}&pLineGrp={4}&pUpdBy={5}&pUseOldFormat={6}&pReprint=1&pPreview=1&pWatermark=PREVIEW&pLocationGrp={7}&" +
                                       "pIsIncludeSummaryDownDtl={8}&pIsIncludeFoodDrinkBF={9}&pIsIncludeMarkerRpt={10}&pIsIncludeExpenseBF={11}&pIsIncludeMthEndExpense={12}&pLangCode={13}&pLocationGrpDtl={14}&" +
-                                      "pTryRunMode={15}&pIsIncludeRewards={16}",
+                                      "pTryRunMode={15}&pIsIncludeRewards={16}&pIsExtraComm={17}",
                                __reportName, _data.wAgentCodeIn,
                                _data.wYearMth,
                                LoginInfo.wCompNo,
@@ -781,7 +806,8 @@ namespace RollsMary.Settlement.ViewModel {
                                LoginInfo.wPrintoutLang,
                                "",
                                 (SearchPanelVM.wCheckBox1 == "Y") ? "Y" : "N",
-                               IsIncludeRewards ? "Y" : "N"
+                               IsIncludeRewards ? "Y" : "N",
+                               (_data.wIsExtraComm == 'Y') ? "Y": "N"
                            );
             // --------------------------------------------------------------------------------------------
             Call_ActiveReport(strExtend, base.FunctionCd);
@@ -797,7 +823,7 @@ namespace RollsMary.Settlement.ViewModel {
 
                     strExtend = string.Format("pReport={0}&pAgentCodeIns={1}&pYearMth={2}&pCompNo={3}&pLineGrp={4}&pUpdBy={5}&pUseOldFormat={6}&pReprint=1&pPreview=1&pWatermark=&" +
                                               "pLocationGrp={7}&pTryRunMode={8}&" +
-                                              "pIsIncludeSummaryDownDtl={9}&pIsIncludeFoodDrinkBF={10}&pIsIncludeMarkerRpt={11}&pIsIncludeExpenseBF={12}&pIsIncludeMthEndExpense={13}&pLangCode={14}&pLocationGrpDtl={15}&pIsIncludeRewards={16}",
+                                              "pIsIncludeSummaryDownDtl={9}&pIsIncludeFoodDrinkBF={10}&pIsIncludeMarkerRpt={11}&pIsIncludeExpenseBF={12}&pIsIncludeMthEndExpense={13}&pLangCode={14}&pLocationGrpDtl={15}&pIsIncludeRewards={16}&pIsExtraComm={17}",
                                       __reportName,
                                       _data.wAgentCodeIn,
                                       _data.wYearMth,
@@ -814,7 +840,8 @@ namespace RollsMary.Settlement.ViewModel {
                                       IsIncludeMthEndExpense ? "Y" : "N",
                                       LoginInfo.wPrintoutLang,
                                       "",
-                                      IsIncludeRewards ? "Y" : "N"
+                                      IsIncludeRewards ? "Y" : "N",
+                                      (_data.wIsExtraComm == 'Y') ? "Y" : "N"
                                       );
                 } else {
                     __reportName = string.Compare(_data.wYearMth, "201512") >= 0 ? "rSalaryComplex2" : "rSalaryComplex";
@@ -919,7 +946,7 @@ namespace RollsMary.Settlement.ViewModel {
                         __reportName = "rSalaryStatement";
                         strExtend = string.Format("pReport={0}&pAgentCodeIns={1}&pYearMth={2}&pCompNo={3}&pLineGrp={4}&pUpdBy={5}&pUseOldFormat={6}&pWatermark=COPY&pLocationGrp={7}&" +
                                                          "pIsIncludeSummaryDownDtl={8}&pIsIncludeFoodDrinkBF={9}&pIsIncludeMarkerRpt={10}&pIsIncludeExpenseBF={11}&pIsIncludeMthEndExpense={12}&" +
-                                                         "pTryRun={13}&pIsIncludeRewards={14}",
+                                                         "pTryRun={13}&pIsIncludeRewards={14}&pLangCode={15}&pIsExtraComm={16}",
                                             __reportName, _data.wAgentCodeIn,
                                             _data.wYearMth,
                                             LoginInfo.wCompNo,   //_data.wPaidCompNo,
@@ -933,7 +960,10 @@ namespace RollsMary.Settlement.ViewModel {
                                             IsIncludeExpenseBF ? "Y" : "N",
                                             IsIncludeMthEndExpense ? "Y" : "N",
                                             "N",
-                                            IsIncludeRewards ? "Y" : "N"
+                                            IsIncludeRewards ? "Y" : "N",
+                                            LoginInfo.wPrintoutLang,
+                                            (_data.wIsExtraComm == 'Y') ? "Y" : "N"
+
                                             );
 
                     } else {
@@ -1268,7 +1298,7 @@ namespace RollsMary.Settlement.ViewModel {
                         }
                         //------------------------------------------------------------------------
                         // Commission <=0 and not 外線
-                        if (_data.wRealCommissionCutoffHKD <= 0 && (_data.wRealCommissionCutoffHKD ?? 0) <= 0 && LoginInfo.wLineGrp == "") {
+                        if ((_data.wRealCommissionCutoffHKD ?? 0) <= 0 && (_data.wRewardsHKD ?? 0) <= 0 && LoginInfo.wLineGrp == "") {
                             _data.wPrintVisibility = Visibility.Collapsed;
                             _data.wCancelVisibility = Visibility.Collapsed;
                         }
@@ -1333,6 +1363,18 @@ namespace RollsMary.Settlement.ViewModel {
                                                item.wLocationName + ": " + item.wCurrCodeCName + " " + (item.wCommission_All / Utils.AmtBase()).ToString("#,##0.####");
                     }
 
+
+                    foreach (var item in _lst.Where(w => w.wType == "HOLD_SPECCOMM_ALL").OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
+                        AllHoldSpecCommission = AllHoldSpecCommission + ((AllHoldSpecCommission != "") ? Environment.NewLine : "") +
+                                                   item.wLocationName + ": " + item.wCurrCodeCName + " " + ((item.wPaidComm ?? 0) / Utils.AmtBase()).ToString("#,##0.####");
+                    }
+
+                    foreach (var item in _lst.Where(w => w.wType == "EXPIRE_SPECCOMM_ALL").OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
+                        AllExpireSpecCommission = AllExpireSpecCommission + ((AllExpireSpecCommission != "") ? Environment.NewLine : "") +
+                                                   item.wLocationName + ": " + item.wCurrCodeCName + " " + ((item.wPaidComm ?? 0) / Utils.AmtBase()).ToString("#,##0.####");
+                    }
+
+
                     // Positive Commission
                     foreach (var item in _lst.Where(w => w.wType == "POSITIVE").OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
                         // Local
@@ -1360,6 +1402,16 @@ namespace RollsMary.Settlement.ViewModel {
                                                item.wLocationName + ": " + item.wCurrCodeCName + " " + (item.wCommission_All / Utils.AmtBase()).ToString("#,##0.####");
                     }
 
+                    foreach (var item in _lst.Where(w => w.wType == "HOLD_SPECCOMM_POSITIVE").OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
+                        AllHoldSpecCommission_Positive = AllHoldSpecCommission_Positive + ((AllHoldSpecCommission_Positive != "") ? Environment.NewLine : "") +
+                                                   item.wLocationName + ": " + item.wCurrCodeCName + " " + ((item.wPaidComm ?? 0) / Utils.AmtBase()).ToString("#,##0.####");
+                    }
+
+                    foreach (var item in _lst.Where(w => w.wType == "EXPIRE_SPECCOMM_POSITIVE").OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
+                        AllExpireSpecCommission_Positive = AllExpireSpecCommission_Positive + ((AllExpireSpecCommission_Positive != "") ? Environment.NewLine : "") +
+                                                   item.wLocationName + ": " + item.wCurrCodeCName + " " + ((item.wPaidComm ?? 0) / Utils.AmtBase()).ToString("#,##0.####");
+                    }
+
                     // Negative Commission
                     foreach (var item in _lst.Where(w => w.wType == "NEGATIVE").OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
                         // Local
@@ -1385,6 +1437,16 @@ namespace RollsMary.Settlement.ViewModel {
                     foreach (var item in _dataLstGrpSum.OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
                         AllCommission_Negative = AllCommission_Negative + ((AllCommission_Negative != "") ? Environment.NewLine : "") +
                                                item.wLocationName + ": " + item.wCurrCodeCName + " " + (item.wCommission_All / Utils.AmtBase()).ToString("#,##0.####");
+                    }
+
+                    foreach (var item in _lst.Where(w => w.wType == "HOLD_SPECCOMM_NEGATIVE").OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
+                        AllHoldSpecCommission_Negative = AllHoldSpecCommission_Negative + ((AllHoldSpecCommission_Negative != "") ? Environment.NewLine : "") +
+                                                   item.wLocationName + ": " + item.wCurrCodeCName + " " + ((item.wPaidComm ?? 0) / Utils.AmtBase()).ToString("#,##0.####");
+                    }
+
+                    foreach (var item in _lst.Where(w => w.wType == "EXPIRE_SPECCOMM_NEGATIVE").OrderBy(o => o.wLocation).ThenBy(o => o.wCurrCode)) {
+                        AllExpireSpecCommission_Negative = AllExpireSpecCommission_Negative + ((AllExpireSpecCommission_Negative != "") ? Environment.NewLine : "") +
+                                                   item.wLocationName + ": " + item.wCurrCodeCName + " " + ((item.wPaidComm ?? 0) / Utils.AmtBase()).ToString("#,##0.####");
                     }
 
                     //if (SearchPanelVM.wCheckBox1 == "Y") {
@@ -1448,12 +1510,18 @@ namespace RollsMary.Settlement.ViewModel {
             AllCommission = "";
             AllOutstandingCommission = "";
             AllSettledCommission = "";
+            AllHoldSpecCommission = "";
+            AllExpireSpecCommission = "";
             AllCommission_Positive = "";
             AllOutstandingCommission_Positive = "";
             AllSettledCommission_Positive = "";
+            AllHoldSpecCommission_Positive = "";
+            AllExpireSpecCommission_Positive = "";
             AllCommission_Negative = "";
             AllOutstandingCommission_Negative = "";
             AllSettledCommission_Negative = "";
+            AllHoldSpecCommission_Negative = "";
+            AllExpireSpecCommission_Negative = "";
         }
 
         private class CommissionSummary {

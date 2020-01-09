@@ -4,40 +4,38 @@ SET ANSI_NULLS ON
 GO
 
 CREATE PROC [spq].[GetCRMBookingSummaryForAgent]
-(
     @pFilterXML XML,
-    @pLangCd VARCHAR(10) = 'zh-TW',
-    @pPageSize INT = 15,
-    @pPageNum INT = 1
-)
+    @pLangCd    VARCHAR(10) = 'zh-TW',
+    @pPageSize  INT = 15,
+    @pPageNum   INT = 1
 AS
     BEGIN
         SET NOCOUNT ON;
         
-        SET @pLangCd = ISNULL(NULLIF(@pLangCd, ''), 'zh-TW');
-        SET @pPageSize = ISNULL(IIF(@pPageSize <= 0, NULL, @pPageSize), 15);
-        SET @pPageNum = ISNULL(IIF(@pPageNum <= 0, NULL, @pPageNum), 1);
+        SET @pLangCd    = ISNULL(NULLIF(@pLangCd, ''), 'zh-TW');
+        SET @pPageSize  = ISNULL(IIF(@pPageSize <= 0, NULL, @pPageSize), 15);
+        SET @pPageNum   = ISNULL(IIF(@pPageNum <= 0, NULL, @pPageNum), 1);
 
         ------------------------dbml-----------------------
         DECLARE @tResult TABLE (
-            wBookingSource VARCHAR(30),
-            wBookingRid BIGINT PRIMARY KEY,
-            wBookingRefNo VARCHAR(30),
-            wBookingType VARCHAR(30),
-            wDebitDate VARCHAR(10),
-            wExpTranDate VARCHAR(10),
-            wDebitCounter NVARCHAR(30),
-            wDebitAgentCodeDisplay NVARCHAR(30),
-            wDebitAgentCodeName NVARCHAR(30),
-            wPaymentMethod NVARCHAR(30),
-            wBookingStatus NVARCHAR(30),
-            wBookingStatusType VARCHAR(50),
-            wQuantity INT,
-            wCurrency NVARCHAR(30),
-            wUnitPrice NUMERIC(18, 4),
-            wTotalAmt NUMERIC(18, 4),
-            wRemark NVARCHAR(MAX),
-            wRecordCount INT
+            wBookingSource          VARCHAR(30),
+            wBookingRid             BIGINT PRIMARY KEY,
+            wBookingRefNo           VARCHAR(30),
+            wBookingType            VARCHAR(30),
+            wDebitDate              VARCHAR(10),
+            wExpTranDate            VARCHAR(10),
+            wDebitCounter           NVARCHAR(30),
+            wDebitAgentCodeDisplay  NVARCHAR(30),
+            wDebitAgentCodeName     NVARCHAR(30),
+            wPaymentMethod          NVARCHAR(30),
+            wBookingStatus          NVARCHAR(30),
+            wBookingStatusType      VARCHAR(50),
+            wQuantity               INT,
+            wCurrency               NVARCHAR(30),
+            wUnitPrice              NUMERIC(18, 4),
+            wTotalAmt               NUMERIC(18, 4),
+            wRemark                 NVARCHAR(MAX),
+            wRecordCount            INT
         );
 
         --SELECT 
@@ -63,54 +61,57 @@ AS
         ----------------------End dbml---------------------
         
         ------------------------Filter---------------------
-        DECLARE @sDateTime VARCHAR(20); -- 臨時保存日期字符串，判斷是否是空
-        DECLARE @sDebitDtFrom DATE;
-        DECLARE @sDebitDtTo DATE;
-        DECLARE @sExpTranDtFrom DATE;
-        DECLARE @sExpTranDtTo DATE;
-        DECLARE @sAgentCodeIn VARCHAR(30);
-        DECLARE @sBookingStatus VARCHAR(1000);
-        DECLARE @sBookingStatusCount BIGINT;
-        DECLARE @sBookingType VARCHAR(4000);
-        DECLARE @sBookingTypeCount BIGINT;
-        DECLARE @sDebitCounter VARCHAR(4000);
-        DECLARE @sDebitCounterCount BIGINT;
-        DECLARE @sStatus CHAR(1);
+        DECLARE @sDateTime              VARCHAR(20), -- 臨時保存日期字符串，判斷是否是空
+                @sDebitDtFrom           DATE,
+                @sDebitDtTo             DATE,
+                @sExpTranDtFrom         DATE,
+                @sExpTranDtTo           DATE,
+                @sAgentCodeIn           VARCHAR(30),
+                @sBookingStatus         VARCHAR(1000),
+                @sBookingStatusCount    BIGINT,
+                @sBookingType           VARCHAR(4000),
+                @sBookingTypeCount      BIGINT,
+                @sDebitCounter          VARCHAR(4000),
+                @sDebitCounterCount     BIGINT,
+                @sStatus                CHAR(1),
+                @sSort                  VARCHAR(100);
 
-        DECLARE @tFilterBookingType TABLE ( wBookingType VARCHAR(30) );
-        DECLARE @tFilterBookingStatus TABLE ( wBookingStatus VARCHAR(5) );
-        DECLARE @tFilterDebitCounter TABLE ( wDebitCounterRid BIGINT )
+        DECLARE @tFilterBookingType   TABLE ( wBookingType     VARCHAR(30) PRIMARY KEY);
+        DECLARE @tFilterBookingStatus TABLE ( wBookingStatus   VARCHAR(5) PRIMARY KEY);
+        DECLARE @tFilterDebitCounter  TABLE ( wDebitCounterRid BIGINT PRIMARY KEY)
 
         IF @pFilterXML IS NOT NULL
         BEGIN
             -- 扣數日期
-            SET @sDateTime = @pFilterXML.value('(Filter/@pDebitDtFrom)[1]', 'VARCHAR(20)');
-            SET @sDebitDtFrom = IIF(NULLIF(@sDateTime, '') IS NULL, NULL, CAST(@sDateTime AS DATE));
+            SET @sDateTime      = @pFilterXML.value('(Filter/@pDebitDtFrom)[1]', 'VARCHAR(20)');
+            SET @sDebitDtFrom   = IIF(NULLIF(@sDateTime, '') IS NULL, NULL, CAST(@sDateTime AS DATE));
             -- 扣數日期
-            SET @sDateTime = @pFilterXML.value('(Filter/@pDebitDtTo)[1]', 'VARCHAR(20)');
-            SET @sDebitDtTo = IIF(NULLIF(@sDateTime, '') IS NULL, NULL, CAST(@sDateTime AS DATE));
+            SET @sDateTime      = @pFilterXML.value('(Filter/@pDebitDtTo)[1]', 'VARCHAR(20)');
+            SET @sDebitDtTo     = IIF(NULLIF(@sDateTime, '') IS NULL, NULL, CAST(@sDateTime AS DATE));
             -- 入數日期
-            SET @sDateTime = @pFilterXML.value('(Filter/@pExpTranDtFrom)[1]', 'VARCHAR(20)');
+            SET @sDateTime      = @pFilterXML.value('(Filter/@pExpTranDtFrom)[1]', 'VARCHAR(20)');
             SET @sExpTranDtFrom = IIF(NULLIF(@sDateTime, '') IS NULL, NULL, CAST(@sDateTime AS DATE));
             -- 入數日期
-            SET @sDateTime = @pFilterXML.value('(Filter/@pExpTranDtTo)[1]', 'VARCHAR(20)');
-            SET @sExpTranDtTo = IIF(NULLIF(@sDateTime, '') IS NULL, NULL, CAST(@sDateTime AS DATE));
+            SET @sDateTime      = @pFilterXML.value('(Filter/@pExpTranDtTo)[1]', 'VARCHAR(20)');
+            SET @sExpTranDtTo   = IIF(NULLIF(@sDateTime, '') IS NULL, NULL, CAST(@sDateTime AS DATE));
 
-            SET @sAgentCodeIn = @pFilterXML.value('(Filter/@pAgentCodeIn)[1]', 'VARCHAR(30)');
-            SET @sBookingStatus = @pFilterXML.value('(Filter/@pBookingStatus)[1]', 'VARCHAR(1000)');
-            SET @sBookingType = @pFilterXML.value('(Filter/@pBookingType)[1]', 'VARCHAR(4000)');
-            SET @sDebitCounter = @pFilterXML.value('(Filter/@pDebitCounter)[1]', 'VARCHAR(4000)');
-            SET @sStatus = @pFilterXML.value('(Filter/@pStatus)[1]', 'CHAR(1)');
+            SET @sAgentCodeIn   = @pFilterXML.value('(Filter/@pAgentCodeIn)[1]',    'VARCHAR(30)');
+            SET @sBookingStatus = @pFilterXML.value('(Filter/@pBookingStatus)[1]',  'VARCHAR(1000)');
+            SET @sBookingType   = @pFilterXML.value('(Filter/@pBookingType)[1]',    'VARCHAR(4000)');
+            SET @sDebitCounter  = @pFilterXML.value('(Filter/@pDebitCounter)[1]',   'VARCHAR(4000)');
+            SET @sStatus        = @pFilterXML.value('(Filter/@pStatus)[1]',         'CHAR(1)');
+            SET @sSort          = @pFilterXML.value('(Filter/@pSort)[1]',           'CHAR(100)');
 
-            SET @sDebitDtFrom = NULLIF(@sDebitDtFrom, '0001-01-01');
-            SET @sDebitDtTo = NULLIF(@sDebitDtTo, '0001-01-01');
+            SET @sDebitDtFrom   = NULLIF(@sDebitDtFrom,   '0001-01-01');
+            SET @sDebitDtTo     = NULLIF(@sDebitDtTo,     '0001-01-01');
             SET @sExpTranDtFrom = NULLIF(@sExpTranDtFrom, '0001-01-01');
-            SET @sExpTranDtTo = NULLIF(@sExpTranDtTo, '0001-01-01');
+            SET @sExpTranDtTo   = NULLIF(@sExpTranDtTo,   '0001-01-01');
             SET @sBookingStatus = NULLIF(@sBookingStatus, '');
-            SET @sAgentCodeIn = NULLIF(@sAgentCodeIn, '');
-            SET @sBookingType = NULLIF(@sBookingType, '');
-            SET @sDebitCounter = NULLIF(@sDebitCounter, '');
-            SET @sStatus = NULLIF(ISNULL(@sStatus, 'A'), '');
+            SET @sAgentCodeIn   = NULLIF(@sAgentCodeIn,   '');
+            SET @sBookingType   = NULLIF(@sBookingType,   '');
+            SET @sDebitCounter  = NULLIF(@sDebitCounter,  '');
+            SET @sStatus        = NULLIF(ISNULL(@sStatus, 'A'), '');
+            SET @sSort          = NULLIF(@sSort,          '');
             
             -- 預訂類型
             INSERT INTO @tFilterBookingType (wBookingType)
@@ -135,12 +136,21 @@ AS
         END;
         ----------------------End Filter--------------------
         
-        WITH tBooking AS (
+        DECLARE @vResult TABLE (
+            wBookingRid     BIGINT PRIMARY KEY,
+            wBookingStatus  VARCHAR(5),
+            wPaymentMethod  VARCHAR(30),
+            wRecordCount    INT
+        );
+
+        ;WITH tBooking AS (
             SELECT
                 wBookingRid = eb.RowID,
                 wDebitDate = eb.wDebitDt,
                 wBookingStatus = COALESCE(ae.wBookingStatus, bat.wBookingStatus, cs.wBookingStatus, bf.wBookingStatus, heli.wBookingStatus, lead.wBookingStatus, 
                                           pu.wBookingStatus, pp.wBookingStatus, rest.wBookingStatus, room.wBookingStatus, show.wBookingStatus, tour.wBookingStatus, pkg.wBookingStatus, visa.wBookingStatus),
+                wPaymentMethod = COALESCE(ae.wPaymentMethod, bat.wPaymentMethod, cs.wPaymentMethod, bf.wPaymentMethod, heli.wPaymentMethod, lead.wPaymentMethod, 
+                                          pu.wPaymentMethod, pp.wPaymentMethod, IIF(rest.RowID IS NULL, NULL, ''), room.wPaymentMethod, show.wPaymentMethod, tour.wPaymentMethod, pkg.wPaymentMethod, visa.wPaymentMethod),
                 wStatus = COALESCE(ae.wStatus, bat.wStatus, cs.wStatus, bf.wStatus, heli.wStatus, lead.wStatus, pu.wStatus, pp.wStatus, rest.wStatus, room.wStatus, show.wStatus, tour.wStatus, pkg.wStatus, visa.wStatus)
             FROM CRM.dbo.eBooking AS eb
             LEFT JOIN CRM.dbo.eAdditionalExpense AS ae ON eb.wBookingType = 'ADDITIONALEXPENSES' AND ae.wBookingRefRid = eb.RowID
@@ -170,7 +180,8 @@ AS
         tResult AS (
             SELECT
                 b.wBookingRid,
-                b.wDebitDate
+                b.wBookingStatus,
+                b.wPaymentMethod
             FROM tBooking AS b
             LEFT JOIN @tFilterBookingStatus AS fbs ON fbs.wBookingStatus = b.wBookingStatus
             WHERE b.wStatus IS NOT NULL
@@ -182,14 +193,13 @@ AS
             SELECT wRecordCount = COUNT(1) FROM tResult
         )
 
+        INSERT INTO @vResult(wBookingRid, wBookingStatus, wPaymentMethod, wRecordCount)
         SELECT
             wBookingRid,
+            wBookingStatus,
+            wPaymentMethod,
             wRecordCount
-        INTO #tResult
         FROM tResult, tCount
-        ORDER BY wDebitDate DESC
-        OFFSET @pPageSize * (@pPageNum - 1) ROWS
-        FETCH NEXT @pPageSize ROWS ONLY
         OPTION(RECOMPILE);
 
         INSERT INTO @tResult(
@@ -211,7 +221,7 @@ AS
             wRemark,
             wRecordCount
         )
-        SELECT TOP (@pPageSize)
+        SELECT
             wBookingSource = 'CRM',
             wBookingRid = r.wBookingRid,
             wBookingRefNo = eb.wRefNo,
@@ -229,10 +239,29 @@ AS
             wTotalAmt = 0,
             wRemark = N'',
             wRecordCount = r.wRecordCount
-        FROM #tResult AS r
+        FROM @vResult AS r
         INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = r.wBookingRid
         INNER JOIN CRM.dbo.mServiceCounter AS ms ON ms.RowID = eb.wDebitCounterRid
-        INNER JOIN RollsMary.dbo.mAgent AS ma ON ma.wAgentCodeIn = eb.wDebitAgentCodeIn;
+        INNER JOIN RollsMary.dbo.mAgent AS ma ON ma.wAgentCodeIn = eb.wDebitAgentCodeIn
+        ORDER BY CASE @sSort WHEN 'wExpTranDate ASC'    THEN eb.wExpDt END ASC,
+                 CASE @sSort WHEN 'wExpTranDate DESC'   THEN eb.wExpDt END DESC,
+                 CASE @sSort WHEN 'wDebitDate ASC'      THEN eb.wDebitDt END ASC,
+                 CASE @sSort WHEN 'wDebitDate DESC'     THEN eb.wDebitDt END DESC,
+                 CASE @sSort WHEN 'wDebitCounter ASC'   THEN ms.wName END ASC,
+                 CASE @sSort WHEN 'wDebitCounter DESC'  THEN ms.wName END DESC,
+                 CASE @sSort WHEN 'wPaymentMethod ASC'  THEN r.wPaymentMethod END ASC,
+                 CASE @sSort WHEN 'wPaymentMethod DESC' THEN r.wPaymentMethod END DESC,
+                 CASE @sSort WHEN 'wBookingRefNo ASC'   THEN eb.wRefNo END ASC,
+                 CASE @sSort WHEN 'wBookingRefNo DESC'  THEN eb.wRefNo END DESC,
+                 --CASE @sSort WHEN 'wBookingSource ASC'  THEN 1 END ASC,
+                 --CASE @sSort WHEN 'wBookingSource DESC' THEN 1 END DESC,
+                 CASE @sSort WHEN 'wBookingStatus ASC'  THEN r.wBookingStatus END ASC,
+                 CASE @sSort WHEN 'wBookingStatus DESC' THEN r.wBookingStatus END DESC,
+                 CASE @sSort WHEN 'wBookingType ASC'    THEN eb.wBookingType END ASC,
+                 CASE @sSort WHEN 'wBookingType DESC'   THEN eb.wBookingType END DESC
+        OFFSET @pPageSize * (@pPageNum - 1) ROWS
+        FETCH NEXT @pPageSize ROWS ONLY
+        OPTION(RECOMPILE);
 
         -- 其他消費
         UPDATE t
@@ -454,7 +483,7 @@ AS
         -- 餐廳
         UPDATE t
         SET t.wPaymentMethod = '',
-            t.wBookingStatusType = 'LEADING_SERVICE_STATUS',
+            t.wBookingStatusType = 'RESTAURANT_BOOKING_STATUS',
             t.wBookingStatus = br.wBookingStatus,
             t.wQuantity = 1,
             t.wCurrency = '',
@@ -513,7 +542,7 @@ AS
                     SELECT CONCAT(N', ', price.wTicketType, '-', CAST(bst.wQuantity AS VARCHAR), N'張') 
                     FROM CRM.dbo.eBookingShowTicket AS bst
                     INNER JOIN CRM.dbo.mShowTicketPrice AS price ON price.RowID = bst.wShowTicketPriceRid
-                    WHERE bst.wQuantity > 0 AND bst.wBookingShowRid = bs.RowID), 1, 1, N'')
+                    WHERE bst.wQuantity > 0 AND bst.wBookingShowRid = bs.RowID FOR XML PATH('')), 1, 2, N'')
             FROM @tResult AS t
             INNER JOIN CRM.dbo.eBookingShow AS bs ON bs.wBookingRid = t.wBookingRid
             WHERE t.wBookingType = 'SHOWTICKET'
@@ -569,7 +598,7 @@ AS
         -- 簽證
         UPDATE t
         SET t.wPaymentMethod = visa.wPaymentMethod,
-            t.wBookingStatusType = 'FERRY_STATUS',
+            t.wBookingStatusType = 'VISA_APPLICATION_STATUS',
             t.wBookingStatus = visa.wBookingStatus,
             t.wQuantity = 1,
             t.wCurrency = visa.wCurrCode,
@@ -603,7 +632,7 @@ AS
         LEFT JOIN CRM.dbo.mLookUp AS bs ON bs.wType = t.wBookingStatusType AND bs.wCode = t.wBookingStatus AND bs.wLangCd = @pLangCd
         LEFT JOIN CRM.dbo.mLookUp AS pm ON pm.wType = 'PAYMENT_TYPE' AND pm.wCode = t.wPaymentMethod AND pm.wLangCd = @pLangCd;
 
-        IF OBJECT_ID('tempdb..#tResult') IS NOT NULL
-            DROP TABLE #tResult;
+        IF OBJECT_ID('tempdb..#vResult') IS NOT NULL
+            DROP TABLE #vResult;
     END;
 GO

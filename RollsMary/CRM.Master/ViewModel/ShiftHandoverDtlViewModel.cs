@@ -5,6 +5,7 @@ using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -133,10 +134,31 @@ namespace CRM.Master.ViewModel {
         public GetShiftHandoverResult ShowResultData {
             get { return __showResultData; }
             set {
+                if (__showResultData != null)
+                    __showResultData.PropertyChanged -= ShowResultData_PropertyChanged;
+
+                if (value != null) {
+                    value.PropertyChanged -= ShowResultData_PropertyChanged;
+                    value.PropertyChanged += ShowResultData_PropertyChanged;
+                }
+
                 Set(() => ShowResultData, ref __showResultData, value);
                 RaisePropertyChanged("ShowResultData");
             }
         }
+
+        private void ShowResultData_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wShiftDt":
+                    if ((ShowResultData.wShiftDt == DateTime.MinValue ? default(DateTime?) : ShowResultData.wShiftDt) == null)
+                        ShowResultData.wShiftDt = DateTime.Today;
+                    break;
+
+                default:
+                    break;
+            }
+        }
+
         public ObservableCollection<Option> DepartmentLst {
             get { return this.__departmentLst; }
             set {
@@ -173,7 +195,7 @@ namespace CRM.Master.ViewModel {
             get { return this.__selectedDeparture; }
             set {
                 Set(() => SelectedDeparture, ref __selectedDeparture, value);
-                Department = value != null ? value.Key : string.Empty;
+                Department = (value?.Key).IsNull(string.Empty);
             }
         }
         private Option __selectedServiceCounter;
@@ -182,7 +204,7 @@ namespace CRM.Master.ViewModel {
             set {
                 Set(() => SelectedServiceCounter, ref __selectedServiceCounter, value);
                 if (ShowResultData != null) {
-                    ShowResultData.wCounterRid = value != null ? Convert.ToInt64(value.Key) : 0;
+                    ShowResultData.wCounterRid = (value?.Key).TryParse<long>();
                 }
             }
         }
@@ -222,9 +244,7 @@ namespace CRM.Master.ViewModel {
                     ShowResultData.wShiftDt = _shiftHandoverResult.wShiftDt;
                     ShowResultData.wDepartment = _shiftHandoverResult.wDepartment;
                     Department = _shiftHandoverResult.wDepartment;
-                    if (DepartmentLst?.Count > 0 && Department != null) {
-                        SelectedDeparture = DepartmentLst.Where(obj => obj.Key == Department).FirstOrDefault();
-                    }
+                    SelectedDeparture = DepartmentLst?.FirstOrDefault(item => item.Key == Department);
                     ShowResultData.wShiftRid = _shiftHandoverResult.wShiftRid;
                     ShowResultData.wCounterRid = _shiftHandoverResult.wCounterRid;
                     ShowResultData.wStatus = _shiftHandoverResult.wStatus;
@@ -251,11 +271,12 @@ namespace CRM.Master.ViewModel {
                     SequenceNo = 1;
                 }
                 UcUpdatedbyVM.IsShow = false;
+
+                SelectedDeparture = DepartmentLst?.FirstOrDefault(item => item.Key == Department);
             }
 
-            if (ServiceCounterLst != null && ServiceCounterLst.Count > 0 && ShowResultData.wCounterRid > 0) {
-                SelectedServiceCounter = ServiceCounterLst.Where(obj => obj.Key == ShowResultData.wCounterRid.ToString()).FirstOrDefault();
-            }
+            SelectedServiceCounter = ServiceCounterLst?.FirstOrDefault(item => item.Key == ShowResultData.wCounterRid.ToString());
+
             __isFirstLoad = false;
             base.Preload();
         }
@@ -290,6 +311,9 @@ namespace CRM.Master.ViewModel {
                 }
             }
             ShiftPeriod = ShiftList;
+
+            if (ShiftPeriod.Count(item => item.Key == ShowResultData.wShiftRid.ToString()) == 0)
+                ShowResultData.wShiftRid = 0;
         }
 
         private bool CompareShiftHandoverDtl() {

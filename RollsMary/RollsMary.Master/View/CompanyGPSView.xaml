@@ -385,7 +385,7 @@
                                                 IsEnabled="{Binding IsEdit}"
                                                 Text="{Binding wRadius, Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
-                                                    <i:EventTrigger EventName="TextChanged">
+                                                    <i:EventTrigger EventName="KeyUp">
                                                         <i:CallMethodAction
                                                             MethodName="RadiusChanged"
                                                             Parameter="{Binding ElementName=Radius, Path=Text}"
@@ -484,7 +484,7 @@
                                                         </i:EventTrigger>
                                                     </i:Interaction.Triggers>
                                                     <Button.Style>
-                                                        <Style BasedOn="{StaticResource ColseButtonStyle}" TargetType="{x:Type Button}">
+                                                        <Style BasedOn="{StaticResource CloseButtonStyle}" TargetType="{x:Type Button}">
                                                             <Setter Property="Visibility" Value="Collapsed" />
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>

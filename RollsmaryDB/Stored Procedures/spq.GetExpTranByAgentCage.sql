@@ -27,19 +27,25 @@ CREATE PROCEDURE [spq].[GetExpTranByAgentCage]
 AS
 BEGIN
 	SET NOCOUNT ON;
-	/*
-		SELECT c.RowID, c.wCompNo, c.wCageCodeIn, c.wTranNo, c.wDate, c.wCurDateTime, c.wShift, c.wAgentCodeIn, c.wCardCodeIn, 
-                c.wCustName, c.wShopName, c.wExpTypeCode, c.wCName, c.wExpTargetCode, c.wExpCode, c.wExpSubCode1, c.wCurCode, 
-                c.wRoomNo, c.wRoomCfmCode, c.wRoomBookDt, c.wRoomCheckInDt, c.wRoomDeptDt, c.wNight, c.wUnit, c.wPrice, c.wRoomExpAmt, 
-                c.wAmount, c.wInAmt, c.wOutAmt, c.wExpLocation, c.wVoucherNo, c.wVoucherDt, c.wRemark, c.wPeriodCodeIn, c.wExpType, 
-                c.wExpGroup, c.wDeductType, c.wPrtPage, c.wPrtRow, c.wUpdBy, c.wUpdDt, c.wFmDateTime, c.wToDateTime, c.wFmDate, c.wToDate, 
-                c.wTotSetAmt, c.wOutstandAmt, c.wExpSite, c.wIsAdj, c.wMemberCardNo, c.wCompCName, c.wCompEName, c.wCompSeq, 
-                c.wUpdCName, c.wUpdEName, c.wAgentCode, c.wAgentCode_Old, c.wAgentCode_Src, c.wAgentCode_SrcStr, c.wAgentCName, 
-                c.wAgentEName, c.wUpLvlAgentCodeIn, c.wAllLevelAgentCodeIn, c.wLineGrp, c.wExpTargetCName, c.wExpTargetEName, 
-                c.wExpCName, c.wExpEName, c.wExpSubCName, c.wExpSubEName, c.wPrtGrp, c.wExpDesc, c.wYearMth, c.wUpdExpItem, 
-                c.wAgentCode_Display
-		FROM vwExpTran c;return;
-	*/
+	
+		--SELECT c.RowID, c.wCompNo, c.wCageCodeIn, c.wTranNo, c.wDate, c.wCurDateTime, c.wShift, c.wAgentCodeIn, c.wCardCodeIn, 
+  --              c.wCustName, c.wShopName, c.wExpTypeCode, c.wCName, c.wExpTargetCode, c.wExpCode, c.wExpSubCode1, c.wCurCode, 
+  --              c.wRoomNo, c.wRoomCfmCode, c.wRoomBookDt, c.wRoomCheckInDt, c.wRoomDeptDt, c.wNight, c.wUnit, c.wPrice, c.wRoomExpAmt, 
+  --              c.wAmount, c.wInAmt, c.wOutAmt, c.wExpLocation, c.wVoucherNo, c.wVoucherDt, c.wRemark, c.wPeriodCodeIn, c.wExpType, 
+  --              c.wExpGroup, c.wDeductType, c.wPrtPage, c.wPrtRow, c.wUpdBy, c.wUpdDt, c.wFmDateTime, c.wToDateTime, c.wFmDate, c.wToDate, 
+  --              c.wTotSetAmt, c.wOutstandAmt, c.wExpSite, c.wIsAdj, c.wMemberCardNo, c.wCompCName, c.wCompEName, c.wCompSeq, 
+  --              c.wUpdCName, c.wUpdEName, c.wAgentCode, c.wAgentCode_Old, c.wAgentCode_Src, c.wAgentCode_SrcStr, c.wAgentCName, 
+  --              c.wAgentEName, c.wUpLvlAgentCodeIn, c.wAllLevelAgentCodeIn, c.wLineGrp, c.wExpTargetCName, c.wExpTargetEName, 
+  --              c.wExpCName, c.wExpEName, c.wExpSubCName, c.wExpSubEName, c.wPrtGrp, c.wExpDesc, c.wYearMth, c.wUpdExpItem, 
+  --              c.wAgentCode_Display
+		--		,c.wFxRateHKD
+		--		,c.wAmountActual_CRM
+		--		,c.wExtUpdBy
+		--		,c.wExpDesc AS wOrgExpDesc
+		--		,N'' AS wAuthorizer_CRM
+		--		,c.wAmount AS wAmountHKD
+		--FROM vwExpTran c;return;
+	
 
 	--2018-02-24 R#44410,OP#14782 [BTM API]AgentCard加消費貨幣和金額參數 (Branch:TeamB-MemberShip)
 	--Get Currency Rate------------------------------------------------------
@@ -77,8 +83,17 @@ BEGIN
 	END
     ----------------------------------------------------------------------------
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheExpTran VARCHAR(1);
+
+	SET @sTable = 'eExpTran';
+	SET @sDateTime = CONCAT(@pYearMth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheExpTran OUTPUT;
 
 	;With cteSettlePeriod AS( --2018-03-02 OP#16132 戶口的消費額間隔性出錯
 		SELECT sp.wYear, sp.wMonth,sp.wPeriodCodeIn
@@ -107,7 +122,7 @@ BEGIN
 			FROM 
 				cteSettlePeriod AS sp WITH (NOLOCK) INNER JOIN
 				arch.vwExpTran AS vet WITH (NOLOCK) ON sp.wPeriodCodeIn = vet.wPeriodCodeIn
-			 WHERE @sUseArch = 'Y'
+			 WHERE @sUseArcheExpTran = 'Y'
 	),cteExpTran AS( --2018-03-02 OP#16132 戶口的消費額間隔性出錯
 		SELECT e.RowID, e.wCompNo, e.wCageCodeIn, e.wTranNo, e.wDate, e.wCurDateTime, e.wShift, e.wAgentCodeIn, e.wCardCodeIn, e.wCustName, 
 				e.wShopName, e.wExpTypeCode, e.wExpTargetCode, e.wExpCode, e.wExpSubCode1, e.wCurCode, e.wRoomNo, e.wRoomCfmCode, e.wRoomBookDt,

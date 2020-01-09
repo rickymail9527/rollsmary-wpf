@@ -259,7 +259,7 @@ namespace RollsMary.Agent.ViewModel {
             //    Set(() => AgentAccountTypeLst, ref __agentAccountTypeLst, value);
             //}
             get {
-                return Share.Global.OptionLst.AgentAccountTypeLst.Options_All.ToList();
+                return Share.Global.OptionLst.AgentAccountTypeLst.Options_AccountTypeAll.ToList();
             }
         }
 
@@ -348,9 +348,6 @@ namespace RollsMary.Agent.ViewModel {
                 _paramIn_AgentCodeIn = ((GetAgentSummaryResult)ParamIn.bData).wAgentCodeIn;
 
             }
-
-            UcNationVM.StartAddressList = new AddressList();
-            UcNationVM.VisDetail = Visibility.Collapsed;
 
             if (_paramIn_AgentCodeIn != null) {
                 LoadAgentExt();
@@ -459,13 +456,13 @@ namespace RollsMary.Agent.ViewModel {
                         __wAccountType_Org = _rp.wResult.wAccountType;
                         Share.Utils.CopyClassProperties(_rp.wResult, ref __orgAgent);
                         AgentNation = AgentDtlResult.wNationality;
-                        UcNationVM.StartAddressList = new AddressList {
-                            CountryCode = AgentNation,
-                            ProvinceCode = AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wProvinceCode,
-                            CountyCode = AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wCountyCode,
-                            CityCode = AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wCityCode
 
-                        };
+                        UcNationVM.LoadNationData(
+                            AgentNation,
+                            AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wProvinceCode,
+                            AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wCityCode,
+                            AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wCountyCode);
+
                         HasRelation = !String.IsNullOrEmpty(AgentDtlResult.wRelation) || !String.IsNullOrEmpty(AgentDtlResult.wRelativeName) || !String.IsNullOrEmpty(AgentDtlResult.wRelativeDepartment);
                         wRelation = HasRelation ? "T" : "F";
                         if (AgentNation == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }
@@ -733,11 +730,12 @@ namespace RollsMary.Agent.ViewModel {
                     wAccountTypeTo = AgentDtlResult.wAccountType,
                     wUpdBy = base.UpdateUserRid ?? 0,
                     wUpdDt = DateTime.UtcNow.AddHours(8),
-                    wKeyAmt = 0,
                     wStatus = '-',
-                    wCheckInCount = 0,
+                    wNewStarCount = 0,
+                    wPopStarCount = 0,
+                    wStarCount = 0,
+                    wKingCount = 0,
                     wRollingAmt = 0,
-                    wCapitalAmt = 0,
                     wIsManual = 'Y'
                 };
 
@@ -1006,6 +1004,7 @@ namespace RollsMary.Agent.ViewModel {
                     wNationality = _countryList.Where(q => q.wCountryCode == _orgAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _orgAgent.wNationality).FirstOrDefault().wCName : "",
                     wProvince = AgentExtResult_ORG.wProvinceDesc,
                     wCity = AgentExtResult_ORG.wCityDesc,
+                    wCounty = AgentExtResult_ORG.wCountyDesc,
                     wNickName = _orgAgent.wNickName ?? "",
                     wMDBossPhoto = "",
                     wEmail = _orgAgent.wEmail,
@@ -1023,6 +1022,7 @@ namespace RollsMary.Agent.ViewModel {
                     wNationality = _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).FirstOrDefault().wCName : "",
                     wProvince = _newAgent.wProvinceDesc ?? "",
                     wCity = _newAgent.wCityDesc ?? "",
+                    wCounty = _newAgent.wCountyDesc ?? "",
                     wNickName = _newAgent.wNickName ?? "",
                     wMDBossPhoto = "",
                     wEmail = _newAgent.wEmail,

@@ -67,11 +67,22 @@ BEGIN
 	DECLARE @sBPlayRefNo VARCHAR(30)
 	DECLARE @sBPlayTranDtlRid BIGINT
 	DECLARE @sIsNewFlow VARCHAR(1) = 'N'
+	DECLARE @sCheckSumNotMatchCount INT = 0
 
     DECLARE @sReturnRowID TABLE (
     	wCustomerRid			BIGINT,
 		wTelebetTranRid			BIGINT
     )
+
+	CREATE TABLE #sTelebetTableBal (
+		wSessionID		BIGINT,
+		wTableBal		NUMERIC(18,4)
+	)
+
+	CREATE TABLE #sCustCurTableBal (
+		wSessionID		BIGINT,
+		wCurTableBal		NUMERIC(18,4)
+	)
 	
 	--DECLARE @vLogInfo NVARCHAR(4000)
 	--SET @vLogInfo = CONCAT('pXML=', CAST(@pXML AS NVARCHAR(1000))
@@ -170,6 +181,7 @@ BEGIN
 		17. Check allow EasyBet comp and cage
 		18. Check Fund_Out not complete, can not Fund_In
 		19. Check Fund_In not complete, can not Fund_Out
+		20. Check sum
 	*/
 	--------------------------------------------------------
 	-- 1. Check CompNo is not exist.
@@ -411,22 +423,22 @@ BEGIN
 	END
 
 	-- 16. Check same sessionID just only one active FundOut request.
-	IF ((@pActionType = 'O') AND 
-		(SELECT COUNT(1)
-		FROM #sDataSetProcess s
-		INNER JOIN dbo.eTelebetTran ett
-			ON s.wSessionID = ett.wSessionID
-		INNER JOIN dbo.eTelebetTranDtl ettd
-			ON ett.RowID = ettd.wTelebetTranRid
-				AND ettd.wType = 'FUND_OUT'
-		WHERE ettd.wSysStatus = 'O'
-		) > 0)
-	BEGIN
-		SET @pErrCode = 1016
-		SET @pErrMsg = 'ERR_ALREADY_FUND_OUT'
+	--IF ((@pActionType = 'O') AND 
+	--	(SELECT COUNT(1)
+	--	FROM #sDataSetProcess s
+	--	INNER JOIN dbo.eTelebetTran ett
+	--		ON s.wSessionID = ett.wSessionID
+	--	INNER JOIN dbo.eTelebetTranDtl ettd
+	--		ON ett.RowID = ettd.wTelebetTranRid
+	--			AND ettd.wType = 'FUND_OUT'
+	--	WHERE ettd.wSysStatus = 'O'
+	--	) > 0)
+	--BEGIN
+	--	SET @pErrCode = 1016
+	--	SET @pErrMsg = 'ERR_ALREADY_FUND_OUT'
 
-		RETURN;
-	END
+	--	RETURN;
+	--END
 	
 	-- 17. Check allow EasyBet Comp and Cage
 	--IF (
@@ -474,6 +486,99 @@ BEGIN
 				
 			END
 	END
+
+	-- 20. Check sum
+	DECLARE @sIsCheckSum VARCHAR(1) = 'N'
+	SELECT @sIsCheckSum = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'IS_SCM_CHECKSUM_ON'
+
+	IF @sIsCheckSum = 'Y' BEGIN
+		IF (@pActionType = 'O' OR @pActionType = 'E') BEGIN		
+			-- 拎Fund-in, Fund-out同winLoss數
+			;WITH cteSessionID AS (
+				SELECT DISTINCT sdsp.wSessionID
+				FROM #sDataSetProcess sdsp
+			)
+			,cteTelebetAmtBal AS (
+				SELECT 
+					eebgh.wSessionID, 
+					0 AS wAmountBal,
+					SUM(eebgh.wWinlossAmt) AS wWinlossAmt 
+				FROM telb.eEasyBetGameHist eebgh
+				INNER JOIN cteSessionID sdsp
+					ON sdsp.wSessionID = eebgh.wSessionID
+				WHERE 
+					eebgh.wTranType = 'BH'
+				GROUP BY
+					eebgh.wSessionID
+
+				UNION ALL
+				
+				SELECT 
+					ett.wSessionID,
+					SUM(ettd.wAmount * CASE WHEN ettd.wType = 'FUND_IN' THEN 1 ELSE -1 END) AS wAmountBal,
+					0 AS wWinlossAmt
+				FROM dbo.eTelebetTranDtl ettd
+				INNER JOIN dbo.eTelebetTran ett
+					ON ett.RowID = ettd.wTelebetTranRid
+				INNER JOIN cteSessionID sdsp
+					ON sdsp.wSessionID = ett.wSessionID
+				WHERE 
+					ettd.wType IN ('FUND_IN', 'FUND_OUT')
+				GROUP BY 
+					ett.wSessionID
+			)
+			INSERT INTO #sTelebetTableBal ( wSessionID, wTableBal )				
+			SELECT 
+				ctb.wSessionID, 
+				SUM(ctb.wAmountBal + ctb.wWinlossAmt) AS wTableBal
+			FROM cteTelebetAmtBal ctb
+			GROUP BY ctb.wSessionID
+
+			IF (@pActionType = 'O') BEGIN
+				INSERT INTO #sCustCurTableBal ( wSessionID, wCurTableBal )
+				SELECT 
+					sdsp.wSessionID, 
+					(SUM(sdsp.wWithdrawal_Capital) + SUM(sdsp.wWithdrawal_Win) + MAX(sdsp.wCustCurTableBal)) AS wCurTableBal
+				FROM #sDataSetProcess sdsp
+				GROUP BY
+					sdsp.wSessionID
+			END
+			ELSE IF (@pActionType = 'E') BEGIN
+				;WITH cteWithdrawal AS (
+					SELECT 
+						tmp.value('@wSessionID', 'bigint') AS wSessionID,
+						tmp.value('@wWithdrawal_Capital', 'NUMERIC(18,4)') AS wWithdrawal_Capital,
+						tmp.value('@wWithdrawal_Win', 'NUMERIC(18,4)') AS wWithdrawal_Win
+					FROM @pXMLCheckOutData.nodes('/DataSet/Record') AS T (tmp)
+					WHERE 
+						tmp.value('@wIsExit', 'CHAR(1)') = 'Y'
+				)
+				INSERT INTO #sCustCurTableBal ( wSessionID, wCurTableBal )
+				SELECT 
+					cw.wSessionID, 
+					SUM(cw.wWithdrawal_Capital + cw.wWithdrawal_Win) AS wCurTableBal
+				FROM cteWithdrawal cw
+				GROUP BY 
+					cw.wSessionID
+			END
+
+			SELECT @sCheckSumNotMatchCount = COUNT(scctb.wSessionID) FROM #sTelebetTableBal sttb
+			INNER JOIN #sCustCurTableBal scctb
+				ON scctb.wSessionID = sttb.wSessionID
+			WHERE sttb.wTableBal <> scctb.wCurTableBal
+
+			DECLARE @sAmountBal NUMERIC(18,4), @cSessionID BIGINT
+			SELECT TOP 1 @sAmountBal = sttb.wTableBal, @cSessionID = sttb.wSessionID FROM #sTelebetTableBal sttb
+		
+			IF (@sCheckSumNotMatchCount > 0) BEGIN
+				SET @pErrCode = 7081
+				SET @pErrMsg = 'Check sum not match, (' + CAST(@cSessionID AS VARCHAR(10)) + ' : ' + CAST(@sAmountBal AS VARCHAR(20)) + ')'
+			
+				RETURN;
+			END
+		END 
+	END
+	
 
 	--------------------------------------------------------
 	BEGIN TRY
@@ -776,7 +881,7 @@ BEGIN
 						ttb.wChipCode,
 						ttb.wTotRollingAmt,
 						ttb.wTotWinLoss,
-						ttb.wSysStage,
+						--ttb.wSysStage,
 						@pUpdBy AS wUpdBy,
 						@sNow AS wUpdDt,
 						ttb.wRatio
@@ -991,7 +1096,7 @@ BEGIN
 						ttb.wChipCode,
 						ttb.wTotRollingAmt,
 						ttb.wTotWinLoss,
-						'O' AS wStatus,
+						'C' AS wStatus,
 						(CASE WHEN (@sIsNewFlow = 'Y') THEN '208' ELSE '8' END) AS wSysStage,
 						@pUpdBy AS wUpdBy,
 						@sNow AS wUpdDt,
@@ -1173,5 +1278,13 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandle
 
+	IF OBJECT_ID('tempdb..#sTelebetTableBal') IS NOT NULL
+		DROP TABLE #sTelebetTableBal
+
+	IF OBJECT_ID('tempdb..#sCustCurTableBal') IS NOT NULL
+		DROP TABLE #sCustCurTableBal
+
+	IF OBJECT_ID('tempdb..#sDataSetProcess') IS NOT NULL
+		DROP TABLE #sDataSetProcess
 END
 GO

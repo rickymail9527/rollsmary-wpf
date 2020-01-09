@@ -193,27 +193,6 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        #region HotelRoom
-        public GetHotelRoom_ShareRp GetHotelRoom(GetHotelRoom_ShareRt pRt) {
-            GetHotelRoom_ShareRp _rp = new GetHotelRoom_ShareRp();
-
-            string _msg = String.Empty;
-
-            try {
-                ShareInfo _info = new ShareInfo();
-                _rp.wLst = _info.GetHotelRoom(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
         #region RoomAllotment
         public GetRoomAllotment_ShareRp GetRoomAllotment(GetRoomAllotment_ShareRt pRt) {
             GetRoomAllotment_ShareRp _rp = new GetRoomAllotment_ShareRp();
@@ -640,6 +619,21 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetSMSLangByAgentCodeInRp GetSMSLangByAgentCodeIn(GetSMSLangByAgentCodeInRt pRt) {
+            GetSMSLangByAgentCodeInRp _rp = new GetSMSLangByAgentCodeInRp();
+            string _msg = String.Empty;
+            try {
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.GetSMSLangByAgentCodeIn(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region SMS Template By Prefix
@@ -703,6 +697,30 @@ namespace CRM.Wcf.Services {
                 _rp.wLst = null;
             }
 
+            return _rp;
+        }
+
+        public string GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt) {
+            var _msg = string.Empty;
+
+            var _info = new ShareInfo();
+            return _info.GetFollowUsrToSunPeople(pRt, ref _msg);
+        }
+        public GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt) {
+            GetAgentAuthTelByCodeInRp _rp = new GetAgentAuthTelByCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetAgentAuthTelByCodeIn(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
             return _rp;
         }
         #endregion
@@ -1072,6 +1090,36 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetPurchaseLotNoForShareRp GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt) {
+            var _rp = new GetPurchaseLotNoForShareRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetPurchaseLotNoForShare(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt) {
+            var _rp = new GetStockSalesRefNoForShareRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetStockSalesRefNoForShare(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region get static AirportList
@@ -1181,8 +1229,40 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt) {
+            GetServiceCounterDeptTel_ShareRp _rp = new GetServiceCounterDeptTel_ShareRp();
+            string _msg = String.Empty;
+            try {
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.GetServiceCounterDeptTel(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
+        #region 戶口跟進人
+        public GetAgentFollowLstRp GetAgentFollowLst(GetAgentFollowLstRt pRt) {
+            var _rp = new GetAgentFollowLstRp();
+            var _msg = String.Empty;
+
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetAgentFollowLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        #endregion
     }
 }
 

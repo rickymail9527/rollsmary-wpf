@@ -24,6 +24,7 @@ As
 BEGIN
 	SET NOCOUNT ON;
 
+
 	DECLARE @Result AS TABLE(
 
 	    TranID					INT
@@ -67,6 +68,7 @@ BEGIN
 	)
 	--SELECT * FROM  @Result	RETURN
 
+
 	DECLARE 
 		@sBeginTranCount		INT = 0,
         @sDocHandle				INT,
@@ -76,13 +78,15 @@ BEGIN
 		@sTripRid               BIGINT,
 		@sUpdBy                 BIGINT,
 		@sCageCodeIn			VARCHAR(14),
-		@sDate				 DATE;
+		@sDate					DATE,
+		@sRolling				NUMERIC(18,4),
+		@sXML_Roll				XML;
 
 	SET @sBeginTranCount = @@trancount;
 
     SELECT @pErrCode = 0, @pErrMsg = '';
-	
 
+	
 	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pRollingXML
 
     SELECT
@@ -95,7 +99,7 @@ BEGIN
 	)
 
 	SELECT @sCompNo = wCompNo, @sAgentCodeIn = wAgentCodeIn, @sRollTranTranNo = wRollTranNo, @sUpdBy = wUpdBy FROM #sDataSet_CounterRollOutSide
-	
+
 	BEGIN TRY
 	
 		IF @sBeginTranCount = 0 BEGIN
@@ -126,7 +130,7 @@ BEGIN
 						RAISERROR ('', 16, 1);
 					END	
 			END
-
+		
 			IF @pTryRun = 'N' OR @pIsTransfer = 'N'
 			BEGIN
 				BEGIN -- USING SetRollTran 
@@ -202,10 +206,104 @@ BEGIN
 						IF @sRollTranErrorCode > 0 BEGIN
 							RAISERROR (@sRollTranErrorMsg, 16, 1);
 						END	
+						---HOLD SMS OP#23826
+						--CREATE TABLE #tmpApiLog
+						--(
+						--    wTableRowID BIGINT
+						--);
+						
+						--INSERT INTO #tmpApiLog
+						--(
+						--    wTableRowID
+						--)
+						--SELECT ert.RowID
+						--FROM #sDataSet_CounterRollOutSide AS sdscros
+						--    INNER JOIN dbo.eRollTran AS ert
+						--        ON sdscros.wRollTranNo = ert.wTranNo
+						--    INNER JOIN dbo.eSMSHoldLog AS esl
+						--        ON esl.wTableName = 'eRollTran'
+						--           AND esl.wTableRowID = ert.RowID
+						--           AND esl.wStatus = 'O'
+						--GROUP BY ert.RowID;
+
+						DECLARE @wRowID BIGINT,
+								@sNow	DATETIME2	  = dbo.fnUTC8Now();
+
+						CREATE TABLE #tmpSMSQueProcs
+						(
+						    RowNum INT,
+							RowID BIGINT,
+							RollTranNo VARCHAR(14)
+						);
+						
+						INSERT INTO #tmpSMSQueProcs
+						(
+						    RowNum,
+						    RowID,
+						    RollTranNo
+						)
+						SELECT ROW_NUMBER() OVER (ORDER BY qp.CrtDT) AS RowNum, qp.RowID, sdscros.wRollTranNo
+						FROM #sDataSet_CounterRollOutSide sdscros
+						INNER JOIN SUNERP.dbo.PitTran AS pt ON sdscros.wRollTranNo = pt.RollTranNo
+						INNER JOIN SUNERP.dbo.SMSQueProcs qp ON qp.ReferRID = pt.RowID AND qp.RecStatus IN ('H') AND qp.SMSType IN ('PITTRAN', 'PITTRAN_TRIP')  
+						
+						UPDATE qp SET
+							RecStatus = 'E', 
+							UpdDT = DATEADD(SECOND,RowNum * 20, (DATEADD(MINUTE,IIF(DATEPART(HOUR, @sNow) BETWEEN 0 AND 7, 240, 120),@sNow))),
+							ActionDT = DATEADD(SECOND,RowNum * 20, (DATEADD(MINUTE,IIF(DATEPART(HOUR, @sNow) BETWEEN 0 AND 7, 240, 120),@sNow)))
+						FROM #tmpSMSQueProcs cqp 
+						INNER JOIN SUNERP.dbo.SMSQueProcs qp ON cqp.RowID = qp.RowID
+						
+						--SELECT * FROM #tmpApiLog;
+						
+						--new send sms logic
+						DECLARE cusorMDCNApiLog CURSOR FORWARD_ONLY FOR
+						SELECT RollTranNo
+						FROM #tmpSMSQueProcs AS tal
+						GROUP BY RollTranNo
+						
+						OPEN cusorMDCNApiLog;
+						
+						FETCH NEXT FROM cusorMDCNApiLog
+						INTO @wRowID;
+						
+						
+						WHILE (@@FETCH_STATUS = 0)
+						BEGIN
+						    DECLARE @vXMLQue XML;
+						    SELECT @vXMLQue
+						        =
+						    (
+						        SELECT ISNULL(@pMainCompNo, 99) AS wCompNo,
+						               'HOLDSMS' AS wProcsType,
+						               'spa.SetHoldSMSToAPILog' AS wSpName,
+						               DATEADD(MINUTE,IIF(DATEPART(HOUR, @sNow) BETWEEN 0 AND 7, 240, 120),@sNow) AS wUpdDt,
+						               @sNow AS wCrtDt,
+						               '@pTableRowID=' + CONVERT(VARCHAR(255), @wRowID) + ',@pCompNo='
+						               + CONVERT(VARCHAR(255), ISNULL(@pMainCompNo, 99))+ ',@pIsExpired=''Y'''
+						               + ', @pErrCode=@pErrCode OUTPUT, @pErrMsg=@pErrMsg OUTPUT' AS wSpParam,
+						               NULL AS wUpdBy
+						        FOR XML RAW('Record'), ROOT('DataSet')
+						    );
+						
+						    EXEC [spa].[SetQueProcs] 'HOLDSMS',
+						                             @vXMLQue,
+						                             @pErrCode OUTPUT,
+						                             @pErrMsg OUTPUT;
+						
+						    FETCH NEXT FROM cusorMDCNApiLog
+						    INTO @wRowID;
+						
+						END;
+						
+						CLOSE cusorMDCNApiLog;
+						DEALLOCATE cusorMDCNApiLog;
+						---
 				END
 		
-				BEGIN --eQueProcs begin Agent 升降級
+				--BEGIN --eQueProcs begin Agent 升降級
 					/* OP#12731 唔上住, 先封
+					-- OP#25340 尊華會會藉
 					DECLARE @vCompNo INT,
 							@vRollTranNo NVARCHAR(20),
 							@vAgentCodeIn varchar(14),
@@ -230,139 +328,139 @@ BEGIN
 					SET @vSpParam = '@pAgentCodeIn=''' + @vAgentCodeIn + '''' + 
 									', @pDate=''' + CONVERt(VARCHAR(10), @vDate) + '''' +
 									', @pReGen=''Y'', @pIsDaily=''N'', @pIsUpdate=''Y'', @pIsKeepLog=''Y'''
-					*/
+					--*/
 
-					DECLARE @vCompNo INT,
-							@vRollTranNo NVARCHAR(20),
-							@vAgentCodeIn varchar(18),
-							@vUpdBy BIGINT,
-							@vStepCode VARCHAR(8000), --Script for running the step
+					--DECLARE @vCompNo INT,
+					--		@vRollTranNo NVARCHAR(20),
+					--		@vAgentCodeIn varchar(18),
+					--		@vUpdBy BIGINT,
+					--		@vStepCode VARCHAR(8000), --Script for running the step
 
-							@vXML XML,
-							@vSpName VARCHAR(50),
-							@vSpParam NVARCHAR(MAX)
+					--		@vXML XML,
+					--		@vSpName VARCHAR(50),
+					--		@vSpParam NVARCHAR(MAX)
 
 
-					DECLARE vRecCursor CURSOR LOCAL FAST_FORWARD FOR
-					SELECT wCompNo , wRollTranNo , wAgentCodeIn , wUpdBy  FROM #sDataSet_CounterRollOutSide
+					--DECLARE vRecCursor CURSOR LOCAL FAST_FORWARD FOR
+					--SELECT wCompNo , wRollTranNo , wAgentCodeIn , wUpdBy  FROM #sDataSet_CounterRollOutSide
 
-					OPEN vRecCursor
-					FETCH NEXT FROM vRecCursor
-					INTO @vCompNo, @vRollTranNo, @vAgentCodeIn, @vUpdBy
-					CLOSE vRecCursor
-					DEALLOCATE vRecCursor
+					--OPEN vRecCursor
+					--FETCH NEXT FROM vRecCursor
+					--INTO @vCompNo, @vRollTranNo, @vAgentCodeIn, @vUpdBy
+					--CLOSE vRecCursor
+					--DEALLOCATE vRecCursor
 
-					SET @vStepCode = CONCAT('@pAgentCodeIn=''''', REPLACE(@vAgentCodeIn, '''', ''''''), '''''',
-            							', @pCompNo = ', @vCompNo);
+					--SET @vStepCode = CONCAT('@pAgentCodeIn=''''', REPLACE(@vAgentCodeIn, '''', ''''''), '''''',
+     --       							', @pCompNo = ', @vCompNo);
 
-					SET @vSpName = 'spa.DailyAgentAccountTypeUpDown'; 
-					SET @vSpParam = '@pAgentCodeIn=''' + @vAgentCodeIn + '''' + 
-									', @pCompNo=' + CONVERT(VARCHAR(4),@vCompNo) +
-									', @pRtnCode=@pErrCode OUTPUT' + --@pErrCode same with [spa].[ExecuteQueProcs]
-									', @pErrMessage=@pErrMsg OUTPUT'	--@pErrMsg same with [spa].[ExecuteQueProcs]
+					--SET @vSpName = 'spa.DailyAgentAccountTypeUpDown'; 
+					--SET @vSpParam = '@pAgentCodeIn=''' + @vAgentCodeIn + '''' + 
+					--				', @pCompNo=' + CONVERT(VARCHAR(4),@vCompNo) +
+					--				', @pRtnCode=@pErrCode OUTPUT' + --@pErrCode same with [spa].[ExecuteQueProcs]
+					--				', @pErrMessage=@pErrMsg OUTPUT'	--@pErrMsg same with [spa].[ExecuteQueProcs]
 
-					SELECT @vXML = (
-							SELECT @vCompNo AS wCompNo,
-								'DEFAULT' AS wProcsType,
-								@vSpName AS wSpName,
-								@vSpParam AS wSpParam,
-								@vUpdBy AS wUpdBy
-							FOR XML RAW('Record'),
-								ROOT('DataSet')
-							)
+					--SELECT @vXML = (
+					--		SELECT @vCompNo AS wCompNo,
+					--			'DEFAULT' AS wProcsType,
+					--			@vSpName AS wSpName,
+					--			@vSpParam AS wSpParam,
+					--			@vUpdBy AS wUpdBy
+					--		FOR XML RAW('Record'),
+					--			ROOT('DataSet')
+					--		)
 
-					EXEC [spa].[SetQueProcs] 'DEFAULT',
-						@vXML,
-						@pErrCode OUTPUT,
-						@pErrMsg OUTPUT
+					--EXEC [spa].[SetQueProcs] 'DEFAULT',
+					--	@vXML,
+					--	@pErrCode OUTPUT,
+					--	@pErrMsg OUTPUT
 
-					IF @pErrCode > 0 BEGIN
-						RAISERROR ('', 16, 1);
-					END	
-				END
+					--IF @pErrCode > 0 BEGIN
+					--	RAISERROR ('', 16, 1);
+					--END	
+				--END
 		
-				BEGIN ---Sync data to CRM API
+				--BEGIN ---Sync data to CRM API
 
-					declare @dSyncCRMUrl nvarchar(3000)
-					declare @dSync_Url nvarchar(3000)		
-					declare @dSyncRefRowID bigint
-					declare @dErrCode int
-					declare @dErrMsg  nvarchar(200)
-					declare	@dCRMLicKey				AS varchar(40) = '',
-							@dApiName				AS varchar(50) = 'CRM_API_',
-							@dDataXml				AS xml,								
-							@dDataStr				AS nvarchar(max) = '',
-							@dSyncAgentCodeIn		AS varchar(14),
-							@dOldStatus				AS CHAR(1),
-							@dNewStatus				AS CHAR(1),
-							@dShareHolderId			AS varchar(14)
+				--	declare @dSyncCRMUrl nvarchar(3000)
+				--	declare @dSync_Url nvarchar(3000)		
+				--	declare @dSyncRefRowID bigint
+				--	declare @dErrCode int
+				--	declare @dErrMsg  nvarchar(200)
+				--	declare	@dCRMLicKey				AS varchar(40) = '',
+				--			@dApiName				AS varchar(50) = 'CRM_API_',
+				--			@dDataXml				AS xml,								
+				--			@dDataStr				AS nvarchar(max) = '',
+				--			@dSyncAgentCodeIn		AS varchar(14),
+				--			@dOldStatus				AS CHAR(1),
+				--			@dNewStatus				AS CHAR(1),
+				--			@dShareHolderId			AS varchar(14)
 					
-					set @dSyncCRMUrl =null
-					set @dErrCode =0
-					set @dErrMsg =''				
-					set @dCRMLicKey  =null
-					SELECT TOP 1 @dSyncCRMUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL';
-					SELECT TOP 1 @dCRMLicKey = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY';
+				--	set @dSyncCRMUrl =null
+				--	set @dErrCode =0
+				--	set @dErrMsg =''				
+				--	set @dCRMLicKey  =null
+				--	SELECT TOP 1 @dSyncCRMUrl = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_URL';
+				--	SELECT TOP 1 @dCRMLicKey = wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_CRM_KEY';
 				
-					IF @dSyncCRMUrl IS NOT NULL	and @dCRMLicKey is not null
-					BEGIN					
-						SET @dSync_Url = @dSyncCRMUrl + '/api/updateCheckinCheckout'+'?key='+@dCRMLicKey	
-						SET @dApiName = @dApiName + 'Rolling'
+				--	IF @dSyncCRMUrl IS NOT NULL	and @dCRMLicKey is not null
+				--	BEGIN					
+				--		SET @dSync_Url = @dSyncCRMUrl + '/api/updateCheckinCheckout'+'?key='+@dCRMLicKey	
+				--		SET @dApiName = @dApiName + 'Rolling'
 
-						-- Get Share Holder ID
-						select  
-							@dShareHolderId=al.wLvlAgentCodeIn
-						from 
-							mAgentLevel al with (nolock)
-						inner join
-							eCreditTran ct with (nolock) on ct.wAgentCodeIn=al.wLvlAgentCodeIn
-						where 
-							(ct.wCapitalAmt > 0 OR ct.wForeignCapitalAmt > 0)
-							and ct.wStatus='O'		
-							and al.wAgentLevel=3
-							and al.wExpireYearMth=''
-							and al.wAgentCodeIn=@sAgentCodeIn
+				--		-- Get Share Holder ID
+				--		select  
+				--			@dShareHolderId=al.wLvlAgentCodeIn
+				--		from 
+				--			mAgentLevel al with (nolock)
+				--		inner join
+				--			eCreditTran ct with (nolock) on ct.wAgentCodeIn=al.wLvlAgentCodeIn
+				--		where 
+				--			(ct.wCapitalAmt > 0 OR ct.wForeignCapitalAmt > 0)
+				--			and ct.wStatus='O'		
+				--			and al.wAgentLevel=3
+				--			and al.wExpireYearMth=''
+				--			and al.wAgentCodeIn=@sAgentCodeIn
 
-						SET @dDataXml = (Select Top 1
-										cast(e.RowID as varchar(14)) as RollexId,
-										'out' as 'Action',												
-										e.wAgentCodeIn as AgentId,
-										@dShareHolderId as ShareholderId,
-										convert(varchar(19), e.wOutDateTime, 120) as ActionDatetime,
-										e.wCompNo as CompNo,												
-										d.wRolling as CheckinAmount,
-										e.wCurrCode as Currency
-									FROM dbo.eRollTran e  
-									inner join dbo.eRollTranDtl d on d.wTranNo=e.wTranNo
-										where d.wSeqNo=1 and e.wTranNo=@sRollTranTranNo
-													FOR XML PATH ('erolltran')
-									)					
-						IF (@dDataXml is not null)
-						BEGIN
-							SET @dDataStr= dbo.fn_XmlToJson(@dDataXml)						
-							EXEC [spa].[WriteApiLog] 
-								@pCompNo = @sCompNo,
-								@pApiName = @dApiName,
-								@pQueryStr = @dSync_Url,
-								@pPostData = @dDataStr,
-								@pTranType = 'O',
-								@pSrc = 'MARY',
-								@pResponse = '',
-								@pFailCnt = 0,
-								@pReferRID = @sRollTranTranNo,
-								@pStatus = 'O',
-								@pActionDt = NULL,
-								@pType = 'SYNC',
-								@pRtnCode = @dErrCode OUTPUT,
-								@pErrMsg = @dErrMsg OUTPUT					
+				--		SET @dDataXml = (Select Top 1
+				--						cast(e.RowID as varchar(14)) as RollexId,
+				--						'out' as 'Action',												
+				--						e.wAgentCodeIn as AgentId,
+				--						@dShareHolderId as ShareholderId,
+				--						convert(varchar(19), e.wOutDateTime, 120) as ActionDatetime,
+				--						e.wCompNo as CompNo,												
+				--						d.wRolling as CheckinAmount,
+				--						e.wCurrCode as Currency
+				--					FROM dbo.eRollTran e  
+				--					inner join dbo.eRollTranDtl d on d.wTranNo=e.wTranNo
+				--						where d.wSeqNo=1 and e.wTranNo=@sRollTranTranNo
+				--									FOR XML PATH ('erolltran')
+				--					)					
+				--		IF (@dDataXml is not null)
+				--		BEGIN
+				--			SET @dDataStr= dbo.fn_XmlToJson(@dDataXml)						
+				--			EXEC [spa].[WriteApiLog] 
+				--				@pCompNo = @sCompNo,
+				--				@pApiName = @dApiName,
+				--				@pQueryStr = @dSync_Url,
+				--				@pPostData = @dDataStr,
+				--				@pTranType = 'O',
+				--				@pSrc = 'MARY',
+				--				@pResponse = '',
+				--				@pFailCnt = 0,
+				--				@pReferRID = @sRollTranTranNo,
+				--				@pStatus = 'O',
+				--				@pActionDt = NULL,
+				--				@pType = 'SYNC',
+				--				@pRtnCode = @dErrCode OUTPUT,
+				--				@pErrMsg = @dErrMsg OUTPUT					
 
 
-							IF @pErrCode > 0 BEGIN
-								RAISERROR ('', 16, 1);
-							END	
-						END
-					END
-				END
+				--			IF @pErrCode > 0 BEGIN
+				--				RAISERROR ('', 16, 1);
+				--			END	
+				--		END
+				--	END
+				--END
 
 				BEGIN -- Recal Day staging table
 				    SELECT
@@ -380,7 +478,7 @@ BEGIN
 
 			
 			END
-
+			
 			 CREATE TABLE #sMDAgentLst (
 				wAgentCodeIn VARCHAR(14),
 				wUpdDt	  DATETIME2(7)
@@ -427,6 +525,58 @@ BEGIN
 				END
 			END
 			--end check 在場時間少於30MINS, 有效接觸 = N
+			BEGIN
+			DECLARE @sRowID				BIGINT,
+					@sSpParam			VARCHAR(2000);
+
+			SELECT @sRolling = wRolling
+			FROM dbo.eRollTran
+			WHERE wTranNo = @sRollTranTranNo
+
+			SET @sSpParam = '@pRolling='''+ CONVERT(VARCHAR(50), @sRolling) + '''' +
+							',@pRollTranTranNo=''' +  @sRollTranTranNo + '''' +
+							',@pUpdBy=''' + CONVERT(VARCHAR(20), @sUpdBy) + '''' +
+							',@pMainCompNo=''' + CONVERT(VARCHAR(5), ISNULL(@pMainCompNo,'')) + '''' +
+							',@pTestMode=''' + CONVERT(VARCHAR(1), 0) + '''' +
+							',@pNonceToken=''' + ISNULL(@pNonceToken, '') + '''' +
+							', @pErrCode=@pErrCode OUTPUT' + 
+							', @pErrMsg=@pErrMsg OUTPUT' 
+
+			EXEC spa.GetRowId @pMainCompNo, 'eQueProcs', @sRowID OUTPUT
+
+	
+
+			INSERT INTO dbo.eQueProcs
+			(
+			    RowID,
+			    wCompNo,
+			    wProcsType,
+			    wSpName,
+			    wSpParam,
+			    wStatus,
+			    wCrtDt,
+			    wCrtBy,
+			    wUpdDt,
+			    wUpdBy,
+			    wResponse,
+			    wPriority
+			)
+			VALUES
+			(   @sRowID,             -- RowID - bigint
+			    @pMainCompNo,             -- wCompNo - int
+			    'UPDATEPITTRANROLLACTION',            -- wProcsType - varchar(50)
+			    'SUNERP.spa.UpdatePitTranRollAction',            -- wSpName - varchar(50)
+			    @sSpParam,           -- wSpParam - nvarchar(max)
+			    'O',            -- wStatus - varchar(1)
+			    SYSDATETIME(), -- wCrtDt - datetime2(7)
+			    @sUpdBy,             -- wCrtBy - bigint
+			    SYSDATETIME(), -- wUpdDt - datetime2(7)
+			    @sUpdBy,             -- wUpdBy - bigint
+			    N'',           -- wResponse - nvarchar(max)
+			    5              -- wPriority - int
+			    )
+		
+			END
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN			
         	COMMIT
 		END
@@ -480,7 +630,7 @@ BEGIN
         	SET @pErrCode = 999;
         END
         SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
-
+		--SELECT @pErrMsg
         IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
 			-- transaction created within this sp
             ROLLBACK;
@@ -495,7 +645,19 @@ BEGIN
 	DROP TABLE #sDataSet_CounterRollOutSide	
 	IF OBJECT_ID('tempdb..#sMDAgentLst') IS NOT NULL
 	DROP TABLE #sMDAgentLst;
+	IF OBJECT_ID('tempdb..#tmpSMSQueProcs') IS NOT NULL
+	DROP TABLE #tmpSMSQueProcs;
+	
 
+	
 END
+
+
+
+
+
+
+
+
 
 GO

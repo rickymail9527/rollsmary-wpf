@@ -19,7 +19,7 @@ namespace RollsMary.Share.IM.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -61,6 +61,15 @@ namespace RollsMary.Share.IM.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 重連.
+        /// </summary>
+        public static string global_btnReconnect {
+            get {
+                return ResourceManager.GetString("global_btnReconnect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 發送.
         /// </summary>
         public static string global_btnSend {
@@ -88,11 +97,29 @@ namespace RollsMary.Share.IM.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 訊息未能發送，戶口已在另一台裝置登入.
+        ///   Looks up a localized string similar to 重連失敗.
+        /// </summary>
+        public static string msgReconnectFailure {
+            get {
+                return ResourceManager.GetString("msgReconnectFailure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 訊息未能發送，戶口已在另一台裝置登入。是否需要重连？.
         /// </summary>
         public static string msgSessionConflict {
             get {
                 return ResourceManager.GetString("msgSessionConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (第{1}次重連).
+        /// </summary>
+        public static string reconnectTimes {
+            get {
+                return ResourceManager.GetString("reconnectTimes", resourceCulture);
             }
         }
         
@@ -129,6 +156,24 @@ namespace RollsMary.Share.IM.Resources {
         public static string txtEnlarge {
             get {
                 return ResourceManager.GetString("txtEnlarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 離線.
+        /// </summary>
+        public static string txtOffline {
+            get {
+                return ResourceManager.GetString("txtOffline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 連線.
+        /// </summary>
+        public static string txtOnline {
+            get {
+                return ResourceManager.GetString("txtOnline", resourceCulture);
             }
         }
         

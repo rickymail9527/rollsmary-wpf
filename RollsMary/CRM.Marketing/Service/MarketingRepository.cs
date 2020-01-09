@@ -260,17 +260,14 @@ namespace CRM.Marketing.Service {
         #endregion
 
         #region 節目管理
-        public async Task<GetCorpEventLstRp> GetCorpEventLstAsync(GetCorpEventLstRt pRt) {
-            GetCorpEventLstRp _rtn = new GetCorpEventLstRp();
+        public GetCorpEventLstRp GetCorpEventLst(GetCorpEventLstRt pRt) {
             using (var _client = CreateClient()) {
                 try {
-                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
-                    _rtn = await _client.GetCorpEventLstAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
+                    return _client.GetCorpEventLst(pRt);
+                } catch (Exception e) {
+                    throw e;
                 }
             }
-            return _rtn;
         }
         public async Task<GetCorpEventRp> GetCorpEventAsync(GetCorpEventRt pRt) {
             GetCorpEventRp _rtn = new GetCorpEventRp();
@@ -391,6 +388,16 @@ namespace CRM.Marketing.Service {
             return _rtn;
 
         }
+
+        public GetCorpEventReportRp GetCorpEventReport(GetCorpEventReportRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.GetCorpEventReport(pRt);
+                } catch (Exception e) {
+                    throw e;
+                }
+            }
+        }
         #endregion
 
         #region "送禮/特批"
@@ -439,11 +446,11 @@ namespace CRM.Marketing.Service {
             return _rtn;
         }
 
-        public GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt GetBookingRoomByBookingRidRt) {
-            GetBookingRoomByBookingRidRp _rtn = new GetBookingRoomByBookingRidRp();
+        public GetRoomBookingRefNoForMarketingRp GetRoomBookingRefNoForMarketing(GetRoomBookingRefNoForMarketingRt pRt) {
+            GetRoomBookingRefNoForMarketingRp _rtn = new GetRoomBookingRefNoForMarketingRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt);
+                    _rtn = _client.GetRoomBookingRefNoForMarketing(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

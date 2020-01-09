@@ -902,21 +902,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentRelation_ByAgentCodeInRp GetAgentRelation_ByAgentCodeIn(GetAgentRelation_ByAgentCodeInRt pRt) {
-            GetAgentRelation_ByAgentCodeInRp _rp = new GetAgentRelation_ByAgentCodeInRp();
-            string _msg = string.Empty;
-            try {
-                PlaceInfo _info = new PlaceInfo();
-                _rp.wLst = _info.GetAgentRelation_ByAgentCodeIn(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count();
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //public GetAgentRelation_ByAgentCodeInRp GetAgentRelation_ByAgentCodeIn(GetAgentRelation_ByAgentCodeInRt pRt) {
+        //    GetAgentRelation_ByAgentCodeInRp _rp = new GetAgentRelation_ByAgentCodeInRp();
+        //    string _msg = string.Empty;
+        //    try {
+        //        PlaceInfo _info = new PlaceInfo();
+        //        _rp.wLst = _info.GetAgentRelation_ByAgentCodeIn(pRt, ref _msg);
+        //        _rp.wRecordCount = _rp.wLst.Count();
+        //        _rp.msg = _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         public GetQuickTranRequestByRowIDRp GetQuickTranRequestByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt) {
             GetQuickTranRequestByRowIDRp _rp = new GetQuickTranRequestByRowIDRp();
@@ -1131,7 +1131,7 @@ namespace RollsMary.Wcf.Services {
                 if (wMemberCardNo == null) {
                     wMemberCardNo = "";
                 }
-                var _str = wAgentCode + "|" + string.Empty + "|" + wCName + "|" + string.Empty + "|" + wMemberCardNo;
+                var _str = wAgentCode + "|" + wMemberCardNo + "|" + wCName;
                 SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                 _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                 string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');

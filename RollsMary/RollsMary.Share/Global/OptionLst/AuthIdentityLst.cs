@@ -24,6 +24,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "CUST", Title = Lang.txtCustomer });
             __lst.Add(new Option() { Key = "CRM_CUST", Title = Lang.txtCRMCustomer });
             __lst.Add(new Option() { Key = "PERSONAL", Title = Lang.txtPersonalAuth });
+            __lst.Add(new Option() { Key = "APPSAUTH", Title = Lang.txtAppsAuth });
         }
 
         public static List<Option> Options { get { return __lst; } }

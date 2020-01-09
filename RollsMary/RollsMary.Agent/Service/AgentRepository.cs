@@ -574,6 +574,19 @@ namespace RollsMary.Agent.Service {
             }
         }
 
+        public async Task<GetPokerCustWinLossTranListRp> GetPokerCustWinLossTranList(GetPokerCustWinLossTranListRt pRt) {
+            GetPokerCustWinLossTranListRp _rtn = new GetPokerCustWinLossTranListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetPokerCustWinLossTranListAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
         public async Task<GetCustWinLossTranList_MDDRp> GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt) {
             GetCustWinLossTranList_MDDRp _rtn = new GetCustWinLossTranList_MDDRp();
             using (var _client = CreateClient()) {
@@ -907,6 +920,8 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+
+
         #endregion AgentRemark
 
         #region AgentLst
@@ -1044,6 +1059,8 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
+
+
 
         public async Task<GetRoveTran_ByRowIDRp> GetRoveTran_ByRowId(long RowID) {
             GetRoveTran_ByRowIDRp _rtn = new GetRoveTran_ByRowIDRp();
@@ -1534,6 +1551,20 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentPointExpCreditRp> GetAgentPointExpCredit(GetAgentPointExpCreditRt pRt) {
+            GetAgentPointExpCreditRp _rtn = new GetAgentPointExpCreditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentPointExpCreditAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         public async Task<GetDLAgentExpCreditRp> GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt) {
             GetDLAgentExpCreditRp _rtn = new AgentService.GetDLAgentExpCreditRp();
             using (var _client = CreateClient()) {
@@ -1561,6 +1592,9 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+
+
+
         public async Task<GetAgentExtByAgentCodeInRp> GetAgentExtByAgentCodeInAsync(GetAgentExtByAgentCodeInRt pRt) {
             GetAgentExtByAgentCodeInRp _rtn = new GetAgentExtByAgentCodeInRp();
             using (var _client = CreateClient()) {
@@ -1574,6 +1608,10 @@ namespace RollsMary.Agent.Service {
 
             return _rtn;
         }
+
+
+
+
 
         public async Task<String> SetAgentExpCredit(SetAgentExpCreditRt pRt) {
             string _rtnList = string.Empty;
@@ -2805,6 +2843,17 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+        public GetCustWinLossTranEditLogRp GetCustWinLossTranEditLog(GetCustWinLossTranEditLogRt pRt) {
+            GetCustWinLossTranEditLogRp _rp = new GetCustWinLossTranEditLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = _client.GetCustWinLossTranEditLog(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
 
         public async Task<SetDocument_AgentRp> SetDocumentTmpAsync(SetDocument_AgentRt pSetDocumentRt, double imgSize) {
             SetDocument_AgentRp _rtn = new SetDocument_AgentRp();
@@ -3033,6 +3082,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+
         public async Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
             GetFollowUserByUsrIdRp _rp = new GetFollowUserByUsrIdRp();
             using (var _client = CreateClient()) {
@@ -3045,6 +3095,18 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
+        public async Task<SetBaseRp> GenAgentSpecialCreateSMS(GenAgentSpecialCreateSMSRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GenAgentSpecialCreateSMSAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt) {
             GetExpTranSummaryByAgentCageRp _rtn = new GetExpTranSummaryByAgentCageRp();
             using (var _client = CreateClient()) {
@@ -3053,6 +3115,284 @@ namespace RollsMary.Agent.Service {
                     _rtn = _client.GetExpTranSummaryByAgentCage(pRt);
                 } catch (Exception ex) {
                     throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIOURejectLogRp> GetIOURejectLog(GetIOURejectLogRt pRt) {
+            GetIOURejectLogRp _rp = new GetIOURejectLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetIOURejectLogAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<SetIOURejectLogRp> SetIOURejectLog(SetIOURejectLogRt pRt) {
+            SetIOURejectLogRp _rp = new SetIOURejectLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetIOURejectLogAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public GetUsr_ByRowIDForAgentRp GetUsr_ByRowId(long RowID) {
+            GetUsr_ByRowIDForAgentRp _rtn = new GetUsr_ByRowIDForAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUsr_ByRowId(new GetByRowIdRt() { RowID = RowID, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rp = await _client.SetProcessAgentStatusChangeSMSAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+
+        }
+
+        public SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = _client.CheckAgentIsCreateQualified(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<SetApiGoogleTranslateRp> SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt) {
+            SetApiGoogleTranslateRp _rtn = new SetApiGoogleTranslateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetApiGoogleTranslateAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRemittanceTranListRp> GetRemittanceTranList(GetRemittanceTranListRt pRt) {
+            GetRemittanceTranListRp _rtn = new GetRemittanceTranListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRemittanceTranListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRemittanceLabelRp> GetRemittanceLabelAsync(GetByAgentCodeIn pRt) {
+            GetRemittanceLabelRp _rtn = new GetRemittanceLabelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRemittanceLabelAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        #region BlackListLst
+
+        public async Task<GetBlackListListRp> GetBlackListLst(GetBlackListListRt pRt) {
+            GetBlackListListRp _rtn = new GetBlackListListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetBlackListListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetBlackList_ByRowIDRp> GetBlackList_ByRowID(long RowID) {
+            GetBlackList_ByRowIDRp _rtn = new GetBlackList_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackList_ByRowIDAsync(new GetByRowIdRt() { RowID = RowID, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetBlackList(System.Collections.Generic.List<GetBlackList_ByRowIDResult> pBlackListData, char pActionType) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetBlackListAsync(new SetBlackListRt() { pBlackListData = pBlackListData.ToArray(), bActionType = pActionType, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        #endregion BlackListLst
+
+        #region SUNERP
+
+        public async Task<GetAgentSummaryProfileNotifyByAgentCodeInRp> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt) {
+            GetAgentSummaryProfileNotifyByAgentCodeInRp _rtn = new GetAgentSummaryProfileNotifyByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentSummaryProfileNotifyByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+
+
+        public async Task<GetAgentAppsAuthAccessRp> GetAgentAppsAuthAccessAsync(GetAgentAppsAuthAccessRt pRt) {
+            GetAgentAppsAuthAccessRp _rtn = new GetAgentAppsAuthAccessRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentAppsAuthAccessAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetAgentAppsAuthAccessRp> SetAgentAppsAuthAccessAsync(SetAgentAppsAuthAccessRt pRt) {
+            SetAgentAppsAuthAccessRp _rtn = new SetAgentAppsAuthAccessRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetAgentAppsAuthAccessAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(SendTelbAgentWebPasswordSMSRt pRt) {
+            SendTelbAgentWebPasswordSMSRp _rtn = new SendTelbAgentWebPasswordSMSRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SendTelbAgentWebPasswordSMSAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessAgentAccountType(SetProcessAgentAccountTypeRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessAgentAccountTypeAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentUpLvlAccountTypeByAgentCodeInRp> GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt) {
+            GetAgentUpLvlAccountTypeByAgentCodeInRp _rtn = new GetAgentUpLvlAccountTypeByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentUpLvlAccountTypeByAgentCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentAccountTypeLabelRp> GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt) {
+            GetAgentAccountTypeLabelRp _rtn = new GetAgentAccountTypeLabelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentAccountTypeLabelAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentTypeLabelEliteRp> GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt) {
+            GetAgentTypeLabelEliteRp _rtn = new GetAgentTypeLabelEliteRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentTypeLabelEliteAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<SendTelbAgentResetWebPasswordSMSRp> SendTelbAgentResetWebPasswordSMSAsync(SendTelbAgentResetWebPasswordSMSRt pRt) {
+            SendTelbAgentResetWebPasswordSMSRp _rtn = new SendTelbAgentResetWebPasswordSMSRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SendTelbAgentResetWebPasswordSMSAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetBaseRp ImmediatelyAgentAccountTypeUpDownV4(ImmediatelyAgentAccountTypeUpDownV4Rt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.ImmediatelyAgentAccountTypeUpDownV4(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public CheckAgentIsCategoryInActiveWhiteListRp CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt) {
+            CheckAgentIsCategoryInActiveWhiteListRp _rtn = new CheckAgentIsCategoryInActiveWhiteListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CheckAgentIsCategoryInActiveWhiteList(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
                 }
             }
             return _rtn;

@@ -7,5 +7,9 @@ namespace CRM.Data.DataContext.BookingDataContext {
 
         [DataMember]
         public string wEndDt { get; set; }
+
+        // 輔助 Update 部門酒店訂房 eDeptRespRoom.wBookingRid = eBookingHotel.wBookingRid
+        [DataMember]
+        public long wDeptRespRoomRid { get; set; }
     }
 }

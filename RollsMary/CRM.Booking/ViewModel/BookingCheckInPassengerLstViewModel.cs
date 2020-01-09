@@ -316,7 +316,7 @@ namespace CRM.Booking.ViewModel {
                 _passenger.GetPassengerDetailsResult.wCancelReasonCd = result.wCancelReasonCd;
                 _passenger.GetPassengerDetailsResult.wOtherReason = result.wOtherReason;
                 _passenger.GetPassengerDetailsResult.wPassengerSeqNo = result.wPassengerSeqNo == null ? 0 : Convert.ToInt16(result.wPassengerSeqNo);
-                _passenger.ReqAgentCodeIn = Convert.ToInt64(result.wReqAgentCodeIn);
+                _passenger.ReqAgentCodeIn = result.wAgentCodeIn;
                 _passenger.wDebitDt = result.wDebitDt;
                 _passenger.wExpDt = result.wExpDt;
                 _passenger.BookingType = result.wType == PASSENGER_TYPE.PICKUPSERVICE ? BookingType.PICKUPSERVICE : BookingType.CHECKINSERVICE;

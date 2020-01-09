@@ -33,8 +33,29 @@ AS
                      END
         SET @pPlayType = ISNULL(@pPlayType, '');
 
-		DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(ISNULL(@pStartDate, '1900-01-01'))
+		--DECLARE @sUseArch VARCHAR(1)
+		--SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(ISNULL(@pStartDate, '1900-01-01'))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheBPlayTran VARCHAR(1),
+				@sUseArcheCustWinLossTran VARCHAR(1),
+				@sUseArcheRollTran VARCHAR(1);
+
+		SET @sTable = 'eBPlayTran';
+		SET @sDateTime = ISNULL(@pStartDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime, -- varchar(20)
+							@pUseArch = @sUseArcheBPlayTran OUTPUT;
+
+		SET @sTable = 'eCustWinLossTran';
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime, -- varchar(20)
+							@pUseArch = @sUseArcheCustWinLossTran OUTPUT;
+
+		SET @sTable = 'eRollTran';
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime, -- varchar(20)
+							@pUseArch = @sUseArcheRollTran OUTPUT;
 
         ;WITH    cteAgentBal
                   AS ( SELECT   mab.wAgentCodeIn ,
@@ -49,7 +70,7 @@ AS
 				cteAllWriteRollTran AS
 					(
 						SELECT RowID, wCardCode, wAgentStaffName, wIsOperateTran, wRefNoBPlay, 
-						wTranNo, wAgentCodeIn, wCurrCode, wShowType FROM RollsMary_Offline.arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+						wTranNo, wAgentCodeIn, wCurrCode, wShowType FROM RollsMary_Offline.arch.vwRollTran WITH (NOLOCK) WHERE @sUseArcheRollTran = 'Y'
 						UNION ALL
 						SELECT RowID, wCardCode, wAgentStaffName, wIsOperateTran, wRefNoBPlay, 
 						wTranNo, wAgentCodeIn, wCurrCode, wShowType FROM RollsMary_Offline.dbo.eRollTran WITH (NOLOCK)
@@ -61,7 +82,7 @@ AS
 						FROM RollsMary.arch.vwRollTran vrt WITH (NOLOCK) 
 						LEFT JOIN cteAllWriteRollTran wrt ON wrt.wTranNo = vrt.wTranNo
 						WHERE wrt.wTranNo IS NULL
-						AND @sUseArch = 'Y'
+						AND @sUseArcheRollTran = 'Y'
 						UNION ALL
 						SELECT ert.RowID, ert.wCardCode, ert.wAgentStaffName, ert.wIsOperateTran, ert.wRefNoBPlay, ert.
 						wTranNo, ert.wAgentCodeIn, ert.wCurrCode, ert.wShowType 
@@ -81,7 +102,7 @@ AS
 				 (
 					SELECT RowID, wSeqNo FROM dbo.eBPlayTranDtl AS ebptd
 					UNION ALL
-					SELECT RowID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArch = 'Y'
+					SELECT RowID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArcheBPlayTran = 'Y'
 				 ),
 				 cteAllWriteCustWinLossTran AS 
 				 (
@@ -93,7 +114,7 @@ AS
 					SELECT RowID, wCompNo, wCageCodeIn, wRollTranNo, wDate, wCapitalAmt, wCapitalRemark, wLeaveRemark, wCustRemark,
 					wLikeRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealStartTime, wRealEndTime, wCurrCode, wAgentType,
 					wOperateType, wPlayType, wStatus, wRemark, wUpdBy, wUpdDt, wCustomerRid, wRollingAmt, wBatchNo, wRouteUsrID, wRouteSessionID 
-					FROM RollsMary_Offline.arch.vwCustWinLossTran AS vcwlt WITH (NOLOCK) WHERE @sUseArch = 'Y'
+					FROM RollsMary_Offline.arch.vwCustWinLossTran AS vcwlt WITH (NOLOCK) WHERE @sUseArcheCustWinLossTran = 'Y'
 				 ),
 				 cteAllReadCustWinLossTran AS 
 				 (
@@ -110,7 +131,7 @@ AS
 					FROM RollsMary.arch.vwCustWinLossTran AS vcwlt WITH (NOLOCK) 
 					LEFT JOIN cteAllWriteCustWinLossTran wcwlt ON wcwlt.RowID = vcwlt.RowID
 					WHERE wcwlt.RowID IS NULL
-					AND @sUseArch = 'Y'
+					AND @sUseArcheCustWinLossTran = 'Y'
 				 ),
 				 cteAllCustWinLossTran AS 
 				 (
@@ -125,14 +146,14 @@ AS
 					FROM cteAllReadCustWinLossTran
 				 ),
 				 cteAllOperateTranDtl AS (
-					 SELECT eotd.RowID, eotd.wStatusOperate, eotd.wStatusPlace, eotd.wAmount, eotd.wRolling, eotd.wWinLoss, eotd.wRollTranNo FROM dbo.eOperateTranDtl AS eotd
+					 SELECT eotd.RowID, eotd.wStatusOperate, eotd.wStatusPlace, eotd.wAmount, eotd.wRolling, eotd.wWinLoss, eotd.wRollTranNo FROM RollsMary.dbo.eOperateTranDtl AS eotd
 					--  UNION ALL
-					--  SELECT votd.RowID, votd.wStatusOperate, votd.wStatusPlace, votd.wAmount, votd.wRolling, votd.wWinLoss, votd.wRollTranNo FROM arch.vwOperateTranDtl AS votd
+					--  SELECT votd.RowID, votd.wStatusOperate, votd.wStatusPlace, votd.wAmount, votd.wRolling, votd.wWinLoss, votd.wRollTranNo FROM RollsMary.arch.vwOperateTranDtl AS votd
 				 ),
 				 cteAllRollTranDtlBPlay AS (
-					 SELECT ertdbp.wTranNo, ertdbp.wBPlayTranDtlRID FROM dbo.eRollTranDtlBPlay AS ertdbp
+					 SELECT ertdbp.wTranNo, ertdbp.wBPlayTranDtlRID FROM RollsMary.dbo.eRollTranDtlBPlay AS ertdbp
 					 UNION ALL
-					 SELECT vrtdbp.wTranNo, vrtdbp.wBPlayTranDtlRID FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArch = 'Y'
+					 SELECT vrtdbp.wTranNo, vrtdbp.wBPlayTranDtlRID FROM RollsMary.arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArcheBPlayTran = 'Y'
 				 ),
                 cteData
                   AS ( SELECT   cwt.RowID ,

@@ -28,27 +28,43 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.Document.Printer.PrinterName = "";
             this.PageSettings.Orientation = PageOrientation.Portrait;
             this.PageSettings.PaperKind = System.Drawing.Printing.PaperKind.A4;
-            //float _left = float.Parse("0.43");
-            //float _top = float.Parse("0.43");
-            //float _right = float.Parse("0.2");
-            //float _bottom = float.Parse("0.43");
-            //this.PageSettings.Margins = new Margins(_left, _top, _right, _bottom);
+            //float _left = float.Parse("0.4");
+            //float _top = float.Parse("0.3");
+            //float _right = float.Parse("0.4");
+            //float _bottom = float.Parse("0.2");
+            this.PageSettings.Margins = new Margins((float)0.4, (float)0.3, (float)0.4, (float)0.2);
         }
 
-        public void SetParam(List<GetRptAccAppFormResult> _dataLst, Dictionary<string, BitmapImage> _bitImageLst) {
+        public void SetParam(List<GetRptAccAppFormResult> _dataLst, Dictionary<string, BitmapImage> _bitImageLst, string _ONTELB) {
             _appFormDataLst = _dataLst;
             _imageLst = _bitImageLst;
 
             List<GetRptAccAppFormResult> _tmpCheckLst = _appFormDataLst.Where(s => s.wAgentCodeIn_Auth != null).ToList();
             detail.Visible = _tmpCheckLst.Count > 0 ? true : false;
+            if (_ONTELB == "N") {
+                label1SunCity.Visible = true;
+                label1UniGp.Visible = false;
+                label53.Visible = true;
+                picture1.Visible = true;
+                labelUniGrpTerms.Visible = false;
+
+            } else if (_ONTELB == "Y") {
+                label1SunCity.Visible = false;
+                label1UniGp.Visible = true;
+                label53.Visible = false;
+                picture1.Visible = false;
+                labelUniGrpTerms.Visible = true;
+            }
+
         }
+
 
         private void pageFooter_Format(object sender, EventArgs e) {
             if (_appFormDataLst.Count > 0) {
                 GetRptAccAppFormResult _rtn = _appFormDataLst.FirstOrDefault();
 
-                txtHandledByName.Text = _rtn.wHandledByName;
-                txtApprovedByName.Text = _rtn.wApprovedByName;
+                //txtHandledByName.Text = _rtn.wHandledByName;
+                //txtApprovedByName.Text = _rtn.wApprovedByName;
             }
         }
 
@@ -77,6 +93,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 txtTelSMS.Text = _rtn.wTelSMS;
                 txtTelSMS_IOU.Text = _rtn.wTelSMS_IOU;
                 txtTelSMS_Exp.Text = _rtn.wTelSMS_Exp;
+
+                txtCreateDate2.Text = _rtn.wCreateDate == null ? "" : _rtn.wCreateDate.Value.ToString(ConstantString.STR_DATETIME);
+                txtComp2.Text = _rtn.wCompCName;
+                txtApprovedByName.Text = _rtn.wApprovedByName;
+                txtApprovedByID.Text = _rtn.wApprovedByID;
 
                 if (_imageLst.Count > 0 && _imageLst.ContainsKey(_rtn.wAgentCodeIn)) {
                     if (_imageLst[_rtn.wAgentCodeIn].StreamSource != null) {

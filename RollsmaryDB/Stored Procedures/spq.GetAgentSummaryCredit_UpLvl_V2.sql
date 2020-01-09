@@ -2,9 +2,9 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE  [spq].[GetAgentSummaryCredit_UpLvl_V2] (
+CREATE PROCEDURE [spq].[GetAgentSummaryCredit_UpLvl_V2] (
 
-	--EXEC [spq].[GetAgentSummaryCredit_UpLvl_V2] '1000010180','Y'
+	-- EXEC [spq].[GetAgentSummaryCredit_UpLvl_V2] '1000010180', 'Y', 'A'
 	/*
 		版面: 查數易,綜合借貸,信貸監控,SMS
 	*/
@@ -76,15 +76,15 @@ BEGIN
 	--	,wFreezeAmt NUMERIC(18,4)					NOT NULL
 	--	,wTTLFreezeAmt NUMERIC(18,4)				NOT NULL
 
-	--	--凍M(自己)
+	--	凍M(自己)
 	--	,wIOUFreezeAmt NUMERIC(18,4)				NOT NULL
 	--	,wIOUFreezeAmt_OD NUMERIC(18,4)				NOT NULL
 		
-	--	--凍M(下線)
+	--	凍M(下線)
 	--	,wTTLIOUFreezeAmt NUMERIC(18,4)				NOT NULL
 	--	,wTTLIOUFreezeAmt_OD NUMERIC(18,4)			NOT NULL
 
-	--	--個人 未扣凍M 借貸
+	--	個人 未扣凍M 借貸
 	--	,wOutstanding_CAP NUMERIC(18,4)				NOT NULL
 	--	,wOutstanding_MTH NUMERIC(18,4)				NOT NULL
 	--	,wOutstanding_MASTER NUMERIC(18,4)			NOT NULL
@@ -101,7 +101,7 @@ BEGIN
 	--	,wOutstanding_F_Store NUMERIC(18,4)			NOT NULL
 	--	,wOutstanding_F_NSettle NUMERIC(18,4)		NOT NULL
 
-	--	--個人 未扣凍M 借貸 -- 未過期
+	--	個人 未扣凍M 借貸 -- 未過期
 	--	,wOutstanding_CAP_N NUMERIC(18,4)			NOT NULL
 	--	,wOutstanding_MTH_N NUMERIC(18,4)			NOT NULL
 	--	,wOutstanding_MASTER_N NUMERIC(18,4)		NOT NULL
@@ -114,7 +114,7 @@ BEGIN
 	--	,wOutstanding_F_N NUMERIC(18,4)				NOT NULL
 	--	,wOutstanding_F_N_loan NUMERIC(18,4)		NOT NULL
 
-	--	--個人 未扣凍M 借貸 -- 已過期
+	--	個人 未扣凍M 借貸 -- 已過期
 	--	,wOutstanding_CAP_OD NUMERIC(18,4)			NOT NULL
 	--	,wOutstanding_MTH_OD NUMERIC(18,4)			NOT NULL
 	--	,wOutstanding_MASTER_OD NUMERIC(18,4)		NOT NULL
@@ -127,9 +127,9 @@ BEGIN
 	--	,wOutstanding_F_OD NUMERIC(18,4)			NOT NULL
 	--	,wOutstanding_F_OD_loan NUMERIC(18,4)		NOT NULL
 
-	----------------------------------------------	--------------------------
+	--------------------------------------------	--------------------------
 
-	--	--連下線 總 借貸
+	--	連下線 總 借貸
 	--	,wTTLOutstanding_CAP NUMERIC(18,4)			NOT NULL
 	--	,wTTLOutstanding_MTH NUMERIC(18,4)			NOT NULL
 	--	,wTTLOutstanding_MASTER NUMERIC(18,4)		NOT NULL
@@ -146,7 +146,7 @@ BEGIN
 	--	,wTTLOutstanding_F_Store NUMERIC(18,4)		NOT NULL
 	--	,wTTLOutstanding_F_NSettle NUMERIC(18,4)	NOT NULL
 	
-	--	--連下線 總 借貸 -- 未過期
+	--	連下線 總 借貸 -- 未過期
 	--	,wTTLOutstanding_CAP_N NUMERIC(18,4)		NOT NULL
 	--	,wTTLOutstanding_MTH_N NUMERIC(18,4)		NOT NULL
 	--	,wTTLOutstanding_MASTER_N NUMERIC(18,4)		NOT NULL
@@ -159,7 +159,7 @@ BEGIN
 	--	,wTTLOutstanding_F_N NUMERIC(18,4)			NOT NULL
 	--	,wTTLOutstanding_F_N_loan NUMERIC(18,4)		NOT NULL
 
-	--	--連下線 總 借貸 -- 已過期
+	--	連下線 總 借貸 -- 已過期
 	--	,wTTLOutstanding_CAP_OD NUMERIC(18,4)		NOT NULL
 	--	,wTTLOutstanding_MTH_OD NUMERIC(18,4)		NOT NULL
 	--	,wTTLOutstanding_MASTER_OD NUMERIC(18,4)	NOT NULL
@@ -172,9 +172,9 @@ BEGIN
 	--	,wTTLOutstanding_F_OD NUMERIC(18,4)			NOT NULL
 	--	,wTTLOutstanding_F_OD_loan NUMERIC(18,4)	NOT NULL
 
-	------------------------------------------------------------------------
+	----------------------------------------------------------------------
 
-	--	--連下線 已扣凍M 借貸
+	--	連下線 已扣凍M 借貸
 	--	,wRealOutstanding_CAP NUMERIC(18,4)			NOT NULL
 	--	,wRealOutstanding_MTH NUMERIC(18,4)			NOT NULL
 	--	,wRealOutstanding_MASTER NUMERIC(18,4)		NOT NULL
@@ -185,7 +185,7 @@ BEGIN
 	--	,wRealOutstanding_Y NUMERIC(18,4)			NOT NULL
 	--	,wRealOutstanding_F NUMERIC(18,4)			NOT NULL
 	
-	--	--連下線 已扣凍M 借貸 -- 未過期
+	--	連下線 已扣凍M 借貸 -- 未過期
 	--	,wRealOutstanding_CAP_N NUMERIC(18,4)		NOT NULL
 	--	,wRealOutstanding_MTH_N NUMERIC(18,4)		NOT NULL
 	--	,wRealOutstanding_MASTER_N NUMERIC(18,4)	NOT NULL
@@ -196,7 +196,7 @@ BEGIN
 	--	,wRealOutstanding_Y_N NUMERIC(18,4)			NOT NULL
 	--	,wRealOutstanding_F_N NUMERIC(18,4)			NOT NULL
 
-	--	--連下線 已扣凍M 借貸 -- 已過期
+	--	連下線 已扣凍M 借貸 -- 已過期
 	--	,wRealOutstanding_CAP_OD NUMERIC(18,4)		NOT NULL
 	--	,wRealOutstanding_MTH_OD NUMERIC(18,4)		NOT NULL
 	--	,wRealOutstanding_MASTER_OD NUMERIC(18,4)	NOT NULL
@@ -207,9 +207,9 @@ BEGIN
 	--	,wRealOutstanding_Y_OD NUMERIC(18,4)		NOT NULL
 	--	,wRealOutstanding_F_OD NUMERIC(18,4)		NOT NULL
 
-	----------------------------------------------------------------------
+	--------------------------------------------------------------------
 
-	--	--罰息
+	--	罰息
 	--	,wIOUPenalty NUMERIC(18,4)					NOT NULL
 	--	,wIOUPenalty_Y NUMERIC(18,4)				NOT NULL
 	--	,wIOUPenalty_F NUMERIC(18,4)				NOT NULL
@@ -226,6 +226,17 @@ BEGIN
 	--RETURN
 
 	--Result Set------------------------------------------------------------
+	DECLARE @sLogTraceTime NVARCHAR(MAX), @sLogTracePrevTime DATETIME2, @sLogTraceCurTime DATETIME2, @sLogTraceBeginTranTime DATETIME2, @sLogTraceDuration numeric(12,3), @sLogStartTime datetime
+	DECLARE @sLogRtnCode int, @sLogErrMsg nvarchar(2000)
+	--DECLARE @sProcessGuid uniqueidentifier
+	--SET @sProcessGuid=newid()
+
+	/* Trace Time */
+	set @sLogStartTime =getdate()
+	SET @sLogTraceCurTime = @sLogStartTime
+	SET @sLogTraceTime = ' Begin of SP (' + @pAgentCodeIn + ',' + @pIsUpAgent + ',' + @pCreditType +') : ' 
+							+ CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + char(13) + char(10) -- trace time
+
 	CREATE TABLE #GetAgentSummaryCredit_UpLvl_V2_ResultData
 	(
 		wAgentCodeIn VARCHAR(14)
@@ -420,6 +431,10 @@ BEGIN
 	--exec [spq].[GetCurrList] '', 'HKD', '', ''
 	SELECT * FROM [dbo].[fnGetCurrList_All]('', '', '', '')
 
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' GET CurrRate (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 	---------------------------------------------------------------------------------------------------------------------
 	--Get Agent 
 	CREATE TABLE #tmpAgentLvl_ASCV2(
@@ -431,6 +446,8 @@ BEGIN
 		,wAgentCode_Display NVARCHAR(60)
 		,wCName	nvarchar(60)
 	)
+	CREATE CLUSTERED INDEX tmpAgentLvl_idx1 ON #tmpAgentLvl_ASCV2 (wAgentCodeIn ASC)
+	CREATE NONCLUSTERED INDEX tmpAgentLvl_idx2 ON #tmpAgentLvl_ASCV2 (wUpLvlAgentCodeIn ASC)	
 	CREATE INDEX tmpAgentLvl_idx ON #tmpAgentLvl_ASCV2 (wAgentCodeIn ASC,wAgentLevel ASC)
 
 	DECLARE @sUpAgentCodeIn VARCHAR(18),@sTopAgentLevel INT = 1
@@ -478,6 +495,10 @@ BEGIN
 
 	--SELECT N'Agent',* FROM #tmpAgentUPLvl ORDER BY wAgentLevel desc
 
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' GET AgentLevel (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 	---------------------------------------------------------------------------------------------------------------------
 	--直接授信Agent的下線,排除其他直接授信或其下線...
 	
@@ -523,6 +544,10 @@ BEGIN
 	AND mal.wExpireYearMth = ''
 
 	--SELECT * FROM #tmpDownLineAgent_ASCV2	
+
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' GET DrectLevel (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 
 	---------------------------------------------------------------------------------------------------------------------	
 	--Get Agent Freeze Amt with Convert to HKD (自己凍自己下線Ｍ)
@@ -570,49 +595,49 @@ BEGIN
 	CREATE INDEX tmpAgentFreeze_Other_idx ON #tmpAgentFreeze_Other (wAgentCodeIn ASC)
 
 	;WITH cteAllCapitalTranFreezeDtl AS (
-		SELECT RowID, wAgentCodeIn, wIOUAgentCodeIn, wIOURid, wIOURefNo, wFreezeAmt, wSettleAmt, wCurrCode, wFxRate, wEndDate, wIOUType
-		FROM dbo.eCapitalTranFreezeDtl AS ectfd WITH (nolock)
-		UNION ALL
-		SELECT RowID, wAgentCodeIn, wIOUAgentCodeIn, wIOURid, wIOURefNo, wFreezeAmt, wSettleAmt, wCurrCode, wFxRate, wEndDate, wIOUType 
-		FROM arch.vwCapitalTranFreezeDtl AS vctfd WITH (nolock) 
+		SELECT ectfd.RowID, ectfd.wAgentCodeIn, ectfd.wIOUAgentCodeIn, ectfd.wIOURid, ectfd.wIOURefNo, ectfd.wFreezeAmt, ectfd.wSettleAmt, ectfd.wCurrCode, ectfd.wFxRate, ectfd.wEndDate, ectfd.wIOUType
+				,al.wAgentLevel as wAgentLvl_ASCV2_AgentLevel, ald.wAgentLevel as wAgentLvl_ASCV2_IOUAgentLevel
+				,CASE WHEN al.wAgentLevel >= dla.wlvlAgentLevel THEN 'Y' ELSE 'N' END AS wIsDirect
+		FROM 
+			#tmpAgentLvl_ASCV2 al
+			INNER JOIN dbo.eCapitalTranFreezeDtl AS ectfd WITH (nolock) ON ectfd.wAgentCodeIn = al.wAgentCodeIn
+			INNER JOIN #tmpAgentLvl_ASCV2 ald ON ectfd.wIOUAgentCodeIn = ald.wAgentCodeIn
+			INNER JOIN	#tmpDownLineAgent_ASCV2 dla ON ectfd.wIOUAgentCodeIn = dla.wAgentCodeIn
+		WHERE wEndDate is NULL	-- outstanding ?
+			AND (@pCreditType = 'A'
+					OR (@pCreditType = 'I' AND ectfd.wIOUType IN ('IOU','CH'))
+					OR (@pCreditType = 'Y' AND ectfd.wIOUType IN ('IOU','Y','CH'))
+					OR (@pCreditType = 'F' AND ectfd.wIOUType IN ('IOU','F','CH'))
+				)
+		--UNION ALL
+		--SELECT RowID, wAgentCodeIn, wIOUAgentCodeIn, wIOURid, wIOURefNo, wFreezeAmt, wSettleAmt, wCurrCode, wFxRate, wEndDate, wIOUType 
+		--FROM arch.vwCapitalTranFreezeDtl AS vctfd WITH (nolock) 
 	)
 	INSERT INTO #tmpAgentFreeze_Source
 	SELECT ctf.wAgentCodeIn
-	,al.wAgentLevel
+	,ctf.wAgentLvl_ASCV2_AgentLevel
 	,ctf.wIOUAgentCodeIn
-	,ald.wAgentLevel AS wIOUAgentLevel
+	,ctf.wAgentLvl_ASCV2_IOUAgentLevel AS wIOUAgentLevel
 	,ctf.wIOURid
 	,ctf.wIOURefNo
 	,ctf.wFreezeAmt
 	,ctf.wSettleAmt
 	,ctf.wCurrCode
 	,ctf.wFxRate
-	,CASE WHEN al.wAgentLevel >= dla.wlvlAgentLevel THEN 'Y' ELSE 'N' END AS wIsDirect
+	,ctf.wIsDirect
 	FROM cteAllCapitalTranFreezeDtl ctf
-        
-	INNER JOIN #tmpAgentLvl_ASCV2 al
-	ON al.wAgentCodeIn = ctf.wAgentCodeIn
-	AND ctf.wEndDate IS null
 
-	INNER JOIN #tmpAgentLvl_ASCV2 ald
-	ON ald.wAgentCodeIn = ctf.wIOUAgentCodeIn
-	AND ctf.wEndDate IS NULL
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Insert #tmpAgentFreeze_Source (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 
-	INNER JOIN #tmpDownLineAgent_ASCV2 dla
-	ON ctf.wIOUAgentCodeIn = dla.wAgentCodeIn
-
-	WHERE @pCreditType = 'A'
-	OR (@pCreditType = 'I' AND ctf.wIOUType IN ('IOU','CH'))
-	OR (@pCreditType = 'Y' AND ctf.wIOUType IN ('IOU','Y','CH'))
-	OR (@pCreditType = 'F' AND ctf.wIOUType IN ('IOU','F','CH'))
-
-	--SELECT * FROM #tmpAgentFreeze_Source
+	--SELECT * FROM #tmpAgentFreeze_Source order by wIOURefNo
 	----------------------------------------------------------------------------------------------------------------------------------------
 
 	;WITH cteAllIOUTran AS (
 		  SELECT RowID, wIOUType, wRollSource, wTranType,wRateType, wCreditDay, wCheckOutDateTime, wRefNo FROM dbo.eIOUTran AS eit WITH (NOLOCK)
-		  UNION ALL
-		  SELECT RowID, wIOUType, wRollSource, wTranType,wRateType, wCreditDay, wCheckOutDateTime, wRefNo FROM arch.vwIOUTran AS vit WITH (NOLOCK)
+		  --UNION ALL
+		  --SELECT RowID, wIOUType, wRollSource, wTranType,wRateType, wCreditDay, wCheckOutDateTime, wRefNo FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 	),
 	cteAgentFreeze AS (
 		SELECT ctf.wAgentCodeIn
@@ -664,6 +689,10 @@ BEGIN
 	FROM cteAgentFreeze af 
 	GROUP BY af.wAgentCodeIn,af.wAgentLevel,af.wMType,af.wRollSource
 
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Insert #tmpAgentFreeze (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 	--SELECT * FROM #tmpAgentFreeze
 	---------------------------------------------------------------------------------------------------------------------
 	--同線同層凍結 
@@ -672,8 +701,8 @@ BEGIN
 
 	;WITH cteAllIOUTran AS (
 		  SELECT RowID, wIOUType, wRollSource, wTranType,wRateType, wCreditDay, wCheckOutDateTime, wRefNo FROM dbo.eIOUTran AS eit WITH (NOLOCK)
-		  UNION ALL
-		  SELECT RowID, wIOUType, wRollSource, wTranType,wRateType, wCreditDay, wCheckOutDateTime, wRefNo FROM arch.vwIOUTran AS vit WITH (NOLOCK)
+		  --UNION ALL
+		  --SELECT RowID, wIOUType, wRollSource, wTranType,wRateType, wCreditDay, wCheckOutDateTime, wRefNo FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 	),
 	cteAgentFreeze AS (
 		SELECT ctf.wAgentCodeIn
@@ -738,6 +767,10 @@ BEGIN
 		
 	INSERT INTO #tmpAgentFreeze_Other
 	SELECT * FROM cteAgentFreeze_UpAgentGrp
+
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Insert #tmpAgentFreeze_Other (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 
 	--SELECT * FROM #tmpAgentFreeze_Other	
 
@@ -863,55 +896,71 @@ BEGIN
 	OR (@pCreditType = 'I' AND iou.wMType IN ('IOU','CH'))
 	OR (@pCreditType = 'Y' AND iou.wMType IN ('IOU','Y','CH'))
 	OR (@pCreditType = 'F' AND iou.wMType IN ('IOU','F','CH'))
+	
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Insert #tmpmAgentIOU (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 
 	--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	--Cal 凍柴
 
-	;WITH cteAllIOUTran AS (
-		  SELECT RowID, wGuid, wMaxIOUHoldAmt, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wRefNo, wStatus FROM dbo.eIOUTran AS eit WITH (NOLOCK)
-		  UNION ALL
-		  SELECT RowID, wGuid, wMaxIOUHoldAmt, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wRefNo, wStatus FROM arch.vwIOUTran AS vit WITH (NOLOCK)
-	),
-	cteMaxIOUHold_u AS (
+	;WITH cteGuidList AS (
+		SELECT DISTINCT 'IOU' as wType, eit.wAgentCodeIn, eit.wGuid
+			FROM #tmpAgentLvl_ASCV2 al
+				INNER JOIN dbo.eIOUTran eit WITH (NOLOCK) ON al.wAgentCodeIn = eit.wAgentCodeIn
+			Where eit.wStatus = 'O'
+				AND eit.wTranType IN ('CIO','IO','SO','PO')
+				AND eit.wMaxIOUHoldAmt > 0
+
+		UNION ALL
+
+		SELECT DISTINCT 'SIOU' as wType, eit.wAgentCodeIn, eit.wGuid
+			FROM #tmpAgentLvl_ASCV2 al
+				INNER JOIN dbo.eSpecialIOUTran eit WITH (NOLOCK) ON al.wAgentCodeIn = eit.wAgentCodeIn
+			Where eit.wStatus = 'O'
+				AND eit.wTranType IN ('CIO','CWO','IO','SO','TSO')
+				AND eit.wMaxIOUHoldAmt > 0
+	)
+	SELECT * 
+	INTO #sFreezeIOUGuidList
+	From cteGuidList
+
+	;With cteMaxIOUHold_u AS (
 		SELECT 
-		ROW_NUMBER() OVER (ORDER BY u.wGuid) AS tmpID
-		,al.wAgentCodeIn
-		,u.wGuid AS wGuid
-		,SUM(u.wMaxIOUHoldAmt) AS wMaxIOUHoldAmt
-		,SUM(u.wAmount) AS wTTLAmount
-		,SUM(u.wTotSetAmt) AS wTTLTotSetAmt
-		,CASE WHEN SUM(u.wMaxIOUHoldAmt) <= SUM(u.wAmount-u.wTotSetAmt) THEN SUM(u.wMaxIOUHoldAmt) ELSE SUM(u.wAmount-u.wTotSetAmt) END AS wOutStandingHoldAmt
-		FROM #tmpAgentLvl_ASCV2 al
-		LEFT JOIN cteAllIOUTran u
-		ON al.wAgentCodeIn = u.wAgentCodeIn
-		AND u.wTranType IN ('CIO','IO','SO')
+			ROW_NUMBER() OVER (ORDER BY u.wGuid) AS tmpID
+			,al.wAgentCodeIn
+			,u.wGuid AS wGuid
+			,SUM(u.wMaxIOUHoldAmt) AS wMaxIOUHoldAmt
+			,SUM(u.wAmount) AS wTTLAmount
+			,SUM(u.wTotSetAmt) AS wTTLTotSetAmt
+			,CASE WHEN SUM(u.wMaxIOUHoldAmt) <= SUM(u.wAmount-u.wTotSetAmt) THEN SUM(u.wMaxIOUHoldAmt) ELSE SUM(u.wAmount-u.wTotSetAmt) END AS wOutStandingHoldAmt
+		FROM #sFreezeIOUGuidList al
+			INNER JOIN dbo.eIOUTran u ON al.wAgentCodeIn = u.wAgentCodeIn AND al.wGuid = u.wGuid
+		WHERE al.wType='IOU'
 		GROUP BY al.wAgentCodeIn,u.wGuid
 		HAVING SUM(u.wMaxIOUHoldAmt) > 0
 		AND SUM(u.wAmount-u.wTotSetAmt) > 0
 
-	), cteMaxIOUHold AS (
-	
+	), cteMaxIOUHold AS (	
 		SELECT * FROM cteMaxIOUHold_u
 		
-		UNION
+		UNION ALL
 
 		SELECT 
-		ROW_NUMBER() OVER (ORDER BY u.wGuid) + (SELECT COUNT(*) FROM cteMaxIOUHold_u) AS tmpID
-		,al.wAgentCodeIn
-		,u.wGuid AS wGuid
-		,SUM(u.wMaxIOUHoldAmt) AS wMaxIOUHoldAmt
-		,SUM(u.wAmount) AS wTTLAmount
-		,SUM(u.wTotSetAmt) AS wTTLTotSetAmt
-		,CASE WHEN SUM(u.wMaxIOUHoldAmt) <= SUM(u.wAmount-u.wTotSetAmt) THEN SUM(u.wMaxIOUHoldAmt) ELSE SUM(u.wAmount-u.wTotSetAmt) END AS wOutStandingHoldAmt
-		FROM #tmpAgentLvl_ASCV2 al
-		LEFT JOIN dbo.eSpecialIOUTran u
-		ON al.wAgentCodeIn = u.wAgentCodeIn
-		AND u.wTranType IN ('CIO','CWO','IO','SO','TSO')
+			ROW_NUMBER() OVER (ORDER BY u.wGuid) + (SELECT COUNT(*) FROM cteMaxIOUHold_u) AS tmpID
+			,al.wAgentCodeIn
+			,u.wGuid AS wGuid
+			,SUM(u.wMaxIOUHoldAmt) AS wMaxIOUHoldAmt
+			,SUM(u.wAmount) AS wTTLAmount
+			,SUM(u.wTotSetAmt) AS wTTLTotSetAmt
+			,CASE WHEN SUM(u.wMaxIOUHoldAmt) <= SUM(u.wAmount-u.wTotSetAmt) THEN SUM(u.wMaxIOUHoldAmt) ELSE SUM(u.wAmount-u.wTotSetAmt) END AS wOutStandingHoldAmt
+		FROM #sFreezeIOUGuidList al
+			INNER JOIN dbo.eSpecialIOUTran u ON al.wAgentCodeIn = u.wAgentCodeIn AND al.wGuid = u.wGuid
+		WHERE al.wType='SIOU'
 		GROUP BY al.wAgentCodeIn,u.wGuid
 		HAVING SUM(u.wMaxIOUHoldAmt) > 0
 		AND SUM(u.wAmount-u.wTotSetAmt) > 0	
 	)
-	
 	SELECT 
 		mih.*,
 		ISNULL(u.wRefNo, spu.wRefNo) AS wRefNo,
@@ -922,15 +971,19 @@ BEGIN
 		0 AS wRealMaxIOUHoldAmt
 	INTO #tmpMaxIOUHold
 	FROM cteMaxIOUHold mih
-	LEFT JOIN cteAllIOUTran u
-	ON mih.wAgentCodeIn = u.wAgentCodeIn
-	AND mih.wGuid = u.wGuid
-	AND u.wStatus = 'O'
-	LEFT JOIN dbo.eSpecialIOUTran spu
-	ON mih.wAgentCodeIn = spu.wAgentCodeIn
-	AND mih.wGuid = spu.wGuid 
-	AND spu.wStatus = 'O'
-
+		LEFT JOIN dbo.eIOUTran u
+			ON mih.wAgentCodeIn = u.wAgentCodeIn
+			AND mih.wGuid = u.wGuid
+			AND u.wStatus = 'O'
+		LEFT JOIN dbo.eSpecialIOUTran spu
+			ON mih.wAgentCodeIn = spu.wAgentCodeIn
+			AND mih.wGuid = spu.wGuid 
+			AND spu.wStatus = 'O'
+		
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Insert #tmpMaxIOUHold (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+	
 	DECLARE @smhLoopIndex INT = 1 ,
 			@smhLoopCount INT = (SELECT ISNULL(MAX(tmpID),0) FROM #tmpMaxIOUHold),
 			@stmpOutStandingHoldAmt DECIMAL(18,6),@stmpOutStandingHoldAmt_Org DECIMAL(18,6)
@@ -966,7 +1019,13 @@ BEGIN
 
 		SET @smhLoopIndex = @smhLoopIndex + 1
 	END
-
+		
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Update loop cteOrder (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) 
+									+ ' , Record Count : ' + CONVERT(VARCHAR(3), @smhLoopCount)
+									+ char(13) + char(10) -- trace time
+	
 	--SELECT * FROM #tmpMaxIOUHold
 	
 	--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1008,11 +1067,12 @@ BEGIN
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
 		,CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle
-		FROM  #tmpmAgentIOU iou
+		FROM #tmpAgentLvl_ASCV2 al
+		INNER JOIN #tmpmAgentIOU iou ON al.wAgentCodeIn = iou.wAgentCodeIn
 		WHERE iou.wRollSource NOT IN ('HOLD_COMM','HOLD_STORE')
 		AND iou.wMaxIOUHoldAmt = 0
 
-		UNION
+		UNION ALL
 
 		SELECT 
 		iou.wAgentCodeIn
@@ -1058,14 +1118,15 @@ BEGIN
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
 		,CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle
-		FROM #tmpmAgentIOU iou
+		FROM #tmpAgentLvl_ASCV2 al
+		INNER JOIN #tmpmAgentIOU iou ON al.wAgentCodeIn = iou.wAgentCodeIn		
 		INNER JOIN #tmpMaxIOUHold mh
 		ON iou.wRefNo = mh.wRefNo
 		AND iou.wRefRID = mh.RowID
 		AND iou.wAgentCodeIn = mh.wAgentCodeIn
 		WHERE iou.wMaxIOUHoldAmt > 0
 
-		UNION
+		UNION ALL
 
 		SELECT 
 		al.wAgentCodeIn
@@ -1102,9 +1163,9 @@ BEGIN
 		 ELSE iou.wRollSource END AS wRollSource
 		,iou.wRateType 
 		,CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle
-		FROM dbo.eSpecialIOUTran iou WITH (NOLOCK)
-		INNER JOIN #tmpAgentLvl_ASCV2 al
-		on iou.wAgentCodeIn = al.wAgentCodeIn
+		FROM #tmpAgentLvl_ASCV2 al
+		INNER JOIN dbo.eSpecialIOUTran iou WITH (NOLOCK)		 
+		on al.wAgentCodeIn = iou.wAgentCodeIn
 		WHERE iou.wStatus = 'O'
 		AND iou.wTranType IN ('CWO','TSO')		
 
@@ -1200,7 +1261,11 @@ BEGIN
 	,al.wAgentLevel
 	,iou.wMType
 	,iou.wRollSource
-
+			
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Insert #tmpAgentIOU 1 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+	
 	-- Update Freeze Amt Data.
 	UPDATE iou SET 
 	iou.wIOUFreezeAmt = ISNULL(Freeze.wIOUFreezeAmt,0)
@@ -1226,6 +1291,10 @@ BEGIN
 	ON iou.wAgentCodeIn = Freeze.wAgentCodeIn
 	AND iou.wMType = Freeze.wMType
 	AND iou.wRollSource = Freeze.wRollSource
+				
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Update #tmpAgentIOU 1 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 
 	-- INSERT MISSING FREEZE IOU
 	INSERT INTO #tmpAgentIOU
@@ -1283,7 +1352,11 @@ BEGIN
 	AND iou.wMType = Freeze.wMType
 	AND iou.wRollSource = Freeze.wRollSource
 	WHERE iou.wAgentCodeIn IS null
-	
+			
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Insert #tmpAgentIOU 2 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+		
 	-----------------------------------------------------------------------------------------
 
 	-- Update Other Freeze Amt Data.
@@ -1356,7 +1429,11 @@ BEGIN
 	AND iou.wMType = Freeze.wMType
 	AND iou.wRollSource = Freeze.wRollSource
 	WHERE iou.wAgentCodeIn IS null
-	
+			
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Update #tmpAgentIOU 2 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+		
 	--SELECT N'IOU',* FROM #tmpAgentIOU
 	--SELECT N'IOU',* FROM #tmpAgentIOU WHERE wAgentCodeIn = '2900020005' ORDER BY wAgentLevel desc--WHERE wMType = 'F'
 	--SELECT DISTINCT wMType,wRollSource FROM #tmpAgentIOU 
@@ -1395,20 +1472,12 @@ BEGIN
 		ON curr.wCurrCode = 'HKD'  
 		AND curr.wToCurrCode = ab.wCurrCode
 		GROUP BY al.wAgentCodeIn
-	), cteAllCreditTran AS (
-		SELECT RowID, wAgentCodeIn, wStatus, wCreditAmt, wCapitalAmt, wMthInterestAmt, wCreditCapitalAmt, wCashLoanAmt, 
-		wMasterCasinoCreditAmt, wCreditAmtYellow, wCreditYellow_Type, wCreditAmtForeign, wURemark, wCurrCode 
-		FROM dbo.eCreditTran AS ect WITH (nolock)
-		UNION ALL
-		SELECT RowID, wAgentCodeIn, wStatus, wCreditAmt, wCapitalAmt, wMthInterestAmt, wCreditCapitalAmt, wCashLoanAmt, 
-		wMasterCasinoCreditAmt, wCreditAmtYellow, wCreditYellow_Type, wCreditAmtForeign, wURemark, wCurrCode  
-		FROM arch.vwCreditTran AS vct WITH (nolock)
 	), cte_AgentCreditFilter AS (
-		SELECT ct.* FROM 
-		cteAllCreditTran ct
-		INNER JOIN #tmpAgentUPLvl uplv
-		ON uplv.wUpLvlAgentCodeIn = ct.wAgentCodeIn
-		WHERE ct.wStatus = 'O'
+		SELECT ect.RowID, ect.wAgentCodeIn, ect.wStatus, ect.wCreditAmt, ect.wCapitalAmt, ect.wMthInterestAmt, ect.wCreditCapitalAmt, ect.wCashLoanAmt, 
+		ect.wMasterCasinoCreditAmt, ect.wCreditAmtYellow, ect.wCreditYellow_Type, ect.wCreditAmtForeign, ect.wURemark, ect.wCurrCode 
+		FROM #tmpAgentUPLvl uplv
+		INNER JOIN dbo.eCreditTran AS ect WITH (nolock) ON uplv.wUpLvlAgentCodeIn = ect.wAgentCodeIn
+		WHERE ect.wStatus = 'O'
 	), cte_AgentCredit AS (
 		SELECT al.wAgentCodeIn
 		, al.wAgentLevel
@@ -1471,7 +1540,11 @@ BEGIN
 	ON ac.wAgentCodeIn = iou.wAgentCodeIn
 	LEFT JOIN cte_AgentEXPCredit EXPC
 	ON EXPC.wAgentCodeIn = ac.wAgentCodeIn
-
+			
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Insert #tmpAgentCredit (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+		
 	--SELECT N'股本,批額,月息,etc',* FROM #tmpAgentCredit ORDER BY wAgentLevel desc
 	
 	---------------------------------------------------------------------------------------------------------------------
@@ -1490,9 +1563,9 @@ BEGIN
 	(
 	   SELECT RowID, wInAmt, wTotSettleAmt, wMType, wAgentCodeIn, wActionType, wStatus, wDisable_Permanent, wDisable_Current, wCurrCode 
 	   FROM dbo.eIOUPenalty AS eip
-	   UNION ALL
-	   SELECT RowID, wInAmt, wTotSettleAmt, wMType, wAgentCodeIn, wActionType, wStatus, wDisable_Permanent, wDisable_Current, wCurrCode  
-	   FROM arch.vwIOUPenalty AS vip
+	   --UNION ALL
+	   --SELECT RowID, wInAmt, wTotSettleAmt, wMType, wAgentCodeIn, wActionType, wStatus, wDisable_Permanent, wDisable_Current, wCurrCode  
+	   --FROM arch.vwIOUPenalty AS vip
      ),
 	cte_AgentIOUPenalty AS (
 		SELECT al.wAgentCodeIn
@@ -1518,7 +1591,11 @@ BEGIN
 	, SUM(CASE WHEN ioup.wMType = 'F' THEN ioup.wIOUPenalty ELSE 0 END) AS wIOUPenalty_F
 	FROM cte_AgentIOUPenalty ioup
 	GROUP BY ioup.wAgentCodeIn
-
+			
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Insert #tmpAgentIOUPenalty (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+		
 	--SELECT * FROM #tmpAgentIOUPenalty
 	---------------------------------------------------------------------------------------------------------------------
 
@@ -2212,7 +2289,10 @@ BEGIN
 		,taip.wIOUPenalty
 		,taip.wIOUPenalty_Y
 		,taip.wIOUPenalty_F
-
+			
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime +' Insert #tmpAgentCredit_Dtl (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 
 	--SELECT * FROM #tmpAgentCredit_Dtl ORDER BY wAgentLevel desc
 
@@ -2276,6 +2356,10 @@ BEGIN
 			OR cd.wRealOutstanding_F_OD > 0 
 			OR cd.wRealOutstanding_CH_OD > 0)
 			
+			/* Trace Time */
+			SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+			SET @sLogTraceTime = @sLogTraceTime + ' Loop ' + CONVERT(VARCHAR(3), @sLoopCount) + ' Update #tmpAgentCredit_Dtl 1 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 			------------------------------------------------------------------------------------------------------------------
 						
 			--相同類Credit 對扣 (自己扣自己)
@@ -2302,6 +2386,10 @@ BEGIN
 			--SELECT N'對扣相同CREDIT 類後',* FROM #tmpAgentCredit_Dtl cd 
 			--WHERE wAgentLevel = @sLoopCount
 			--AND (cd.wRealOutstanding_CAP > 0 OR cd.wRealOutstanding_IOU > 0 OR cd.wRealOutstanding_Y > 0 OR cd.wRealOutstanding_F > 0)
+
+			/* Trace Time */
+			SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+			SET @sLogTraceTime = @sLogTraceTime + ' Loop ' + CONVERT(VARCHAR(3), @sLoopCount) + ' Update #tmpAgentCredit_Dtl 2 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 
 			------------------------------------------------------------------------------------------------------------------
 			--不同類扣數 次序為 股本>批額>月息>IOU
@@ -2379,7 +2467,10 @@ BEGIN
 			AND wCapitalAmt > 0
 
 			SET @tmpAmt = 0
-
+			
+			/* Trace Time */
+			SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+			SET @sLogTraceTime = @sLogTraceTime + ' Loop ' + CONVERT(VARCHAR(3), @sLoopCount) + ' Update #tmpAgentCredit_Dtl 3 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 		
 			------------------------------------------------------------------------------------------------------------------
 			-- 月息
@@ -2454,6 +2545,10 @@ BEGIN
 			AND wMthInterestAmt > 0
 		
 			SET @tmpAmt = 0
+			
+			/* Trace Time */
+			SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+			SET @sLogTraceTime = @sLogTraceTime + ' Loop ' + CONVERT(VARCHAR(3), @sLoopCount) + ' Update #tmpAgentCredit_Dtl 4 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 
 			------------------------------------------------------------------------------------------------------------------
 		
@@ -2499,8 +2594,11 @@ BEGIN
 
 			FROM #tmpAgentCredit_Dtl cd 
 			WHERE wAgentLevel = @sLoopCount
-
-
+			
+			/* Trace Time */
+			SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+			SET @sLogTraceTime = @sLogTraceTime + ' Loop ' + CONVERT(VARCHAR(3), @sLoopCount) + ' Update #tmpAgentCredit_Dtl 5 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+			
 			------------------------------------------------------------------------------------------------------------------
 			-- JOIN to up lv agent
 
@@ -2761,6 +2859,10 @@ BEGIN
 			INNER JOIN #tmpAgentCredit_Dtl cd
 			ON da.wUpLvlAgentCodeIn = cd.wAgentCodeIn
 		
+			/* Trace Time */
+			SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+			SET @sLogTraceTime = @sLogTraceTime + ' Loop ' + CONVERT(VARCHAR(3), @sLoopCount) + ' Update #tmpAgentCredit_Dtl 6 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+
 			------------------------------------------------------------------------------------------------------------------------
 
 				INSERT INTO #GetAgentSummaryCredit_UpLvl_V2_ResultData
@@ -3082,6 +3184,10 @@ BEGIN
 				LEFT JOIN #tmpAgentLvl_ASCV2 lvag
 				ON ag.wUpLvlAgentCodeIn = lvag.wAgentCodeIn
 				WHERE cd.wAgentLevel = @sLoopCount - 1		
+
+			/* Trace Time */
+			SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+			SET @sLogTraceTime = @sLogTraceTime + ' Loop ' + CONVERT(VARCHAR(3), @sLoopCount) + ' Insert #GetAgentSummaryCredit_UpLvl_V2_ResultData (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 							
 			------------------------------------------------------------------------------------------------------------------------
 
@@ -3122,6 +3228,10 @@ BEGIN
 		SET @sLoopCount = @sLoopCount -1
 	END
 	
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = @sLogTraceTime + ' Loop @sLoopCount (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+	
 	IF (@pIsUpAgent = 'Y')
 	BEGIN
 			
@@ -3137,11 +3247,20 @@ BEGIN
 		LEFT JOIN cteDnLvAgent dn 
 		ON rd.wAgentLevel = dn.wDnAgentLevel
 		ORDER by rd.wAgentLevel DESC
-        
+			
+		/* Trace Time */
+		SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+		SET @sLogTraceTime = @sLogTraceTime + ' Select #GetAgentSummaryCredit_UpLvl_V2_ResultData @pIsUpAgent=Y (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+	        
 	END
 	ELSE
 	BEGIN
 		SELECT *, @pAgentCodeIn AS wDnLvlAgentCodeIn FROM #GetAgentSummaryCredit_UpLvl_V2_ResultData WHERE wAgentCodeIn = @pAgentCodeIn
+					
+		/* Trace Time */
+		SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+		SET @sLogTraceTime = @sLogTraceTime + ' Select #GetAgentSummaryCredit_UpLvl_V2_ResultData @pIsUpAgent=N (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+	        
 	END
 	
 	-----------------------------------------------------------------------------CHECKING --------------------------------------------------------------------------------
@@ -3345,7 +3464,7 @@ BEGIN
 	--WHERE wAgentCodeIn = @pAgentCodeIn
 
 	-----------------------------------------------------------------------------End CHECKING --------------------------------------------------------------------------------
-	    
+spExit:	    
    	IF object_id('tempdb..#GetAgentSummaryCredit_UpLvl_V2_ResultData') IS NOT NULL
 		DROP TABLE #GetAgentSummaryCredit_UpLvl_V2_ResultData
 
@@ -3390,7 +3509,24 @@ BEGIN
 
 	IF object_id('tempdb..#sAgentCodeTable') IS NOT NULL
 		DROP TABLE #sAgentCodeTable		
+
+	IF object_id('tempdb..#sFreezeIOUGuidList') IS NOT NULL
+		DROP TABLE #sFreezeIOUGuidList	
+
+	/* Trace Time */
+	SET @sLogTracePrevTime = @sLogStartTime;
+	SET @sLogTraceCurTime = getdate();
+	SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
+	SET @sLogTraceTime = 'Total Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15))
+							+ (CASE WHEN @sLogTraceBeginTranTime IS NOT NULL THEN ' , Update Duration (s):' + CAST((DATEDIFF(ms, @sLogTraceBeginTranTime, @sLogTraceCurTime) * 0.001) AS VARCHAR(15)) ELSE '' END) + char(13) + char(10)
+							+ @sLogTraceTime +' resultHandle : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) -- trace time
+	--BEGIN TRY
+	--	exec spa.RmTempDb_WriteLog 0, 0,N'spa.GetAgentSummaryCredit_UpLvl_V2', @sLogTraceTime, @sLogRtnCode output, @sLogErrMsg output
+	--END TRY
+	--BEGIN CATCH
+	--END CATCH
 END
+
 
 
 

@@ -1,9 +1,6 @@
-﻿using System;
+﻿using RollsMary.Share.Helper;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Runtime.Serialization;
-using RollsMary.Share.Helper;
 
 namespace RollsMary.WebAPI.CRMDB.Models {
 
@@ -36,7 +33,7 @@ namespace RollsMary.WebAPI.CRMDB.Models {
         public string AgentType { get; set; }
     }
     // 2.0 Get Agent Related Account
-    public class CRMDB_GetAgentRelatedAccountLst : WsMsg {        
+    public class CRMDB_GetAgentRelatedAccountLst : WsMsg {
         public List<CRMDB_GetAgentRelatedAccount> data { get; set; }
         public CRMDB_GetAgentRelatedAccountLst() {
             this.Reset();
@@ -55,7 +52,7 @@ namespace RollsMary.WebAPI.CRMDB.Models {
         public string AccountLevel { get; set; }
         public decimal AccountTypePlayerRatio { get; set; }
         public decimal AccountTypeAgentRatio { get; set; }
-        public string  AgentType { get; set; }
+        public string AgentType { get; set; }
     }
 
     // 3.0 Get Agent Tree View
@@ -72,12 +69,13 @@ namespace RollsMary.WebAPI.CRMDB.Models {
     }
     public class CRMDB_GetAgentTreeView {
         public int Level { get; set; }
-        public string AgentCodeDisplay { get; set; }    
-        public string AgentName { get; set; }     
+        public string AgentCodeDisplay { get; set; }
+        public string AgentName { get; set; }
         public string AccountIdentity { get; set; }
         public string AccountLevel { get; set; }
+        public string AgentTiers { get; set; }
         public decimal AccountTypePlayerRatio { get; set; }
-        public decimal AccountTypeAgentRatio { get; set; }       
+        public decimal AccountTypeAgentRatio { get; set; }
     }
 
     // 4.0 Get Agent HS Check In
@@ -96,7 +94,7 @@ namespace RollsMary.WebAPI.CRMDB.Models {
     }
     public class CRMDB_GetAgentHSCheckIn {
         public string Period { get; set; }
-        public decimal CheckInTimes { get; set; }        
+        public decimal CheckInTimes { get; set; }
     }
 
     // 5.0 Get Agent HS Rolling
@@ -140,8 +138,8 @@ namespace RollsMary.WebAPI.CRMDB.Models {
     }
 
     // 7.0 Get Agent HS Win Loss
-    public class CRMDB_GetAgentHSWinLoss : WsMsg {     
-       public decimal AccoumulateWinLossRatio { get; set; }       
+    public class CRMDB_GetAgentHSWinLoss : WsMsg {
+        public decimal AccoumulateWinLossRatio { get; set; }
     }
 
     // 8.0 Get Agent HS Credit
@@ -167,7 +165,7 @@ namespace RollsMary.WebAPI.CRMDB.Models {
     public class AgentSummaryPlaceLst : WsMsg {
         public int? num_customer_in { get; set; }
         public int? num_customer_out { get; set; }
-        public int? num_customer_total { get; set; }     
+        public int? num_customer_total { get; set; }
         public List<RollingCageTotalLst> rolling_cage_total { get; set; }
 
         public List<AgentSummaryPlace> data { get; set; }
@@ -222,8 +220,8 @@ namespace RollsMary.WebAPI.CRMDB.Models {
     // 10.0 Get Agent Last Tran
     public class CRMDB_GetAgentLastTran : WsMsg {
         public string TranDesc { get; set; }
-        public DateTime LastDateTime { get; set; }        
-       
+        public DateTime LastDateTime { get; set; }
+
     }
 
     // 11.0 Get Agent Check In By Cage
@@ -241,18 +239,18 @@ namespace RollsMary.WebAPI.CRMDB.Models {
     public class CRMDB_GetAgentCheckInByCage {
         public int CompNo { get; set; }
         public string CompanyName { get; set; }
-        public int NoOfCheckIn { get; set; }        
+        public int NoOfCheckIn { get; set; }
     }
 
     // 12.0 Get Agent Follow 跟進組別
-  
+
     public class CRMDB_GetAgentFollowLst : WsMsg {
         public List<CRMDB_GetFollowTeam> DataSet_Team { get; set; }
         public CRMDB_GetAgentFollowLst() {
             this.Reset();
         }
         public override void Reset() {
-            base.Reset();            
+            base.Reset();
             DataSet_Team = new List<CRMDB_GetFollowTeam>();
         }
     }
@@ -265,8 +263,8 @@ namespace RollsMary.WebAPI.CRMDB.Models {
             DataSet_Member = new List<CRMDB_GetFollowTeamMember>();
         }
     }
-    public class CRMDB_GetFollowTeamMember {        
+    public class CRMDB_GetFollowTeamMember {
         public string MemberName { get; set; }
-        public string Status { get; set; }        
+        public string Status { get; set; }
     }
 }

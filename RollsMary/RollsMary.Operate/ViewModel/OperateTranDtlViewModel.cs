@@ -2424,11 +2424,7 @@ namespace RollsMary.Operate.ViewModel {
         }
 
         private async void SaveData() {
-            //如果是加彩的狀態,并且沒有填寫金額,則不用發SMS
-            bool __isAddCapitalStatusAndNoAddAmount = false;
-            if (OperateTranDtl.wStatusOperate == "5" && OperateTranDtl.wCapitalTemp == 0 && OperateTranDtl.wStatusPlace == "2") {
-                __isAddCapitalStatusAndNoAddAmount = true;
-            }
+
             if (__isOperateSettle == "Y") {
                 OperateTranDtl.wStatusOperate = "11";// 已結算
                 __isOperateSettle = "N";
@@ -2512,12 +2508,12 @@ namespace RollsMary.Operate.ViewModel {
                 //這里改為自動發送SMS的原因是怕造假,場面狀態要為確認的才發，不是確認要到場面-->場面管理那邊確認，並且dbo.mSysTable 的 wItemCode='IS_OPERATESMS_SEND_BY_PLACE' 為 'Y'才發
                 //admin mode做的任何修改都不發SMS
                 if (_rp.wOpeateTranDtlResult != null && _rp.wOpeateTranDtlResult.wStatusPlace == "2" && OperateTranDtl.wIsAdminMode != "Y") {
-                    if (__isAddCapitalStatusAndNoAddAmount) {
-                        //如果是加彩的狀態,并且沒有填寫金額,則不用發SMS
-                    } else {
-                        SendSMS(_rp.wOpeateTranDtlResult);
-                    }
-
+                    //if (__statusOperate == "5" && (OperateTranDtl.wCapitalTemp ?? 0) <= 0) {
+                    //    //因為發現如果是加彩確認之後，再入界面修改任何地方都會發SMS，所以改為有加彩金額並且確認才發SMS
+                    //} else {
+                    //    SendSMS(_rp.wOpeateTranDtlResult);
+                    //}
+                    SendSMS(_rp.wOpeateTranDtlResult);//OP#35622(Related OP#34824)，營運管理加彩SMS條件修改，營運管理 非場面確認場館 要求加彩金額為0時仍然發送 營運加彩SMS
                 }
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 Run_CloseCommand();
@@ -2856,8 +2852,8 @@ namespace RollsMary.Operate.ViewModel {
 
                     foreach (GetOperateCompLstResult _data in _selectedOperateCompLstResult) {
                         _tmpRatio = 0;
-                        //_compCommRate = LoginInfo.wOperateCompCommRate;
-                        _compCommRate = 2.2M;//2018-08-31 默认佣金率2.2
+                        //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
+                        _compCommRate = LoginInfo.wOperateCompCommRate;
 
                         //即結:  佣金率 2.4, 月結 自己館:  1.9  其他館: 1.8        2017-07-07公司新增佔成的時候佣金率不需要根據天數去判斷
                         //if (OperateTranDtl.wCommType == "1" || OperateTranDtl.wCommType == "3") {
@@ -3153,7 +3149,7 @@ namespace RollsMary.Operate.ViewModel {
                 IsEnableNumDrag = false;
             }
 
-            if (__origPageActionType == ActionType.CONTINUE) {//續場的時候場地要可以修改
+            if (__origPageActionType == ActionType.CONTINUE || (OperateTranDtl.wSeqNo > 1 && OperateTranDtl.wLastSectionNo == 1 && OperateTranDtl.wStatusOperate == "1")) {//續場的時候場地要可以修改, 2019-09-03,R#61966,OP#27926,營運新增及修改問題,續場的時候設定中要可以修改場地
                 UcGameSiteVM.wIsEnabled = true;
             }
         }
@@ -3259,6 +3255,7 @@ namespace RollsMary.Operate.ViewModel {
                     if (OperateTranDtl.wPlayType != null) {
                         if (OperateTranDtl.wPlayType == "LIVE") {
                             foreach (var item in OperateTranCompLst) {
+                                //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
                                 item.wCommRate = LoginInfo.wOperateCompCommRate;
                             }
                         } else if (OperateTranDtl.wPlayType == "TEL") {
@@ -3266,6 +3263,7 @@ namespace RollsMary.Operate.ViewModel {
                                 if (item.wIsMainComp == 'Y') {
                                     item.wCommRate = 2.2M;
                                 } else {
+                                    //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
                                     item.wCommRate = LoginInfo.wOperateCompCommRate;
                                 }
                             }
@@ -3538,6 +3536,7 @@ namespace RollsMary.Operate.ViewModel {
 
         //新增公司佣金率 即結:  佣金率 2.4 月結  自己館:  1.9 其他館:1.8
         private decimal GetNewCompanyRate() {
+            //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
             decimal _compCommRate = LoginInfo.wOperateCompCommRate;
             if (LookUpByTypeLst != null && LookUpByTypeLst.Where(s => s.wCode == OperateTranDtl.wCommType && s.wType == "COMMTYPERATE") != null) {
                 bool _wHaveStaffField = UcGameSiteVM.GameSiteData.wHaveStaffField == 1 ? true : false;// GameSiteLst.Where(r => r.wCodeField == OperateTranDtl.wGameSite).Select(s => s.wHaveStaffField).FirstOrDefault() == 1 ? true : false;
@@ -3558,8 +3557,8 @@ namespace RollsMary.Operate.ViewModel {
             //        OperateTranCompLst.ToList().ForEach(s => s.wCommRate = OperateTranDtl.wCommRate);
             //    }
             //} else {
-            //decimal _compCommRate = LoginInfo.wOperateCompCommRate;
-            decimal _compCommRate = 2.2M;//2018-08-31 默认佣金率2.2
+            //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
+            decimal _compCommRate = LoginInfo.wOperateCompCommRate;
 
             foreach (var _data in OperateTranCompLst) {
                 if (OperateTranDtl.wPlayType != null) {
@@ -3623,7 +3622,7 @@ namespace RollsMary.Operate.ViewModel {
                             bPageNum = 1,
                             bPageSize = 9999
                         });
-            if (_docRp != null && _docRp.wLst.Count() > 0) {
+            if (_docRp != null && _docRp.wLst != null && _docRp.wLst.Count() > 0) {
                 OperateCustPhotoDtlLst = new ObservableCollection<Model.OpDocumentModel>();
                 _docRp.wLst.ToList().ForEach(s => OperateCustPhotoDtlLst.Add(new Model.OpDocumentModel() {
                     wCageCodeIn = s.wCageCodeIn,

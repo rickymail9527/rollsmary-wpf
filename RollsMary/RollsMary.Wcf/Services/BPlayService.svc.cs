@@ -455,7 +455,78 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetBPlayTranCommRateHistoryRp GetBPlayTranCommRateHistory(GetBPlayTranCommRateHistoryRt pRt) {
+            GetBPlayTranCommRateHistoryRp _rp = new GetBPlayTranCommRateHistoryRp();
+            string _msg = String.Empty;
 
+            try {
+                BPlayInfo _info = new BPlayInfo();
+                _rp.wLst = _info.GetBPlayTranCommRateHistory(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetBPlayTranCommRateHistoryLstRp GetBPlayTranCommRateHistoryLst(GetBPlayTranCommRateHistoryLstRt pRt) {
+            GetBPlayTranCommRateHistoryLstRp _rp = new GetBPlayTranCommRateHistoryLstRp();
+            string _msg = String.Empty;
+
+            try {
+                BPlayInfo _info = new BPlayInfo();
+                _rp.wLst = _info.GetBPlayTranCommRateHistoryLst(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetBPlayTranCommRateHistoryRp SetBPlayTranCommRateHistory(SetBPlayTranCommRateHistoryRt pRt) {
+            SetBPlayTranCommRateHistoryRp _rp = new SetBPlayTranCommRateHistoryRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                BPlayInfo _info = new BPlayInfo();
+                _rp.wLst = _info.SetBPlayTranCommRateHistory(pRt, ref _errCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.msg = _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public CheckCanBPlayMaxRatioRp CheckCanBPlayMaxRatio(CheckCanBPlayMaxRatioRt pRt) {
+            CheckCanBPlayMaxRatioRp _rp = new CheckCanBPlayMaxRatioRp();
+            string _msg = String.Empty;
+
+            try {
+                BPlayInfo _info = new BPlayInfo();
+                _rp.wLst = _info.CheckCanBPlayMaxRatio(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

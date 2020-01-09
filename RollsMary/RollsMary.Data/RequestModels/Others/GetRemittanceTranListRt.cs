@@ -7,6 +7,9 @@ namespace RollsMary.Data.RequestModels.Others {
     public class GetRemittanceTranListRt : BaseListRt {
 
         [DataMember]
+        public string pLocation { get; set; }
+
+        [DataMember]
         public int pCompNo { get; set; }
 
         [DataMember]

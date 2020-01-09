@@ -1258,7 +1258,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        #region 存款回贈
+        #region 回贈
 
         public GetCalcChipTranInterestRp GetCalcChipTranInterest(GetCalcChipTranInterestRt pRt) {
             var _rp = new GetCalcChipTranInterestRp();
@@ -1378,7 +1378,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        #endregion 存款回贈
+        #endregion 回贈
 
         public GetAgentByCodeInRp GetAgentByCodeIn(GetAgentByCodeInRt pRt) {
             var _rp = new GetAgentByCodeInRp();
@@ -2102,6 +2102,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetSettleTranMthForOpenTranRequestRp GetSettleTranMthForOpenTranRequest(GetSettleTranMthForOpenTranRequestRt pRt) {
+            GetSettleTranMthForOpenTranRequestRp _rp = new GetSettleTranMthForOpenTranRequestRp();
+            string _msg = string.Empty;
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GetSettleTranMthForOpenTranRequest(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Source ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
         public GetSettleTranComplex_HKDRp GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt) {
             GetSettleTranComplex_HKDRp _rp = new GetSettleTranComplex_HKDRp();
             string _msg = String.Empty;
@@ -2118,5 +2133,86 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetSettleInstant_ChipTranGuidRp GetSettleInstant_ChipTranGuid(GetSettleInstant_ChipTranGuidRt pRt) {
+            GetSettleInstant_ChipTranGuidRp _rp = new GetSettleInstant_ChipTranGuidRp();
+            string _msg = String.Empty;
+
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GetSettleInstant_ChipTranGuid(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentWynnPointSpecialSetLstRp GetAgentWynnPointSpecialSetLst(GetAgentWynnPointSpecialSetLstRt pRt) {
+            GetAgentWynnPointSpecialSetLstRp _rp = new GetAgentWynnPointSpecialSetLstRp();
+
+            try {
+                SettlementInfo _info = new SettlementInfo();
+
+                _rp.wAWPoint_SpecialSetLst = _info.GetAgentWynnPointSpecialSetLst(pRt);
+                _rp.wRecordCount = _rp.wAWPoint_SpecialSetLst.Count;
+                _rp.msg = "OK";
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "");
+                _rp.wAWPoint_SpecialSetLst = null;
+            }
+            return _rp;
+        }
+
+
+
+        public SetProcessAgentWynnPointSpecialSetRp SetProcessAgentWynnPointSpecialSet(SetProcessAgentWynnPointSpecialSetRt pRt) {
+            string _pErrMsg = String.Empty;
+            int? _pErrCode = default(int);
+            SetProcessAgentWynnPointSpecialSetRp _rp = new SetProcessAgentWynnPointSpecialSetRp();
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wSetResult = _info.SetProcessAgentWynnPointSpecialSet(pRt, ref _pErrCode, ref _pErrMsg);
+                _rp.msg = string.IsNullOrEmpty(_pErrMsg) ? "OK" : _pErrMsg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "");
+                _rp.wSetResult = null;
+            }
+            return _rp;
+        }
+
+        public GetAgentWynnPointSpecialSetByRowIDRp GetAgentWynnPointSpecialSetByRowID(GetAgentWynnPointSpecialSetByRowIDRt pRt) {
+            GetAgentWynnPointSpecialSetByRowIDRp _rp = new GetAgentWynnPointSpecialSetByRowIDRp();
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wAWPonitSpecialSetByRowID = _info.GetAgentWynnPointSpecialSetByRowIDRp(pRt);
+                _rp.msg = "OK";
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "");
+                _rp.wAWPonitSpecialSetByRowID = null;
+            }
+            return _rp;
+        }
+
+        public GetWynnPointByAgentRp GetWynnPointByAgent(GetWynnPointByAgentRt pRt) {
+            GetWynnPointByAgentRp _rp = new GetWynnPointByAgentRp();
+            string _msg = String.Empty;
+
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GetWynnPointByAgent(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
+
+
 }

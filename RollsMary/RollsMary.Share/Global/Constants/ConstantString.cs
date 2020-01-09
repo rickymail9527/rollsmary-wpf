@@ -172,6 +172,8 @@ namespace RollsMary.Share.Global.Constants {
         /// value = "dd/MM/yyyy"
         /// </summary>
         public const string STR_DATE_DAY_MONTH_YEAR = "dd/MM/yyyy";
+        //2019-05-17 用戶 (OP#28415  (新會籍) 新查數易介面)
+        public const string STR_VALID_DATE_PERMANENT = "2099-12-31"; //永久
 
         #endregion "Date & Time 後來參照舊版View或Report加入的Formart"
 
@@ -185,6 +187,7 @@ namespace RollsMary.Share.Global.Constants {
         public const string STR_AMT_FORMAT_SMS = "{0:#,##0.####}";
         public const string STR_AMT_FORMAT_SHORT = "#,##0.##";//short
         public const string STR_AMT_FORMAT_TWO = "#,##0.00";//two digit
+        public const string STR_AMT_FORMAT_FOUR = "#,##0.0000";//four digit
         public const string STR_TWO_FORMAT = "#.##";//顯示decimal 小數點后兩位
         public static readonly string STR_AMT_FORMAT10k = string.Format("#,##0.#### {0}", Lang.global_txt10k);
         public static readonly string STR_AMT_FORMAT10k_EXT = string.Format("#,##0.#### ({0})", Lang.global_txt10k);
@@ -193,6 +196,7 @@ namespace RollsMary.Share.Global.Constants {
 
 
         public static readonly string STR_PERCENT_FORMAT = string.Format("#,##0.####{0}", "\\%");
+        public static readonly string STR_PERCENT_FORMAT_No_precision = string.Format("#,##0{0}", "\\%");
         public static readonly string STR_PERCENT_FORMAT_SHORT = string.Format("#,##0.##{0}", "\\%");
 
         #region "Amount 後來參照舊版View或Report加入的Formart"
@@ -244,6 +248,20 @@ namespace RollsMary.Share.Global.Constants {
         /// This is default status of the passenger booking status.
         /// </summary>
         public const string PASSENGER_BOOKING_DEFAULT_STATUS = "P";
+
+        public const int MOBILE_MAIN_COMPNO = 99;
+        public const int MOBILE_DOC_MAIN_COMPNO = 95;
+
+        public const string AGENT_TABLE_NAME = "mAgent";
+        public const string DOCUMENT_CAT_AGENT = "AGENT";
+        public const string DOCUMENT_CAT_AGENTMD = "AgentMD";
+
+        public const int NATIONALITY_LEVEL = 0;
+        public const int PROVINCE_LEVEL = 1;
+        public const int CITY_LEVEL = 2;
+        public const int COUNTY_LEVEL = 3;
+
+        public const string OTHER_COMP_OTHERS = "OTHER";
     }
 
     public class PRIVATE_PLANE_STATUS {
@@ -291,4 +309,5 @@ namespace RollsMary.Share.Global.Constants {
         public const string MARKETNG = "MARKETNG";
         public const string DIRECTOR = "DIRECTOR";
     }
+
 }

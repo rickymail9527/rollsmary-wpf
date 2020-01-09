@@ -110,5 +110,16 @@ namespace RollsMary.CreditControl.Service {
         Task<SetLyncsonReportRp> SetLyncsonReport(SetLyncsonReportRt pRt);
         Task<ActionLyncsonReportRp> ActionLyncsonReport(ActionLyncsonReportRt pRt);
         Task<GetBFTranOutstanding_ByAgentCodeInRp> GetBFTranOutstanding_ByAgentCodeInAsync(GetBFTranOutstanding_ByAgentCodeInRt pRt);
+        GetAgentFollowRp GetAgentFollow(GetAgentFollowRt pRt);
+        Task<GetAgentFollowRp> GetAgentFollowAsync(GetAgentFollowRt pRt);
+
+        GetCreditControlAgentFollowRp GetCreditControlAgentFollow(GetCreditControlAgentFollowRt pRt);
+
+        GetTeamMemberList_CreditControlRp GetTeamMemberList_CreditControl(GetTeamMemberList_CreditControlRt pRt);
+
+        Task<GetCreditControlAgentFollowRp> GetCreditControlAgentFollowAsync(GetCreditControlAgentFollowRt pRt);
+
+        Task<GetAgentFollowDtl_ByAgentCodeInRp> GetAgentFollowDtl_ByAgentCodeInAsync(GetAgentFollowDtl_ByAgentCodeInRt pRt);
+        Task<GetCreditControlAgentFollowDtl_ByAgentCodeInRp> GetCreditControlAgentFollowDtl_ByAgentCodeInAsync(GetCreditControlAgentFollowDtl_ByAgentCodeInRt pRt);
     }
 }

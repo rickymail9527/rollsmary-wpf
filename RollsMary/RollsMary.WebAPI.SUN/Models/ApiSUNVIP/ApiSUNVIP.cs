@@ -41,7 +41,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long pUpdUsrId { get; set; }
 
         [JsonProperty(PropertyName = "status")]
-        public char pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+        public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
 
     }
 
@@ -68,7 +68,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long pUpdUsrId { get; set; }
 
         [JsonProperty(PropertyName = "status")]
-        public char pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+        public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
 
     }
 
@@ -83,7 +83,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime pToDate { get; set; }
 
         [JsonProperty(PropertyName = "status")]
-        public char pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+        public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
     }
 
     public class GetVIPServiceRecordByUsrRt {
@@ -173,7 +173,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string pServicesSubCategory { get; set; } /*category and subCategory 參考附件*/
 
         [JsonProperty(PropertyName = "compNo")]
-        public int pCompNo { get; set; }
+        public int? pCompNo { get; set; }
 
         [JsonProperty(PropertyName = "remark")]
         public string pRemark { get; set; }
@@ -220,6 +220,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "region")]
         public List<GetTipsOptionLstDataModel> wLst_region { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public List<GetTipsOptionLstDataModel> wLst_status { get; set; }
 
     }
 
@@ -331,6 +334,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "usrEName")]
         public string wUsrEName { get; set; }
+
+        [JsonProperty(PropertyName = "usrEmpNo")]
+        public string wUsrEmpNo { get; set; }
     }
 
     public class AuditLogDataModel {
@@ -349,6 +355,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "updateDatetime")]
         public DateTime wUpdateDatetime { get; set; }
 
+        [JsonProperty(PropertyName = "updateUsrEmpNo")]
+        public string wUpdateUsrEmpNo { get; set; }
     }
 
 
@@ -418,6 +426,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "paymentMethod")]
         public string pPaymentMethod { get; set; }
 
+        [JsonProperty(PropertyName = "paymentMethodName")]
+        public string pPaymentMethodName { get; set; }
+
         [JsonProperty(PropertyName = "managerRemark")]
         public string pManagerRemark { get; set; }
 
@@ -466,8 +477,6 @@ namespace RollsMary.WebAPI.SUN.Models {
 
 
     }
-
-
 
     public class GetVIPLiveOnSiteRollTranListModel {
 
@@ -556,6 +565,12 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "teamName")]
         public string wTeamName { get; set; }
+
+        [JsonProperty(PropertyName = "empNo")]
+        public string wEmpNo { get; set; }
+
+        [JsonProperty(PropertyName = "adAccount")]
+        public string wADAccount { get; set; }
 
     }
 
@@ -690,6 +705,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "usrEName")]
         public string wUsrEName { get; set; }
+
+        [JsonProperty(PropertyName = "usrEmpNo")]
+        public string wUsrEmpNo { get; set; }
     }
 
     //Option Set for 見客系統
@@ -804,7 +822,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string pInTouchTypeName { get; set; }
 
         [JsonProperty(PropertyName = "servicesCategory")]
-        public string pServicesCategory { get; set; } 
+        public string pServicesCategory { get; set; }
 
         [JsonProperty(PropertyName = "servicesCategoryName")]
         public string pServicesCategoryName { get; set; }
@@ -817,6 +835,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "compNo")]
         public int pCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "xbr")]
+        public char pXBR { get; set; }
 
         [JsonProperty(PropertyName = "compName")]
         public string pCompName { get; set; }

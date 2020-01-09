@@ -46,11 +46,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                 ActionColor = ((Model.ActionByModel)ParamIn).pCheckAuth ? Brushes.Yellow : Brushes.Green;
                 ParamOut = ParamIn;
 
-
                 if (((Model.ActionByModel)ParamIn).pIsStoreOutCheck) {
                     ActionColor = Brushes.Red;
                     LabelActionCode1st = Lang.txtStoreOutCheck;
                     LabelActionCode2nd = Lang.txtStoreOutCheckPw;
+                } else if (((Model.ActionByModel)ParamIn).ActionType == "PLACE_UPDATE") {
+                    LabelActionCode1st = Lang.action_PLACE_UPDATE_type;
                 }
 
                 RaisePropertyChanged("VisPassedIVR");

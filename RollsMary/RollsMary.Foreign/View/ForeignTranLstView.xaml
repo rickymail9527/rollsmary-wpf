@@ -51,15 +51,47 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtTtlCapital}" Style="{StaticResource LabelStyle}" MinWidth="120"/>
                                 <TextBlock Text="{Binding ForeignTranDtlItem.wLastSeqCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal">
+                            
+                            <!-- 2018-12-27：舊轉碼方式 -->
+                            <StackPanel Name="TotalRollingPanel" Orientation="Horizontal" DataContext="{Binding ForeignTranDtlItem}">
+                                <StackPanel.Style>
+                                    <Style TargetType="{x:Type StackPanel}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding wIsTurnoverTran}" Value="Y">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
                                 <TextBlock Text="{x:Static lang:Lang.txtTotalGameRolling}" Style="{StaticResource LabelStyle}" MinWidth="120"/>
-                                <TextBlock Text="{Binding ForeignTranDtlItem.wTotalCurRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding wTotalCurRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
                             </StackPanel>
-
-                            <StackPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" DataContext="{Binding ForeignTranDtlItem}" Visibility="{Binding ElementName=TotalRollingPanel, Path=Visibility, Mode=OneWay}">
                                 <TextBlock Text="{x:Static lang:Lang.txtTotalForeignGameWinLose}" Style="{StaticResource LabelStyle}" MinWidth="120"/>
-                                <TextBlock Text="{Binding ForeignTranDtlItem.wTotalCurWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding wTotalCurWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
                             </StackPanel>
+                            <!-- END 舊轉碼方式-->
+
+                            <!-- 2018-12-27：雙面轉碼 -->
+                            <StackPanel Name="TurnoverTranPanel" Orientation="Horizontal" DataContext="{Binding ForeignTranDtlItem}">
+                                <StackPanel.Style>
+                                    <Style TargetType="{x:Type StackPanel}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding wIsTurnoverTran}" Value="Y">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <TextBlock Text="{x:Static lang:Lang.txtCurTotalTurnoverTranBetAmt}" Style="{StaticResource LabelStyle}" MinWidth="120"/>
+                                <TextBlock Text="{Binding wTotalTurnoverBetAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" DataContext="{Binding ForeignTranDtlItem}" Visibility="{Binding ElementName=TurnoverTranPanel, Path=Visibility, Mode=OneWay}">
+                                <TextBlock Text="{x:Static lang:Lang.txtTotalForeignGameWinLose}" Style="{StaticResource LabelStyle}" MinWidth="120"/>
+                                <TextBlock Text="{Binding wTotalTurnoverWinLossAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                            <!-- END 雙面轉碼-->
 
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.txtAgentCommRate}" Style="{StaticResource LabelStyle}" MinWidth="120"/>
@@ -97,7 +129,7 @@
                                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                 ScrollViewer.VerticalScrollBarVisibility="Visible" 
                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                SelectedItem="{Binding ForeignTranDtlItem}"
+                                SelectedItem="{Binding ForeignTranDtlItem, Mode=OneWayToSource}"
                                 VerticalAlignment="Stretch">
                 <b:ListViewEx.View>
                     <GridView>
@@ -151,12 +183,29 @@
                                                     DisplayMemberBinding="{Binding wRefNo}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtForeignTourNo}"
                                                     DisplayMemberBinding="{Binding wForeignTourNo}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTurnoverTran}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsEnabled="False" IsChecked="{Binding wIsTurnoverTran, Converter={StaticResource CheckBoxValConverter}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wCapital}"
                                                     DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wRollingAmt}"
                                                     DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.txtGrpPlace_10k}"
-                                                    DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTurnoverTranBetAmt}"
+                                                    DisplayMemberBinding="{Binding wTurnoverTranBetAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtGrpPlace_10k}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <TextBlock Visibility="{Binding wIsTurnoverTran, Converter={ValueToVisibility}, ConverterParameter='N'}" Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                        <TextBlock Visibility="{Binding wIsTurnoverTran, Converter={ValueToVisibility}, ConverterParameter='Y'}" Text="{Binding wTurnoverTranWinLossAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.txtForeignCashOut}"
                                                     DisplayMemberBinding="{Binding wTotalCash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtStatusForeign}"

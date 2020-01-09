@@ -28,7 +28,7 @@ namespace CRM.Booking.ViewModel {
         }
         #region private properties
         private IBookingRepository __repository;
-        private GetRoomAllotmentDailyRecordResult _oldRoomAllotmentDailyRecordResult;
+        private GetHotelAllotmentDailyLstResult __oldRoomAllotmentDailyRecordResult;
         #endregion private properties
 
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
@@ -79,10 +79,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => dailyAllotmentDate, ref __dailyAllotmentDate, value); }
         }
 
-        private GetRoomAllotmentDailyRecordResult _RoomAllotmentDailyRecordResult;
-        public GetRoomAllotmentDailyRecordResult RoomAllotmentDailyRecordResult {
-            get { return _RoomAllotmentDailyRecordResult; }
-            set { Set(() => RoomAllotmentDailyRecordResult, ref _RoomAllotmentDailyRecordResult, value); }
+        private GetHotelAllotmentDailyLstResult __roomAllotmentDailyRecordResult;
+        public GetHotelAllotmentDailyLstResult RoomAllotmentDailyRecordResult {
+            get { return __roomAllotmentDailyRecordResult; }
+            set { Set(() => RoomAllotmentDailyRecordResult, ref __roomAllotmentDailyRecordResult, value); }
         }
 
         private bool __isDetailEnable = true;
@@ -113,41 +113,46 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
-            RoomAllotmentDailyRecordResult = new GetRoomAllotmentDailyRecordResult();
-            _oldRoomAllotmentDailyRecordResult = new GetRoomAllotmentDailyRecordResult();
+            RoomAllotmentDailyRecordResult = new GetHotelAllotmentDailyLstResult();
+            __oldRoomAllotmentDailyRecordResult = new GetHotelAllotmentDailyLstResult();
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                _oldRoomAllotmentDailyRecordResult = (GetRoomAllotmentDailyRecordResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
+                __oldRoomAllotmentDailyRecordResult = (GetHotelAllotmentDailyLstResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
                 IsEnableEdit = false;
-                RoomAllotmentDailyRecordResult.RowId = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).RowId;
-                RoomAllotmentDailyRecordResult.wHotelName = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wHotelName;
-                RoomAllotmentDailyRecordResult.wHotelRoomName = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wHotelRoomName;
-                RoomAllotmentDailyRecordResult.wAllotmentGroupName = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wAllotmentGroupName;
-                RoomAllotmentDailyRecordResult.wAllotmentGroupRid = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wAllotmentGroupRid;
-                RoomAllotmentDailyRecordResult.wDate = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wDate;
-                RoomAllotmentDailyRecordResult.wCurrCode = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wCurrCode;
-                RoomAllotmentDailyRecordResult.wRoomPrice = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wRoomPrice;
-                RoomAllotmentDailyRecordResult.wBreakfastPrice = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wBreakfastPrice;
-                RoomAllotmentDailyRecordResult.wRoomCost = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wRoomCost;
-                RoomAllotmentDailyRecordResult.wStatus = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wStatus;
-                RoomAllotmentDailyRecordResult.wAllotmentStatus = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wAllotmentStatus;
-                RoomAllotmentDailyRecordResult.wCrtDt = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wCrtDt;
-                RoomAllotmentDailyRecordResult.wCrtBy = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wCrtBy;
-                RoomAllotmentDailyRecordResult.wUpdDt = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wUpdDt;
-                RoomAllotmentDailyRecordResult.wUpdBy = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wUpdBy;
-                RoomAllotmentDailyRecordResult.wAllotmentQty = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wAllotmentQty;
-                RoomAllotmentDailyRecordResult.wBookedQty = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wBookedQty;
-                RoomAllotmentDailyRecordResult.wExtraQty = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wExtraQty;
-                NoOfRoomsLeft = (RoomAllotmentDailyRecordResult.wAllotmentQty + RoomAllotmentDailyRecordResult.wExtraQty) - RoomAllotmentDailyRecordResult.wBookedQty;
-                RoomAllotmentDailyRecordResult.wRecordCount = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wRecordCount;
-                wIsCustomized = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wIsCustomized == 'Y';
+
+                var _result = ParamIn.bData as GetHotelAllotmentDailyLstResult;
+
+                RoomAllotmentDailyRecordResult.RowId = _result.RowId;
+                RoomAllotmentDailyRecordResult.wHotelName = _result.wHotelName;
+                RoomAllotmentDailyRecordResult.wHotelRoomName = _result.wHotelRoomName;
+                RoomAllotmentDailyRecordResult.wAllotmentGroupName = _result.wAllotmentGroupName;
+                RoomAllotmentDailyRecordResult.wAllotmentGroupRid = _result.wAllotmentGroupRid;
+                RoomAllotmentDailyRecordResult.wDate = _result.wDate;
+                RoomAllotmentDailyRecordResult.wCurrCode = _result.wCurrCode;
+                RoomAllotmentDailyRecordResult.wRoomPrice = _result.wRoomPrice;
+                RoomAllotmentDailyRecordResult.wBreakfastPrice = _result.wBreakfastPrice;
+                RoomAllotmentDailyRecordResult.wRoomCost = _result.wRoomCost;
+                RoomAllotmentDailyRecordResult.wStatus = _result.wStatus;
+                RoomAllotmentDailyRecordResult.wAllotmentStatus = _result.wAllotmentStatus;
+                RoomAllotmentDailyRecordResult.wCrtDt = _result.wCrtDt;
+                RoomAllotmentDailyRecordResult.wCrtBy = _result.wCrtBy;
+                RoomAllotmentDailyRecordResult.wUpdDt = _result.wUpdDt;
+                RoomAllotmentDailyRecordResult.wUpdBy = _result.wUpdBy;
+                RoomAllotmentDailyRecordResult.wAllotmentQty = _result.wAllotmentQty;
+                RoomAllotmentDailyRecordResult.wExtraQty = _result.wExtraQty;
+                RoomAllotmentDailyRecordResult.wBookedQty = _result.wBookedQty;
+                RoomAllotmentDailyRecordResult.wOnHoldQty = _result.wOnHoldQty;
+                RoomAllotmentDailyRecordResult.wRoomsLeft = _result.wRoomsLeft;
+                NoOfRoomsLeft = RoomAllotmentDailyRecordResult.wRoomsLeft.GetValueOrDefault(0);
+                RoomAllotmentDailyRecordResult.wRecordCount = _result.wRecordCount;
+                wIsCustomized = _result.wIsCustomized == 'Y';
                 TitleName = RoomAllotmentDailyRecordResult.wDate.ToShortDateString();
                 dailyAllotmentDate = RoomAllotmentDailyRecordResult.wDate.ToShortDateString();
 
 
-                UcUpdatedbyVM.wUpdByCName = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wUpdByCName;
-                UcUpdatedbyVM.wUpdDt = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wUpdDt;
-                UcUpdatedbyVM.wCreateDate = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wCrtDt;
-                UcUpdatedbyVM.wCreatedByCName = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wCreatedByCName;
+                UcUpdatedbyVM.wUpdByCName = _result.wUpdByCName;
+                UcUpdatedbyVM.wUpdDt = _result.wUpdDt;
+                UcUpdatedbyVM.wCreateDate = _result.wCrtDt;
+                UcUpdatedbyVM.wCreatedByCName = _result.wCreatedByCName;
 
                 UcUpdatedbyVM.IsShow = true;
 
@@ -175,9 +180,9 @@ namespace CRM.Booking.ViewModel {
 
         private bool CompareRoomAllotmentDtl() {
             char isEdited = wIsCustomized == true ? 'Y' : 'N';
-            if (RoomAllotmentDailyRecordResult.wAllotmentQty != _oldRoomAllotmentDailyRecordResult.wAllotmentQty)
+            if (RoomAllotmentDailyRecordResult.wAllotmentQty != __oldRoomAllotmentDailyRecordResult.wAllotmentQty)
                 return true;
-            else if (isEdited != _oldRoomAllotmentDailyRecordResult.wIsCustomized)
+            else if (isEdited != __oldRoomAllotmentDailyRecordResult.wIsCustomized)
                 return true;
 
             return false;
@@ -186,8 +191,8 @@ namespace CRM.Booking.ViewModel {
         public override async void Run_SaveCommand() {
             try {
                 IsBusy = true;
-                if (_oldRoomAllotmentDailyRecordResult != null) {
-                    if (RoomAllotmentDailyRecordResult.wAllotmentQty != _oldRoomAllotmentDailyRecordResult.wAllotmentQty) {
+                if (__oldRoomAllotmentDailyRecordResult != null) {
+                    if (RoomAllotmentDailyRecordResult.wAllotmentQty != __oldRoomAllotmentDailyRecordResult.wAllotmentQty) {
                         wIsCustomized = true;
                     }
                 }
@@ -232,7 +237,7 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_DelCommand() {
             try {
-                GetRoomAllotmentDailyRecordResult result = _oldRoomAllotmentDailyRecordResult;
+                GetHotelAllotmentDailyLstResult result = __oldRoomAllotmentDailyRecordResult;
                 List<SetRoomAllotmentDailyRecordResult> list = new List<SetRoomAllotmentDailyRecordResult>();
                 list.Add(
                     new SetRoomAllotmentDailyRecordResult {

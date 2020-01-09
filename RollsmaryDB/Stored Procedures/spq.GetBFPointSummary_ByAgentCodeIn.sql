@@ -17,13 +17,29 @@ BEGIN
 
 	DECLARE @sHasMthEndCount INT
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYear, @pMonth, '01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheSettleTran VARCHAR(1),
+			@sUseArcheSettleTranPointSum_TryRun VARCHAR(1);
+
+	SET @sTable = 'eSettleTran';
+	SET @sDateTime = CONCAT(@pYear, @pMonth, '01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTran OUTPUT; 	
+
+	SET @sTable = 'eSettleTranPointSum_TryRun';	
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheSettleTranPointSum_TryRun OUTPUT; 
+
 
 	;WITH cteAllSettleTran AS (
 	   SELECT wYearMth, wSettleLineGrp, wStatus FROM dbo.eSettleTran AS est
 	   UNION ALL
-	   SELECT wYearMth, wSettleLineGrp, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
+	   SELECT wYearMth, wSettleLineGrp, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y'
      )
 	SELECT TOP 1 @sHasMthEndCount = COUNT(1)
 	FROM cteAllSettleTran est
@@ -52,7 +68,7 @@ BEGIN
 		cteAllSettleTran AS (
 		  SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM dbo.eSettleTran AS est WITH (nolock)
 		  UNION ALL
-		  SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM arch.vwSettleTran AS vst WITH (nolock) WHERE @sUseArch = 'Y'
+		  SELECT wSettleTranNo, wAgentCodeIn, wYearMth FROM arch.vwSettleTran AS vst WITH (nolock) WHERE @sUseArcheSettleTran = 'Y'
 	     ),
 		cteBFPointSettle
 		AS (
@@ -189,7 +205,7 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wAgentCodeIn, wYearMth, wExpirePeriod, wCurrCode, wDrinkGrp, wDrinkShare, wDrinkNonShare, wDrinkShareSettle,
 			wDrinkNonShareSettle, wCompNo, wSettleYearMth, wType
-			FROM arch.vwSettleTranPointSum_TryRun AS vstpt WITH (nolock) WHERE @sUseArch = 'Y'
+			FROM arch.vwSettleTranPointSum_TryRun AS vstpt WITH (nolock) WHERE @sUseArcheSettleTranPointSum_TryRun = 'Y'
 		)
 		SELECT ebt.wAgentCodeIn,
 			ISNULL(wYearMth, @pYear + @pMonth) AS wYearMth,

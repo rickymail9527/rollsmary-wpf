@@ -1,5 +1,6 @@
 ﻿using RollsMary.Base.BaseService;
 using RollsMary.Base.Service;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -57,6 +58,7 @@ namespace RollsMary.Base.ViewModel {
                         _smsModel.pUpdBy = UpdateUserRid;
                         _smsModel.pGuid = pGuid;
                         _smsModel.pIsVoid = _result.wTransferTranType == TransferTranType.VOID.ToString() ? "Y" : "N";
+                        _smsModel.pFlowCd = _result.wFlowCd;
                     } else if (_result.wTransferType == TransferType.SPIOU.ToString()) {
                         if (_result.wType == "F")
                             _SMSType = SMSTemplateType.SMS_IOU_FOREIGN;
@@ -132,7 +134,11 @@ namespace RollsMary.Base.ViewModel {
                             _TranRowIDLst = new List<long>();
                         }
                     } else if (_result.wTransferType == TransferType.CUSTCHIP.ToString()) {
-                        _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                        if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                            _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+                        } else {
+                            _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                        }
                         _smsModel.RowID = _RowIDForSetSMS;
                         _smsModel.SMSType = _SMSType;
                         _smsModel.MainCompNo = LoginInfo.wCompMainNo;
@@ -166,7 +172,20 @@ namespace RollsMary.Base.ViewModel {
                                     _smsCentreModel.pGuid = _result.wGUID ?? pGuid;
                                     _smsCentreModel.wAgentCodeIn = _result.wTranAgentCodeIn;
                                     _smsCentreModel.pIsVoid = _result.wTransferTranType == TransferTranType.VOID.ToString() ? "Y" : "N";
+                                    _smsCentreModel.wTelebetWalletRowID = _result.wTelebetWalletRowID;
+                                    _smsCentreModel.pFlowCd = _result.wFlowCd;
+
                                     smsCentreModelList.Add(_smsCentreModel);
+                                }
+                            }
+                        }
+
+                        if (_result.wTransferType == TransferType.CAPITAL.ToString() && _result.wType == "H") {
+                            foreach (SetTransferCentreSMSModel _tmpResult in pTransferCentreLst) {
+                                if (_result.wTranAgentCodeIn == _tmpResult.wTranAgentCodeIn
+                                    && ((_result.wTranType ?? "VOID").EndsWith("R") || _result.wTransferTranType == TransferTranType.VOID.ToString())
+                                ) {
+                                    _excludeTranIDLst.Add((long)_tmpResult.RowID);
                                 }
                             }
                         }
@@ -190,7 +209,7 @@ namespace RollsMary.Base.ViewModel {
                 ProcessSMS(smsModelList, _smsResultList, smsCentreModelList);
         }
 
-        public async void SendExchangeSMS(string wGuid) {
+        public async void SendExchangeSMS(string wGuid, string pViewModel = "") {
             string _SMSType = "";
             List<long> _TranRowIDLst = new List<long>();
             List<long> _IOURowIDLst = new List<long>();
@@ -218,7 +237,12 @@ namespace RollsMary.Base.ViewModel {
                             }
                         }//存卡, 存單
                         else if (_result.wTransferType == TransferType.CHIP.ToString()) {
-                            _SMSType = SMSTemplateType.SMS_BPLAY_SETTLEPROCESS;
+                            if (pViewModel == "CashTransferDtlViewModel")
+                                _SMSType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER;
+                            else if (pViewModel == "SettleInstant")
+                                _SMSType = SMSTemplateType.SMS_STORE;
+                            else
+                                _SMSType = SMSTemplateType.SMS_BPLAY_SETTLEPROCESS;
                             if (_result.wIsInternal == "N") {
                                 foreach (GetTransferAllTranResult _tmpResult in transferAllTranLst) {
                                     if (_result.wAgentCodeIn == _tmpResult.wAgentCodeIn
@@ -250,7 +274,11 @@ namespace RollsMary.Base.ViewModel {
                                 _IOURowIDLst.Add(_RowIDForSetSMS);
                             }
                         } else if (_result.wTransferType == TransferType.CUSTCHIP.ToString()) {
-                            _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SCMV3", "") == "Y") {
+                                _SMSType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+                            } else {
+                                _SMSType = SMSTemplateType.SMS_CUSTSTORE;
+                            }
                         }
 
                         _smsModel.RowID = _RowIDForSetSMS;
@@ -259,6 +287,7 @@ namespace RollsMary.Base.ViewModel {
                         _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                         _smsModel.ActionType = 'I';
                         _smsModel.pUpdBy = UpdateUserRid;
+
                         if (_result.wTransferType == TransferType.IOU.ToString() && _result.wTranType.EndsWith("R")) {
                             _tmpSMSModel = _smsModel;
                         }
@@ -314,8 +343,9 @@ namespace RollsMary.Base.ViewModel {
                 SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
                 if (pSMSModelList.Count > 0)
                     pSMSResultList.AddRange(_sms.SetTransferSMS(pSMSModelList));
-                if (pSMSCentreModelList.Count > 0)
+                if (pSMSCentreModelList.Count > 0) {
                     pSMSResultList.AddRange(_sms.SetTransferSMSCentre(pSMSCentreModelList));
+                }
 
                 List<FieldModel> _fieldModelList = new List<FieldModel>() {
                     new FieldModel() { ID = "wAgentCode", Name = Lang.global_txtAgent },
@@ -332,6 +362,29 @@ namespace RollsMary.Base.ViewModel {
                   }, "RollsMary.Base.dll", "RollsMary.Base.View.Popup.PopupSMSOperationView", null
                 );
             });
+        }
+
+        public async void SendSMSCentre(string wGuid) {
+            List<SetTransferCentreSMSModel> pTransferCentreLst = new List<SetTransferCentreSMSModel>();
+
+            List<GetTransferAllTranResult> transferAllTranLst = new List<GetTransferAllTranResult>();
+            GetByGUIDRt pRt = new GetByGUIDRt() { pGuid = wGuid };
+            GetTransferAllTranRp _u = await _repository.GetTransferAllTranAsync(pRt);
+
+            if (_u.wLst.Any()) {
+                transferAllTranLst = _u.wLst.ToList();
+                foreach (GetTransferAllTranResult _result in transferAllTranLst) {
+                    SetTransferCentreSMSModel _tmp = _result.CastWithPropertyNames<SetTransferCentreSMSModel>();
+
+                    _tmp.wTranAgentCodeIn = _result.wAgentCodeIn;
+                    _tmp.wTransferTranType = _result.wIsVoid == 'Y' ? TransferTranType.VOID.ToString() : "";
+                    _tmp.wIsInternalTran = char.Parse(_result.wIsInternal);
+
+                    pTransferCentreLst.Add(_tmp);
+                }
+
+                SendSMSCentre(wGuid, pTransferCentreLst);
+            }
         }
     }
 }

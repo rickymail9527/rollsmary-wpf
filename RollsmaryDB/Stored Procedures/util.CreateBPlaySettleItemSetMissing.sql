@@ -16,8 +16,18 @@ CREATE PROCEDURE [util].[CreateBPlaySettleItemSetMissing]
 */
 AS
 BEGIN
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchBPlayTran VARCHAR(1);
+
+		SET @sTable = 'eBPlayTran';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchBPlayTran OUTPUT;	--varchar(1)
 
 	DECLARE
 		@sNow			DATETIME2 = dbo.fnUTC8Now(),
@@ -57,17 +67,17 @@ BEGIN
 	WITH cteAllBPlayTran AS (
 	   SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wCurrCode, wLastSeqNo, wPeriodCodeIn, wStartDate, wIsDiffRate FROM dbo.eBPlayTran AS ebpt
 	   UNION ALL
-	   SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wCurrCode, wLastSeqNo, wPeriodCodeIn, wStartDate, wIsDiffRate FROM arch.vwBPlayTran AS vbpt WHERE @sUseArch = 'Y'
+	   SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wCurrCode, wLastSeqNo, wPeriodCodeIn, wStartDate, wIsDiffRate FROM arch.vwBPlayTran AS vbpt WHERE @sUseArchBPlayTran = 'Y'
 	),
 	cteAllBPlayTranDtl AS (
 	   SELECT wPlayType, wCapitalType, wChipCode, wCustType, wCommRate, wDrinkRate, wBPlayTranRID, wSeqNo FROM dbo.eBPlayTranDtl AS ebptd
 	   UNION ALL
-	   SELECT wPlayType, wCapitalType, wChipCode, wCustType, wCommRate, wDrinkRate, wBPlayTranRID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArch = 'Y'
+	   SELECT wPlayType, wCapitalType, wChipCode, wCustType, wCommRate, wDrinkRate, wBPlayTranRID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArchBPlayTran = 'Y'
 	),
 	cteAllBPlayTranAgent AS (
 	   SELECT wRatio, wBPlayTranRID, wAgentCodeIn FROM dbo.eBPlayTranAgent AS ebpta
 	   UNION ALL
-	   SELECT wRatio, wBPlayTranRID, wAgentCodeIn FROM arch.vwBPlayTranAgent AS vbpta WHERE @sUseArch = 'Y'
+	   SELECT wRatio, wBPlayTranRID, wAgentCodeIn FROM arch.vwBPlayTranAgent AS vbpta WHERE @sUseArchBPlayTran = 'Y'
 	)
 	INSERT INTO #tmpBPlay ( RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wPlayType, wCapitalType, wCurrCode, wChipCode, wCustType, wRatio, wCommRate, wDrinkRate )
 	SELECT 

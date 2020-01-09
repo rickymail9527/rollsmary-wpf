@@ -8,7 +8,7 @@ namespace RollsMary.Data.DataContext.ReportContext {
         [DataMember]
         public string wFxRateStr {
             get {
-                if (wProcessType == "調配佣金" || wProcessType == "調配積分" || wProcessType == "積分折現" || wProcessType == "已過期月息積分" || wProcessType == "已過期電投積分") {
+                if (wProcessType == "調配佣金" || wProcessType == "調配積分" || wProcessType == "積分折現" || wProcessType == "已過期月息積分" || wProcessType == "已過期活動積分") {
                     return "";
                 } else {
                     return (wCurrCode) + (" 1 : ") + (wSettleCurrCode) + (" ") + (wFxRate ?? 1).ToString("#,##0.######");
@@ -28,8 +28,8 @@ namespace RollsMary.Data.DataContext.ReportContext {
                     return "積分折現";
                 } else if (wProcessType == "已過期月息積分") {
                     return "已過期月息積分";
-                } else if (wProcessType == "已過期電投積分") {
-                    return "已過期電投積分";
+                } else if (wProcessType == "已過期活動積分") {
+                    return "已過期活動積分";
                 } else {
                     return "";
                 }
@@ -48,7 +48,7 @@ namespace RollsMary.Data.DataContext.ReportContext {
                     return "Point to Cash";
                 } else if (wProcessType == "已過期月息積分") {
                     return "Month Int. Point Expire";
-                } else if (wProcessType == "已過期電投積分") {
+                } else if (wProcessType == "已過期活動積分") {
                     return "Telebet Point Expire";
                 } else {
                     return "";
@@ -82,6 +82,18 @@ namespace RollsMary.Data.DataContext.ReportContext {
         }
 
         [DataMember]
+        public string wMacau_HKD_WynnShareStr {
+            get {
+                if (wIsCardExp == 'Y' && wMacau_HKD_WynnShare != 0) {
+                    return (wMacau_HKD_WynnShare ?? 0).ToString(_formatString) + " *";
+                } else {
+                    return (wMacau_HKD_WynnShare ?? 0).ToString(_formatString);
+                }
+            }
+            set {; }
+        }
+
+        [DataMember]
         public string wMacau_HKD_NonShareStr {
             get {
                 if (wIsCardExp == 'Y' && wMacau_HKD_NonShare != 0) {
@@ -100,6 +112,18 @@ namespace RollsMary.Data.DataContext.ReportContext {
                     return (wMacau_CNY_Share ?? 0).ToString(_formatString) + " *";
                 } else {
                     return (wMacau_CNY_Share ?? 0).ToString(_formatString);
+                }
+            }
+            set {; }
+        }
+
+        [DataMember]
+        public string wMacau_CNY_WynnShareStr {
+            get {
+                if (wIsCardExp == 'Y' && wMacau_CNY_WynnShare != 0) {
+                    return (wMacau_CNY_WynnShare ?? 0).ToString(_formatString) + " *";
+                } else {
+                    return (wMacau_CNY_WynnShare ?? 0).ToString(_formatString);
                 }
             }
             set {; }

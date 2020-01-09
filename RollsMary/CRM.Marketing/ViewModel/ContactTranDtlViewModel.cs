@@ -873,7 +873,7 @@ namespace CRM.Marketing.ViewModel {
             } else if (string.IsNullOrEmpty(ContactTranResultData.wDeptCd)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wDepartment)));
                 return false;
-            } else if (SelectedCategoryItems == null) {
+            } else if (SelectedCategoryItems == null || SelectedCategoryItems?.Count() <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtType)));
                 return false;
             } else if (string.IsNullOrEmpty(ContactTranResultData.wRegion)) {
@@ -950,10 +950,17 @@ namespace CRM.Marketing.ViewModel {
 
         private void OnDownloadDocumentCmd(object pRecord) {
             MarketingService.GetDocumentByRefTable_MarketingResult _rec = pRecord as MarketingService.GetDocumentByRefTable_MarketingResult;
+            //var dialog = new SaveFileDialog {
+            //    DefaultExt = "." + _rec.wDocExt,
+            //    Filter = "JPG Images|*.jpg|Png Image (.png)|*.png ",
+            //    FilterIndex = 1
+            //};
+            // 2019-04-16: OP#27288，docx的檔案下載後會變成.jpg
             var dialog = new SaveFileDialog {
                 DefaultExt = "." + _rec.wDocExt,
-                Filter = "JPG Images|*.jpg|Png Image (.png)|*.png ",
-                FilterIndex = 1
+                Filter = string.IsNullOrWhiteSpace(_rec.wDocExt) ? string.Empty : $"*.{_rec.wDocExt}|*.{_rec.wDocExt}",
+                FilterIndex = 1,
+                FileName = _rec.wDocName //默认文件名
             };
             if (dialog.ShowDialog() ?? false) {
                 //WriteableBitmap _wb = new WriteableBitmap((grdImage.Background as ImageBrush).ImageSource as BitmapSource);
@@ -1267,6 +1274,14 @@ namespace CRM.Marketing.ViewModel {
                     }
 
                     //UcDateVMFrom.IsShowTime = UcDateVMTo.IsShowTime = ContactTranResultData.wIsFullDay == 'N';
+                    break;
+                case "wDateFrom":
+                    if ((ContactTranResultData.wDateFrom == DateTime.MinValue ? default(DateTime?) : ContactTranResultData.wDateFrom) == null)
+                        ContactTranResultData.wDateFrom = DateTime.Now;
+                    break;
+                case "wDateTo":
+                    if ((ContactTranResultData.wDateTo == DateTime.MinValue ? default(DateTime?) : ContactTranResultData.wDateTo) == null)
+                        ContactTranResultData.wDateTo = DateTime.Now;
                     break;
                 default:
                     break;

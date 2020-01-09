@@ -46,8 +46,17 @@ BEGIN
 	--SET @pFmDate = ISNULL(@pFmDate, '1900-01-01')
 	--SET @pToDate = ISNULL(@pToDate, '2099-12-31')
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFmDate, '1900-01-01'))
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFmDate, '1900-01-01'))
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheChipTran VARCHAR(1);
+
+	SET @sTable = 'eChipTran';
+	SET @sDateTime = ISNULL(@pFmDate, '1900-01-01') ;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheChipTran OUTPUT;
 
 	IF @pPageSize <= 0
 		SET @pPageSize = 0;
@@ -203,7 +212,7 @@ BEGIN
 			wFxRate,
 			wToken,
 			wIOURefNo 
-		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArch = 'Y'
+		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
 		),
 	cteChipTran
 	AS (

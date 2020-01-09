@@ -272,6 +272,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     // __ServiceChoiceCB.SelectedItem = __ServiceChoiceCB.ItemList[0];
                 }
 
+
                 return __AgentIdentityListVM;
 
             }
@@ -393,15 +394,16 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 switch (_AuthIdentityKey) {
                     case "AGENT":
-                        LoadMAgent(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
-                        IsNickNameEnabled = true;
+                        LoadMAgent(ParamIn.bType == "POKER" ? ParamIn.bAgentCodeIn : curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
+
+                        OnMDTypeChange();
                         break;
                     case "MDBOSS":
                         LoadAuth();
-                        IsNickNameEnabled = true;
+                        OnMDTypeChange();
                         break;
                     default:
-                        IsNickNameEnabled = false;
+                        OnMDTypeChange();
                         break;
                 }
             }
@@ -415,6 +417,65 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 Set(() => IsNickNameEnabled, ref _IsNickNameEnabled, value);
             }
         }
+
+        private bool _serviceTouchInvisible = false;
+
+        public bool serviceTouchInvisible {
+            get { return _serviceTouchInvisible; }
+            set {
+                Set(() => serviceTouchInvisible, ref _serviceTouchInvisible, value);
+            }
+        }
+
+
+
+        private bool _IsEnableFollowContactRemark = false;
+
+        public bool IsEnableFollowContactRemark {
+            get { return _IsEnableFollowContactRemark; }
+            set {
+                Set(() => IsEnableFollowContactRemark, ref _IsEnableFollowContactRemark, value);
+            }
+        }
+
+        private bool _CommunicationVisible = true;
+
+        public bool CommunicationVisible {
+            get { return _CommunicationVisible; }
+            set {
+                Set(() => CommunicationVisible, ref _CommunicationVisible, value);
+            }
+        }
+
+        private bool _CommunicationInvisible = false;
+
+        public bool CommunicationInvisible {
+            get { return _CommunicationInvisible; }
+            set {
+                Set(() => CommunicationInvisible, ref _CommunicationInvisible, value);
+            }
+        }
+
+
+
+        private bool _serviceTouchVisible = true;
+
+        public bool serviceTouchVisible {
+            get { return _serviceTouchVisible; }
+            set {
+                Set(() => serviceTouchVisible, ref _serviceTouchVisible, value);
+            }
+        }
+
+        private bool _isMeetUpAgentTypeEnalbed = false;
+
+        public bool isMeetUpAgentTypeEnalbed {
+            get { return _isMeetUpAgentTypeEnalbed; }
+            set {
+                Set(() => isMeetUpAgentTypeEnalbed, ref _isMeetUpAgentTypeEnalbed, value);
+            }
+        }
+
 
         private string _OrgNickName = "";
 
@@ -603,8 +664,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
 
-        private ObservableCollection<GetAgentTypeRatioResult> __agentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>();
-        public ObservableCollection<GetAgentTypeRatioResult> AgentTypeRatioList {
+        private ObservableCollection<GetMDContactNotesAgentTypeRatioResult> __agentTypeRatioList = new ObservableCollection<GetMDContactNotesAgentTypeRatioResult>();
+        public ObservableCollection<GetMDContactNotesAgentTypeRatioResult> AgentTypeRatioList {
             get { return __agentTypeRatioList; }
             set {
                 Set(() => AgentTypeRatioList, ref __agentTypeRatioList, value);
@@ -717,10 +778,20 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 FunctionCd = ViewModelCode.PLACEV2TRAVEL;
 
+            } else if (ParamIn.bType == "POKER") {
+                IsShowCheckInList = false;
+                IsShowTravelEdit = true;
 
+                LoadMDContactNotesByRefID(ParamIn.bRowID, ParamIn.bRefTable);
 
+                AgentDtlResult = new GetAgent_ByKeyResult();
+                LoadMAgent(ParamIn.bAgentCodeIn);
 
+                //   Load_AgentTypeRatio(ParamIn.bAgentCodeIn);
 
+                //   LoadMDFollowList(ParamIn.bAgentCodeIn);
+
+                FunctionCd = ViewModelCode.PLACEV2MEETUP;
 
             }
             base.Set_ViewModel();
@@ -882,6 +953,53 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+        private async void LoadMDContactNotesByRefID(long RefRID, string RefTable) {
+
+            try {
+                MDContactNotesData = new GetMDContactNotesByRollTranNoResult();
+                GetMDContactNotesByRefRIDRt _rt = new GetMDContactNotesByRefRIDRt() {
+                    pRefRID = RefRID,
+                    pRefTable = RefTable
+                };
+                GetMDContactNotesByRefRIDRp _u = await __repository.GetMDContactNotesByRefRID(_rt);
+                if (_u.msg == "OK") {
+                    AuthIdentityKey = "";
+
+                    if (_u.wRecordCount > 0) {
+                        MDContactNotesData = new GetMDContactNotesByRollTranNoResult() {
+                            RowID = _u.wLst.FirstOrDefault().RowID,
+                            wRollTranNo = _u.wLst.FirstOrDefault().wRollTranNo,
+                            wAgentType = _u.wLst.FirstOrDefault().wAgentType,
+                            wContactRemark = _u.wLst.FirstOrDefault().wContactRemark,
+                            wOnSiteContactBy = _u.wLst.FirstOrDefault().wOnSiteContactBy,
+                            wOnSiteContactByCName = _u.wLst.FirstOrDefault().wOnSiteContactByCName,
+                            wFollowBy = _u.wLst.FirstOrDefault().wFollowBy,
+                            wFollowByCName = _u.wLst.FirstOrDefault().wFollowByCName,
+                            wUpdBy = _u.wLst.FirstOrDefault().wUpdBy,
+                            wUpdByCName = _u.wLst.FirstOrDefault().wUpdByCName,
+                            wUpdDt = _u.wLst.FirstOrDefault().wUpdDt,
+                            wOnSiteRemark = _u.wLst.FirstOrDefault().wOnSiteRemark,
+                            wAuthIdentity = _u.wLst.FirstOrDefault().wAuthIdentity,
+                            wMDAgentType = _u.wLst.FirstOrDefault().wMDAgentType
+
+                        };
+
+                        AuthIdentityKey = MDContactNotesData.wAuthIdentity;
+                        MeetUpAgentTypeKey = MDContactNotesData.wMDAgentType;
+                    }
+                    LoadMDContactNotesDtl(new GetMDContactNotesDtlLstRt {
+
+                        pRefRowID = MDContactNotesData.RowID
+                    });
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+            }
+        }
+
+
         public async void LoadMAgent(string AgentCodeIn) {
             GetAgent_ByKeyRp _rp = await __repository.GetAgent_ByKey(null, AgentCodeIn);
 
@@ -927,16 +1045,49 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         private void OnMDTypeChange() {
 
-            if (SelectedMDType == "A") {
+            if (_AuthIdentityKey == "CLIENT") {
 
+                serviceTouchVisible = false;
+                serviceTouchInvisible = true;
+                CommunicationInvisible = true;
+                CommunicationVisible = false;
+                IsNickNameEnabled = false;
+                isMeetUpAgentTypeEnalbed = false;
+                IsShowFollow = true;
+                IsShowStay = false;
+                IsEnableFollowContactRemark = false;
+
+            } else if (SelectedMDType == "A") {
                 IsShowStay = true;
                 IsShowFollow = false;
+                IsEnableFollowContactRemark = false;
+                serviceTouchVisible = true;
+                serviceTouchInvisible = false;
+                CommunicationInvisible = false;
+                CommunicationVisible = true;
+                if (_AuthIdentityKey == "AGENT" || _AuthIdentityKey == "MDBOSS") {
+                    IsNickNameEnabled = true;
+
+                } else {
+                    IsNickNameEnabled = false;
+                }
+                isMeetUpAgentTypeEnalbed = true;
                 SwitchedCommStr = string.Empty;
-
             } else {
-
                 IsShowStay = false;
                 IsShowFollow = true;
+                IsEnableFollowContactRemark = true;
+                serviceTouchVisible = true;
+                serviceTouchInvisible = false;
+                CommunicationInvisible = false;
+                CommunicationVisible = true;
+                if (_AuthIdentityKey == "AGENT" || _AuthIdentityKey == "MDBOSS") {
+                    IsNickNameEnabled = true;
+
+                } else {
+                    IsNickNameEnabled = false;
+                }
+                isMeetUpAgentTypeEnalbed = true;
                 MeetUpReasonCBStr = string.Empty;
 
             }
@@ -1004,18 +1155,23 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
 
             GetMDContactNotesLstResult _model = new GetMDContactNotesLstResult();
-            if (curGetRollTranInForPlaceByCageV2 != null) {
+            var _IsEditByMDFollow = 'N';
+            if (curGetRollTranInForPlaceByCageV2 != null || ParamIn.bType == "POKER") {
                 _model.RowID = MDContactNotesData == null ? 0 : MDContactNotesData.RowID;
                 _model.wMDContactRID = MDContactNotesData == null ? 0 : MDContactNotesData.RowID;
                 _model.wMDUpdBy = this.UpdateUserRid ?? 0;
-                _model.wAgentType = curGetRollTranInForPlaceByCageV2.wAgentType;
+                _model.wAgentType = ParamIn.bType == "POKER" ? AgentDtlResult.wAgentType : curGetRollTranInForPlaceByCageV2.wAgentType;
                 _model.wFieldIdentity = string.Empty;
                 _model.wAuthIdentity = AuthIdentityKey;
                 _model.wContactRemark = MDContactNotesData.wContactRemark ?? string.Empty;
                 _model.wOnSiteRemark = MDContactNotesData.wOnSiteRemark ?? string.Empty;
-                _model.wTranNo = curGetRollTranInForPlaceByCageV2.wTranNo;
+                _model.wTranNo = ParamIn.bType == "POKER" ? "" : curGetRollTranInForPlaceByCageV2.wTranNo;
                 _model.wIsValid = pIsValid;
                 _model.wMDAgentType = MeetUpAgentTypeKey;
+                _model.wRefRID = ParamIn.bType == "POKER" ? ParamIn.bRowID : 0;
+                _model.wRefTable = ParamIn.bType == "POKER" ? ParamIn.bRefTable : "";
+
+
                 //改為現在SELECT 了 MD 駐場接觸, 就用SAVE 的經手人 放進去,
                 // MD 原跟進接觸 同一樣
                 // 用SAVE 資料的經手人 密碼 去UPDATE
@@ -1025,6 +1181,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 } else {
                     _model.wOnSiteContactBy = MDContactNotesData.wOnSiteContactBy;
                     _model.wMDFollowBy = _model.wMDUpdBy;
+                    _IsEditByMDFollow = 'Y';
                 }
                 //_model.wOnSiteContactBy = _model.wMDUpdBy ?? 0;
                 //_model.wMDFollowBy = _model.wMDFollowBy ?? 0;
@@ -1047,6 +1204,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 }
 
                 // 轉介原跟進
+                MDContactNotesDtlLst.Where(r => r.wCategory == "MD_TRANFOLLOW").ToList().ForEach(r => r.wValue = "N"); //reset 
                 MDContactNotesDtlLst.Where(r => r.wOption == ReferralFollowKey).ToList().ForEach(r => r.wValue = "Y");
                 //服務接觸
                 foreach (var item in ServiceChoiceCB.ItemList) {
@@ -1074,6 +1232,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             _rt.pLst = pLst.ToArray();
             _rt.pDltLst = pDtlLst.ToArray();
             _rt.bActionType = _model.wMDContactRID == 0 ? 'I' : 'U';
+            _rt.pIsEditbyMDFollow = _IsEditByMDFollow;
             _rt.bMainCompNo = LoginInfo.wCompMainNo;
 
             try {
@@ -1233,6 +1392,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
         private void OnSaveMDContactCommand() {
+            if (!SaveMDContactValidation()) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData);
+                return;
+            }
+
+
             Check_ActionCodeProcess("EDIT", new ModelBase() {
                 bActionType = ActionType.EDIT
             }, ViewModelCode.PLACEV2MEETUP);
@@ -1285,11 +1450,13 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 } else if (IsNickNameEnabled == true && !Check_AgentNickname(AgentDtlResult.wNickName)) {
                     ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
                 } else {
-                     if (SaveMDContactValidation()) {
+                    if (string.IsNullOrEmpty(MeetUpAgentTypeKey) && _AuthIdentityKey != "CLIENT") {
+                        ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
+                    } else if (SaveMDContactValidation()) {
                         SaveMDContact(
                             (
-                                (DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime) &&
-                                (!string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) || !string.IsNullOrEmpty(SwitchedCommCB.SelectItemStr))
+                              (ParamIn.bType == "POKER" ? true : (DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime))
+                               && (!string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) || !string.IsNullOrEmpty(SwitchedCommCB.SelectItemStr))
 
                             )
                             || SelectedMDType == "A") ? 'N' : 'Y');
@@ -1343,15 +1510,51 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
 
+        //private async void Load_AgentTypeRatio(string wAgentCodeIn) {
+        //    GetAgentTypeRatioRp __agentTypeRatioRp = new GetAgentTypeRatioRp();
+
+
+        //    __agentTypeRatioRp = await __repository.GetAgentTypeRatio(new GetAgentTypeRatioRt() {
+        //        pAgentCodeIn = wAgentCodeIn
+        //    });
+        //    if (__agentTypeRatioRp.wLst != null) {
+        //        AgentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
+        //        int wAgentCount, wGamblersCount;
+        //        wAgentCount = wGamblersCount = 0;
+        //        decimal wAgentCapital, wGamblersCapital;
+        //        wAgentCapital = wGamblersCapital = decimal.Zero;
+        //        if (AgentTypeRatioList.Any()) {
+        //            wAgentCount = AgentTypeRatioList.Sum(s => s.wAgentCount) ?? 0;
+        //            // wAgentCapital = AgentTypeRatioList.Sum(s => s.wAgentCapital) ?? 0;
+        //            wGamblersCount = AgentTypeRatioList.Sum(s => s.wGamblersCount) ?? 0;
+        //            //wGamblersCapital = AgentTypeRatioList.Sum(s => s.wGamblersCapital) ?? 0;
+        //        }
+
+        //        if (wAgentCount + wGamblersCount > 0) {
+        //            wAgentCountRatio = (int)(((decimal)wAgentCount / (decimal)(wAgentCount + wGamblersCount)) * 100);
+        //            wGamblersCountRatio = (100 - wAgentCountRatio);
+        //        }
+        //        //if (wAgentCapital + wGamblersCapital > 0) {
+        //        //    wAgentCapitalRatio = (int)((wAgentCapital / (wAgentCapital + wGamblersCapital)) * 100);
+        //        //    wGamblersCapitalRatio = (100 - wAgentCapitalRatio);
+        //        //}
+        //    }
+
+        //    wRatioStr = "[" + Lang.txtMDDetermine + "] " + Lang.wGamblersRatio + wGamblersCountRatio + "% | " + wAgentCountRatio + "%" + Lang.wAgentRatio;
+        //}
+
         private async void Load_AgentTypeRatio(string wAgentCodeIn) {
-            GetAgentTypeRatioRp __agentTypeRatioRp = new GetAgentTypeRatioRp();
+            GetMDContactNotesAgentTypeRatioRp __agentTypeRatioRp = new GetMDContactNotesAgentTypeRatioRp();
 
 
-            __agentTypeRatioRp = await __repository.GetAgentTypeRatio(new GetAgentTypeRatioRt() {
+            __agentTypeRatioRp = await __repository.GetMDContactNotesAgentTypeRatioAsync(new GetMDContactNotesAgentTypeRatioRt() {
                 pAgentCodeIn = wAgentCodeIn
             });
+
+
             if (__agentTypeRatioRp.wLst != null) {
-                AgentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
+                AgentTypeRatioList = new ObservableCollection<GetMDContactNotesAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
+
                 int wAgentCount, wGamblersCount;
                 wAgentCount = wGamblersCount = 0;
                 decimal wAgentCapital, wGamblersCapital;
@@ -1380,7 +1583,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             var _agendCodein = "";
 
             GetAgentAuthByCodeInRp _rp = await __repository.GetAgentAuthByCodeInAsync(new GetAgentAuthByCodeInRt {
-                pAgentCodeIn = curGetRollTranInForPlaceByCageV2.wAgentCodeIn,
+                pAgentCodeIn = ParamIn.bType == "POKER" ? ParamIn.bAgentCodeIn : curGetRollTranInForPlaceByCageV2.wAgentCodeIn,
                 pType = ""
             });
 
@@ -1398,15 +1601,18 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
         private bool SaveMDContactValidation() {
+            if (_AuthIdentityKey == "CLIENT") {
+                return true;
+            }
             if (SelectedMDType == "A") {
                 if (/*string.IsNullOrEmpty(AuthIdentityKey) ||*/
-                    (string.IsNullOrEmpty(AgentDtlResult.wNickName) && (IsNickNameEnabled) ) ||
-                //    string.IsNullOrEmpty(MeetUpReasonCBStr) ||
+                    (string.IsNullOrEmpty(AgentDtlResult.wNickName) && (IsNickNameEnabled)) ||
+                    //    string.IsNullOrEmpty(MeetUpReasonCBStr) ||
                     string.IsNullOrEmpty(MeetUpReasonCB.SelectItemStr) ||
                     string.IsNullOrEmpty(ReferralFollowKey) ||
                     string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) ||
                     string.IsNullOrEmpty(SwitchedCommCB.SelectItemStr) ||
-                    string.IsNullOrEmpty(MDContactNotesData.wOnSiteRemark) 
+                    string.IsNullOrEmpty(MDContactNotesData.wOnSiteRemark)
                     )
                     return false;
             } else {
@@ -1428,4 +1634,3 @@ namespace RollsMary.Place.ViewModel.PopUp {
     }
 
 }
-

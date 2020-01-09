@@ -9,14 +9,12 @@
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:providers="clr-namespace:CRM.Booking.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
     <DockPanel MinHeight="400">
         <DockPanel.Resources>
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
-                <providers:FerryTicketTypeCompleteSuggestionProvider x:Key="FerryTicketTypeCompleteSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -67,12 +65,13 @@
                                 <editors:AutoCompleteTextBox
                                     Width="220"
                                     Height="26"
+                                    Margin="5,0,0,0"
                                     HorizontalAlignment="Left"
                                     CharacterCasing="Upper"
                                     DisplayMember="Title"
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
-                                    Provider="{StaticResource ResourceKey=FerryTicketTypeCompleteSuggestionProvider}"
+                                    Provider="{Binding TicketTypeLst, Mode=OneWay, Converter={OptionSuggestionProvider}}"
                                     Text="{Binding TicketTypeName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
@@ -83,6 +82,19 @@
                                             ValidatesOnDataErrors="True" />
                                     </editors:AutoCompleteTextBox.SelectedItem>
                                 </editors:AutoCompleteTextBox>
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.txtCalculateCost}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="230"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding FerryCostWayLst}"
+                                    SelectedValue="{Binding CostWay, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
                             </StackPanel>
                             <StackPanel
                                 IsEnabled="{Binding IsActive}"
@@ -153,7 +165,7 @@
                             <StackPanel
                                 IsEnabled="{Binding IsActive}"
                                 Orientation="Horizontal"
-                                Visibility="{Binding IsType1, Converter={StaticResource VisiblityConverter}}">
+                                Visibility="{Binding IsShowRoute, Converter={StaticResource VisiblityConverter}}">
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wRoute}" />
                                     <Run Foreground="Red" Text="*" />

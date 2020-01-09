@@ -1,9 +1,10 @@
-﻿using System;
+﻿using RollsMary.Share.Models;
+using System;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class GetRptTaskSheetRt : BaseListRt {
+    public class GetRptTaskSheetRt : BaseRt {
         [DataMember]
         public string pDeptCd { get; set; }
         [DataMember]

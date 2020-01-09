@@ -7,35 +7,39 @@ CREATE PROCEDURE [spq].[GetRptAgentLevelInfo](
     /*
 		版面:		 戶口身份級別報表
 		Remark:		
-		exec [spq].[GetRptAgentLevelInfo] '2014-03-01 00:00:00','2016-03-01 23:59:59', '', '1000010180','N'
+		exec [spq].[GetRptAgentLevelInfo] '2014-03-01 00:00:00','2016-03-01 23:59:59', '', '1000010180','N',0,'N'
 	*/
 	@pFCreateDate AS			DATETIME2,
 	@pTCreateDate AS			DATETIME2,
 	@pLineGrp     AS            NVARCHAR(10),
 	@pAgentCodeIn AS            VARCHAR(14),
-	@pIncludeAll  AS			VARCHAR(1)			-- 'N' - status='A' only
+	@pIncludeAll  AS			VARCHAR(1),			-- 'N' - status='A' only
+	@pCompNo	  AS			int,
+	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
 WITH RECOMPILE
 AS
 BEGIN
 	SET NOCOUNT ON
 	--dbml
-	/*
-	DECLARE @sRtnList TABLE (
-		wCreateDate			datetime2(7) not null,
-		wAgentCode_Display	nvarchar(60),
-		wCName				nvarchar(60),
-		wAccountTypeTitle	nvarchar(100),
-		wIsShare			char(1),
-		wIsShareInt			char(1),
-		wIsDirectCreditAcc	char(1),
-		wIsRoveAmt			char(1),
-		wMarketLevelTypeTitle	nvarchar(100),
-		wAgentType				nvarchar(100)
+	
+/*	DECLARE @sRtnList TABLE (
+		[wCreateDate] datetime2(7), 
+		[wAgentCodeIn] varchar(14),
+		[wCompanyCName] nvarchar(30),
+		[wAgentCode_Display] nvarchar(30), 
+		[wCName] nvarchar(50),
+		[wAccountTypeTitle] nvarchar(50), 
+		[wIsShare] varchar(1), 
+		[wIsShareInt] varchar(1), 
+		[wIsDirectCreditAcc] char(1), 
+		[wIsRoveAmt] varchar(1), 
+		[wMarketLevelTypeTitle] varchar(5), 
+		[wAgentType] nvarchar(50),
+		[wProvince] nvarchar(50)
 	);
-	SELECT * FROM @sRtnList
-	RETURN
-	*/
+	RETURN SELECT * FROM @sRtnList;   --*/
+	
 
 
 	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
@@ -45,7 +49,7 @@ BEGIN
 		wAgentCodeIn VARCHAR(14),
 		wLvlAgentCodeIn VARCHAR(14),
 		wAgentCode_Display NVARCHAR(50),
-		wAgentCName NVARCHAR(30),
+		wAgentCName NVARCHAR(50),
 		wSort1 NVARCHAR(20),
 		wSort2 NVARCHAR(20),
 		wSort3 NVARCHAR(20),
@@ -115,18 +119,20 @@ BEGIN
     		(@pAgentCodeIn = '' OR ab.wAgentCodeIn = @pAgentCodeIn) 
 		GROUP BY ab.wAgentCodeIn
 	)
-
-	SELECT m.wCreateDate, m.wAgentCode_Display, m.wCName, luAccountType.wTitle AS wAccountTypeTitle,
+	SELECT m.wCreateDate, m.wAgentCodeIn, c.wCName AS wCompanyCName, m.wAgentCode_Display, m.wCName, luAccountType.wTitle AS wAccountTypeTitle,
 			(CASE WHEN ISNULL(b.wCapitalAmt, 0) > 0 THEN 'Y' ELSE 'N' END) AS wIsShare,
 			(CASE WHEN ISNULL(b.wMthInterestAmt, 0) > 0 THEN 'Y' ELSE 'N' END) AS wIsShareInt,
 			ISNULL(m.wIsDirectCreditAcc,'N') AS wIsDirectCreditAcc,
 			(CASE WHEN (ISNULL(b.wStoreCashChip, 0) + ISNULL(b.wMthInterestAmt, 0) >10000000) THEN 'Y' ELSE 'N' END) AS wIsRoveAmt,
-			ISNULL(luMarketLevelType.wTitle,N'') AS wMarketLevelTypeTitle,
-			wAgentType=mlu.wTitle
+			CASE WHEN ISNULL(mi.wValue,'N') = 'Y' THEN 'STAR' ELSE 'EMPTY' END  AS wMarketLevelTypeTitle,
+			wAgentType=mlu.wTitle,
+			country.wCName + (CASE WHEN (m.wNationality = 'CHN') THEN ISNULL(cd_Pro.wCName, '') + ISNULL(cd_Pro.wCSuffix, '') + ISNULL(cd_City.wCName, '') + ISNULL(cd_City.wCSuffix, '') + 
+			    				     ISNULL(cd_Coun.wCName, '') + ISNULL(cd_Coun.wCSuffix, '') + ISNULL(cd_Street.wCName, '') + ISNULL(cd_Street.wCSuffix, '') ELSE '' END) AS wProvince
 	FROM mAgent m WITH (NOLOCK)
 	LEFT JOIN #sTmpShareLevelList s ON s.wAgentCodeIn=m.wAgentCodeIn
 	LEFT JOIN cteChipBBal b ON b.wAgentCodeIn = m.wAgentCodeIn
 	LEFT JOIN mAgentExt e WITH (NOLOCK) ON e.wAgentCodeIn = m.wAgentCodeIn
+	LEFT JOIN mAgentIdentity mi WITH (NOLOCK) ON mi.wAgentCodeIn = m.wAgentCodeIn AND mi.wType = 'STAR'
 	LEFT JOIN mLookUp luAccountType WITH (NOLOCK)
 		ON m.wAccountType = luAccountType.wCode
 			AND luAccountType.wType = 'AGENT_ACCT_TYPE'
@@ -137,11 +143,23 @@ BEGIN
 			AND luMarketLevelType.wActive = 'Y'
 	-- LEFT JOIN #sAgentTypeRatioLst tat on tat.wAgentCodeIn=m.wAgentCodeIn
 	LEFT JOIN dbo.mLookUp mlu WITH (NOLOCK) ON mlu.wType = 'AGENTTYPE' AND mlu.wCode = m.wAgentType
+	INNER JOIN dbo.mCompany c ON c.wCompNo = m.wCompNo
+	LEFT JOIN [dbo].[mCountry] country 
+		ON m.wNationality = country.wCountryCode
+	LEFT JOIN [dbo].[mCountryDtl] cd_Pro 
+		ON e.wProvinceCode = cd_Pro.wCountryDtlCode
+	LEFT JOIN [dbo].[mCountryDtl] cd_City 
+		ON e.wCityCode = cd_City.wCountryDtlCode
+	LEFT JOIN [dbo].[mCountryDtl] cd_Coun
+		 ON e.wCountyCode = cd_Coun.wCountryDtlCode
+	LEFT JOIN [dbo].[mCountryDtl] cd_Street 
+		ON e.wStreetCode = cd_Street.wCountryDtlCode
 	WHERE 
-	     (m.wStatus ='A' or @pIncludeAll = 'Y') and m.wStatus != 'H' and m.wType='AGENT' And m.wAgentLevel >1   And m.wIsShareGrp!='Y' 
+	     (m.wStatus ='A' or @pIncludeAll = 'Y' OR @pIncludeInactiveAccount='Y') and m.wStatus != 'H' and m.wType='AGENT' And m.wAgentLevel >1   And m.wIsShareGrp!='Y' 
 		 And m.wCreateDate >= @pFCreateDate and m.wCreateDate <= @pTCreateDate 
 		 And (s.wLvlAgentCodeIn = @pAgentCodeIn or @pAgentCodeIn = '')
 		 AND (@pLineGrp = '' OR m.wLineGrp = @pLineGrp OR m.wViewGrp = @pLineGrp)	--20170516 R#30577 加上wLineGrp處理
+		 AND (@pCompNo = 0 OR m.wCompNo = @pCompNo)
 	ORDER BY 
     	s.wSort1, s.wSort2, s.wSort3, m.wSort1, m.wSort2, m.wSort3,m.wAgentCode
 

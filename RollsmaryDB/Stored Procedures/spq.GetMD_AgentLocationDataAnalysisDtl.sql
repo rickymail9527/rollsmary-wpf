@@ -193,8 +193,24 @@ AS
                         AND sp.wCageCodeIn = @sDefaultMainCageCodeIn
                         AND sp.wYear = LEFT(@sCurYearMth, 4);
 
-        DECLARE @sUseArch VARCHAR(1)
-        SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+        --DECLARE @sUseArch VARCHAR(1)
+        --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sCurYearMth, '01'))
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArcheIOUTran VARCHAR(1),
+				@sUseArcheTeamMembers VARCHAR(1);			
+
+		SET @sTable = 'eTeamMembers';
+		SET @sDateTime = CONCAT(@sCurYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheTeamMembers OUTPUT;
+
+		SET @sTable = 'eIOUTran';
+		SET @sDateTime = ISNULL(@sCurMonthEndDate, '1900-01-01');
+		EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+							@pDateTime = @sDateTime,  -- varchar(20)
+							@pUseArch =  @sUseArcheIOUTran OUTPUT;
 
      --獲取所有組員
         ;WITH    cteTeam
@@ -244,7 +260,7 @@ AS
                             mt.wName ,
                             mt.wLocation
                     FROM    arch.vwTeamMembers AS vtm WITH ( NOLOCK )
-                            INNER JOIN dbo.mTeam mt ON @sUseArch = 'Y'
+                            INNER JOIN dbo.mTeam mt ON @sUseArcheTeamMembers = 'Y'
                                                         AND ( mt.wOrgRID = vtm.wTeamRID
                                                          AND mt.wDeptRID = 28
                                                        )
@@ -518,7 +534,7 @@ AS
                                 INNER JOIN dbo.eIOUTran iou WITH ( NOLOCK ) ON tala.wAgentCodeIn = iou.wAgentCodeIn
                                                               AND iou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO','PO' )
                                                               AND ( iou.wLastSettleDate > @sCurMonthEndDate
                                                               OR iou.wStatus = 'O'
                                                               )
@@ -537,7 +553,7 @@ AS
                                            @sCurMonthEndDate)
                                   - ISNULL(aiou.wCreditDay, 0) + 1 ) AS wDayPassed
                        FROM     #sTmpAgentListAmt tala
-                                INNER JOIN arch.vwIOUTran aiou WITH ( NOLOCK ) ON dbo.fnGetUseArch(ISNULL(@sCurMonthEndDate, '1900-01-01')) = 'Y'
+                                INNER JOIN arch.vwIOUTran aiou WITH ( NOLOCK ) ON @sUseArcheIOUTran = 'Y'
 															  AND tala.wAgentCodeIn = aiou.wAgentCodeIn
                                                               AND aiou.wTranType IN (
                                                               'SO', 'IO',
@@ -565,7 +581,7 @@ AS
                                 INNER JOIN dbo.eSpecialIOUTran iousp WITH ( NOLOCK ) ON tala.wAgentCodeIn = iousp.wAgentCodeIn
                                                               AND iousp.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO' )
+                                                              'CIO','PO' )
                                                               AND ( iousp.wLastSettleDate > @sCurMonthEndDate
                                                               OR iousp.wStatus = 'O'
                                                               )
@@ -666,7 +682,8 @@ AS
                                            + wRealOutstanding_CIO_OD
                                            + wOutstanding_CH_OD
                                            + wRealOutstanding_Y_OD
-                                           + wRealOutstanding_F_OD), 0) AS wTTLOutstanding_OD　-- 總過期
+                                           + wRealOutstanding_F_OD
+										   + wRealOutstanding_POKER_OD), 0) AS wTTLOutstanding_OD　-- 總過期
                        FROM     dbo.mAgentCredit mac
                        WHERE    ( ( @sIsCurrent = 'Y'
                                     AND mac.wType = 'LIVE'
@@ -793,6 +810,8 @@ AS
             DROP TABLE #sAgentFollow;
 
     END;
+
+
 
 
 GO

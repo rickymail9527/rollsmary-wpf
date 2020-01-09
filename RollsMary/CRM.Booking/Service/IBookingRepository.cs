@@ -52,7 +52,9 @@ namespace CRM.Booking.Service {
         #region 警察開路
         ActionBookingLeadingRp ActionBookingLeading(ActionBookingLeadingRt pRt, ActionType pType);
 
-        GetBookingLeadingRp GetBookingLeading(GetBookingLeadingRt pRt);
+        GetBookingLeadingByBookingRidRp GetBookingLeadingByBookingRid(GetBookingLeadingByBookingRidRt pRt);
+
+        GetBookingLeadingByTravelPkgRidRp GetBookingLeadingByTravelPkgRid(GetBookingLeadingByTravelPkgRidRt pRt);
 
         GetBookingLeadingLstRp GetBookingLeadingLst(GetBookingLeadingLstRt pRt);
         #endregion
@@ -60,9 +62,9 @@ namespace CRM.Booking.Service {
         #region 導遊
         ActionBookingTourRp ActionBookingTour(ActionBookingTourRt pRt, ActionType pType);
 
-        GetBookingTourGuideRp GetBookingTourGuide(GetBookingTourGuideRt pRt);
+        GetBookingTourGuideByBookingRidRp GetBookingTourGuideByBookingRid(GetBookingTourGuideByBookingRidRt pRt);
 
-        GetBookingTourDetailsByPackageIdRp GetBookingTourByTravelPkgRid(GetBookingTourDetailsByPackageIdRt pRt);
+        GetBookingTourGuideByTravelPkgRidRp GetBookingTourGuideByTravelPkgRid(GetBookingTourGuideByTravelPkgRidRt pRt);
 
         GetBookingTourGuideLstRp GetBookingTourGuideLst(GetBookingTourGuideLstRt pRt);
         #endregion
@@ -84,9 +86,11 @@ namespace CRM.Booking.Service {
         #region 流動登機
         ActionCheckInServiceRp ActionCheckInService(ActionCheckInServiceRt pRt, ActionType pType);
 
-        GetCheckInServiceRp GetCheckinService(GetCheckInServiceRt pRt);
+        GetBookingCheckInServiceByBookingRidRp GetBookingCheckInServiceByBookingRid(GetBookingCheckInServiceByBookingRidRt pRt);
 
-        GetCheckInServiceLstRp GetCheckInServiceLst(GetCheckInServiceLstRt pRt);
+        GetBookingCheckInServiceByTravelPkgRidRp GetBookingCheckInServiceByTravelPkgRid(GetBookingCheckInServiceByTravelPkgRidRt pRt);
+
+        GetBookingCheckInServiceLstRp GetBookingCheckInServiceLst(GetBookingCheckInServiceLstRt pRt);
 
         GetCheckInPassengerLstRp GetCheckInPassengerLst(GetCheckInPassengerLstRt pRt);
 
@@ -97,7 +101,9 @@ namespace CRM.Booking.Service {
 
         ActionBookingPickUpRp ActionBookingPickUp(ActionBookingPickUpRt pRt, ActionType pType);
 
-        GetBookingPickUpRp GetBookingPickUp(GetBookingPickUpRt pRt);
+        GetBookingPickUpByBookingRidRp GetBookingPickUpByBookingRid(GetBookingPickUpByBookingRidRt pRt);
+
+        GetBookingPickUpByTravelPkgRidRp GetBookingPickUpByTravelPkgRid(GetBookingPickUpByTravelPkgRidRt pRt);
 
         GetBookingPickUpLstRp GetBookingPickUpLst(GetBookingPickUpLstRt pRt);
 
@@ -108,7 +114,7 @@ namespace CRM.Booking.Service {
 
         GetBookingHeliByBookingRidRp GetBookingHeliByBookingRid(GetBookingHeliByBookingRidRt pRt);
 
-        GetHeliDetailsByPackageIdRp GetHeliDetailsByTravelPkgRid(GetBookingHeliByTravelPkgRidRt pRt);
+        GetBookingHeliByTravelPkgRidRp GetBookingHeliByTravelPkgRid(GetBookingHeliByTravelPkgRidRt pRt);
 
         GetBookingHeliLstRp GetBookingHeliLst(GetBookingHeliLstRt pRt);
         #endregion
@@ -145,25 +151,26 @@ namespace CRM.Booking.Service {
         #region 私人飛機
         ActionBookingPrivatePlaneRp ActionBookingPrivatePlane(ActionBookingPrivatePlaneRt pRt, long pBookingRid, ActionType pType);
 
-        GetBookingPrivatePlaneRp GetBookingPrivatePlane(GetBookingPrivatePlaneRt pRt);
+        GetBookingPrivatePlaneByBookingRidRp GetBookingPrivatePlaneByBookingRid(GetBookingPrivatePlaneByBookingRidRt pRt);
+
+        GetBookingPrivatePlaneByTravelPkgRidRp GetBookingPrivatePlaneByTravelPkgRid(GetBookingPrivatePlaneByTravelPkgRidRt pRt);
 
         GetBookingPrivatePlaneLstRp GetBookingPrivatePlaneLst(GetBookingPrivatePlaneLstRt pRt);
 
         GetPrivatePlaneRouteDtlLstRp GetPrivatePlaneRouteDtlLst(GetPrivatePlaneRouteDtlLstRt pRt);
 
-        GetHotelRp GetHotel(GetHotelRt pRt);
         #endregion
 
         #region 簽證
         ActionBookingVisaRp ActionBookingVisa(ActionBookingVisaRt pRt, long pBookingRid, ActionType pType);
 
-        GetBookingVisaRp GetBookingVisa(GetBookingVisaRt pRt);
+        GetBookingVisaByBookingRidRp GetBookingVisaByBookingRid(GetBookingVisaByBookingRidRt pRt);
+
+        GetBookingVisaByTravelPkgRidRp GetBookingVisaByTravelPkgRid(GetBookingVisaByTravelPkgRidRt pRt);
 
         GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt);
 
         GetVisaCollectionRp GetVisaCollection(GetVisaCollectionRt pRt);
-
-        SetVisaCollectionRp SetVisaCollection(SetVisaCollectionRt pRt, ActionType pType);
         #endregion
 
         #region 旅遊套票
@@ -226,7 +233,7 @@ namespace CRM.Booking.Service {
 
         GetBookingHotelByBookingRidRp GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt);
 
-        GetRoomBookingLstByHotelRidRp GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt GetRoomBookingLstByHotelRidRt);
+        GetBookingRoomByBookingHotelRidRp GetBookingRoomByBookingHotelRid(GetBookingRoomByBookingHotelRidRt pRt);
 
         GetHotelBookingsByRequestRidRp GetHotelBookingsByRequestRid(GetHotelBookingsByRequestRidRt pRt);
 
@@ -236,25 +243,23 @@ namespace CRM.Booking.Service {
         #region 房間
         ActionRoomBookingDetailsRp ActionRoomBookingDetails(ActionRoomBookingDetailsRt pRt, ActionType pType);
 
-        GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt);
+        GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt pRt);
 
-        GetRoomBookingLstRp GetRoomBookingLst(GetRoomBookingLstRt pRt);
+        GetBookingRoomLstRp GetBookingRoomLst(GetBookingRoomLstRt pRt);
 
         GetRoomExpensesByRoomBookingIdRp GetRoomExpensesByRoomBookingId(GetRoomExpensesByRoomBookingIdRt pRt);
 
         GetHotelChangeCheckInListByRoomBookingRidRp GetHotelChangeCheckInListByRoomBookingRid(GetHotelChangeCheckInListByRoomBookingRidRt pRt);
 
-        GetRoomAllotmentDailyRecordRp GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt pRt);
+        GetHotelAllotmentDailyLstRp GetHotelAllotmentDailyLst(GetHotelAllotmentDailyLstRt pRt);
 
         SetRoomAllotmentDailyRecordRp SetRoomAllotmentDailyRecord(SetRoomAllotmentDailyRecordRt pRt, ActionType pType);
-
-        GetHotelAllotmentDailyRecordRp GetHotelAllotmentDailyRecord(GetHotelAllotmentDailyRecordRt pRt);
 
         GetRoomPricingDetailsByRoomIdAllotmentIdRp GetRoomPricingDetailsByRoomIdAllotmentId(GetRoomPricingDetailsByRoomIdAllotmentIdRt pRt);
 
         GetHotelDailyCheckInRecordByRoombookingIdRp GetHotelDailyCheckInRecordByRoombookingId(GetHotelDailyCheckInRecordByRoombookingIdRt pRt);
 
-        GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt);
+        GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentNoServiceCounterRt pRt);
 
         GetHotelRoomRp GetHotelRoom(GetHotelRoomRt pRt);
 
@@ -269,6 +274,8 @@ namespace CRM.Booking.Service {
         GetHotelDailyCheckInRecordRp GetHotelDailyCheckInRecordList(GetHotelDailyCheckInRecordListRt pRt);
 
         SetHotelDailyCheckInRecordRp SetHotelDailyCheckInRecord(SetHotelDailyCheckInRecordRt pRt, ActionType pType);
+
+        GetAllotmentRoomLstRp GetAllotmentRoomLst(GetAllotmentRoomLstRt pRt);
         #endregion
 
         #region 更改入住日期
@@ -326,11 +333,15 @@ namespace CRM.Booking.Service {
 
         GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt);
 
+        GetDeptReqRoomSummaryRp GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt);
+
         GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt);
 
-        GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt);
+        GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt);
 
-        GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt);
+        GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt);
+
+        GetRollingWinLossForDeptRoomRp GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt);
 
         GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt);
 
@@ -345,6 +356,18 @@ namespace CRM.Booking.Service {
         GetDeptReqRoomLogLstRp GetDeptReqRoomLogLst(GetDeptReqRoomLogLstRt pRt);
 
         GetDeptRequestRoomLstByAgentCodeRp GetDeptRequestRoomLstByAgentCode(GetDeptRequestRoomLstByAgentCodeRt pRt);
+
+        GetAgentPortraitForDeptRoomRp GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt);
+
+        GetDeptRoomActionLogByDeptRespRoomRidRp GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt);
+
+        GetDeptRoomOptionsRp GetDeptRoomOptions(GetDeptRoomOptionsRt pRt);
+
+        GetBookingHotelOfSunTripRp GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt);
+
+        SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt);
+
+        GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt);
         #endregion
 
         #region Cash Transfer

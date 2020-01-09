@@ -234,7 +234,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
 
             foreach (var x in AgentMDLst.GetChange()) {
-                if (__tmpAgentMDLst.Any(t => t.wAgentCodeIn == x.wAgentCodeIn) && x.RowID == 0)
+                if (__tmpAgentMDLst.Any(t => t.wAgentCodeIn == x.wAgentCodeIn && t.wType == x.wType) && x.RowID == 0)
                     duplicateAgentList += " " + x.wAgentCode_Display + " " + x.wCName + " ,";
             }
             if (!string.IsNullOrEmpty(duplicateAgentList)) {

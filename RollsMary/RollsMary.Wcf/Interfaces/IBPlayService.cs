@@ -134,5 +134,25 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/ExcelExport")]
         RollsMary.Wcf.ResponseModels.Report.GetExcelExportRp ExcelExport(RollsMary.Data.RequestModels.GetExcelExportRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranCommRateHistory")]
+        GetBPlayTranCommRateHistoryRp GetBPlayTranCommRateHistory(GetBPlayTranCommRateHistoryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranCommRateHistoryLst")]
+        GetBPlayTranCommRateHistoryLstRp GetBPlayTranCommRateHistoryLst(GetBPlayTranCommRateHistoryLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetBPlayTranCommRateHistory")]
+        SetBPlayTranCommRateHistoryRp SetBPlayTranCommRateHistory(SetBPlayTranCommRateHistoryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckCanBPlayMaxRatio")]
+        CheckCanBPlayMaxRatioRp CheckCanBPlayMaxRatio(CheckCanBPlayMaxRatioRt pRt);
     }
 }

@@ -20,8 +20,17 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFormDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFormDate)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheEvent VARCHAR(1);
+
+	SET @sTable = 'eEvent';
+	SET @sDateTime = @pFormDate;
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheEvent OUTPUT;
 
 	;WITH cteAllGiftTranRedemption AS (
 	   SELECT RowID, wCurDateTime, wAgentCodeIn, wEventDtlRid, wGiftRid, wValue, wUpdBy, wUpdDt, wIsVoid 
@@ -33,12 +42,12 @@ BEGIN
 	cteAllEvent AS (
 	   SELECT ee.wName, ee.RowID, ee.wStatus FROM dbo.eEvent AS ee WITH (NOLOCK)
 	   UNION ALL
-	   SELECT ve.wName, ve.RowID, ve.wStatus FROM arch.vwEvent AS ve WITH (NOLOCK) WHERE @sUseArch = 'Y'
+	   SELECT ve.wName, ve.RowID, ve.wStatus FROM arch.vwEvent AS ve WITH (NOLOCK) WHERE @sUseArcheEvent = 'Y'
 	),
 	cteAllEventDtl AS (
 		  SELECT wEventRid, RowID FROM dbo.eEventDtl AS eed WITH (NOLOCK)
 		  UNION ALL
-		  SELECT wEventRid, RowID FROM arch.vwEventDtl AS ved WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		  SELECT wEventRid, RowID FROM arch.vwEventDtl AS ved WITH (NOLOCK) WHERE @sUseArcheEvent = 'Y'
 	),
 	cteData
 	AS (

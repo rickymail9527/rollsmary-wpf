@@ -33,6 +33,8 @@ namespace RollsMary.Data.Infos.Report {
             string pLocation = "";
             string pLocationName = "";
             string pIsFromAPI = "";
+            string pIncludeInactiveAccount = "";
+
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pCompanies = __valCollect["pCompanies"].ToString();
@@ -54,6 +56,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pRollSource"] is string) pRollSource = __valCollect["pRollSource"].ToString();
             if (__valCollect["pIsFromAPI"] is string) pIsFromAPI = __valCollect["pIsFromAPI"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             __showReturn = pShowReturn;
 
@@ -62,7 +65,7 @@ namespace RollsMary.Data.Infos.Report {
             //IOU 借貸
             //*wcf start
             var _info = new ReportInfo();
-            List<GetRptMarkerTranResult> _markerDataLst = _info.GetMarkerTran2(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pIOUType, pRefNo, pLineGrp, pType, pRollSource, pLangCode);
+            List<GetRptMarkerTranResult> _markerDataLst = _info.GetMarkerTran2(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pIOUType, pRefNo, pLineGrp, pType, pRollSource, pLangCode, pIncludeInactiveAccount);
 
             langDict = new Dictionary<string, string>();
             List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "rMarkerTran");
@@ -122,7 +125,7 @@ namespace RollsMary.Data.Infos.Report {
 
             string _prevAgentCode = "";
             string _prevAgentName = "";
-
+            string _curCode = "";
             foreach (GetRptMarkerTranResult _r in _markerDataLst) {
                 _r.wTranTypeDesc = (_r.wRptType == "B") ? langDict["txtBFAmount"] + ":" : (_r.wRptType == "D") ? "" : (_r.wRptType == "S") ? langDict["txtBalance"] + ":" : "";
 
@@ -140,11 +143,11 @@ namespace RollsMary.Data.Infos.Report {
                     _r.wTranDate = _r.wTranDate.AddHours(-8).AddHours(__timeZoneDiff);
                     _r.wTranDate.AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime(_r.wTranDate)) ? 1 : 0);
                 }
-
-                if (_dict.ContainsKey(_r.wCurrCode)) {
-                    _dict[_r.wCurrCode].Add(_r);
+                _curCode = string.IsNullOrWhiteSpace(_r.wCurrCode) ? "" : _r.wCurrCode;
+                if (_dict.ContainsKey(_curCode)) {
+                    _dict[_curCode].Add(_r);
                 } else {
-                    _dict.Add(_r.wCurrCode, new List<GetRptMarkerTranResult>() { _r });
+                    _dict.Add(_curCode, new List<GetRptMarkerTranResult>() { _r });
                 }
             }
 
@@ -239,7 +242,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
                 foreach (KeyValuePair<string, List<GetRptMarkerTranResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     int _rowNum = _startRow;
 
                     _ws.Cells["E4"].Value = _itemLst.Key;

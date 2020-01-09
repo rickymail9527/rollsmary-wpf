@@ -11,8 +11,32 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchExpTran VARCHAR(1),
+				@sUseArchChipTran VARCHAR(1),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eExpTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eChipTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchChipTran OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllIOUTran AS (
 		SELECT wCompNo, wDate, wShift FROM dbo.eIOUTran AS eit
@@ -22,22 +46,22 @@ BEGIN
 	cteAllRollTran AS (
 		SELECT wCompNo, wDate, wShift FROM dbo.eRollTran AS eit
 		UNION ALL
-		SELECT wCompNo, wDate, wShift FROM arch.vwRollTran AS vit WHERE @sUseArch = 'Y'
+		SELECT wCompNo, wDate, wShift FROM arch.vwRollTran AS vit WHERE @sUseArchRollTran = 'Y'
 	),
 	cteAllRollTranDtl AS (
 		SELECT wCompNo, wDate, wShift FROM dbo.eRollTranDtl AS eit
 		UNION ALL
-		SELECT wCompNo, wDate, wShift FROM arch.vwRollTranDtl AS vit WHERE @sUseArch = 'Y'
+		SELECT wCompNo, wDate, wShift FROM arch.vwRollTranDtl AS vit WHERE @sUseArchRollTran = 'Y'
 	),
 	cteAllChipTran AS (
 		SELECT wCompNo, wDate, wShift FROM dbo.eChipTran AS eit
 		UNION ALL
-		SELECT wCompNo, wDate, wShift FROM arch.vwChipTran AS vit WHERE @sUseArch = 'Y'
+		SELECT wCompNo, wDate, wShift FROM arch.vwChipTran AS vit WHERE @sUseArchChipTran = 'Y'
 	),
 	cteAlleExpTran AS (
 		SELECT wCompNo, wDate, wShift FROM dbo.eExpTran AS eit
 		UNION ALL
-		SELECT wCompNo, wDate, wShift FROM arch.vwExpTran AS vit WHERE @sUseArch = 'Y'
+		SELECT wCompNo, wDate, wShift FROM arch.vwExpTran AS vit WHERE @sUseArchExpTran = 'Y'
 	)
 	SELECT
 		c.wCompNo, c.wCName,

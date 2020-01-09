@@ -20,6 +20,8 @@ namespace RollsMary.Data.Infos.Master {
     public class MasterInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string crmconnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
+        private string sunerpconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string sunerprptconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
         public List<GetCurrencyRateResult> GetCurrencyRate(GetCurrencyRateRt pRt, ref string pMsg) {
             List<GetCurrencyRateResult> _rtnList = null;
             try {
@@ -49,17 +51,19 @@ namespace RollsMary.Data.Infos.Master {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    List<GetCurrencyRateResult> _lst = new List<GetCurrencyRateResult>();
-                    _lst.Add(pRt.pData);
+                    List<GetCurrencyRateResult> _lst = new List<GetCurrencyRateResult> {
+                        pRt.pData
+                    };
 
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetCurrencyRateResult>(_lst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
 
-                    if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
+                    if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT) {
                         _dc.SetProcessCurrencyRate(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
-                    else
+                    } else {
                         _rtnRowId = _dc.SetCurrencyPeriod(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    }
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -146,7 +150,7 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         public List<GetUsrResult> GetUsr(GetUserRt pRt, ref string pMsg) {
-            var _rtn = new List<GetUsrResult>();
+            List<GetUsrResult> _rtn = new List<GetUsrResult>();
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -372,12 +376,12 @@ namespace RollsMary.Data.Infos.Master {
         public long SetUsr(SetUsrRt pRt, ref int? pErrCode, ref string pMsg, ref string pActionCode, ref bool pIsGenActionCode) {
             long? _rtnRowId = -1;
             try {
-                foreach (var user in pRt.pUsrData) {
+                foreach (GetUsr_ByRowIDResult user in pRt.pUsrData) {
                     if (!string.IsNullOrWhiteSpace(user.wNewPwd) && user.wNewPwd == user.wConfPwd) {
                         user.wPass = AcsUtils.SHA1(user.wNewPwd);
                     }
                     if (string.IsNullOrEmpty(user.wActionCode)) {
-                        var actionIndo = GenActionCode();
+                        string[] actionIndo = GenActionCode();
                         pActionCode = actionIndo[0];
                         user.wActionCode = actionIndo[1];
                         pIsGenActionCode = true;
@@ -441,7 +445,7 @@ namespace RollsMary.Data.Infos.Master {
                     char[] utf8Chars = new char[utf8.GetCharCount(_rndByte, 0, _rndByte.Length)];
                     utf8.GetChars(_rndByte, 0, _rndByte.Length, utf8Chars, 0);
                     // Action Code
-                    _actionCode = String.Format("{0}{1}{2}{3}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), utf8Chars[2].ToString(), _rndInt.ToString());
+                    _actionCode = string.Format("{0}{1}{2}{3}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), utf8Chars[2].ToString(), _rndInt.ToString());
                     _genCount = _genCount + 1;
                     // Check Existed
                     //SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.sh);
@@ -451,8 +455,9 @@ namespace RollsMary.Data.Infos.Master {
                     //if (GetMUsrLog().Where(q => q.wActionCode == _encrptActionCode).Count() == 0 || _genCount == 10) {
                     //    _cont = false;
                     //}
-                    SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                    _symCrpt.Salt = Lang.wSalt;
+                    SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES) {
+                        Salt = Lang.wSalt
+                    };
                     _encrptActionCode = _symCrpt.Encrypt(_actionCode);
                     _rt.pActionCode = _encrptActionCode;
                     string msg = string.Empty;
@@ -827,11 +832,12 @@ namespace RollsMary.Data.Infos.Master {
                         char[] utf8Chars = new char[utf8.GetCharCount(_rndByte, 0, _rndByte.Length)];
                         utf8.GetChars(_rndByte, 0, _rndByte.Length, utf8Chars, 0);
                         // Action Code
-                        _actionCode = String.Format("{0}{1}{2}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), _rndInt.ToString());
+                        _actionCode = string.Format("{0}{1}{2}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), _rndInt.ToString());
                         _genCount = _genCount + 1;
                         // Check Existed
-                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                        _symCrpt.Salt = RollsMary.Share.Resources.Lang.wSaltStaffCard;
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES) {
+                            Salt = RollsMary.Share.Resources.Lang.wSaltStaffCard
+                        };
                         _encrptActionCode = _symCrpt.Encrypt(_actionCode);
                         pRt.wSt15de = _encrptActionCode;
                         _dc.GetIsExistsUserBySt15de(pRt.wSt15de, ref pIsExists);
@@ -955,7 +961,6 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         public string SetUsrSMSTel(SetUsrSMSTelRt pRt, ref int? pErrCode, ref string pMsg) {
-            long? _rtnRowId = null;
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -993,7 +998,6 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         public string SetCompVIPMembershipClub(SetCompVIPMembershipClubRt pRt, ref int? pErrCode, ref string pMsg) {
-            long? _rtnRowId = null;
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -1269,6 +1273,31 @@ namespace RollsMary.Data.Infos.Master {
         }
 
 
+        //public List<SetTeamResult> SetTeam(SetTeamRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+        //    List<SetTeamResult> _rtnLst = null;
+        //    try {
+        //        using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            XElement pXML = null;
+        //            XElement pXMLDtl = null;
+        //            string _pXMLStr = Transform.ToXML<SetTeamResult>(pRt.pLst).InnerXml;
+        //            string _pXMLDtlStr = Transform.ToXML<SetTeamMemberDTL>(pRt.pDtlLst).InnerXml;
+
+        //            pXML = XElement.Parse(_pXMLStr);
+        //            pXMLDtl = XElement.Parse(_pXMLDtlStr);
+        //            _rtnLst = _dc.SetTeam(pXML, pXMLDtl, Share.Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+        //        }
+        //        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+        //            pMsg = "OK";
+        //        }
+        //        return _rtnLst;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
+
         public List<SetTeamResult> SetTeam(SetTeamRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
             List<SetTeamResult> _rtnLst = null;
             try {
@@ -1276,7 +1305,7 @@ namespace RollsMary.Data.Infos.Master {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     XElement pXMLDtl = null;
-                    string _pXMLStr = Transform.ToXML<SetTeamResult>(pRt.pLst).InnerXml;
+                    string _pXMLStr = Transform.ToXML<GetTeamListResult>(pRt.pLst).InnerXml;
                     string _pXMLDtlStr = Transform.ToXML<SetTeamMemberDTL>(pRt.pDtlLst).InnerXml;
 
                     pXML = XElement.Parse(_pXMLStr);
@@ -1293,6 +1322,8 @@ namespace RollsMary.Data.Infos.Master {
                 throw new Exception(_ex.Message);
             }
         }
+
+
         public List<SetTeamTargetSetResult> SetTeamTargetSet(SetTeamTargetSetRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetTeamTargetSetResult> _rtnLst = null;
             try {
@@ -1505,10 +1536,10 @@ namespace RollsMary.Data.Infos.Master {
                     _res = Utils.PostDataToRESTSimple2(_ApiURL, Utils.CreateFormattedPostRequest(_dict), 60000);
                     if (!string.IsNullOrEmpty(_res)) {
 
-                        var _reader = new StringReader(_res);
-                        var _serializer = new XmlSerializer(typeof(CreateCardResponseModel));
-                        var xmlReader = new XmlTextReader(_reader);
-                        var _instance = _serializer.Deserialize(xmlReader);
+                        StringReader _reader = new StringReader(_res);
+                        XmlSerializer _serializer = new XmlSerializer(typeof(CreateCardResponseModel));
+                        XmlTextReader xmlReader = new XmlTextReader(_reader);
+                        object _instance = _serializer.Deserialize(xmlReader);
                         _resobj = _instance as CreateCardResponseModel;
 
                         //if (_res.Contains("<ResponseCode>1</ResponseCode>")) {
@@ -1569,10 +1600,10 @@ namespace RollsMary.Data.Infos.Master {
                     _res = Utils.GetResponse(_ApiURL, Utils.CreateFormattedPostRequest(_dict), 60000);
                     if (!string.IsNullOrEmpty(_res)) {
 
-                        var _reader = new StringReader(_res);
-                        var _serializer = new XmlSerializer(typeof(CardTransferResponseModel));
-                        var xmlReader = new XmlTextReader(_reader);
-                        var _instance = _serializer.Deserialize(xmlReader);
+                        StringReader _reader = new StringReader(_res);
+                        XmlSerializer _serializer = new XmlSerializer(typeof(CardTransferResponseModel));
+                        XmlTextReader xmlReader = new XmlTextReader(_reader);
+                        object _instance = _serializer.Deserialize(xmlReader);
                         _resobj = _instance as CardTransferResponseModel;
 
                         //if (_res.Contains("<ResponseCode>1</ResponseCode>")) {
@@ -1790,7 +1821,6 @@ namespace RollsMary.Data.Infos.Master {
             List<SetCompanyPublicIPResult> _rtnLst = null;
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetCompanyPublicIPResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
@@ -1826,7 +1856,7 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         public List<GetCompanyCoverageResult> GetCompanyCoverage(GetCompanyCoverageRt pRt, ref string pMsg) {
-            var _rtn = new List<GetCompanyCoverageResult>();
+            List<GetCompanyCoverageResult> _rtn = new List<GetCompanyCoverageResult>();
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -1902,9 +1932,52 @@ namespace RollsMary.Data.Infos.Master {
             }
         }
 
+        public List<GetSMSRecoveryResult> GetSMSRecovery(GetSMSRecoveryRt pRt, ref string pMsg) {
+            List<GetSMSRecoveryResult> _rtn = new List<GetSMSRecoveryResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<ReferRidModel>(pRt.pReferRidLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtn = _dc.GetSMSRecovery(pXML, pRt.pType, pRt.pFmDateTime, pRt.pToDateTime, pRt.pIsRecovered).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSRecovery", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        //public string SetSMSRecovery(RequestModels.SMS.SetSMSRecoveryRt pRt, ref int? pErrCode, ref string pMsg) {
+        //    List<SetSMSRecoveryResult> _rtnLst = null;
+
+        //    try {
+        //        using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            XElement pXML = null;
+        //            string _pXMLStr = Transform.ToXML<GetSMSRecoveryResult>(pRt.pData).InnerXml;
+        //            pXML = XElement.Parse(_pXMLStr);
+        //            _rtnLst = _dc.SetSMSRecovery(pXML, 99, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+        //        }
+        //        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+        //            pMsg = "OK";
+        //        }
+        //        return pMsg;
+        //    } catch (Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("SetSMSRecovery", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
+
         #region crm 場館GPS
         public List<GetCompanyGPSLstResult> GetCompanyGPSLst(GetCompanyGPSLstRt pRt, ref string pMsg) {
-            var _rtn = new List<GetCompanyGPSLstResult>();
+            List<GetCompanyGPSLstResult> _rtn = new List<GetCompanyGPSLstResult>();
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -1920,28 +1993,155 @@ namespace RollsMary.Data.Infos.Master {
             return _rtn;
         }
 
-        public List<SetCompanyGPSResult> SetCompanyGPS(SetCompanyGPSRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetCompanyGPSResult> _rtnLst = null;
+        #endregion
+        //一條龍後特別轉碼設定 getList
+        public List<DataContext.SUNERP.MasterContext.GetRollingCentreSpecialSetListResult> getRollingCentreSpecialSet(GetRollingCentreSpecialSetLstRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.MasterContext.GetRollingCentreSpecialSetListResult> _rtnList = null;
             try {
-                using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
+                using (RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext _dc = new RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext(sunerpconnectionString)) {
+                    //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCentreSpecialSetList(pRt.pAgentCodeIn, pRt.pStatus).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentMD", _ex);
+                throw new Exception(_ex.Message);
+
+            }
+
+        }
+
+        //一條龍後特別轉碼設定 set
+        public List<DataContext.SUNERP.MasterContext.SetProcessRollingCentreSpecialSetResult> setProcessRollingCentreSpecialSet(SetProcessRollingCentreSpecialSetRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                List<DataContext.SUNERP.MasterContext.SetProcessRollingCentreSpecialSetResult> _rtnList = new List<DataContext.SUNERP.MasterContext.SetProcessRollingCentreSpecialSetResult>();
+                using (RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext _dc = new RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext(sunerpconnectionString)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<DataContext.SUNERP.MasterContext.GetRollingCentreSpecialSetListResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnList = _dc.SetProcessRollingCentreSpecialSet(pXML, pRt.bMainCompNo, 0, "", 'N', ref pErrCode, ref pMsg).ToList();
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetGroupMarkerSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetEditableLookUpItemTypesResult> GetEditableLookUpItemTypes(ref string pMsg) {
+            List<GetEditableLookUpItemTypesResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(sunerprptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetEditableLookUpItemTypes().ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetEditableLookUpItemResult> GetEditableLookUpItem(GetEditableLookUpItemRt pRt, ref string pMsg) {
+            List<GetEditableLookUpItemResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(sunerprptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetEditableLookUpItem(pRt.pRecTypes, pRt.pRecCodeKeywords, pRt.pTitleKeywords, pRt.pRecStatus, pRt.pSort, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetLookUpItemByRowIDResult GetLookUpItemByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetLookUpItemByRowIDResult _rtn = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(sunerprptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetLookUpItemByRowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public string SetLookUpItem(SetLookUpItemRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(sunerpconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetCompanyGPSResult>(pRt.pLst).InnerXml;
+                    string _pXMLStr = Transform.ToXML<GetLookUpItemByRowIDResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetCompanyGPS(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
+                    _dc.SetLookUpItem(pXML, pRt.bActionType, pRt.pUpdBy, pRt.bMainCompNo, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }
-                return _rtnLst;
+
+                return pMsg;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetCompanyGPS", _ex);
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #region sunerp UsrSMSTel
+        public List<GetTeamTelByRidResult> GetTeamTelByRid(GetTeamTelByRidRt pRt, ref string pMsg) {
+            var _rtn = new List<GetTeamTelByRidResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(sunerpconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtn = _dc.GetTeamTelByRid(pRt.pTeamRid).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public string SetUsrSMSTel1(SetUsrSMSTel1Rt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(sunerpconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTeamTelByRidResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetUsrSMSTel1(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, 'N');
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }
 
         #endregion
+
 
 
     }

@@ -23,11 +23,16 @@ namespace RollsMary.Core.Service {
         }
 
         private CoreServiceClient CreateClientWithEndPoint(string pEndPoint) {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //CoreServiceClient _client = new CoreServiceClient(_certBaseBinding, new EndpointAddress(pEndPoint + "CoreService.svc"));
+            //Acs.Gz.ServiceModel.Proxy<CoreService.ICoreService>.Configure(_client);
+            //return _client;
+
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             CoreServiceClient _client = new CoreServiceClient(_certBaseBinding, new EndpointAddress(pEndPoint + "CoreService.svc"));
-            Acs.Gz.ServiceModel.Proxy<CoreService.ICoreService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<ICoreService>(_client);
             return _client;
         }
 
@@ -646,11 +651,12 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
-        public async Task<GetCRMLookUpRp> GetCRMLookUp(GetCRMLookUpRt pRt) {
-            GetCRMLookUpRp _rtn = new GetCRMLookUpRp();
+        //服務端已刪除該方法，這裡去掉
+        public GetServiceCounterRp GetServiceCounter() {
+            GetServiceCounterRp _rtn = new GetServiceCounterRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetCRMLookUpAsync(pRt);
+                    _rtn = _client.GetServiceCounter();
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -658,11 +664,11 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
-        public GetServiceCounterRp GetServiceCounter() {
-            GetServiceCounterRp _rtn = new GetServiceCounterRp();
+        public GetCRMReqBookingQtyRp GetCRMReqBookingQty(GetCRMReqBookingQtyRt pRt) {
+            var _rtn = new GetCRMReqBookingQtyRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetServiceCounter();
+                    _rtn = _client.GetCRMReqBookingQty(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -767,6 +773,158 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public GetAddressListRp GetAddressList(GetAddressListRt pRt) {
+            GetAddressListRp _rtn = new GetAddressListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAddressList(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
 
+            return _rtn;
+        }
+
+        public async Task<GetAddressListRp> GetAddressListAsync(GetAddressListRt pRt) {
+            GetAddressListRp _rtn = new GetAddressListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAddressListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetAppSIPTelInfoBySIPNumberRp GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt) {
+            GetAppSIPTelInfoBySIPNumberRp _rtn = new GetAppSIPTelInfoBySIPNumberRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAppSIPTelInfoBySIPNumber(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt) {
+            GetPitRequestCountRp _rtnList = new GetPitRequestCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetPitRequestCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
+        public async Task<GetTelebetTranFundInRequestCountRp> GetTelebetTranFundInRequestCountAsync(GetTelebetTranFundInRequestCountRt pRt) {
+            GetTelebetTranFundInRequestCountRp _rtn = new GetTelebetTranFundInRequestCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetTranFundInRequestCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetTelebetTranListCountRp> GetTelebetTranListCountAsync(GetTelebetTranListCountRt pRt) {
+            GetTelebetTranListCountRp _rtn = new GetTelebetTranListCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetTranListCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetALLRollComboRp> GetALLRollCombo() {
+            GetALLRollComboRp _rtn = new GetALLRollComboRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetALLRollComboAsync();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetPokerCompanyLstRp GetPokerCompanyLst() {
+            GetPokerCompanyLstRp _rtn = new GetPokerCompanyLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPokerCompanyLst();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetPokerTranCentreCountRp> GetPokerTranCentreCountAsync(GetPokerTranCentreCountRt pRt) {
+            GetPokerTranCentreCountRp _rtn = new GetPokerTranCentreCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetPokerTranCentreCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetRemittanceTranExchangeCountRp> GetRemittanceTranExchangeCount(GetRemittanceTranExchangeCountRt pRt) {
+            GetRemittanceTranExchangeCountRp _rtnList = new GetRemittanceTranExchangeCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetRemittanceTranExchangeCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
+        public async Task<GetHoldChipTranCountRp> GetHoldChipTranCount(GetHoldChipTranCountRt pRt) {
+            GetHoldChipTranCountRp _rtn = new GetHoldChipTranCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetHoldChipTranCountAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetSMSDisplayTypeListRp GetSMSDisplayTypeList() {
+            GetSMSDisplayTypeListRp _rtn;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSDisplayTypeList();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

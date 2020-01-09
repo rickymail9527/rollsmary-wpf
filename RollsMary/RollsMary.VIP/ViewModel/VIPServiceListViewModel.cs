@@ -2,7 +2,9 @@
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Service;
@@ -21,6 +23,11 @@ namespace RollsMary.VIP.ViewModel {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
+
+            UcDateTimePeriodVM.Cleanup();
+            UcAgentVM.Cleanup();
+            UcStaffVM.Cleanup();
+            UcTeamMemberVM.Cleanup();
 
             base.Cleanup();
 
@@ -43,17 +50,16 @@ namespace RollsMary.VIP.ViewModel {
         }
 
 
-        private RelayCommand<object> __SetSortingCommand;
+        private RelayCommand<object> __SortingCommand;
 
-        public RelayCommand<object> SetSortingCommand {
+        public RelayCommand<object> SortingCommand {
             get {
-                if (__SetSortingCommand == null) {
-                    __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
+                if (__SortingCommand == null) {
+                    __SortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
                 }
-                return __SetSortingCommand;
+                return __SortingCommand;
             }
         }
-
 
         private bool __IsShowFilter = true;
         public bool IsShowFilter {
@@ -65,7 +71,12 @@ namespace RollsMary.VIP.ViewModel {
 
         private SortingList __SortingLst;
         public SortingList SortingLst {
-            get { return __SortingLst; }
+            get {
+                if (__SortingLst == null)
+                    __SortingLst = new SortingList();
+
+                return __SortingLst;
+            }
             set {
                 Set(() => SortingLst, ref __SortingLst, value);
             }
@@ -106,8 +117,9 @@ namespace RollsMary.VIP.ViewModel {
                     _UcDateTimePeriodVM = new UcDateTimePeriodViewModel();
                     _UcDateTimePeriodVM.IsShowTime = false;
                     _UcDateTimePeriodVM.IsShowDateShift = false;
-                    UcDateTimePeriodVM.wFmDate = UcDateTimePeriodVM.wToDate = null;
-                    UcDateTimePeriodVM.txtDate = "";
+                    //UcDateTimePeriodVM.wFmDate = UcDateTimePeriodVM.wToDate = null;
+                    UcDateTimePeriodVM.wFmDate = UcDateTimePeriodVM.wToDate = DateTime.Now;
+                    UcDateTimePeriodVM.txtDate = Lang.txtDateOption + ":";
                     UcDateTimePeriodVM.VisTxtDate = Visibility.Collapsed;
 
 
@@ -132,7 +144,29 @@ namespace RollsMary.VIP.ViewModel {
                 }
                 return _UcAgentVM;
             }
+            set {
+                Set(() => UcAgentVM, ref _UcAgentVM, value);
+            }
         }
+
+        private UcUserViewModel _UcStaffVM;
+        public UcUserViewModel UcStaffVM {
+            get {
+                if (_UcStaffVM == null) {
+                    _UcStaffVM = new UcUserViewModel();
+                    // _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
+                    _UcStaffVM.wDeptFilter = "HOUSEKEEPER";
+                    _UcStaffVM.VisNameLabel = Visibility.Collapsed;
+                    //_UcStaffVM.UsrDataLst = _UcStaffVM.UsrDataLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
+                    //_UcStaffVM.UsrDataFullLst = _UcStaffVM.UsrDataFullLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
+                }
+                return _UcStaffVM;
+            }
+            set {
+                Set(() => UcStaffVM, ref _UcStaffVM, value);
+            }
+        }
+
 
         private UcDepartmentViewModel _UcTeamMemberVM;
         public UcDepartmentViewModel UcTeamMemberVM {
@@ -143,6 +177,9 @@ namespace RollsMary.VIP.ViewModel {
 
                 }
                 return _UcTeamMemberVM;
+            }
+            set {
+                Set(() => UcTeamMemberVM, ref _UcTeamMemberVM, value);
             }
         }
 
@@ -156,6 +193,13 @@ namespace RollsMary.VIP.ViewModel {
         public GetVIPServiceListResult SelectedGetVIPService {
             get { return _SelectedGetVIPService; }
             set { Set(() => SelectedGetVIPService, ref _SelectedGetVIPService, value); }
+        }
+
+
+        private List<GetVIPServiceDtlByLstFilterResult> _GetVIPServiceDtlByLstFilterLst;
+        public List<GetVIPServiceDtlByLstFilterResult> GetVIPServiceDtlByLstFilterLst {
+            get { return _GetVIPServiceDtlByLstFilterLst; }
+            set { Set(() => GetVIPServiceDtlByLstFilterLst, ref _GetVIPServiceDtlByLstFilterLst, value); }
         }
 
 
@@ -203,23 +247,43 @@ namespace RollsMary.VIP.ViewModel {
             // Run_Base_Command(CommandLst.SearchCommand);
             //LoadData();
             InitControl();
+            // LoadData();
+
             base.Preload();
         }
 
 
+        public override void Run_ResetCommand() {
+            // Cleanup();
+
+            UcDateTimePeriodVM = null;
+            UcAgentVM = null;
+            UcStaffVM = null;
+            UcTeamMemberVM = null;
+            wTouchStatus = "";
+
+            base.Run_ResetCommand();
+        }
+
         public override void Run_AddCommand() {
-            CreatePopupCustom(typeof(VIPServicePopUpView), TypeKey, new ModelBase { }, true, ActionType.INSERT, true, false, true, ScrollBarVisibility.Disabled, Lang.typeVIPSERVICEPOP_Add);
+            CreatePopupCustom(typeof(VIPServicePopUpView), TypeKey, new ModelBase { bActionType = ActionType.INSERT }, true, ActionType.INSERT, true, false, false, ScrollBarVisibility.Disabled, Lang.typeVIPSERVICEPOP_Add);
             base.Run_AddCommand();
         }
 
 
         public override void Run_SearchCommand() {
             LoadData();
+            LoadDtlData();
+
+
             base.Run_SearchCommand();
         }
 
 
-
+        public override void Run_ExportCommand() {
+            OnExportCommand();
+            base.Run_ExportCommand();
+        }
 
         private ICommand _EditServiceCommand;
 
@@ -255,15 +319,30 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private ICommand _DelCommand;
+
+        public ICommand DelCommand {
+            get {
+                if (_DelCommand == null) {
+                    _DelCommand = new RelayCommand<GetVIPServiceListResult>((param) => OnDeleteService(param));
+                }
+                return _DelCommand;
+            }
+        }
+
+
+
         //public override void Run_ResetCommand() {
         //    SearchPanelVM.Reset();
         //    LoadData();
         //    base.Run_ResetCommand();
         //}
 
-        //public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-        //    LoadData();
-        //}
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (pRtnType == PopupResultType.Success) {
+                Run_Base_Command(CommandLst.SearchCommand);
+            }
+        }
 
         public void CreatePopup_AgentSummary(string pAgentCodeIn) {
             Messenger.Default.Send(new Base.Model.FunctionMessage {
@@ -328,7 +407,8 @@ namespace RollsMary.VIP.ViewModel {
                     pFromDate = UcDateTimePeriodVM.wFmDate,
                     pToDate = UcDateTimePeriodVM.wToDate,
                     pAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                    pUsrId = wStaffId,
+                    // pUsrId = wStaffId,
+                    pUsrId = UcStaffVM.wUsrRid ?? 0,
                     pStatus = wTouchStatus != "" ? Convert.ToChar(wTouchStatus) : ' '
                 };
 
@@ -336,12 +416,12 @@ namespace RollsMary.VIP.ViewModel {
                 GetVIPServiceListRp _rp = await __repository.GetVIPServiceListAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-
+                        GetVIPServiceList = new List<GetVIPServiceListResult>();
                         GetVIPServiceList = _rp.wLst.ToList();
 
 
                     } else {
-
+                        GetVIPServiceList = new List<GetVIPServiceListResult>();
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -355,10 +435,66 @@ namespace RollsMary.VIP.ViewModel {
 
         }
 
+        private async void LoadDtlData() {
+
+            try {
+                //   if (pData.GetVIPServiceDtlLst == null) {
+
+                GetVIPServiceListRt _rt = new GetVIPServiceListRt() {
+                    pRowID = 0,
+                    pFromDate = UcDateTimePeriodVM.wFmDate,
+                    pToDate = UcDateTimePeriodVM.wToDate,
+                    pAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                    //pUsrId = wStaffId,
+                    pUsrId = UcStaffVM.wUsrRid,
+                    pStatus = wTouchStatus != "" ? Convert.ToChar(wTouchStatus) : ' '
+                };
+
+                GetVIPServiceDtlByLstFilterRp _rp = await __repository.GetVIPServiceDtlByLstFilterAsync(_rt);
+
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+
+                        GetVIPServiceDtlByLstFilterLst = new List<GetVIPServiceDtlByLstFilterResult>();
+                        GetVIPServiceDtlByLstFilterLst = _rp.wLst.ToList();
+
+
+                    } else {
+
+                        GetVIPServiceDtlByLstFilterLst = new List<GetVIPServiceDtlByLstFilterResult>();
+                    }
+
+                    //      }
+                }
+
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+        }
+
+        private void SetRowDtl(GetVIPServiceListResult pData) {
+            if (GetVIPServiceDtlByLstFilterLst != null && GetVIPServiceDtlByLstFilterLst.Count > 0) {
+
+                if (pData.GetVIPServiceDtlLst == null)
+                    pData.GetVIPServiceDtlLst = GetVIPServiceDtlByLstFilterLst.Where(x => x.wVIPServiceRid == pData.RowID).OrderByDescending(x => x.wUpdDt).ToArray();
+
+
+            }
+
+        }
+
+
 
         private void OnShowLog(object pData) {
 
             ((GetVIPServiceListResult)pData).IsShowLog = ((GetVIPServiceListResult)pData).IsShowLog != true ? true : false;
+
+            if (((GetVIPServiceListResult)pData).IsShowLog) {
+
+                SetRowDtl((GetVIPServiceListResult)pData);
+            }
+
 
         }
 
@@ -366,10 +502,19 @@ namespace RollsMary.VIP.ViewModel {
 
             IsShowAllLog = !IsShowAllLog;
 
-            (from p in GetVIPServiceList select p).ToList().ForEach(
-                                                                    x => {
-                                                                        x.IsShowLog = IsShowAllLog;
-                                                                    });
+            if (IsShowAllLog && GetVIPServiceList != null)
+                foreach (var item in GetVIPServiceList) {
+                    SetRowDtl(item);
+                }
+
+            if (GetVIPServiceList != null)
+                (from p in GetVIPServiceList select p).ToList().ForEach(
+                                                                        x => {
+                                                                            x.IsShowLog = IsShowAllLog;
+                                                                        });
+
+            RaisePropertyChanged("GetVIPServiceList");
+
 
         }
 
@@ -386,6 +531,16 @@ namespace RollsMary.VIP.ViewModel {
             ClearSorting(_OrderByStr, SortingLst);
 
             switch (_OrderByStr) {
+                case "wRecordDatetime":
+
+                    SortingLst.wRecordDatetime = !SortingLst.wRecordDatetime;
+                    if (SortingLst.wRecordDatetime) {
+                        GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wRecordDatetime).ToList();
+                    } else {
+                        GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wRecordDatetime).ToList();
+                    }
+                    break;
+
                 case "wAgentCode":
 
                     SortingLst.wAgentCodeDesc = !SortingLst.wAgentCodeDesc;
@@ -442,8 +597,8 @@ namespace RollsMary.VIP.ViewModel {
                     break;
                 case "wIsCrossBorder":
 
-                    SortingLst.wIsCrossBorderDesc = !SortingLst.wIsCrossBorderDesc;
-                    if (SortingLst.wIsCrossBorderDesc) {
+                    SortingLst.wIsCrossBorder = !SortingLst.wIsCrossBorder;
+                    if (SortingLst.wIsCrossBorder) {
                         GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wIsCrossBorder).ToList();
                     } else {
                         GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wIsCrossBorder).ToList();
@@ -469,6 +624,18 @@ namespace RollsMary.VIP.ViewModel {
                     }
                     break;
 
+                case "wCompCName":
+
+                    SortingLst.wCompCName = !SortingLst.wCompCName;
+                    if (SortingLst.wCompCName) {
+                        GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wCompCName).ToList();
+                    } else {
+                        GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wCompCName).ToList();
+                    }
+                    break;
+
+
+
 
             }
 
@@ -482,7 +649,7 @@ namespace RollsMary.VIP.ViewModel {
             if (pOrderStr != "wTouchType") pSortList.wTouchTypeDesc = true;
             if (pOrderStr != "wServiceCategory") pSortList.wServiceCategoryDesc = true;
             if (pOrderStr != "wServiceSubCategory") pSortList.wServiceSubCategoryDesc = true;
-            if (pOrderStr != "wIsCrossBorder") pSortList.wIsCrossBorderDesc = true;
+            if (pOrderStr != "wIsCrossBorder") pSortList.wIsCrossBorder = true;
             if (pOrderStr != "wUsrName") pSortList.wUsrNameDesc = true;
             if (pOrderStr != "wStatus") pSortList.wStatusDesc = true;
 
@@ -492,27 +659,168 @@ namespace RollsMary.VIP.ViewModel {
         private void OnEditService(object param) {
             ActionType _at = ActionType.UPDATE;
 
-            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPSERVICEPOP);
+            //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPSERVICEPOP);
+            ModelBase pParam = new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at };
+            CreatePopupCustom(typeof(VIPServicePopUpView), TypeKey, pParam, true, pParam.bActionType, true, false, false, ScrollBarVisibility.Disabled, Lang.typeVIPSERVICEPOP_Core);
+
         }
 
         private void OnAddService() {
             ActionType _at = ActionType.INSERT;
 
-            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPSERVICEPOP);
+            //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPSERVICEPOP);
+
+            ModelBase pParam = new ModelBase() { bActionType = _at, bPageActionType = _at };
+            CreatePopupCustom(typeof(VIPServicePopUpView), TypeKey, pParam, true, pParam.bActionType, true, false, false, ScrollBarVisibility.Disabled, Lang.typeVIPSERVICEPOP_Add);
+
+
         }
 
+        private void OnDeleteService(GetVIPServiceListResult pData) {
+            //ActionType _at = ActionType.DELETE;
+
+            //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bActionType = _at, bPageActionType = _at, bData = pData }, ViewModelCode.VIPSERVICELST);
+            DeleteData(pData);
+
+        }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == ActionType.UPDATE.ToString() || pActionType == ActionType.INSERT.ToString()) {
-                CreatePopupCustom(typeof(VIPServicePopUpView), TypeKey, pParam, true, pParam.bActionType, true, false, true, ScrollBarVisibility.Disabled, pActionType == ActionType.INSERT.ToString() ? Lang.typeVIPSERVICEPOP_Add : Lang.typeVIPSERVICEPOP_Core);
+                CreatePopupCustom(typeof(VIPServicePopUpView), TypeKey, pParam, true, pParam.bActionType, true, false, false, ScrollBarVisibility.Disabled, pActionType == ActionType.INSERT.ToString() ? Lang.typeVIPSERVICEPOP_Add : Lang.typeVIPSERVICEPOP_Core);
+            } else if (pActionType == ActionType.DELETE.ToString()) {
+
+                DeleteData((GetVIPServiceListResult)pParam.bData);
             }
 
 
         }
         #endregion
 
+        private async void DeleteData(GetVIPServiceListResult pData) {
+            //   IsBusy = true;
+            try {
+                GetVIPServiceResult VIPServiceData = new GetVIPServiceResult();
+
+                VIPServiceData.RowID = pData.RowID ?? 0;
+                VIPServiceData.wStatus = pData.wStatus ?? 'P';
+                VIPServiceData.wInTouchType = pData.wInTouchType;
+                VIPServiceData.wServiceCategory = pData.wServiceCategory;
+                VIPServiceData.wServiceSubCategory = pData.wServiceSubCategory;
+                VIPServiceData.wCompNo = pData.wCompNo ?? LoginInfo.wCompNo;
+                VIPServiceData.wIsCrossborder = pData.wIsCrossBorder ?? 'N';
+                VIPServiceData.wIsAPI = pData.wIsAPI ?? 'N';
+                VIPServiceData.wPublicIP = pData.wPublicIP;
+                VIPServiceData.wLongitude = pData.wLongitude ?? 0;
+                VIPServiceData.wLatitude = pData.wLatitude ?? 0;
+                VIPServiceData.wRollTranNo = pData.wRollTranNo;
+                VIPServiceData.wRemark = pData.wRemark;
+                VIPServiceData.wAgentCodeIn = pData.wAgentCodeIn;
+                VIPServiceData.wUpdBy = UpdateUserRid ?? 0;
+
+
+
+                List<GetVIPServiceResult> serviceData = new List<GetVIPServiceResult>();
+                serviceData.Add(VIPServiceData);
+
+                List<GetVIPServiceDtlResult> serviceDtlData = new List<GetVIPServiceDtlResult>();
+
+                serviceDtlData.Add(new GetVIPServiceDtlResult {
+                    RowID = 0,
+                    wVIPServiceRid = VIPServiceData.RowID,
+                    wStatus = 'T',
+                    wAuditLog = "更新狀態",
+                    wRemark = VIPServiceData.wRemark,
+                    wUpdBy = UpdateUserRid ?? 0,
+                    wUpdDt = DateTime.Now
+                });
+
+                List<GetVIPInTouchAgentIdentityResult> agentData = new List<GetVIPInTouchAgentIdentityResult>();
+
+                List<GetVIPServiceStaffResult> staffData = new List<GetVIPServiceStaffResult>();
+
+                SUNVIP_SetVIPServiceRecordRt _rt = new SUNVIP_SetVIPServiceRecordRt {
+                    GetVIPServiceData = serviceData.ToArray(),
+                    GetVIPServiceDtlData = serviceDtlData.ToArray(),
+                    AgentIdentityData = agentData.ToArray(),
+                    StaffData = staffData.ToArray(),
+                    InsertUpdate_Mode = 'U',
+                    CompNo = LoginInfo.wCompNo
+
+                };
+
+                SUNVIP_SetVIPServiceRecordRp _rp = await __repository.SUNVIP_SetVIPServiceRecordAsync(_rt);
+
+                if (_rp.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    Run_SearchCommand();
+                } else {
+
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+
+
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+
+            //finally {
+            //    IsBusy = false;
+            //}
+        }
+
+
+        private void OnExportCommand() {
+            String strExtend = string.Format("pReport={0}&pFromDate={1}&pToDate={2}&pAgentCodeIn={3}&pUsrId={4}&pStatus={5}",
+                                             "VIPSERVICERECORDRPT",
+                                             UcDateTimePeriodVM.wFmDate,
+                                             UcDateTimePeriodVM.wToDate,
+                                              UcAgentVM.wAgentCodeIn,
+                                             UcStaffVM.wUsrRid ?? 0,
+                                             wTouchStatus != "" ? Convert.ToChar(wTouchStatus) : ' '
+                                             );
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await __repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await __repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg + _grp.msgInfo);
+                    }
+
+                } else {
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+
+
     }
     public class SortingList : INotifyPropertyChanged {
+        private bool _wRecordDatetime = true;
+        public bool wRecordDatetime {
+            get { return _wRecordDatetime; }
+            set {
+                _wRecordDatetime = value;
+                OnPropertyChanged("wRecordDatetime");
+            }
+        }
+
         private bool _wAgentCodeDesc = true;
         public bool wAgentCodeDesc {
             get { return _wAgentCodeDesc; }
@@ -567,12 +875,12 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
-        private bool _wIsCrossBorderDesc = true;
-        public bool wIsCrossBorderDesc {
-            get { return _wIsCrossBorderDesc; }
+        private bool _wIsCrossBorder = true;
+        public bool wIsCrossBorder {
+            get { return _wIsCrossBorder; }
             set {
-                _wIsCrossBorderDesc = value;
-                OnPropertyChanged("wIsCrossBorderDesc");
+                _wIsCrossBorder = value;
+                OnPropertyChanged("wIsCrossBorder");
             }
         }
 
@@ -580,7 +888,7 @@ namespace RollsMary.VIP.ViewModel {
         public bool wUsrNameDesc {
             get { return _wUsrNameDesc; }
             set {
-                _wIsCrossBorderDesc = value;
+                _wUsrNameDesc = value;
                 OnPropertyChanged("wUsrNameDesc");
             }
         }
@@ -589,10 +897,20 @@ namespace RollsMary.VIP.ViewModel {
         public bool wStatusDesc {
             get { return _wStatusDesc; }
             set {
-                _wIsCrossBorderDesc = value;
+                _wStatusDesc = value;
                 OnPropertyChanged("wStatusDesc");
             }
         }
+
+        private bool _wCompCName = true;
+        public bool wCompCName {
+            get { return _wCompCName; }
+            set {
+                _wCompCName = value;
+                OnPropertyChanged("wCompCName");
+            }
+        }
+
 
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -601,6 +919,11 @@ namespace RollsMary.VIP.ViewModel {
             PropertyChangedEventHandler changed = PropertyChanged;
             if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
         }
+
+
+
+
+
 
     }
 }

@@ -5,6 +5,7 @@ using RollsMary.Core.CoreService;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -94,6 +95,15 @@ namespace RollsMary.Core.ViewModel {
                 LoadRegister();
                 GetCompany_UserControl();
                 GetSysTable();
+
+                if (BaseIsTelB) {
+                    _appLang = "zh-SG";
+                    Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
+                    Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
+
+                }
+
+                GetAddressList();
                 Task task = new Task(() => { ProcessStartUp(); });
                 task.Start();
 
@@ -108,6 +118,7 @@ namespace RollsMary.Core.ViewModel {
                 GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false, LoginInfo.wIsOffline);
                 GetDeviceIdentityMapping();
                 GetCreditDaySet();
+                GetSMSDisplayTypeList();
             } catch (Exception ex) {
                 IsBusy = false;
                 txtErrMsg = Lang.global_msgConnectTimeOut;
@@ -136,6 +147,7 @@ namespace RollsMary.Core.ViewModel {
                 GetDepartment();
                 GetCRMDBLookup();
                 GetCreditDaySet();
+                GetAddressList();
                 AllowLogin = true;
             } catch (Exception ex) {
                 txtErrMsg = Lang.global_msgConnectTimeOut;
@@ -444,8 +456,16 @@ namespace RollsMary.Core.ViewModel {
                     _extOut = -1;
                 }
 
-                if (_extOut > 0)
-                    LoginInfo.wExt = int.Parse(__telSysPrefixCode + _extOut.ToString());
+                if (_extOut > 0) {
+
+                    if (BaseIsTelB) {
+                        LoginInfo.wExt = __telSysPrefixCode.ToString() + value.ToString();
+                    } else {
+                        LoginInfo.wExt = int.Parse(__telSysPrefixCode + _extOut.ToString()).ToString();
+                    }
+
+
+                }
             }
         }
 
@@ -633,7 +653,8 @@ namespace RollsMary.Core.ViewModel {
                 __registryFixCurrCodeValue = _setting.MainCurrCode;
                 __registryIsCounterValue = _setting.IsCounter;
 
-                if (!string.IsNullOrEmpty(__registryCageValue) || !string.IsNullOrEmpty(__registryFixCurrCodeValue) || _wServiceCounterRid == -1) {
+                // Check has first login setting or not
+                if (!string.IsNullOrEmpty(__registryCageValue) || !string.IsNullOrEmpty(__registryFixCurrCodeValue)) {
                     VisRegistry = Visibility.Collapsed;
 
                     if (__registryIsCounterValue == "Y")
@@ -907,13 +928,14 @@ namespace RollsMary.Core.ViewModel {
                 GetCRMDBLookup();
                 GetDepartment();
                 GetRollCombo(pCompNo);
+                GetAllRollCombo();
                 GetFunctionSort();
                 GetTelSysysPrefixCode();
                 GetRegionLst();
                 GetPaymentMethodLst();
                 GetInTouchIdentityLst();
                 LoginInfo.wIsCounter = wIsCounter;
-                if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice)) {
+                if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice) && SysInfo.GetLoginInfoSysParam("ON_TELB", "") != "Y") {//新SCM系統不需要顯示Monitor
                     Process.Start(AppDomain.CurrentDomain.BaseDirectory + "/RollsMary.Monitor.exe");
                     //sendMessage
                     Func.SendMoniterMessage(new DualMonDataModel() { wMsgType = "LoremCommon", wMsgInfo = LoginInfo.wGroupMessage });
@@ -977,7 +999,6 @@ namespace RollsMary.Core.ViewModel {
             GetLookUpRp _u = __repository.GetLookUp();
 
             List<Share.Models.mLookupModel> _convertList = new List<Share.Models.mLookupModel>();
-
             if (_u.msg == "OK") {
                 if (_u.mLst != null)
                     _u.mLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<Share.Models.mLookupModel>()));
@@ -1137,6 +1158,21 @@ namespace RollsMary.Core.ViewModel {
             GetAccessCode();
         }
 
+        private void GetAddressList() {
+            GetAddressListRp _rp = new GetAddressListRp();
+            _rp = __repository.GetAddressList(new GetAddressListRt() {
+                pLevel = 4,
+                pCountryCode = string.Empty,
+                pRefCode = string.Empty
+            });
+
+            List<Share.Models.mCountryDtlModel> _converList = new List<Share.Models.mCountryDtlModel>();
+            if (_rp.wLst != null)
+                _rp.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<Share.Models.mCountryDtlModel>()));
+
+            SysInfo.CountryDtlModel = _converList;
+        }
+
 
         private async void GetDepartment() {
             GetDepartmentRp _u = await __repository.GetDepartment();
@@ -1189,6 +1225,17 @@ namespace RollsMary.Core.ViewModel {
             SysInfo.RollCombo = _converList;
         }
 
+        private async void GetAllRollCombo() {
+            GetALLRollComboRp _u = await __repository.GetALLRollCombo();
+
+            List<mRollComboModel> _converList = new List<mRollComboModel>();
+
+            if (_u.wLst != null)
+                _u.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<mRollComboModel>()));
+
+            SysInfo.RollComboAll = _converList;
+        }
+
         private async void GetRegionLst() {
             GetmLookUpCRMListRp _u = await __repository.GetmLookUpCRMListAsync(new GetmLookUpListRt() { pType = "REGION", pLang = "zh-tw" });
 
@@ -1222,7 +1269,12 @@ namespace RollsMary.Core.ViewModel {
             SysInfo.InTouchIdentityList = _converList;
         }
 
+        private void GetSMSDisplayTypeList() {
+            GetSMSDisplayTypeListRp _rp = __repository.GetSMSDisplayTypeList();
 
+            if (_rp?.wLst != null)
+                _rp.wLst.ToList().ForEach(e => SMSTypeLst.Options.Add(new Option() { Key = e.DisplayType, Title = e.Title }));
+        }
 
         public void CheckUpdateApplicationUpdate() {
             if (string.IsNullOrEmpty(__updateClientFolder))
@@ -1271,9 +1323,16 @@ namespace RollsMary.Core.ViewModel {
 
             //Reg Ext
             if (string.IsNullOrEmpty(CiscoTelExtOut))
-                _setting.TelExtNo = 0;
-            else
-                _setting.TelExtNo = int.Parse(CiscoTelExtOut);
+                _setting.TelExtNo = "0";
+            else {
+                if (BaseIsTelB) {
+                    _setting.TelExtNo = CiscoTelExtOut;
+                } else {
+                    _setting.TelExtNo = int.Parse(CiscoTelExtOut).ToString();
+                }
+
+            }
+
 
             Utils.SetClientSetting(_setting);
 

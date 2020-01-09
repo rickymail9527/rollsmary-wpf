@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
 
 namespace CRM.Booking.Helper {
 
@@ -32,36 +33,6 @@ namespace CRM.Booking.Helper {
             return _usedVoucherNo;
         }
 
-        public static List<VoucherDetails> GetVoucherLst(GetVoucherByBookingRidRp eVoucherLst) {
-            List<VoucherDetails> _voucherDetailLst = new List<VoucherDetails>();
-            if (eVoucherLst != null && eVoucherLst.wLst != null) {
-                VoucherDetails _vd;
-                foreach (var item in eVoucherLst.wLst) {
-                    _vd = new VoucherDetails();
-                    _vd.RowID = item.RowID;
-                    _vd.wBookingRid = item.wBookingRid;
-                    _vd.wVoucherRid = item.wVoucherRid;
-                    _vd.wVoucherNo = item.wVoucherNo;
-                    _vd.wVoucherType = item.wVoucherType;
-                    _vd.wAmount = item.wAmount;
-                    _vd.wServiceCounterName = item.wServiceCounterName;
-                    _vd.wServiceCounterRid = item.wServiceCounterRid;
-                    _vd.wLineGrp = item.wLineGrp;
-                    _vd.wCurrCode = item.wCurrCode;
-                    _vd.wRemark = item.wRemark;
-                    _vd.wTicketType = item.wVoucherType;
-                    _vd.wSeqNo = item.wSeqNo;
-                    _vd.wStatus = item.wStatus;
-                    _vd.wCrtDt = item.wCrtDt;
-                    _vd.wCrtBy = item.wCrtBy;
-                    _vd.wUpdBy = item.wUpdBy;
-                    _vd.wUpdDt = item.wUpdDt;
-                    _voucherDetailLst.Add(_vd);
-                }
-            }
-            return _voucherDetailLst;
-        }
-
         public static ObservableCollection<Option> GetLookupList(string pType, bool pEmptyOption = true, bool pIsShowCodeTitle = true) {
             ObservableCollection<Option> lookupList = new ObservableCollection<Option>();
             if (pEmptyOption) {
@@ -70,9 +41,9 @@ namespace CRM.Booking.Helper {
             if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
                 foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(x => x.wType == pType && x.wStatus == 'A').ToList()) {
                     if (pIsShowCodeTitle)
-                        lookupList.Add(new Option { Title = result.wCode.Trim() + " - " + result.wTitle.Trim(), Key = result.wCode });
+                        lookupList.Add(new Option { Title = result.wCode.Trim() + " - " + result.wTitle.Trim(), Key = result.wCode, IsEnabled = result.wCanSelect == 'Y' });
                     else
-                        lookupList.Add(new Option { Title = result.wTitle.Trim(), Key = result.wCode });
+                        lookupList.Add(new Option { Title = result.wTitle.Trim(), Key = result.wCode, IsEnabled = result.wCanSelect == 'Y' });
                 }
             }
             return lookupList;
@@ -83,7 +54,7 @@ namespace CRM.Booking.Helper {
         }
 
         public static void SetTelCountryCode(ref string strTelNumber) {
-            if (!string.IsNullOrEmpty(strTelNumber)) {
+            if (!string.IsNullOrWhiteSpace(strTelNumber)) {
                 strTelNumber = strTelNumber.Trim();
                 strTelNumber = string.Format("{0}{1}", "+853", strTelNumber);
                 if (!(strTelNumber.IndexOf("+", 0) >= 0)) {
@@ -95,80 +66,53 @@ namespace CRM.Booking.Helper {
             }
         }
 
-        #region Additional Expenses
-
-        public static void SetAdditionalExpensesDetailsForDelete(AdditionalExpensesDetails result, ref ActionBookingAdditionalExpensesRt actionAdditionalExpensesResult) {
-            actionAdditionalExpensesResult.pAdditionalExpenseResult = new GetAdditionalExpenseResult();
-            actionAdditionalExpensesResult.pAdditionalExpenseResult.RowID = result.RowID;
-            actionAdditionalExpensesResult.pAdditionalExpenseResult.wBookingRefRid = result.wBookingRefRid;
-            actionAdditionalExpensesResult.pAdditionalExpenseResult.wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL";
-            actionAdditionalExpensesResult.pAdditionalExpenseResult.wOldBookingStatus = result.wBookingStatus;
-
-            actionAdditionalExpensesResult.pAdditionalExpenseResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
-            actionAdditionalExpensesResult.pAdditionalExpenseResult.wStatus = 'T';
-            actionAdditionalExpensesResult.pAdditionalExpenseResult.wUpdDt = DateTime.Now;
-            actionAdditionalExpensesResult.pAdditionalExpenseResult.wIsUseBlackCard = result.wIsUseBlackCard;
-
-            actionAdditionalExpensesResult.pBookingResult = new SetBookingResult();
-            actionAdditionalExpensesResult.pBookingResult.RowID = result.wBookingRefRid;
-            actionAdditionalExpensesResult.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
-            actionAdditionalExpensesResult.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
-            actionAdditionalExpensesResult.pBookingResult.wBookingStatus = "DL";
-        }
-
-        public static AdditionalExpenseServiceCounter SetAdditionalExpensesServiceCounter(UcStrCounterAndAccountViewModel pUcStrCounterAndAccountVM,
-            UcDebitDateViewModel pUcDebitDateVM, long pEventCodeRid) {
-            AdditionalExpenseServiceCounter _result = new AdditionalExpenseServiceCounter();
-            _result.wAccountRequested = pUcStrCounterAndAccountVM.wAccountRequested;
-            _result.wDebitStrCounter = pUcStrCounterAndAccountVM.wDebitStrCounter;
-
-            _result.wAssistantBooker = pUcStrCounterAndAccountVM.ComboText;
-            _result.wAssistantBookerPhn = pUcStrCounterAndAccountVM.wAssistantBookerPhn;
-
-            _result.wDebitAccount = pUcStrCounterAndAccountVM.wDebitAccount;
-            _result.wDebitAccountName = pUcStrCounterAndAccountVM.wDebitAccountName;
-
-            _result.wClientRequested = pUcStrCounterAndAccountVM.wClientRequested;
-            _result.wClientRequestedName = pUcStrCounterAndAccountVM.wClientRequestedName;
-
-            _result.wDebitClientAccount = pUcStrCounterAndAccountVM.wDebitClientAccount;
-            _result.wDebitClientAccountName = pUcStrCounterAndAccountVM.wDebitClientAccountName;
-
-            _result.wDepartmentRequested = pUcStrCounterAndAccountVM.wDepartmentRequested;
-            _result.wReqStrCounter = pUcStrCounterAndAccountVM.wReqStrCounter;
-            _result.wStaffRequested = pUcStrCounterAndAccountVM.wStaffRequested;
-            _result.wStaffRequestedName = pUcStrCounterAndAccountVM.wStaffRequestedName;
-
-            _result.wAgentCode1 = pUcStrCounterAndAccountVM.UcAgentVM.wAgentCode;
-            _result.wAgentCode2 = pUcStrCounterAndAccountVM.UcAgentVM1.wAgentCode;
-            _result.wAgentCName1 = pUcStrCounterAndAccountVM.UcAgentVM.wAgentCName;
-            _result.wAgentCName2 = pUcStrCounterAndAccountVM.UcAgentVM1.wAgentCName;
-            if (pUcDebitDateVM != null) {
-                _result.wDebitDate = pUcDebitDateVM.wDebitDate;
-                _result.wExpDt = pUcDebitDateVM.wExpenseDateTime;
-            } else {
-                _result.wDebitDate = DateTime.Now;
-                _result.wExpDt = DateTime.Now;
-            }
-            _result.wDeptFollwedCd = pUcStrCounterAndAccountVM.wDeptFollwedCd;
-            _result.wStaffTelephone = pUcStrCounterAndAccountVM.wStaffTelephone;
-            _result.wStaffFollwedRid = pUcStrCounterAndAccountVM.wStaffFollwedRid;
-            _result.wOwnerCode = pUcStrCounterAndAccountVM.wOwnerCode;
-            _result.wOwnerAuthTelephone = pUcStrCounterAndAccountVM.wOwnerAuthTelephone;
-            _result.wAssistantBooker = pUcStrCounterAndAccountVM.wAssistantBooker;
-            _result.wAssistantBookerId = pUcStrCounterAndAccountVM.wAssistantBookerId;
-            _result.wAssistantBookerPhn = pUcStrCounterAndAccountVM.wAssistantBookerPhn;
-            _result.wAsstBookerEmail = pUcStrCounterAndAccountVM.wAsstBookerEmail;
-            _result.wEventCodeRid = pEventCodeRid;
-            _result.wDepositAmt = pUcStrCounterAndAccountVM.wDepositAmt;
+        public static AdditionalExpenseServiceCounter SetAdditionalExpensesServiceCounter(UcStrCounterAndAccountViewModel pUcStrCounterAndAccountVM, UcDebitDateViewModel pUcDebitDateVM, long pEventCodeRid) {
+            var _result = new AdditionalExpenseServiceCounter {
+                wAccountRequested = pUcStrCounterAndAccountVM.wAccountRequested,
+                wDebitStrCounter = pUcStrCounterAndAccountVM.wDebitStrCounter,
+                wAssistantBookerPhn = pUcStrCounterAndAccountVM.wAssistantBookerPhn,
+                wDebitAccount = pUcStrCounterAndAccountVM.wDebitAccount,
+                wDebitAccountName = pUcStrCounterAndAccountVM.wDebitAccountName,
+                wClientRequested = pUcStrCounterAndAccountVM.wClientRequested,
+                wClientRequestedName = pUcStrCounterAndAccountVM.wClientRequestedName,
+                wDebitClientAccount = pUcStrCounterAndAccountVM.wDebitClientAccount,
+                wDebitClientAccountName = pUcStrCounterAndAccountVM.wDebitClientAccountName,
+                wDepartmentRequested = pUcStrCounterAndAccountVM.wDepartmentRequested,
+                wReqStrCounter = pUcStrCounterAndAccountVM.wReqStrCounter,
+                wStaffRequested = pUcStrCounterAndAccountVM.wStaffRequested,
+                wStaffRequestedName = pUcStrCounterAndAccountVM.wStaffRequestedName,
+                wAgentCode1 = pUcStrCounterAndAccountVM.UcAgentVM.wAgentCode,
+                wAgentCode2 = pUcStrCounterAndAccountVM.UcAgentVM1.wAgentCode,
+                wAgentCName1 = pUcStrCounterAndAccountVM.UcAgentVM.wAgentCName,
+                wAgentCName2 = pUcStrCounterAndAccountVM.UcAgentVM1.wAgentCName,
+                wDeptFollwedCd = pUcStrCounterAndAccountVM.wDeptFollwedCd,
+                wStaffTelephone = pUcStrCounterAndAccountVM.wStaffTelephone,
+                wStaffFollwedRid = pUcStrCounterAndAccountVM.wStaffFollwedRid,
+                wOwnerCode = pUcStrCounterAndAccountVM.wOwnerCode,
+                wOwnerAuthTelephone = pUcStrCounterAndAccountVM.wOwnerAuthTelephone,
+                wAssistantBooker = pUcStrCounterAndAccountVM.wAssistantBooker,
+                wAssistantBookerId = pUcStrCounterAndAccountVM.wAssistantBookerId,
+                wAsstBookerEmail = pUcStrCounterAndAccountVM.wAsstBookerEmail,
+                wDepositAmt = pUcStrCounterAndAccountVM.wDepositAmt,
+                wEventCodeRid = pEventCodeRid,
+                wDebitDate = pUcDebitDateVM != null ? pUcDebitDateVM.wDebitDate : DateTime.Now,
+                wExpDt = pUcDebitDateVM != null ? pUcDebitDateVM.wExpenseDateTime : DateTime.Now,
+            };
 
             return _result;
         }
 
-        #endregion Additional Expenses
-
         public static Tout CopyTo<Tin, Tout>(Tin instance) where Tin : class where Tout : class, new() {
             return instance == null ? null : JsonConvert.DeserializeObject<Tout>(JsonConvert.SerializeObject(instance));
+        }
+
+        public static void GCCollection(int millisecondsTimeout) {
+            ThreadPool.QueueUserWorkItem(obj => {
+                Thread.Sleep(millisecondsTimeout);
+                GC.Collect();
+                GC.WaitForFullGCComplete();
+                GC.Collect();
+            });
         }
     }
 }

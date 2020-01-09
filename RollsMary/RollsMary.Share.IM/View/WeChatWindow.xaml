@@ -25,6 +25,9 @@
         <i:EventTrigger EventName="Loaded">
             <ei:CallMethodAction MethodName="Window_Loaded" TargetObject="{Binding}" />
         </i:EventTrigger>
+        <i:EventTrigger EventName="Closed">
+            <ei:CallMethodAction MethodName="Window_Closed" TargetObject="{Binding}" />
+        </i:EventTrigger>
         <i:EventTrigger EventName="Drop">
             <ei:CallMethodAction MethodName="Window_Drop" TargetObject="{Binding}" />
         </i:EventTrigger>
@@ -135,7 +138,7 @@
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     FontSize="16"
-                    Foreground="White"
+                    Foreground="{Binding TitleColor}"
                     Text="{Binding Title, Mode=OneWay}" />
                 <Button
                     Width="25"
@@ -406,7 +409,7 @@
                 AllowDrop="True"
                 ContextMenu="{StaticResource DeletePhotoMenu}"
                 FontSize="14"
-                Text="{Binding InputMessage, UpdateSourceTrigger=PropertyChanged}"
+                Text="{Binding InputMessage, Mode=TwoWay}"
                 TextWrapping="Wrap"
                 VerticalScrollBarVisibility="Auto">
 
@@ -467,6 +470,22 @@
             Background="{StaticResource Window.Background}"
             CornerRadius="0,0,4,4">
             <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <Button
+                    Height="36"
+                    MinWidth="80"
+                    Margin="0,2,8,2"
+                    Background="Red"
+                    Content="{x:Static lang:Lang.global_btnReconnect}"
+                    Visibility="{Binding ReconnectButtonVisibility}"
+                    FocusManager.FocusedElement="{Binding ElementName=MessageContent}"
+                    Foreground="White"
+                    Style="{StaticResource StandardButtonStyle}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <i:CallMethodAction MethodName="ReconnectClient" TargetObject="{Binding}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </Button>
                 <Button
                     Height="36"
                     MinWidth="80"

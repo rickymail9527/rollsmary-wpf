@@ -20,98 +20,6 @@ namespace CRM.Master.Service {
             return _client;
         }
 
-        #region 部門組別管理
-        public GetDepartmentRp GetDepartment() {
-            GetDepartmentRp _rtn = new GetDepartmentRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetDepartment();
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetTeamMemberListRp> GetTeamMemberListAsync(GetTeamMemberListRt GetTeamMemberListRt) {
-            GetTeamMemberListRp _rtn = new GetTeamMemberListRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetTeamMembersAsync(GetTeamMemberListRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetNonTeamMemberListRp> GetNonTeamMemberListAsync(GetNonTeamMemberListRt GetNonTeamMemberListRt) {
-            GetNonTeamMemberListRp _rtn = new GetNonTeamMemberListRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetNonTeamMembersAsync(GetNonTeamMemberListRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-
-        public SetTeamRp SetTeam(SetTeamRt pRt, ActionType pType) {
-            SetTeamRp _rtn = new SetTeamRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.SetTeam(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-
-        public async Task<SetTeamMemberRp> SetTeamMember(SetTeamMemberRt pRt, ActionType pType) {
-            SetTeamMemberRp _rtn = new SetTeamMemberRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.SetTeamMemberAsync(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        #endregion
-
-        #region 證件簽發地管理
-        SetPassportIssuedCountryRp IMasterRepository.SetPassportIssuedCountry(SetPassportIssuedCountryRt pRt, ActionType pType) {
-            SetPassportIssuedCountryRp _rtn = new SetPassportIssuedCountryRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.SetPassportIssuedCountry(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        #endregion
-
-        #region ParentChild        
-        public SetParentChildRp SetParentChild(SetParentChildRt pRt, ActionType pType) {
-            SetParentChildRp _rtn = new SetParentChildRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.SetParentChild(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        #endregion
-
         #region ServiceCounter
         public ActionStrCounterRp ActionServiceCounter(ActionStrCounterRt pRt, ActionType pType) {
             ActionStrCounterRp _rtn = new ActionStrCounterRp();
@@ -398,18 +306,6 @@ namespace CRM.Master.Service {
         }
 
         #region Person
-        public async Task<GetPersonRp> GetPersonAsync(GetPersonRt GetPersonRt) {
-            GetPersonRp _rtn = new GetPersonRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetPersonAsync(GetPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
         public GetPersonRp GetPerson(GetPersonRt GetPersonRt) {
             GetPersonRp _rtn = new GetPersonRp();
             using (var _client = CreateClient()) {
@@ -657,18 +553,6 @@ namespace CRM.Master.Service {
             return _rtn;
         }
 
-        public async Task<GetHotelRp> GetHotelAsync(GetHotelRt GetHotelRt) {
-            GetHotelRp _rtn = new GetHotelRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetHotelAsync(GetHotelRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
         public GetHotelRp GetHotel(GetHotelRt GetHotelRt) {
             GetHotelRp _rtn = new GetHotelRp();
             using (var _client = CreateClient()) {
@@ -688,18 +572,6 @@ namespace CRM.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.ActionRoomAllotment(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetRoomAllotmentRp> GetRoomAllotmentAsync(GetRoomAllotmentRt GetRoomAllotmentRt) {
-            GetRoomAllotmentRp _rtn = new GetRoomAllotmentRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetRoomAllotmentAsync(GetRoomAllotmentRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -1198,16 +1070,10 @@ namespace CRM.Master.Service {
 
         #region RoomAllotmentServiceCounter
 
-        public async Task<GetRoomAllotmentServiceCounterRp> GetRoomAllotmentServiceCounterAsync(GetRoomAllotmentServiceCounterRt GetRoomAllotmentServiceCounterRt) {
-            GetRoomAllotmentServiceCounterRp _rtn = new GetRoomAllotmentServiceCounterRp();
+        public GetRoomAllotmentServiceCounterRp GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt GetRoomAllotmentServiceCounterRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetRoomAllotmentServiceCounterAsync(GetRoomAllotmentServiceCounterRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt);
             }
-            return _rtn;
         }
         #endregion
 

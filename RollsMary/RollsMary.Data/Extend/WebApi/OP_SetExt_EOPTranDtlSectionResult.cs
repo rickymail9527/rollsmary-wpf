@@ -89,5 +89,8 @@ namespace RollsMary.Data.DataContext.WebApiContext {
 
         [DataMember]
         public decimal wSettleAmount { get; set; }
+
+        [DataMember]
+        public string wGameSite { get; set; }
     }
 }

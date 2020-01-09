@@ -13,6 +13,7 @@
     Width="1200"
     MaxWidth="1200">
     <local:BaseCore.Resources>
+        <OptionSuggestionProvider x:Key="OptionSuggestionProvider" />
         <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverter" />
@@ -37,28 +38,30 @@
 
     <DockPanel>
         <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeADDITIONALEXPENSESDTL_Core}" />
-        <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0">
-            <DockPanel LastChildFill="False">
-                <TextBlock DockPanel.Dock="Right" Style="{StaticResource TextStyle_Data}">
-                    <Run Text="{x:Static lang:Lang.wStatus}" />
-                    <Run Text="{Binding BookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS', Mode=TwoWay}" />
+        <DockPanel DockPanel.Dock="Top" Margin="0,10,10,10" LastChildFill="False">
+            <TextBlock DockPanel.Dock="Right" Style="{StaticResource TextStyle_Data}">
+                <Run Text="{x:Static lang:Lang.wStatus}" />
+                <Run Text="{Binding BookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS', Mode=TwoWay}" />
+            </TextBlock>
+            <TextBlock Style="{StaticResource TextStyle_Data}">
+                <Run Text="{x:Static lang:Lang.wBookingRefNo}" />
+                <Run Text="{Binding BookingRefNo}" />
+            </TextBlock>
+            <Button
+                Margin="10,0"
+                Command="{Binding CopyBookingCommand}"
+                ToolTip="{x:Static lang:Lang.global_txtCopy}"
+                Visibility="{Binding IsShowCopy}">
+                <TextBlock Style="{StaticResource FontAwesome}">
+                    <Run Text="&#xf055;" />
+                    <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                 </TextBlock>
-                <TextBlock Padding="0,5,10,5" Style="{StaticResource TextStyle_Data}">
-                    <Run Text="{x:Static lang:Lang.wBookingRefNo}" />
-                    <Run Text="{Binding BookingRefNo}" />
-                </TextBlock>
-                <Button Command="{Binding CopyBookingCommand}" ToolTip="{x:Static lang:Lang.global_txtCopy}" Visibility="{Binding IsShowCopy}">
-                    <TextBlock Style="{StaticResource FontAwesome}">
-                        <Run Text="&#xf055;" />
-                        <Run Text="{x:Static lang:Lang.global_txtCopy}" />
-                    </TextBlock>
-                </Button>
-            </DockPanel>
-            <StackPanel IsEnabled="{Binding IsCounterViewEnable}">
-                <ucShare:UcDebitDateView IsEnabled="{Binding IsDebitDateViewEnable}" DataContext="{Binding UcDebitDateVM}" />
-                <ucShare:UcStrCounterAndAccountView Margin="0,10" DataContext="{Binding UcStrCounterAndAccountVM}" />
-                <ucShare:UcTravelPackageView DataContext="{Binding UcTravelPackageVM}" />
-            </StackPanel>
+            </Button>
+        </DockPanel>
+        <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsCounterViewEnable}">
+            <ucShare:UcDebitDateView IsEnabled="{Binding IsDebitDateViewEnable}" DataContext="{Binding UcDebitDateVM}" />
+            <ucShare:UcStrCounterAndAccountView Margin="0,10" DataContext="{Binding UcStrCounterAndAccountVM}" />
+            <ucShare:UcTravelPackageView DataContext="{Binding UcTravelPackageVM}" />
         </StackPanel>
 
         <!--  Booking Details  -->
@@ -119,17 +122,10 @@
                     Height="26"
                     CharacterCasing="Upper"
                     DisplayMember="Title"
+                    Text="{Binding SupplierName, Mode=TwoWay}"
                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                    Provider="{Binding SupplierSuggestionProvider, Mode=OneWay, IsAsync=True}"
-                    Text="{Binding SupplierName, Mode=TwoWay}">
-                    <editors:AutoCompleteTextBox.SelectedItem>
-                        <Binding
-                            Mode="TwoWay"
-                            Path="SelectedSupplier"
-                            UpdateSourceTrigger="PropertyChanged"
-                            ValidatesOnDataErrors="True" />
-                    </editors:AutoCompleteTextBox.SelectedItem>
-                </editors:AutoCompleteTextBox>
+                    Provider="{Binding SupplierLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
+                    SelectedItem="{Binding SelectedSupplier, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource LabelStyle}">
@@ -138,11 +134,11 @@
                 </TextBlock>
                 <editors:AutoCompleteTextBox
                     Width="220"
-                    Height="26"
+                    Margin="5,0,0,0"
                     CharacterCasing="Upper"
                     DisplayMember="Title"
                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                    Provider="{Binding ExpenseTypeProvider, Mode=OneWay, IsAsync=True}"
+                    Provider="{Binding ExpenseTypeLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
                     Text="{Binding ExpenseTypeTextName, Mode=TwoWay}">
                     <editors:AutoCompleteTextBox.SelectedItem>
                         <Binding
@@ -154,6 +150,16 @@
                 </editors:AutoCompleteTextBox>
                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowExpenseTypeSetting, Converter={StaticResource BoolToVisibilityConverter}}">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRestaurant}" Visibility="{Binding IsExpenseTypeRestaurant, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <editors:AutoCompleteTextBox
+                        Width="220"
+                        Height="26"
+                        CharacterCasing="Upper"
+                        DisplayMember="Title"
+                        Text="{Binding RestaurantName, Mode=TwoWay}"
+                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                        Visibility="{Binding IsExpenseTypeRestaurant, Converter={StaticResource BoolToVisibilityConverter}}"
+                        Provider="{Binding RestaurantSettingsLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
+                        SelectedItem="{Binding RestaurantOption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSpa}" Visibility="{Binding IsExpenseTypeRestaurant, Converter={convert:ValueToVisibilityConverter IsInverse=True}}" />
                     <editors:AutoCompleteTextBox
                         Width="220"
@@ -161,24 +167,7 @@
                         CharacterCasing="Upper"
                         DisplayMember="Title"
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                        Provider="{Binding RestaurantOptionProvider, Mode=OneWay, IsAsync=True}"
-                        Text="{Binding RestaurantName, Mode=TwoWay}"
-                        Visibility="{Binding IsExpenseTypeRestaurant, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <editors:AutoCompleteTextBox.SelectedItem>
-                            <Binding
-                                Mode="TwoWay"
-                                Path="RestaurantOption"
-                                UpdateSourceTrigger="PropertyChanged"
-                                ValidatesOnDataErrors="True" />
-                        </editors:AutoCompleteTextBox.SelectedItem>
-                    </editors:AutoCompleteTextBox>
-                    <editors:AutoCompleteTextBox
-                        Width="220"
-                        Height="26"
-                        CharacterCasing="Upper"
-                        DisplayMember="Title"
-                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                        Provider="{Binding SpaOptionProvider, Mode=OneWay, IsAsync=True}"
+                        Provider="{Binding SpaLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
                         Text="{Binding SpaName, Mode=TwoWay}"
                         Visibility="{Binding IsExpenseTypeRestaurant, Converter={convert:ValueToVisibilityConverter IsInverse=True}}">
                         <editors:AutoCompleteTextBox.SelectedItem>
@@ -211,13 +200,13 @@
                     Margin="5,0,0,0"
                     IsEnabled="{Binding IsPaymentInProgress}"
                     Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding TotalAmoumt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    Text="{Binding TotalAmoumt, Mode=TwoWay, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCost}" />
                 <TextBox
                     Width="220"
                     Margin="5,0,0,0"
                     Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding Cost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    Text="{Binding Cost, Mode=TwoWay, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource LabelStyle}">
@@ -345,7 +334,7 @@
                                         Command="{Binding DataContext.RemoveVoucherCommand, RelativeSource={RelativeSource AncestorType={x:Type b:ListViewEx}}}"
                                         CommandParameter="{Binding}"
                                         Style="{StaticResource ButtonStyle_ListView_Del}"
-                                        IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}"/>
+                                        IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

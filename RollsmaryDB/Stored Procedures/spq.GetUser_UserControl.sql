@@ -49,7 +49,11 @@ AS
 						ect.wStatus = 'O'
 					   GROUP BY
 						mucm.wUsrRid
-					 )
+					 ),
+		         cteAllTeamMembers AS (
+			          SELECT etm.wUsrRID, etm.wTeamRID, etm.wYearMth, etm.wStatus FROM dbo.eTeamMembers AS etm WITH (nolock)
+					  WHERE etm.wStatus='A' AND etm.wYearMth = ''
+		             ) 
 			SELECT
 				RowID,
 				mu.wUsrId,
@@ -59,15 +63,20 @@ AS
 				wDisplayTitle = mu.wUsrId,
 				wTTLCapitalAmt = ISNULL(cteTTLCapital.wTTLCapitalAmt, 0),
 				wTTLChipAmt = ISNULL(cteTTLChip.wTTLChipAmt, 0),
-				mu.wDept
+				mu.wDept,
+				wTeamRID = ISNULL(cteAllTeamMembers.wTeamRID, 0)
+			    
+
 			FROM
 				dbo.mUsr AS mu
 				LEFT JOIN cteTTLCapital
 				ON cteTTLCapital.wUsrRid = mu.RowID
 				LEFT JOIN cteTTLChip
 				ON cteTTLChip.wUsrRid = mu.RowID
+				LEFT JOIN cteAllTeamMembers
+				ON cteAllTeamMembers.wUsrRid = mu.RowID
 			WHERE
-				mu.wStatus = 'ACTIVE';
+				mu.wStatus = 'ACTIVE'
 
 		--SELECT
 		--	RowID,

@@ -1,4 +1,5 @@
-﻿using System.Web.Http;
+﻿using RollsMary.WebAPI.SCM.Models.Attributes;
+using System.Web.Http;
 
 namespace RollsMary.WebAPI.SCM {
     public static class WebApiConfig {
@@ -13,6 +14,14 @@ namespace RollsMary.WebAPI.SCM {
                 routeTemplate: "{namespace}/{action}",
                 defaults: new { controller = "SCM", action = RouteParameter.Optional }
             );
+
+            config.Routes.MapHttpRoute(
+                name: "SCMv3Api",
+                routeTemplate: "api/{controller}/{action}",
+                defaults: new { action = RouteParameter.Optional }
+            );
+
+            config.Filters.Add(new ExceptionHandlingAttribute());
         }
     }
 }

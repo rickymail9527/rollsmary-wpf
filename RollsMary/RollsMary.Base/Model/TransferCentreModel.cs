@@ -13,5 +13,7 @@ namespace RollsMary.Base.Model {
         public Share.Models.TransferModelExtend pTME { get; set; }
 
         public string pGUID { get; set; }
+
+        public ObservableCollection<long> pDismissedPrintOutTranIDLst { get; set; }
     }
 }

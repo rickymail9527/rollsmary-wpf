@@ -1,7 +1,8 @@
-﻿#InstallShield
+#InstallShield
 Express/
 #ignore NugetPackages
 NugetPackage*/
+.vs/
 .svn/
 NugetProjectInfo.txt
 VersionInfo.cs
@@ -39,6 +40,7 @@ Thumbs.db
 *.sln
 obj/
 packages/
+requestLogs/
 [Rr]elease*/
 _ReSharper*/
 [Tt]est[Rr]esult*
@@ -94,3 +96,5 @@ RollsMary/RollsMary.Data/DBConfigForAll.config__
 DBConfigForAll.config
 DBConfigForAllUAT.config
 DBConfigForAllLive.config
+
+**/requestLogs

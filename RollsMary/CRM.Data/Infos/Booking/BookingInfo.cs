@@ -2,26 +2,54 @@
 using CRM.Data.DataContext.BookingDataContext;
 using CRM.Data.Helpers;
 using CRM.Data.RequestModels.Booking;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data.Linq;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
+using System.Xml.Serialization;
 
 namespace CRM.Data.Infos.Booking {
     public class BookingInfo {
-        private readonly string rmConnectionString = CRM.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private readonly string crmConnectionString = CRM.Data.Properties.Settings.Default.CRMConnectionString;
+        private readonly string crmrptConnectionString = CRM.Data.Properties.Settings.Default.CRMRptConnectionString;
         private readonly string crmdocConnectionString = CRM.Data.Properties.Settings.Default.CRM_DocConnectionString;
+        private readonly string redisConnectionString = ConfigurationManager.AppSettings["RedisConn"];
+
+        #region Health Checking
+        public string HealthCheck() {
+            try {
+                if (AcsUtils.GetWebConfigValue("DisableIIS").ToUpper() == "Y") {
+                    return "UNDER_MAINTENANCE";
+                }
+
+                using (var _dc = new BookingDataContext(crmConnectionString)) {
+
+                }
+
+                return "SUCCESS";
+            } catch (Exception) {
+                return "CANNOT_CONNECT_DB";
+            }
+        }
+        #endregion
 
         #region Invoker
-        private TResult Invoke<TResult>(string pConnectionString, Func<BookingDataContext, TResult> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
+        private TResult DB_Invoke<TResult>(string pConnectionString, Func<BookingDataContext, TResult> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
             var _result = default(TResult);
             try {
                 using (var _dc = new BookingDataContext(pConnectionString)) {
@@ -40,16 +68,119 @@ namespace CRM.Data.Infos.Booking {
             return _result;
         }
 
-        private List<TResult> RM_Invoke<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
-            return this.Invoke(rmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+        private List<TResult> CRM_Set<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
+            return this.DB_Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
         }
 
-        private List<TResult> CRM_Invoke<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
-            return this.Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+        private List<TResult> CRM_Get<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
+            return this.DB_Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
         }
 
-        private List<TResult> CRMDoc_Invoke<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
-            return this.Invoke(crmdocConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+        private List<TResult> CRMDoc_Set<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
+            return this.DB_Invoke(crmdocConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+        }
+
+        private List<TResult> CRMDoc_Get<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
+            return this.DB_Invoke(crmdocConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
+        }
+        #endregion
+
+        #region Redis
+        private class TokenModel {
+            public DateTime Time { get; set; }
+
+            public string Value { get; set; }
+        }
+
+        private class CacheModel<T> {
+            public DateTime Time { get; set; }
+
+            public T Value { get; set; }
+        }
+
+        private string MD5Encrypt(string value) {
+            var _md5 = new MD5CryptoServiceProvider();
+            var _buffer = _md5.ComputeHash(Encoding.UTF8.GetBytes(value));
+
+            return string.Join("", _buffer.Select(x => x.ToString("x2")));
+        }
+
+        private TResult Redis_Invoke<TResult>(string pConnectionString, int pDBIndex, Func<IDatabase, TResult> pMethod) {
+            using (var _redis = ConnectionMultiplexer.Connect(pConnectionString)) {
+                var _db = _redis.GetDatabase(pDBIndex);
+                return pMethod.Invoke(_db);
+            }
+        }
+
+        private List<TResult> Redis_Get<TResult>(TokenModel pToken, int pTimeoutSeconds, Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
+            var _msg = default(string);
+
+            var result = this.Redis_Invoke(this.redisConnectionString, 5, _db => {
+                _db.StringGet("rer");
+
+                var _success = false; // 是否成功獲取Redis緩存
+                var _result = default(List<TResult>);
+                var _beginTime = DateTime.UtcNow;
+                var _key = $"{MD5Encrypt(pCallerMemberName)}_{MD5Encrypt(pToken.Value)}";
+                var _lockKey = $"{_key}_lock";
+                var _valueKey = $"{_key}_value";
+                int _lockExpirySeconds = 10;
+                int _valueExpiryMinutes = 60;
+
+                while (true) {
+                    // 循環獲取鎖
+                    if (_db.LockTake(_lockKey, 1, TimeSpan.FromSeconds(_lockExpirySeconds))) {
+                        // 緩存Value
+                        var _cacheValue = _db.StringGet(_valueKey);
+
+                        if (_cacheValue.HasValue) {
+                            var _jsonValue = _cacheValue.ToString();
+
+                            if (!string.IsNullOrWhiteSpace(_jsonValue)) {
+                                var _value = JsonConvert.DeserializeObject<CacheModel<List<TResult>>>(_jsonValue);
+                                // 如果緩存時間大於獲取時間，直接返回緩存，否則Call SP重新獲取
+                                if (_value.Time >= pToken.Time || _value.Time >= _beginTime) {
+                                    _success = true;
+                                    _result = _value.Value;
+                                }
+                            }
+                        }
+
+                        // 緩存沒有值或者太舊，重新獲取
+                        if (!_success) {
+                            _result = this.CRM_Get(pMethod, pRt, ref _msg, pCallerMemberName);
+
+                            _msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+
+                            if (string.Compare(_msg, "OK", true) == 0) {
+                                var _jsonValue = JsonConvert.SerializeObject(new CacheModel<List<TResult>> { Time = DateTime.UtcNow, Value = _result }, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd HH:mm:ss.fffffff" });
+
+                                _db.StringSet(_valueKey, _jsonValue, TimeSpan.FromMinutes(_valueExpiryMinutes));
+                            }
+                        }
+
+                        _db.LockRelease(_lockKey, 1);
+
+                        break;
+                    } else {
+                        // 不等待鎖，直接返回
+                        if (pTimeoutSeconds <= 0)
+                            break;
+
+                        // 等待超時返回
+                        if (DateTime.UtcNow.Subtract(_beginTime).TotalSeconds >= pTimeoutSeconds)
+                            break;
+
+                        Thread.Sleep(50);
+                    }
+                }
+
+                return _result;
+            });
+
+            pMsg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+
+            return result;
         }
         #endregion
 
@@ -72,7 +203,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingResult> GetBooking(GetBookingRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBooking(
+            var _lst = this.CRM_Get(_dc => _dc.GetBooking(
                 pRt.pBookingRid
             ), pRt, ref pMsg);
 
@@ -84,7 +215,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetVoucherByBookingRidResult> GetVoucherByBookingRid(GetVoucherByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetVoucherByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetVoucherByBookingRid(
                 pRt.pBookingRid
             ), pRt, ref pMsg);
 
@@ -92,7 +223,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetTicketCollectionByBookingRidResult> GetTicketCollectionByBookingRid(GetTicketCollectionByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetTicketCollectionByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetTicketCollectionByBookingRid(
                 pRt.pBookingRid
             ), pRt, ref pMsg);
 
@@ -104,7 +235,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetTicketCollectionPoint_BookingResult> GetTicketCollectionPoint(GetTicketCollectionPointRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetTicketCollectionPoint_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetTicketCollectionPoint_Booking(
                 pRt.pCode,
                 pRt.pName,
                 pRt.pStatus,
@@ -118,7 +249,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetRoute_BookingResult> GetRoute(GetRouteRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRoute_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetRoute_Booking(
                 pRt.pRouteFrom,
                 pRt.pRouteTo,
                 pRt.pVehicle,
@@ -132,7 +263,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAgentAuthList_ByAgentCodeInForPassenger_BookingResult> GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAgentAuthList_ByAgentCodeInForPassenger_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetAgentAuthList_ByAgentCodeInForPassenger_Booking(
                 pRt.pAgentCodeIn,
                 pRt.pType,
                 pRt.pStatus,
@@ -143,7 +274,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetMUsr_ById_BookingResult> GetMUsr_ById(GetMUsr_ByIdRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetMUsr_ById_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetMUsr_ById_Booking(
                 pRt.pRowId,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -165,7 +296,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _result = this.CRM_Invoke(_dc => _dc.ActionBookingAdditionalExpenses(
+            var _result = this.CRM_Set(_dc => _dc.ActionBookingAdditionalExpenses(
                 pXMLBooking,
                 pXMLAdditionalExpense,
                 pXMLVoucher,
@@ -185,7 +316,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAdditionalExpenseByBookingRefRidResult> GetAdditionalExpenseByBookingRefRid(GetAdditionalExpenseByBookingRefRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAdditionalExpenseByBookingRefRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetAdditionalExpenseByBookingRefRid(
                 pRt.pBookingRefRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -194,7 +325,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAdditionalExpenseByBookingRidResult> GetAdditionalExpenseByBookingRid(GetAdditionalExpenseByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAdditionalExpenseByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetAdditionalExpenseByBookingRid(
                 pRt.pBookingRid,
                 pRt.bPageSize,
                 pRt.bPageNum,
@@ -205,7 +336,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAdditionalExpenseByTravelPkgRidResult> GetAdditionalExpenseByTravelPkgRid(GetAdditionalExpenseByTravelPkgRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAdditionalExpenseByTravelPkgRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetAdditionalExpenseByTravelPkgRid(
                 pRt.pTravelPkgRid,
                 pRt.bPageSize,
                 pRt.bPageNum,
@@ -229,7 +360,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAdditionalExpenseLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetAdditionalExpenseLst(
                 pRt.pOrderNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -252,7 +383,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetExpenseType_BookingResult> GetExpenseType(GetExpenseTypeRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetExpenseType_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetExpenseType_Booking(
                 pRt.pExpenseCategory,
                 pRt.pCode,
                 pRt.pName,
@@ -266,7 +397,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetExpenseSubtype_BookingResult> GetExpenseSubtype(GetExpenseSubtypeRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetExpenseSubtype_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetExpenseSubtype_Booking(
                 pRt.pExpenseTypeId.ToString(),
                 pRt.pCode, pRt.pName,
                 pRt.pStatus,
@@ -279,7 +410,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetSpaListResult> GetSpaList(GetSpaListRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetSpaList(
+            var _lst = this.CRM_Get(_dc => _dc.GetSpaList(
                 pRt.pStatus
             ), pRt, ref pMsg);
 
@@ -316,7 +447,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingShowTicket(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingShowTicket(
                 pXMLBooking,
                 pXMLShowTicketBooking,
                 pXMLBookingShowTicket,
@@ -342,7 +473,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingShowByBookingRidResult> GetBookingShowByBookingRid(GetBookingShowByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingShowByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingShowByBookingRid(
                 pRt.pBookingRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -351,7 +482,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingShowByTravelPkgRidResult> GetBookingShowByTravelPkgRid(GetBookingShowByTravelPkgRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingShowByTravelPkgRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingShowByTravelPkgRid(
                 pRt.pTravelPkgRid,
                 pRt.bPageSize,
                 pRt.bPageNum,
@@ -381,7 +512,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingShowLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingShowLst(
                 pRt.pRefNo,
                 pRt.pHaveTicket,
                 pRt.pFromDebitDt,
@@ -407,7 +538,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetShowTicketPriceByBookingShowIdResult> GetShowTicketPriceByBookingShowId(GetShowTicketPriceByBookingShowIdRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetShowTicketPriceByBookingShowId(
+            var _lst = this.CRM_Get(_dc => _dc.GetShowTicketPriceByBookingShowId(
                 pRt.pShowRid,
                 pRt.pBookingShowRid
             ), pRt, ref pMsg);
@@ -416,7 +547,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetShow_BookingResult> GetShow(GetShowRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetShow_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetShow_Booking(
                 pRt.pName,
                 pRt.pStatus,
                 pRt.bPageSize,
@@ -446,7 +577,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingLeading(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingLeading(
                 pXMLBooking,
                 pXMLBookingLeading,
                 pXMLVoucher,
@@ -467,11 +598,25 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetBookingLeadingResult> GetBookingLeading(GetBookingLeadingRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingLeading(
+        public List<GetBookingLeadingByBookingRidResult> GetBookingLeadingByBookingRid(GetBookingLeadingByBookingRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingLeadingByBookingRid(
                 pRt.pBookingRid,
-                pRt.pTravelPackageRid,
                 pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            _lst?.ForEach(item => {
+                item.wStartDateTime = item.wStartDt.ToDateTimeString();
+            });
+
+            return _lst;
+        }
+
+        public List<GetBookingLeadingByTravelPkgRidResult> GetBookingLeadingByTravelPkgRid(GetBookingLeadingByTravelPkgRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingLeadingByTravelPkgRid(
+                pRt.pTravelPkgRid,
+                pRt.bPageSize,
+                pRt.bPageNum,
+                pRt.bLangCd
             ), pRt, ref pMsg);
 
             _lst?.ForEach(item => {
@@ -495,7 +640,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingLeadingLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingLeadingLst(
                 pRt.pRefNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -542,7 +687,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingTour(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingTour(
                 pXMLBooking,
                 pXMLBookingTour,
                 pXMLPassengerDetails,
@@ -565,26 +710,21 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetBookingTourGuideResult> GetBookingTourGuide(GetBookingTourGuideRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingTourGuide(
+        public List<GetBookingTourGuideByBookingRidResult> GetBookingTourGuideByBookingRid(GetBookingTourGuideByBookingRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingTourGuideByBookingRid(
                 pRt.pBookingRid,
-                pRt.pTravelPackageRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
         }
 
-        public List<GetBookingTourDetailsByPackageIdResult> GetBookingTourByTravelPkgRid(GetBookingTourDetailsByPackageIdRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingTourDetailsByPackageId(
-                pRt.pStatus,
-                pRt.pBookingStatus,
+        public List<GetBookingTourGuideByTravelPkgRidResult> GetBookingTourGuideByTravelPkgRid(GetBookingTourGuideByTravelPkgRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingTourGuideByTravelPkgRid(
                 pRt.pTravelPkgRid,
-                pRt.pTravelPkgStatus,
-                pRt.bLangCd,
                 pRt.bPageSize,
                 pRt.bPageNum,
-                pRt.pBookingRid
+                pRt.bLangCd
             ), pRt, ref pMsg);
 
             return _lst;
@@ -606,7 +746,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingTourGuideLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingTourGuideLst(
                 pRt.pRefNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -663,7 +803,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingAirTicket(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingAirTicket(
                 pXMLBooking,
                 pXMLBookingAirTicket,
                 pXMLTicketCollection,
@@ -688,7 +828,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingAirTicketByBookingRidResult> GetBookingAirTicketByBookingRid(GetBookingAirTicketByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingAirTicketByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingAirTicketByBookingRid(
                 pRt.pBookingRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -697,7 +837,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingAirTicketByTravelPkgRidResult> GetBookingAirTicketByTravelPkgRid(GetBookingAirTicketByTravelPkgRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingAirTicketByTravelPkgRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingAirTicketByTravelPkgRid(
                 pRt.pTravelPkgRid,
                 pRt.bPageSize,
                 pRt.bPageNum,
@@ -727,7 +867,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingAirTicketLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingAirTicketLst(
                 pRt.pRefNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -770,7 +910,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAirTicketPassengerLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetAirTicketPassengerLst(
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
                 pRt.pDebitDt,
@@ -804,7 +944,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAirTicketRouteLstResult> GetAirTicketRouteLst(GetAirTicketRouteLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAirTicketRouteLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetAirTicketRouteLst(
                 pRt.pType,
                 pRt.pTypeRid,
                 pRt.pBookingRid,
@@ -851,7 +991,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionCheckInService(
+            var _lst = this.CRM_Set(_dc => _dc.ActionCheckInService(
                 pXMLBooking,
                 pXMLVoucher,
                 pXMLTicketCollection,
@@ -878,11 +1018,10 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetCheckInServiceResult> GetCheckInService(GetCheckInServiceRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCheckInService(
+        public List<GetBookingCheckInServiceByBookingRidResult> GetBookingCheckInServiceByBookingRid(GetBookingCheckInServiceByBookingRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingCheckInServiceByBookingRid(
                 pRt.pBookingRid,
-                pRt.pLangCd,
-                pRt.pTravelPkgRid
+                pRt.pLangCd
             ), pRt, ref pMsg);
 
             _lst?.ForEach(item => {
@@ -894,7 +1033,22 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetCheckInServiceLstResult> GetCheckInServiceLst(GetCheckInServiceLstRt pRt, ref string pMsg) {
+        public List<GetBookingCheckInServiceByTravelPkgRidResult> GetBookingCheckInServiceByTravelPkgRid(GetBookingCheckInServiceByTravelPkgRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingCheckInServiceByTravelPkgRid(
+                pRt.pTravelPkgRid,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            _lst?.ForEach(item => {
+                item.wArrivalDateTime = item.wArrivalDt.ToDateTimeString();
+                item.wDepartDateTime = item.wDepartDt.ToDateTimeString();
+                item.wArrivalDateTimeToG15nG16 = item.wArrivalTimeToG15nG16.ToDateTimeString();
+            });
+
+            return _lst;
+        }
+
+        public List<GetBookingCheckInServiceLstResult> GetBookingCheckInServiceLst(GetBookingCheckInServiceLstRt pRt, ref string pMsg) {
             #region 時間轉換
             pRt.pFromDebitDt = pRt.pFromDebitDate.TryParse(pRt.pFromDebitDt);
             pRt.pToDebitDt = pRt.pToDebitDate.TryParse(pRt.pToDebitDt);
@@ -910,7 +1064,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCheckInServiceLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingCheckInServiceLst(
                 pRt.pRefNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -937,7 +1091,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetCheckInPassengerLstResult> GetCheckInPassengerLst(GetCheckInPassengerLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCheckInPassengerLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetCheckInPassengerLst(
                 pRt.pType,
                 pRt.pStatus,
                 pRt.bLangCd,
@@ -949,7 +1103,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAirticketDetailsByOrderNoResult> GetAirticketDetailsByOrderNo(GetAirTicketDetailsByOrderNoRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAirticketDetailsByOrderNo(
+            var _lst = this.CRM_Get(_dc => _dc.GetAirticketDetailsByOrderNo(
                 pRt.pOrderNo,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -987,7 +1141,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = pErrCode;
             var _msg = pMsg;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingPickUp(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingPickUp(
                 pXMLBooking,
                 pXMLBookingPickUp,
                 pXMLPassengerDetail,
@@ -1010,9 +1164,23 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetBookingPickUpResult> GetBookingPickUp(GetBookingPickUpRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingPickUp(
+        public List<GetBookingPickUpByBookingRidResult> GetBookingPickUpByBookingRid(GetBookingPickUpByBookingRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingPickUpByBookingRid(
                 pRt.pBookingRid,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            _lst?.ForEach(item => {
+                item.wArrivalDateTime = item.wArrivalDt.ToDateTimeString();
+                item.wDepartDateTime = item.wDepartDt.ToDateTimeString();
+                item.wApplyDateTime = item.wApplyDt.ToDateTimeString();
+            });
+
+            return _lst;
+        }
+
+        public List<GetBookingPickUpByTravelPkgRidResult> GetBookingPickUpByTravelPkgRid(GetBookingPickUpByTravelPkgRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingPickUpByTravelPkgRid(
                 pRt.pTravelPkgRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -1041,7 +1209,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingPickUpLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingPickUpLst(
                 pRt.pRefNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -1087,7 +1255,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = pErrCode;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingHeli(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingHeli(
                 pXMLBooking,
                 pXMLBookingHeli,
                 pXMLPassenger,
@@ -1110,7 +1278,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingHeliByBookingRidResult> GetBookingHeliByBookingRid(GetBookingHeliByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingHeliByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingHeliByBookingRid(
                 pRt.pBookingRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -1118,14 +1286,10 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetHeliDetailsByPackageIdResult> GetBookingHeliByTravelPkgRid(GetBookingHeliByTravelPkgRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHeliDetailsByPackageId(
-                pRt.pHeliStatus,
+        public List<GetBookingHeliByTravelPkgRidResult> GetBookingHeliByTravelPkgRid(GetBookingHeliByTravelPkgRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingHeliByTravelPkgRid(
                 pRt.pTravelPkgRid,
-                pRt.pTravelPackageStatus,
-                pRt.bLangCd,
-                pRt.bPageSize,
-                pRt.bPageNum
+                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
@@ -1148,7 +1312,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingHeliLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingHeliLst(
                 pRt.pOrderNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -1202,7 +1366,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = pErrCode;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingFerry(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingFerry(
                 pXMLBooking,
                 pXMLBookingFerry,
                 pXMLAllotmentTicket,
@@ -1227,7 +1391,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingFerryByBookingRidResult> GetBookingFerryByBookingRid(GetBookingFerryByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingFerryByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingFerryByBookingRid(
                 pRt.pBookingRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -1241,7 +1405,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingFerryByTravelPkgRidResult> GetBookingFerryByTravelPkgRid(GetBookingFerryByTravelPkgRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingFerryByTravelPkgRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingFerryByTravelPkgRid(
                 pRt.pTravelPkgRid,
                 pRt.bPageSize,
                 pRt.bPageNum,
@@ -1276,7 +1440,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingFerryLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingFerryLst(
                 pRt.pOrderNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -1298,6 +1462,7 @@ namespace CRM.Data.Infos.Booking {
                 pRt.pBookingRid,
                 pRt.bSort,
                 _bookingStatusXML,
+                pRt.pURLType,
                 pRt.bLangCd,
                 pRt.bPageNum,
                 pRt.bPageSize
@@ -1307,7 +1472,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetTicketPricingResult> GetTicketPricing(GetTicketPricingRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetTicketPricing(
+            var _lst = this.CRM_Get(_dc => _dc.GetTicketPricing(
                 pRt.pStartDate,
                 pRt.pEndDate,
                 pRt.pIsSpecialPeriod,
@@ -1336,7 +1501,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = pErrCode;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetTicketPricing(
+            var _lst = this.CRM_Set(_dc => _dc.SetTicketPricing(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -1360,7 +1525,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pCounterRidXML?.Count > 0)
                 _counterRidXML = XElement.Parse(Transform.ToXML(pRt.pCounterRidXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAllotmentsofFerryRecord(
+            var _lst = this.CRM_Get(_dc => _dc.GetAllotmentsofFerryRecord(
                 pRt.pRouteRid,
                 pRt.pTicketType,
                 pRt.pStatus,
@@ -1386,7 +1551,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetAllotmentsofFerryRecord(
+            var _lst = this.CRM_Set(_dc => _dc.SetAllotmentsofFerryRecord(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -1403,7 +1568,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetUpdateFerryHelicopterTicketsCostResult> GetUpdateFerryHelicopterTicketsCost(GetUpdateFerryHelicopterTicketsCostRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetUpdateFerryHelicopterTicketsCost(
+            var _lst = this.CRM_Get(_dc => _dc.GetUpdateFerryHelicopterTicketsCost(
                 pRt.pTicketType,
                 pRt.pStartDate,
                 pRt.pEndDate,
@@ -1426,7 +1591,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetUpdateFerryHelicopterTicketsCost(
+            var _lst = this.CRM_Set(_dc => _dc.SetUpdateFerryHelicopterTicketsCost(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -1443,7 +1608,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAllotmentTicketResult> GetAllotmentTicket(GetAllotmentTicketRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAllotmentTicket(
+            var _lst = this.CRM_Get(_dc => _dc.GetAllotmentTicket(
                 pRt.pBookingRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -1455,7 +1620,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetUnitPriceAndCostByRowId(
+            var _lst = this.CRM_Set(_dc => _dc.SetUnitPriceAndCostByRowId(
                 pRt.bMainCompNo,
                 pRt.pRowId,
                 ref _errCode,
@@ -1469,7 +1634,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingFerryTicketsAllotmentLstResult> GetBookingFerryTicketsAllotmentLst(GetBookingFerryTicketsAllotmentLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingFerryTicketsAllotmentLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingFerryTicketsAllotmentLst(
                 pRt.pRouteRid,
                 pRt.pCounterRid,
                 pRt.pFromTicketNo,
@@ -1509,7 +1674,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingPrivatePlane(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingPrivatePlane(
                 pXMLBooking,
                 pXMLPrivatePlane,
                 pXMLPrivatePlaneRouteDtl,
@@ -1535,12 +1700,19 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetBookingPrivatePlaneResult> GetBookingPrivatePlane(GetBookingPrivatePlaneRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingPrivatePlane(
-                pRt.pLangCd,
+        public List<GetBookingPrivatePlaneByBookingRidResult> GetBookingPrivatePlaneByBookingRid(GetBookingPrivatePlaneByBookingRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingPrivatePlaneByBookingRid(
                 pRt.pBookingRid,
-                pRt.pTravelPackageRid,
-                pRt.pBookingPrivatePlaneRid
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetBookingPrivatePlaneByTravelPkgRidResult> GetBookingPrivatePlaneByTravelPkgRid(GetBookingPrivatePlaneByTravelPkgRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingPrivatePlaneByTravelPkgRid(
+                pRt.pTravelPkgRid,
+                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
@@ -1562,7 +1734,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingPrivatePlaneLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingPrivatePlaneLst(
                 pRt.pRefNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -1591,7 +1763,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPrivatePlaneRouteDtlLstResult> GetPrivatePlaneRouteDtlLst(GetPrivatePlaneRouteDtlLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPrivatePlaneRouteDtlLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetPrivatePlaneRouteDtlLst(
                 pRt.pBookingPrivatePlaneRid,
                 pRt.pStatus,
                 pRt.pLangCd
@@ -1601,17 +1773,6 @@ namespace CRM.Data.Infos.Booking {
                 item.ArrivalDateTime = item.wArrivalDt.ToDateTimeString();
                 item.DepartureDateTime = item.wTakeOffDt.ToDateTimeString();
             });
-
-            return _lst;
-        }
-
-        public List<GetHotel_BookingResult> GetHotel(GetHotelRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotel_Booking(
-                pRt.pStatus,
-                pRt.bLangCd,
-                pRt.bPageSize,
-                pRt.bPageNum
-            ), pRt, ref pMsg);
 
             return _lst;
         }
@@ -1644,7 +1805,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = pErrCode;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingVisa(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingVisa(
                 pXMLBooking,
                 pXMLBookingVisa,
                 pXMLVisaCollection,
@@ -1669,13 +1830,25 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetBookingVisaResult> GetBookingVisa(GetBookingVisaRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingVisa(
-                pRt.pBookingStatus,
-                pRt.pLangCd,
+        public List<GetBookingVisaByBookingRidResult> GetBookingVisaByBookingRid(GetBookingVisaByBookingRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingVisaByBookingRid(
                 pRt.pBookingRid,
-                pRt.pTravelPackageRid,
-                pRt.pTravelPackageStatus
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            _lst?.ForEach(item => {
+                item.wApplyDateTime = item.wApplyDt.ToDateTimeString();
+            });
+
+            return _lst;
+        }
+
+        public List<GetBookingVisaByTravelPkgRidResult> GetBookingVisaByTravelPkgRid(GetBookingVisaByTravelPkgRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingVisaByTravelPkgRid(
+                pRt.pTravelPkgRid,
+                pRt.bPageSize,
+                pRt.bPageNum,
+                pRt.bLangCd
             ), pRt, ref pMsg);
 
             _lst?.ForEach(item => {
@@ -1704,7 +1877,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingVisaLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingVisaLst(
                 pRt.pRefNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -1733,7 +1906,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetVisaCollectionResult> GetVisaCollection(GetVisaCollectionRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetVisaCollection(
+            var _lst = this.CRM_Get(_dc => _dc.GetVisaCollection(
                 pRt.pBookingRid
             ), pRt, ref pMsg);
 
@@ -1743,31 +1916,6 @@ namespace CRM.Data.Infos.Booking {
 
             return _lst;
         }
-
-        public List<SetVisaCollectionResult> SetVisaCollection(SetVisaCollectionRt pRt, ActionType type, ref int? pErrCode, ref string pMsg, long? pBookingRid) {
-            XElement pXML = null;
-            if (pRt.pLst?.Count > 0)
-                pXML = XElement.Parse(Transform.ToXML(pRt.pLst).InnerXml);
-
-            int? _errCode = 0;
-            var _msg = string.Empty;
-
-            var _lst = this.CRM_Invoke(_dc => _dc.SetVisaCollection(
-                pXML,
-                Utils.ParseActionType(type),
-                pRt.bMainCompNo,
-                pRt.bNonceToken,
-                'N',
-                pBookingRid,
-                ref _errCode,
-                ref _msg), pRt, ref _msg);
-
-            pErrCode = _errCode;
-            pMsg = _msg;
-
-            return _lst;
-        }
-
         #endregion
 
         #region 旅遊套票
@@ -1794,7 +1942,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingTravelPackage(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingTravelPackage(
                 pXMLBooking,
                 pXMLBookingTravelPkg,
                 pXMLPassenger,
@@ -1818,7 +1966,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingTravelPackageByBookingRidResult> GetBookingTravelPackageByBookingRid(GetBookingTravelPkgByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingTravelPackageByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingTravelPackageByBookingRid(
                 pRt.pBookingRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -1842,7 +1990,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingTravelPackageLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingTravelPackageLst(
                 pRt.pRefNo,
                 pRt.pFromDebitDt,
                 pRt.pToDebitDt,
@@ -1869,7 +2017,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetTravelPackageTypeLstResult> GetTravelPackageTypeLst(GetTravelPackageTypeLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetTravelPackageTypeLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetTravelPackageTypeLst(
                 pRt.pStatus,
                 pRt.bLangCd,
                 pRt.bPageSize,
@@ -1899,7 +2047,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingRestaurant(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingRestaurant(
                 pXMLBooking,
                 pXMLBookingRestaurant,
                 Utils.ParseActionType(pType),
@@ -1911,7 +2059,7 @@ namespace CRM.Data.Infos.Booking {
                 ref _bookingRefNo,
                 ref _errCode,
                 ref _msg
-            ), pRt, ref pMsg);
+            ), pRt, ref _msg);
 
             wBookingRid = _bookingRid;
             wBookingRestaurantRid = _bookingRestaurantRid;
@@ -1923,7 +2071,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingRestaurantByBookingRidResult> GetBookingRestaurantByBookingRid(GetBookingRestaurantByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingRestaurantByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingRestaurantByBookingRid(
                 pRt.pBookingRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -1932,7 +2080,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingRestaurantByTravelPkgRidResult> GetBookingRestaurantByTravelPkgRid(GetBookingRestaurantByTravelPkgRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingRestaurantByTravelPkgRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingRestaurantByTravelPkgRid(
                 pRt.pTravelPkgRid,
                 pRt.bPageSize,
                 pRt.bPageNum,
@@ -1958,7 +2106,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingRestaurantLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingRestaurantLst(
                 pRt.pRefNo,
                 pRt.pFromDt,
                 pRt.pToDt,
@@ -1980,7 +2128,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetRestaurantSettings_BookingResult> GetRestaurantSettings(GetRestaurantSettingsRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRestaurantSettings_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetRestaurantSettings_Booking(
                 pRt.pStatus,
                 pRt.bLangCd,
                 pRt.bPageSize,
@@ -1991,7 +2139,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetRestaurantSettingByName_BookingResult> GetRestaurantSettingByName(GetRestaurantSettingByNameRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRestaurantSettingByName_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetRestaurantSettingByName_Booking(
                 pRt.pRestaurantName,
                 pRt.pRowId,
                 pRt.pLangCd
@@ -2016,7 +2164,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionHotelBookingRequest(
+            var _lst = this.CRM_Set(_dc => _dc.ActionHotelBookingRequest(
                 pXMLHotelBookingRequest,
                 pXMLHotelBookingRequestDtl,
                 Utils.ParseActionType(type),
@@ -2048,7 +2196,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pStatusXML?.Count > 0)
                 _statusXML = XElement.Parse(Transform.ToXML(pRt.pStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelBookingRequest(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelBookingRequest(
                 pRt.pCrtDt,
                 _reqCounterRidXML,
                 pRt.pReqAgentCodeIn,
@@ -2074,7 +2222,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAssignedRoomBookingDetailsResult> GetAssignedRoomBookingDetails(GetAssignedRoomBookingDetailsRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAssignedRoomBookingDetails(
+            var _lst = this.CRM_Get(_dc => _dc.GetAssignedRoomBookingDetails(
                 pRt.pHotelRequestRid > 0 ? pRt.pHotelRequestRid : null
             ), pRt, ref pMsg);
 
@@ -2082,7 +2230,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAssignedHotelBookingDetailsResult> GetAssignedHotelBookingDetails(GetAssignedHotelBookingDetailsRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAssignedHotelBookingDetails(
+            var _lst = this.CRM_Get(_dc => _dc.GetAssignedHotelBookingDetails(
                 pRt.pHotelRequestRid > 0 ? pRt.pHotelRequestRid : null,
                 pRt.bPageSize,
                 pRt.bPageNum
@@ -2092,7 +2240,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetServiceCoutnerListByHotelResult> GetServiceCoutnerListByHotel(GetServiceCoutnerListByHotelRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetServiceCoutnerListByHotel(
+            var _lst = this.CRM_Get(_dc => _dc.GetServiceCoutnerListByHotel(
                 pRt.pHotelCodes
             ), pRt, ref pMsg);
 
@@ -2100,7 +2248,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelRequestPriorityHotelsResult> GetHotelRequestPriorityHotels(GetHotelRequestPriorityHotelsRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelRequestPriorityHotels(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelRequestPriorityHotels(
                 pRt.pLangCd,
                 pRt.pHotelRequestRid
             ), pRt, ref pMsg);
@@ -2109,7 +2257,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelRequestDtlResult> GetHotelRequestDtl(GetHotelRequestDtlRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelRequestDtl(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelRequestDtl(
                 pRt.pHotelRequestRid,
                 pRt.pCodes,
                 pRt.pLangCd
@@ -2119,7 +2267,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelRequestDtlLstResult> GetHotelRequestDtlLst(GetHotelRequestDtlLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelRequestDtlLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelRequestDtlLst(
                 pRt.pHotelRequestRids,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -2135,7 +2283,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetHotelRequestDtl(
+            var _lst = this.CRM_Set(_dc => _dc.SetHotelRequestDtl(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -2167,7 +2315,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetHotelRequest(
+            var _lst = this.CRM_Set(_dc => _dc.SetHotelRequest(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -2184,7 +2332,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAssignedRoomTaskSheetLstResult> GetAssignedRoomTaskSheetLst(GetAssignedRoomTaskSheetLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAssignedRoomTaskSheetLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetAssignedRoomTaskSheetLst(
                 pRt.bMainCompNo,
                 pRt.pHotelRequestRid,
                 pRt.pRelatedType,
@@ -2198,7 +2346,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetLockServiceCounterForHotelRequestResult> GetLockServiceCounterForHotelRequest(GetLockServiceCounterForHotelRequestRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetLockServiceCounterForHotelRequest(
+            var _lst = this.CRM_Get(_dc => _dc.GetLockServiceCounterForHotelRequest(
                 pRt.pHotelRequestRid
             ), pRt, ref pMsg);
 
@@ -2214,7 +2362,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetLockServiceCounterForHotelRequest(
+            var _lst = this.CRM_Set(_dc => _dc.SetLockServiceCounterForHotelRequest(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -2231,14 +2379,14 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPersonList_BookingResult> GetPersonList(ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPersonList_Booking(), null, ref pMsg);
+            var _lst = this.CRM_Get(_dc => _dc.GetPersonList_Booking(), null, ref pMsg);
 
             return _lst;
         }
         #endregion
 
         #region 酒店
-        public List<ActionBookingHotelResult> ActionBookingHotel(ActionBookingHotelRt pRt, ActionType pType, ref int? pErrCode, ref string pMsg, ref long? pHotelBookingRid) {
+        public List<ActionBookingHotelResult> ActionBookingHotel(ActionBookingHotelRt pRt, ActionType pType, ref int? pErrCode, ref string pMsg, ref long? pBookingRid, ref long? pHotelBookingRid) {
 
             #region 時間轉換
             this.CastBookingResultDateTime(pRt.pBookingResult);
@@ -2252,21 +2400,24 @@ namespace CRM.Data.Infos.Booking {
             XElement pXMLBooking = this.CastToXML(pRt.pBookingResult, "DataSet", "SetBookingResult");
             XElement pXMLBookingHotel = this.CastToXML(pRt.pBookingHotelResult, "DataSet", "Record");
 
+            long? _bookingRid = pBookingRid;
             long? _hotelBookingRid = pHotelBookingRid;
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionBookingHotel(
+            var _lst = this.CRM_Set(_dc => _dc.ActionBookingHotel(
                 pXMLBooking,
                 pXMLBookingHotel,
                 Utils.ParseActionType(pType),
                 pRt.bMainCompNo,
                 pRt.bNonceToken,
+                ref _bookingRid,
                 ref _hotelBookingRid,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
 
+            pBookingRid = _bookingRid;
             pHotelBookingRid = _hotelBookingRid;
             pErrCode = _errCode;
             pMsg = _msg;
@@ -2275,19 +2426,19 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingHotelByBookingRidResult> GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingHotelByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingHotelByBookingRid(
                 pRt.pBookingRid,
                 pRt.pBookingHotelRid,
+                pRt.pBookingRoomRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
         }
 
-        public List<GetRoomBookingLstByHotelRidResult> GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRoomBookingLstByHotelRid(
+        public List<GetBookingRoomByBookingHotelRidResult> GetBookingRoomByBookingHotelRid(GetBookingRoomByBookingHotelRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingRoomByBookingHotelRid(
                 pRt.pBookingHotelRid,
-                pRt.pBookingRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 
@@ -2295,7 +2446,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelBookingsByRequestRidResult> GetHotelBookingsByRequestRid(GetHotelBookingsByRequestRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelBookingsByRequestRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelBookingsByRequestRid(
                 pRt.pRequestRid
             ), pRt, ref pMsg);
 
@@ -2314,7 +2465,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pDebitCounterRidXML?.Count > 0)
                 _debitCounterRidXML = XElement.Parse(Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingHotelLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingHotelLst(
                 pRt.pRefNo,
                 pRt.pRegion,
                 _debitCounterRidXML,
@@ -2335,7 +2486,7 @@ namespace CRM.Data.Infos.Booking {
         #endregion
 
         #region 房間
-        public List<ActionRoomBookingDetailsResult> ActionRoomBookingDetails(ActionRoomBookingDetailsRt pRt, long pBookingRoomRid, ActionType pType, ref int? pErrCode, ref string pMsg, ref long? wBookingRoomRid, ref long? wBookingRid, ref int? wSeqNo) {
+        public List<ActionRoomBookingDetailsResult> ActionRoomBookingDetails(ActionRoomBookingDetailsRt pRt, long pBookingRoomRid, ActionType pType, ref int? pErrCode, ref string pMsg, ref long? wBookingRid, ref long? wBookingRoomRid, ref int? wSeqNo) {
             #region 時間轉換
             this.CastBookingResultDateTime(pRt.pBookingResult);
             this.CastPassengerResultDateTime(pRt.pPassengerLst);
@@ -2359,10 +2510,9 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionRoomBookingDetails(
+            var _lst = this.CRM_Set(_dc => _dc.ActionRoomBookingDetails(
                 pXMLBooking,
                 pXMLBookingRoom,
-                null,
                 pXMLPassenger,
                 pXMLPassengerTravelDoc,
                 pXMLHotelCheckIn,
@@ -2370,8 +2520,8 @@ namespace CRM.Data.Infos.Booking {
                 pRt.bMainCompNo,
                 pRt.bNonceToken,
                 pBookingRoomRid,
-                ref _bookingRoomRid,
                 ref _bookingRid,
+                ref _bookingRoomRid,
                 ref _seqNo,
                 ref _errCode,
                 ref _msg
@@ -2386,18 +2536,17 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetRoomBookingDetailsResult> GetRoomBookingDetails(GetRoomBookingDetailsRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRoomBookingDetails(
+        public List<GetBookingRoomByBookingRidResult> GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingRoomByBookingRid(
                 pRt.pBookingRid,
-                pRt.pRoomBookingRID,
-                pRt.pCounterRid,
+                pRt.pBookingRoomRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
         }
 
-        public List<GetRoomBookingLstResult> GetRoomBookingLst(GetRoomBookingLstRt pRt, ref string pMsg) {
+        public List<GetBookingRoomLstResult> GetBookingRoomLst(GetBookingRoomLstRt pRt, ref string pMsg) {
             #region 時間轉換
             pRt.pFromDt = pRt.pFromDate.TryParse(pRt.pFromDt);
             pRt.pToDt = pRt.pToDate.TryParse(pRt.pToDt);
@@ -2412,7 +2561,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pBookingStatusXML?.Count > 0)
                 _bookingStatusXML = XElement.Parse(Transform.ToXML(pRt.pBookingStatusXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRoomBookingLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingRoomLst(
                 pRt.pRefNo,
                 pRt.pFromDt,
                 pRt.pToDt,
@@ -2457,7 +2606,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetRoomExpensesByRoomBookingIdResult> GetRoomExpensesByRoomBookingId(GetRoomExpensesByRoomBookingIdRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRoomExpensesByRoomBookingId(
+            var _lst = this.CRM_Get(_dc => _dc.GetRoomExpensesByRoomBookingId(
                 pRt.pBookingRid,
                 pRt.bLangCd,
                 pRt.bPageSize,
@@ -2468,7 +2617,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelChangeCheckInListByRoomBookingRIdResult> GetHotelChangeCheckInListByRoomBookingRid(GetHotelChangeCheckInListByRoomBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelChangeCheckInListByRoomBookingRId(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelChangeCheckInListByRoomBookingRId(
                 pRt.pRoomBookingRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -2476,13 +2625,13 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetRoomAllotmentDailyRecordResult> GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt pRt, ref string pMsg) {
+        public List<GetHotelAllotmentDailyLstResult> GetHotelAllotmentDailyLst(GetHotelAllotmentDailyLstRt pRt, ref string pMsg) {
             #region 時間轉換
             pRt.pFromDate = pRt.pFromDt.TryParse(pRt.pFromDate);
             pRt.pToDate = pRt.pToDt.TryParse(pRt.pToDate);
             #endregion
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRoomAllotmentDailyRecord(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelAllotmentDailyLst(
                 pRt.pHotelRid,
                 pRt.pFromDate,
                 pRt.pToDate,
@@ -2507,7 +2656,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetRoomAllotmentDailyRecord(
+            var _lst = this.CRM_Set(_dc => _dc.SetRoomAllotmentDailyRecord(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -2523,19 +2672,8 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetHotelAllotmentDailyRecordResult> GetHotelAllotmentDailyRecord(GetHotelAllotmentDailyRecordRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelAllotmentDailyRecord(
-                pRt.pStatus,
-                pRt.bPageSize,
-                pRt.bPageNum,
-                pRt.bLangCd
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
         public List<GetRoomPricingDetailsByRoomIdAllotmentIdResult> GetRoomPricingDetailsByRoomIdAllotmentId(GetRoomPricingDetailsByRoomIdAllotmentIdRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRoomPricingDetailsByRoomIdAllotmentId(
+            var _lst = this.CRM_Get(_dc => _dc.GetRoomPricingDetailsByRoomIdAllotmentId(
                 pRt.pRoomRid,
                 pRt.pAllotmentGroupId,
                 pRt.pStartDate,
@@ -2546,7 +2684,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelDailyCheckInRecordByRoombookingIdResult> GetHotelDailyCheckInRecordByRoombookingId(GetHotelDailyCheckInRecordByRoombookingIdRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelDailyCheckInRecordByRoombookingId(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelDailyCheckInRecordByRoombookingId(
                 pRt.pBookingRoomRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -2554,8 +2692,8 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetRoomAllotmentNotServiceCounter_BookingResult> GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRoomAllotmentNotServiceCounter_Booking(
+        public List<GetRoomAllotmentNotServiceCounter_BookingResult> GetRoomAllotmentNoServiceCounter(GetRoomAllotmentNoServiceCounterRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetRoomAllotmentNotServiceCounter_Booking(
                 pRt.pStatus,
                 pRt.pServiceCounterRid,
                 pRt.bLangCd,
@@ -2568,23 +2706,17 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelRoom_BookingResult> GetHotelRoom(GetHotelRoomRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelRoom_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelRoom_Booking(
                 pRt.pStatus,
-                pRt.bLangCd,
-                pRt.bPageSize,
-                pRt.bPageNum
+                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
         }
 
         public List<GetRoomAllotment_BookingResult> GetRoomAllotment(GetRoomAllotmentRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRoomAllotment_Booking(
-                pRt.pStatus,
+            var _lst = this.CRM_Get(_dc => _dc.GetRoomAllotment_Booking(
                 pRt.pServiceCounterRid,
-                pRt.bLangCd,
-                pRt.bPageSize,
-                pRt.bPageNum,
                 pRt.pHotelRid
             ), pRt, ref pMsg);
 
@@ -2592,7 +2724,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetServiceCounter_BookingResult> GetServiceCounter(GetServiceCounterRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetServiceCounter_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetServiceCounter_Booking(
                 pRt.pDefaultHotelCode,
                 pRt.pRegion,
                 pRt.pName,
@@ -2606,7 +2738,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetRoomNoResult> CheckRoomNo(GetRoomNoRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRoomNo(
+            var _lst = this.CRM_Get(_dc => _dc.GetRoomNo(
                 pRt.pFromDt,
                 pRt.pToDt,
                 pRt.pHotelRid,
@@ -2621,7 +2753,7 @@ namespace CRM.Data.Infos.Booking {
             var _pKeyPasscode = string.Empty;
             var _msg = string.Empty;
 
-            this.Invoke(crmConnectionString, _dc => _dc.GetRoomKeyPasscode(
+            this.DB_Invoke(crmConnectionString, _dc => _dc.GetRoomKeyPasscode(
                 ref _pKeyPasscode
             ), null, ref _msg);
 
@@ -2642,7 +2774,7 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pDebitCounterRidXML?.Count > 0)
                 _debitCounterRidXML = XElement.Parse(Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelDailyCheckInRecord(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelDailyCheckInRecord(
                 pRt.pHotelRid,
                 pRt.pRoomRid,
                 pRt.pAllotmentGroupRid,
@@ -2671,7 +2803,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = pErrCode;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetHotelDailyCheckInRecord(
+            var _lst = this.CRM_Set(_dc => _dc.SetHotelDailyCheckInRecord(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -2687,6 +2819,16 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+
+        public List<GetAllotmentRoomLstForBookingResult> GetAllotmentRoomLst(GetAllotmentRoomLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetAllotmentRoomLstForBooking(
+                pRt.pHotelRid,
+                pRt.pAllotmentGroupRid,
+                pRt.pServiceCounterRid
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
         #endregion
 
         #region 更改入住日期
@@ -2709,7 +2851,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionHotelChangeCheckIn(
+            var _lst = this.CRM_Set(_dc => _dc.ActionHotelChangeCheckIn(
                 pXMLBooking,
                 pXML,
                 pRt.bActionType,
@@ -2726,7 +2868,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelChangeDateCheckInByBookingRoomIdResult> GetHotelChangeByBookingRoomRid(GetHotelChangeByBookingRoomRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelChangeDateCheckInByBookingRoomId(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelChangeDateCheckInByBookingRoomId(
                 pRt.pBookingRoomRid,
                 pRt.pHotelChangeRid,
                 pRt.pLangCd,
@@ -2737,7 +2879,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelCheckInLstByHotelChangeRidResult> GetHotelCheckInLstByHotelChangeRid(GetHotelCheckInLstByHotelChangeRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelCheckInLstByHotelChangeRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelCheckInLstByHotelChangeRid(
                 pRt.pHotelChangeRid,
                 pRt.pRoomBookingRid,
                 pRt.pLangCd
@@ -2747,7 +2889,14 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelChangeCheckInListResult> GetHotelChangeCheckInList(GetHotelChangeCheckInListRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelChangeCheckInList(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelChangeCheckInList(
+                pRt.pRefNo,
+                pRt.pOrderNo,
+                pRt.pDebitAgentCodeIn,
+                pRt.pStartDate,
+                pRt.pEndDate,
+                pRt.pHotelRid,
+                pRt.pPaymentMethod,
                 pRt.pAction,
                 pRt.bLangCd,
                 pRt.bPageSize,
@@ -2766,7 +2915,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionPassengerDetails(
+            var _lst = this.CRM_Set(_dc => _dc.ActionPassengerDetails(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -2784,7 +2933,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPassengerByBookingRidResult> GetPassengerByBookingRid(GetPassengerByBookingRidRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPassengerByBookingRid(
+            var _lst = this.CRM_Get(_dc => _dc.GetPassengerByBookingRid(
                 pRt.pBookingRid,
                 pRt.pType,
                 pRt.bLangCd,
@@ -2800,7 +2949,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPassengerDuplicateValuesResult> GetPassengerDuplicateValues(GetPassengerDuplicateValuesRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPassengerDuplicateValues(
+            var _lst = this.CRM_Get(_dc => _dc.GetPassengerDuplicateValues(
                 pRt.pPassengerRid,
                 pRt.pBookingType,
                 pRt.pColumnName,
@@ -2811,7 +2960,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPassengerDetailsByAirTicketNoResult> GetPassengerDetailsByAirTicketNo(GetPassengerDetailsByAirTicketNoRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPassengerDetailsByAirTicketNo(
+            var _lst = this.CRM_Get(_dc => _dc.GetPassengerDetailsByAirTicketNo(
                 pRt.pStatus,
                 pRt.pTicketNo,
                 pRt.pLangCd
@@ -2821,7 +2970,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPassengerDetailListByType_BookingResult> GetPassengerDetailListByType(GetPassengerDetailListByTypeRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPassengerDetailListByType_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetPassengerDetailListByType_Booking(
                 pRt.pType,
                 pRt.pStatus,
                 pRt.bLangCd,
@@ -2841,7 +2990,7 @@ namespace CRM.Data.Infos.Booking {
                 int? _errCode = 0;
                 var _msg = string.Empty;
 
-                var _lst = this.CRM_Invoke(_dc => _dc.SetPassengerDetails(
+                var _lst = this.CRM_Set(_dc => _dc.SetPassengerDetails(
                     pXML,
                     Utils.ParseActionType(type),
                     pRt.bMainCompNo,
@@ -2864,7 +3013,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPassengerTravelDocsResult> GetPassengerTravelDocs(GetPassengerTravelDocRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPassengerTravelDocs(
+            var _lst = this.CRM_Get(_dc => _dc.GetPassengerTravelDocs(
                 pRt.pBookingRid,
                 pRt.pPassengerRid,
                 pRt.pRoomBookingRid,
@@ -2877,7 +3026,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPersonTravelDocListResult> GetPersonTravelDocList(GetPersonTravelDocListRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPersonTravelDocList(
+            var _lst = this.CRM_Get(_dc => _dc.GetPersonTravelDocList(
                 pRt.pPersonRid,
                 pRt.pPassengerRid,
                 pRt.pStatus,
@@ -2895,7 +3044,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = pErrCode;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetPersonTravelDoc(
+            var _lst = this.CRM_Set(_dc => _dc.SetPersonTravelDoc(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -2912,7 +3061,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetDocumentByRowIDResult> GetDocumentByRowId(GetDocumentByRowIdRt pRt, ref string pMsg) {
-            var _lst = this.CRMDoc_Invoke(_dc => _dc.GetDocumentByRowID(
+            var _lst = this.CRMDoc_Get(_dc => _dc.GetDocumentByRowID(
                 pRt.pAgentCodeIn,
                 pRt.pRowID,
                 pRt.bPageSize,
@@ -2930,7 +3079,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRMDoc_Invoke(_dc => _dc.SetDocument(
+            var _lst = this.CRMDoc_Set(_dc => _dc.SetDocument(
                 pXML,
                 pRt.bActionType,
                 pRt.bMainCompNo,
@@ -2947,7 +3096,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPerson_BookingResult> GetPerson(GetPersonRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPerson_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetPerson_Booking(
                 pRt.pAgentCodeIn,
                 pRt.pAgentCode,
                 pRt.pCName,
@@ -2962,7 +3111,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPersonAuth_BookingResult> GetPersonAuth(GetPersonAuthRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPersonAuth_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetPersonAuth_Booking(
                 pRt.pAgentCodeIn,
                 pRt.pAgentCode,
                 pRt.pCName,
@@ -2977,7 +3126,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetCasinoByPersonResult> GetCasinoByPerson(GetCasinoByPersonRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCasinoByPerson(
+            var _lst = this.CRM_Get(_dc => _dc.GetCasinoByPerson(
                 pRt.pPersonRid
             ), pRt, ref pMsg);
 
@@ -2985,7 +3134,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetPriceCostAndHandlingFeeResult> GetPriceCostAndHandlingFee(GetPriceCostAndHandlingFeeRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetPriceCostAndHandlingFee(
+            var _lst = this.CRM_Get(_dc => _dc.GetPriceCostAndHandlingFee(
                 pRt.pRouteRid,
                 pRt.pDepartureDate
             ), pRt, ref pMsg);
@@ -2997,12 +3146,11 @@ namespace CRM.Data.Infos.Booking {
         #region 部門酒店訂房管理
         // 酒店 RoomRequestSummary Filter Lst Result
         public List<GetDeptRoomRequestHotelLstResult> GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRoomRequestHotelLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomRequestHotelLst(
                 pRt.pDeptCd,
                 pRt.pRegionCd,
                 pRt.pHotelType,
                 pRt.pDate,
-                pRt.pStatus,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 
@@ -3010,7 +3158,8 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetDeptRoomRequestSummaryLstResult> GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRoomRequestSummaryLst(
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomRequestSummaryLst(
                 XElement.Parse(pRt.pFilterXML),
                 pRt.bPageSize,
                 pRt.bPageNum,
@@ -3028,9 +3177,12 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pSetDeptReqRoomModel?.Count > 0)
                 _xml = XElement.Parse(Transform.ToXML(pRt.pSetDeptReqRoomModel).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetDeptRequsetRoom(
-                _xml, pRt.bActionType,
+            var _lst = this.CRM_Set(_dc => _dc.SetDeptRequsetRoom(
+                _xml,
+                pRt.bActionType,
                 pRt.bMainCompNo,
+                'Y',
+                0,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
@@ -3050,10 +3202,12 @@ namespace CRM.Data.Infos.Booking {
             if (pRt.pDeptRespRoomLst?.Count > 0)
                 _xml = XElement.Parse(Transform.ToXML(pRt.pDeptRespRoomLst).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetDeptResponseRoom(
+            var _lst = this.CRM_Set(_dc => _dc.SetDeptResponseRoom(
                 _xml,
                 pRt.bActionType,
                 pRt.bMainCompNo,
+                'Y',
+                0,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
@@ -3066,8 +3220,8 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetDeptRequestRoomLstResult> GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRequestRoomLst(
-                XElement.Parse(pRt.pXMLFilter),
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRequestRoomLst(
+                XElement.Parse(pRt.pFilterXML),
                 pRt.bSort,
                 pRt.bLangCd,
                 pRt.bPageSize,
@@ -3078,15 +3232,41 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetDeptResponseRoomLstResult> GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptResponseRoomLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptResponseRoomLst(
                 pRt.pDeptReqRoomRid
             ), pRt, ref pMsg);
 
             return _lst;
         }
 
+        public List<GetDeptReqRoomSummaryResult> GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt, ref string pMsg) {
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptReqRoomSummary(
+                XElement.Parse(pRt.pFilterXML)
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
         public List<GetDeptRoomCalendarSummaryResult> GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRoomCalendarSummary(
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomCalendarSummary(
+                 XElement.Parse(pRt.pFilterXML),
+                 pRt.pLangCd
+             ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomEventLstResult> GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomEventLst(), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt, ref string pMsg) {
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomWeekCalendarSummary(
                 XElement.Parse(pRt.pFilterXML),
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -3094,27 +3274,17 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetEventCalendarSummaryResult> GetEventCalendarSummary(GetEventCalendarSummaryRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetEventCalendarSummary(
-                pRt.pDeptCd,
-                pRt.pStartDate,
-                pRt.pEndDate,
-                pRt.pType
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetRollingAndWinLossForThreeMonthResult> GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRollingAndWinLossForThreeMonth(
-                pRt.pAgentCodeIn
+        public List<GetRollingWinLossForDeptRoomResult> GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetRollingWinLossForDeptRoom(
+                pRt.pAgentCodeIn,
+                pRt.pDeptReqRoomRid
             ), pRt, ref pMsg);
 
             return _lst;
         }
 
         public List<GetAgentIdentityResult> GetAgentIdentity(GetAgentIdentityRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAgentIdentity(
+            var _lst = this.CRM_Get(_dc => _dc.GetAgentIdentity(
                 pRt.pAgentCode
             ), pRt, ref pMsg);
 
@@ -3123,8 +3293,8 @@ namespace CRM.Data.Infos.Booking {
 
         // Get每日房間配置計算總值
         public List<GetDeptReqRoomHotelDailyLstResult> GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptReqRoomHotelDailyLst(
-                pRt.pHotemRoomRid,
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomHotelDailyLst(
+                pRt.pRoomRid,
                 pRt.pStartDate,
                 pRt.pEndDate
             ), pRt, ref pMsg);
@@ -3136,31 +3306,30 @@ namespace CRM.Data.Infos.Booking {
         public List<SetDeptReqRoomLogResult> SetDeptReqRoomLog(SetDeptReqRoomLogRt pRt, ref long? pDeptReqRoomLogRid, ref int? pErrCode, ref string pMsg) {
             int? _errCode = 0;
             var _msg = string.Empty;
-            long? _deptReqRoomLogRid = 0;
 
             XElement _xml = null;
             if (pRt.pDeptReqRoomLogLst?.Count > 0)
                 _xml = XElement.Parse(Transform.ToXML(pRt.pDeptReqRoomLogLst).InnerXml);
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetDeptReqRoomLog(
+            var _lst = this.CRM_Set(_dc => _dc.SetDeptReqRoomLog(
                 _xml,
                 pRt.bActionType,
                 pRt.bMainCompNo,
-                pRt.bToken,
-                ref _deptReqRoomLogRid,
+                'Y',
+                0,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
 
             pErrCode = _errCode;
             pMsg = _msg;
-            pDeptReqRoomLogRid = _deptReqRoomLogRid;
+            pDeptReqRoomLogRid = _lst?.FirstOrDefault()?.RowID ?? 0;
 
             return _lst;
         }
 
         public List<GetDeptReqRoomLogByRowIdResult> GetDeptReqRoomLogByRowId(GetDeptReqRoomLogByRowIdRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptReqRoomLogByRowId(
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomLogByRowId(
                 pRt.pRowId,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -3169,7 +3338,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetDeptReqRoomLogLstResult> GetDeptReqRoomLogLst(GetDeptReqRoomLogLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptReqRoomLogLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomLogLst(
                 pRt.pAgentCodeIn,
                 pRt.bLangCd,
                 pRt.bPageSize,
@@ -3180,7 +3349,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetDeptRequestRoomLstByAgentCodeResult> GetDeptRequestRoomLstByAgentCode(GetDeptRequestRoomLstByAgentCodeRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRequestRoomLstByAgentCode(
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRequestRoomLstByAgentCode(
                 pRt.pAgentCodeIn,
                 pRt.bLangCd,
                 pRt.bPageSize,
@@ -3189,10 +3358,61 @@ namespace CRM.Data.Infos.Booking {
 
             return _lst;
         }
+
+        public List<GetAgentPortraitForDeptRoomResult> GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetAgentPortraitForDeptRoom(pRt.pAgentCodeIn, pRt.pSizeType), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomActionLogByDeptRespRoomRidResult> GetDeptRoomActionLogByDeptRespRoomRid(GetDeptRoomActionLogByDeptRespRoomRidRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomActionLogByDeptRespRoomRid(pRt.pDeptRespRoomRid, pRt.pLangCd), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public GetDeptRoomOptionsResult GetDeptRoomOptions(GetDeptRoomOptionsRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomOptionLst(pRt.pLangCd), pRt, ref pMsg);
+
+            var _result = default(GetDeptRoomOptionsResult);
+
+            if (_lst?.Count > 0) {
+                var _serializer = new XmlSerializer(typeof(GetDeptRoomOptionsResult));
+                _result = ((GetDeptRoomOptionsResult)_serializer.Deserialize(new StringReader(_lst[0].wValue.ToString())));
+            }
+
+            return _result;
+        }
+
+        public List<GetBookingHotelOfSunTripResult> GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingHotelOfSunTrip(), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<SetDeptRequsetRoomTestModeResult> SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetDeptRequsetRoomTestMode(
+                null,
+                pRt.pRequestDept,
+                pRt.pUpdBy,
+                pRt.bMainCompNo,
+                0,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pErrCode = _errCode;
+            pMsg = _msg;
+
+            return _lst;
+        }
         #endregion
 
         #region Cash Transfer
-        public List<ActionCashTransferResult> ActionCashTransfer(ActionCashTransferRt pRt, ref long? pCashTransferRid, ref int? pErrCode, ref string pMsg) {
+        public List<ActionCashTransferResult> ActionCashTransfer(ActionCashTransferRt pRt, ref long? pCashTransferRid, ref string pTransferGUID, ref int? pErrCode, ref string pMsg) {
             XElement pXMLCashTransfer = this.CastToXML(pRt.pCashTransferResult, "DataSet", "Record");
             XElement pXMLCashTransferDtl = this.CastToXML(pRt.pCashTransferDtlLst, "DataSet", "Record");
             XElement pXMLTransferCentre = XElement.Parse(AcsUtils.TransferCentre_ToXML(pRt.pTransferModel).InnerXml);
@@ -3201,7 +3421,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.ActionCashTransfer(
+            var _lst = this.CRM_Set(_dc => _dc.ActionCashTransfer(
                 pXMLCashTransfer,
                 pXMLCashTransferDtl,
                 pXMLTransferCentre,
@@ -3220,6 +3440,7 @@ namespace CRM.Data.Infos.Booking {
             ), pRt, ref _msg);
 
             pCashTransferRid = _cashTransferRid;
+            pTransferGUID = _lst?.FirstOrDefault()?.wTransferGUID;
             pErrCode = _errCode;
             pMsg = _msg;
 
@@ -3235,7 +3456,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetCashTransfer(
+            var _lst = this.CRM_Set(_dc => _dc.SetCashTransfer(
                 _xml,
                 null,
                 pRt.bMainCompNo,
@@ -3259,7 +3480,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetCashTransferResult> GetCashTransfer(GetCashTransferRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCashTransfer(
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransfer(
                 pRt.pRowID,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -3268,7 +3489,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetCashTransferDtlResult> GetCashTransferDtl(GetCashTransferDtlRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCashTransferDtl(
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferDtl(
                 pRt.pRowID
             ), pRt, ref pMsg);
 
@@ -3276,10 +3497,18 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetCashTransferLstResult> GetCashTransferLst(GetCashTransferLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCashTransferLst(
+
+            pRt.pTranDt = pRt.pTranDate.TryParse(pRt.pTranDt);
+            XElement _counterRidXML = null;
+            if (pRt.pCounterRidXML?.Count > 0)
+                _counterRidXML = XElement.Parse(Transform.ToXML(pRt.pCounterRidXML).InnerXml);
+
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferLst(
                 pRt.pRefNo,
                 pRt.pInAgentCodeIn,
                 pRt.pCashTransferStatus,
+                pRt.pTranDt,
+                _counterRidXML,
                 pRt.bLangCd,
                 pRt.bPageNum,
                 pRt.bPageSize
@@ -3289,7 +3518,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetCashTransferDtlLstResult> GetCashTransferDtlLst(GetCashTransferDtlLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCashTransferDtlLst(
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferDtlLst(
                 pRt.pCashTransferRid,
                 pRt.pBookingRid,
                 pRt.pStatus,
@@ -3310,7 +3539,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetCashTransferDtl(
+            var _lst = this.CRM_Set(_dc => _dc.SetCashTransferDtl(
                 _xml,
                 pRt.bMainCompNo,
                 0, pRt.bNonceToken,
@@ -3327,7 +3556,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetBookingByCashTransferResult> GetBookingByCashTransfer(GetBookingByCashTransferRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetBookingByCashTransfer(
+            var _lst = this.CRM_Get(_dc => _dc.GetBookingByCashTransfer(
                 pRt.pCrtDt,
                 pRt.pDebitAgentCodeIn,
                 pRt.bLangCd,
@@ -3339,7 +3568,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetCashTransferCageDtlResult> GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCashTransferCageDtl(
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferCageDtl(
                 pRt.pCashTranRid
             ), pRt, ref pMsg);
 
@@ -3347,13 +3576,13 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetCashTransferInAgentLstResult> GetCashTransferInAgentLst(ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCashTransferInAgentLst(), null, ref pMsg);
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferInAgentLst(), null, ref pMsg);
 
             return _lst;
         }
 
         public List<GetCashTransferLst_UserControlResult> GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCashTransferLst_UserControl(
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferLst_UserControl(
                 pRt.pBookingRid,
                 pRt.pLangCd
             ), pRt, ref pMsg);
@@ -3365,7 +3594,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAgentChipsByCage_CRM(
+            var _lst = this.CRM_Get(_dc => _dc.GetAgentChipsByCage_CRM(
                 pRt.pAgentCodeIn,
                 pRt.pLocationGrp,
                 pRt.pCurrCode,
@@ -3381,7 +3610,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetCashTransferByBookingResult> GetCashTransferByBooking(GetCashTransferByBookingRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetCashTransferByBooking(
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferByBooking(
                 pRt.pOutAgentCodeIn,
                 pRt.pCrtDt,
                 pRt.bLangCd,
@@ -3396,7 +3625,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAgentHoldAmount_ByCurrCode_CRM(
+            var _lst = this.CRM_Get(_dc => _dc.GetAgentHoldAmount_ByCurrCode_CRM(
                 pRt.pAgentCodeIn,
                 pRt.pCurrCode,
                 ref _errCode,
@@ -3413,7 +3642,7 @@ namespace CRM.Data.Infos.Booking {
             var _pRefNo = string.Empty;
             var _msg = string.Empty;
 
-            this.Invoke(crmConnectionString, _dc => _dc.GetCashTransferRefNo(
+            this.DB_Invoke(crmConnectionString, _dc => _dc.GetCashTransferRefNo(
                 ref _pRefNo
             ), null, ref _msg);
 
@@ -3427,7 +3656,7 @@ namespace CRM.Data.Infos.Booking {
             pRt.pEndDateFrom = pRt.pEndDate.TryParse(pRt.pEndDateFrom);
             #endregion
 
-            var _lst = this.CRM_Invoke(_dc => _dc.GetTravelAgencyInvoice(
+            var _lst = this.CRM_Get(_dc => _dc.GetTravelAgencyInvoice(
                 pRt.pAgentCodeIn,
                 pRt.pStatus,
                 pRt.pHotelRid,
@@ -3460,7 +3689,7 @@ namespace CRM.Data.Infos.Booking {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetTravelAgencyInvoice(
+            var _lst = this.CRM_Set(_dc => _dc.SetTravelAgencyInvoice(
                 pXML,
                 Utils.ParseActionType(type),
                 pRt.bMainCompNo,
@@ -3472,11 +3701,14 @@ namespace CRM.Data.Infos.Booking {
             ), pRt, ref _msg);
 
             pMsg = _msg;
+            pErrCode = _errCode;
+            pTravelAgencyRid = _travelAgencyRid;
+
             return _lst;
         }
 
         public List<GetTravelAgencyList_BookingResult> GetTravelAgencyList(GetTravelAgencyListRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetTravelAgencyList_Booking(
+            var _lst = this.CRM_Get(_dc => _dc.GetTravelAgencyList_Booking(
                 pRt.pCode,
                 pRt.pName,
                 pRt.pStatus
@@ -3486,7 +3718,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetAirportListForBookingResult> GetAirportListForBooking(GetAirportListForBookingRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAirportListForBooking(
+            var _lst = this.CRM_Get(_dc => _dc.GetAirportListForBooking(
                 pRt.pName,
                 pRt.pCode,
                 pRt.pCity
@@ -3496,13 +3728,18 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetHotelListResult> GetHotelList(GetHotelListRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetHotelList(
-                pRt.pIsLoadBaseHotel,
-                pRt.pHotelRequestRid,
-                pRt.pBookingRid,
-                pRt.bLangCd,
-                pRt.bPageSize,
-                pRt.bPageNum
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelList(
+                pRt.pOnlyBaseHotel,
+                pRt.pBookingRid
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomFollowSummary(
+                pRt.pDeptCd,
+                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
@@ -3552,8 +3789,8 @@ namespace CRM.Data.Infos.Booking {
                     // Model in TransferModel
                     if (_fld.GetValue(_rec, null) is SetBookingResult) {
                         Set_SubAttribute((SetBookingResult)_fld.GetValue(_rec, null), "SetBookingResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is GetCheckInServiceResult) {
-                        Set_SubAttribute((GetCheckInServiceResult)_fld.GetValue(_rec, null), "Record", _xdoc, _rootNode);
+                    } else if (_fld.GetValue(_rec, null) is GetBookingCheckInServiceResult) {
+                        Set_SubAttribute((GetBookingCheckInServiceResult)_fld.GetValue(_rec, null), "Record", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is GetBookingLeadingResult) {
                         Set_SubAttribute((GetBookingLeadingResult)_fld.GetValue(_rec, null), "GetBookingLeadingResult", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is GetPassengerDetailsResult) {

@@ -30,7 +30,8 @@ GO
 		CREATE TABLE #sDataSet_OfflineRIDMapping
 		(
 			RowID BIGINT,
-			wTranDtlRID BIGINT,
+			wHeadTranDtlRID BIGINT ,
+			wTailTranDtlRID BIGINT ,
 			wTableName VARCHAR(50),
 			wOfflineRID BIGINT,
 			wMappingStr VARCHAR(50),
@@ -97,7 +98,8 @@ GO
 				INSERT INTO #sDataSet_OfflineRIDMapping
 				(
 				    RowID,
-				    wTranDtlRID,
+			        wHeadTranDtlRID ,
+					wTailTranDtlRID ,
 				    wTableName,
 				    wOfflineRID,
 				    wMappingStr,
@@ -105,6 +107,7 @@ GO
 				    wIsDeleted
 				)
 				SELECT	0,
+						0,
 						0,
 						'eRollTranDtlSourceRatio',
 						RowID,
@@ -152,7 +155,8 @@ GO
 			SET @pOfflineRIDMappingXML =
 			(
 				SELECT sdsorm.RowID,
-						sdsorm.wTranDtlRID,
+						sdsorm.wHeadTranDtlRID,
+						sdsorm.wTailTranDtlRID,
 						sdsorm.wTableName,
 						sdsorm.wOfflineRID,
 						sdsorm.wMappingStr,

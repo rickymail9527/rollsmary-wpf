@@ -9,10 +9,10 @@ CREATE PROCEDURE [spq].[GetAgentSummaryCredit_IOUPenalty_V2](
 		
 		EXEC [spq].[GetAgentSummaryCredit_IOUPenalty_V2] '1000010180','Y','F', 'CNY'
 	*/
-	@pAgentCodeIn VARCHAR(14),
+	@pAgentCodeIn VARCHAR(14) = '',
 	@pIsUpAgent CHAR(1) = 'N',
-	@pMType	VARCHAR(5),
-	@pToCurrCode VARCHAR(3)
+	@pMType	VARCHAR(5) = '',
+	@pToCurrCode VARCHAR(3) = ''
 )
 AS
 BEGIN
@@ -47,19 +47,13 @@ BEGIN
 		wAgentLevel INT
 	)
 
-	DECLARE @tmpAgentCredit_Dtl TABLE
-	(
-		wAgentCodeIn VARCHAR(14),
-		wAgentLevel INT,
-		wTTLIOUPenalty_Y DECIMAL(18,6)
-	)
 
 	DECLARE @tmpAgentIOUPenalty TABLE(
 		wAgentCodeIn VARCHAR(14),
 		wCompCName NVARCHAR (30),
 		wYearMth VARCHAR(6),
 		wAgentCode_Display NVARCHAR (30),
-		wAgentCName  NVARCHAR (30),
+		wAgentCName  NVARCHAR (50),
 		wRefNo VARCHAR (15),
 		wPenaltyStartDate DATE,
 		wCurrCode VARCHAR (3),
@@ -80,28 +74,22 @@ BEGIN
 		wRemark NVARCHAR (500),
 		wUpdCName NVARCHAR (30)
 	)
+
 	
-	SELECT TOP 1 @sTopAgentLevel = mal.wAgentLevel 
-	FROM dbo.mAgentLevel mal
-	INNER JOIN dbo.mAgent ma
-	ON mal.wLvlAgentCodeIn = ma.wAgentCodeIn
-	AND ISNULL(mal.wExpireYearMth,'') = ''
-	WHERE mal.wAgentCodeIn = @pAgentCodeIn
-	AND ma.wIsDirectCreditAcc = 'Y'
-	ORDER BY mal.wAgentLevel DESC
-
-	SELECT TOP 1 @sUpAgentCodeIn = wLvlAgentCodeIn FROM dbo.mAgentLevel WHERE wAgentCodeIn = @pAgentCodeIn AND wAgentLevel = @sTopAgentLevel AND ISNULL(wExpireYearMth,'') = ''
-
 	INSERT INTO @tmpCurrRate        
 	SELECT * FROM [dbo].[fnGetCurrList_All]('', @pToCurrCode, '', '')
+	
+	------------------------------------------------------------------------------------------
 
 	INSERT INTO @tmpAgentLvl_ASCV2(wAgentCodeIn, wAgentLevel, wUpLvlAgentCodeIn, wIsDirectCreditAcc,wLvlAgentCodeIn)
 	SELECT lv.wAgentCodeIn, ag.wAgentLevel, ag.wUpLvlAgentCodeIn, ISNULL(ag.wIsDirectCreditAcc,'N'),lv.wLvlAgentCodeIn
-	FROM dbo.mAgentLevel lv
-	INNER JOIN dbo.mAgent ag
+	FROM dbo.mAgentLevel lv WITH (NOLOCK)
+	INNER JOIN dbo.mAgent ag WITH (NOLOCK)
 	ON lv.wAgentCodeIn = ag.wAgentCodeIn
-	WHERE lv.wLvlAgentCodeIn = CASE WHEN @pIsUpAgent = 'Y' THEN @sUpAgentCodeIn ELSE @pAgentCodeIn END
-	AND lv.wExpireYearMth = ''
+	WHERE lv.wLvlAgentCodeIn = @pAgentCodeIn
+	AND lv.wExpireYearMth = ''	
+
+	------------------------------------------------------------------------------------------
 
 	INSERT INTO @tmpAgentCredit(wAgentCodeIn, wAgentLevel)
 	SELECT lv.wAgentCodeIn, lv.wAgentLevel
@@ -144,47 +132,16 @@ BEGIN
 	LEFT JOIN mUsr AS u(NOLOCK) ON eip.wUpdBy = u.RowID
 	WHERE (CASE WHEN isnull(eip.wMType,'') = '' THEN 'IOU' ELSE eip.wMType END) = @pMType 
 
+
 	IF(@pIsUpAgent = 'Y')
 	BEGIN
-	    DECLARE @sAgentCodeIn VARCHAR(14)
-
-		;WITH cteLvAgent AS (
-			SELECT wLvlAgentCodeIn 
-			FROM dbo.mAgentLevel 
-			WHERE wAgentCodeIn = @pAgentCodeIn AND ISNULL(wExpireYearMth,'') = ''
-		)
-
-		SELECT TOP 1 @sAgentCodeIn = ac.wAgentCodeIn
-		FROM @tmpAgentCredit ac
-		INNER JOIN @tmpAgentLvl_ASCV2 lv ON ac.wAgentCodeIn =lv.wAgentCodeIn
-		INNER JOIN cteLvAgent la ON ac.wAgentCodeIn = la.wLvlAgentCodeIn
-		ORDER BY ac.wAgentLevel DESC
-
-		--如果wAgentCodeIn 的 wIsDirectCreditAcc = 'N',那其下線就算是wIsDirectCreditAcc = 'Y'也不需要顯示
-		;WITH cteNoDirectCreditAcc AS(
-			SELECT lv.wAgentCodeIn
-			FROM @tmpAgentLvl_ASCV2 lv
-			WHERE lv.wIsDirectCreditAcc <> 'N' AND
-				  lv.wAgentCodeIn <> @sAgentCodeIn
-		),cteDownNoDirectCreditAcc AS(
-			SELECT lv.wAgentCodeIn
-			FROM dbo.mAgentLevel lv
-			INNER JOIN cteNoDirectCreditAcc ndca
-			ON ndca.wAgentCodeIn = lv.wLvlAgentCodeIn
-			WHERE lv.wExpireYearMth = ''
-		)
-
 		SELECT ac.wAgentCodeIn,ac.wAgentLevel,ac.wAgentCodeIn, taip.wCompCName, taip.wYearMth, taip.wAgentCode_Display, taip.wAgentCName, 
 			   taip.wRefNo, taip.wPenaltyStartDate, taip.wCurrCode, taip.wToCurrCode, taip.wBFRemain, taip.wBFRemain_RatedTo, taip.wRtnAmt, taip.wRtnAmt_RatedTo, taip.wRtnDate, 
 			   taip.wPenaltyDays, taip.wPenaltyRate, taip.wInAmt, taip.wInAmt_RatedTo, taip.wOutstandAmt, taip.wOutstandAmt_RatedTo, ISNULL(taip.wIOUPenalty,0) AS wIOUPenalty, ISNULL(taip.wIOUPenalty_RatedTo,0) AS wIOUPenalty_RatedTo,
 			   taip.wRemark, taip.wUpdCName
 		FROM @tmpAgentCredit ac
-		INNER JOIN @tmpAgentLvl_ASCV2 lv
-		ON ac.wAgentCodeIn = lv.wAgentCodeIn
 		LEFT JOIN @tmpAgentIOUPenalty taip ON ac.wAgentCodeIn = taip.wAgentCodeIn
-		LEFT JOIN cteDownNoDirectCreditAcc dn ON ac.wAgentCodeIn = dn.wAgentCodeIn
-		WHERE (((lv.wLvlAgentCodeIn = @sAgentCodeIn ) AND (lv.wIsDirectCreditAcc = 'N' OR @sTopAgentLevel = 1) AND dn.wAgentCodeIn IS NULL) OR ac.wAgentCodeIn = @sAgentCodeIn)
-			  AND ISNULL(taip.wIOUPenalty,0) <> 0
+		WHERE ISNULL(taip.wIOUPenalty,0) <> 0
 			  
 	END
 	ELSE
@@ -195,7 +152,8 @@ BEGIN
 			   ISNULL(taip.wIOUPenalty_RatedTo,0) AS wIOUPenalty_RatedTo, taip.wRemark, taip.wUpdCName
 		FROM @tmpAgentCredit ac
 		LEFT JOIN @tmpAgentIOUPenalty taip ON ac.wAgentCodeIn = taip.wAgentCodeIn
-		WHERE ac.wAgentCodeIn = @pAgentCodeIn
+		WHERE ac.wAgentCodeIn = @pAgentCodeIn AND ISNULL(taip.wIOUPenalty,0) <> 0
 	END
 END
+
 GO

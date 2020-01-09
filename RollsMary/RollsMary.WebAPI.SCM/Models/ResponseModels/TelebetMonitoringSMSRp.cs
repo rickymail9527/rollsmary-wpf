@@ -1,6 +1,6 @@
-﻿using RollsMary.Share.Helper;
+﻿using RollsMary.Share.WebAPI.Models;
 
 namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
-    public class TelebetMonitoringSMSRp : WebApiRpMsg {
+    public class TelebetMonitoringSMSRp : LegacyResponseBaseModel {
     }
 }

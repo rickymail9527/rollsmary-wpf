@@ -1,12 +1,11 @@
-﻿using CRM.Data.Helpers;
-using CRM.Data.Infos.Other;
+﻿using CRM.Data.Infos.Other;
+using CRM.Data.Infos.Report;
 using CRM.Data.RequestModels.Other;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Other;
-using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
 
@@ -15,136 +14,6 @@ namespace CRM.Wcf.Services {
     // NOTE: In order to launch WCF Test Client for testing this service, please select OtherService.svc or OtherService.svc.cs at the Solution Explorer and start debugging.
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class OtherService : IOtherService {
-
-        #region Casino
-        public GetCasinoCardRp GetCasinoCard(GetCasinoCardRt pRt) {
-            GetCasinoCardRp _rp = new GetCasinoCardRp();
-            string _msg = String.Empty;
-
-            try {
-                OtherInfo _info = new OtherInfo();
-                _rp.wLst = _info.GetCasinoCard(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        public SetCasinoCardRp SetCasinoCard(SetCasinoCardRt pRt, ActionType type) {
-            SetCasinoCardRp _rp = new SetCasinoCardRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                OtherInfo _info = new OtherInfo();
-                _rp.wLst = _info.SetCasinoCard(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        #endregion
-
-        #region 戶口跟進組別管理
-
-        public GetAgentFollowUpRp GetAgentFollowUp(GetAgentFollowUpRt pRt) {
-            GetAgentFollowUpRp _rp = new GetAgentFollowUpRp();
-            string _msg = String.Empty;
-
-            try {
-                OtherInfo _info = new OtherInfo();
-                _rp.wLst = _info.GetAgentFollowUp(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        public GetAgentFollowUpDtlRp GetAgentFollowUpDtl(GetAgentFollowUpDtlRt pRt) {
-            GetAgentFollowUpDtlRp _rp = new GetAgentFollowUpDtlRp();
-            string _msg = String.Empty;
-
-            try {
-                OtherInfo _info = new OtherInfo();
-                _rp.wLst = _info.GetAgentFollowUpDtl(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        public GetAgentFollowUpTeamMemberListRp GetAgentFollowUpTeamMemberList(GetAgentFollowUpTeamMemberListRt pRt) {
-            GetAgentFollowUpTeamMemberListRp _rp = new GetAgentFollowUpTeamMemberListRp();
-            string _msg = String.Empty;
-
-            try {
-                OtherInfo _info = new OtherInfo();
-                _rp.wLst = _info.GetAgentFollowUpTeamMemberList(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        public SetAgentFollowUpRp SetAgentFollowUp(SetAgentFollowUpRt pRt, ActionType type) {
-            SetAgentFollowUpRp _rp = new SetAgentFollowUpRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                OtherInfo _info = new OtherInfo();
-                _rp.wLst = _info.SetAgentFollowUp(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        public SetAgentFollowUpDtlRp SetAgentFollowUpDtl(SetAgentFollowUpDtlRt pRt, ActionType type) {
-            SetAgentFollowUpDtlRp _rp = new SetAgentFollowUpDtlRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                OtherInfo _info = new OtherInfo();
-                _rp.wLst = _info.SetAgentFollowUpDtl(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
 
         #region 投訴管理
         public GetComplaintRp GetComplaint(GetComplaintRt rt) {
@@ -328,26 +197,89 @@ namespace CRM.Wcf.Services {
         }
 
         public GetRptAdviceRp GetRptAdvice(GetRptAdviceRt pRt) {
-            var response = new GetRptAdviceRp();
+            var _rp = new GetRptAdviceRp();
+            var _msg = string.Empty;
+
             try {
-                string msg;
-                var info = new OtherInfo();
-                response.pData = info.GetRptAdvice(pRt, out msg);
-                response.msg = msg;
-            } catch (RequestException _re) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                if (string.IsNullOrWhiteSpace(_re.errorLog))
-                    _exParam += ",@ip=" + _re.errorLog;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptAdvice", _re, _exParam);
-                response.msg = _re.Message;
-            } catch (Exception _ex) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptAdvice", _ex, _exParam);
-                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
-                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                var _filterLst = new Dictionary<string, string> {
+                    { "pDeptCd", pRt.pDeptCd },
+                    { "pFromDate", pRt.pFromDate?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pToDate", pRt.pToDate?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pAdviceStatus", pRt.pAdviceStatus}
+                };
+
+                var pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetAdvicetReport(pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
             }
-            return response;
+
+            return _rp;
         }
+
+        //public SetAdviceFollowRp SetAdviceFollow(SetAdviceFollowRt pRt) {
+        //    var _rp = new SetAdviceFollowRp();
+
+        //    try {
+        //        var _errMsg = string.Empty;
+        //        var _errCode = default(int?);
+
+        //        var _info = new OtherInfo();
+        //        _rp.wLst = _info.SetAdviceFollow(pRt, ref _errCode, ref _errMsg);
+        //        _rp.msg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+        //        _rp.ErrCode = _errCode;
+        //        _rp.msg = _errMsg;
+        //    } catch (Exception e) {
+        //        _rp.msg = e.Message;
+        //        _rp.wLst = null;
+        //    }
+
+        //    return _rp;
+        //}
+
+        //public GetAdviceFollowRp GetAdviceFollow(GetAdviceFollowRt pRt) {
+        //    var _rp = new GetAdviceFollowRp();
+
+        //    try {
+        //        var _errMsg = string.Empty;
+        //        var _errCode = default(int?);
+
+        //        var _info = new OtherInfo();
+        //        _rp.wLst = _info.GetAdviceFollow(pRt, ref _errMsg);
+        //        _rp.msg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+        //        _rp.ErrCode = _errCode;
+        //        _rp.msg = _errMsg;
+        //    } catch (Exception e) {
+        //        _rp.msg = e.Message;
+        //        _rp.wLst = null;
+        //    }
+
+        //    return _rp;
+        //}
+
+        //public GetAdviceFollowLstRp GetAdviceFollowLst(GetAdviceFollowLstRt pRt) {
+        //    var _rp = new GetAdviceFollowLstRp();
+
+        //    try {
+        //        var _errMsg = string.Empty;
+        //        var _errCode = default(int?);
+
+        //        var _info = new OtherInfo();
+        //        _rp.wLst = _info.GetAdviceFollowLst(pRt, ref _errMsg);
+        //        _rp.msg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+        //        _rp.ErrCode = _errCode;
+        //        _rp.msg = _errMsg;
+        //    } catch (Exception e) {
+        //        _rp.msg = e.Message;
+        //        _rp.wLst = null;
+        //    }
+
+        //    return _rp;
+        //}
         #endregion
 
         #region 積分買賣管理
@@ -499,25 +431,32 @@ namespace CRM.Wcf.Services {
         }
 
         public GetRptPointsTradingRp GetRptPointsTrading(GetRptPointsTradingRt pRt) {
-            var response = new GetRptPointsTradingRp();
+            var _rp = new GetRptPointsTradingRp();
+            var _msg = string.Empty;
+
             try {
-                string msg;
-                var info = new OtherInfo();
-                response.pData = info.GetRptPointsTrading(pRt, out msg);
-                response.msg = msg;
-            } catch (RequestException _re) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                if (string.IsNullOrWhiteSpace(_re.errorLog))
-                    _exParam += ",@ip=" + _re.errorLog;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptPointsTrading", _re, _exParam);
-                response.msg = _re.Message;
-            } catch (Exception _ex) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptPointsTrading", _ex, _exParam);
-                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
-                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                var _filterLst = new Dictionary<string, string> {
+                    { "pAgentCodeIn", pRt.pAgentCodeIn },
+                    { "pTradingStatus", pRt.pTradingStatus },
+                    { "pTradingType", pRt.pTradingType},
+                    { "pFromDateTime", pRt.pFromDateTime?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pToDateTime", pRt.pToDateTime?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pStatus", $"{pRt.pStatus}"},
+                    { "pPageSize", $"{pRt.bPageSize}"},
+                    { "pPageNum", $"{pRt.bPageNum}"}
+                };
+
+                var pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetPointsTradingReport(pXMLFilter, pRt.bLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
             }
-            return response;
+
+            return _rp;
         }
 
         #endregion
@@ -574,25 +513,30 @@ namespace CRM.Wcf.Services {
         }
 
         public GetRptComplaintRp GetRptComplaint(GetRptComplaintRt pRt) {
-            var response = new GetRptComplaintRp();
+            var _rp = new GetRptComplaintRp();
+            var _msg = string.Empty;
+
             try {
-                string msg;
-                var info = new OtherInfo();
-                response.pData = info.GetRptComplaint(pRt, out msg);
-                response.msg = msg;
-            } catch (RequestException _re) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                if (string.IsNullOrWhiteSpace(_re.errorLog))
-                    _exParam += ",@ip=" + _re.errorLog;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptComplaint", _re, _exParam);
-                response.msg = _re.Message;
-            } catch (Exception _ex) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptComplaint", _ex, _exParam);
-                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
-                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                var _filterLst = new Dictionary<string, string> {
+                    { "pRefNo", pRt.pRefNo },
+                    { "pAgentCodeIn", pRt.pAgentCodeIn },
+                    { "pFromDate", pRt.pFromDate?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pToDate", pRt.pToDate?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pComplaintStatus", pRt.pComplaintStatus},
+                    { "pStatus", $"{pRt.pStatus}"}
+                };
+
+                var pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetComplaintReport(pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
             }
-            return response;
+
+            return _rp;
         }
         #endregion
 

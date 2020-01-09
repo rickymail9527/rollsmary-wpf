@@ -475,7 +475,7 @@ BEGIN
             INNER JOIN cteData cd
                 ON cd.wTableName = eotdm.wTableName
                    AND cd.wMappingStr = eotdm.wMappingStr
-        WHERE wTranDtlRID = @pOfflineDtlRID
+        WHERE wHeadTranDtlRID = @pOfflineDtlRID
 
         -- End Update Mapping with Online RID
         ;

@@ -24,11 +24,22 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
-                        <Border BorderThickness="0,0,0,0" BorderBrush="#EFF9FF" Background="#EFF9FF" Height="50">
+                        <Border
+                            Height="50"
+                            Background="#EFF9FF"
+                            BorderBrush="#EFF9FF"
+                            BorderThickness="0,0,0,0">
 
-                            <TextBlock x:Name="ContentHeader" Text="{TemplateBinding Content}" Padding="5,5,5,0" Width="{TemplateBinding Width}" TextAlignment="Center"   VerticalAlignment="Bottom" Margin="0,0,0,2">
+                            <TextBlock
+                                x:Name="ContentHeader"
+                                Width="{TemplateBinding Width}"
+                                Margin="0,0,0,2"
+                                Padding="5,5,5,0"
+                                VerticalAlignment="Bottom"
+                                Text="{TemplateBinding Content}"
+                                TextAlignment="Center">
                                 <TextBlock.Style>
-                                    <Style  TargetType="TextBlock">
+                                    <Style TargetType="TextBlock">
                                         <Style.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter Property="TextDecorations" Value="UnderLine" />
@@ -38,7 +49,7 @@
                                     </Style>
                                 </TextBlock.Style>
                                 <TextBlock.InputBindings>
-                                    <MouseBinding MouseAction="LeftClick" Command="{Binding ShowTelNoColumnCommand}"/>
+                                    <MouseBinding Command="{Binding ShowTelNoColumnCommand}" MouseAction="LeftClick" />
                                 </TextBlock.InputBindings>
                             </TextBlock>
                         </Border>
@@ -51,7 +62,7 @@
             <Setter Property="Height" Value="50" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="VerticalAlignment" Value="Bottom" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
 
 
         </Style>
@@ -66,9 +77,12 @@
                 <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
 
                     <DockPanel LastChildFill="False">
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                        <StackPanel
+                            HorizontalAlignment="Left"
+                            DockPanel.Dock="Left"
+                            Orientation="Horizontal">
 
-                            <TextBlock Text="{x:Static lang:Lang.global_txtAgentInfo}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+                            <TextBlock Style="{StaticResource TextStyle_CRMDashboardSubHeader}" Text="{x:Static lang:Lang.global_txtAgentInfo}" />
 
                         </StackPanel>
                     </DockPanel>
@@ -76,18 +90,22 @@
 
                 <AdornerDecorator>
 
-                    <StackPanel Visibility="{Binding IsShowAgentData, Converter={StaticResource BoolToVisibilityConverter}}" 
-                                b:AdornerBehaviour.ShowAdorner="{Binding IsAgentInfoBusy}" 
-                                b:AdornerBehaviour.Control="{StaticResource AgentInfoBusyCtrl}">
+                    <StackPanel
+                        b:AdornerBehaviour.Control="{StaticResource AgentInfoBusyCtrl}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding IsAgentInfoBusy}"
+                        Visibility="{Binding IsShowAgentData, Converter={StaticResource BoolToVisibilityConverter}}">
 
-                        <!--Header-->
-                        <!--證件相&&戶口資料-->
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <!--  Header  -->
+                        <!--  證件相&&戶口資料  -->
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                             <StackPanel>
-                                <uc:UcCRMPhotoView DataContext="{Binding UcCRMPhotoVM}" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                <uc:UcCRMPhotoView
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    DataContext="{Binding UcCRMPhotoVM}" />
                             </StackPanel>
-                            
-                            <StackPanel>                               
+
+                            <StackPanel>
 
                                 <Grid>
 
@@ -100,44 +118,94 @@
                                         <ColumnDefinition Width="*" MinWidth="250" />
 
                                     </Grid.ColumnDefinitions>
-                                    <Grid.RowDefinitions  >
-                                        <RowDefinition Height="*" MinHeight="30"/>
-                                        <RowDefinition Height="*" MinHeight="30"/>
-                                        <RowDefinition Height="*" MinHeight="30"/>
-                                        <RowDefinition Height="*" MinHeight="30"/>
-                                        <RowDefinition Height="*" MinHeight="30"/>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" MinHeight="30" />
+                                        <RowDefinition Height="*" MinHeight="30" />
+                                        <RowDefinition Height="*" MinHeight="30" />
+                                        <RowDefinition Height="*" MinHeight="30" />
+                                        <RowDefinition Height="*" MinHeight="30" />
                                     </Grid.RowDefinitions>
 
 
 
 
-                                    <TextBlock Grid.Column="0" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtAgent_Label}"/>
-                                    <TextBlock Grid.Column="1" Grid.Row="0" Style="{StaticResource TextStyle_Path}" Text="{Binding Path=AgentSummaryData.wAgentCode_Display}" >
+                                    <TextBlock
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtAgent_Label}" />
+                                    <TextBlock
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Style="{StaticResource TextStyle_Path}"
+                                        Text="{Binding Path=AgentSummaryData.wAgentCode_Display}">
                                         <TextBlock.InputBindings>
-                                            <MouseBinding MouseAction="LeftClick" Command="{Binding Agent_SelectionChangedCommand}"/>
+                                            <MouseBinding Command="{Binding Agent_SelectionChangedCommand}" MouseAction="LeftClick" />
                                         </TextBlock.InputBindings>
                                     </TextBlock>
 
-                                    <TextBlock Grid.Column="0" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtName_Label}" />
-                                    <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal">
+                                    <TextBlock
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtName_Label}" />
+                                    <StackPanel
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />
-                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}"   Margin="20,0,0,0" Text="{Binding Path=AgentSummaryData.wNickName, StringFormat=' ({0})'}" Visibility="{Binding Path=AgentSummaryData.wNickName, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
+                                        <TextBlock
+                                            Margin="20,0,0,0"
+                                            Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                            Text="{Binding Path=AgentSummaryData.wNickName, StringFormat=' ({0})'}"
+                                            Visibility="{Binding Path=AgentSummaryData.wNickName, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
                                     </StackPanel>
 
 
-                                    <TextBlock Grid.Column="0" Grid.Row="2" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtSex_Label}"/>
-                                    <TextBlock Grid.Column="1" Grid.Row="2" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wSex}" />
+                                    <TextBlock
+                                        Grid.Row="2"
+                                        Grid.Column="0"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtSex_Label}" />
+                                    <TextBlock
+                                        Grid.Row="2"
+                                        Grid.Column="1"
+                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                        Text="{Binding Path=AgentSummaryData.wSex}" />
 
-                                    <TextBlock Grid.Column="0" Grid.Row="3" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtLanguage_Label}"/>
-                                    <TextBlock Grid.Column="1" Grid.Row="3" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wLang1CName}" />
+                                    <TextBlock
+                                        Grid.Row="3"
+                                        Grid.Column="0"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtLanguage_Label}" />
+                                    <TextBlock
+                                        Grid.Row="3"
+                                        Grid.Column="1"
+                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                        Text="{Binding Path=AgentSummaryData.wLang1CName}" />
 
-                                    <TextBlock Grid.Column="0" Grid.Row="4" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtStateCountry_Label}"/>
-                                    <TextBlock Grid.Column="1" Grid.Row="4" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wProvince}" />
+                                    <TextBlock
+                                        Grid.Row="4"
+                                        Grid.Column="0"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtStateCountry_Label}" />
+                                    <TextBlock
+                                        Grid.Row="4"
+                                        Grid.Column="1"
+                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                        Text="{Binding Path=AgentSummaryData.wProvince}" />
 
-                                    <TextBlock Grid.Column="2" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtUpperAgent_Label}"/>
-                                    <StackPanel Grid.Column="3" Grid.Row="0" Orientation="Horizontal">
+                                    <TextBlock
+                                        Grid.Row="0"
+                                        Grid.Column="2"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtUpperAgent_Label}" />
+                                    <StackPanel
+                                        Grid.Row="0"
+                                        Grid.Column="3"
+                                        Orientation="Horizontal">
                                         <StackPanel.Resources>
-                                            <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_Tag}">
+                                            <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
                                                 <Setter Property="BorderThickness" Value="1" />
                                                 <Setter Property="CornerRadius" Value="3" />
                                                 <Setter Property="Padding" Value="3" />
@@ -145,15 +213,21 @@
                                             </Style>
                                         </StackPanel.Resources>
                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wUpLvAgentCode}" />
-                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" Margin="5,0,0,0" />
+                                        <TextBlock
+                                            Margin="5,0,0,0"
+                                            Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                            Text="(" />
                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wUpLvAgentCName}" />
                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
-                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" x:Name="tbUpLvlShareInfo" Foreground="Blue" />
+                                        <TextBlock
+                                            x:Name="tbUpLvlShareInfo"
+                                            Foreground="Blue"
+                                            Style="{StaticResource TextStyle_CRMAgent_Data}" />
                                         <Border Visibility="{Binding ShowUpLvlShareInt, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Color="#002DD1" Offset="0" />
-                                                    <GradientStop Color="#002AC4" Offset="0.5" />
+                                                    <GradientStop Offset="0" Color="#002DD1" />
+                                                    <GradientStop Offset="0.5" Color="#002AC4" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
                                             <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShareInt}" />
@@ -161,8 +235,8 @@
                                         <Border Visibility="{Binding ShowUpLvlShare, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Color="#009615" Offset="0" />
-                                                    <GradientStop Color="#008C14" Offset="0.5" />
+                                                    <GradientStop Offset="0" Color="#009615" />
+                                                    <GradientStop Offset="0.5" Color="#008C14" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
                                             <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShare}" />
@@ -170,8 +244,8 @@
                                         <Border Visibility="{Binding ShowUpLvlNew, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Color="#FF6CD7" Offset="0" />
-                                                    <GradientStop Color="#EE65C9" Offset="0.5" />
+                                                    <GradientStop Offset="0" Color="#FF6CD7" />
+                                                    <GradientStop Offset="0.5" Color="#EE65C9" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
                                             <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeNew}" />
@@ -180,59 +254,111 @@
                                             <!--<Border Visibility="Visible" #CC2EFA>-->
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Color="#F09F00" Offset="0" />
-                                                    <GradientStop Color="#E19400" Offset="0.5" />
+                                                    <GradientStop Offset="0" Color="#F09F00" />
+                                                    <GradientStop Offset="0.5" Color="#E19400" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
+                                            <TextBlock Text="{Binding AgentSummaryData.wHighDepositLvlUpLv, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:HighDepositLvlOptLst.Options}}" />
                                         </Border>
                                     </StackPanel>
 
-                                    <TextBlock Grid.Column="2" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtShowIntroducer_Label}"/>
-                                    <TextBlock Grid.Column="3" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wIAgentCName}" />
+                                    <TextBlock
+                                        Grid.Row="1"
+                                        Grid.Column="2"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtShowIntroducer_Label}" />
+                                    <TextBlock
+                                        Grid.Row="1"
+                                        Grid.Column="3"
+                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                        Text="{Binding Path=AgentSummaryData.wIAgentCName}" />
 
-                                    <TextBlock Grid.Column="2" Grid.Row="2" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtBirthDay_Label}"/>
-                                    <TextBlock Grid.Column="3" Grid.Row="2" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                    <TextBlock
+                                        Grid.Row="2"
+                                        Grid.Column="2"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtBirthDay_Label}" />
+                                    <TextBlock
+                                        Grid.Row="2"
+                                        Grid.Column="3"
+                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                        Text="{Binding Path=AgentSummaryData.wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
 
-                                    <TextBlock Grid.Column="2" Grid.Row="3" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtIDNo_Label}"/>
-                                    <TextBlock Grid.Column="3" Grid.Row="3" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wIDNo}" />
+                                    <TextBlock
+                                        Grid.Row="3"
+                                        Grid.Column="2"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtIDNo_Label}" />
+                                    <TextBlock
+                                        Grid.Row="3"
+                                        Grid.Column="3"
+                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                        Text="{Binding Path=AgentSummaryData.wIDNo}" />
 
-                                    <TextBlock Grid.Column="2" Grid.Row="4" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtIDExpireDate_Label}"/>
-                                    <TextBlock Grid.Column="3" Grid.Row="4" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wPassptExpiry, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                    <TextBlock
+                                        Grid.Row="4"
+                                        Grid.Column="2"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtIDExpireDate_Label}" />
+                                    <TextBlock
+                                        Grid.Row="4"
+                                        Grid.Column="3"
+                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                        Text="{Binding Path=AgentSummaryData.wPassptExpiry, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
 
-                                    <TextBlock Grid.Column="4" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtCompNo_Label}"/>
-                                    <StackPanel Grid.Column="5" Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock
+                                        Grid.Row="0"
+                                        Grid.Column="4"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtCompNo_Label}" />
+                                    <StackPanel
+                                        Grid.Row="0"
+                                        Grid.Column="5"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wCompCName}" />
-                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" Margin="3,0,0,0" />
+                                        <TextBlock
+                                            Margin="3,0,0,0"
+                                            Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                            Text="(" />
                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wCreateDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
                                     </StackPanel>
 
-                                    <TextBlock Grid.Column="4" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtAgentIdentity_Label}"/>
-                                    <StackPanel Grid.Column="5" Grid.Row="1" x:Name="spAgentRating" Orientation="Horizontal"  Visibility="{Binding ShowAgentRating, Converter={StaticResource BoolToVisibilityConverter}}" MaxHeight="200">
+                                    <TextBlock
+                                        Grid.Row="1"
+                                        Grid.Column="4"
+                                        Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                        Text="{x:Static lang:Lang.global_txtAgentIdentity_Label}" />
+                                    <StackPanel
+                                        x:Name="spAgentRating"
+                                        Grid.Row="1"
+                                        Grid.Column="5"
+                                        MaxHeight="200"
+                                        Orientation="Horizontal"
+                                        Visibility="{Binding ShowAgentRating, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <StackPanel.Resources>
-                                            <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_Tag}">
+                                            <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
                                                 <Setter Property="BorderThickness" Value="1" />
                                                 <Setter Property="CornerRadius" Value="3" />
                                                 <Setter Property="Padding" Value="3" />
                                                 <Setter Property="Margin" Value="2,0" />
                                             </Style>
                                         </StackPanel.Resources>
-                                        <WrapPanel Orientation="Horizontal" Width="{Binding ActualWidth, ElementName=spAgentRating}">
+                                        <WrapPanel Width="{Binding ActualWidth, ElementName=spAgentRating}" Orientation="Horizontal">
                                             <Border Visibility="{Binding ShowAccountType, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#E51400" Offset="0" />
-                                                        <GradientStop Color="#D61300" Offset="0.5" />
+                                                        <GradientStop Offset="0.5" Color="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
-                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
+                                                <TextBlock Foreground="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
                                             </Border>
                                             <Border Visibility="{Binding ShowShareInt, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#002DD1" Offset="0" />
-                                                        <GradientStop Color="#002AC4" Offset="0.5" />
+                                                        <GradientStop Offset="0" Color="#002DD1" />
+                                                        <GradientStop Offset="0.5" Color="#002AC4" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
                                                 <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShareInt}" />
@@ -240,8 +366,8 @@
                                             <Border Visibility="{Binding ShowShare, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#009615" Offset="0" />
-                                                        <GradientStop Color="#008C14" Offset="0.5" />
+                                                        <GradientStop Offset="0" Color="#009615" />
+                                                        <GradientStop Offset="0.5" Color="#008C14" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
                                                 <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShare}" />
@@ -249,8 +375,8 @@
                                             <Border Visibility="{Binding ShowNew, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#FF6CD7" Offset="0" />
-                                                        <GradientStop Color="#EE65C9" Offset="0.5" />
+                                                        <GradientStop Offset="0" Color="#FF6CD7" />
+                                                        <GradientStop Offset="0.5" Color="#EE65C9" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
                                                 <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeNew}" />
@@ -258,16 +384,16 @@
                                             <Border Visibility="{Binding ShowHighDeposit, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#F09F00" Offset="0" />
-                                                        <GradientStop Color="#E19400" Offset="0.5" />
+                                                        <GradientStop Offset="0" Color="#F09F00" />
+                                                        <GradientStop Offset="0.5" Color="#E19400" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
-                                                <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
+                                                <TextBlock Text="{Binding AgentSummaryData.wHighDepositLvl, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:HighDepositLvlOptLst.Options}}" />
                                             </Border>
                                             <Border Visibility="{Binding ShowMarketLevelType, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#6839f4" Offset="0.5" />
+                                                        <GradientStop Offset="0.5" Color="#6839f4" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
                                                 <TextBlock Text="{Binding AgentSummaryData.wMarketLevelType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MarketLevelTypeOptLst.Options}}" />
@@ -275,8 +401,8 @@
                                             <Border Visibility="{Binding ShowAgentTypeV2, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#FE2EF7" Offset="0" />
-                                                        <GradientStop Color="#EE65C9" Offset="0.5" />
+                                                        <GradientStop Offset="0" Color="#FE2EF7" />
+                                                        <GradientStop Offset="0.5" Color="#EE65C9" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
                                                 <TextBlock Text="{Binding wAgentTypeV2, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.AgentTypeV2Options}}" />
@@ -284,8 +410,8 @@
                                             <Border Visibility="{Binding ShowPatron, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#A901DB" Offset="0" />
-                                                        <GradientStop Color="#EE65C9" Offset="0.5" />
+                                                        <GradientStop Offset="0" Color="#A901DB" />
+                                                        <GradientStop Offset="0.5" Color="#EE65C9" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
                                                 <TextBlock Text="{x:Static lang:Lang.txtPatron}" />
@@ -293,8 +419,8 @@
                                             <Border Visibility="{Binding ShowCelebrity, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#ff0066" Offset="0" />
-                                                        <GradientStop Color="#ff0066" Offset="0.5" />
+                                                        <GradientStop Offset="0" Color="#ff0066" />
+                                                        <GradientStop Offset="0.5" Color="#ff0066" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
                                                 <TextBlock Text="{x:Static lang:Lang.wIsFamous}" />
@@ -302,8 +428,8 @@
                                             <Border Visibility="{Binding ShowSpecialAcct, Converter={StaticResource BoolToVisibilityConverter}}">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#A901DB" Offset="0" />
-                                                        <GradientStop Color="#EE65C9" Offset="0.5" />
+                                                        <GradientStop Offset="0" Color="#A901DB" />
+                                                        <GradientStop Offset="0.5" Color="#EE65C9" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
                                                 <TextBlock Text="{x:Static lang:Lang.wIsSpecApprovedCredit}" />
@@ -311,30 +437,53 @@
                                         </WrapPanel>
                                     </StackPanel>
                                     <!--<TextBlock Grid.Column="4" Grid.Row="2" Style="{StaticResource TextStyle_Path_CRM}" Text="{x:Static lang:Lang.global_txtAddress_Label}"/>-->
-                                    <TextBlock Grid.Column="4" Grid.Row="2" Text="{x:Static lang:Lang.global_txtAddress_Label}" Style="{StaticResource TextStyle_Path_CRM}">
+                                    <TextBlock
+                                        Grid.Row="2"
+                                        Grid.Column="4"
+                                        Style="{StaticResource TextStyle_Path_CRM}"
+                                        Text="{x:Static lang:Lang.global_txtAddress_Label}">
                                         <TextBlock.InputBindings>
-                                            <MouseBinding MouseAction="LeftClick" Command="{Binding ShowAddressCommand}"/>
+                                            <MouseBinding Command="{Binding ShowAddressCommand}" MouseAction="LeftClick" />
                                         </TextBlock.InputBindings>
                                     </TextBlock>
-                                    <TextBlock Grid.Column="5" Grid.Row="2" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wAddress}" Visibility="{Binding VisAddress, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                    <TextBlock
+                                        Grid.Row="2"
+                                        Grid.Column="5"
+                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                        Text="{Binding Path=AgentSummaryData.wAddress}"
+                                        Visibility="{Binding VisAddress, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                                     <!--<TextBlock Grid.Column="4" Grid.Row="3" Style="{StaticResource TextStyle_Path_CRM}" Text="{x:Static lang:Lang.global_txtTelNo_Label}"/>-->
-                                    <TextBlock Grid.Column="4" Grid.Row="3" Text="{x:Static lang:Lang.global_txtTelNo_Label}" Style="{StaticResource TextStyle_Path_CRM}">
+                                    <TextBlock
+                                        Grid.Row="3"
+                                        Grid.Column="4"
+                                        Style="{StaticResource TextStyle_Path_CRM}"
+                                        Text="{x:Static lang:Lang.global_txtTelNo_Label}">
                                         <TextBlock.InputBindings>
-                                            <MouseBinding MouseAction="LeftClick" Command="{Binding ShowTelNoCommand}"/>
+                                            <MouseBinding Command="{Binding ShowTelNoCommand}" MouseAction="LeftClick" />
                                         </TextBlock.InputBindings>
                                     </TextBlock>
-                                    <TextBlock Grid.Column="5" Grid.Row="3" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wTel}" Visibility="{Binding VisTelNo, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                    <TextBlock
+                                        Grid.Row="3"
+                                        Grid.Column="5"
+                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                        Text="{Binding Path=AgentSummaryData.wTel}"
+                                        Visibility="{Binding VisTelNo, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </Grid>
-                                
+
                             </StackPanel>
 
                         </StackPanel>
 
-                        <!--Auth-->
+                        <!--  Auth  -->
                         <StackPanel Margin="0,0,0,10">
-                            <b:ListViewEx x:Name="lvAgentSummaryAgentAuth" ItemsSource="{Binding AgentAuthByCodeInDataList}"  SelectedItem="{Binding SelectedGetAgentSummary_AgentAuth,Mode=TwoWay}" Tag="GetAgentAuthByCodeInResult"
-                                          b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
+                            <b:ListViewEx
+                                x:Name="lvAgentSummaryAgentAuth"
+                                b:GridViewSort.DataSort="True"
+                                ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
+                                ItemsSource="{Binding AgentAuthByCodeInDataList}"
+                                SelectedItem="{Binding SelectedGetAgentSummary_AgentAuth, Mode=TwoWay}"
+                                Tag="GetAgentAuthByCodeInResult">
                                 <i:Interaction.Triggers>
                                     <i:EventTrigger EventName="SelectionChanged">
                                         <i:InvokeCommandAction Command="{Binding AgentAuth_SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvAgentSummaryAgentAuth}" />
@@ -342,48 +491,60 @@
                                 </i:Interaction.Triggers>
                                 <b:ListViewEx.View>
                                     <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
-                                    <!--<GridView>-->
-                                        <GridViewColumn Header=""  >
+                                        <!--<GridView>-->
+                                        <GridViewColumn Header="">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
 
-                                                    <Button Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                CommandParameter="{Binding}"
-                                                                Visibility="{Binding wVisDial}" HorizontalAlignment="Center"                                                
-                                                                IsEnabled="{Binding wAllowDial}"  Style="{StaticResource ButtonStyle_ListView_Phone}" >
-                                                    </Button>
-
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn  >
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <Button  Command="{Binding Path=DataContext.editAuthGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn >
-                                        <GridViewColumn  >
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <Button  Command="{Binding Path=DataContext.editPreference, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Heart}" 
-                                                             Visibility="{Binding wHasPreference, Converter={StaticResource YesNoToVisibilityConverter}}"  />
+                                                    <Button
+                                                        HorizontalAlignment="Center"
+                                                        Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        IsEnabled="{Binding wAllowDial}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Phone}"
+                                                        Visibility="{Binding wVisDial}" />
 
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtAuthIdentity}" DisplayMemberBinding="{Binding wAuthIdentity,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" />
-                                        <GridViewColumn    Header="{x:Static lang:Lang.global_txtCName}" >
+                                        <GridViewColumn>
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBox Text="{Binding wCName,Mode=OneWay}" MaxWidth="300" TextWrapping="Wrap" BorderThickness="0" IsReadOnly="True" Background="Transparent" />
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.editAuthGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn>
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.editPreference, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Heart}"
+                                                        Visibility="{Binding wHasPreference, Converter={StaticResource YesNoToVisibilityConverter}}" />
+
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wAuthIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" Header="{x:Static lang:Lang.global_txtAuthIdentity}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCName}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBox
+                                                        MaxWidth="300"
+                                                        Background="Transparent"
+                                                        BorderThickness="0"
+                                                        IsReadOnly="True"
+                                                        Text="{Binding wCName, Mode=OneWay}"
+                                                        TextWrapping="Wrap" />
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
 
-                                        <GridViewColumn HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM_AuthTel}" Header="{x:Static lang:Lang.global_txtTel}">
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtTel}" HeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM_AuthTel}">
                                             <!--<GridViewColumn.Header>
 
                                                 <Border BorderThickness="0,0,0,0" BorderBrush="#EFF9FF" Background="#EFF9FF">
@@ -398,104 +559,169 @@
                                             </GridViewColumn.Header>-->
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBox Text="{Binding wTel,Mode=OneWay}" MaxWidth="300" TextWrapping="Wrap"  BorderThickness="0" IsReadOnly="True" Background="Transparent" Visibility="{Binding DataContext.VisTelNoColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
+                                                    <TextBox
+                                                        MaxWidth="300"
+                                                        Background="Transparent"
+                                                        BorderThickness="0"
+                                                        IsReadOnly="True"
+                                                        Text="{Binding wTel, Mode=OneWay}"
+                                                        TextWrapping="Wrap"
+                                                        Visibility="{Binding DataContext.VisTelNoColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}" />
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
 
 
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtLanguage}" DisplayMemberBinding="{Binding wLangName}" />
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtGunterPassword}" >
+                                        <GridViewColumn DisplayMemberBinding="{Binding wLangName}" Header="{x:Static lang:Lang.global_txtLanguage}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtGunterPassword}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel HorizontalAlignment="Center" Width="50">
-                                                        <CheckBox IsChecked="{Binding wHasIVRPwd, Converter={StaticResource CheckBoxValConverter},Mode=OneWay}" Height="20" IsEnabled="False" Style="{StaticResource CheckBoxStyle_CRM}" HorizontalAlignment="Center"/>
+                                                    <StackPanel Width="50" HorizontalAlignment="Center">
+                                                        <CheckBox
+                                                            Height="20"
+                                                            HorizontalAlignment="Center"
+                                                            IsChecked="{Binding wHasIVRPwd, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}"
+                                                            IsEnabled="False"
+                                                            Style="{StaticResource CheckBoxStyle_CRM}" />
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn   Header="Apps" >
+                                        <GridViewColumn Header="Apps">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel HorizontalAlignment="Center" Width="50">
-                                                        <CheckBox IsChecked="{Binding wHasAppCheck, Converter={StaticResource CheckBoxValConverter},Mode=OneWay}" Height="20" IsEnabled="False" Style="{StaticResource CheckBoxStyle_CRM}" HorizontalAlignment="Center"/>
+                                                    <StackPanel Width="50" HorizontalAlignment="Center">
+                                                        <CheckBox
+                                                            Height="20"
+                                                            HorizontalAlignment="Center"
+                                                            IsChecked="{Binding wHasAppCheck, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}"
+                                                            IsEnabled="False"
+                                                            Style="{StaticResource CheckBoxStyle_CRM}" />
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.txtAuthorize}">
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtAuthorize}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel>
                                                         <!--  賬房授權  -->
                                                         <StackPanel Orientation="Horizontal">
                                                             <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
-                                                                <TextBlock Text="{Binding wCageAuthDataStr}" TextWrapping="Wrap" MaxWidth="400"/>
+                                                                <TextBlock
+                                                                    MaxWidth="400"
+                                                                    Text="{Binding wCageAuthDataStr}"
+                                                                    TextWrapping="Wrap" />
                                                             </StackPanel>
                                                         </StackPanel>
                                                         <!--  消費授權  -->
                                                         <StackPanel Orientation="Horizontal">
                                                             <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
-                                                                <TextBlock Text="{Binding wExpAuthDataStr}" TextWrapping="Wrap" MaxWidth="400"/>
+                                                                <TextBlock
+                                                                    MaxWidth="400"
+                                                                    Text="{Binding wExpAuthDataStr}"
+                                                                    TextWrapping="Wrap" />
                                                             </StackPanel>
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtSex}" DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Width="50" TextBlock.TextAlignment="Center"/>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtDateOfBirth}" DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtIDNo}" DisplayMemberBinding="{Binding wIDNo}" Width="100"/>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtEffectYearMth}" DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
+                                        <GridViewColumn
+                                            Width="50"
+                                            DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}"
+                                            Header="{x:Static lang:Lang.global_txtSex}"
+                                            TextBlock.TextAlignment="Center" />
+                                        <GridViewColumn
+                                            Width="100"
+                                            DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                            Header="{x:Static lang:Lang.global_txtDateOfBirth}" />
+                                        <GridViewColumn
+                                            Width="100"
+                                            DisplayMemberBinding="{Binding wIDNo}"
+                                            Header="{x:Static lang:Lang.global_txtIDNo}" />
+                                        <GridViewColumn
+                                            Width="100"
+                                            DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                            Header="{x:Static lang:Lang.wEffectYearMth}" />
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>
                         </StackPanel>
 
-                        <!--戶口備註記錄-->
+                        <!--  戶口備註記錄  -->
                         <StackPanel Margin="0,0,0,10">
 
                             <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
 
                                 <DockPanel LastChildFill="False">
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
-                                        <TextBlock Text="{x:Static lang:Lang.txtAgentRemarkHisDtl}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />                                        
+                                    <StackPanel
+                                        HorizontalAlignment="Left"
+                                        DockPanel.Dock="Left"
+                                        Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMDashboardSubHeader}" Text="{x:Static lang:Lang.txtAgentRemarkHisDtl}" />
                                     </StackPanel>
-                                    
-                                    <Button Style="{StaticResource ButtonStyle_Filter_CRM}" DockPanel.Dock="Right" Command="{Binding ShowAgentRemarkFilterCommand}" />
+
+                                    <Button
+                                        Command="{Binding ShowAgentRemarkFilterCommand}"
+                                        DockPanel.Dock="Right"
+                                        Style="{StaticResource ButtonStyle_Filter_CRM}" />
                                 </DockPanel>
                             </Border>
-                            
-                            <Border Style="{StaticResource CRMDashboardBorderStyle_Filter}" Visibility="{Binding IsShowAgentRemarkFilter, Converter={StaticResource BoolToVisibilityConverter}}" Height="auto">
-                                <StackPanel Orientation="Horizontal" Margin="5,5,5,0"  HorizontalAlignment="Center" >
+
+                            <Border
+                                Height="auto"
+                                Style="{StaticResource CRMDashboardBorderStyle_Filter}"
+                                Visibility="{Binding IsShowAgentRemarkFilter, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <StackPanel
+                                    Margin="5,5,5,0"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal">
 
 
-                                    <base:SearchPanelV2View  DataContext="{Binding SearchPanelV2VM}" HorizontalAlignment="Center" />
+                                    <base:SearchPanelV2View HorizontalAlignment="Center" DataContext="{Binding SearchPanelV2VM}" />
 
-                                    <Button x:Name="btnSearch" Margin="50,0,0,0" Padding="2" Command="{Binding SearchAgentRemarkCommand}" MinWidth="24" VerticalAlignment="Top" Cursor="Hand"  HorizontalAlignment="Center" IsEnabled="{Binding wIsEnabled}">
-                                        <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+                                    <Button
+                                        x:Name="btnSearch"
+                                        MinWidth="24"
+                                        Margin="50,0,0,0"
+                                        Padding="2"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Top"
+                                        Command="{Binding SearchAgentRemarkCommand}"
+                                        Cursor="Hand"
+                                        IsEnabled="{Binding wIsEnabled}">
+                                        <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
                                     </Button>
 
                                 </StackPanel>
                             </Border>
 
 
-                            <b:ListViewEx x:Name="lvAgentSummaryAgentRemark" Tag="GetAgentRemarkHisForAgentSummay_MDDResult" ItemsSource="{Binding AgentRemarkHisForAgentSummayDataList}"
-                                          b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
+                            <b:ListViewEx
+                                x:Name="lvAgentSummaryAgentRemark"
+                                b:GridViewSort.DataSort="True"
+                                ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
+                                ItemsSource="{Binding AgentRemarkHisForAgentSummayDataList}"
+                                Tag="GetAgentRemarkHisForAgentSummay_MDDResult">
                                 <b:ListViewEx.View>
                                     <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
                                         <GridViewColumn>
                                             <GridViewColumn.HeaderTemplate>
                                                 <DataTemplate>
-                                                    <Button  Command="{Binding Path=DataContext.RemarkHisListCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                         CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_List}"
-                                                         Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTREMARKHISLST}" />
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.RemarkHisListCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_List}"
+                                                        Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTREMARKHISLST}" />
                                                 </DataTemplate>
                                             </GridViewColumn.HeaderTemplate>
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Button  Command="{Binding Path=DataContext.editRemarkHisGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.editRemarkHisGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
@@ -503,19 +729,73 @@
                                         <GridViewColumn Header="{x:Static lang:Lang.wImportance}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Style="{StaticResource CRMAgentRemarkListImport}" Background="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}">
-                                                        <TextBlock HorizontalAlignment="Center" Text="{Binding wImportance}" VerticalAlignment="Center" Foreground="White" FontWeight="Bold"/>
+                                                    <Border Background="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" Style="{StaticResource CRMAgentRemarkListImport}">
+                                                        <TextBlock
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            FontWeight="Bold"
+                                                            Foreground="White"
+                                                            Text="{Binding wImportance}" />
                                                     </Border>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
 
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtRemarkContent}">
+                                        <GridViewColumn Header="">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Rectangle HorizontalAlignment="Center" Width="5" Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" Margin="0,0,5,0" />
-                                                        <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap" MinWidth="500" MaxWidth="500" Foreground="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.TranslateCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_TranslateThToEn}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+                                        <GridViewColumn Width="680" Header="{x:Static lang:Lang.txtRemarkContent}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Vertical">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Rectangle
+                                                                Width="5"
+                                                                Margin="0,0,5,0"
+                                                                HorizontalAlignment="Center"
+                                                                Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
+                                                            <TextBlock
+                                                                MinWidth="500"
+                                                                MaxWidth="500"
+                                                                Foreground="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}"
+                                                                Text="{Binding wRemark}"
+                                                                TextWrapping="Wrap" />
+                                                        </StackPanel>
+                                                        <DockPanel Visibility="{Binding wIsShowTranslate, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                            <DockPanel DockPanel.Dock="Right">
+                                                                <StackPanel
+                                                                    Height="22"
+                                                                    MinWidth="50"
+                                                                    VerticalAlignment="Top"
+                                                                    DockPanel.Dock="Top"
+                                                                    Orientation="Horizontal">
+                                                                    <Image Source="/RollsMary.Share;Component/Resources/Images/icoCheckedDisEnable.png" Stretch="None" />
+                                                                    <TextBlock Text="{x:Static lang:Lang.txtGoogleTranslate}" />
+                                                                </StackPanel>
+                                                            </DockPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Rectangle
+                                                                    Width="5"
+                                                                    Margin="0,0,5,0"
+                                                                    HorizontalAlignment="Center"
+                                                                    Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
+                                                                <TextBlock
+                                                                    MinWidth="500"
+                                                                    MaxWidth="500"
+                                                                    Foreground="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}"
+                                                                    Text="{Binding wTranslateRemark}"
+                                                                    TextWrapping="Wrap" />
+
+                                                            </StackPanel>
+                                                        </DockPanel>
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
@@ -524,19 +804,28 @@
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Padding="3">
-                                                        <TextBlock Text="{Binding Converter={StaticResource LocationCodeToTitleConverter}}"  Style="{StaticResource TextStyle_Data}" TextWrapping="WrapWithOverflow" MinWidth="80"  MaxWidth="250" />
+                                                        <TextBlock
+                                                            MinWidth="80"
+                                                            MaxWidth="250"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding Converter={StaticResource LocationCodeToTitleConverter}}"
+                                                            TextWrapping="WrapWithOverflow" />
                                                     </Border>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wDept}" DisplayMemberBinding="{Binding wDeptDesc}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCurDateTime}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wDeptDesc}" Header="{x:Static lang:Lang.wDept}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtRemarkForFunc}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Padding="3">
-                                                        <TextBlock Text="{Binding wForFunction,Converter={StaticResource StatusListToStrConverter},ConverterParameter={x:Static opt:RemarkForFuncOptLst.Options}}"  Style="{StaticResource TextStyle_Data}" TextWrapping="WrapWithOverflow" Width="150" />
+                                                        <TextBlock
+                                                            Width="150"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wForFunction, Converter={StaticResource StatusListToStrConverter}, ConverterParameter={x:Static opt:RemarkForFuncOptLst.Options}}"
+                                                            TextWrapping="WrapWithOverflow" />
                                                     </Border>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
@@ -545,51 +834,112 @@
                                 </b:ListViewEx.View>
                             </b:ListViewEx>
                             <StackPanel HorizontalAlignment="Left">
-                                <Button x:Name="btnAddNewAgentRemarkHis" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
-                                        HorizontalAlignment="Right" Command="{Binding AddNewAgentRemarkHisCommand}" Margin="5,0" MinWidth="24">
-                                    <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" Margin="0" Width="20" Height="20" />
+                                <Button
+                                    x:Name="btnAddNewAgentRemarkHis"
+                                    MinWidth="24"
+                                    Margin="5,0"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding AddNewAgentRemarkHisCommand}"
+                                    ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                    <Image
+                                        Width="20"
+                                        Height="20"
+                                        Margin="0"
+                                        Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                                 </Button>
                             </StackPanel>
 
                         </StackPanel>
 
-                        <!--級別升降-->
+                        <!--  級別升降  -->
                         <StackPanel Margin="0,0,0,10">
 
                             <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
 
                                 <DockPanel LastChildFill="False">
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                                    <StackPanel
+                                        HorizontalAlignment="Left"
+                                        DockPanel.Dock="Left"
+                                        Orientation="Horizontal">
 
-                                        <TextBlock Text="{x:Static lang:Lang.txtACCOUNTTYPELevel}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+                                        <TextBlock Style="{StaticResource TextStyle_CRMDashboardSubHeader}" Text="{x:Static lang:Lang.txtACCOUNTTYPELevel}" />
 
                                     </StackPanel>
                                 </DockPanel>
                             </Border>
                             <DockPanel>
                                 <DockPanel DockPanel.Dock="Left">
-                                    <Grid >
+                                    <Grid>
 
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="300" />
                                             <ColumnDefinition Width="*" />
 
                                         </Grid.ColumnDefinitions>
-                                        <Grid.RowDefinitions  >
-                                            <RowDefinition Height="*"/>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
                                         </Grid.RowDefinitions>
 
-                                        <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <StackPanel
+                                            Grid.Row="0"
+                                            Grid.Column="0"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Orientation="Vertical">
 
-                                            <Image Source="{Binding wLevelImage}" HorizontalAlignment="Center" Width="220" Height="150" VerticalAlignment="Top" Margin="0,5,2,0"/>
-                                            <TextBlock Text="{x:Static lang:Lang.txtCurLevel}" HorizontalAlignment="Center" Margin="0,5,0,0" FontSize="12"/>
-                                            <TextBlock Text="{Binding AgentSummaryData.wAccountType, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}, Converter={StaticResource OptionConverter}}" HorizontalAlignment="Center" Margin="0,5,0,0"
-                                                   FontSize="20" Foreground="#4286f4"
-                                                   />
+                                            <Image
+                                                Width="220"
+                                                Height="150"
+                                                Margin="0,5,2,0"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Top"
+                                                Source="{Binding wLevelImage}" />
+                                            <TextBlock
+                                                Margin="0,5,0,0"
+                                                HorizontalAlignment="Center"
+                                                FontSize="12"
+                                                Text="{x:Static lang:Lang.txtCurLevel}" />
+                                            <TextBlock
+                                                Margin="0,5,0,0"
+                                                HorizontalAlignment="Center"
+                                                FontSize="20"
+                                                Foreground="#4286f4"
+                                                Text="{Binding AgentSummaryData.wAccountType, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}, Converter={StaticResource OptionConverter}}" />
                                             <!--<TextBlock Text="{Binding wLevelCondition}" HorizontalAlignment="Center" Margin="0,5,0,0"  FontSize="12"/>-->
-                                            <TextBlock Text="{Binding wKeepExpireTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" HorizontalAlignment="Center"/>
-                                        </StackPanel>
+                                            <!--<TextBlock
+                                                HorizontalAlignment="Center"
+                                                Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                                Text="{Binding wKeepExpireTxt}" />-->
 
+                                            <!--2019-05-17 添加會籍日期 級別日期 BEGIN-->
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                                Text="{Binding ToShowMemberDate}" Visibility="{Binding VisMemberDate}"/>
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                Style="{StaticResource TextStyle_CRMAgent_Label}"
+                                                Text="{Binding ToShowLevelDate}"  Visibility="{Binding VisLevelDate}"/>
+                                            <!--2019-05-17 添加會籍日期 級別日期 END-->
+                                            <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowAgentLabel,Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <ItemsControl ItemsSource="{Binding GetAgentTypeLabelEliteList}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <StackPanel Orientation="Horizontal"></StackPanel>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,5,0">
+                                                                <TextBlock Foreground="Red" Text="{Binding wSeqNo}"/>
+                                                                <TextBlock Foreground="Red" Text="."/>
+                                                                <TextBlock Foreground="Red" Text="{Binding wLabelTitle}"/>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </StackPanel>
                                         <!--<StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
                                             <Grid>
 
@@ -611,7 +961,9 @@
                                                     <TextBlock Text="{Binding wUpgradeExpireTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" Margin ="0,5,0,0"/>
                                                 </StackPanel>
 
-                                                --><!--<Image Source="{Binding wLevelImage}" HorizontalAlignment="Left" Width="20" Height="20" VerticalAlignment="Top" Margin="30,2,2,0"/>--><!--
+                                        -->
+                                        <!--<Image Source="{Binding wLevelImage}" HorizontalAlignment="Left" Width="20" Height="20" VerticalAlignment="Top" Margin="30,2,2,0"/>-->
+                                        <!--
 
                                                 <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wUpgradePercentTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" Margin ="30,10,0,0" FontSize="30" VerticalAlignment="Center"/>
 
@@ -621,7 +973,9 @@
                                                     <TextBlock Text="{Binding wKeepExpireTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" Margin ="0,5,0,0"/>
                                                 </StackPanel>
 
-                                                --><!--<Image Source="{Binding wLevelImage}" HorizontalAlignment="Left" Width="20" Height="20" VerticalAlignment="Top" Margin="30,5,2,0"/>--><!--
+                                        -->
+                                        <!--<Image Source="{Binding wLevelImage}" HorizontalAlignment="Left" Width="20" Height="20" VerticalAlignment="Top" Margin="30,5,2,0"/>-->
+                                        <!--
 
                                                 <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding wKeepPercentTxt}" Style="{StaticResource TextStyle_CRMAgent_Label}" Margin ="30,10,0,0" FontSize="30" VerticalAlignment="Center"/>
                                             </Grid>
@@ -634,44 +988,75 @@
                                 </DockPanel>
 
 
-                                <DockPanel DockPanel.Dock="Right" Margin="50,0,0,0">
-                                    <!--level grid-->
+                                <DockPanel Margin="50,0,0,0" DockPanel.Dock="Right">
+                                    <!--  level grid  -->
                                     <StackPanel Orientation="Vertical">
-                                        <b:ListViewEx x:Name="lvAgentLevelTran" Tag="GetAgentAccountTypeTranListResult" ItemsSource="{Binding GetAgentAccountTypeTranV2List}"
-                                            b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
+                                        <b:ListViewEx
+                                            x:Name="lvAgentLevelTran"
+                                            b:GridViewSort.DataSort="True"
+                                            ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
+                                            ItemsSource="{Binding GetAgentAccountTypeTranV2List}"
+                                            Tag="GetAgentAccountTypeTranListResult">
                                             <b:ListViewEx.View>
                                                 <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
 
-                                                    <GridViewColumn  Width="150" Header="{x:Static lang:Lang.txtLevel}">
+                                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtLevel}">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <StackPanel Width="60" HorizontalAlignment="Center">
-                                                                    <Image Source="{Binding wAccountTypeTo, Converter={StaticResource OptionConverter}, 
-                                                                ConverterParameter={x:Static opt:AgentAccountTypeLst.ImageOptions}}" Height="55" 
-                                                                HorizontalAlignment="Center"   />
+                                                                    <Image
+                                                                        Height="55"
+                                                                        HorizontalAlignment="Center"
+                                                                        Source="{Binding wAccountTypeTo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.ImageOptions}}" />
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
 
-                                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtDatetime}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                                                    <GridViewColumn
+                                                        Width="150"
+                                                        DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                                                        Header="{x:Static lang:Lang.txtDatetime}" />
 
-                                                    <GridViewColumn Width="90" Header="{x:Static lang:Lang.txUpDownLevelRecord}" DisplayMemberBinding="{Binding  wAccountTypeFm, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
+                                                    <GridViewColumn
+                                                        Width="90"
+                                                        DisplayMemberBinding="{Binding wAccountTypeFm, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}"
+                                                        Header="{x:Static lang:Lang.txUpDownLevelRecord}" />
 
                                                     <GridViewColumn>
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <Image Source="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentLevelStatusOptLst.Options}}" Width="30" Height="25" />
+                                                                <Image
+                                                                    Width="30"
+                                                                    Height="25"
+                                                                    Source="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentLevelStatusOptLst.Options}}" />
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
-
-                                                    <GridViewColumn DisplayMemberBinding="{Binding  wAccountTypeTo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wAccountTypeTo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
+                                                    <!--2019-05-15 添加經手人、升級註釋、類別（尊華會） BEGIN-->
+                                                    <GridViewColumn
+                                                        Width="200"
+                                                        DisplayMemberBinding="{Binding wUpdBy_name}"
+                                                        Header="{x:Static lang:Lang.wUpdBy}" />
+                                                    <GridViewColumn
+                                                        Width="150"
+                                                        DisplayMemberBinding="{Binding wRemark}"
+                                                        Header="{x:Static lang:Lang.txtUpgradeRemark}"  />
+                                                    <!--2019-05-27 升降級類別的益改爲'', 這個位置Value先預留-->
+                                                    <GridViewColumn
+                                                        Width="150"    
+                                                       DisplayMemberBinding="{Binding wCategory}"
+                                                        Header="{x:Static lang:Lang.txtCategoryZHH}" />
+                                                    <!--2019-05-15 添加經手人、升級註釋、類別（尊華會） END-->
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>
                                         <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
-                                            <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <uc:UcPagerView
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                DataContext="{Binding UcPagerVM}" />
                                         </Border>
                                     </StackPanel>
                                 </DockPanel>

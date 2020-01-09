@@ -26,5 +26,8 @@ namespace RollsMary.Share.Models {
         public Nullable<long> wUpdBy { get; set; }
 
         public Nullable<DateTime> wUpdDt { get; set; }
+
+        public decimal wRollingRounding { get; set; }
+
     }
 }

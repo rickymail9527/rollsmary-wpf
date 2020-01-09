@@ -62,7 +62,7 @@ GO
 		    wAccountBookRemark nvarchar(100),
 		    wCharacter varchar(30),
 			wAgentExperience varchar(15),
-			wCName			nvarchar(30),
+			wCName			nvarchar(50),
 			wEName			nvarchar(40),
 			wNickName		nvarchar(40),
 			wSex			char(1),
@@ -82,7 +82,9 @@ GO
 			wLine			varchar(50),
 			wProvinceCode	varchar(14),
 			wCityCode		varchar(14),
-			wCountyCode		varchar(14)
+			wCountyCode		varchar(14),
+			wLoyaltyRating  varchar(14),
+			wFundSourceRemark nvarchar(4000)
 	    )
 
 	    -- better don't put everything within try, for example
@@ -140,7 +142,9 @@ GO
 						wLine,
 						wProvinceCode,
 						wCityCode,
-						wCountyCode)
+						wCountyCode,
+						wLoyaltyRating,
+						wFundSourceRemark)
 				SELECT
 	            		RowID,
 						wRefRID,
@@ -172,7 +176,9 @@ GO
 						wLine,
 						wProvinceCode,
 						wCityCode,
-						wCountyCode
+						wCountyCode,
+						wLoyaltyRating,
+						wFundSourceRemark
 				FROM
 					#sDataSet_SetEAgentMDInfo am
 	        END
@@ -213,7 +219,9 @@ GO
 						wLine = tmp.wLine,
 						wProvinceCode = tmp.wProvinceCode,
 						wCityCode = tmp.wCityCode,
-						wCountyCode = tmp.wCountyCode
+						wCountyCode = tmp.wCountyCode,
+						wLoyaltyRating = tmp.wLoyaltyRating,
+						wFundSourceRemark = tmp.wFundSourceRemark
 	            FROM
 	            	[dbo].[eAgentMDInfo] am
 	            INNER JOIN

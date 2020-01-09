@@ -25,7 +25,7 @@ namespace RollsMary.Base.ViewModel {
 
     public partial class ViewModelBase : GalaSoft.MvvmLight.ViewModelBase, IDisposable {
 
-        private void Base_Pop_Page(object pValue) {
+        public void Base_Pop_Page(object pValue) {
             if (pValue == null) return;
             string _pPage = (pValue as object[])[0].ToString();
             string _pValue = (pValue as object[])[1].ToString();
@@ -430,6 +430,9 @@ namespace RollsMary.Base.ViewModel {
                         case "kor01":
                             tableName = "Marker_korea";
                             break;
+                        case "mac01": //OP#32559
+                            tableName = "Marker_Cage";
+                            break;
                         default:
                             tableName = "Marker";
                             break;
@@ -440,6 +443,52 @@ namespace RollsMary.Base.ViewModel {
 
                     //只回息
                     tableName = (printObject.wPenaltyRtnAmountHKD ?? 0) > 0 && printObject.wOriginalAmount == 0 ? "Marker_Return" : tableName;
+
+                    //2018-10-22 OP#21891 星際場館Marker單更改
+                    string[] __MarkerCagePrintList = { "1000000001", "2100000001", "2900000001" };//暫時只有星際、銀河1、銀河2需要
+                    if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_PRINT_MARKER_CAGE", "") == "Y" && tableName == "Marker" && __MarkerCagePrintList.Contains(printObject.wCageCodeIn)) {
+                        tableName = "Marker_Cage";
+                    }
+
+                    //OP#32559
+                    List<string> __WynnJoliList = new List<string> {
+                        "1800000001"
+                    };
+                    if (__WynnJoliList.Contains(printObject.wCageCodeIn)) {
+                        tableName = "Marker_Wynn";
+                    }
+
+                    //OP#32559
+                    List<string> __OchoGroupCompList = new List<string> {
+                        "4000000001"
+                    };
+                    if (__OchoGroupCompList.Contains(printObject.wCageCodeIn)) {
+                        tableName = "Marker_OCHO";
+                    }
+
+                    List<string> __WynnReturnList = new List<string> {
+                        "6100000001"
+                    };
+
+                    //OP#32727
+                    if (_u3.wResult.wTranType.Contains("R") && printObject.wCompLocationGrp == "mac01") {
+                        tableName = "Marker_Return_Mac";
+                    }
+
+                    //OP#32632
+                    if (__WynnJoliList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
+                        tableName = "Marker_Return_WynnJoli";
+                    }
+
+                    //OP#32632
+                    if (__OchoGroupCompList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
+                        tableName = "Marker_Return_OCHO";
+                    }
+
+                    //OP#32727
+                    if (__WynnReturnList.Contains(printObject.wCageCodeIn) && _u3.wResult.wTranType.Contains("R")) {
+                        tableName = "Marker_Return_Wynn";
+                    }
 
                     //tableName = printObject.wAmount == 0 ? "Marker_Return" : tableName;
                     printObj = new PrintMessageBase() {
@@ -490,7 +539,7 @@ namespace RollsMary.Base.ViewModel {
                         tableName = "SpecialMarker";
                     }
 
-                    if ((_u4.wResult.wCompLocationGrp == "aust01" || _u4.wResult.wCompLocationGrp == "aust02") && _u4.wResult.wCompLocationGrp.Equals("R"))
+                    if ((_u4.wResult.wCompLocationGrp == "aust01" || _u4.wResult.wCompLocationGrp == "aust02") && _u4.wResult.wTranType.Contains("R"))
                         tableName = "Return_Aust";
 
                     printObj = new PrintMessageBase() {
@@ -637,6 +686,71 @@ namespace RollsMary.Base.ViewModel {
 
             CreatePopup(typeof(PrintLayoutView), "PrintLayout", new ModelBase() { bData = printObj });
         }
+        /// <summary>
+        /// For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+        /// 在綜合理財中, 提/存 存卡時, 有可能有兩條record, 但係係同一筆交易, 列印時, internal唔印外, 要做grouping 1, agentcodein, 2, wTranType, 3, currcode, 做合併列印, Sum(wCashChip), Max(wRemark)
+        /// 需要計算TRAN
+        /// </summary>
+        /// <param name="rowIdList"></param>
+        /// <returns></returns>
+        protected async Task BaseChipsPrint_TranType(List<long> rowIdList) {
+            PrintMessageBase printObj = null;
+            GetChipTran_Base_ByRowIDResultRp _u = await _repository.GetChipTran_Base_ByRowID(rowIdList[0]);
+            GetChipTran_Base_ByRowIDResult _printObjData = null;
+            if (_u.msg == "OK" && _u.wResult != null) {
+                _printObjData = _u.wResult;
+            } else {
+                return;
+            }
+
+            decimal _CashChip = 0;
+
+            for (int i = 0; i < rowIdList.Count(); i++) {
+                GetChipTran_Base_ByRowIDResultRp _p = await _repository.GetChipTran_Base_ByRowID(rowIdList[i]);
+                GetChipTran_Base_ByRowIDResult _tempObjData = null;
+                if (_p.msg == "OK" && _p.wResult != null) {
+                    _tempObjData = _p.wResult;
+                    //合併
+
+                    if (_tempObjData.wTranType == "CR") {
+                        _CashChip -= _tempObjData.wCashChip;
+                    } else {
+                        _CashChip += _tempObjData.wCashChip;
+                    }
+
+
+                    if (i == rowIdList.Count() - 1) {
+                        _printObjData.wGrpTotAmt_Cash = _p.wResult.wGrpTotAmt_Cash;
+                        _printObjData.wTxtGrpTotAmt_Cash = _p.wResult.wTxtGrpTotAmt_Cash;
+                    }
+                } else {
+                    return;
+                }
+            }
+
+            if (_CashChip != 0) {
+
+                if (_CashChip < 0) {
+                    _printObjData.wTxtWithdraw = Lang.ChipTranTranTypeCR;
+                } else {
+                    _printObjData.wTxtWithdraw = "";
+                }
+                _printObjData.wCashChip = Math.Abs(_CashChip);
+
+                printObj = new PrintMessageBase() {
+                    RowID = -1,
+                    wCompGroupID = LoginInfo.wCompGroupID,
+                    wCompNo = LoginInfo.wCompNo,
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wLineGrp = LoginInfo.wLineGrp,
+                    wTableName = "ChipTranReceipt",
+                    wSource = _printObjData,
+                    wPrinterName = LoginInfo.wPrinterIOU
+                };
+
+                CreatePopup(typeof(PrintLayoutView), "PrintLayout", new ModelBase() { bData = printObj });
+            }
+        }
 
         /// <summary>
         /// 最後會Close 當前Window
@@ -700,6 +814,74 @@ namespace RollsMary.Base.ViewModel {
                 ShowMessage(DialogType.Error, _ex.Message);
             } finally {
                 Run_CloseCommand(true);
+            }
+
+        }
+
+        protected async void BasePrint(string pGuid, bool pClose = true) {
+            try {
+
+                GetTransferAllTran_PrintRp _p = await _repository.GetTransferAllTran_PrintAsync(new GetByGUIDRt() { pGuid = pGuid });
+                List<GetTransferAllTran_PrintResult> list = new List<GetTransferAllTran_PrintResult>() { };
+                list = _p.wLst.ToList();
+
+                if (list == null || list.Count() == 0) {
+                    return;
+                }
+
+                //For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
+                List<long> _chipRowIdLst = new List<long>();
+                if (list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1).Count() >= 2) {
+                    //要做grouping 1, agentcodein, 2, wTranType, 3, currcode
+                    var _groupList =
+                        (from t in
+                        list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1)
+                         group t by new { t.wAgentCodeIn, t.wCurrCode }
+                        into grp
+                         select new {
+                             grp.Key.wAgentCodeIn,
+                             grp.Key.wCurrCode,
+                             wCount = grp.Count()
+                         });
+
+                    //大于=2才合併
+                    var _groupListPrint = _groupList.Where(s => s.wCount >= 2).ToList();
+                    if (_groupListPrint != null && _groupListPrint.Count() > 0) {
+                        foreach (var item in _groupListPrint) {
+                            List<long> _tempRowIdLst = list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternal == "N" && s.wPrtPage == 1 && s.wAgentCodeIn == item.wAgentCodeIn && s.wCurrCode == item.wCurrCode).Select(s => s.RowID).ToList();
+                            _chipRowIdLst.AddRange(_tempRowIdLst);
+                            await BaseChipsPrint_TranType(_tempRowIdLst);
+                        }
+                    }
+                }
+
+                //For Task #19999 多M單 group Print Out (OP#1337)
+                List<long> _IOURowIdLst = new List<long>();
+                if (list.Where(s => new string[] { "IOU", "SPIOU" }.Contains(s.wTransferType) && s.wIsInternal == "N" && s.wPrtPage == 1).Count() >= 2) {
+                    GetIOUTran_Base_GroupIOURp _u = _repository.GetIOUTran_Base_GroupIOU(new GetIOUTran_Base_GroupIOURt() { pRowIDCSV = string.Join(",", list.Where(s => new string[] { "IOU", "SPIOU" }.Contains(s.wTransferType) && s.wIsInternal == "N" && s.wPrtPage == 1).Select(s => s.RowID)) });
+
+                    foreach (var item in _u.wLst) {
+                        if (_u.wLst.Where(q => q.wGuid == item.wGuid).Count() > 1 && !_IOURowIdLst.Contains(item.RowID ?? 0)) {
+                            foreach (var groupitem in _u.wLst.Where(q => q.wGuid == item.wGuid).ToList()) {
+                                _IOURowIdLst.Add(groupitem.RowID ?? 0);
+                            }
+                            string _wTransferType = list.Where(x => x.wIsInternal == "N" && x.wPrtPage == 1 && x.RowID == item.RowID).FirstOrDefault().wTransferType;
+                            await BaseSinglePrint(item.RowID ?? 0, _wTransferType);
+                        }
+                    }
+                }
+
+                foreach (var item in list.Where(x => x.wIsInternal == "N" && x.wPrtPage == 1)) {
+                    if (!_chipRowIdLst.Contains(item.RowID) && !_IOURowIdLst.Contains(item.RowID)) {
+                        await BaseSinglePrint(item.RowID, item.wTransferType);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            } finally {
+                if (pClose) {
+                    Run_CloseCommand(true);
+                }
             }
 
         }
@@ -787,8 +969,7 @@ namespace RollsMary.Base.ViewModel {
             return await _repository.GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
         }
 
-        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
-        {
+        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
             return await _repository.GetAgentSummaryCredit_UpLvl_V3Async(_pRt);
         }
 
@@ -796,8 +977,7 @@ namespace RollsMary.Base.ViewModel {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V2(_pRt);
         }
 
-        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
-        {
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V3(_pRt);
         }
 
@@ -805,8 +985,7 @@ namespace RollsMary.Base.ViewModel {
             return _repository.GetAgentSummaryCredit_Dtl_V2(_pRt);
         }
 
-        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt)
-        {
+        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
             return _repository.GetAgentSummaryCredit_Dtl_V3(_pRt);
         }
 

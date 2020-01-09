@@ -23,7 +23,7 @@ namespace CRM.Data.RequestModels.Master {
         public DateTime? pEndDate { get; set; }
 
         [DataMember]
-        public char? pwStatus { get; set; }
+        public char? pStatus { get; set; }
 
         [DataMember]
         public DateTime? pCrtDt { get; set; }
@@ -32,6 +32,6 @@ namespace CRM.Data.RequestModels.Master {
         public string pSort { get; set; }
 
         [DataMember]
-        public string pwLangCd { get; set; }
+        public string pLangCd { get; set; }
     }
 }

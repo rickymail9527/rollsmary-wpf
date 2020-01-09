@@ -573,6 +573,7 @@
                                         <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wRoomCfmCode}" Header="{x:Static lang:Lang.wRoomCfmCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wVoucherDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wVoucherDt}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wExpGroup}" Header="{x:Static lang:Lang.wExpGroup}"/>
                                         <GridViewColumn DisplayMemberBinding="{Binding wExtUpdBy}" Header="{x:Static lang:Lang.txtOwner}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
                                     </GridView>

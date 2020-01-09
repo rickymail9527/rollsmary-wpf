@@ -1,13 +1,19 @@
-﻿using Newtonsoft.Json;
+﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using RollsMary.Data;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNDataContext;
 using RollsMary.WebAPI.SUN.Models;
+using RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels;
+using RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
 using System;
 using System.Collections.Generic;
@@ -20,6 +26,8 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using System.Web.Http.Results;
+using System.Xml.Linq;
+using GetAgentByCodeInResult = RollsMary.WebAPI.SUN.DataContext.SUNDataContext.GetAgentByCodeInResult;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNController : ApiController {
@@ -30,10 +38,25 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         NameValueCollection __valCollect = new NameValueCollection();
 
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        public static string __cs_rpt = ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"].ConnectionString;
         public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+        public static string __cs_sunerp = ConfigurationManager.ConnectionStrings["SUNERPConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPConnectionString"].ConnectionString;
+        public static string __cs_api_sunerp = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
+        public static string __cs_rpt_sunerp = ConfigurationManager.ConnectionStrings["SUNERPRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPRptConnectionString"].ConnectionString;
+        //private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
+        //private const string __privatekey_BTM = "BwIAAACkAABSU0EyAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK06d5MpeSrIiRObIFLM6t/2Eh7hHciwcrWr0RCSANm2li83cZ7B/YRczXCExmcYCfU/DSBHpAtDWxFlr/9bdFBfg75kwORObPpnFDDVslEjeQlrjJJKYem6cFvCVwhd69ocEajaVgY2ilSjfLcAopAoXxJdwifbNV3bEuj2OCKNTZyQ8sAnTp6Eu4FFHV1eEncNwmw24yBT/ZaToe/8ZyNRgByVX4NlgatfZ4IRJMhI4660/vg/7WBDPzWLyhXko/03PQCrC3Q7LjBdXY0E2vAsTKgXpjP4aIdhv5lv429dP6XMY3cz410EH17NmXyZLICCr/ZLaDkEIykYTN6iq8S2+YXgx6O+YuazPwegCzu8fxeyjLJYzC6ndJsVrKxHKREnTw6F30//9sNf/g3Wdub4eXbh0iSk3kq25CVN//Zp2L7cdvj2HsEI82F/LVaC2SlSRMg+h0dIjptEdnBSXpvFQMqNpjDPVSTng+Fr9QDZB0fBKaUhzx4Rqq8kYOHCZNmTP2OTAUrYhi/a/QYT5X6P9YK0AtH3oglmCg584ElzQidrgl3hPzP1DF5x8mfFDewThrnGu5bMNYY5kAFOq00Jo=";
+
 
         public SUNDataContext _dc = new SUNDataContext(__cs);
         public SUNDataContext _dc_api = new SUNDataContext(__cs_api);
+        public SUNDataContext _dc_api_sunerp = new SUNDataContext(__cs_api_sunerp);
+        public SUNDataContext _dc_rpt_sunerp = new SUNDataContext(__cs_rpt_sunerp);
+
+        public SUN_SUNERPDataContext _dc_sun_sunerp = new SUN_SUNERPDataContext(__cs_sunerp);
+        public SUN_SUNERPDataContext _dc_api_sun_sunerp = new SUN_SUNERPDataContext(__cs_api_sunerp);
+        public SUN_SUNERPDataContext _dc_rpt_sun_sunerp = new SUN_SUNERPDataContext(__cs_rpt_sunerp);
+
+
 
         public static NLog.Logger _Log = NLog.LogManager.GetCurrentClassLogger();
 
@@ -44,7 +67,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public string GetVersion() {
             return "v1";
         }
-
 
 
         // 1.1   Get Agent Summary (戶口概況)
@@ -151,7 +173,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                 if (_isValid) {
-                    List<SUN_GetAgentSummaryDetailResult> _resultLst = _dc_api.SUN_GetAgentSummaryDetail(
+                    List<SUN_GetAgentSummaryDetailResult> _resultLst = _dc_api_sunerp.SUN_GetAgentSummaryDetail(
                         _rp.agent_codein, _rp.currency_code, _rp.show_type, _rp.show_sub, _rp.yearmth, _rp.type
                         ).ToList();
 
@@ -362,7 +384,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         // 1.7  Get Agent Current Month Detail Summary (本月積分明細)
         [HttpPost]
-        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData) {
+        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData, bool pIsUnitTestMode = false) {
             AgentPointDtlByMthLst _rtn = new AgentPointDtlByMthLst();
             List<AgentPointDtlByMth> _list = new List<AgentPointDtlByMth>();
             bool _isValid = true;
@@ -403,12 +425,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         //string _yearMth = "";
                         if (string.IsNullOrEmpty(_rp.yearmth)) {
-                            GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
+                            GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
                             //_yearMth = _compShift.wYear + _compShift.wMonth;
-                            _rp.yearmth = _compShift.sYear + _compShift.sMonth;
+                            _rp.yearmth = _compShift.wYear + _compShift.wMonth;
                         }
 
-                        MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
+                        if (pIsUnitTestMode == false) {
+                            MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
+                        }
                         if (pMsg == "OK") {
 
                             pMsg = "";
@@ -679,9 +703,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-
-
         // 1.10   Get Agent Point Summary (積分概況)
+        #region 1.10   Get Agent Point Summary(積分概況)
         [HttpPost]
         public AgentPointLst GetAgentPoint(string pData) {
             AgentPointLst _rtn = new AgentPointLst();
@@ -704,7 +727,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
 
                     //List<SUN_GetAgentPointResult> _resultLst = _webApiInfo.SUN_GetAgentPoint(_rp, ref __errMsg);
-
+                    _dc_api.CommandTimeout = 180;
                     List<SUN_GetAgentPointResult> _resultLst = _dc_api.SUN_GetAgentPoint(_rp.agent_codein, _rp.yearmth).ToList();
 
                     #region OP#11788 需要ROLLBACK 到之前的版本然後 把卡消費的數字*1.25 再扣  20180323
@@ -806,7 +829,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _totalPoints = isShare ? _sharePoints : _nonSharePoints;
             return _totalPoints;
         }
-
+        #endregion
 
         // 1.11 Get Deposit Detail 凍結存款明細
         [HttpPost]
@@ -909,7 +932,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         // 1.13   Get Agent Summary In HKD (戶口概況-折算成HKD) 
-        #region 1.13   Get Agent Summary In HKD (戶口概況-折算成HKD) 
         [HttpPost]
         public AgentSummaryInHKDLst GetAgentSummaryInHKD(string pData) {
             AgentSummaryInHKDLst _rtn = new AgentSummaryInHKDLst();
@@ -931,8 +953,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
 
                     if (string.IsNullOrEmpty(_rp.yearmth)) {
-                        GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
-                        _rp.yearmth = _compShift.sYear + _compShift.sMonth;
+                        GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
+                        _rp.yearmth = _compShift.wYear + _compShift.wMonth;
                     }
                     _dc_api.CommandTimeout = 180;
 
@@ -968,9 +990,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
-        #endregion
-
-
         // 1.14   Get Agent Marker In HKD (戶口總貸款-折算成HKD)
         [HttpPost]
         public AgentMarkerInHKDLst GetAgentMarkerInHKD(string pData) {
@@ -992,8 +1011,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
                     if (string.IsNullOrEmpty(_rp.yearmth)) {
-                        GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.sYear).ThenByDescending(q => q.sMonth).FirstOrDefault();
-                        _rp.yearmth = _compShift.sYear + _compShift.sMonth;
+                        GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
+                        _rp.yearmth = _compShift.wYear + _compShift.wMonth;
                     }
                     _dc_api.CommandTimeout = 180;
 
@@ -1176,43 +1195,38 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.17 Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
+        //1.17 Get Agent Spec Diff Commission(戶口個人特批佣金差額)  OP#21934 
         [HttpPost]
-        public ShareRollingRankLst GetShareRollingRank(string pData) {
-            ShareRollingRankLst _rtn = new ShareRollingRankLst();
-            List<ShareRollingRank> _list = new List<ShareRollingRank>();
+        public AgentSpecDiffCommissionLst GetAgentSpecDiffCommission(string pData) {
+            AgentSpecDiffCommissionLst _rtn = new AgentSpecDiffCommissionLst();
+            List<AgentSpecDiffCommission> _list = new List<AgentSpecDiffCommission>();
             bool _isValid = true;
             try {
-
-                SUN_ShareRollingRankRt _rp = JsonConvert.DeserializeObject<SUN_ShareRollingRankRt>(pData);
+                SUN_GetAgentSpecDiffCommissionRt _rt = JsonConvert.DeserializeObject<SUN_GetAgentSpecDiffCommissionRt>(pData);
 
                 //checking parameters
-                if (_rp != null) {
-                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                if (_rt != null) {
+                    if (String.IsNullOrEmpty(_rt.agent_codein)) {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: agent_codein; ";
                         _isValid = false;
                     }
-                    if (String.IsNullOrEmpty(_rp.period)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: period; ";
-                        _isValid = false;
-                    }
+                    if (string.IsNullOrEmpty(_rt.yearmth))
+                        _rt.yearmth = "";
                 }
                 if (_isValid) {
-                    List<SUN_GetShareRollingRankResult> _resultLst = _dc_api.SUN_GetShareRollingRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
+                    List<SUN_GetAgentSpecDiffCommissionResult> _resultLst = _dc_api.SUN_GetAgentSpecDiffCommission(_rt.agent_codein, _rt.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
                     }
-                    foreach (SUN_GetShareRollingRankResult _m in _resultLst) {
-                        _list.Add(new ShareRollingRank() {
-                            rank = _m.wRank ?? 0,
-                            share_group_TT = _m.wShareGrp_TT,
-                            share_group = _m.wShareGrpName,
-                            share_name = _m.wShareCName,
-                            rolling = _m.wRoll ?? 0
+                    foreach (SUN_GetAgentSpecDiffCommissionResult _m in _resultLst) {
+                        _list.Add(new AgentSpecDiffCommission() {
+                            agent_codein = _m.wAgentCodeIn,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            diff_commission = _m.wDiffComm ?? 0
                         });
                     }
 
@@ -1220,6 +1234,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
                 }
+
             } catch (Exception ex) {
                 _rtn.ThrowException(ex);
             }
@@ -1227,209 +1242,81 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.18 Get Agent Dashboard Top5 Rolling (戶口簡報-五大下線轉碼)
+        //1.18 Get Agent Spec Diff Comm Detail By Type M特批佣差明細API 返回加上佣差 OP#21934 
         [HttpPost]
-        public AgentRollingRankLst GetAgentRollingRank(string pData) {
-            AgentRollingRankLst _rtn = new AgentRollingRankLst();
-            List<AgentRollingRank> _list = new List<AgentRollingRank>();
+        public AgentSpecDiffCommDetailByTypeLst GetAgentSpecDiffCommDetailByType(string pData) {
+            AgentSpecDiffCommDetailByTypeLst _rtn = new AgentSpecDiffCommDetailByTypeLst();
+            List<AgentSpecDiffCommDetailByType> _list = new List<AgentSpecDiffCommDetailByType>();
+            //OP#21934 API [一熊API] M特批佣金差額和明細Details
             bool _isValid = true;
             try {
+                SUN_GetAgentSpecDiffCommDetailByTypeRt _rt = JsonConvert.DeserializeObject<SUN_GetAgentSpecDiffCommDetailByTypeRt>(pData);
 
-                SUN_AgentRollingRankRt _rp = JsonConvert.DeserializeObject<SUN_AgentRollingRankRt>(pData);
-                //checking parameters
-                if (_rp != null) {
-                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                //Checking parameters
+                if (_rt != null) {
+                    if (string.IsNullOrEmpty(_rt.agent_codein)) {
                         _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _rtn.wMsg += "Missing parameter: agent_codein;";
                         _isValid = false;
                     }
-                    if (String.IsNullOrEmpty(_rp.period)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: period; ";
-                        _isValid = false;
+                    if (string.IsNullOrEmpty(_rt.currency_code)) {
+                        _rt.currency_code = "";
+                    }
+                    if (string.IsNullOrEmpty(_rt.yearmth)) {
+                        _rt.yearmth = "";
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentRollingRankResult> _resultLst = _dc_api.SUN_GetAgentRollingRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
+                    List<SUN_GetAgentSpecDiffCommDetailByTypeResult> _resultLst = _dc.SUN_GetAgentSpecDiffCommDetailByType(_rt.agent_codein, _rt.currency_code, _rt.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
                     }
-                    foreach (SUN_GetAgentRollingRankResult _m in _resultLst) {
-                        _list.Add(new AgentRollingRank() {
-                            rank = _m.wRank ?? 0,
+                    foreach (SUN_GetAgentSpecDiffCommDetailByTypeResult _m in _resultLst) {
+                        _list.Add(new AgentSpecDiffCommDetailByType() {
+                            //iou_type = _m.wIOUType,
+                            //marker_type = _m.wTranType,                       
+
+                            //參考 4.2  因Apps 問題, 所以特別處理, 互轉個Fields iou_type<--->marker_type
+                            iou_type_TT = _m.wTranType_TT,
+                            iou_type = _m.wTranType,
+                            marker_type_TT = _m.wIOUType_TT,
+                            marker_type = _m.wIOUType,
+
+                            datetime = _m.wCurDateTime,
                             agent_code = _m.wAgentCode,
                             agent_codein = _m.wAgentCodeIn,
                             agent_name = _m.wAgentCName,
-                            rolling = _m.wRoll ?? 0
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            amount = _m.wAmt ?? 0,
+                            diff_amount = _m.wDiffAmount ?? 0,
+                            reference_no = _m.wRefNo,
+                            credit_day = _m.wCreditDay,
+                            passed_day = _m.wDayPassed,
+                            borrower = _m.wBorrower,
+                            outstanding = _m.wOutstanding,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            update_by_name = _m.wUpdByCName,
+                            is_expired = _m.wIsExpired,
+                            penalty = _m.wPenalty,
+                            remark = _m.wRemark
                         });
                     }
-
-                    _rtn.data = _list;
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg = "";
-                }
-            } catch (Exception ex) {
-                _rtn.ThrowException(ex);
-            }
-
-            return _rtn;
-        }
-
-        // 1.19 Get Agent Dashboard Top5 Active (戶口簡報-五大最活躍戶口)
-        [HttpPost]
-        public AgentCheckInRankLst GetAgentActiveRank(string pData) {
-            AgentCheckInRankLst _rtn = new AgentCheckInRankLst();
-            List<AgentCheckInRank> _list = new List<AgentCheckInRank>();
-            bool _isValid = true;
-            try {
-
-                SUN_AgentActiveRankRt _rp = JsonConvert.DeserializeObject<SUN_AgentActiveRankRt>(pData);
-
-                //checking parameters
-                if (_rp != null) {
-                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: agent_codein; ";
-                        _isValid = false;
-                    }
-                    if (String.IsNullOrEmpty(_rp.period)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: period; ";
-                        _isValid = false;
-                    }
-                }
-                if (_isValid) {
-                    List<SUN_GetAgentActiveRankResult> _resultLst = _dc_api.SUN_GetAgentActiveRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
-                    if (_resultLst == null || _resultLst.Count() == 0) {
-                        _rtn.wSuccess = true;
-                        _rtn.wMsg += "Record Not Found";
-                        return _rtn;
-                    }
-                    foreach (SUN_GetAgentActiveRankResult _m in _resultLst) {
-                        _list.Add(new AgentCheckInRank() {
-                            rank = _m.wRank ?? 0,
-                            agent_code = _m.wAgentCode,
-                            agent_codein = _m.wAgentCodeIn,
-                            agent_name = _m.wAgentCName,
-                            checkin_count = _m.wCheckInCnt ?? 0
-                        });
-                    }
-
-                    _rtn.data = _list;
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg = "";
-                }
-            } catch (Exception ex) {
-                _rtn.ThrowException(ex);
-            }
-
-            return _rtn;
-        }
-
-        // 1.20 Get Agent Dashboard Top5 Win / Loss (戶口簡報-五大下線贏/輸)
-        [HttpPost]
-        public AgentWinlossRankLst GetAgentWinlossRank(string pData) {
-            AgentWinlossRankLst _rtn = new AgentWinlossRankLst();
-            List<AgentWinlossRank> _list = new List<AgentWinlossRank>();
-            bool _isValid = true;
-            try {
-
-                SUN_AgentWinLossRankRt _rp = JsonConvert.DeserializeObject<SUN_AgentWinLossRankRt>(pData);
-                //checking parameters
-                if (_rp != null) {
-                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: agent_codein; ";
-                        _isValid = false;
-                    }
-                    if (String.IsNullOrEmpty(_rp.period)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: period; ";
-                        _isValid = false;
-                    }
-                }
-                if (_isValid) {
-                    List<SUN_GetAgentWinLossRankResult> _resultLst = _dc_api.SUN_GetAgentWinLossRank(_rp.agent_codein, _rp.period, _rp.show_type, _rp.recordNo).ToList();
-                    if (_resultLst == null || _resultLst.Count() == 0) {
-                        _rtn.wSuccess = true;
-                        _rtn.wMsg += "Record Not Found";
-                        return _rtn;
-                    }
-                    foreach (SUN_GetAgentWinLossRankResult _m in _resultLst) {
-                        _list.Add(new AgentWinlossRank() {
-                            rank = _m.wRank ?? 0,
-                            agent_code = _m.wAgentCode,
-                            agent_codein = _m.wAgentCodeIn,
-                            agent_name = _m.wAgentCName,
-                            win_loss = _m.wWinLoss ?? 0
-                        });
-                    }
-
-                    _rtn.data = _list;
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg = "";
-                }
-            } catch (Exception ex) {
-                _rtn.ThrowException(ex);
-            }
-
-            return _rtn;
-        }
-
-        // 1.21 Get Agent Dashboard Top5 Marker (戶口簡報-五大下線貸款)
-        [HttpPost]
-        public AgentIOURankLst GetAgentMarkerRank(string pData) {
-            AgentIOURankLst _rtn = new AgentIOURankLst();
-            List<AgentIOURank> _list = new List<AgentIOURank>();
-            bool _isValid = true;
-            try {
-
-                SUN_AgentMarkerRankRt _rp = JsonConvert.DeserializeObject<SUN_AgentMarkerRankRt>(pData);
-
-                //checking parameters
-                if (_rp != null) {
-                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: agent_codein; ";
-                        _isValid = false;
-                    }
-                    if (String.IsNullOrEmpty(_rp.period)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: period; ";
-                        _isValid = false;
-                    }
-                }
-                if (_isValid) {
-                    List<SUN_GetAgentMarkerRankResult> _resultLst = _dc_api.SUN_GetAgentMarkerRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
-                    if (_resultLst == null || _resultLst.Count() == 0) {
-                        _rtn.wSuccess = true;
-                        _rtn.wMsg += "Record Not Found";
-                        return _rtn;
-                    }
-                    foreach (SUN_GetAgentMarkerRankResult _m in _resultLst) {
-                        _list.Add(new AgentIOURank() {
-                            rank = _m.wRank ?? 0,
-                            agent_code = _m.wAgentCode,
-                            agent_codein = _m.wAgentCodeIn,
-                            agent_name = _m.wAgentCName,
-                            marker = _m.wIOU ?? 0
-                        });
-                    }
-
                     _rtn.data = _list;
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
                 }
 
-            } catch (Exception ex) {
-                _rtn.ThrowException(ex);
+            } catch (Exception _ex) {
+                _rtn.ThrowException(_ex);
             }
             return _rtn;
         }
-
-        // 1.22   GetAgent (一熊戶口同步后獲取戶口資料)
+        //2. Get Agent(一熊戶口同步后獲取戶口資料)
         [HttpPost]
         public AgentInfoLst GetAgent(string pData) {
             AgentInfoLst _rtn = new AgentInfoLst();
@@ -1473,33 +1360,82 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //        tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? ""    //去掉Tel后面的","號
                     //    });
                     //}
+                    //2019-11-11 OP#34700, FEATURE [新會籍] apiSUN/V1 API 需要update
+                    //2019-11-25 OP#34700, FEATURE [新會籍] apiSUN/V1 API  Update 獲取跟進人sp轉[apiGet].[SUN_GetAgentFollower]
+                    string _pAgentList = string.Empty;
+                    List<AgentFollowerList> agentFollowerList = new List<AgentFollowerList>();
+                    foreach (SUN_GetAgentResult _r in _resultLst) {
+                        agentFollowerList.Add(new AgentFollowerList() {
+                            wAgentCodeIn = _r.wAgentCodeIn
+                        });
+                    }
+                    _pAgentList = JsonConvert.SerializeObject(agentFollowerList);
+                    List<SUN_GetAgentFollowerResult> _AgentFollowerLst = _dc_api.SUN_GetAgentFollower(_pAgentList).ToList();
 
-                    _list = _resultLst.Select(_m => new AgentInfo() {
-                        acsid = _m.wAgentCodeIn,
-                        agent_type = _m.wType,
-                        agent_code_in = _m.wAgentCodeIn,
-                        old_agent_code = _m.wAgentCode_Old,
-                        agent_code = _m.wAgentCode,
-                        agent_cn_name = _m.wCName,
-                        agent_en_name = _m.wEName,
-                        sex = _m.wSex.ToString(),
-                        account_type_name = AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
-                        nationality = _m.wNationality,
-                        birth_date = _m.wBirthDate,
-                        id_card_no = _m.wIDNo,
-                        id_card_type = _m.wIDType,
-                        // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
-                        tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
-                        tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
-                        sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
-                        status = _m.wStatus.ToString()
-
-                    }).ToList();
-
-                    _rtn.data = _list;
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg = "";
+                    foreach (SUN_GetAgentResult _m in _resultLst) {
+                        List<MdMainFollowerGroup> mdMainFollowerGroup = new List<MdMainFollowerGroup>();
+                        List<VipMainFollowerGroup> vipMainFollowerGroup = new List<VipMainFollowerGroup>();
+                        if (_AgentFollowerLst != null || _AgentFollowerLst.Count() > 0) {
+                            _AgentFollowerLst.Where(s => s.wMainFollowerGroup == "MD" && s.wAgentCodeIn == _m.wAgentCodeIn).ToList().ForEach(s =>
+                                                    mdMainFollowerGroup.Add(new MdMainFollowerGroup() {
+                                                        mdMainFollwer = s.wMainFollower
+                                                    }));
+                            _AgentFollowerLst.Where(s => s.wMainFollowerGroup == "VIP" && s.wAgentCodeIn == _m.wAgentCodeIn).ToList().ForEach(s =>
+                                           vipMainFollowerGroup.Add(new VipMainFollowerGroup() {
+                                               vipMainFollwer = s.wMainFollower
+                                           }));
+                        }
+                        _list.Add(new AgentInfo() {
+                            acsid = _m.wAgentCodeIn,
+                            agent_type = _m.wType,
+                            agent_code_in = _m.wAgentCodeIn,
+                            old_agent_code = _m.wAgentCode_Old,
+                            account_type_code = _m.wAccountType,
+                            agent_code = _m.wAgentCode,
+                            agent_cn_name = _m.wCName,
+                            agent_en_name = _m.wEName,
+                            sex = _m.wSex.ToString(),
+                            account_type_name = _m.wAccountTypeName,//AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
+                            account_subtype_name = _m.wAccountSubTypeName,
+                            highly_valued = _m.wHighlyValued ?? 'N',
+                            card_no = _m.wCardNo,
+                            nationality = _m.wNationality,
+                            birth_date = _m.wBirthDate,
+                            id_card_no = _m.wIDNo,
+                            id_card_type = _m.wIDType,
+                            // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
+                            tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
+                            tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
+                            bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
+                            sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
+                            status = _m.wStatus.ToString(),
+                            location = _m.wLocation,
+                            company_no = _m.wCompNo ?? 0,
+                            company_name = _m.wCompCName,
+                            agent_tiers = _m.wAgentTiers,
+                            is_activate_poker = _m.wIsActivatePoker ?? 'N',
+                            mthend_account_type_name = _m.wMthEnd_AccountTypeName,
+                            mthend_account_subtype_name = _m.wMthEnd_AccountSubTypeName,
+                            mthend_account_type_code = _m.wMthEnd_AccountTypeCode,
+                            arrears_100_days = _m.wArrears_100_days,
+                            membership_due_dateTime = _m.wmembership_due_dateTime,
+                            membership_level_dueDateTime = _m.wmembership_level_dueDateTime,
+                            bigPlayer_1000 = _m.wBigPlayer_1000,
+                            bigPlayer_3000 = _m.wBigPlayer_3000,
+                            bigPlayer_5000 = _m.wBigPlayer_5000,
+                            agentFollower = new List<AgentFollower>() {
+                                    new AgentFollower(){
+                                        mdMainFollowerGroup =mdMainFollowerGroup,
+                                        vipMainFollowerGroup=vipMainFollowerGroup
+                                    }
+                        }
+                        });
+                    }
                 }
+
+                _rtn.data = _list;
+                _rtn.wSuccess = true;
+                _rtn.wMsg = "";
 
             } catch (Exception ex) {
                 _rtn.ThrowException(ex);
@@ -1507,8 +1443,39 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return _rtn;
         }
+        //2019-12-13 OP#35685,一熊API特批會籍解凍狀態sync過mary
+        //1.1.1 Sync Account Status(一熊戶口同步特批會籍解凍狀態)
+        [HttpPost]
+        public RequestRtn SyncAccountStatus(string pData) {
+            RequestRtn _rtn = new RequestRtn();
+            string __errMsg = String.Empty;
+            int? __errCode = 0;
+            string _pBaseJson = string.Empty;
+            bool _isValid = true;
+            try {
+                if (_isValid) {
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = "",
+                        NonceToken = "",
+                        LastUpdDT = ""
+                    };
+                    _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                    _dc.SUN_SyncAccountStatus(_pBaseJson, pData, 'N', ref __errCode, ref __errMsg);
+                    if (__errCode != 0) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += __errMsg;
+                    } else {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg = "";
+                    }
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
 
-        // 1.23  Get Agent In House Summary (戶口動態)
+        //3.1   Get Agent In House Summary(戶口動態)
         [HttpPost]
         public AgentSummaryPlaceLst GetAgentInHouseSummary(string pData) {
             AgentSummaryPlaceLst _rtn = new AgentSummaryPlaceLst();
@@ -1534,7 +1501,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     bool _firstOrDefault = false;
                     List<RollingCageTotalLst> _rollingCageTotal = new List<RollingCageTotalLst>();
-                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000, _rp.type).ToList();
+                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api_sunerp.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000, _rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0 || _resultLst.Where(q => q.wCompNo > 0).Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1631,7 +1598,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        //1.24   Get Agent In House SummaryByCage (戶口動態 - ALL)
+        //3.2   Get Agent In House SummaryByCage (戶口動態
         [HttpPost]
         public AgentSummaryPlaceByCageLst GetAgentInHouseSummaryByCage(string pData) {
             AgentSummaryPlaceByCageLst _rtn = new AgentSummaryPlaceByCageLst();
@@ -1682,7 +1649,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        //1.25   Get Agent Marker Summary (貸款批額)
+        //4.1   Get Agent Marker Summary (貸款批額)
         [HttpPost]
         public AgentSummaryIOULst GetAgentMarkerSummary(string pData) {
             AgentSummaryIOULst _rtn = new AgentSummaryIOULst();
@@ -1749,7 +1716,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.25   Get Agent Marker Detail by Type (貸款批額-Marker明細)
+        //4.2Get Agent Marker Detail by Type (貸款批額-Marker明細)
         [HttpPost]
         public AgentSummaryIOUDtlLst GetAgentMarkerDetailByType(string pData) {
             AgentSummaryIOUDtlLst _rtn = new AgentSummaryIOUDtlLst();
@@ -1824,48 +1791,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.26  Get Agent Credit Interest Calc  (貸款批額-計算利息小工具)
-        [HttpPost]
-        public AgentInterest GetAgentInterestCalc(string pData) {
-            AgentInterest _rtn = new AgentInterest();
-            bool _isValid = true;
-            try {
-                SUN_AgentInterestCalcRt _rp = JsonConvert.DeserializeObject<SUN_AgentInterestCalcRt>(pData);
-                //checking parameters
-                if (_rp != null) {
-                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: agent_codein; ";
-                        _isValid = false;
-                    }
-                    if (String.IsNullOrEmpty(_rp.currency_code)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: currency_code; ";
-                        _isValid = false;
-                    }
-                    if (_rp.credit_date == DateTime.MinValue || _rp.return_date == DateTime.MinValue) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: credit_date & return_date must have values; ";
-                        _isValid = false;
-                    }
-                }
-                if (_isValid) {
-                    SUN_GetAgentInterestCalcResult _result = _dc_api.SUN_GetAgentInterestCalc(_rp.agent_codein, _rp.credit_date, _rp.return_date, _rp.currency_code, _rp.credit_amount).FirstOrDefault();
 
-                    _rtn.interest = _result.wInterest ?? 0;
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg = "";
-                }
-
-            } catch (Exception ex) {
-                _rtn.ThrowException(ex);
-            }
-
-            return _rtn;
-        }
-
-
-        // 1.27   Get Agent Penalty Detail (貸款批額--罰息明細)
+        //4.4   Get Agent Penalty Detail (貸款批額--罰息明細)
         [HttpPost]
         public PenaltySummaryLst GetPenaltyDetail(string pData) {
             PenaltySummaryLst _rtn = new PenaltySummaryLst();
@@ -1921,7 +1848,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.28   Get Freeze Marker Detail 凍結貸款明細
+        //4.5   Get Freeze Marker Detail 凍結貸款明細
         [HttpPost]
         public FreezeMarkerDtlLst GetFreezeMarkerDtl(string pData) {
             FreezeMarkerDtlLst _rtn = new FreezeMarkerDtlLst();
@@ -1990,7 +1917,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.29 4.6  新API - 凍結罰息明細  (參考4.4)
+        //4.6  GetFreezePenaltyDetail凍結罰息明細
         //http://localhost/RollsMary.WebAPI.UO//apiUO/v1/GetFreezePenaltyDetail/?pData={"agent_codein":"1000010180","show_type":"A","currency_code":"HKD"} 
         [HttpPost]
         public FreezePenaltySummaryLst GetFreezePenaltyDetail(string pData) {
@@ -2158,8 +2085,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
         // 5.1   Get Marker Report (報表- 借貸現況表)
+
         [HttpPost]
-        //public HttpResponseMessage GetReportMarker(string pData) {
+        //5.1  Get Marker Report (報表- 借貸現況表)
         public byte[] GetReportMarker(string pData) {
 
             RollsMary.Data.Infos.ReportInfo _reportInfo = new RollsMary.Data.Infos.ReportInfo();
@@ -2180,7 +2108,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                      "pAgentCName={10}&pShowSubLevel={11}&pShowOverDueOnly={12}&pAgentSubLevelCName={13}&pShowLevel={14}&pShowLineGrp={15}&pIncludeOthLineGrp={16}&" +
                                      "pOverDueDays={17}&pType={18}&pLocation={19}&pLocationName={20}&pLocationGrp={21}&pLangCode={22}&pKioskType={23}",
                         "RMARKERRPT", _rp.agent_codein, _rp.marker_type, _rp.return_type,
-                        _rp.company_no, "", _rp.date, "", "",
+                        _rp.company_no, "", (_rp.date ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATE), "", "",
                         "",
                         "",
                         _rp.include_under, _rp.show_overdue_only,
@@ -2259,10 +2187,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 string strExtend = string.Format("pReport={0}&pCompNo={1}&pCageCodeIn={2}&pAgentCodeIn={3}&pTAgentCode={4}&pFDate={5}&pTDate={6}&pType={7}&pSearchType={8}&pLineGrp={9}&" +
                                           "pCompanies={10}&pVoucherNo={11}&pIsInternal={12}&pKioskType={13}&pLangCode={14}",
-                                   "CHIPSTORE1RPT", _rp.company_no.ToString(), "", _rp.agent_codein, "", _startDate,
+                                   "CHIPSTORE1RPT_NOLINEGRP", _rp.company_no.ToString(), "", _rp.agent_codein, "", _startDate,
                                    _endDate, "DTL", _rp.return_type, "", "", "", "N", "Y",
                                    String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language);
-
                 if (strExtend != "") {
                     __valCollect = HttpUtility.ParseQueryString(strExtend);
                 }
@@ -2568,10 +2495,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtnArr;
         }
 
-
-
-
-
         // 6.1   Get Agent SMS By Phone No By Sequence. (SMS 查詢 依 Phone No.)
         [HttpPost]
         public AgentSMSByPhoneNoBySequenceLst GetAgentSMSByPhoneNoBySequence(string pData) {
@@ -2630,9 +2553,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return _rtn;
         }
-
-
-
 
         //public void GetReportMarker(string pData)
         //{
@@ -2715,8 +2635,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //    }
         //    */
 
-        //1.32 7.1   Get Sub Agent Latest (下線管理列表-依類型)
+
         [HttpPost]
+        //7.1Get Sub Agent Latest (下線管理列表-依類型) - - agent 輸入自己
         public AgentInfoByTypeLst GetSubAgentLatest(string pData) {
             AgentInfoByTypeLst _rtn = new AgentInfoByTypeLst();
             List<AgentInfoByType> _list = new List<AgentInfoByType>();
@@ -2790,7 +2711,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        //1.33 7.2   Get Sub Agent Information(下線管理 – 下線戶口資料)
+        //7.2   Get Sub Agent Information(下線管理 – 下線戶口資料)
         [HttpPost]
         public AgentInfoDtl GetSubAgentInfo(string pData) {
             AgentInfoDtl _rtn = new AgentInfoDtl();
@@ -2829,6 +2750,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.sms_no = _result.wTelSMS;
                         _rtn.sms_no_rolling = _result.wTelSMS_Roll;
                         _rtn.id_no = _result.wIDNo;
+                        _rtn.agent_tiers = _result.wAgentTiers;
 
                     }
                     _rtn.wSuccess = true;
@@ -2843,7 +2765,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
-        //1.34 7.2.1   Get Agent Level Info (上線列表)
+        //7.2.1   Get Agent Level Info (上線列表)–輸入下線查找上線層級
         [HttpPost]
         public AgentLevelInfoLst GetAgentLevelInfo(string pData) {
             AgentLevelInfoLst _rtn = new AgentLevelInfoLst();
@@ -3002,6 +2924,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //1.34   Get Sub Agent Credit (下線管理 – 下線戶口資料 – 批額資料)
         [HttpPost]
+        //7.3 Get Sub Agent Credit(下線管理–下線戶口資料–批額資料)
         public AgentCreditLst GetSubAgentCredit(string pData) {
             AgentCreditLst _rtn = new AgentCreditLst();
             List<AgentCredit> _list = new List<AgentCredit>();
@@ -3053,7 +2976,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.35   Get Sub Agent Rolling By Months (下線管理 – 下線戶口資料 – 最近3個月轉碼)
+        //7.4 Get Sub Agent Rolling By Months(下線管理–下線戶口資料–最近3個月轉碼)
         [HttpPost]
         public AgentRollingByMonthLst GetSubAgentRollingByMonths(string pData) {
             AgentRollingByMonthLst _rtn = new AgentRollingByMonthLst();
@@ -3104,7 +3027,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        //1.36 7.5   Get Sub Agent Level Info (下線列表)
+        //7.5   Get Sub Agent Level Info (下線列表)
         [HttpPost]
         public SubAgentLevelInfoLst GetSubAgentLevelInfo(string pData) {
             SubAgentLevelInfoLst _rtn = new SubAgentLevelInfoLst();
@@ -3319,7 +3242,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetSubAgentRollingResult> _resultLst = _dc_api.SUN_GetSubAgentRolling(_rp.agent_codein, _rp.currency_code, _rp.include_under, _rp.type).ToList();
+                    List<SUN_GetSubAgentRollingResult> _resultLst = _dc_api_sunerp.SUN_GetSubAgentRolling(_rp.agent_codein, _rp.currency_code, _rp.include_under, _rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -3423,8 +3346,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
         */
-
-
         // Get Sub Agent Detail Latest (下線管理列表-各種類型)
         /*
         [HttpPost]
@@ -3480,9 +3401,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return _rtn;
         }
-    //    */
+        //    */
 
-        // 8.3 Commission from sub agent (下線收益)
+        //8.3 Commission from sub agent (下線收益, 共通積分, 永利積分) 
         [HttpPost]
         public CompCommDrinkDtlByAgentLst GetCompanyCommByAgent(string pData) {
             CompCommDrinkDtlByAgentLst _rtn = new CompCommDrinkDtlByAgentLst();
@@ -3499,23 +3420,78 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetCompCommDrinkDtlByAgentResult> _resultLst = _dc_api.SUN_GetCompCommDrinkDtlByAgent(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.dnagent_codein, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
+                    /* List<SUN_GetCompCommDrinkDtlByAgentResult> _resultLst = _dc_api.SUN_GetCompCommDrinkDtlByAgent(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.dnagent_codein, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
+                     if (_resultLst == null || _resultLst.Count() == 0) {
+                         _rtn.wSuccess = true;
+                         _rtn.wMsg += "Record Not Found";
+                         return _rtn;
+                     }
+                     foreach (SUN_GetCompCommDrinkDtlByAgentResult _m in _resultLst) {
+                         _list.Add(new CompCommDrinkDtlByAgent() {
+                             agent_name = _m.wAgentCName,
+                             agent_code = _m.wAgentCode,
+                             agent_codein = _m.wAgentCodeIn,
+                             company_no_TT = _m.wCompNo_TT,
+                             company_no = _m.wCompNo ?? 0,
+                             company_name = _m.wCompCName,
+                             currency_code_TT = _m.wCurrCode_TT,
+                             currency_code = _m.wCurrCode,
+                             rolling_amount = _m.wRolling ?? 0,
+                             commission_amount = _m.wComm ?? 0,
+                             drink_share = _m.wDrinkShare ?? 0,
+                             drink_wynn = _m.wDrinkNonShare ?? 0
+                         });
+                     }*/
+                    //_rp.dnagent_codein,
+                    //_rp.currency_code
+                    // _rp.selecttype
+                    //decimal _drinkShare = 0;
+                    //decimal _drinkNonShare = 0;
+                    /*
+                    List<GetMthEndCommResult> _resultLst = _dc_api.GetMthEndComm(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.locationgrp).ToList()
+                                                                        .Where(q => (q.wDnAgentCodeIn == _rp.dnagent_codein || (_rp.dnagent_codein ?? "") == "") &&
+                                                                        (q.wCurrCode == _rp.currency_code || (_rp.currency_code ?? "") == "") &&
+                                                                        (_rp.select_type == "A" ||
+                                                                            (q.wAgentCodeIn == q.wDnAgentCodeIn && _rp.select_type == "P") ||
+                                                                            (q.wAgentCodeIn != q.wDnAgentCodeIn && _rp.select_type == "S")) &&
+                                                                            (q.wCompNo == _rp.company_no || (_rp.company_no ?? 0) == 0)).ToList(); */
+                    List<SUN_GetSubAgentInfoByTypeDtlResult> _resultLst = _dc_api.SUN_GetSubAgentInfoByTypeDtl(_rp.agent_codein, _rp.dnagent_codein, _rp.yearmth, _rp.company_no, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
                     }
-                    foreach (SUN_GetCompCommDrinkDtlByAgentResult _m in _resultLst) {
+
+                    //  int? _errCode = 0;
+                    //  string _errMsg = "";
+                    // List<GetAgentPointExpByCompResult> _resultLst_AgentPointExp = _dc_api.GetAgentPointExpByComp(_rp.yearmth, "", _rp.agent_codein, "", ref _errCode, ref _errMsg).ToList();
+
+                    foreach (SUN_GetSubAgentInfoByTypeDtlResult _m in _resultLst.ToList()) {
+                        // _drinkShare = 0;
+                        // _drinkNonShare = 0;
+
+                        //   GetAgentPointExpByCompResult _agentpoint = _resultLst_AgentPointExp.Where(q => q.wCompNo == _m.wCompNo &&
+
+
+
+                        //                                                                                   q.wAgentCodeIn == _m.wDnAgentCodeIn &&
+                        //                                                                                  q.wCurrCode == _m.wCurrCode &&
+                        //                                                                                  q.wType == "SHARE_POINT_REMAIN").FirstOrDefault();
+                        // if (_agentpoint != null) {
+                        //      _drinkShare = _agentpoint.wAmount_Share ?? 0;
+                        //      _drinkNonShare = _agentpoint.wAmount_NonShare ?? 0;
+
+                        //  }
                         _list.Add(new CompCommDrinkDtlByAgent() {
                             agent_name = _m.wAgentCName,
                             agent_code = _m.wAgentCode,
                             agent_codein = _m.wAgentCodeIn,
-                            company_no_TT = _m.wCompNo_TT,
+                            company_no_TT = "TT_COMPANY",
                             company_no = _m.wCompNo ?? 0,
                             company_name = _m.wCompCName,
-                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code_TT = "TT_CURRENCY",
                             currency_code = _m.wCurrCode,
-                            rolling_amount = _m.wRolling ?? 0,
+                            rolling_amount = (_m.wRolling) ?? 0,
                             commission_amount = _m.wComm ?? 0,
                             drink_share = _m.wDrinkShare ?? 0,
                             drink_wynn = _m.wDrinkNonShare ?? 0
@@ -3567,9 +3543,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
         */
-
-
-
 
         //    Get Sub Agent Penalty List (下線管理 –下線罰息)
         /*
@@ -4027,7 +4000,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //    */
 
         //9.1 getCodeDict
+
         [HttpPost]
+        //9.1   Get Code Dict(API for code 語言)
         public LookUpLangLst GetCodeDict(string pData) {
             LookUpLangLst _rtn = new LookUpLangLst();
             List<LookUpLang> _list = new List<LookUpLang>();
@@ -4074,7 +4049,847 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        //10.1   Get Agent QR Code(API for Agent QR Code Image)
+        [HttpPost]
+        public byte[] GetAgentQRCode(string pData) {
+            byte[] _rtn = new byte[0];
+
+            try {
+
+                //GetAgentQRCodeRt
+                GetAgentQRCodeRt _rp = JsonConvert.DeserializeObject<GetAgentQRCodeRt>(pData);
+
+                SUN_GetAgentRt _rt = new SUN_GetAgentRt {
+                    agentcode = "",
+                    agentcodein = _rp.agent_codein,
+                    StartDatetime = null
+
+                };
+
+                SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
+                if (_resultLst != null) {
+
+                    var createdDateTime = DateTime.Now;
+                    var _str =
+                        _resultLst.wAgentCode + "|" + string.Empty + "|" +
+                        _resultLst.wCName + "|" + string.Empty + "|" +
+                        _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
+                        createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
+                        _rp.agent_codein + "|" + string.Empty + "|" +
+                        _rp.device_id + "|" + string.Empty + "|" +
+                        _rp.sys_source;
+
+                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+
+                    ImageConverter converter = new ImageConverter();
+                    _rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
+                    }
+
+                }
+
+            } catch (Exception ex) {
+                throw ex;
+            }
+
+
+            return _rtn;
+
+
+
+        }
+
+        //10.1   Get Agent QR Code(API for Agent QR Code Image)
+        [HttpPost]
+        public string GetAgentQRCodeTest(string pData) {
+            //byte[] _rtn = new byte[0];
+            string _rtn = "";
+            try {
+
+                //GetAgentQRCodeRt
+                GetAgentQRCodeRt _rp = JsonConvert.DeserializeObject<GetAgentQRCodeRt>(pData);
+
+                SUN_GetAgentRt _rt = new SUN_GetAgentRt {
+                    agentcode = "",
+                    agentcodein = _rp.agent_codein,
+                    StartDatetime = null
+
+                };
+
+                SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
+                if (_resultLst != null) {
+
+                    var createdDateTime = DateTime.Now;
+                    var _str =
+                        _resultLst.wAgentCode + "|" + string.Empty + "|" +
+                        _resultLst.wCName + "|" + string.Empty + "|" +
+                        _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
+                        createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
+                        _rp.agent_codein + "|" + string.Empty + "|" +
+                        _rp.device_id + "|" + string.Empty + "|" +
+                        _rp.sys_source;
+                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+
+                    //ImageConverter converter = new ImageConverter();
+                    //_rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+                    _rtn = "``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
+
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
+                    }
+
+                }
+
+            } catch (Exception ex) {
+                throw ex;
+            }
+
+
+            return _rtn;
+
+
+
+        }
+
+        [HttpPost]
+        public JsonResult<GetAgentInfoByQRRp> GetAgentInfoByQR([FromBody] GetAgentInfoByQRRt _pRt) {
+            //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || Request Datetime || agentCodeIn
+            string[] parameters = Func.DecryptAgentQRCode(_pRt.wQRString);
+
+            DateTime createdDateTime = DateTime.UtcNow.AddDays(-10);
+
+            if (!string.IsNullOrEmpty(parameters[3])) {
+                createdDateTime = Convert.ToDateTime(parameters[3]);
+            }
+
+
+            GetAgentInfoByQRRp _rtn = new GetAgentInfoByQRRp();
+
+            if (_pRt == null || !ModelState.IsValid) {
+                _rtn.wCode = 0;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+
+            } else {
+                try {
+                    if (createdDateTime.AddMinutes(1000) < DateTime.UtcNow.AddHours(8)) {
+                        _rtn.wCode = 20002001;
+                        _rtn.wMessage = "QR code expired";
+                    } else if (string.IsNullOrEmpty(parameters[4])) {
+                        _rtn.wCode = 20002002;
+                        _rtn.wMessage = "Missing AgentCodeIn";
+                    } else {
+                        using (SUNDataContext _dc = new SUNDataContext(__cs_api)) {
+                            var result = _dc.SUN_GetAgentInfoByQR(long.Parse(parameters[4])).FirstOrDefault();//use agent code to search agent info
+                            if (result != null) {
+                                _rtn.wAgentCodeIn = result.wAgentCodeIn;
+                                _rtn.wAgentCode = result.wAgentCode;
+                                _rtn.wAgentName = result.wCName;
+                                _rtn.wCode = 1;
+                                _rtn.wSuccess = true;
+                                _rtn.wMessage = "Success";
+                            } else {
+                                _rtn.wCode = 20002003;
+                                _rtn.wMessage = "Fail to find the agent";
+                            }
+                        }
+
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("GetAgentInfoByQR", _ex);
+                    _rtn.wCode = 999;
+                    _rtn.wMessage = _ex.Message;
+                }
+            }
+
+            return Json(_rtn);
+        }
+
+        //[HttpPost]
+        //public byte[] GetAgentQRCodeEncrypted(string pData) {
+        //    byte[] _rtn = new byte[0];
+
+        //    try {
+
+        //        //GetAgentQRCodeRt
+        //        GetAgentQRCodeRt _rp = JsonConvert.DeserializeObject<GetAgentQRCodeRt>(pData);
+
+        //        SUN_GetAgentRt _rt = new SUN_GetAgentRt {
+        //            agentcode = "",
+        //            agentcodein = _rp.agent_codein,
+        //            StartDatetime = null
+
+        //        };
+
+        //        SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
+        //        if (_resultLst != null) {
+        //            var createdDateTime = DateTime.Now;
+        //            string encryptedDateTime = Share.Helper.API_Cryptography.Encrypt(__publickey_BTM, createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff"));
+        //            var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo + "|" + string.Empty + "|" + encryptedDateTime;
+        //            Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+        //            _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+        //            string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+        //            var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+
+        //            ImageConverter converter = new ImageConverter();
+        //            _rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+
+        //            int? _eCode = 0;
+        //            string _eMsg = "";
+        //            using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+        //                _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
+        //            }
+        //        }
+
+        //    } catch (Exception ex) {
+        //        throw ex;
+        //    }
+        //    return _rtn;
+        //}
+
+        //11.1   SetBindingSunAppTel (Apps後台解綁 / 綁定電話同步到系統)
+        [HttpPost]
+        public RequestRtn SetBindingSunAppTel(string pData/*string agent_codein, List<string> Lst*/) {
+            RequestRtn _rtn = new RequestRtn();
+            bool _isValid = true;
+            try {
+                SUN_SetBindingSunAppTelRt _rp = JsonConvert.DeserializeObject<SUN_SetBindingSunAppTelRt>(pData);
+                //checking parameters
+                if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    string _pXMLTelStr = Transform.ToXML<SUN_SunAppTelModel>(_rp.Lst).InnerXml;
+                    XElement pXML = null;
+                    pXML = XElement.Parse(_pXMLTelStr);
+
+                    List<SUN_SetBindingSunAppTelResult> _resultLst = _dc.SUN_SetBindingSunAppTel(_rp.agent_codein, pXML, ref __errNo, ref __errMsg).ToList();
+
+
+                    if (_resultLst == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Agent Not Found; ";
+                        _isValid = false;
+                        return _rtn;
+                    }
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "Success.";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+
+        //----------------------------------------------------------------------------------------------------------------------------------------
+
+        //12.1   Get Credit Control Notice By RowID 
+        [HttpPost]
+        public GetCreditControlNotice_ByRowIDRp GetCreditControlNotice_ByRowID(GetCreditControlNotice_ByRowIDRt _rt) {
+            GetCreditControlNotice_ByRowIDRp _rtn = new GetCreditControlNotice_ByRowIDRp();
+            bool _isValid = true;
+            try {
+
+
+                //checking parameters
+                if (_rt != null) {
+                    if (_rt.RowID == 0) {
+                        _isValid = false;
+                    }
+
+
+                    if (_isValid) {
+
+
+                        try {
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlNotice_ByRowID(_rt.RowID).ToList();
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
+
+                        } catch (Exception _ex) {
+                            WriteEvtLog("SUN_GetCreditControlNotice_ByRowID", _ex);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message;
+                        }
+
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "User not find";
+                    }
+                }
+            } catch (Exception ex) {
+                WriteEvtLog("SUN_GetCreditControlNotice_ByRowID", ex);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
+            }
+            return _rtn;
+
+        }
+
+        //12.2   Get CrediControl Notice By NoticeGrp 
+        [HttpPost]
+        public GetCreditControlNotice_ByNoticeGrpRp GetCreditControlNotice_ByNoticeGrp(GetCreditControlNotice_ByNoticeGrpRt _rt) {
+            GetCreditControlNotice_ByNoticeGrpRp _rtn = new GetCreditControlNotice_ByNoticeGrpRp();
+            bool _isValid = true;
+            try {
+
+
+                //checking parameters
+                if (_rt != null) {
+                    if (String.IsNullOrEmpty(_rt.ApproveStatusKeys) || !Enum.IsDefined(typeof(CreditApplicationStatus), _rt.ApproveStatusKeys)) {
+                        _isValid = false;
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "Status not find";
+                    }
+
+                    if (_rt.UsrID == 0) {
+                        _isValid = false;
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "User not find";
+                    }
+
+                    if (_isValid) {
+
+
+                        try {
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlNotice_ByNoticeGrp(_rt.NoticeGrp, _rt.UsrID, _rt.ApproveStatusKeys, _rt.Keywords, _rt.Page, _rt.PageSize).ToList();
+                            _rtn.RecordCount = _rtn.result.Select(s => s.RecordCount).FirstOrDefault() ?? 0;
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
+
+                        } catch (Exception _ex) {
+                            WriteEvtLog("SUN_GetCreditControlNotice_ByNoticeGrp", _ex);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message;
+                        }
+                    }
+                }
+            } catch (Exception ex) {
+                WriteEvtLog("SUN_GetCreditControlNotice_ByNoticeGrp", ex);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
+            }
+            return _rtn;
+
+        }
+
+        // 12.3 Set Credit Control Notice 
+        [HttpPost]
+        public SetCreditControlNoticeRp SetCreditControlNotice(SetCreditControlNoticeRt _rt) {
+            SetCreditControlNoticeRp _rtn = new SetCreditControlNoticeRp();
+            bool _isValid = true;
+            string pMsg = "";
+            int? ErrCode = 0;
+            try {
+
+
+                //checking parameters
+                if (_rt != null) {
+                    if (!Enum.IsDefined(typeof(CreditApplicationStatus), _rt.ApprovalStatusKey)) {
+                        _isValid = false;
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "Param not valid";
+                    }
+
+
+                    if (_isValid) {
+
+                        _rt.CompNo = 10;
+                        _rt.CageCodeIn = "1000000001";
+                        _rt.RecordState = _rt.RowID <= 0 ? "I" : "U";
+                        _rt.ApprovalStatus = (char)(CreditApplicationStatus)Enum.Parse(typeof(CreditApplicationStatus), _rt.ApprovalStatusKey);
+
+                        string json = JsonConvert.SerializeObject(_rt);
+
+                        try {
+
+                            _rtn.result = _dc_sun_sunerp.SUN_SetCreditControlNotice("{}", json, 10, 'Y', ref ErrCode, ref pMsg).ToList();
+
+
+                            if (ErrCode == 0) {
+
+                                _rtn.wCode = 1;
+                                _rtn.wSuccess = true;
+                                _rtn.wMessage = "Success";
+
+
+                            } else {
+                                _rtn.wCode = ErrCode ?? 0;
+                                _rtn.wSuccess = false;
+                                _rtn.wMessage = pMsg;
+                            }
+
+                        } catch (Exception _ex) {
+                            pMsg = _ex.Message;
+                            WriteEvtLog("SUN_SetCreditControlNotice", _ex);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = pMsg;
+                        }
+
+                    }
+                }
+            } catch (Exception ex) {
+                pMsg = ex.Message;
+                WriteEvtLog("SUN_SetCreditControlNotice", ex);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = pMsg;
+            }
+            return _rtn;
+
+        }
+
+        //12.4   SUN_GetTotalCreditApplicationsResult
+        [HttpPost]
+        public GetTotalCreditApplicationsRp GetTotalCreditApplications(GetTotalCreditApplicationsRt _rt) {
+            GetTotalCreditApplicationsRp _rtn = new GetTotalCreditApplicationsRp();
+            bool _isValid = true;
+            try {
+
+
+
+                //checking parameters
+                if (_rt != null) {
+                    if (_rt.UsrID == 0) {
+                        _isValid = false;
+                    }
+
+
+                    if (_isValid) {
+
+
+                        try {
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetTotalCreditApplications(_rt.UsrID).ToList();
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
+
+                        } catch (Exception _ex) {
+                            WriteEvtLog("SUN_GetTotalCreditApplications", _ex);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message;
+                        }
+
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "User not find";
+                    }
+                }
+            } catch (Exception ex) {
+                WriteEvtLog("SUN_GetTotalCreditApplications", ex);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
+            }
+            return _rtn;
+
+        }
+
+
+        //12.5   SUN_GetCreditNoticeGroupListResult
+        [HttpPost]
+        public GetCreditNoticeGroupListRp GetCreditNoticeGroupList() {
+            GetCreditNoticeGroupListRp _rtn = new GetCreditNoticeGroupListRp();
+            try {
+
+                try {
+                    _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditNoticeGroupList().ToList();
+                    _rtn.wCode = 1;
+                    _rtn.wSuccess = true;
+                    _rtn.wMessage = "Success";
+
+                } catch (Exception _ex) {
+                    WriteEvtLog("SUN_GetCreditNoticeGroupList", _ex);
+                    //throw new Exception(_ex.Message);
+
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = "Exception " + _ex.Message;
+                }
+
+            } catch (Exception ex) {
+                WriteEvtLog("SUN_GetCreditNoticeGroupList", ex);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
+            }
+            return _rtn;
+
+        }
+
+
+
+        //----------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+        //13.1   GetGroupContact_ByAgentCodeIn 集團接觸
+        [HttpPost]
+        public GetGroupContact_ByAgentCodeInRp GetGroupContact_ByAgentCodeIn([FromBody] GetGroupContact_ByAgentCodeInRt pRt) {
+            //GetGroupContact_ByAgentCodeInRt _rt = new GetGroupContact_ByAgentCodeInRt();
+            GetGroupContact_ByAgentCodeInRp _rtn = new GetGroupContact_ByAgentCodeInRp();
+            bool _isValid = true;
+            try {
+
+
+
+                //checking parameters
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.AgentCodeIn)) {
+                        _isValid = false;
+                    }
+
+                    if (_isValid) {
+
+                        try {
+                            _rtn.result = _dc_api_sunerp.GetGroupContact_ByAgentCodeIn(pRt.AgentCodeIn, pRt.CompNo).ToList();
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
+
+                        } catch (Exception _ex) {
+                            WriteEvtLog("GetGroupContact_ByAgentCodeIn", _ex);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message;
+                        }
+
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "Agent not find";
+                    }
+                }
+            } catch (Exception ex) {
+                WriteEvtLog("GetGroupContact_ByAgentCodeIn", ex);
+
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
+            }
+            return _rtn;
+
+        }
+
+        #region No Doc API
+        // 1.17 Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
+        [HttpPost]
+        public ShareRollingRankLst GetShareRollingRank(string pData) {
+            ShareRollingRankLst _rtn = new ShareRollingRankLst();
+            List<ShareRollingRank> _list = new List<ShareRollingRank>();
+            bool _isValid = true;
+            try {
+
+                SUN_ShareRollingRankRt _rp = JsonConvert.DeserializeObject<SUN_ShareRollingRankRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.period)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: period; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<SUN_GetShareRollingRankResult> _resultLst = _dc_api.SUN_GetShareRollingRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (SUN_GetShareRollingRankResult _m in _resultLst) {
+                        _list.Add(new ShareRollingRank() {
+                            rank = _m.wRank ?? 0,
+                            share_group_TT = _m.wShareGrp_TT,
+                            share_group = _m.wShareGrpName,
+                            share_name = _m.wShareCName,
+                            rolling = _m.wRoll ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 1.18 Get Agent Dashboard Top5 Rolling (戶口簡報-五大下線轉碼)
+        [HttpPost]
+        public AgentRollingRankLst GetAgentRollingRank(string pData) {
+            AgentRollingRankLst _rtn = new AgentRollingRankLst();
+            List<AgentRollingRank> _list = new List<AgentRollingRank>();
+            bool _isValid = true;
+            try {
+
+                SUN_AgentRollingRankRt _rp = JsonConvert.DeserializeObject<SUN_AgentRollingRankRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.period)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: period; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<SUN_GetAgentRollingRankResult> _resultLst = _dc_api.SUN_GetAgentRollingRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (SUN_GetAgentRollingRankResult _m in _resultLst) {
+                        _list.Add(new AgentRollingRank() {
+                            rank = _m.wRank ?? 0,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            rolling = _m.wRoll ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 1.19 Get Agent Dashboard Top5 Active (戶口簡報-五大最活躍戶口)
+        [HttpPost]
+        public AgentCheckInRankLst GetAgentActiveRank(string pData) {
+            AgentCheckInRankLst _rtn = new AgentCheckInRankLst();
+            List<AgentCheckInRank> _list = new List<AgentCheckInRank>();
+            bool _isValid = true;
+            try {
+
+                SUN_AgentActiveRankRt _rp = JsonConvert.DeserializeObject<SUN_AgentActiveRankRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.period)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: period; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<SUN_GetAgentActiveRankResult> _resultLst = _dc_api.SUN_GetAgentActiveRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (SUN_GetAgentActiveRankResult _m in _resultLst) {
+                        _list.Add(new AgentCheckInRank() {
+                            rank = _m.wRank ?? 0,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            checkin_count = _m.wCheckInCnt ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 1.20 Get Agent Dashboard Top5 Win / Loss (戶口簡報-五大下線贏/輸)
+        [HttpPost]
+        public AgentWinlossRankLst GetAgentWinlossRank(string pData) {
+            AgentWinlossRankLst _rtn = new AgentWinlossRankLst();
+            List<AgentWinlossRank> _list = new List<AgentWinlossRank>();
+            bool _isValid = true;
+            try {
+
+                SUN_AgentWinLossRankRt _rp = JsonConvert.DeserializeObject<SUN_AgentWinLossRankRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.period)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: period; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<SUN_GetAgentWinLossRankResult> _resultLst = _dc_api_sunerp.SUN_GetAgentWinLossRank(_rp.agent_codein, _rp.period, _rp.show_type, _rp.recordNo).ToList();
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (SUN_GetAgentWinLossRankResult _m in _resultLst) {
+                        _list.Add(new AgentWinlossRank() {
+                            rank = _m.wRank ?? 0,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            win_loss = _m.wWinLoss ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 1.21 Get Agent Dashboard Top5 Marker (戶口簡報-五大下線貸款)
+        [HttpPost]
+        public AgentIOURankLst GetAgentMarkerRank(string pData) {
+            AgentIOURankLst _rtn = new AgentIOURankLst();
+            List<AgentIOURank> _list = new List<AgentIOURank>();
+            bool _isValid = true;
+            try {
+
+                SUN_AgentMarkerRankRt _rp = JsonConvert.DeserializeObject<SUN_AgentMarkerRankRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.period)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: period; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<SUN_GetAgentMarkerRankResult> _resultLst = _dc_api.SUN_GetAgentMarkerRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (SUN_GetAgentMarkerRankResult _m in _resultLst) {
+                        _list.Add(new AgentIOURank() {
+                            rank = _m.wRank ?? 0,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            marker = _m.wIOU ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 1.26  Get Agent Credit Interest Calc  (貸款批額-計算利息小工具)
+        [HttpPost]
+        public AgentInterest GetAgentInterestCalc(string pData) {
+            AgentInterest _rtn = new AgentInterest();
+            bool _isValid = true;
+            try {
+                SUN_AgentInterestCalcRt _rp = JsonConvert.DeserializeObject<SUN_AgentInterestCalcRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.currency_code)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: currency_code; ";
+                        _isValid = false;
+                    }
+                    if (_rp.credit_date == DateTime.MinValue || _rp.return_date == DateTime.MinValue) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: credit_date & return_date must have values; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    SUN_GetAgentInterestCalcResult _result = _dc_api.SUN_GetAgentInterestCalc(_rp.agent_codein, _rp.credit_date, _rp.return_date, _rp.currency_code, _rp.credit_amount).FirstOrDefault();
+
+                    _rtn.interest = _result.wInterest ?? 0;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
         //10.1  MD Win Loss      MD  殺數報表
+        #region 10.1  MD Win Loss      MD  殺數報表
         [HttpPost]
         public AgentWinLossLst GetAgentMDWinLoss(string pData) {
             AgentWinLossLst _rtn = new AgentWinLossLst();
@@ -4222,9 +5037,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return null;
         }
-
+        #endregion
 
         //10.2  MD Win Loss V2     MD  殺數報表 V2
+        #region 10.2  MD Win Loss V2     MD  殺數報表 V2
         public List<GetRptMDWinLossInfoV2Result> GetRptMDWinLossInfoV2(SUN_GetAgentMDWinLossRt _rt) {
             List<GetRptMDWinLossInfoV2Result> result = null;
             using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
@@ -4251,7 +5067,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<SUN_GetAgentMDWinLossMthDtlResult> SUN_GetAgentMDWinLossMthDtl(SUN_GetAgentMDWinLossRt _rt) {
             List<SUN_GetAgentMDWinLossMthDtlResult> result = null;
-            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+            using (SUNDataContext dc = new SUNDataContext(__cs_rpt)) {
                 dc.CommandTimeout = 300;
                 result = dc.SUN_GetAgentMDWinLossMthDtl(_rt.agent_codein, _rt.showsublevel).ToList();
             }
@@ -4673,10 +5489,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return _rtn;
         }
-
-
+        #endregion
 
         //1.40 11.1  MD Agent Data  (MD 客戶數據報表)
+        #region 1.40 11.1  MD Agent Data  (MD 客戶數據報表)
         public List<GetAgentSummary_ForAgentDataRptResult> GetAgentDataRpt(string pAgentCodeIn) {
             List<GetAgentSummary_ForAgentDataRptResult> result = null;
             using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
@@ -4708,7 +5524,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return result;
         }
-
 
         //1.40 11.1  MD Agent Data  (MD 客戶數據報表)
         [HttpPost]
@@ -4991,85 +5806,64 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return _rtn;
         }
-
-        //1.41
-        [HttpPost]
-        public byte[] GetAgentQRCode(string pData) {
-            byte[] _rtn = new byte[0];
-
-            try {
-
-                //GetAgentQRCodeRt
-                GetAgentQRCodeRt _rp = JsonConvert.DeserializeObject<GetAgentQRCodeRt>(pData);
-
-                SUN_GetAgentRt _rt = new SUN_GetAgentRt {
-                    agentcode = "",
-                    agentcodein = _rp.agent_codein,
-                    StartDatetime = null
-
-                };
-
-                SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
-                if (_resultLst != null) {
-
-                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo;
-                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
-                    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
-                    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
-
-                    ImageConverter converter = new ImageConverter();
-                    _rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
-
-                }
-
-            } catch (Exception ex) {
-                throw ex;
-            }
-
-
-            return _rtn;
-
-
-
-        }
-
-        //1.42
-        [HttpPost]
-        public RequestRtn SetBindingSunAppTel(string agent_codein, string binding_tel) {
-            RequestRtn _rtn = new RequestRtn();
+        #endregion
+        #region ActionVerify
+        public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
+            ActionVerifyRtn _rtn = new ActionVerifyRtn();
             bool _isValid = true;
             try {
+                WriteApiLog(33, "ActionVerify", "", pRt.wGuid + "&" + pRt.wRequestRid + "&" + pRt.wResult, "O", "Rollex", String.Empty, 0, "C", DateTime.UtcNow.AddHours(8), "");
 
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
-                    _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing parameter: agent_codein; ";
+                if (pRt != null) {
+                    if (String.IsNullOrWhiteSpace(pRt.wResult)) {
+                        _rtn.code = "0";
+                        _rtn.message += "Missing parameter: result; ";
+                        _isValid = false;
+                    }
+                } else {
+                    _rtn.code = "0";
+                    _rtn.message += "Missing parameters; ";
                     _isValid = false;
                 }
 
                 if (_isValid) {
-                    binding_tel = binding_tel.Replace(" ", "");
-
-                    List<SUN_SetBindingSunAppTelResult> _resultLst = _dc.SUN_SetBindingSunAppTel(agent_codein, binding_tel, ref __errNo, ref __errMsg).ToList();
-
-
-                    if (_resultLst == null) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Agent Not Found; ";
-                        _isValid = false;
-                        return _rtn;
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    string _status = "";
+                    if (pRt.wResult == "1" || pRt.wResult == "0" || pRt.wResult == "8" || pRt.wResult == "9") {
+                        _status = pRt.wResult == "1" ? "S" :
+                                  pRt.wResult == "0" ? "F" :
+                                  pRt.wResult == "8" ? "W" :
+                                  pRt.wResult == "9" ? "T" : "F";
+                        using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                            _dc.SUN_SetActionVerify(pRt.wGuid, pRt.wRequestRid, _status, ref _eCode, ref _eMsg);
+                        }
                     }
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg = "Success.";
+                    if (_eCode != 1) {
+                        _rtn.code = "0";
+                        _rtn.message += _eMsg;
+                        _isValid = false;
+                    }
+                    _rtn.code = "1";
+                    _rtn.message = "Success";
                 }
             } catch (Exception ex) {
                 _rtn.ThrowException(ex);
             }
-            return _rtn;
+
+            return Json(_rtn);
         }
+        private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
+            int? _errCode = 0;
+            string _errMessage = "";
+            using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
+            }
+        }
+        #endregion
 
-
+        #region GetRptMDWinLossInfoV3
         public NameValueCollection ValCollect {
             get {
                 return __valCollect;
@@ -5125,11 +5919,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
 
-
             return _rtn;
-
-
-
         }
+        #endregion
+
+        #endregion
     }
 }

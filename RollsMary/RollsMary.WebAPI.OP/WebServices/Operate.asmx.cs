@@ -424,5 +424,14 @@ namespace RollsMary.WebAPI.OP.WebServices {
             return _rtnList;
 
         }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OP_GetLineGrpCompanyNameResult> OP_GetLineGrpCompanyName(OP_GetLineGrpCompanyNameRt pRt, ref string pMsg) {
+            WebApiInfo _info = new WebApiInfo();
+            List<OP_GetLineGrpCompanyNameResult> _rtnList = _info.OP_GetLineGrpCompanyName(pRt, ref pMsg);
+            return _rtnList;
+        }
+
     }
 }

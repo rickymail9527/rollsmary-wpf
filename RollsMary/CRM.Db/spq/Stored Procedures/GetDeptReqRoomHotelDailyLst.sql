@@ -1,9 +1,7 @@
 ﻿CREATE PROC [spq].[GetDeptReqRoomHotelDailyLst]
-(
     @pHotelRoomRid BIGINT,
     @pStartDate DATE,
     @pEndDate DATE
-)
 AS
     BEGIN
         SET NOCOUNT ON;

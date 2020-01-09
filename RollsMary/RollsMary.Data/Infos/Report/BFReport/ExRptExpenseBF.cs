@@ -40,6 +40,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             if (pShowBf.Equals(ExpenseBFSettleType.BFRTN.ToString()))
                 pShowReturn = ConstantString.CHECKBOXVALUE_Y;
@@ -56,17 +57,19 @@ namespace RollsMary.Data.Infos.Report {
                 if (pYearMth != "" && pYearMth.Length == 6) {
                     string _year = pYearMth.Substring(0, 4);
                     string _month = pYearMth.Substring(4, 2);
-                    _allLst = _info.GetExpenseBF(pLocation, pLocationGrp, pCompNo, pAgentCodeIn, _year, _month, pShowReturn, pShowCurrent, pLineGrp).ToList<GetRptExpenseBFResult>();
+                    _allLst = _info.GetExpenseBF(pLocation, pLocationGrp, pCompNo, pAgentCodeIn, _year, _month, pShowReturn, pShowCurrent, pLineGrp, pIncludeInactiveAccount).ToList<GetRptExpenseBFResult>();
                 }
 
                 Dictionary<string, List<GetRptExpenseBFResult>> _dict = new Dictionary<string, List<GetRptExpenseBFResult>>();
 
                 if (_allLst.Count() > 0) {
+                    string _curCode = "";
                     foreach (GetRptExpenseBFResult _rec in _allLst) {
-                        if (_dict.ContainsKey(_rec.wCurrCode)) {
-                            _dict[_rec.wCurrCode].Add(_rec);
+                        _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                        if (_dict.ContainsKey(_curCode)) {
+                            _dict[_curCode].Add(_rec);
                         } else {
-                            _dict.Add(_rec.wCurrCode, new List<GetRptExpenseBFResult>() { _rec });
+                            _dict.Add(_curCode, new List<GetRptExpenseBFResult>() { _rec });
                         }
                     }
                 }
@@ -118,7 +121,7 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["H" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtRemark", _tempWS.Cells["H" + _startRowStr].Value.ToString());
 
                 foreach (KeyValuePair<string, List<GetRptExpenseBFResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     _tempWS.Cells["D2"].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtCurrCode", _tempWS.Cells["D2"].Value.ToString()) + ":";
                     _ws.Cells["E2"].Value = _itemLst.Key;
                     List<GetRptExpenseBFResult> _lst = _itemLst.Value;

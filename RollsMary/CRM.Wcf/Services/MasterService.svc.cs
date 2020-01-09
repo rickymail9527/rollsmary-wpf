@@ -1,12 +1,11 @@
-﻿using CRM.Data.Helpers;
-using CRM.Data.Infos.Master;
+﻿using CRM.Data.Infos.Master;
+using CRM.Data.Infos.Report;
 using CRM.Data.RequestModels.Master;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Master;
-using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
 
@@ -15,148 +14,6 @@ namespace CRM.Wcf.Services {
     // NOTE: In order to launch WCF Test Client for testing this service, please select CRMService.svc or CRMService.svc.cs at the Solution Explorer and start debugging.
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class MasterService : IMasterService {
-
-        #region 部門組別管理
-
-        public GetDepartmentRp GetDepartment() {
-            GetDepartmentRp _rp = new GetDepartmentRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetDepartment(ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public GetTeamMemberListRp GetTeamMembers(GetTeamMemberListRt pRt) {
-            GetTeamMemberListRp _rp = new GetTeamMemberListRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetTeamMemberList(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public GetNonTeamMemberListRp GetNonTeamMembers(GetNonTeamMemberListRt pRt) {
-            GetNonTeamMemberListRp _rp = new GetNonTeamMemberListRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetNonTeamMemberList(pRt, ref _msg).ToList();
-                //_rp.wRecordCount = _rp.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public SetTeamRp SetTeam(SetTeamRt pRt, ActionType type) {
-            SetTeamRp _rp = new SetTeamRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetTeam(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public SetTeamMemberRp SetTeamMember(SetTeamMemberRt pRt, ActionType type) {
-            SetTeamMemberRp _rp = new SetTeamMemberRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetTeamMember(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region 證件簽發地管理        
-        public SetPassportIssuedCountryRp SetPassportIssuedCountry(SetPassportIssuedCountryRt pRt, ActionType type) {
-            SetPassportIssuedCountryRp _rp = new SetPassportIssuedCountryRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetPassportIssuedCountry(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        #endregion
-
-        #region ParentChild            
-
-        public SetParentChildRp SetParentChild(SetParentChildRt pRt, ActionType type) {
-            SetParentChildRp _rp = new SetParentChildRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetParentChild(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        #endregion
 
         #region HotelRoomPricing
         public GetHotelRoomPricingRp GetHotelRoomPricing(GetHotelRoomPricingRt pRt) {
@@ -1485,25 +1342,30 @@ namespace CRM.Wcf.Services {
         }
 
         public GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt) {
-            var response = new GetRptTaskSheetRp();
+            var _rp = new GetRptTaskSheetRp();
+            var _msg = string.Empty;
+
             try {
-                string msg;
-                var info = new MasterInfo();
-                response.pData = info.GetRptTaskSheet(pRt, out msg);
-                response.msg = msg;
-            } catch (RequestException _re) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                if (string.IsNullOrWhiteSpace(_re.errorLog))
-                    _exParam += ",@ip=" + _re.errorLog;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MasterService_GetRptTaskSheet", _re, _exParam);
-                response.msg = _re.Message;
-            } catch (Exception _ex) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MasterService_GetRptTaskSheet", _ex, _exParam);
-                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
-                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                var _filterLst = new Dictionary<string, string> {
+                    { "pAgentCodeIn", pRt.pAgentCodeIn },
+                    { "pDeptCd", pRt.pDeptCd },
+                    { "pCounterRid", pRt.pCounterRid},
+                    { "pFromDate", pRt.pFromDate?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pToDate", pRt.pToDate?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pTaskSheetStatus", pRt.pTaskSheetStatus}
+                };
+
+                var pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetTaskSheetReport(pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
             }
-            return response;
+
+            return _rp;
         }
         #endregion
 

@@ -37,6 +37,9 @@ namespace RollsMary.Data.Infos.Report {
             string pLocationName = "";
             int? pOverDueDays = null;
             bool pShowUsrId = true;
+            string pIncludeInactiveAccount = "";
+            string pSheetBySettleCurrency = "N";  //OP#25229,以結算貨幣分sheet顯示
+
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pCompanies = __valCollect["pCompanies"].ToString();
@@ -65,6 +68,9 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pRollSource"] is string) pRollSource = __valCollect["pRollSource"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+            if (__valCollect["pSheetBySettleCurrency"] is string) pSheetBySettleCurrency = __valCollect["pSheetBySettleCurrency"].ToString();
+
 
             //1.Get Distinct of Agent Name
             //2.Group(Not sql group by ) Data accorindg to Agent Name
@@ -176,10 +182,12 @@ namespace RollsMary.Data.Infos.Report {
                 }
 
                 List<GetRptMarkerResult> _allLst = _info.GetMarkerReport(pAgentCodeIn, "N", pSearchType, pShowSubLevel, pCompanies, pCages, pRefNo, pSettleDate, pShift, pLineGrp, pShowLevel,
-                                                                           pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pType, pRollSource, pLangCode);
+                                                                           pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pType, pRollSource, pLangCode, pIncludeInactiveAccount);
                 Dictionary<string, List<GetRptMarkerResult>> _dict = new Dictionary<string, List<GetRptMarkerResult>>();
+                string _settleCurrCodeStr = "";
+                string _curCode = "";
                 if (_allLst.Count() > 0) {
-                    foreach (GetRptMarkerResult _rec in _allLst) {
+                    foreach (GetRptMarkerResult _rec in _allLst.OrderBy(o => o.wCurrCode).ThenBy(o => o.RowID)) {
                         if (!__isMacauTime && _rec.wCurDateTime != null) {
                             _rec.wCurDateTime = ((DateTime)_rec.wCurDateTime).AddHours(-8).AddHours(__timeZoneDiff);
                             ((DateTime)_rec.wCurDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wCurDateTime)) ? 1 : 0);
@@ -188,11 +196,20 @@ namespace RollsMary.Data.Infos.Report {
                             _rec.wDueDate = ((DateTime)_rec.wDueDate).AddHours(-8).AddHours(__timeZoneDiff);
                             ((DateTime)_rec.wDueDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wDueDate)) ? 1 : 0);
                         }
-
-                        if (_dict.ContainsKey(_rec.wCurrCode)) {
-                            _dict[_rec.wCurrCode].Add(_rec);
+                        _curCode = string.IsNullOrWhiteSpace(_rec.wCurrCode) ? "" : _rec.wCurrCode;
+                        if (_dict.ContainsKey(_curCode)) {
+                            _dict[_curCode].Add(_rec);
                         } else {
-                            _dict.Add(_rec.wCurrCode, new List<GetRptMarkerResult>() { _rec });
+                            _dict.Add(_curCode, new List<GetRptMarkerResult>() { _rec });
+                        }
+
+                        if (pSheetBySettleCurrency == "Y") {
+                            _settleCurrCodeStr = _curCode + "-" + _rec.wSettleCurrCode;
+                            if (_dict.ContainsKey(_settleCurrCodeStr)) {
+                                _dict[_settleCurrCodeStr].Add(_rec);
+                            } else {
+                                _dict.Add(_settleCurrCodeStr, new List<GetRptMarkerResult>() { _rec });
+                            }
                         }
                     }
                 }
@@ -254,7 +271,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
                 foreach (KeyValuePair<string, List<GetRptMarkerResult>> _itemLst in _dict) {
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     _ws.Cells["E3"].Value = _itemLst.Key;
                     string prevAgentCode = "";
                     string prevAgentRoll = "";
@@ -330,7 +347,9 @@ namespace RollsMary.Data.Infos.Report {
                                                         record.wTranType == item.wTranType
                                                   group record by new { record.wTranType } into x
                                                   select new {
-                                                      wAmount = x.Sum(q => q.wAmount), wOutstanding = x.Sum(q => q.wOutstanding), wFreezeAmt = x.Sum(q => q.wFreezeAmt),
+                                                      wAmount = x.Sum(q => q.wAmount),
+                                                      wOutstanding = x.Sum(q => q.wOutstanding),
+                                                      wFreezeAmt = x.Sum(q => q.wFreezeAmt),
                                                       wFreezeOutstanding = x.Sum(q => (q.wOutstanding - q.wFreezeAmt))
                                                   };
 
@@ -365,7 +384,9 @@ namespace RollsMary.Data.Infos.Report {
                                                     (record.wAgentRoll == item.wAgentRoll || _showSubLevelType.Contains(pShowSubLevel))
                                                group record by record.wAgentCode into x
                                                select new {
-                                                   wAmount = x.Sum(q => q.wAmount), wOutstanding = x.Sum(q => q.wOutstanding), wFreezeAmt = x.Sum(q => q.wFreezeAmt),
+                                                   wAmount = x.Sum(q => q.wAmount),
+                                                   wOutstanding = x.Sum(q => q.wOutstanding),
+                                                   wFreezeAmt = x.Sum(q => q.wFreezeAmt),
                                                    wFreezeOutstanding = x.Sum(q => (q.wOutstanding - q.wFreezeAmt))
                                                };
 
@@ -396,7 +417,9 @@ namespace RollsMary.Data.Infos.Report {
                                                     record.wTranType == item.wTranType
                                               group record by new { record.wTranType } into x
                                               select new {
-                                                  wAmount = x.Sum(q => q.wAmount), wOutstanding = x.Sum(q => q.wOutstanding), wFreezeAmt = x.Sum(q => q.wFreezeAmt),
+                                                  wAmount = x.Sum(q => q.wAmount),
+                                                  wOutstanding = x.Sum(q => q.wOutstanding),
+                                                  wFreezeAmt = x.Sum(q => q.wFreezeAmt),
                                                   wFreezeOutstanding = x.Sum(q => (q.wOutstanding - q.wFreezeAmt))
                                               };
 
@@ -423,7 +446,9 @@ namespace RollsMary.Data.Infos.Report {
                                                record.wAgentRoll == item.wAgentRoll
                                            group record by record.wAgentCode into x
                                            select new {
-                                               wAmount = x.Sum(q => q.wAmount), wOutstanding = x.Sum(q => q.wOutstanding), wFreezeAmt = x.Sum(q => q.wFreezeAmt),
+                                               wAmount = x.Sum(q => q.wAmount),
+                                               wOutstanding = x.Sum(q => q.wOutstanding),
+                                               wFreezeAmt = x.Sum(q => q.wFreezeAmt),
                                                wFreezeOutstanding = x.Sum(q => (q.wOutstanding - q.wFreezeAmt))
                                            };
 

@@ -265,7 +265,8 @@ AS
                                 CASE WHEN @pLangCd = 'en-gb' THEN rqAgent.wEName
                                      ELSE rqAgent.wCName
                                 END AS wReqAgentCodeByName ,
-                                eb.wDeptFollwedCd
+                                eb.wDeptFollwedCd ,
+                                wAgentCodeIn = eb.wDebitAgentCodeIn
                        FROM     dbo.eBookingTravelPackage ebtp
                                 LEFT JOIN dbo.eBooking eb ON eb.RowID = ebtp.wBookingRid
                                 INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn

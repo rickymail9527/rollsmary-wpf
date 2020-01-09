@@ -30,8 +30,19 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDate)
+
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchRollTran VARCHAR(1);
+
+		SET @sTable = 'eRollTran';
+		SET @sDateTime = @pFDate;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
 	Declare @sTempToDate datetime2
 	--- Set Date to  xxxx 23:59:59.999
@@ -43,7 +54,7 @@ BEGIN
     (
 		wAgentCodeIn varchar(14),
 		wAgentCode_Display	NVARCHAR(30),
-		wAgentCName			NVARCHAR(30),
+		wAgentCName			NVARCHAR(50),
 		wMinInDateTime	datetime2,
 		wRollTranNo varchar(14)
 	)
@@ -59,7 +70,7 @@ BEGIN
 		wAgentCodeIn varchar(14),
 		wAgentCode_Display	NVARCHAR(30),
         wAgentCode			NVARCHAR(30),		
-		wAgentCName			NVARCHAR(30),
+		wAgentCName			NVARCHAR(50),
 		wSort1				NVARCHAR(20),
 		wSort2				NVARCHAR(20),
 		wSort3				NVARCHAR(20),		
@@ -109,7 +120,7 @@ BEGIN
 	;WITH cteAllRollTran AS
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wInDateTime, wShowType, wCustWinLoss, wDate
-		from arch.vwRollTran WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wInDateTime, wShowType, wCustWinLoss, wDate
 		from dbo.eRollTran WITH (nolock)
@@ -122,7 +133,7 @@ BEGIN
 	;WITH cteAllRollTranDtl AS
 	(
 		Select RowID, wTranNo, wAgentCodeIn, wRolling, wSetType
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArch = 'Y'
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wAgentCodeIn, wRolling, wSetType
 		from dbo.eRollTranDtl WITH (nolock)
@@ -263,7 +274,7 @@ BEGIN
 		cteAllRollTranDtlRatio AS (
 		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		    UNION ALL
-		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArch = 'Y'
+		    SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WHERE @sUseArchRollTran = 'Y'
 	     )
 		Insert into @sRtnLst
 		select

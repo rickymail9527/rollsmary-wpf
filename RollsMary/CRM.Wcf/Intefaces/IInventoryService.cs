@@ -179,11 +179,6 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetStockAdjustmentDtl")]
-        SetStockAdjustmentDtlRp SetStockAdjustmentDtl(SetStockAdjustmentDtlRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetStockAdjustmentItem")]
         SetStockAdjustmentItemRp SetStockAdjustmentItem(SetStockAdjustmentItemRt pRt);
         #endregion
@@ -298,11 +293,6 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetStockMovementDtl")]
-        SetStockMovementDtlRp SetStockMovementDtl(SetStockMovementDtlRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetStockMovementItem")]
         SetStockMovementItemRp SetStockMovementItem(SetStockMovementItemRt pRt);
         #endregion
@@ -350,13 +340,28 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRptGetPurchase")]
-        byte[] GetRptGetPurchase(GetPurchaseLstRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPurchaseReport")]
+        GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRptStockSales")]
-        byte[] GetRptStockSales(GetStockSalesLstRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetStockAdjustmentReport")]
+        GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetStockSalesReport")]
+        GetStockSalesReportRp GetStockSalesReport(GetStockSalesReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPurchaseByLotNo")]
+        GetPurchaseByLotNoRp GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetStockMovementReport")]
+        GetStockMovementReportRp GetStockMovementReport(GetStockMovementReportRt pRt);
         #endregion
 
         #region User Master

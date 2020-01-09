@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -69,6 +70,9 @@ namespace CRM.Marketing.ViewModel {
             //Set_CommandEnable(CommandLst.ResetCommand, true);
 
             //LoadData();
+            if (!string.IsNullOrWhiteSpace(ParamIn?.bAgentCodeIn))
+                SearchPanelVM.UcAgentCodeVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
@@ -118,15 +122,15 @@ namespace CRM.Marketing.ViewModel {
                     pReasonCd = __spvm.UcList4VM.Key,
                     pIsReceived = Convert.ToChar(__spvm.UcList5VM.Key),
                     pStatus = string.IsNullOrEmpty(__spvm.UcList6VM.Key) ? ' ' : Convert.ToChar(__spvm.UcList6VM.Key),
-                    bLangCd = LoginInfo.wUsrSysLang,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
 
                 };
 
                 var _rp = await Task.Factory.StartNew(() => this.__repository.GetRptGift(_rt));
 
-                if (_rp.msg == "OK" && _rp.pData?.Length > 0) {
-                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
+                if (_rp.msg == "OK" && _rp.wData?.Length > 0) {
+                    Open_Files(_rp.wData, FunctionCd, ExportFileType.EXCEL, 0);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -260,8 +264,8 @@ namespace CRM.Marketing.ViewModel {
             IsBusy = true;
             try {
 
-                GetGiftLstRt _rt = new GetGiftLstRt() {
-                    pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.AgentData == null ? "" : SearchPanelVM.UcAgentCodeVM.AgentData.wAgentCodeIn,
+                var _rt = new GetGiftLstRt() {
+                    pAgentCodeIn = (SearchPanelVM.UcAgentCodeVM.AgentData?.wAgentCodeIn).IsNull(string.Empty),
                     pReqCounterRid = string.IsNullOrEmpty(__serivceCouterKey) ? 0 : Func.ConvertStringToInt64(__serivceCouterKey),
                     pType = __GiftTypeKey,
                     pDeptCd = __deptCd,

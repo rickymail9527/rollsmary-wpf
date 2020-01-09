@@ -1,9 +1,9 @@
 ﻿using Newtonsoft.Json;
-using RollsMary.Share.Helper;
+using RollsMary.Share.WebAPI.Models;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
-    public class GetTelebetAgentWalletTranRp : WebApiRpMsg {
+    public class GetTelebetAgentWalletTranRp : LegacyResponseBaseModel {
         private GetTelebetAgentWalletTranDataModel _wData = new GetTelebetAgentWalletTranDataModel();
         [JsonProperty(PropertyName = "data")]
         public GetTelebetAgentWalletTranDataModel wData { get { return _wData; } set { _wData = value; } }

@@ -39,10 +39,11 @@ namespace RollsMary.Data.Infos.Report {
                 if (__valCollect["pStatus"] is string) pStatus = __valCollect["pStatus"].ToString();
                 if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
                 if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+                if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
                 _status = string.IsNullOrEmpty(pStatus) ? ' ' : Convert.ToChar(pStatus);
 
                 var _info = new ReportInfo();
-                List<GetRptAgentCreditPresetResult> _agentSummaryCreditReportLst = _info.GetRptAgentCreditPreset(pAgentCodeIn, pCurrCode, _status, pFDate, pTDate, pEndDateFm, pEndDateTo, pLineGrp);
+                List<GetRptAgentCreditPresetResult> _agentSummaryCreditReportLst = _info.GetRptAgentCreditPreset(pAgentCodeIn, pCurrCode, _status, pFDate, pTDate, pEndDateFm, pEndDateTo, pLineGrp, pIncludeInactiveAccount);
                 string _templatePath = __currDirectory + "ExcelTemplate\\ExRptAgentCreditPreset.xlsx"; //Server.MapPath("~/ExcelTemplate/RptAgentSummary_Credit.xlsx");
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
@@ -70,7 +71,7 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["F" + _rowNumStr].Value = returnStatusText(item.wStatus.ToString());
                         _tempWS.Cells["G" + _rowNumStr].Value = (item.wCreditCapitalAmt > 0) ? item.wCreditCapitalAmt / 10000 : 0;
                         _tempWS.Cells["G" + _rowNumStr].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                        _tempWS.Cells["h" + _rowNumStr].Value = item.wURemark;
+                        _tempWS.Cells["H" + _rowNumStr].Value = item.wURemark;
                         _tempWS.Cells["I" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdByName;
                         _tempWS.Cells["J" + _rowNumStr].Value = item.wRemark;
 

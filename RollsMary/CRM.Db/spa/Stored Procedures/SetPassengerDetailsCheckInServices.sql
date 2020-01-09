@@ -220,12 +220,12 @@ AS
 
                         UPDATE  pd
                         SET     
-                                [wClientTicketNo] = tmp.wClientTicketNo ,
-                                [wDepartFlightNo] = tmp.wDepartFlightNo ,
+                                [wClientTicketNo] = ISNULL(tmp.wClientTicketNo, '') ,
+                                [wDepartFlightNo] = ISNULL(tmp.wDepartFlightNo, '') ,
                                 [wTakeOffDt] = tmp.wTakeOffDt ,
-                                [wDestination] = tmp.wDestination ,
-                                [wRequesterAcc] = tmp.wRequesterAcc ,
-                                [wPersonRid] = tmp.wPersonRid ,
+                                [wDestination] = ISNULL(tmp.wDestination, '') ,
+                                [wRequesterAcc] = ISNULL(tmp.wRequesterAcc, 0) ,
+                                [wPersonRid] = ISNULL(tmp.wPersonRid, 0) ,
                                 [wRemark] = tmp.wRemark ,
                                 [wStatus] = tmp.wStatus ,
                                 [wUpdDt] = dbo.fnUTC8Now() ,
@@ -999,7 +999,7 @@ AS
                               OR (tmp.wPassengerBookingStatus = 'RF' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'RF')
                               OR (tmp.wOriPassengerBookingStatus = 'C' AND tmp.wPassengerBookingStatus = 'C')
                               OR (tmp.wOriPassengerBookingStatus = 'RF' AND tmp.wPassengerBookingStatus = 'RF'))
-                            AND tmp.wType = 'HELI' AND tmp.RowID > 0 AND bh.wIsCharteredFlight = 'N' AND bh.wPaymentMethod = 'GC' )
+                            AND tmp.wType = 'HELI' AND tmp.RowID > 0 AND bh.wIsCharteredFlight = 'N' AND (bh.wPaymentMethod = 'GC' OR bh.wPaymentMethod = 'GC0') )
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
                                                 tmp.wBookingRid AS wRefBookingRid ,
@@ -1015,7 +1015,8 @@ AS
                                                 b.wReqAgentCodeIn AS wReqAgentCodeIn ,
                                                 wDate = CASE WHEN g.RowID IS NULL THEN GETDATE() ELSE g.wDate END,
                                                 a.wCName AS wRecipient ,
-                                                'HKD' AS wCurrCode ,
+                                                -- 'HKD' AS wCurrCode , --2018-12-14： OP#24284，送禮特批中的金額貨幣現在默認為HKD，應該跟Booking中的貨幣
+                                                bh.wCurrCode AS wCurrCode ,
                                                 wAmount = CASE WHEN g.RowID IS NULL THEN (CASE tmp.wPassengerBookingStatus WHEN 'RF' THEN -1 ELSE 1 END) * bh.wUnitAmt ELSE g.wAmount END,
                                                 '02' AS wType , --送禮
                                                 '0213' AS wSubType , --直升機票
@@ -1036,7 +1037,7 @@ AS
                                                 wIsReceived = 'Y' ,-- 經由booking 產生的送禮記錄要預設為 "已接收"
                                                 bh.wCost
                                      FROM #sDataSet_SetPassengerDetails tmp
-                                     INNER JOIN dbo.eBookingHeli bh ON tmp.wBookingRid = bh.wBookingRid AND bh.wStatus = 'A' AND bh.wPaymentMethod = 'GC'
+                                     INNER JOIN dbo.eBookingHeli bh ON tmp.wBookingRid = bh.wBookingRid AND bh.wStatus = 'A' AND (bh.wPaymentMethod = 'GC' OR bh.wPaymentMethod = 'GC0')
                                      INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid
                                      INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
                                      LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRid AND g.wStatus = 'A' AND ((tmp.wOriPassengerBookingStatus = 'C' AND tmp.wPassengerBookingStatus = 'C') OR (tmp.wOriPassengerBookingStatus = 'RF' AND tmp.wPassengerBookingStatus = 'RF')) -- 只有Update才能Join到舊數據

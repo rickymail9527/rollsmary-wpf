@@ -75,7 +75,7 @@ namespace RollsMary.Data.Infos.Report {
                     string _rowNumStr = _rowNum.ToString();
                     int _i = 0;
                     decimal wCompAmt = 0;
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
                     //foreach (GetRptOperateWinLossCompResult item in _compLst) {
                     List<GetRptOperateWinLossCompResult> _lst = _itemLst.Value;
 

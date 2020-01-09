@@ -1,5 +1,4 @@
 ﻿using CRM.Booking.BookingService;
-using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model.DeptRequestRoom;
 using CRM.Booking.Service;
 using GalaSoft.MvvmLight.Command;
@@ -23,18 +22,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public class DeptReqRoomLogViewModel : MvvmObserver {
         private string __agentCodeIn;
         private BackgroundWorker __bgWorker;
-        private IBookingRepository __repositoty;
-        private DeptRoomLogModel __editDeptRoomLog;
+        private readonly IBookingRepository __repositoty = new BookingRepository();
         private List<DeptRoomLogModel> __editdeptRoomLogHistory = new List<DeptRoomLogModel>();
 
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return __statusLst ?? (__statusLst = new ObservableCollection<Option>()); }
-        }
+        // 當前選中的訂房備註（保存、刪除需要用，Click界面保存、刪除Button會傳參數過來）
+        public DeptRoomLogModel SelectedDeptRoomLog { get; set; }
 
-        private ObservableCollection<DeptRoomLogModel> __deptRoomLogLst;
-        public ObservableCollection<DeptRoomLogModel> DeptRoomLogLst {
-            get { return __deptRoomLogLst ?? (__deptRoomLogLst = new ObservableCollection<DeptRoomLogModel>()); }
+        private ObservableCollection<Option> __requestRoomStatusLst;
+        public ObservableCollection<Option> RequestRoomStatusLst {
+            get { return __requestRoomStatusLst ?? (__requestRoomStatusLst = new ObservableCollection<Option>()); }
         }
 
         private ObservableCollection<GetDeptRequestRoomLstByAgentCodeResult> __roomRequestLst;
@@ -42,14 +38,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             get { return __roomRequestLst ?? (__roomRequestLst = new ObservableCollection<GetDeptRequestRoomLstByAgentCodeResult>()); }
         }
 
-        #region
-        // 允許搜索
+        private ObservableCollection<DeptRoomLogModel> __deptRoomLogLst;
+        public ObservableCollection<DeptRoomLogModel> DeptRoomLogLst {
+            get { return __deptRoomLogLst ?? (__deptRoomLogLst = new ObservableCollection<DeptRoomLogModel>()); }
+        }
+
+        #region 訂房備註權限
+        // 是否允許搜索戶口訂房記錄
         public bool IsSearchEnabled => this.CheckCommand_Enable(CommandLst.SearchCommand);
-        // 允許添加訂房
+        // 是否允許添加訂房備註
         public bool IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand);
-        // 允許保存訂房
+        // 是否允許保存訂房備註
         public Visibility IsSaveEnabled => this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
-        // 允許刪除訂房
+        // 是否允許刪除訂房備註
         public Visibility IsDeleteEnabled => this.CheckCommand_Enable(CommandLst.DelCommand) ? Visibility.Visible : Visibility.Hidden;
         #endregion
 
@@ -63,12 +64,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public ICommand ReqRoomFollowSortCommand => new RelayCommand<object>(param => this.SortReqRoomFollow(param));
         #endregion
 
-        #region CONSTRUCTOR
-        public DeptReqRoomLogViewModel() {
-            this.__repositoty = new BookingRepository();
-        }
-        #endregion
-
         #region OVERRIDE
         public override void Set_ViewModel() {
             this.FunctionCd = "DEPTREQUESTROOM_LOG";
@@ -77,7 +72,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public override bool Before_SaveCommand() {
-            var _deptRoomLog = this.__editDeptRoomLog;
+            var _deptRoomLog = this.SelectedDeptRoomLog;
             var message = string.Empty;
             if (!ValidatorUtil.IsValid(_deptRoomLog, out message)) {
                 var propertyValue = typeof(Lang).GetProperty(message).GetValue(null, null);
@@ -91,7 +86,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public async override void Run_SaveCommand() {
             // 定義臨時變量，防止異常保存，其他操作把__editDeptRoomLog清空了
-            var _deptRoomLog = this.__editDeptRoomLog;
+            var _deptRoomLog = this.SelectedDeptRoomLog;
             if (_deptRoomLog?.IsBusy == false) {
                 _deptRoomLog.IsBusy = true;
                 var _actionType = _deptRoomLog.RowId > 0 ? 'U' : 'I';
@@ -116,8 +111,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public override bool Before_DelCommand() {
-            if (this.__editDeptRoomLog?.RowId <= 0) {
-                this.DeptRoomLogLst.Remove(this.__editDeptRoomLog);
+            if (this.SelectedDeptRoomLog?.RowId <= 0) {
+                this.DeptRoomLogLst.Remove(this.SelectedDeptRoomLog);
 
                 return false;
             }
@@ -127,7 +122,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public async override void Run_DelCommand() {
             // 定義臨時變量，防止異常保存，其他操作把__editDeptRoomLog清空了
-            var _deptRoomLog = this.__editDeptRoomLog;
+            var _deptRoomLog = this.SelectedDeptRoomLog;
             if (_deptRoomLog?.IsBusy == false) {
                 _deptRoomLog.IsBusy = true;
                 var _rp = await Task.Run(() => this.SaveDeptReqRoomLog(_deptRoomLog, 'D'));
@@ -158,8 +153,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         #region EVENT FUNCTIONS
         public void OnLoaded(object sender, RoutedEventArgs e) {
-            this.StatusLst.Clear();
-            this.StatusLst.AddRange(RequestRoomStatusLst.Get());
+            this.RequestRoomStatusLst.Clear();
+            this.RequestRoomStatusLst.AddRange(Helper.OptionLst.RequestRoomStatusLst.Get());
         }
 
         public void Search(string agentCodeIn) {
@@ -170,8 +165,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-
-        public void CreateDeptRoomLog(string agentCodeIn) {
+        public void AddDeptRoomLog(string agentCodeIn) {
             if (string.IsNullOrWhiteSpace(agentCodeIn)) {
                 ShowMessage(DialogType.Error, string.Format(Lang.msgNullEmptyOrWhiteSpaceError, Lang.txtAgentCodeInTitle));
             } else {
@@ -179,23 +173,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        public void SaveDeptRoomLog(DeptRoomLogModel deptRoomlog) {
-            this.__editDeptRoomLog = deptRoomlog;
-        }
-
         public void EditDeptRoomLog(DeptRoomLogModel deptRoomlog) {
             if (deptRoomlog?.IsEditabled == true) {
                 deptRoomlog.IsEdit = true;
 
+                // 保存一份備份，留待Click Cancel Button時恢復舊數據
                 var copyDeptRoomLog = new DeptRoomLogModel();
                 RollsMary.Share.Utils.CopyClassProperties(deptRoomlog, ref copyDeptRoomLog);
                 this.__editdeptRoomLogHistory.Add(copyDeptRoomLog);
-
             }
-        }
-
-        public void DeleteDeptRoomLog(DeptRoomLogModel deptRoomlog) {
-            this.__editDeptRoomLog = deptRoomlog;
         }
 
         public void CancelEditDeptRoomLog(DeptRoomLogModel deptRoomlog) {
@@ -217,17 +203,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                         deptRoomlog.IsEdit = false;
                     } else {
-                        this.SaveDeptRoomLog(deptRoomlog);
+                        this.SelectedDeptRoomLog = deptRoomlog;
                         this.DeptRoomLogSaveCommand.Execute(deptRoomlog);
                     }
                 }
             }
         }
-
-
         #endregion
 
-        #region LOADDATA
+        #region LOAD DATA
         private async void LoadData(DeptRoomLogModel deptRoomLog, long deptRoomLogRid) {
             var _rp = await Task.Run(() => this.LoadDeptReqRoomLogByRowId(deptRoomLogRid));
             if (_rp?.msg == "OK") {
@@ -263,8 +247,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
                 () => Parallel.Invoke(
-                    () => _logRp = this.LoadDeptReqRoomLog(agentCodeIn, 1, 100),
-                    () => _roomRp = this.LoadDeptRequestRoomLst(agentCodeIn, 1, 100)
+                    () => _logRp = this.LoadDeptReqRoomLog(agentCodeIn, 1, int.MaxValue),
+                    () => _roomRp = this.LoadDeptRequestRoomLst(agentCodeIn, 1, int.MaxValue)
                 ),
                 () => {
                     this.LoadDeptReqRoomLogCallback(_logRp);
@@ -399,10 +383,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void SetDeptRoomLogModel(ref DeptRoomLogModel deptRoomLog, GetDeptReqRoomLogByRowIdResult result) {
             if (result != null) {
-                var _remarkDt = result.wRemarkDt.TryParse<DateTime>();
-
                 if (deptRoomLog == null)
                     deptRoomLog = new DeptRoomLogModel();
+
+                var _remarkDt = result.wRemarkDt.TryParse<DateTime>();
 
                 deptRoomLog.AgentCodeIn = result.wAgentCodeIn;
                 deptRoomLog.Remark = result.wRemark;

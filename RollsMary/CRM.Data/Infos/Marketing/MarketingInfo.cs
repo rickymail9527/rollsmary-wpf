@@ -15,260 +15,7 @@ namespace CRM.Data.Infos.Marketing {
         private string rollsMaryConnectionString = CRM.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string crmdocConnectionString = CRM.Data.Properties.Settings.Default.CRM_DocConnectionString;
 
-        #region ParentChild             
-
-        public List<SetParentChildResult> SetParentChild(SetParentChildRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetParentChildResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetParentChildResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetParentChild(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-        #endregion
-
-        #region 場館日誌      
-        public List<SetDiaryResult> SetDiary(SetDiaryRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetDiaryResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetDiaryResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetDiary(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        #endregion
-
-        #region 工作場所管理
-        public List<SetCounterResult> SetCounter(SetCounterRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetCounterResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-
-                    System.Text.StringBuilder sb = new System.Text.StringBuilder();
-                    sb.AppendLine("<DataSet>");
-                    sb.AppendLine("<Record ");
-                    sb.AppendLine(string.Format("RowID=\"{0}\"", pRt.pLst.FirstOrDefault().RowID));
-                    sb.AppendLine(string.Format("wCompNo=\"{0}\"", pRt.pLst.FirstOrDefault().wCompNo));
-                    sb.AppendLine(string.Format("wCountryCode=\"{0}\"", pRt.pLst.FirstOrDefault().wCountryCode));
-                    sb.AppendLine(string.Format("wCurrCode=\"{0}\"", pRt.pLst.FirstOrDefault().wCurrCode));
-                    sb.AppendLine(string.Format("wHotelRID=\"{0}\"", pRt.pLst.FirstOrDefault().wHotelRID));
-                    sb.AppendLine(string.Format("wLineGrp=\"{0}\"", pRt.pLst.FirstOrDefault().wLineGrp));
-                    sb.AppendLine(string.Format("wName=\"{0}\"", pRt.pLst.FirstOrDefault().wName));
-                    sb.AppendLine(string.Format("wRemark=\"{0}\"", pRt.pLst.FirstOrDefault().wRemark));
-                    sb.AppendLine(string.Format("wRoomID=\"{0}\"", pRt.pLst.FirstOrDefault().wRoomID));
-                    sb.AppendLine(string.Format("wSearchKey=\"{0}\"", pRt.pLst.FirstOrDefault().wSearchKey));
-                    sb.AppendLine(string.Format("wStatus=\"{0}\"", pRt.pLst.FirstOrDefault().wStatus));
-                    sb.AppendLine(string.Format("wUpdBy=\"{0}\"", pRt.pLst.FirstOrDefault().wUpdBy));
-                    sb.AppendLine(" />");
-                    sb.AppendLine("</DataSet>");
-                    string _pXMLStr = sb.ToString();
-
-                    XElement pXML = null;
-                    //string _pXMLStr = Transform.ToXML<SetCounterResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetCounter(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public List<SetCounterDtlResult> SetCounterDtl(SetCounterDtlRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetCounterDtlResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-
-                    System.Text.StringBuilder sb = new System.Text.StringBuilder();
-                    sb.AppendLine("<DataSet>");
-                    sb.AppendLine("<Record ");
-                    sb.AppendLine(string.Format("RowID=\"{0}\"", pRt.pLst.FirstOrDefault().RowID));
-                    sb.AppendLine(string.Format("wCounterRID=\"{0}\"", pRt.pLst.FirstOrDefault().wCounterRID));
-                    sb.AppendLine(string.Format("wDepartmentRID=\"{0}\"", pRt.pLst.FirstOrDefault().wDepartmentRID));
-                    sb.AppendLine(string.Format("wContactMethod=\"{0}\"", pRt.pLst.FirstOrDefault().wContactMethod));
-                    sb.AppendLine(string.Format("wContact=\"{0}\"", pRt.pLst.FirstOrDefault().wContact));
-                    sb.AppendLine(string.Format("wSMSType=\"{0}\"", pRt.pLst.FirstOrDefault().wSMSType));
-                    sb.AppendLine(string.Format("wCName=\"{0}\"", pRt.pLst.FirstOrDefault().wCName));
-                    sb.AppendLine(string.Format("wEName=\"{0}\"", pRt.pLst.FirstOrDefault().wEName));
-                    sb.AppendLine(string.Format("wJapanName=\"{0}\"", pRt.pLst.FirstOrDefault().wJapanName));
-                    sb.AppendLine(string.Format("wKoreaName=\"{0}\"", pRt.pLst.FirstOrDefault().wKoreaName));
-                    sb.AppendLine(string.Format("wThaiName=\"{0}\"", pRt.pLst.FirstOrDefault().wThaiName));
-                    sb.AppendLine(string.Format("wStatus=\"{0}\"", pRt.pLst.FirstOrDefault().wStatus));
-                    sb.AppendLine(string.Format("wUpdBy=\"{0}\"", pRt.pLst.FirstOrDefault().wUpdBy));
-                    sb.AppendLine(" />");
-                    sb.AppendLine("</DataSet>");
-                    string _pXMLStr = sb.ToString();
-
-                    XElement pXML = XDocument.Parse(_pXMLStr).Root;
-
-                    //XElement pXML = null;
-                    //string _pXMLStr = Transform.ToXML<SetCounterDtlResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetCounterDtl(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        #endregion
-
-        #region 交更記錄
-
-        public List<SetCounterShiftResult> SetCounterShift(SetCounterShiftRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetCounterShiftResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetCounterShiftResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetCounterShift(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-        #endregion
-
-        #region 部門更期管理     
-        public List<SetDeptShiftResult> SetDeptShift(SetDeptShiftRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetDeptShiftResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetDeptShiftResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetDeptShift(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-        #endregion
-
-        #region 股東上/下線 服務管理        
-        public List<SetAgentRequestSetResult> SetAgentRequestSet(SetAgentRequestSetRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetAgentRequestSetResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetAgentRequestSetResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetAgentRequestSet(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-        #endregion
-
-        #region 戶口會藉部相關資料管理
-
-        public List<SetAgentMembershipInfoResult> SetAgentMembershipInfo(SetAgentMembershipInfoRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetAgentMembershipInfoResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetAgentMembershipInfoResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetAgentMembershipInfo(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        #endregion
-
-        #region 工作日誌管理      
-
-        public List<SetWorkDiaryResult> SetWorkDiary(SetWorkDiaryRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetWorkDiaryResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetWorkDiaryResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetWorkDiary(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
+        #region 工作日誌管理
         public List<GetTaskSheetLst_Base_MarketingResult> GetTaskSheetLst_Base(GetTaskSheetLst_BaseRt pRt, ref string pMsg) {
             List<GetTaskSheetLst_Base_MarketingResult> _rtnLst = null;
             try {
@@ -287,37 +34,13 @@ namespace CRM.Data.Infos.Marketing {
 
         #endregion
 
-        #region 客人/授權人喜好表記錄管理             
-
-        public List<SetAuthCustHabitResult> SetAuthCustHabit(SetAuthCustHabitRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetAuthCustHabitResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetAuthCustHabitResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetAuthCustHabit(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetAuthCustHabit", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-        #endregion
-
         #region 約會管理
         public List<GetContactTranLstResult> GetContactTranLst(GetContactTranLstRt pRt, ref string pMsg) {
             List<GetContactTranLstResult> _rtnList = null;
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetContactTranLst(pRt.pDeptCd, pRt.pCategoryCd, pRt.pContactStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pUpdBy, pRt.pAgentCodeIn, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetContactTranLst(pRt.pDeptCd, pRt.pCategoryCd, pRt.pContactStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pUpdBy, pRt.pAgentCodeIn, pRt.pUsrRid, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -514,36 +237,13 @@ namespace CRM.Data.Infos.Marketing {
         }
         #endregion
 
-        #region 客人/授權人之間的關係記錄       
-        public List<SetAuthCustRelationshipResult> SetAuthCustRelationship(SetAuthCustRelationshipRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetAuthCustRelationshipResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetAuthCustRelationshipResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetAuthCustRelationship(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-        #endregion
-
         #region 節目管理
         public List<GetCorpEventLstResult> GetCorpEventLst(GetCorpEventLstRt pRt, ref string pMsg) {
             List<GetCorpEventLstResult> _rtnLst = null;
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetCorpEventLst(pRt.pEventName, pRt.pDateFrom, pRt.pDateTo, pRt.pEventType, pRt.pStatus, pRt.pLangCd, pRt.pPageSize, pRt.pPageNum).ToList();
+                    _rtnLst = _dc.GetCorpEventLst(pRt.pAgentCodeIn, pRt.pEventName, pRt.pDateFrom, pRt.pDateTo, pRt.pEventType, pRt.pEventSubType, pRt.pStatus, pRt.pLangCd, pRt.pPageSize, pRt.pPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
@@ -759,23 +459,6 @@ namespace CRM.Data.Infos.Marketing {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
-            }
-        }
-
-        public byte[] GetRptGift(GetRptGiftRt pRt, out string pMsg) {
-            try {
-                using (var dc = new MarketingDataContext(connectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    var rltLst = dc.GetRptGift(pRt.pAgentCodeIn, pRt.pDateFrom, pRt.pDateTo, pRt.pReqCounterRid, pRt.pType, pRt.pDeptCd, pRt.pReasonCd, pRt.pIsReceived, pRt.pStatus, pRt.bLangCd).ToArray();
-                    string msg = null;
-                    var buffer = new GiftReport().Export(rltLst, ref msg);
-                    pMsg = msg ?? "OK";
-                    return buffer;
-                }
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("GetRptGift", e);
-                return null;
             }
         }
 
@@ -1042,51 +725,18 @@ namespace CRM.Data.Infos.Marketing {
         }
         #endregion
 
-        public List<GetRoomBookingDetailsResult> GetRoomBookingDetails(GetRoomBookingDetailsRt pRt, ref string pMsg) {
-            List<GetRoomBookingDetailsResult> _rtnList = null;
+        public GetRoomBookingRefNoForMarketingResult GetRoomBookingRefNoForMarketing(GetRoomBookingRefNoForMarketingRt pRt, ref string pMsg) {
+            GetRoomBookingRefNoForMarketingResult _rtnList = new GetRoomBookingRefNoForMarketingResult();
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    string _pXMLStr;
-
-                    XElement _debitCounterRidXML = null;
-                    if (pRt.pDebitCounterRidXML != null) {
-                        _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
-                        _debitCounterRidXML = XElement.Parse(_pXMLStr);
-                    }
-
-                    XElement _bookingStatusXML = null;
-                    if (pRt.pBookingStatusXML != null) {
-                        _pXMLStr = Transform.ToXML(pRt.pBookingStatusXML).InnerXml;
-                        _bookingStatusXML = XElement.Parse(_pXMLStr);
-                    }
-
-                    _rtnList = _dc.GetRoomBookingDetails(pRt.pOrderNo, pRt.pFromDt, pRt.pToDt, _debitCounterRidXML, pRt.pHotelRid, pRt.pDebitAgentCodeIn, pRt.pReqAgentCodeIn, pRt.pReqDeptCode,
-                        pRt.pFollowUpDeptCode, pRt.pAssBookerTel, pRt.pRoomRid, pRt.pRoomNo, pRt.pGetKeyMethod, pRt.pHasClientGetKey, pRt.pGetKeyPasscode, pRt.pCheckOutDt, pRt.pHotelBookingRID, pRt.pRoomBookingRID,
-                        pRt.pTravelPkgRid, pRt.pRefNo, pRt.pCounterRid, pRt.pConfirmationNo, pRt.pIsExtension, pRt.pIsConsigned, pRt.pCallCustomer, pRt.pQuickCollectKey, pRt.pIsCleaning, pRt.pNoteRemark,
-                        pRt.pWarmReminderSMS, pRt.pIsConnectedRoom, pRt.pRoomSMSSent, pRt.pSameFloor, pRt.pHasStaffGetKey, _bookingStatusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetRoomBookingRefNoForMarketing(pRt.pBookingRid).FirstOrDefault();
                 }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("Marketing - GetRoomBookingDetails", _ex);
-                throw;
-            }
-        }
-
-        public GetBookingRoomByBookingRidResult GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt pRt, ref string pMsg) {
-            GetBookingRoomByBookingRidResult _rtnList = new GetBookingRoomByBookingRidResult();
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBookingRoomByBookingRid(pRt.pBookingRid).FirstOrDefault();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetBookingRoomByBookingRid", _ex);
+                AcsUtils.WriteEvtLog("GetRoomBookingRefNoForMarketing", _ex);
                 throw new Exception(_ex.Message);
             }
         }

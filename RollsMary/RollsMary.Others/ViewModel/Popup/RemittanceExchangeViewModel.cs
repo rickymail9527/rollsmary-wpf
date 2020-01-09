@@ -6,6 +6,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using RollsMary.Share.Models.SUNERP_EX;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -30,7 +31,7 @@ namespace RollsMary.Others.ViewModel.Popup {
 
         public override void Set_ViewModel() {
 
-            FunctionCd = ViewModelCode.REMITTANCETRAN_EXCHANGE;
+            FunctionCd = ViewModelCode.SUNERP_REMITTANCE_EXCHANGE_CONFIRM;
             ModuleTitle = Lang.typeRemittanceTran_EXLst_Core;
             TitleName = Lang.typeRemittanceTran_EXLst_Core;
 
@@ -46,10 +47,12 @@ namespace RollsMary.Others.ViewModel.Popup {
                     bCageCodeIn = LoginInfo.wCageCodeIn,
                     bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
                     bMainCounter = LoginInfo.wCounterMain,
-                    pRowID = ((EditRemittanceTranMessage)ParamIn).RowId,
+                    pData = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).SubList.ToArray(), 
                     pUpdBy = ((EditRemittanceTranMessage)ParamIn).pUpdBy,
                     pAuthBy = 0,
-                    pTryRun = 'Y'
+                    pTryRun = 'Y',
+                    pIsCancel = 'N',
+                    pIsReserved = 'N'
                 });
 
             if (_u.ErrCode == 0) {
@@ -138,6 +141,12 @@ namespace RollsMary.Others.ViewModel.Popup {
         public Visibility VisShowInternalTran { get { return _VisShowInternalTran; } set { Set(() => VisShowInternalTran, ref _VisShowInternalTran, value); } }
 
 
+        public override bool Before_SaveCommand() {
+            __PageAgentCodeIn = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).AgentCodeIn;
+            Set_FunctionEvent("TranTypeRecStatus", ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).TranTypeRecStatus, typeof(string));
+
+            return base.Before_SaveCommand();
+        }
 
         public override void Run_SaveCommand() {
             try {
@@ -150,10 +159,11 @@ namespace RollsMary.Others.ViewModel.Popup {
                     bCageCodeIn = LoginInfo.wCageCodeIn,
                     bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
                     bMainCounter = LoginInfo.wCounterMain,
-                    pRowID = ((EditRemittanceTranMessage)ParamIn).RowId,
+                    pData = ((GetRemittanceTranExchangeHeaderModel)((EditRemittanceTranMessage)ParamIn).bData).SubList.ToArray(),
                     pUpdBy = UpdateUserRid ?? 0,
                     pAuthBy = UpdateAuthRid ?? 0,
-                    pTryRun = 'N'
+                    pTryRun = 'N',
+                    pIsCancel = 'N'
                 });
 
                 if (_u.ErrCode == 0) {

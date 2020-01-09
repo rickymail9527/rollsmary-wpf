@@ -37,8 +37,6 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<BookingAirTicketDtlViewModel>();
                 SimpleIoc.Default.Register<BookingHeliDtlViewModel>();
                 SimpleIoc.Default.Register<BookingPrivatePlaneDtlViewModel>();
-                SimpleIoc.Default.Register<HotelAllotmentDailyRecordLstViewModel>();
-                SimpleIoc.Default.Register<HotelAllotmentDailyRecordDtlViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestLstViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestDtlViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestAssignViewModel>();
@@ -79,6 +77,7 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<CashTransferDtlViewModel>();
                 SimpleIoc.Default.Register<UcCashTransferViewModel>();
                 SimpleIoc.Default.Register<UcRelatedCashTransferViewModel>();
+                SimpleIoc.Default.Register<ReqBookingManagementViewModel>();
             } else {
                 SimpleIoc.Default.Register<IBookingRepository, BookingRepository>();
                 SimpleIoc.Default.Register<FerryTicketsAllotmentViewModel>();
@@ -99,8 +98,6 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<BookingAirTicketDtlViewModel>();
                 SimpleIoc.Default.Register<BookingHeliDtlViewModel>();
                 SimpleIoc.Default.Register<BookingPrivatePlaneDtlViewModel>();
-                SimpleIoc.Default.Register<HotelAllotmentDailyRecordLstViewModel>();
-                SimpleIoc.Default.Register<HotelAllotmentDailyRecordDtlViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestLstViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestDtlViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestAssignViewModel>();
@@ -141,6 +138,7 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<CashTransferDtlViewModel>();
                 SimpleIoc.Default.Register<UcCashTransferViewModel>();
                 SimpleIoc.Default.Register<UcRelatedCashTransferViewModel>();
+                SimpleIoc.Default.Register<ReqBookingManagementViewModel>();
             }
 
         }
@@ -400,33 +398,15 @@ namespace CRM.Booking.ViewModel {
 
         #endregion
 
-        #region HotelAllotmentDailyRecord
-
-        internal static HotelAllotmentDailyRecordLstViewModel HotelAllotmentDailyRecordLstViewMain(string pKey) {
-            string _key = Func.Get_RealKey<HotelAllotmentDailyRecordLstViewModel>(pKey);
-            HotelAllotmentDailyRecordLstViewModel _vm = ServiceLocator.Current.GetInstance<HotelAllotmentDailyRecordLstViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
-        internal static HotelAllotmentDailyRecordDtlViewModel HotelAllotmentDailyRecordDtlViewMain(string pKey) {
-            string _key = Func.Get_RealKey<HotelAllotmentDailyRecordDtlViewModel>(pKey);
-            HotelAllotmentDailyRecordDtlViewModel _vm = ServiceLocator.Current.GetInstance<HotelAllotmentDailyRecordDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
-        #endregion
-
         #region RoomAllotmentDailyRecord
-        internal static RoomAllotmentDailyRecordLstViewModel RoomAllotmentDailyRecordLstViewMain(string pKey) {
+        internal static RoomAllotmentDailyRecordLstViewModel RoomAllotmentDailyLstViewMain(string pKey) {
             string _key = Func.Get_RealKey<RoomAllotmentDailyRecordLstViewModel>(pKey);
             RoomAllotmentDailyRecordLstViewModel _vm = ServiceLocator.Current.GetInstance<RoomAllotmentDailyRecordLstViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
 
-        internal static RoomAllotmentDailyRecordDtlViewModel RoomAllotmentDailyRecordDtlViewMain(string pKey) {
+        internal static RoomAllotmentDailyRecordDtlViewModel RoomAllotmentDailyDtlViewMain(string pKey) {
             string _key = Func.Get_RealKey<RoomAllotmentDailyRecordDtlViewModel>(pKey);
             RoomAllotmentDailyRecordDtlViewModel _vm = ServiceLocator.Current.GetInstance<RoomAllotmentDailyRecordDtlViewModel>(_key);
             _vm.TypeKey = _key;
@@ -529,9 +509,6 @@ namespace CRM.Booking.ViewModel {
             return _vm;
         }
         #endregion
-
-
-
 
         #region TravelPackage
         internal static BookingTravelPackageDtlViewModel BookingTravelPackageDtlViewMain(string pKey) {
@@ -657,6 +634,13 @@ namespace CRM.Booking.ViewModel {
         }
         #endregion
 
+        internal static ReqBookingManagementViewModel ReqBookingManagement(string pKey) {
+            string _key = Func.Get_RealKey<ReqBookingManagementViewModel>(pKey);
+            ReqBookingManagementViewModel _vm = ServiceLocator.Current.GetInstance<ReqBookingManagementViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         /// <summary>
         /// Cleans up all the resources.
@@ -679,8 +663,6 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Unregister<BookingAirTicketDtlViewModel>();
             SimpleIoc.Default.Unregister<BookingHeliDtlViewModel>();
             SimpleIoc.Default.Unregister<BookingPrivatePlaneDtlViewModel>();
-            SimpleIoc.Default.Unregister<HotelAllotmentDailyRecordLstViewModel>();
-            SimpleIoc.Default.Unregister<HotelAllotmentDailyRecordDtlViewModel>();
             SimpleIoc.Default.Unregister<HotelBookingRequestLstViewModel>();
             SimpleIoc.Default.Unregister<HotelBookingRequestDtlViewModel>();
             SimpleIoc.Default.Unregister<HotelBookingRequestAssignViewModel>();
@@ -720,6 +702,7 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Unregister<CashTransferDtlViewModel>();
             SimpleIoc.Default.Unregister<UcCashTransferViewModel>();
             SimpleIoc.Default.Unregister<UcRelatedCashTransferViewModel>();
+            SimpleIoc.Default.Unregister<ReqBookingManagementViewModel>();
         }
     }
 }

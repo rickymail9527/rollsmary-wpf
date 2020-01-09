@@ -7,6 +7,9 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentScheduleByDate] (
 		EXEC [apiGet].[SUNCRM_GetAgentScheduleByDate] '1000031235', '2017-03-30', '2017-04-01', 0, ''
 		EXEC [apiGet].[SUNCRM_GetAgentScheduleByDate] '1000014029', '2017-12-08', '2017-12-08', 0, ''
 		EXEC [apiGet].[SUNCRM_GetAgentScheduleByDate] '5000029704', '2012-12-13', '2012-12-16', 0, ''
+		EXEC [apiGet].[SUNCRM_GetAgentScheduleByDate] '1000010180', '2016-12-13', '2018-12-16', 0, ''
+
+		EXEC [apiGet].[SUNCRM_GetAgentScheduleByDate] '1000010180', '2018-07-01', '2018-08-01', 0, ''
 	*/
     @pAgentCodeIn		VARCHAR(14),
 	@pFmDate			DATETIME2(7),
@@ -16,6 +19,7 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentScheduleByDate] (
 )
 AS
 BEGIN
+	SET NOCOUNT ON;
 	 --DBML
 	
 	--DECLARE @sTmpRtn AS TABLE (
@@ -118,6 +122,39 @@ BEGIN
 		wBookingRid				BIGINT
 	)
 
+	;WITH cteCustWinLossData AS (
+		SELECT 
+			(CASE WHEN (ISNULL(ecwlt.wBatchNo,'') = '') THEN ecwlt.RowID ELSE CAST(ecwlt.wBatchNo AS BIGINT) END) AS wRelateCustWLTranRID,
+			MAX(ecwlt.wCustName) AS wCustName,
+			MAX(wAgentType) AS wAgentType,
+			MIN(ecwlt.wRealStartTime) AS wRealStartTime,
+			MAX(ecwlt.wRealEndTime) AS wRealEndTime,
+			MAX(ecwlt.wCurrCode) AS wCurrCode,
+			MAX(ecwlt.wRollTranNo) AS wRollTranNo,
+			MAX(ecwlt.wCompNo) AS wCompNo
+		FROM dbo.eCustWinLossTran ecwlt
+		INNER JOIN dbo.eRollTran ert ON ert.wTranNo = ecwlt.wRollTranNo
+		where ert.wAgentCodeIn = @pAgentCodeIn
+		GROUP BY (CASE WHEN (ISNULL(ecwlt.wBatchNo,'') = '') THEN ecwlt.RowID ELSE CAST(ecwlt.wBatchNo AS BIGINT) END)
+	)
+	SELECT 
+		ecwlt.wRelateCustWLTranRID AS wRelateCustWLTranRID,
+		MAX(ecwlt.wCustName) AS wCustName,
+		t.wDate AS wDate,
+		MAX(wAgentType) AS wAgentType,
+		MIN(ecwlt.wRealStartTime) AS wRealStartTime,
+		MAX(ecwlt.wRealEndTime) AS wRealEndTime,
+		MAX(ecwlt.wCurrCode) AS wCurrCode,
+		MAX(ecwlt.wRollTranNo) AS wRollTranNo,
+		MAX(ecwlt.wCompNo) AS wCompNo
+	INTO #sTempCustWinLossList
+	FROM @sTmpDateList t
+	INNER JOIN cteCustWinLossData ecwlt
+		ON t.wDate BETWEEN CAST(ecwlt.wRealStartTime AS DATE) AND CAST(ISNULL(ecwlt.wRealEndTime, GETDATE()) AS DATE)
+	WHERE DATEDIFF(DAY, ecwlt.wRealStartTime, @pFmDate) < 100
+	GROUP BY ecwlt.wRelateCustWLTranRID ,
+		t.wDate
+	/*
 	SELECT 
 		(CASE WHEN (ISNULL(ecwlt.wRelateCustWLTranRID,0) = 0) THEN ecwlt.RowID ELSE ecwlt.wRelateCustWLTranRID END) AS wRelateCustWLTranRID,
 		MAX(ecwlt.wCustName) AS wCustName,
@@ -134,10 +171,10 @@ BEGIN
 		ON t.wDate BETWEEN CAST(ecwlt.wRealStartTime AS DATE) AND CAST(ISNULL(ecwlt.wRealEndTime, GETDATE()) AS DATE)
 	INNER JOIN dbo.eRollTran ert ON ert.wTranNo = ecwlt.wRollTranNo
 	where ert.wAgentCodeIn = @pAgentCodeIn
-	--AND CAST(ecwlt.wRealStartTime AS DATE) >= @pFmDate AND CAST(ISNULL(ecwlt.wRealEndTime, GETDATE()) AS DATE) <= @pToDate
+	AND CAST(ecwlt.wRealStartTime AS DATE) >= @pFmDate AND CAST(ISNULL(ecwlt.wRealEndTime, GETDATE()) AS DATE) <= @pToDate
 	GROUP BY (CASE WHEN (ISNULL(ecwlt.wRelateCustWLTranRID,0) = 0)  THEN ecwlt.RowID ELSE ecwlt.wRelateCustWLTranRID END),
 		t.wDate
-	
+	*/
 	;WITH cteCustWinLossTotalSum
 	AS (
 		SELECT ecwlt.wRelateCustWLTranRID,
@@ -152,7 +189,8 @@ BEGIN
 	), cteCustWinLossTran AS (
 		SELECT cwlt.RowID, cwlt.wDate, cwlt.wRelateCustWLTranRID
 		FROM dbo.eCustWinLossTran cwlt
-		WHERE cwlt.wDate BETWEEN @pFmDate AND @pToDate
+		--WHERE cwlt.wDate BETWEEN @pFmDate AND @pToDate --這種get法有問題，可以看例子OP#20576
+		WHERE ((cwlt.wRealStartTime BETWEEN @pFmDate AND @pToDate) OR (ISNULL(cwlt.wRealEndTime,GETDATE()) BETWEEN @pFmDate AND @pToDate)) --OP#20576 fixed data
 	), cteCustWinLoss AS (
 		SELECT ccl.wRelateCustWLTranRID, MAX(CASE WHEN cwlt.wDate = ccwlts.wLastDate THEN cwlt.RowID ELSE ccl.wRelateCustWLTranRID END) AS 
 			wLastRowID
@@ -227,7 +265,8 @@ BEGIN
 	), cteCustWinLossTran AS (
 		SELECT cwlt.RowID, cwlt.wDate, cwlt.wRelateCustWLTranRID, cwlt.wWinLoss, cwlt.wRollingAmt
 		FROM dbo.eCustWinLossTran cwlt
-		WHERE cwlt.wDate BETWEEN @pFmDate AND @pToDate
+		--WHERE cwlt.wDate BETWEEN @pFmDate AND @pToDate --這種get法有問題，可以看例子OP#20576
+		WHERE ((cwlt.wRealStartTime BETWEEN @pFmDate AND @pToDate) OR (ISNULL(cwlt.wRealEndTime,GETDATE()) BETWEEN @pFmDate AND @pToDate)) --OP#20576 fixed data
 	), cteCustWinLoss AS (
 		SELECT ccl.wRelateCustWLTranRID, SUM(cwlt.wWinLoss) AS wWinLoss, SUM(CASE WHEN cwlt.wDate = ccwlts.wLastDate THEN cwlt.wRollingAmt ELSE 0 END) AS wRollingAmt
 		FROM cteCustList ccl
@@ -275,10 +314,12 @@ BEGIN
 		CONCAT(N'客人：', ecwlt.wCustName, CHAR(10),
 			   N'本場身份：', CASE WHEN (ecwlt.wAgentType = 'AGENT') THEN N'代理' WHEN (ecwlt.wAgentType = 'GAMBLERS') THEN N'玩家' ELSE N'' END, CHAR(10),
 			   --N'本金備註 : ', ISNULL(lcwlt.wCapitalRemark, ''), CHAR(10),
-			   N'本金 : ', ISNULL(ccwlcrs.wCapitalStr, ''), CHAR(10),
-			   N'離檯 : ', ISNULL(ccwllrs.wLeaveStr, ''), CHAR(10),
-			   N'上下數：', CAST(CAST(ISNULL(ccwl.wWinLoss * (-1) / 10000, 0) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10), --2018-03-01 OP#16857 API 所有相關Winloss數據的資料, 結果都需要乘 (-1) 
-			   N'轉碼 : ', CAST(CAST((CASE WHEN ISNULL(ccwl.wRollingAmt / 10000, 0) <> 0 THEN ISNULL(ccwl.wRollingAmt / 10000, 0) ELSE (ISNULL(ert.wRolling,0) / 10000) * ISNULL(ccp.wFxRate,1) END) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10)
+			   N'本金：', ISNULL(ccwlcrs.wCapitalStr, ''), CHAR(10),
+			   N'離檯：', ISNULL(ccwllrs.wLeaveStr, ''), CHAR(10),
+			   --N'上下數：', CAST(CAST(ISNULL(ccwl.wWinLoss * (-1) / 10000, 0) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10), --2018-03-01 OP#16857 API 所有相關Winloss數據的資料, 結果都需要乘 (-1) 
+			   --CASE WHEN ISNULL(ccwl.wWinLoss,0) >0 THEN N'客人贏錢：' WHEN ISNULL(ccwl.wWinLoss,0) < 0 THEN N'客人輸錢：' ELSE N'' END, CHAR(10),
+			   N'上下數：',CASE WHEN ISNULL(ccwl.wWinLoss,0) >0 THEN N'客上' WHEN ISNULL(ccwl.wWinLoss,0) < 0 THEN N'客下'  ELSE N'' END,CAST(CAST(ABS(ISNULL(ccwl.wWinLoss / 10000.0, 0)) as DECIMAL(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode,CHAR(10), --2018-09-14 OP#21893,  上下數部份顯示修正
+			   N'轉碼：', CAST(CAST((CASE WHEN ISNULL(ccwl.wRollingAmt / 10000, 0) <> 0 THEN ISNULL(ccwl.wRollingAmt / 10000, 0) ELSE (ISNULL(ert.wRolling,0) / 10000) * ISNULL(ccp.wFxRate,1) END) as decimal(18,2)) AS NVARCHAR(20)), ecwlt.wCurrCode, CHAR(10)
 			  ),
 		CASE WHEN (ert.wStatus = 'O') THEN N'在場' ELSE N'離場' END,
 		CASE WHEN (mc.wLocationGrp = 'mac01') THEN N'MFM' 
@@ -304,6 +345,7 @@ BEGIN
 	ON ert.wCurrCode = ccp.wToCurrCode AND ert.wChipCode = ccp.wChipCode
 	WHERE ert.wAgentCodeIn = @pAgentCodeIn
 	AND ISNULL(ert.wTelbSessionID, 0) = 0
+	--AND CAST(ecwlt.wRealStartTime AS DATE) >= @pFmDate AND CAST(ISNULL(ecwlt.wRealEndTime, GETDATE()) AS DATE) <= @pToDate
 
 	INSERT INTO #sRtnTable
 	        ( wCategoryType ,
@@ -376,14 +418,13 @@ BEGIN
 		AND eac.wContactDateTime BETWEEN @pFmDate AND @pToDate
 
 	-- 送禮
-	BEGIN
+	;WITH cteDepartment AS (
 		SELECT DISTINCT 
 			wDeptCode = wCode,
 			wDeptName = CASE WHEN @pLangCd = 'en-GB' THEN wEName ELSE wCName END
-		INTO #tDepartment
 		FROM dbo.mDepartment
 		WHERE wIsRealDept = 'Y' AND NULLIF(wUserLineGrp, '') IS NULL AND wActive = 'A'
-
+	), cteGift AS (
 		SELECT
 			g.RowID,
 			g.wDate,
@@ -393,13 +434,13 @@ BEGIN
             wRegion = region.wCode,
 			g.wRemark,
 			g.wIsReceived
-		INTO #tGift
 		FROM CRM.dbo.eGift AS g
 		INNER JOIN CRM.dbo.mServiceCounter AS sc ON sc.RowID = g.wReqCounterRid
         LEFT JOIN RollsMary.dbo.mCompany AS c ON c.wCompNo = g.wCompNo
         LEFT JOIN RollsMary.dbo.mLookUp AS region ON region.wTitle = c.wLocationGrp AND region.wType = 'CRM_REGION_MAP'
-		LEFT JOIN #tDepartment AS dep ON dep.wDeptCode = g.wReqDeptCd
+		LEFT JOIN cteDepartment AS dep ON dep.wDeptCode = g.wReqDeptCd
 		WHERE g.wStatus = 'A' AND g.wReqAgentCodeIn = @pAgentCodeIn AND g.wDate BETWEEN @pFmDate AND @pToDate
+	)
 
 		INSERT INTO #sRtnTable
 	        ( wCategoryType ,
@@ -425,20 +466,13 @@ BEGIN
 			CASE WHEN wIsReceived = 'Y' THEN N'已領取' ELSE N'未領取' END,
 			tg.wRegion,
 		    ISNULL(et.wTripTitle, N'')
-		FROM #tGift tg
+		FROM cteGift tg
 		LEFT JOIN dbo.eTripDtl etd
 			ON etd.wTableName = 'eGift'
 				AND tg.RowID = etd.wTableRid
 				AND etd.wStatus = 'A'
 		LEFT JOIN dbo.eTrip et
 			ON et.RowID = etd.wTripRid
-
-		IF OBJECT_ID('tempdb..#tDepartment') IS NOT NULL
-			DROP TABLE #tDepartment;
-
-		IF OBJECT_ID('tempdb..#tGift') IS NOT NULL
-			DROP TABLE #tGift;
-	END;	
 
 	DECLARE @sUseArch VARCHAR(1)
 	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
@@ -569,7 +603,9 @@ BEGIN
 			wEndDateTime = br.wEndtDate, -- 結束日期
 			wCustomer = p.wCName,
 			wBookingStatus = br.wBookingStatus,
-            wRegion = h.wRegion
+            wRegion = h.wRegion,
+			wReqDeptCodeCRM=ISNULL(dep.wDeptCode_CRM,''),
+			wReqUserName=ISNULL(usr.wCName,'')
 		INTO #tHotelResult
 		FROM CRM.dbo.eBookingRoom AS br
 		INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = br.wBookingRid AND br.wStatus = 'A'
@@ -578,6 +614,8 @@ BEGIN
 		LEFT JOIN CRM.dbo.ePassengerDetails AS pd ON pd.wRoomBookingRid = br.RowID AND pd.wStatus = 'A'
 		LEFT JOIN CRM.dbo.mPerson AS p ON p.RowID = pd.wPersonRid
 		LEFT JOIN (SELECT wMap = 1 UNION SELECT wMap = 2) AS map ON hci.wBookingDate = DATEADD(DAY, -1, br.wEndtDate) -- 最後一天的入住記錄拆分成兩條記錄
+		LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+		LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 		WHERE br.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND br.wEndtDate != '0001-01-01'
 			AND eb.wReqAgentCodeIn = @pAgentCodeIn
 			AND (CASE WHEN map.wMap = 2 THEN br.wEndtDate ELSE hci.wBookingDate END) BETWEEN @pFmDate AND @pToDate
@@ -598,7 +636,10 @@ BEGIN
 															AND wHotelName = rhr.wHotelName
 															AND wDate = rhr.wDate
 															AND wStartDateTime = rhr.wStartDateTime
-															AND wEndDateTime = rhr.wEndDateTime) AS hr
+															AND wEndDateTime = rhr.wEndDateTime
+															AND wReqDeptCodeCRM = rhr.wReqDeptCodeCRM
+															AND wReqUserName = rhr.wReqUserName
+															) AS hr
 								), N'間', ', ', DATEDIFF(DAY, wStartDateTime, wEndDateTime), N'晚', ')',
 								CHAR(10),
 								N'客人:', STUFF((SELECT CASE WHEN ISNULL(hr.wCustomer, '') = '' THEN NULL ELSE CONCAT(', ', hr.wCustomer) END
@@ -610,11 +651,15 @@ BEGIN
 															AND shr.wDate = rhr.wDate
 															AND shr.wStartDateTime = rhr.wStartDateTime
 															AND shr.wEndDateTime = rhr.wEndDateTime
+															AND shr.wReqDeptCodeCRM = rhr.wReqDeptCodeCRM
+															AND shr.wReqUserName = rhr.wReqUserName
 												   ) AS hr 
-												   FOR XML PATH('')), 1, 2, N''))) AS wRemark,
+												   FOR XML PATH('')), 1, 2, N'')
+											,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)      --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”	   
+												   )) AS wRemark,
 				(CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END) AS wStatus
 			FROM #tHotelResult AS rhr
-			GROUP BY wBookingStatus, wHotelName, wDate, wStartDateTime, wEndDateTime
+			GROUP BY wBookingStatus, wHotelName, wDate, wStartDateTime, wEndDateTime,wReqDeptCodeCRM,wReqUserName
 		)
 		INSERT INTO #sRtnTable
 	        ( wCategoryType ,
@@ -663,7 +708,9 @@ BEGIN
 			wEndDateTime = CAST(rout.wArrivalDt AS DATETIME2(0)), -- 抵達時間
 			wBookingStatus = pd.wPassengerBookingStatus,
 			wCustomer = p.wCName,
-            wRegion = CONCAT(da.wCity, ',', aa.wCity)
+            wRegion = CONCAT(da.wCity, ',', aa.wCity),
+			wReqDeptCodeCRM = dep.wDeptCode_CRM,
+			wReqUserName = usr.wCName
 		INTO #tAirTicket
 		FROM CRM.dbo.eBookingAirTicket AS air
 		INNER JOIN CRM.dbo.ePassengerDetails AS pd ON pd.wBookingRid = air.wBookingRid AND pd.wStatus = 'A' AND air.wStatus = 'A'
@@ -673,6 +720,8 @@ BEGIN
 		LEFT JOIN CRM.dbo.mAirport AS da ON da.RowID = rout.wDepartureAirportRid
 		LEFT JOIN CRM.dbo.mAirport AS aa ON aa.RowID = rout.wArrivalAirportRid
 		LEFT JOIN (SELECT wMap = 1 UNION SELECT 2) AS map ON CAST(rout.wTakeOffDt AS DATE) != CAST(rout.wArrivalDt AS DATE) -- 起飛日期和到達日期不是同一天，拆分成兩條數據
+		LEFT JOIN dbo.mDepartment AS dep  ON b.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+		LEFT JOIN dbo.mUsr AS usr ON usr.RowID = b.wReqUserRid
 		WHERE pd.wPassengerBookingStatus NOT IN ('CL', 'UQ', 'RF')
 			AND pd.RowID IS NOT NULL
 			AND b.wReqAgentCodeIn = @pAgentCodeIn
@@ -697,12 +746,16 @@ BEGIN
 												   AND sat.wDate = rat.wDate
 												   AND sat.wStartDateTime = rat.wStartDateTime
 												   AND sat.wEndDateTime = rat.wEndDateTime
+												   AND sat.wReqDeptCodeCRM = rat.wReqDeptCodeCRM
+												   AND sat.wReqUserName = rat.wReqUserName
 											   GROUP BY sat.wCustomer
-											   FOR XML PATH('')), 1, 2, N'')) AS wRemark,
+											   FOR XML PATH('')), 1, 2, N'')
+											    ,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)     --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”
+											   ) AS wRemark,
 				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus,
 				MIN(wRegion) AS wRegion
 			FROM #tAirTicket AS rat
-			GROUP BY wBookingStatus, wRouteTitle, wDate, wStartDateTime, wEndDateTime
+			GROUP BY wBookingStatus, wRouteTitle, wDate, wStartDateTime, wEndDateTime,wReqDeptCodeCRM,wReqUserName
 		)
         
 		INSERT INTO #sRtnTable (
@@ -741,6 +794,107 @@ BEGIN
 		IF OBJECT_ID('tempdb..#tAirTicket') IS NOT NULL
 			DROP TABLE #tAirTicket;
 	END;
+
+	--私人飛機
+	BEGIN
+		SELECT
+			wBookingRid = air.wBookingRid,
+            wRouteTitle = CONCAT(da.wCName, CASE WHEN NULLIF(aa.wCName, '') IS NULL THEN NULL ELSE '->' END, aa.wCName),
+			wDate = CAST((CASE WHEN map.wMap = 2 THEN rout.wArrivalDt ELSE rout.wTakeOffDt END) AS DATE), -- 日程(起飛日期和到達日期不是同一天，第一天是起飛日期，第二天是到達日期)
+			wStartDateTime = CAST(rout.wTakeOffDt AS DATETIME2(0)), -- 起飛時間
+			wEndDateTime = CAST(rout.wArrivalDt AS DATETIME2(0)), -- 抵達時間
+			wBookingStatus = pd.wPassengerBookingStatus,
+			wCustomer = p.wCName,
+            wRegion = CONCAT(da.wCity, ',', aa.wCity),
+			wReqDeptCodeCRM = dep.wDeptCode_CRM,
+			wReqUserName = usr.wCName
+		INTO #tPrivatePlane
+		FROM CRM.dbo.eBookingPrivatePlane AS air
+		INNER JOIN CRM.dbo.ePassengerDetails AS pd ON pd.wBookingRid = air.wBookingRid AND pd.wStatus = 'A' AND air.wStatus = 'A'
+		INNER JOIN CRM.dbo.ePrivatePlaneRouteDtl AS rout ON  rout.wBookingPrivatePlaneRid = air.RowID AND rout.wStatus = 'A'
+		INNER JOIN CRM.dbo.eBooking AS b ON b.RowID = pd.wBookingRid
+		LEFT JOIN CRM.dbo.mPerson AS p ON p.RowID = pd.wPersonRid
+		LEFT JOIN CRM.dbo.mAirport AS da ON da.RowID = rout.wDepartureAirportRid
+		LEFT JOIN CRM.dbo.mAirport AS aa ON aa.RowID = rout.wArrivalAirportRid
+		LEFT JOIN (SELECT wMap = 1 UNION SELECT 2) AS map ON CAST(rout.wTakeOffDt AS DATE) != CAST(rout.wArrivalDt AS DATE) -- 起飛日期和到達日期不是同一天，拆分成兩條數據
+		LEFT JOIN dbo.mDepartment AS dep  ON b.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+		LEFT JOIN dbo.mUsr AS usr ON usr.RowID = b.wReqUserRid
+		WHERE pd.wPassengerBookingStatus NOT IN ('CL', 'UQ', 'RF')
+			AND pd.RowID IS NOT NULL
+			AND b.wReqAgentCodeIn = @pAgentCodeIn
+			AND CAST((CASE WHEN map.wMap = 2 THEN rout.wArrivalDt ELSE rout.wTakeOffDt END) AS DATE) BETWEEN @pFmDate AND @pToDate;
+
+		;WITH cteAirTicketRtnLst AS (
+			SELECT 
+				MIN(wBookingRid) AS wBookingRid,
+				'BOOKING' AS wCategoryType,
+				'PP' AS wCategoryDetailType,
+				wDate AS wDate,
+				wStartDateTime AS wStartDateTime,
+				CASE WHEN wDate = CAST(wEndDateTime AS DATE) THEN wEndDateTime ELSE NULL END AS wEndDateTime,
+				N'私人飛機' AS wCategoryName,
+				wRouteTitle AS wLocationName,
+				CONCAT(N'航班時間：', FORMAT(wStartDateTime, 'M/d HH:mm'), CASE WHEN wDate = CAST(wEndDateTime AS DATE) THEN ' - ' ELSE NULL END, FORMAT(CASE WHEN wDate = CAST(wEndDateTime AS DATE) THEN wEndDateTime ELSE NULL END, 'M/d HH:mm'),
+							   CHAR(10),
+							   N'客人:', STUFF((SELECT CONCAT(', ', sat.wCustomer)
+											   FROM #tPrivatePlane AS sat
+											   WHERE sat.wBookingStatus = rat.wBookingStatus
+												   AND sat.wRouteTitle = rat.wRouteTitle
+												   AND sat.wDate = rat.wDate
+												   AND sat.wStartDateTime = rat.wStartDateTime
+												   AND sat.wEndDateTime = rat.wEndDateTime
+												   AND sat.wReqDeptCodeCRM = rat.wReqDeptCodeCRM
+												   AND sat.wReqUserName = rat.wReqUserName
+											   GROUP BY sat.wCustomer
+											   FOR XML PATH('')), 1, 2, N'')
+											    ,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)     --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”
+											   ) AS wRemark,
+				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus,
+				MIN(wRegion) AS wRegion
+			FROM #tPrivatePlane AS rat
+			GROUP BY wBookingStatus, wRouteTitle, wDate, wStartDateTime, wEndDateTime,wReqDeptCodeCRM,wReqUserName
+		)
+        
+		INSERT INTO #sRtnTable (
+			wCategoryType,
+			wCategoryDetailType,
+			wDate,
+			wStartDateTime,
+			wEndDateTime,
+			wCategoryName,
+			wLocationName,
+			wRemark,
+			wStatus,
+			wRegionLstStr,
+			wTripTitle
+			)
+		SELECT 
+			catr.wCategoryType,
+			catr.wCategoryDetailType,
+			catr.wDate,
+			catr.wStartDateTime,
+			catr.wEndDateTime,
+			catr.wCategoryName,
+			catr.wLocationName,
+			catr.wRemark,
+			catr.wStatus,
+			catr.wRegion,
+		    ISNULL(et.wTripTitle, N'')
+		FROM cteAirTicketRtnLst catr
+		LEFT JOIN dbo.eTripDtl etd
+			ON etd.wTableName = 'eBooking'
+				AND catr.wBookingRid = etd.wTableRid
+				AND etd.wStatus = 'A'
+		LEFT JOIN dbo.eTrip et
+			ON et.RowID = etd.wTripRid
+
+		IF OBJECT_ID('tempdb..#tPrivatePlane') IS NOT NULL
+			DROP TABLE #tPrivatePlane;
+	END;
+
+	
+
+
 	
 	-- 直升機
 	BEGIN
@@ -762,7 +916,9 @@ BEGIN
 						FROM CRM.dbo.ePassengerDetails AS spd
 						INNER JOIN CRM.dbo.mPerson AS p ON p.RowID = spd.wPersonRid AND spd.wBookingRid = heli.wBookingRid AND spd.wStatus = 'A'
 						FOR XML PATH('')), 1, 2, N'') ELSE rp.wCName END,
-			wBookingStatus = CASE WHEN heli.wIsCharteredFlight = 'Y' THEN heli.wBookingStatus ELSE rpd.wPassengerBookingStatus END
+			wBookingStatus = CASE WHEN heli.wIsCharteredFlight = 'Y' THEN heli.wBookingStatus ELSE rpd.wPassengerBookingStatus END,
+			wReqDeptCodeCRM = dep.wDeptCode_CRM,
+			wReqUserName = usr.wCName
 		INTO #tHeliResult
 		FROM CRM.dbo.eBookingHeli AS heli
 		INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = heli.wBookingRid
@@ -770,6 +926,8 @@ BEGIN
 		LEFT JOIN CRM.dbo.mPerson AS rp ON rp.RowID = rpd.wPersonRid
 		LEFT JOIN #tHeliRoute AS hr ON hr.RowID = heli.wRouteRid	-- 大單航線
 		LEFT JOIN #tHeliRoute AS pr ON pr.RowID = rpd.wRouteRid	-- 小單航線
+		LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+		LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 		WHERE (CASE WHEN heli.wIsCharteredFlight = 'Y' THEN heli.wBookingStatus ELSE rpd.wPassengerBookingStatus END) NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND heli.wDepartDt BETWEEN @pFmDate AND @pToDate
 
 		;WITH cteHeliRtnLst AS (
@@ -788,11 +946,15 @@ BEGIN
 											   WHERE shr.wBookingStatus = rhr.wBookingStatus
 												   AND shr.wDateTime = rhr.wDateTime
 												   AND shr.wRouteTitle = rhr.wRouteTitle
+												   AND shr.wReqDeptCodeCRM = rhr.wReqDeptCodeCRM
+													AND shr.wReqUserName = rhr.wReqUserName
 											   GROUP BY shr.wCustomer
-											   FOR XML PATH('')), 1, 2, N'')) AS wRemark,
+											   FOR XML PATH('')), 1, 2, N'')
+											    ,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)     --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”
+											   ) AS wRemark,
 				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus
 			FROM #tHeliResult AS rhr
-			GROUP BY wIsCharteredFlight, wBookingStatus, wDateTime, wRouteTitle
+			GROUP BY wIsCharteredFlight, wBookingStatus, wDateTime, wRouteTitle,wReqDeptCodeCRM,wReqUserName
 		)
 		INSERT INTO #sRtnTable (
 			wCategoryType,
@@ -986,10 +1148,14 @@ BEGIN
 				wDateTime = CAST(bf.wDepartDt AS DATETIME2(0)), -- 航班時間
 				wRouteTitle = fr.wTitle, -- 航線
 				wQuantity = bf.wQuantity, -- 票數（人數）,
-				wBookingStatus = bf.wBookingStatus
+				wBookingStatus = bf.wBookingStatus,
+				wReqDeptCodeCRM = dep.wDeptCode_CRM,
+			    wReqUserName = usr.wCName
 			FROM CRM.dbo.eBookingFerry AS bf
 			INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = bf.wBookingRid
 			LEFT JOIN #tFerryRoute AS fr ON fr.RowID = bf.wRouteRid
+			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+		    LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE bf.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND bf.wDepartDt BETWEEN @pFmDate AND @pToDate
 		), cteFerryRtnLst AS (
 			SELECT 'BOOKING' AS wCategoryType,
@@ -1000,11 +1166,13 @@ BEGIN
 				NULL AS wEndDateTime,
 				N'船務' AS wCategoryName,
 				wRouteTitle AS wLocationName,
-				CONCAT(N'航班時間：', FORMAT(wDateTime, 'yyyy-MM-dd HH:mm'), ' ', N'人數：', SUM(wQuantity), N'位') AS wRemark,
+				CONCAT(N'航班時間：', FORMAT(wDateTime, 'yyyy-MM-dd HH:mm'), ' ', N'人數：', SUM(wQuantity), N'位'
+				 ,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)     --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”
+				) AS wRemark,
 				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus,
 				'MFM' AS wRegion
 			FROM tFerryResult 
-			GROUP BY wBookingStatus, wDateTime, wRouteTitle
+			GROUP BY wBookingStatus, wDateTime, wRouteTitle,wReqDeptCodeCRM,wReqUserName
 		)       
 
 		INSERT INTO #sRtnTable (
@@ -1054,10 +1222,14 @@ BEGIN
 				wQuantity = br.wNoOfPpl,   -- 客人數量
 				wBooker = br.wReserveName, -- 預約人
 				wBookingStatus = br.wBookingStatus,
-                r.wRegion
+                r.wRegion,
+				wReqDeptCodeCRM = dep.wDeptCode_CRM,
+				wReqUserName = usr.wCName
 			FROM CRM.dbo.eBookingRestaurant AS br
 			INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = br.wBookingRid
 			LEFT JOIN CRM.dbo.mRestaurant AS r ON r.RowID = br.wRestaurantRid
+			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+            LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE br.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND br.wBookingDt BETWEEN @pFmDate AND @pToDate
 		), cteRestaurantRtnlst AS (
 			SELECT 
@@ -1069,11 +1241,13 @@ BEGIN
 				NULL AS wEndDateTime,
 				N'餐廳' AS wCategoryName,
 				wRestaurantName AS wLocationName,
-				CONCAT(N'預約時間：', FORMAT(wDateTime, 'yyyy-MM-dd HH:mm'), ' ', N'預約人：', wBooker, ' ', N'人數：', SUM(wQuantity), N'位') AS wRemark,
+				CONCAT(N'預約時間：', FORMAT(wDateTime, 'yyyy-MM-dd HH:mm'), ' ', N'預約人：', wBooker, ' ', N'人數：', SUM(wQuantity), N'位'
+				,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)     --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”
+				) AS wRemark,
 				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus,
 				wRegion = MIN(wRegion)
 			FROM tRestaurantResult
-			GROUP BY wBookingStatus, wDateTime, wBooker, wRestaurantName
+			GROUP BY wBookingStatus, wDateTime, wBooker, wRestaurantName,wReqDeptCodeCRM,wReqUserName
 		)
 		INSERT INTO #sRtnTable (
 			wCategoryType,
@@ -1119,13 +1293,17 @@ BEGIN
 				wDateTime = CAST(ci.wArrivalTimeToG15nG16 AS DATETIME2(0)),
 				wCustomer = p.wCName,
 				ci.wBookingStatus,
-                wRegion = CONCAT(da.wCity, ',', aa.wCity)
+                wRegion = CONCAT(da.wCity, ',', aa.wCity),
+				wReqDeptCodeCRM = dep.wDeptCode_CRM,
+				wReqUserName = usr.wCName
 			FROM CRM.dbo.eBookingCheckInService AS ci
 			INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = ci.wBookingRid AND ci.wStatus = 'A'
 			LEFT JOIN CRM.dbo.ePassengerDetails AS pd ON pd.wBookingRid = ci.wBookingRid AND pd.wStatus = 'A'
 			LEFT JOIN CRM.dbo.mPerson AS p ON p.RowID = pd.wPersonRid
 			LEFT JOIN CRM.dbo.mAirport AS da ON da.RowID =ci.wDepartAirport
 			LEFT JOIN CRM.dbo.mAirport AS aa ON aa.RowID = ci.wDestination
+			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+            LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE ci.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND ci.wArrivalTimeToG15nG16 BETWEEN @pFmDate AND @pToDate
 		), cteCheckInRtn AS (
 			SELECT 
@@ -1145,11 +1323,15 @@ BEGIN
 												 WHERE sci.wBookingStatus = rci.wBookingStatus
 												 	  AND sci.wDateTime = rci.wDateTime
 												 	  AND sci.wRouteTitle = sci.wRouteTitle
+													  AND sci.wReqDeptCodeCRM = sci.wReqDeptCodeCRM
+													  AND sci.wReqUserName = sci.wReqUserName
 												 GROUP BY sci.wCustomer
-												 FOR XML PATH('')), 1, 2, N'')) AS wRemark,
+												 FOR XML PATH('')), 1, 2, N'')
+												   ,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)     --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”	 
+												 ) AS wRemark,
 				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus
 			FROM tCheckInResult AS rci
-			GROUP BY wBookingStatus, wDateTime, wRouteTitle
+			GROUP BY wBookingStatus, wDateTime, wRouteTitle,wReqDeptCodeCRM,wReqUserName
 		)
 		INSERT INTO #sRtnTable (
 			wCategoryType,
@@ -1196,13 +1378,17 @@ BEGIN
 				wServiceType = pu.wServiceType,
 				wCustomer = p.wCName,
 				pu.wBookingStatus,
-                wRegion = CONCAT(da.wCity, ',', aa.wCity)
+                wRegion = CONCAT(da.wCity, ',', aa.wCity),
+				wReqDeptCodeCRM = dep.wDeptCode_CRM,
+				wReqUserName = usr.wCName
 			FROM CRM.dbo.eBookingPickUpService AS pu
 			INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = pu.wBookingRid
 			LEFT JOIN CRM.dbo.ePassengerDetails AS pd ON pd.wBookingRid = pu.wBookingRid
 			LEFT JOIN CRM.dbo.mPerson AS p ON p.RowID = pd.wPersonRid
 			LEFT JOIN CRM.dbo.mAirport AS da ON da.RowID = pu.wDepartAirport
 			LEFT JOIN CRM.dbo.mAirport AS aa ON aa.RowID = pu.wDestination
+			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+            LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE pu.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND pu.wApplyDt BETWEEN @pFmDate AND @pToDate
 		), ctePickupRtnLst AS (
 			SELECT 'BOOKING' AS wCategoryType,
@@ -1223,11 +1409,15 @@ BEGIN
 													AND spu.wDateTime = rpu.wDateTime
 													AND spu.wRouteTitle = rpu.wRouteTitle
 													AND spu.wServiceType = rpu.wServiceType
+													AND spu.wReqDeptCodeCRM = rpu.wReqDeptCodeCRM
+													AND spu.wReqUserName = rpu.wReqUserName
 												GROUP BY spu.wCustomer
-												FOR XML PATH('')), 1, 2, N'')) AS wRemark,
+												FOR XML PATH('')), 1, 2, N'')
+												,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)     --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”
+												) AS wRemark,
 				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus
 			FROM tPickupResult AS rpu
-			GROUP BY wBookingStatus, wDateTime, wRouteTitle, wServiceType
+			GROUP BY wBookingStatus, wDateTime, wRouteTitle, wServiceType,wReqDeptCodeCRM,wReqUserName
 		
 		)
 		INSERT INTO #sRtnTable (
@@ -1274,10 +1464,14 @@ BEGIN
 				wRegion = region.wTitle,
 				wQuantity = lead.wNoofPolice,
 				wBookingStatus = lead.wBookingStatus,
-                wRegionCd = lead.wRegion
+                wRegionCd = lead.wRegion,
+				wReqDeptCodeCRM = dep.wDeptCode_CRM,
+				wReqUserName = usr.wCName
 			FROM CRM.dbo.eBookingLeading AS lead
 			INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = lead.wBookingRid AND lead.wStatus = 'A' AND lead.wStartDt != '0001-01-01' 
 			LEFT JOIN CRM.dbo.mLookUp AS region ON region.wLangCd = 'zh-TW' AND region.wType = 'REGION' AND region.wCode = lead.wRegion
+			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+            LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE lead.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND lead.wStartDt BETWEEN @pFmDate AND @pToDate
 		), cteLeadRtnLst AS (
 			SELECT 'BOOKING' AS wCategoryType,
@@ -1289,10 +1483,12 @@ BEGIN
 				N'警察開路' AS wCategoryName,
 				wRegion AS wLocationName,
 				MIN(wRegionCd) AS wRegion,
-				CONCAT(N'使用時間：', FORMAT(wDateTime, 'yyyy-MM-dd HH:mm')) AS wRemark,
+				CONCAT(N'使用時間：', FORMAT(wDateTime, 'yyyy-MM-dd HH:mm')
+				,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)     --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”
+				) AS wRemark,
 				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus
 			FROM tLeadResult
-			GROUP BY wBookingStatus, wDateTime, wRegion
+			GROUP BY wBookingStatus, wDateTime, wRegion,wReqDeptCodeCRM,wReqUserName
 		)
 		INSERT INTO #sRtnTable (
 			wCategoryType,
@@ -1329,6 +1525,85 @@ BEGIN
 
 	END;
 
+
+	--門票內容
+	BEGIN
+		;WITH tShowResult AS (
+			SELECT
+                show.wBookingRid,
+				wDateTime = CAST(show.wShowDt AS DATETIME2(0)),
+				wRegion = s.wVenue,
+				wBookingStatus = show.wBookingStatus,
+				wPerformanceArea = s.wPerformanceArea,
+               -- wRegionCd = show.wRegion,
+			    wShowName = s.wName, --remark
+				wQuantity = SUM(ebst.wQuantity) --remark
+			FROM CRM.dbo.eBookingShow AS show
+			INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = show.wBookingRid AND show.wStatus = 'A' --AND show.wStartDt != '0001-01-01' 
+			INNER JOIN CRM.dbo.eBookingShowTicket AS ebst ON show.RowID = ebst.wBookingShowRid
+			INNER JOIN CRM.dbo.mShow AS s ON show.wShowRid = s.RowId
+			WHERE show.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND show.wShowDt BETWEEN @pFmDate AND @pToDate
+			GROUP BY CAST(show.wShowDt AS DATETIME2(0)),
+                     show.wBookingRid,
+                     s.wVenue,
+                     show.wBookingStatus,
+                     s.wPerformanceArea,
+                     s.wName
+		), cteShowRtnLst AS (
+			SELECT 'BOOKING' AS wCategoryType,
+				'SHOWTICKET' AS wCategoryDetailType,
+                MIN(wBookingRid) AS wBookingRid,
+				CAST(wDateTime AS DATE) AS wDate,
+				wDateTime AS wStartDateTime,
+				NULL AS wEndDateTime,
+				N'門票' AS wCategoryName,
+				wPerformanceArea AS wLocationName,
+				wRegion,
+				CONCAT(
+					N'表演：', wShowName, CHAR(10),
+					N'預約時間: ',wDateTime, CHAR(10),
+					N'數量: ',wQuantity,N'張'
+				) AS wRemark,
+				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus
+			FROM tShowResult
+			GROUP BY wBookingStatus, wDateTime, wRegion,wPerformanceArea,wShowName,wQuantity
+		)
+		INSERT INTO #sRtnTable (
+			wCategoryType,
+			wCategoryDetailType,
+			wDate,
+			wStartDateTime,
+			wEndDateTime,
+			wCategoryName,
+			wLocationName,
+			wRemark,
+			wStatus,
+			wRegionLstStr,
+			wTripTitle
+			)
+		select 
+			clrl.wCategoryType,
+			clrl.wCategoryDetailType,
+			clrl.wDate,
+			clrl.wStartDateTime,
+			clrl.wEndDateTime,
+			clrl.wCategoryName,
+			clrl.wLocationName,
+			clrl.wRemark,
+			clrl.wStatus,
+			clrl.wRegion,
+		    ISNULL(et.wTripTitle, N'')
+		FROM cteShowRtnLst clrl
+		LEFT JOIN dbo.eTripDtl etd
+			ON etd.wTableName = 'eBooking'
+				AND clrl.wBookingRid = etd.wTableRid
+				AND etd.wStatus = 'A'
+		LEFT JOIN dbo.eTrip et
+			ON et.RowID = etd.wTripRid
+
+	END;
+
+
 	--導遊
 	BEGIN
 		;WITH tTourResult AS (
@@ -1339,12 +1614,16 @@ BEGIN
 				wRegion = region.wTitle,
 				wCustomer = p.wCName,
 				tg.wBookingStatus,
-                wRegionCd = tg.wRegion
+                wRegionCd = tg.wRegion,
+				wReqDeptCodeCRM = dep.wDeptCode_CRM,
+				wReqUserName = usr.wCName
 			FROM CRM.dbo.eBookingTourGuide AS tg
 			INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = tg.wBookingRid AND tg.wStartDt != '0001-01-01' AND tg.wEndtDt != '0001-01-01'
 			LEFT JOIN CRM.dbo.mLookUp AS region ON region.wLangCd = 'zh-TW' AND region.wType = 'REGION' AND region.wCode = tg.wRegion
 			LEFT JOIN CRM.dbo.ePassengerDetails AS pd ON pd.wBookingRid = tg.wBookingRid
 			LEFT JOIN CRM.dbo.mPerson AS p ON p.RowID = pd.wPersonRid
+			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+            LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE tg.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND tg.wStartDt BETWEEN @pFmDate AND @pToDate
 		), cteTourRtnLst AS (
 			SELECT 
@@ -1365,11 +1644,15 @@ BEGIN
 													AND st.wRegion = rt.wRegion
 													AND st.wStartDateTime = rt.wStartDateTime
 													AND st.wEndDateTime = rt.wEndDateTime
+													AND st.wReqDeptCodeCRM = rt.wReqDeptCodeCRM
+													AND st.wReqUserName = rt.wReqUserName
 												GROUP BY st.wCustomer
-												FOR XML PATH('')), 1, 2, N'')) AS wRemark,
+												FOR XML PATH('')), 1, 2, N'')
+												,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)     --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”
+												) AS wRemark,
 				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus
 			FROM tTourResult AS rt
-			GROUP BY wBookingStatus, wRegion, wStartDateTime, wEndDateTime
+			GROUP BY wBookingStatus, wRegion, wStartDateTime, wEndDateTime,wReqDeptCodeCRM,wReqUserName
 		)
 
 		INSERT INTO #sRtnTable (
@@ -1616,6 +1899,7 @@ BEGIN
                   END,
 		srt.wTripTitle
 	FROM #sRtnTable srt
+	ORDER BY wStartDateTime DESC
 
 	--------------------------------------------------------------------------
 	IF OBJECT_ID('tempdb..#tHeliRoute') IS NOT NULL BEGIN
@@ -1637,7 +1921,19 @@ BEGIN
         DROP TABLE #sLimoOrder;
     IF OBJECT_ID('tempdb..#tempLIMORoute') IS NOT NULL
         DROP TABLE #tempLIMORoute;
+
+	IF OBJECT_ID('tempdb..#sCustWinLossRemark') IS NOT NULL
+        DROP TABLE #sCustWinLossRemark;
+
+	IF OBJECT_ID('tempdb..#sCustWinLossRemarkCapital') IS NOT NULL
+        DROP TABLE #sCustWinLossRemarkCapital;
+
+	IF OBJECT_ID('tempdb..#sCustWinLossRemarkLeave') IS NOT NULL
+        DROP TABLE #sCustWinLossRemarkLeave;
 END
+
+
+
 
 
 GO

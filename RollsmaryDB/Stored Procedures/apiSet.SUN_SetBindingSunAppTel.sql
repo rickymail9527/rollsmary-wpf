@@ -4,99 +4,118 @@ SET ANSI_NULLS ON
 GO
 	--exec [apiSet].[SUN_SetBindingSunAppTel] '1000010856','','',''
 	/****Set Binding Sun App Tel****/
-	 CREATE PROCEDURE [apiSet].[SUN_SetBindingSunAppTel]
-	(
-	    @pAgentCodeIn		varchar(14),	    	    
-	    @pBindingSunAppTel	NVARCHAR(300), 
-	    @pErrCode			INT = 0 OUTPUT,
-	    @pErrMsg			NVARCHAR(200) OUTPUT
-	)
-	AS
-	BEGIN
+CREATE PROCEDURE [apiSet].[SUN_SetBindingSunAppTel]
+(
+    @pAgentCodeIn		varchar(14),	    	    
+    @pXML				XML,
+    @pErrCode			INT = 0 OUTPUT,
+    @pErrMsg			NVARCHAR(200) OUTPUT
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+	
+	DECLARE @sDocHandle				INT,
+			@sBeginTranCount		INT = 0,
+			@sUsrSMSTelXml XML
 
-	--declare @result table(
+	SET @sBeginTranCount = @@trancount;
+	    SELECT @pErrCode = 0, @pErrMsg = '';
+
+	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+
+	--	declare @result table(
 	--	wAgentCodeIn		varchar(14)
 	--)
 
 	--select * from @result return
 
+	BEGIN TRY
 
-		SET NOCOUNT ON;
-		DECLARE  @sXMLStr nvarchar(MAX);
+		--  Set_SetUsrSMSTel
+		SELECT
+			wRowNum = ROW_NUMBER() OVER(ORDER BY tel_code,tel), 
+			*
+		INTO
+			#sDataSet_SunAppTel
+		FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
+		WITH (
+			tel_code VARCHAR(5), 
+			tel VARCHAR(20)
+		)
 
-		SET @sXMLStr = ''
-				SET @sXMLStr = (SELECT 			
-					wAgentCodeIn
-					,wOutsideCreditRemark
-					,wIntroducerCredit
-					,wStopM
-					,wStopMRecoverCount
-					,wStopSettleTran
-					,wCreditBlackList
-					,wLastSettleDt
-					,wLastOverdueSettleDt
-					,wExpCreditAmt
-					,wStopExp
-					,wExpAutoPay
-					,wMarketLevelType
-					,wAccAppFormData
-					,wAccAppFormSignRID
-					,wSmallAmount
-					,wRollSMSUnderAgent
-					,wDownloadSunCityApp
-					,wSubscribeSunCity
-					,wIntroSunChat
-					,wDoNotDistrubList
-					,wCardValidFrom
-					,wFirstChoiceMessage
-					,wMembershipClubRemark
-					,wInternalUse
-					,wPlaceOfIssue
-					,wBindingSunAppTel = @pBindingSunAppTel
-					,wUpdBy
-					,wUpdDt
-					,wIsSupremacy
-					,wStoreOutPeriodLimit
-					,wStoreOutPeriodLimitAmt
-					,wStoreOutOneTimeLimit
-					,wStoreOutOneTimeLimitAmt
-					,wIsManualAgentType
-					,wIsPatron
-					,wIsMDCount
-					,wMDAdjust
-					,wIsNewsSubscripted
-					,wIsIntroSunChat
-					,wIsOnDontDisturbList
-					,wAgentTypeRemark
-					,wExtGrpProfitRate
-					,wIsExtGrp
-					,wLabelCashSecretPlay
-					,wLabelCreditSecretPlay
-					,wLabelIsFreeMargin
-					,wIsFamous
-					,wSunAppTransferLimit
-					,wIsSpecApprovedCredit
-					,wProvinceCode
-					,wCityCode
-					,wCountyCode
-					,wStreetCode
-					,wIsCompRelate
-					,wAgentCodeIn_CompRelate
-					,wStatusRecoverCount
-				FROM [dbo].[mAgentExt] rt
-				WHERE wAgentCodeIn = @pAgentCodeIn
-				FOR XML RAW('Record'), ROOT('DataSet'))
+		SELECT 
+		    RowID,
+		    wAgentCodeIn,
+		    wCustomerRid,
+		    wType,
+		    wUserLineGrp,
+		    wDialCode,
+		    wTel,
+		    wSMSGrp,
+		    wManageLvlAgentCodeIn,
+		    wSeq,
+		    wCountryCode,
+		    (CASE WHEN wRowNum IS NULL THEN 'N' ELSE 'Y'END) AS wSunBinding
+		INTO #sTmpUsrSMSTel
+		FROM dbo.eUsrSMSTel AS eust
+		LEFT JOIN #sDataSet_SunAppTel AS sdssat ON sdssat.tel_code = eust.wDialCode AND sdssat.tel = eust.wTel
+		WHERE eust.wSMSGrp = 'TEL_GRP_TEL' AND eust.wAgentCodeIn = @pAgentCodeIn
 
-				--------------------EXEC UPDATE mAgentExt --------------------------
-				IF	ISNULL(@sXMLStr,'') != ''
-				BEGIN               
-					EXEC spa.SetAgentExt @sXMLStr,'U', 10, '', @pErrCode output,@pErrMsg output;
-					
-					IF @pErrCode > 0 BEGIN
-					RAISERROR ('UPDATE mAgentExt ERROR', 16, 1);
-					END
-				END
-				----------------------------------------------------------
-				
-	END
+		SET @sUsrSMSTelXml = 
+		(SELECT stust.RowID, stust.wAgentCodeIn, stust.wCustomerRid, stust.wType, stust.wUserLineGrp, stust.wDialCode, stust.wTel, stust.wSMSGrp, stust.wManageLvlAgentCodeIn
+		,stust.wSeq, stust.wCountryCode,stust.wSunBinding, 'U' AS RecordState FROM #sTmpUsrSMSTel AS stust
+		FOR XML RAW('Record'), ROOT('DataSet'))
+		
+		--SELECT @sUsrSMSTelXml
+
+		IF @sBeginTranCount = 0 BEGIN
+	        BEGIN TRAN
+	    END
+		
+		EXEC [spa].[SetUsrSMSTel]
+			    @pXML		    = @sUsrSMSTelXml,
+			    @pMainCompNo	= 95,
+			    @pNonceToken	= null, 
+			    @pErrCode		= null,
+			    @pErrMsg		= null,
+				@pRtnTable		= 'N'
+
+		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+	        COMMIT
+	    END
+
+	END TRY
+    BEGIN CATCH
+		DECLARE 
+        	@sErrorNum INT, 
+            @sCatchErrorMessage NVARCHAR(4000), 
+            @xstate INT,
+            @sProcedureName VARCHAR(100),
+            @sRtnCodeLog INT,
+            @sErrMessageLog NVARCHAR(4000)
+        
+		SELECT 
+        	@sErrorNum = ERROR_NUMBER(), 
+            @sCatchErrorMessage = ERROR_MESSAGE(), 
+            @xstate = XACT_STATE(), 
+            @sProcedureName = OBJECT_NAME(@@PROCID)
+		
+        IF ISNULL(@pErrCode, 0) = 0 BEGIN
+        	SET @pErrCode = 999;
+        END
+        SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+
+		PRINT @sErrorNum
+		PRINT @sCatchErrorMessage
+
+        IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
+			-- transaction created within this sp
+            ROLLBACK;
+		END
+        
+        -- Write Log
+  		EXEC spa.WriteErrorLog 95, 95, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+    END CATCH
+END
 GO

@@ -20,7 +20,7 @@ BEGIN
 	declare @Result TABLE  (
 	   wAgentCodeIn					VARCHAR(14),
 	   wAgentCode_Display			NVARCHAR(30),
-	   wCName						NVARCHAR(30),
+	   wCName						NVARCHAR(50),
 	   wNickName					NVARCHAR(40),
 	   wAccountType					VARCHAR(10),
 	   wAgent_identity				VARCHAR(15),
@@ -46,8 +46,8 @@ BEGIN
 	   wMDBossName					NVARCHAR(30)
     );
 	
-	   --select * from @Result 
-	   --return;
+	--select * from @Result 
+	--return;
 	
 
 	DECLARE	@sRelatedAgent TABLE (
@@ -155,7 +155,7 @@ BEGIN
 				'#FFFFFF' AS wText ,
 				'#50c1c9' AS wBG
 		FROM      dbo.eIOUTran AS eit WITH (NOLOCK)
-		WHERE     eit.wTranType IN ( 'IO', 'CIO', 'SO' )
+		WHERE     eit.wTranType IN ( 'IO', 'CIO', 'SO','PO' )
 				AND eit.wAgentCodeIn = @pAgentCodeIn
 		UNION
 		SELECT    MAX(esit.wCurDateTime) AS wDate ,
@@ -237,4 +237,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sLastTran') IS NOT NULL
 		DROP TABLE #sLastTran;
 END
+
 GO

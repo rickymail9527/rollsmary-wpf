@@ -43,7 +43,7 @@
 
                 <StackPanel x:Name="spDate" Orientation="Horizontal"  Margin="0,0,0,5" >
                     <TextBlock x:Name="lblDate" Text="{x:Static lang:Lang.txtDateOption}" Style="{StaticResource LabelStyle}"  />
-                    <DatePicker x:Name="tbDate" Width="100" SelectedDate="{Binding wDate}" Style="{StaticResource DatePickerStyle}" IsEnabled="False">
+                    <DatePicker x:Name="tbDate" Width="117" SelectedDate="{Binding wDate}" Style="{StaticResource DatePickerStyle}" IsEnabled="False">
 
                     </DatePicker>
 
@@ -52,6 +52,14 @@
                                Margin="5,0,5,0" IsEnabled="False" />
 
                 </StackPanel>
+                <!--遊戲類 PropsChipPlayTypeLst-->
+                <StackPanel x:Name="spPlayType" Orientation="Horizontal"  Margin="0,0,0,5" Visibility="{Binding IsEnableSCMv3, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Text="{x:Static lang:Lang.txtEPlayType}" Style="{StaticResource LabelStyle}" />
+                    <b:ListBoxEx ItemsSource="{Binding CompEPlayTypeLst}" DisplayMemberPath="Title" SelectedValuePath="Key" 
+                                Width="240" Margin="5,0,0,0"
+                                  SelectedValue="{Binding wEPlayType, Mode=TwoWay}" IsEnabled="{Binding wIsInsert}" />
+                </StackPanel>
+                
                 <StackPanel x:Name="spCbRollCombo" Orientation="Horizontal"  Margin="0,0,0,5" >
                     <TextBlock Text="{x:Static lang:Lang.txtRollChipOpt}" Style="{StaticResource LabelStyle}" />
                     <ComboBox ItemsSource="{Binding RollComboLst}" DisplayMemberPath="wRollComboCName" SelectedValuePath="wRollCombo" 

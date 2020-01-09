@@ -86,7 +86,8 @@ AS
 				wUpdDt  DATETIME2(7),
 				wUpdBy  BIGINT,
 				wCrtByCounterRid BIGINT,
-				wPriority INT
+				wPriority INT,
+                wHotelRid BIGINT
 			);
 
         BEGIN TRY
@@ -129,7 +130,8 @@ AS
                               wUpdDt ,
                               wUpdBy ,
                               wCrtByCounterRid ,
-                              wPriority
+                              wPriority,
+                              wHotelRid
 							)
                             SELECT  s.RowID ,
                                     s.wHotelRequestRid ,
@@ -144,7 +146,8 @@ AS
                                     s.wUpdDt ,
                                     s.wUpdBy ,
                                     s.wCrtByCounterRid ,
-                                    s.wPriority
+                                    s.wPriority,
+                                    s.wHotelRid
                             FROM    #DataSet_SetHotelBookingRequestDtl s;
 
 
@@ -207,7 +210,8 @@ AS
                                       wUpdDt ,
                                       wUpdBy ,
                                       wCrtByCounterRid ,
-                                      wPriority
+                                      wPriority,
+                                      wHotelRid
 								    )
                                     SELECT  s.RowID ,
                                             @wHotelRequestRid ,
@@ -222,7 +226,8 @@ AS
                                             s.wUpdDt ,
                                             s.wUpdBy ,
                                             s.wCrtByCounterRid ,
-                                            s.wPriority
+                                            s.wPriority,
+                                            s.wHotelRid
                                     FROM    #DataSet_SetHotelBookingRequestDtl s;
                         END		
                 END;

@@ -327,6 +327,23 @@ namespace RollsMary.Share.Models.SMS {
             set { __wSMSAgentFollowStr = value; }
         }
 
+        public decimal? wRatio { get; set; }
+
+        private string __wRatioStr = "";
+
+        public string wRatioStr {
+            get {
+                if (wRatio == null) {
+                    return "";
+                } else {
+                    return "- " + Convert.ToInt32(wRatio.Value).ToString() + "%";
+                }
+            }
+            set { __wRatioStr = value; }
+        }
+
+        public string wFlowCd { get; set; }
+
         #region V2
         public string wIsIOUV2 { get; set; }
         public decimal wOutstanding_CAP { get; set; }
@@ -344,6 +361,9 @@ namespace RollsMary.Share.Models.SMS {
         public decimal wTTLOutstanding_F_NSettle { get; set; }
         public decimal wTTLOutstanding_Y_loan { get; set; }
         public decimal wTTLOutstanding_Y_NSettle { get; set; }
+
+        public string wCreditLabelStr { get; set; }
+        public string wAgentRelateStr { get; set; }
         #endregion V2
     }
 }

@@ -7,5 +7,7 @@ namespace RollsMary.Data.RequestModels.VIP {
         [DataMember]
         public string pXMLFilter { get; set; }
 
+        [DataMember]
+        public string pLangCd { get; set; }
     }
 }

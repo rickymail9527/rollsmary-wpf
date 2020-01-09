@@ -1,5 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.props" Condition="Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.props')" />
+  <Import Project="..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.props" Condition="Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.props')" />
+  <Import Project="..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props" Condition="Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props')" />
+  <Import Project="..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props" Condition="Exists('..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props')" />
+  <Import Project="..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props" Condition="Exists('..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -15,6 +20,9 @@
     <WarningLevel>4</WarningLevel>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <TargetFrameworkProfile />
+    <CefSharpAnyCpuSupport>true</CefSharpAnyCpuSupport>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -69,6 +77,7 @@
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\crm\RollsMary\Libs\System.Windows.Interactivity.dll</HintPath>
@@ -83,12 +92,15 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
     <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\WpfControls.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\MaryToReactFunction.cs" />
+    <Compile Include="Helpers\MenuHandler.cs" />
     <Compile Include="Helpers\RoleUtil.cs" />
     <Compile Include="Model\ActionItemParamModel.cs" />
     <Compile Include="Model\EventArgs\BindableDataGridArgs.cs" />
@@ -97,6 +109,7 @@
     <Compile Include="Model\Extend\GetCurrencyRateResult.cs" />
     <Compile Include="Model\Extend\GetDeviceListResult.cs" />
     <Compile Include="Model\Extend\GetRoleFunctionList_ByFunctionCdResult.cs" />
+    <Compile Include="Model\Extend\GetSMSRecoveryResult.cs" />
     <Compile Include="Model\Extend\GetSpecialSMSWorkLstResult.cs" />
     <Compile Include="Model\FunctionColumnActionTypeModel.cs" />
     <Compile Include="Model\FunctionRowItemExtModel.cs" />
@@ -116,6 +129,10 @@
     </Compile>
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
+    <Compile Include="ViewModel\EditableLookUpItemDtlViewModel.cs" />
+    <Compile Include="ViewModel\EditableLookUpItemLstViewModel.cs" />
+    <Compile Include="ViewModel\InActiveAgentWhiteListDtlViewModel.cs" />
+    <Compile Include="ViewModel\InActiveAgentWhiteListLstViewModel.cs" />
     <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
     <Compile Include="ViewModel\CompanyDtlCompanyCoverageViewModel.cs" />
     <Compile Include="ViewModel\CompanyPublicIPViewModel.cs" />
@@ -128,6 +145,7 @@
     <Compile Include="ViewModel\AgentCategoryLstViewModel.cs" />
     <Compile Include="ViewModel\AgentCategoryDtlViewModel.cs" />
     <Compile Include="ViewModel\CompanyGPSViewModel.cs" />
+    <Compile Include="ViewModel\RollingCentreSpecialSetLstViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserDtlViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialAgentCategoryDtlViewModel.cs" />
@@ -135,6 +153,7 @@
     <Compile Include="ViewModel\SpecialDiscountAgentCategoryDtlViewModel.cs" />
     <Compile Include="ViewModel\SpecialDiscountAgentCategoryLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSEditViewModel.cs" />
+    <Compile Include="ViewModel\SMSRecoveryLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSWorkLstViewModel.cs" />
     <Compile Include="ViewModel\SysSMSEditViewModel.cs" />
     <Compile Include="ViewModel\MonitorPhotoDtlViewModel.cs" />
@@ -155,15 +174,29 @@
     <Compile Include="ViewModel\RoleLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSLstViewModel.cs" />
     <Compile Include="ViewModel\SysSMSLstViewModel.cs" />
+    <Compile Include="ViewModel\SysSupportToolsViewModel.cs" />
     <Compile Include="ViewModel\SysTableLstViewModel.cs" />
     <Compile Include="ViewModel\TeamMemberByUsrDtlViewModel.cs" />
     <Compile Include="ViewModel\TeamMemberDtlViewModel.cs" />
     <Compile Include="ViewModel\TeamMemberByUsrLstViewModel.cs" />
     <Compile Include="ViewModel\TeamMemberLstViewModel.cs" />
     <Compile Include="ViewModel\TeamTargetSettingViewModel.cs" />
+    <Compile Include="ViewModel\UsersControls\UcTelInputViewModel.cs" />
     <Compile Include="ViewModel\UsrDtlViewModel.cs" />
     <Compile Include="ViewModel\UsrLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\EditableLookUpItemDtlView.xaml.cs">
+      <DependentUpon>EditableLookUpItemDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditableLookUpItemLstView.xaml.cs">
+      <DependentUpon>EditableLookUpItemLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\InActiveAgentWhiteListDtlView.xaml.cs">
+      <DependentUpon>InActiveAgentWhiteListDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\InActiveAgentWhiteListLstView.xaml.cs">
+      <DependentUpon>InActiveAgentWhiteListLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\CompanyGPSView.xaml.cs">
       <DependentUpon>CompanyGPSView.xaml</DependentUpon>
     </Compile>
@@ -200,6 +233,9 @@
     <Compile Include="View\AgentCategoryDtlView.xaml.cs">
       <DependentUpon>AgentCategoryDtlView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\RollingCentreSpecialSetLstView.xaml.cs">
+      <DependentUpon>RollingCentreSpecialSetLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\ShiftUserDtlView.xaml.cs">
       <DependentUpon>ShiftUserDtlView.xaml</DependentUpon>
     </Compile>
@@ -220,6 +256,9 @@
     </Compile>
     <Compile Include="View\SpecialSMSEditView.xaml.cs">
       <DependentUpon>SpecialSMSEditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SMSRecoveryLstView.xaml.cs">
+      <DependentUpon>SMSRecoveryLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SpecialSMSWorkLstView.xaml.cs">
       <DependentUpon>SpecialSMSWorkLstView.xaml</DependentUpon>
@@ -282,6 +321,9 @@
     <Compile Include="View\SysSMSLstView.xaml.cs">
       <DependentUpon>SysSMSLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\SysSupportToolsView.xaml.cs">
+      <DependentUpon>SysSupportToolsView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\SysTableLstView.xaml.cs">
       <DependentUpon>SysTableLstView.xaml</DependentUpon>
     </Compile>
@@ -300,12 +342,31 @@
     <Compile Include="View\TeamTargetSettingView.xaml.cs">
       <DependentUpon>TeamTargetSettingView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UsersControls\UcTelInputView.xaml.cs">
+      <DependentUpon>UcTelInputView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UsrDtlView.xaml.cs">
       <DependentUpon>UsrDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UsrLstView.xaml.cs">
       <DependentUpon>UsrLstView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\EditableLookUpItemDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\EditableLookUpItemLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\InActiveAgentWhiteListDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\InActiveAgentWhiteListLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\CompanyGPSView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -354,6 +415,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\RollingCentreSpecialSetLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\ShiftUserDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -379,6 +444,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\SpecialSMSEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SMSRecoveryLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -462,6 +531,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\SysSupportToolsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\SysTableLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -486,6 +559,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\UsersControls\UcTelInputView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UsrDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -504,6 +581,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <None Include="packages.config" />
     <None Include="Properties\DataSources\RollsMary.Share.Models.CardTransferResponseModel.datasource" />
     <None Include="Properties\DataSources\RollsMary.Share.Models.CreateCardResponseModel.datasource" />
     <None Include="Properties\Settings.settings">
@@ -522,6 +600,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService12.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
@@ -611,6 +692,12 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetDocumentLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetEditableLookUpItemRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetEditableLookUpItemTypesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetFunctionAction_RefNumByRoleRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -630,6 +717,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetInterestRate_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetLookUpItemByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetMUserRp.datasource">
@@ -659,6 +749,9 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetRole_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetRollingCentreSpecialSetLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetShiftAuthLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -672,6 +765,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetShiftUser_RowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetSMSRecoveryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetSpecialSMSSetLstRp.datasource">
@@ -701,6 +797,9 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamTargetSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamTelByRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetUserLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -722,9 +821,6 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyCoverageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyGPSRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyPublicIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -732,6 +828,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetProcessRollingCentreSpecialSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetSpecialSMSRp.datasource">
@@ -795,6 +894,22 @@
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props'))" />
+    <Error Condition="!Exists('..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.targets'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.props'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.props'))" />
+    <Error Condition="!Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets'))" />
+  </Target>
+  <Import Project="..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.targets" Condition="Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.targets')" />
+  <Import Project="..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets" Condition="Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets')" />
+  <Import Project="..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets" Condition="Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

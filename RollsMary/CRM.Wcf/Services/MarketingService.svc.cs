@@ -1,13 +1,12 @@
-﻿using CRM.Data.Helpers;
-using CRM.Data.Infos.Marketing;
+﻿using CRM.Data.Infos.Marketing;
+using CRM.Data.Infos.Report;
 using CRM.Data.RequestModels.Marketing;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Marketing;
-using Newtonsoft.Json;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
 
@@ -17,201 +16,7 @@ namespace CRM.Wcf.Services {
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class MarketingService : IMarketingService {
 
-
-        #region ParentChild          
-
-        public SetParentChildRp SetParentChild(SetParentChildRt pRt, ActionType type) {
-            SetParentChildRp _rp = new SetParentChildRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetParentChild(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        #endregion
-
-        #region 工作場所管理
-        public SetCounterRp SetCounter(SetCounterRt pRt, ActionType type) {
-            SetCounterRp _rp = new SetCounterRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetCounter(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public SetCounterDtlRp SetCounterDtl(SetCounterDtlRt pRt, ActionType type) {
-            SetCounterDtlRp _rp = new SetCounterDtlRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetCounterDtl(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        #endregion
-
-        #region 場館日誌       
-        public SetDiaryRp SetDiary(SetDiaryRt pRt, ActionType type) {
-            SetDiaryRp _rp = new SetDiaryRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetDiary(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region 交更記錄
-
-        public SetCounterShiftRp SetCounterShift(SetCounterShiftRt pRt, ActionType type) {
-            SetCounterShiftRp _rp = new SetCounterShiftRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetCounterShift(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        #endregion
-
-        #region 部門更期管理       
-        public SetDeptShiftRp SetDeptShift(SetDeptShiftRt pRt, ActionType type) {
-            SetDeptShiftRp _rp = new SetDeptShiftRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetDeptShift(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region 股東上/下線服務管理       
-        public SetAgentRequestSetRp SetAgentRequestSet(SetAgentRequestSetRt pRt, ActionType type) {
-            SetAgentRequestSetRp _rp = new SetAgentRequestSetRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetAgentRequestSet(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region 戶口會藉部相關資料管理       
-
-        public SetAgentMembershipInfoRp SetAgentMembershipInfo(SetAgentMembershipInfoRt pRt, ActionType type) {
-            SetAgentMembershipInfoRp _rp = new SetAgentMembershipInfoRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetAgentMembershipInfo(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        #endregion
-
-        #region 工作日誌管理        
-
-        public SetWorkDiaryRp SetWorkDiary(SetWorkDiaryRt pRt, ActionType type) {
-            SetWorkDiaryRp _rp = new SetWorkDiaryRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetWorkDiary(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
+        #region 工作日誌管理
         public GetTaskSheetLst_BaseRp GetTaskSheetLst_Base(GetTaskSheetLst_BaseRt pRt) {
             GetTaskSheetLst_BaseRp _rp = new GetTaskSheetLst_BaseRp();
             string _msg = String.Empty;
@@ -221,49 +26,6 @@ namespace CRM.Wcf.Services {
                 _rp.wLst = _info.GetTaskSheetLst_Base(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region 客人/授權人喜好表記錄管理      
-
-        public SetAuthCustHabitRp SetAuthCustHabit(SetAuthCustHabitRt pRt, ActionType type) {
-            SetAuthCustHabitRp _rp = new SetAuthCustHabitRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetAuthCustHabit(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region 客人/授權人之間的關係記錄
-        public SetAuthCustRelationshipRp SetAuthCustRelationship(SetAuthCustRelationshipRt pRt, ActionType type) {
-            SetAuthCustRelationshipRp _rp = new SetAuthCustRelationshipRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.SetAuthCustRelationship(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
@@ -639,6 +401,22 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetCorpEventReportRp GetCorpEventReport(GetCorpEventReportRt pRt) {
+            var _rp = new GetCorpEventReportRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetCorpEventReport(pRt.pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
         #endregion
 
         #region "送禮/特批"
@@ -679,33 +457,14 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt) {
-            GetRoomBookingDetailsRp _rp = new GetRoomBookingDetailsRp();
+        public GetRoomBookingRefNoForMarketingRp GetRoomBookingRefNoForMarketing(GetRoomBookingRefNoForMarketingRt pRt) {
+            GetRoomBookingRefNoForMarketingRp _rp = new GetRoomBookingRefNoForMarketingRp();
 
             string _msg = String.Empty;
 
             try {
                 MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.GetRoomBookingDetails(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt pRt) {
-            GetBookingRoomByBookingRidRp _rp = new GetBookingRoomByBookingRidRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.GetBookingRoomByBookingRid(pRt, ref _msg);
+                _rp.wLst = _info.GetRoomBookingRefNoForMarketing(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
             } catch (Exception _ex) {
@@ -735,25 +494,33 @@ namespace CRM.Wcf.Services {
         }
 
         public GetRptGiftRp GetRptGift(GetRptGiftRt pRt) {
-            var response = new GetRptGiftRp();
+            var _rp = new GetRptGiftRp();
+            var _msg = string.Empty;
+
             try {
-                string msg;
-                var info = new MarketingInfo();
-                response.pData = info.GetRptGift(pRt, out msg);
-                response.msg = msg;
-            } catch (RequestException _re) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                if (string.IsNullOrWhiteSpace(_re.errorLog))
-                    _exParam += ",@ip=" + _re.errorLog;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "Marketingervice_GetRptTaskSheet", _re, _exParam);
-                response.msg = _re.Message;
-            } catch (Exception _ex) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MarketingService_GetRptTaskSheet", _ex, _exParam);
-                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
-                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                var _filterLst = new Dictionary<string, string> {
+                    { "pAgentCodeIn", pRt.pAgentCodeIn },
+                    { "pDateFrom", pRt.pDateFrom?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pDateTo", pRt.pDateTo?.ToString("yyyy-MM-dd HH:mm:ss")},
+                    { "pReqCounterRid", $"{pRt.pReqCounterRid}"},
+                    { "pType", pRt.pType },
+                    { "pDeptCd", pRt.pDeptCd },
+                    { "pReasonCd", pRt.pReasonCd },
+                    { "pIsReceived", $"{pRt.pIsReceived}" },
+                    { "pStatus", $"{pRt.pStatus}" }
+                };
+
+                var pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetGiftReport(pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
             }
-            return response;
+
+            return _rp;
         }
         #endregion
 

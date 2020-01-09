@@ -133,17 +133,27 @@ BEGIN
 		Select * from fnGetCommRateList(@pCompNo, @pYearMth, @pAgentCodeIn, @pDnAgentCodeIn, @pLocationGrp, 'N')
 		--exec spqGetCommRate @pCompNo, @pYearMth, @pAgentCodeIn, 'N'
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
+
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArchRollTran VARCHAR(1);							
+
+	SET @sTable = 'eRollTran';
+	SET @sDateTime = @pYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                        @pDateTime = @sDateTime, -- varchar(20)
+								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 	
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wPlayType, wChipCode, wCurrCode, wShowType from arch.vwRollTran With (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wPlayType, wChipCode, wCurrCode, wShowType from arch.vwRollTran With (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wPlayType, wChipCode, wCurrCode, wShowType from dbo.eRollTran With (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wCompNo, wCurrCode, wFxRateChip, wYear, wMonth from arch.vwRollTranDtl With (nolock) WHERE @sUseArch = 'Y'
+		Select RowID, wTranNo, wCompNo, wCurrCode, wFxRateChip, wYear, wMonth from arch.vwRollTranDtl With (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wTranNo, wCompNo, wCurrCode, wFxRateChip, wYear, wMonth from dbo.eRollTranDtl With (nolock)
 	)
@@ -355,6 +365,8 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCurrList') IS NOT NULL
 		DROP TABLE #sCurrList
 END
+
+
 
 
 

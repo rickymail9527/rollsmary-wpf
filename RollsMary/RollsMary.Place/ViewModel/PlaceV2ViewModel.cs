@@ -448,6 +448,16 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private RelayCommand<object> __PopGroupContactViewCommand;
+        public RelayCommand<object> PopGroupContactViewCommand {
+            get {
+                if (__PopGroupContactViewCommand == null) {
+                    __PopGroupContactViewCommand = new RelayCommand<object>((param) => OnPopGroupContact(param));
+                }
+                return __PopGroupContactViewCommand;
+            }
+        }
+
 
         private RelayCommand<object> _checkoutWinLossCommand;
 
@@ -560,6 +570,17 @@ namespace RollsMary.Place.ViewModel {
                     __ShowAgentPhotoCommand = new RelayCommand<object>((param) => OnShowAgentPhotoCommand(param));
                 }
                 return __ShowAgentPhotoCommand;
+            }
+        }
+
+        private RelayCommand<object> __ShowAmtCommand;
+
+        public RelayCommand<object> ShowAmtCommand {
+            get {
+                if (__ShowAmtCommand == null) {
+                    __ShowAmtCommand = new RelayCommand<object>((param) => ShowAmt(param));
+                }
+                return __ShowAmtCommand;
             }
         }
 
@@ -1134,7 +1155,7 @@ namespace RollsMary.Place.ViewModel {
                     ScrollVecEnable = "Disabled";
                     _lst.Add(new PlaceV2CustomerListItem {
                         wTitle = Lang.txtAll,
-                        GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.OrderBy(ob => ob.wIsCustomerExist ? 1 : 0).ToList(),
+                        GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.OrderByDescending(ob => ob.wShowHighly_Valued ? 1 : 0).ThenBy(ob => ob.wIsCustomerExist ? 1 : 0).ThenBy(ob => ob.wInDateTime).ToList(),
                         wType = "ALL",
                         SortingList = new SortingList()
 
@@ -1152,7 +1173,7 @@ namespace RollsMary.Place.ViewModel {
 
                         _lst.Add(new PlaceV2CustomerListItem {
                             wTitle = Share.Global.OptionLst.CurrCodeLst.Options.Where(x => x.Key == currCode).FirstOrDefault().Title,
-                            GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wCurrCode == currCode).OrderBy(ob => ob.wIsCustomerExist ? 1 : 0).ToList(),
+                            GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wCurrCode == currCode).OrderByDescending(ob => ob.wShowHighly_Valued ? 1 : 0).ThenBy(ob => ob.wIsCustomerExist ? 1 : 0).ThenBy(ob => ob.wInDateTime).ToList(),
                             wType = "CurrCode",
                             SortingList = new SortingList()
 
@@ -1170,7 +1191,7 @@ namespace RollsMary.Place.ViewModel {
 
                         _lst.Add(new PlaceV2CustomerListItem {
                             wTitle = Share.Global.OptionLst.ProductTypeLst.Options.Where(x => x.Key == ProductType).FirstOrDefault().Title,
-                            GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wProductType == ProductType).OrderBy(ob => ob.wIsCustomerExist ? 1 : 0).ToList(),
+                            GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wProductType == ProductType).OrderByDescending(ob => ob.wShowHighly_Valued ? 1 : 0).ThenBy(ob => ob.wIsCustomerExist ? 1 : 0).ThenBy(ob => ob.wInDateTime).ToList(),
                             wType = "ProductType",
                             SortingList = new SortingList()
 
@@ -1185,7 +1206,7 @@ namespace RollsMary.Place.ViewModel {
 
                     _lst.Add(new PlaceV2CustomerListItem {
                         wTitle = Lang.global_txtCustTelB,
-                        GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType == "TEL").OrderBy(ob => ob.wIsCustomerExist ? 1 : 0).ToList(),
+                        GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType == "TEL").OrderByDescending(ob => ob.wShowHighly_Valued ? 1 : 0).ThenBy(ob => ob.wIsCustomerExist ? 1 : 0).ThenBy(ob => ob.wInDateTime).ToList(),
                         wType = "D_TEL",
                         SortingList = new SortingList()
 
@@ -1348,6 +1369,33 @@ namespace RollsMary.Place.ViewModel {
 
             } else if (pFunctionCd == ViewModelCode.PLACEV2MEETUP || pFunctionCd == ViewModelCode.PLACEV2TRAVEL) {
                 PopCustomerTravel(pParam.bData);
+            } else if (pFunctionCd == ViewModelCode.PLACEV2 && pActionType == "SHOWCAPITAL" && pParam.bType == "Main") {
+                foreach (var item in this.CustomerLst) {
+                    (from p in item.GetRollTranInForPlaceByCageV2Lst where p.RowID == ((GetRollTranInForPlaceByCageV2Result)pParam.bData).RowID select p).ToList()
+                    .ForEach(x => x.wIsShowCaptical = true);
+                }
+            } else if (pFunctionCd == ViewModelCode.PLACEV2 && pActionType == "SHOWROLLING" && pParam.bType == "Main") {
+                foreach (var item in this.CustomerLst) {
+                    (from p in item.GetRollTranInForPlaceByCageV2Lst where p.RowID == ((GetRollTranInForPlaceByCageV2Result)pParam.bData).RowID select p).ToList()
+                    .ForEach(x => x.wIsShowRolling = true);
+                }
+            } else if (pFunctionCd == ViewModelCode.PLACEV2 && pActionType == "SHOWWINLOSS" && pParam.bType == "Main") {
+                foreach (var item in this.CustomerLst) {
+                    (from p in item.GetRollTranInForPlaceByCageV2Lst where p.RowID == ((GetRollTranInForPlaceByCageV2Result)pParam.bData).RowID select p).ToList()
+                    .ForEach(x => x.wIsShowWinLoss = true);
+                }
+            } else if (pFunctionCd == ViewModelCode.PLACEV2 && pActionType == "SHOWCAPITAL" && pParam.bType == "Sub") {
+
+                GetCustWinLossTranByCompV2Lst.Where(w => w.RowID == ((GetCustWinLossTranByCompV2Result)pParam.bData).RowID).ToList().ForEach(x => x.wIsShowCaptical = true);
+
+            } else if (pFunctionCd == ViewModelCode.PLACEV2 && pActionType == "SHOWTBCHECKOUT" && pParam.bType == "Sub") {
+
+                GetCustWinLossTranByCompV2Lst.Where(w => w.RowID == ((GetCustWinLossTranByCompV2Result)pParam.bData).RowID).ToList().ForEach(x => x.wIsShowTableCheckOut = true);
+
+            } else if (pFunctionCd == ViewModelCode.PLACEV2 && pActionType == "SHOWWINLOSS" && pParam.bType == "Sub") {
+
+                GetCustWinLossTranByCompV2Lst.Where(w => w.RowID == ((GetCustWinLossTranByCompV2Result)pParam.bData).RowID).ToList().ForEach(x => x.wIsShowWinLoss = true);
+
             } else if (pParam != null) {
                 PlaceActionType _pat = (PlaceActionType)pParam.bPageActionType;
 
@@ -1460,6 +1508,22 @@ namespace RollsMary.Place.ViewModel {
             Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at, bPageActionType = _pat, bFunctionCd = ViewModelCode.PLACEV2MEETUP }, ViewModelCode.PLACEV2MEETUP);
         }
 
+        private void OnPopGroupContact(object pRecord) {
+            GroupContactModel _groupContact = new GroupContactModel();
+            if (pRecord is GetRollTranInForPlaceByCageV2Result) {
+                GetRollTranInForPlaceByCageV2Result _result = (GetRollTranInForPlaceByCageV2Result)pRecord;
+                _groupContact.AgentCodeIn = _result.wAgentCodeIn;
+                _groupContact.AgentCodeDisplay = _result.wAgentCode_Display;
+                _groupContact.wCompNo = _result.wCompNo ?? 0;
+            } else {
+                GetCustWinLossTranByCompV2Result _result = (GetCustWinLossTranByCompV2Result)pRecord;
+                _groupContact.AgentCodeIn = _result.wAgentCodeIn;
+                _groupContact.AgentCodeDisplay = _result.wAgentCode_Display;
+                _groupContact.wCompNo = _result.wCompNo;
+            }
+            CreatePopup(typeof(Place.View.PopUp.PopUpGroupContactCefView), "PopUpGroupContactCefView", new ModelBase() { bData = _groupContact }, true);
+        }
+
         private void PopCustomerTravel(object pRecord) {
 
             if (pRecord is GetRollTranInForPlaceByCageV2Result) {
@@ -1528,7 +1592,7 @@ namespace RollsMary.Place.ViewModel {
                     wCompNo = LoginInfo.wCompNo,
                     wCageCodeIn = LoginInfo.wCageCodeIn,
                     wAgentCodeIn = pRollTran.wAgentCodeIn,
-                    wCustName = pRollTran.wCName,
+                    //wCustName = pRollTran.wCName,     // OP#20894
                     wCurrCode = pRollTran.wCurrCode,
                     wChipCode = pRollTran.wChipCode,
                     wRollTranNo = pRollTran.wTranNo,
@@ -2100,6 +2164,40 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private void ShowAmt(object pValue) {
+            string _pShowField = (pValue as object[])[0].ToString();
+            string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
+            object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
+            GetRollTranInForPlaceByCageV2Result GetRollTranInForPlaceByCageV2 = new GetRollTranInForPlaceByCageV2Result();
+            GetCustWinLossTranByCompV2Result GetCustWinLossTranByCompV2 = new GetCustWinLossTranByCompV2Result();
+            switch (_pShowField) {
+                case "ShowCapital":
+                    GetRollTranInForPlaceByCageV2 = _pRecord as GetRollTranInForPlaceByCageV2Result;
+                    Check_ActionCodeProcess("SHOWCAPITAL", new ModelBase() { bData = GetRollTranInForPlaceByCageV2, bType = "Main" }, ViewModelCode.PLACEV2, null, false);
+                    break;
+                case "ShowRolling":
+                    GetRollTranInForPlaceByCageV2 = _pRecord as GetRollTranInForPlaceByCageV2Result;
+                    Check_ActionCodeProcess("SHOWROLLING", new ModelBase() { bData = GetRollTranInForPlaceByCageV2, bType = "Main" }, ViewModelCode.PLACEV2, null, false);
+                    break;
+                case "ShowWinloss":
+                    GetRollTranInForPlaceByCageV2 = _pRecord as GetRollTranInForPlaceByCageV2Result;
+                    Check_ActionCodeProcess("SHOWWINLOSS", new ModelBase() { bData = GetRollTranInForPlaceByCageV2, bType = "Main" }, ViewModelCode.PLACEV2, null, false);
+                    break;
+                case "SubShowCapital":
+                    GetCustWinLossTranByCompV2 = _pRecord as GetCustWinLossTranByCompV2Result;
+                    Check_ActionCodeProcess("SHOWCAPITAL", new ModelBase() { bData = GetCustWinLossTranByCompV2, bType = "Sub" }, ViewModelCode.PLACEV2, null, false);
+                    break;
+                case "SubShowTableCheckOutAmt":
+                    GetCustWinLossTranByCompV2 = _pRecord as GetCustWinLossTranByCompV2Result;
+                    Check_ActionCodeProcess("SHOWTBCHECKOUT", new ModelBase() { bData = GetCustWinLossTranByCompV2, bType = "Sub" }, ViewModelCode.PLACEV2, null, false);
+                    break;
+                case "SubShowWinloss":
+                    GetCustWinLossTranByCompV2 = _pRecord as GetCustWinLossTranByCompV2Result;
+                    Check_ActionCodeProcess("SHOWWINLOSS", new ModelBase() { bData = GetCustWinLossTranByCompV2, bType = "Sub" }, ViewModelCode.PLACEV2, null, false);
+                    break;
+            }
+        }
+
 
     }
 
@@ -2193,4 +2291,3 @@ namespace RollsMary.Place.ViewModel {
 
 
 }
-

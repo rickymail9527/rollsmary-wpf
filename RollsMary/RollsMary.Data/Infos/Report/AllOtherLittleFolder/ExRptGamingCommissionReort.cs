@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
             if (__valCollect["pYearMth"] is string) DateTime.TryParse(__valCollect["pYearMth"].ToString(), out pSettleDate);
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             //*wcf start
             var rpt = new ReportInfo();
@@ -48,7 +49,7 @@ namespace RollsMary.Data.Infos.Report {
                     _Header = lookup;
                 }
                 String _HeaderName = _Header.FirstOrDefault().wDescr;
-                List<GetRptJ11J12Result> _spqGetRptCommissionResult = rpt.GetRptJ11J12(pDatePeroid, pCompNo, pLineGrp);
+                List<GetRptJ11J12Result> _spqGetRptCommissionResult = rpt.GetRptJ11J12(pDatePeroid, pCompNo, pLineGrp, pIncludeInactiveAccount);
 
                 //var counts = _spqGetRptCommissionResult.GroupBy(x => x.wDnAgentCodeIn)
                 //.Select(g => g.Count());

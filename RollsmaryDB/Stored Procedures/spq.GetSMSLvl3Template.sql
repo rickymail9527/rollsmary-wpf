@@ -25,7 +25,7 @@ BEGIN
 			wTemplateName,
 			wTemplateDesc,
 			wValue
-		FROM [dbo].[mSMSLexL3] d
+		FROM [dbo].[mSMSLexL3] d WITH (NOLOCK)
 		WHERE (
 				d.wTemplateType = @pTemplateType
 				OR @pTemplateType = ''
@@ -41,17 +41,22 @@ BEGIN
 				OR @pLang = ''
 				)
 		),
+	cteFilterNamr AS (
+		SELECT DISTINCT cteData.wTemplateName FROM cteData
+	),
 	cteExtraData
 	AS (
-		SELECT RowID,
-			wSMSLex3Id,
-			wTemplateType,
-			wLang,
-			wRecipientType,
-			wTemplateName,
-			wTemplateDesc,
-			wValue
-		FROM [dbo].[mSMSLexL3] d
+		SELECT d.RowID,
+			d.wSMSLex3Id,
+			d.wTemplateType,
+			d.wLang,
+			d.wRecipientType,
+			d.wTemplateName,
+			d.wTemplateDesc,
+			d.wValue
+		FROM [dbo].[mSMSLexL3] d WITH (NOLOCK)
+		LEFT JOIN cteFilterNamr e
+		ON d.wTemplateName = e.wTemplateName
 		WHERE (
 				d.wTemplateType = @pTemplateType
 				OR @pTemplateType = ''
@@ -63,10 +68,11 @@ BEGIN
 				OR wRecipientType = 1
 				)
 			AND (d.wLang = 'zh-TW')
-			AND d.wTemplateName NOT IN (
-				SELECT cd.wTemplateName
-				FROM cteData cd
-				)
+			AND e.wTemplateName IS NULL 
+			--AND d.wTemplateName NOT IN (
+			--	SELECT cd.wTemplateName
+			--	FROM cteData cd
+			--	)
 		)
 	SELECT *
 	INTO #tmpResult
@@ -92,6 +98,7 @@ BEGIN
 		FETCH NEXT @pPageSize ROWS ONLY
 	end
 
-	
 END
+
+
 GO

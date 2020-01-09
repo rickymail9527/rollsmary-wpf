@@ -94,9 +94,9 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (var _location in _locationlst) {
                     _ws = __excel.Worksheets[0];
                     if (_CurWorksheets > 0) {
-                        _ws = __excel.Worksheets.AddCopy(_location.Key.wLocation, _ws);
+                        _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_location.Key.wLocation) ? "NIL" : _location.Key.wLocation, _ws);
                     } else {
-                        _ws.Name = _location.Key.wLocation;
+                        _ws.Name = string.IsNullOrWhiteSpace(_location.Key.wLocation) ? "NIL" : _location.Key.wLocation;
                     }
 
                     _ws.Cells["B2"].Value = _location.Key.wLocation;// __wcf.GetCurrCode(pLocation);
@@ -149,7 +149,9 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
                                 _ws.Cells["C" + _rowNumStr].Value = item.wCName;
                                 _ws.Cells["D" + _rowNumStr].Value = item.IsShareHolder ?? 'N';
-                                _ws.Cells["E" + _rowNumStr].Value = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key.Equals(item.wAccountType)).FirstOrDefault().Title;
+                                //2019-04-30 Fix wAccountType找不到對應的Value導致的Bug: RAGEXWITHOUTROLLSTRPT Object reference not set to an instance of an object.bug
+                                _ws.Cells["E" + _rowNumStr].Value = Share.Global.OptionLst.AgentAccountTypeLst.Options_All.Where(x => x.Key.Equals(item.wAccountType)).Select(x => x.Title).FirstOrDefault();
+                                // _ws.Cells["E" + _rowNumStr].Value = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key.Equals(item.wAccountType)).FirstOrDefault().Title;
                                 _ws.Cells["F" + _rowNumStr].Value = item.wType.Equals("AGENT") ? Lang.wAgent : Lang.txtPlayer;
                             }
                             _ws.Cells["G" + _rowNumStr].Value = item.wCurCode;

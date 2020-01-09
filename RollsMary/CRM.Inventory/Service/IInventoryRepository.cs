@@ -52,15 +52,11 @@ namespace CRM.Inventory.Service {
         #endregion
 
         #region Stock Adjustment Management
-        Task<GetStockAdjustmentLstRp> GetStockAdjustmentLstAsync(GetStockAdjustmentLstRt pRt);
         GetStockAdjustmentLstRp GetStockAdjustmentLst(GetStockAdjustmentLstRt pRt);
         GetStockAdjustmentRp GetStockAdjustment(GetStockAdjustmentRt pRt);
-        GetStockAdjustmentDtlRp GetStockAdjustmentDtl(GetStockAdjustmentDtlRt pRt);
         GetStockAdjustmentDtlLstRp GetStockAdjustmentDtlLst(GetStockAdjustmentDtlLstRt pRt);
-        GetStockAdjustmentItemLstRp GetStockAdjustmentItemLst(GetStockAdjustmentItemLstRt pRt);
         GetStockAdjustmentItemRp GetStockAdjustmentItem(GetStockAdjustmentItemRt pRt);
         SetStockAdjustmentRp SetStockAdjustment(SetStockAdjustmentRt pRt);
-        SetStockAdjustmentDtlRp SetStockAdjustmentDtl(SetStockAdjustmentDtlRt pRt);
         SetStockAdjustmentItemRp SetStockAdjustmentItem(SetStockAdjustmentItemRt pRt);
         #endregion
 
@@ -91,7 +87,6 @@ namespace CRM.Inventory.Service {
         GetStockMovementLstRp GetStockMovementLst(GetStockMovementLstRt pRt);
         Task<GetStockMovementLstRp> GetStockMovementLstAsync(GetStockMovementLstRt pRt);
         SetStockMovementRp SetStockMovement(SetStockMovementRt pRt);
-        SetStockMovementDtlRp SetStockMovementDtl(SetStockMovementDtlRt pRt);
         SetStockMovementItemRp SetStockMovementItem(SetStockMovementItemRt pRt);
         #endregion
 
@@ -106,13 +101,21 @@ namespace CRM.Inventory.Service {
 
         #endregion
 
-        byte[] GetRptPurchase(GetPurchaseLstRt pRt);
-        byte[] GetRptStockSales(GetStockSalesLstRt pRt);
+        GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt);
+
+        GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt);
+
+        GetStockSalesReportRp GetStockSalesReport(GetStockSalesReportRt pRt);
+
         void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult);
+
+        GetStockMovementReportRp GetStockMovementReport(GetStockMovementReportRt pRt);
 
         #region User Maser
         GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
         #endregion
+
+        GetPurchaseByLotNoRp GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt);
     }
 
 }

@@ -48,6 +48,19 @@
                                         <ComboBox ItemsSource="{x:Static opt:DepartmentLst.Options}" DisplayMemberPath="Title" SelectedValuePath="KeyID" SelectedValue="{Binding DeptRid, Mode=TwoWay}" IsEnabled="{Binding EnableDepartmentLst}"  Width="150" Margin="0,0,0,0"/>
                                     </StackPanel>
 
+                                    <!--<StackPanel Orientation="Horizontal" Visibility="{Binding SelectTakeOverVis, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Style="{StaticResource LabelStyle}"  Text="{x:Static lang:Lang.txtSetTakeOverPerson}" />
+                                        <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center">
+                                            <CheckBox.IsChecked>
+                                                <Binding Mode="TwoWay" Path="wIsCopy" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                                            </CheckBox.IsChecked>
+                                        </CheckBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="{Binding wIsCopyEnable}" Visibility="{Binding SelectTakeOverVis, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <uc:UcDepartmentView DataContext="{Binding UcCopyDepartmentVM}" />
+                                        <Button Content="{x:Static lang:Lang.global_btnEnter}" Command="{Binding SetTakeOverCommand}" Height="30" Margin="10,0" />
+                                    </StackPanel>-->
+                                    
                                     <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="{x:Static lang:Lang.txtCRMTeam}" Style="{StaticResource LabelStyle}" Width="120"/>
@@ -109,6 +122,28 @@
                                 >
                                 <b:ListViewEx.View>
                                     <GridView>
+                                     <!--  
+                                        <GridViewColumn>
+                                          <GridViewColumn.HeaderTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox x:Name="cbCheckAll" Content="" IsChecked="{Binding DataContext.IsChkAll,RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="Click">
+                                                                <i:InvokeCommandAction Command="{Binding DataContext.ChkAllCommand,RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding IsChecked,ElementName=cbCheckAll,UpdateSourceTrigger=PropertyChanged}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </CheckBox>
+                                                </DataTemplate>
+                                            </GridViewColumn.HeaderTemplate>
+                                            
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wIsSelect, Mode=TwoWay}"
+                                              IsEnabled="{Binding wCanSelect, Mode=OneWay}"/>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                      -->
                                         <GridViewColumn Header="{x:Static lang:Lang.global_btnDelete}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
@@ -130,6 +165,34 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
+
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtIsComm}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wIsComm, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"
+                                                                  Command="{Binding DataContext.IsCommCheckedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" 
+                                                                  CommandParameter="{Binding}"
+                                                                  />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+                                        <!--<GridViewColumn x:Name="takeoverperson" Header="{x:Static lang:Lang.txtTakeOverPerson}" DisplayMemberBinding="{Binding wTakeOverCName}" Width="100"/>
+
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtNewIsComm}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox VerticalAlignment="Center" HorizontalAlignment="Center" 
+                                                                  IsChecked="{Binding wIsNewComm, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" 
+                                                                  IsEnabled="{Binding wIsNewCommEnabled}" 
+                                                                  Command="{Binding DataContext.IsNewCommCheckedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" 
+                                                                  CommandParameter="{Binding}"
+                                                                  />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>-->
+                                        
+
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>

@@ -23,23 +23,24 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private IVIPRepository __repository;
 
         private string __calendarType;
-        private ReadOnlyCollection<Option> __giftTypeLst;
+        // 生日禮物類別（禮物類別與代表顏色）
+        private ReadOnlyCollection<Option> GiftTypeLst { get; set; }
 
-        // 當前年
+        // 日曆顯示的年
         private int __year;
         public int Year {
             get { return __year; }
             set { this.SetValue(ref __year, value); }
         }
 
-        // 當前月
+        // 日曆顯示的月
         private int __month;
         public int Month {
             get { return __month; }
             set { this.SetValue(ref __month, value); }
         }
 
-        // 當前日期
+        // 日曆揀中的日期
         private DateTime __selectedDate;
         public DateTime SelectedDate {
             get { return __selectedDate; }
@@ -53,7 +54,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __totalCount, value); }
         }
 
-        // 需送出生日禮物數量
+        // 需送出生日禮物數量（已批核）
         private int __approvedCount;
         public int ApprovedCount {
             get { return __approvedCount; }
@@ -116,32 +117,40 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         public CalendarViewModel() {
             this.__repository = new VIPRepository();
-            this.__giftTypeLst = OptionLst.LoadGiftType(false);
+            this.GiftTypeLst = OptionLst.LoadGiftType(false);
             this.RegionLst = OptionLst.LoadBirthdayRegion(true);
             this.SelectedRegion = this.RegionLst.First();
         }
 
+        public override void Set_ViewModel() {
+            this.FunctionCd = "VIPBIRTHDAY";
 
+            base.Set_ViewModel();
+        }
+
+        // Popup BirthdayDailyLstView
         public void ShowBirthdayDaily(DateTime Birthday, string ApprovedStatus, string GiftStatus, Type TargetType, Grid Parent) {
             Parent.Children.Add(Activator.CreateInstance(TargetType, Birthday, this.__calendarType, this.SelectedRegion?.Key, ApprovedStatus, GiftStatus) as FrameworkElement);
         }
 
         // Loaded Event會觸發一次ItemsChanged
-        public void Calendar_ItemsChanged(object sender, RoutedPropertyChangedEventArgs<ReadOnlyObservableCollection<CalendarItem>> e) {
-            this.__calendarDateLst = e.NewValue;
+        public void Calendar_ItemsChanged(ReadOnlyObservableCollection<CalendarItem> newCalendarDateLst) {
+            if (newCalendarDateLst == null) return;
 
-            // 計算日曆當前年月
+            this.__calendarDateLst = newCalendarDateLst;
+
+            // 獲取每個月的1號，計算日曆年、月
             var _firstDayOfMonth = this.CalendarDateLst.OrderBy(item => item.Date).First(item => item.Date.Day == 1);
             this.Year = _firstDayOfMonth.Date.Year;
             this.Month = _firstDayOfMonth.Date.Month;
 
             // 禮物類別與代表顏色(Popup Label Title)
-            var _giftTitle_001 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "001")?.Title;
-            var _giftColor_001 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "001")?.Color;
-            var _giftTitle_002 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "002")?.Title;
-            var _giftColor_002 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "002")?.Color;
-            var _giftTitle_003 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "003")?.Title;
-            var _giftColor_003 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "003")?.Color;
+            var _giftTitle_001 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "001")?.Title;
+            var _giftColor_001 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "001")?.Color;
+            var _giftTitle_002 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "002")?.Title;
+            var _giftColor_002 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "002")?.Color;
+            var _giftTitle_003 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "003")?.Title;
+            var _giftColor_003 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "003")?.Color;
 
             foreach (var item in this.CalendarDateLst) {
                 item.Schedule = new CalendarModel {
@@ -196,13 +205,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        // 每天生日情況統計
+        // 每日統計
         private GetBirthdayDailySummaryRp LoadBirthdayDailySummary(DateTime pStartDate, DateTime pEndDate) {
             var _filterLst = new Dictionary<string, string> {
                 { "pCalendarType", this.__calendarType?.Trim()},
                 { "pStartDate", pStartDate.ToString("yyyy-MM-dd") },
                 { "pEndDate", pEndDate.ToString("yyyy-MM-dd")},
-                { "pRegion", this.SelectedRegion?.Key}
+                { "pRegion", this.SelectedRegion?.Key},
+                { "pDeptFollow", string.Join(",", LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == this.FunctionCd && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")))}
             };
 
             var _rt = new GetBirthdayDailySummaryRt {
@@ -214,15 +224,15 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private void LoadBirthdayDailySummaryCallback(GetBirthdayDailySummaryRp _rp) {
-            if (_rp.msg == "OK") {
+            if (_rp?.msg == "OK") {
                 var _lst = _rp.wLst ?? new GetBirthdayDailySummaryResult[0];
 
-                var _giftTitle_001 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "001")?.Title;
-                var _giftColor_001 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "001")?.Color;
-                var _giftTitle_002 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "002")?.Title;
-                var _giftColor_002 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "002")?.Color;
-                var _giftTitle_003 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "003")?.Title;
-                var _giftColor_003 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "003")?.Color;
+                var _giftTitle_001 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "001")?.Title;
+                var _giftColor_001 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "001")?.Color;
+                var _giftTitle_002 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "002")?.Title;
+                var _giftColor_002 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "002")?.Color;
+                var _giftTitle_003 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "003")?.Title;
+                var _giftColor_003 = this.GiftTypeLst.FirstOrDefault(x => x.Key == "003")?.Color;
 
                 foreach (var item in this.CalendarDateLst) {
                     item.Schedule = new CalendarModel {
@@ -242,17 +252,19 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     };
                 }
             } else {
-                ShowMessage(DialogType.Error, _rp.msg);
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, _rp.msg);
             }
         }
 
-        // 每月生日統計
+        // 每月統計
         private GetBirthdayMonthSummaryRp LoadBirthdayMonthSummary(int pYear, int pMonth) {
             var _filterLst = new Dictionary<string, string> {
                 { "pCalendarType", this.__calendarType?.Trim()},
                 { "pYear", pYear.ToString() },
                 { "pMonth", pMonth.ToString() },
-                { "pRegion", this.SelectedRegion?.Key}
+                { "pRegion", this.SelectedRegion?.Key},
+                { "pDeptFollow", string.Join(",", LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == this.FunctionCd && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")))}
             };
 
             var _rt = new GetBirthdayMonthSummaryRt {
@@ -264,7 +276,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private void LoadBirthdayMonthSummaryCallback(GetBirthdayMonthSummaryRp _rp) {
-            if (_rp.msg == "OK") {
+            if (_rp?.msg == "OK") {
                 this.TotalCount = _rp.wTotalCount;
                 this.ApprovedCount = _rp.wApprovedCount;
                 this.UnApprovedCount = _rp.wUnApprovedCount;
@@ -273,7 +285,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 this.ApprovedBudgetAmt = _rp.wApprovedBudgetAmt / 10000;
                 this.BalanceBudgetAmt = _rp.wBalanceBudgetAmt / 10000;
             } else {
-                ShowMessage(DialogType.Error, _rp.msg);
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, _rp.msg);
             }
         }
         #endregion

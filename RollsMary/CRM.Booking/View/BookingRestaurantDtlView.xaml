@@ -15,6 +15,8 @@
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+        <OptionSuggestionProvider x:Key="OptionSuggestionProvider" />
         <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
@@ -39,42 +41,26 @@
             <i:Interaction.Behaviors>
                 <ei:ConditionBehavior>
                     <ei:ConditionalExpression ForwardChaining="And">
-                        <ei:ComparisonCondition
-                            LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}"
-                            Operator="NotEqual"
-                            RightOperand="{x:Null}" />
-                        <ei:ComparisonCondition
-                            LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}"
-                            Operator="NotEqual"
-                            RightOperand="{x:Null}" />
+                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" Operator="NotEqual" RightOperand="{x:Null}" />
+                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}" Operator="NotEqual" RightOperand="{x:Null}" />
                     </ei:ConditionalExpression>
                 </ei:ConditionBehavior>
             </i:Interaction.Behaviors>
-            <ei:ChangePropertyAction
-                PropertyName="VerticalScrollBarVisibility"
-                TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}"
-                Value="Disabled" />
-            <ei:ChangePropertyAction
-                PropertyName="Height"
-                TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}"
-                Value="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}, Path=ActualHeight}" />
+            <ei:ChangePropertyAction PropertyName="VerticalScrollBarVisibility" TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" Value="Disabled" />
+            <ei:ChangePropertyAction PropertyName="HorizontalScrollBarVisibility" TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" Value="Disabled" />
+            <ei:ChangePropertyAction PropertyName="Height" TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}" Value="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}, Path=ActualHeight}" />
         </i:EventTrigger>
     </i:Interaction.Triggers>
 
     <AdornerDecorator>
         <ScrollViewer
-            Padding="10"
+            Padding="10,10,0,10"
+            HorizontalScrollBarVisibility="Disabled"
             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <DockPanel>
-                <TextBlock
-                    DockPanel.Dock="Top"
-                    Style="{StaticResource TextStyle_ModuleHeader}"
-                    Text="{x:Static lang:Lang.wRestaurantDetail}" />
-                <DockPanel
-                    Margin="0,10,0,0"
-                    DockPanel.Dock="Top"
-                    LastChildFill="False">
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.wRestaurantDetail}" />
+                <DockPanel DockPanel.Dock="Top" Margin="0,10,10,10">
                     <TextBlock DockPanel.Dock="Right" Style="{StaticResource TextStyle_Data}">
                         <Run Text="{x:Static lang:Lang.wStatus}" />
                         <Run Text="{Binding BookingRestaurantResult.wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='RESTAURANT_BOOKING_STATUS'}" />
@@ -84,7 +70,7 @@
                         <Run Text="{Binding BookingResult.wRefNo}" />
                     </TextBlock>
                     <Button
-                        Margin="10,0,0,0"
+                        Margin="10,0"
                         Command="{Binding CopyBookingCommand}"
                         ToolTip="{x:Static lang:Lang.global_txtCopy}"
                         Visibility="{Binding IsShowCopy}">
@@ -93,30 +79,17 @@
                             <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                         </TextBlock>
                     </Button>
-                    <TextBlock
-                        Margin="10,0,0,0"
-                        Foreground="Red"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{Binding AddionalExpInProgressMsg}" />
+                    <TextBlock Foreground="Red" Style="{StaticResource TextStyle_Data}" Text="{Binding AddionalExpInProgressMsg}" />
                 </DockPanel>
-                <StackPanel
-                    Margin="0,10"
-                    DockPanel.Dock="Top"
-                    IsEnabled="{Binding IsCounterViewEnable}">
+                <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsCounterViewEnable}">
                     <ucShare:UcDebitDateView DataContext="{Binding UcDebitDateVM}" />
                     <ucShare:UcStrCounterAndAccountView Margin="0,10" DataContext="{Binding UcStrCounterAndAccountVM}" />
                     <ucShare:UcTravelPackageView DataContext="{Binding UcTravelPackageVM}" />
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsBookingEnable}">
-                    <TextBlock
-                        FontWeight="Bold"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{x:Static lang:Lang.wBookingDetail}" />
-                    <Rectangle
-                        Height="2"
-                        Margin="0,5"
-                        Fill="Black" />
+                    <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wBookingDetail}" />
+                    <Rectangle Height="2" Margin="0,5" Fill="Black" />
                     <StackPanel IsEnabled="{Binding IsNotCancelled}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRestaurantName}" />
@@ -127,10 +100,10 @@
                                 CharacterCasing="Upper"
                                 DisplayMember="Title"
                                 IsEnabled="{Binding IsEnable}"
+                                Text="{Binding RestaurantTextName, Mode=TwoWay}"
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                Provider="{Binding RestaurantSuggestionProvider, Mode=OneWay, IsAsync=True}"
-                                SelectedItem="{Binding SelectedRestaurant, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                Text="{Binding RestaurantTextName, Mode=TwoWay}" />
+                                Provider="{Binding RestaurantLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
+                                SelectedItem="{Binding SelectedRestaurant, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSupplier}" />
                             <editors:AutoCompleteTextBox
                                 Width="220"
@@ -138,10 +111,10 @@
                                 Margin="5,0"
                                 CharacterCasing="Upper"
                                 DisplayMember="Title"
+                                Text="{Binding SupplierName, Mode=TwoWay}"
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                Provider="{Binding SupplierSuggestionProvider, Mode=OneWay, IsAsync=True}"
-                                SelectedItem="{Binding SelectedSupplier, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                                Text="{Binding SupplierName, Mode=TwoWay}" />
+                                Provider="{Binding TravelAgencyLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
+                                SelectedItem="{Binding SelectedSupplier, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBookingDateTime}" />
@@ -179,10 +152,7 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wMinCharge}" />
-                            <CheckBox
-                                Margin="5,0,200,0"
-                                VerticalAlignment="Center"
-                                IsChecked="{Binding BookingRestaurantResult.wIsMinCharge, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" />
+                            <CheckBox Margin="5,0,200,0" VerticalAlignment="Center" IsChecked="{Binding BookingRestaurantResult.wIsMinCharge, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Visibility="{Binding BookingRestaurantResult.wIsMinCharge, Converter={StaticResource YesNoToVisibilityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCurrency}" />
@@ -235,18 +205,9 @@
                 </StackPanel>
 
                 <!--  Row 4  -->
-                <StackPanel
-                    Margin="0,10,0,0"
-                    DockPanel.Dock="Top"
-                    IsEnabled="{Binding IsBookingRestaurantEnable}">
-                    <TextBlock
-                        FontWeight="Bold"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{x:Static lang:Lang.wRestaurantDetail}" />
-                    <Rectangle
-                        Height="2"
-                        Margin="0,5"
-                        Fill="Black" />
+                <StackPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsBookingRestaurantEnable}">
+                    <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRestaurantDetail}" />
+                    <Rectangle Height="2" Margin="0,5" Fill="Black" />
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRestaurantName}" />
                         <TextBox
@@ -282,15 +243,9 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSigntheBill}" />
-                        <CheckBox
-                            Margin="5,0,200,0"
-                            IsChecked="{Binding RestaurantSettingResult.wIsSign, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
-                            IsEnabled="False" />
+                        <CheckBox Margin="5,0,200,0" IsChecked="{Binding RestaurantSettingResult.wIsSign, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" IsEnabled="False" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAcceptBTMCard}" />
-                        <CheckBox
-                            Margin="5,0,200,0"
-                            IsChecked="{Binding RestaurantSettingResult.wIsBtm, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
-                            IsEnabled="False" />
+                        <CheckBox Margin="5,0,200,0" IsChecked="{Binding RestaurantSettingResult.wIsBtm, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" IsEnabled="False" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAwards}" />
@@ -335,25 +290,16 @@
                 </StackPanel>
 
                 <!--  Additional Expenses  -->
-                <DockPanel
-                    Margin="0,20,0,0"
-                    DockPanel.Dock="Top"
-                    IsEnabled="{Binding IsAdditionalEnable}">
+                <DockPanel Margin="0,20,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
                     <ucShare:UcAdditionalExpensesLstView DataContext="{Binding UcAdditionalExpensesLstVM}" />
                 </DockPanel>
 
-                <DockPanel
-                    Margin="0,20,0,0"
-                    DockPanel.Dock="Top"
-                    IsEnabled="{Binding IsAdditionalEnable}">
+                <DockPanel Margin="0,20,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
                     <ucShare:UcTaskSheetLstView DataContext="{Binding UcTaskSheetLstVM}" />
                 </DockPanel>
 
                 <!--  Related Document  -->
-                <DockPanel
-                    Margin="0,20,0,0"
-                    DockPanel.Dock="Top"
-                    IsEnabled="{Binding IsAdditionalEnable}">
+                <DockPanel Margin="0,20,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
                     <ucShare:UcDocumentLstView DataContext="{Binding UcDocumentLstVM}" />
                 </DockPanel>
             </DockPanel>

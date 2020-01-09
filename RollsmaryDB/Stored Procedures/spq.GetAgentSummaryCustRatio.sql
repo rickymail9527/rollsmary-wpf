@@ -53,13 +53,22 @@ SET NOCOUNT ON
 						And wType Not In ('AUTH')
 	END	
 
-	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@sStartYearMth)
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(@sStartYearMth)
+	DECLARE @sTable VARCHAR(50),
+			@sDateTime VARCHAR(20),
+			@sUseArcheCustWinLossTran VARCHAR(1);
+
+	SET @sTable = 'eCustWinLossTran';
+	SET @sDateTime = @pYearMth + '01';
+	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
+						@pDateTime = @sDateTime,  -- varchar(20)
+						@pUseArch =  @sUseArcheCustWinLossTran OUTPUT; 	
 
 	;WITH cteAllCustWinLossTran AS (
 		SELECT RowID, wAgentType, wCompNo, wCageCodeIn, wDate, wCustomerRid FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
 		UNION ALL
-		SELECT RowID, wAgentType, wCompNo, wCageCodeIn, wDate, wCustomerRid FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArch = 'Y'
+		SELECT RowID, wAgentType, wCompNo, wCageCodeIn, wDate, wCustomerRid FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArcheCustWinLossTran = 'Y'
 	), cteCustAgentTypeDtl AS (
 		SELECT 
 			wYearMth = CONCAT(p.wYear, p.wMonth),

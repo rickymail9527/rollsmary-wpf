@@ -67,7 +67,10 @@ CREATE TABLE [dbo].[eSettleTranInstantDtlSum]
 [wDrinkDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wDrinkDiff] DEFAULT ((0)),
 [wRpt_Camb_HKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wRpt_Camb_HKD] DEFAULT ((0)),
 [wRpt_Camb_CNY] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wRpt_Camb_CNY] DEFAULT ((0)),
-[wRpt_Camb_USD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wRpt_Camb_USD] DEFAULT ((0))
+[wRpt_Camb_USD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wRpt_Camb_USD] DEFAULT ((0)),
+[wRpt_Macau_WynnShare_HKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wRpt_Macau_WynnShare_HKD] DEFAULT ((0)),
+[wRpt_Macau_WynnShare_CNY] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wRpt_Macau_WynnShare_CNY] DEFAULT ((0)),
+[wPt_IsWynnShare] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wPt_IsWynnShare] DEFAULT ('N')
 ) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eSettleTranInstantDtlSum] ADD CONSTRAINT [PK_eSettleTranInstantDtlSum] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]

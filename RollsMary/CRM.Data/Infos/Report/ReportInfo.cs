@@ -51,7 +51,7 @@ namespace CRM.Data.Infos.Report {
             try {
                 using (var dc = new ReportDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetHotel_Report(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetHotel_Report(pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return list;
@@ -117,7 +117,37 @@ namespace CRM.Data.Infos.Report {
                 }
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ReportInfo.GetCRMReportLst", e);
+                AcsUtils.WriteEvtLog("ReportInfo.GetServiceCounter", e);
+            }
+
+            return list;
+        }
+
+        public List<GetEventLst_ReportResult> GetEventLst(GetEventLstRt pRt, ref string pMsg) {
+            List<GetEventLst_ReportResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetEventLst_Report(pRt.pLangCd).ToList();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ReportInfo.GetEventLst", e);
+            }
+
+            return list;
+        }
+
+        public List<GetCompanyLstForReportResult> GetCompanyLst(GetCompanyLstRt pRt, ref string pMsg) {
+            List<GetCompanyLstForReportResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetCompanyLstForReport().ToList();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ReportInfo.GetCompanyLst", e);
             }
 
             return list;
@@ -173,7 +203,7 @@ namespace CRM.Data.Infos.Report {
             return null;
         }
 
-        public byte[] GetDeptRequestRoomReport(DateTime pDate, string pRptName, string pCompanyName, string pXMLFilter, string pLangCd, ref string msg) {
+        public byte[] GetDeptRequestRoomReport(DateTime pDate, string pRptName, string pCompanyName, string pXMLFilter, string pLangCd, ref string pMsg) {
             var @params = new NameValueCollection();
             @params.Add("pDate", $"{pDate}");
             @params.Add("pRptName", $"{pRptName}");
@@ -181,8 +211,117 @@ namespace CRM.Data.Infos.Report {
             @params.Add("pXMLFilter", $"{pXMLFilter}");
             @params.Add("pLangCd", $"{pLangCd}");
 
-            var result = this.ExportToExcel("DEPTREQROOM", @params);
-            msg = result.Item1;
+            var result = this.ExportToExcel<DeptRequestRoomReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetPurchaseReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel<PurchaseReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetStockAdjustmentReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel<StockAdjustmentReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetStockSalesReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel<StockSalesReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetStockMovementReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel<StockMovementReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetTaskSheetReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel<TaskSheetReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetGiftReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel<GiftReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetComplaintReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel<ComplaintReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetAdvicetReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel<AdviceReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetPointsTradingReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel<PointsTrandingReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetCorpEventReport(string @pXMLFilter, string @pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel<CorpEventReport>(@params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetDeptRequestRoomProgressReport(DateTime pDate, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pDate", $"{pDate}");
+            @params.Add("pLangCd", $"{pLangCd}");
+            var result = this.ExportToExcel<DeptRequestRoomReport>(@params);
+            pMsg = result.Item1;
             return result.Item2;
         }
 
@@ -193,58 +332,58 @@ namespace CRM.Data.Infos.Report {
         /// <param name="params">report params</param>
         /// <returns>item1-->report message, item2 -->excel report data</returns>
         private Tuple<string, byte[]> ExportToExcel(string pReportName, NameValueCollection @params) {
-            IExcelReport report = null;
             switch (pReportName?.Trim().ToUpper()) {
                 case "ADDITIONALEXPENSESRPT":
-                    report = new AdditionalExpensesReport(@params);
-                    break;
+                    return this.ExportToExcel<AdditionalExpensesReport>(@params);
                 case "FERRYTICKETRPT":
-                    report = new BookingFerryReport(@params);
-                    break;
+                    return this.ExportToExcel<BookingFerryReport>(@params);
                 case "HELIRPT":
-                    report = new BookingHeliReport(@params);
-                    break;
+                    return this.ExportToExcel<BookingHeliReport>(@params);
                 case "SHOWTICKETRPT":
-                    report = new BookingShowTicketReport(@params);
-                    break;
+                    return this.ExportToExcel<BookingShowTicketReport>(@params);
                 case "AIRTICKETRPT":
-                    report = new BookingAirTicketReport(@params);
-                    break;
+                    return this.ExportToExcel<BookingAirTicketReport>(@params);
                 case "PRIVATEPLANERPT":
-                    report = new BookingPrivatePlaneReport(@params);
-                    break;
+                    return this.ExportToExcel<BookingPrivatePlaneReport>(@params);
                 case "PICKUPSERVICERPT":
-                    report = new BookingPickupReport(@params);
-                    break;
+                    return this.ExportToExcel<BookingPickupReport>(@params);
                 case "CHECKINSERVICERPT":
-                    report = new BookingCheckInServiceReport(@params);
-                    break;
+                    return this.ExportToExcel<BookingCheckInServiceReport>(@params);
                 case "CHECKBOOKINGEXPENSERPT":
-                    report = new CheckBookingExpenseReport(@params);
-                    break;
+                    return this.ExportToExcel<CheckBookingExpenseReport>(@params);
                 case "CHECKFLIGHTBOOKINGEXPENSERPT":
-                    report = new CheckFlightBookingExpenseReport(@params);
-                    break;
+                    return this.ExportToExcel<CheckFlightBookingExpenseReport>(@params);
                 case "HOTELCHECKINRPT":
-                    report = new HotelCheckInReport(@params);
-                    break;
+                    return this.ExportToExcel<HotelCheckInReport>(@params);
                 case "VOUCHERRPT":
-                    report = new VoucherReport(@params);
-                    break;
+                    return this.ExportToExcel<VoucherReport>(@params);
                 case "FERRYALLOTMENTTICKETRPT":
-                    report = new FerryAllotmentTicketReport(@params);
-                    break;
+                    return this.ExportToExcel<FerryAllotmentTicketReport>(@params);
                 case "SERVERCOUNTERLOGRPT":
-                    report = new ServiceCounterLogReport(@params);
-                    break;
-                case "DEPTREQROOM":
-                    report = new DeptRequestRoomReport(@params);
-                    break;
+                    return this.ExportToExcel<ServiceCounterLogReport>(@params);
+                case "DEPTREQUESTROOMSUMMARYRPT":
+                    return this.ExportToExcel<DeptRequestRoomSummaryReport>(@params);
+                case "DEPTREQUESTROOMROLLINGRPT":
+                    return this.ExportToExcel<DeptRequestRoomRollingReport>(@params);
+                case "SUNCRM_GETDEPTROOMSUMMARYRPT":
+                    return this.ExportToExcel<SUNCRM_DeptRoomSummaryReport>(@params);
+                case "DEPTREQUESTROOMPROGRESSRPT":
+                    return this.ExportToExcel<DeptRequestRoomProgressReport>(@params);
                 default:
-                    break;
+                    return new Tuple<string, byte[]>($"Invalid Report Type \'{pReportName}\'", null);
             }
+        }
 
-            return report != null ? report.Export() : new Tuple<string, byte[]>($"Invalid Report Type \'{pReportName}\'", null);
+        /// <summary>
+        /// try to export to excel
+        /// </summary>
+        /// <param name="pReportName">report type</param>
+        /// <param name="params">report params</param>
+        /// <returns>item1-->report message, item2 -->excel report data</returns>
+        private Tuple<string, byte[]> ExportToExcel<T>(NameValueCollection @params) where T : ExcelReport.ExcelReport, IExcelReport {
+            var report = Activator.CreateInstance(typeof(T), @params) as IExcelReport;
+
+            return report.Export();
         }
     }
 }

@@ -1,13 +1,13 @@
-﻿using System;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.DataContext.StaticSysContext;
+using RollsMary.Share;
+using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Data.DataContext.StaticSysContext;
-using RollsMary.Share;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -26,6 +26,7 @@ namespace RollsMary.Data.Infos.Report {
             string pAgentName = "";
             string pPenaltyType = "";
             string pUsePeriod = "";
+            string pIncludeInactiveAccount = "";
             DateTime? pGenerateDate = null;
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentCName"] is string) pAgentName = __valCollect["pAgentCName"].ToString();
@@ -37,6 +38,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pShowSubLevel"] is string) pShowSubLevel = __valCollect["pShowSubLevel"].ToString();
             if (__valCollect["pGenerateDate"] is string) pGenerateDate = Utils.StringToDateTime(__valCollect["pGenerateDate"].ToString());
             if (__valCollect["pUsePeriod"] is string) pUsePeriod = __valCollect["pUsePeriod"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptFreezeStatus.xlsx";
             //wcf start
@@ -48,7 +50,7 @@ namespace RollsMary.Data.Infos.Report {
 
             string _year = pYearMth.Substring(0, 4);
             string _month = pYearMth.Substring(4, 2);
-            _tmplst = rpt.GetRptFreezePenaltyStatus(pAgentCodeIn, _year, _month, pLineGrp, pShowLineGrp, pPenaltyType, pShowSubLevel, pGenerateDate, pUsePeriod);
+            _tmplst = rpt.GetRptFreezePenaltyStatus(pAgentCodeIn, _year, _month, pLineGrp, pShowLineGrp, pPenaltyType, pShowSubLevel, pGenerateDate, pUsePeriod, pIncludeInactiveAccount);
             //if (_tmplst.Count() > 0) {
             //    foreach (GetRptFreezePenaltyStatusResult _rec in _tmplst)
             //    {
