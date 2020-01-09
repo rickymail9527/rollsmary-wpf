@@ -36,6 +36,14 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Width" Value="160" />
         </Style>
+        <Style x:Key="AgencyComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
     </local:BaseCore.Resources>
     <!--  禁用 Popup Window ScrollViewer Bar（不顯示）  -->
     <i:Interaction.Triggers>
@@ -142,23 +150,16 @@
                             IsChecked="{Binding IsUseTravelAgency, Mode=TwoWay}"
                             Visibility="{Binding ElementName=UseAgentHotel, Path=IsChecked, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSupplier}" Visibility="{Binding ElementName=UseTravelAgency, Path=IsChecked, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
-                        <editors:AutoCompleteTextBox
-                            Width="220"
-                            Height="26"
-                            CharacterCasing="Upper"
-                            DisplayMember="Title"
-                            Text="{Binding TravelAgencyName, Mode=TwoWay}"
-                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                            Provider="{Binding TravelAgencyLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=KeyOrTitle}}"
-                            SelectedItem="{Binding SelectedTravelAgency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
 
-                        <!--<ComboBox
+                        <ComboBox
                             Margin="5,0,0,0"
                             Width="220"
+                            ItemContainerStyle="{StaticResource AgencyComboBoxItemStyle}"
                             DisplayMemberPath="Title"
-                            SelectedItem="{Binding SelectedTravelAgency, Mode=TwoWay}"
+                            SelectedValuePath="Key"
+                            SelectedValue="{Binding TravelAgencyRid, Mode=TwoWay}"
                             ItemsSource="{Binding TravelAgencyLst, Mode=OneWay}"
-                            Visibility="{Binding ElementName=UseTravelAgency, Path=IsChecked, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />-->
+                            Visibility="{Binding ElementName=UseTravelAgency, Path=IsChecked, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">

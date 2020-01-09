@@ -821,7 +821,7 @@ namespace CRM.Booking.ViewModel {
             this.SelectedAllotmentRoom = AllotmentRoomLst.FirstOrDefault(item => item.Key == AllotmentGroupRid.ToString());
             this.SelectedRoom = RoomLst.FirstOrDefault(item => item.Key == BookingRoomResult.wHotelRoomRid.ToString());
             if (BookingRoomResult.wTravelAgencyRid > 0) {
-                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(includeTerminate: true);
+                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(includeTerminate: true);
                 this.SelectedSupplier = _supplierLst?.FirstOrDefault(item => item.Key == BookingRoomResult.wTravelAgencyRid.ToString());
             }
 

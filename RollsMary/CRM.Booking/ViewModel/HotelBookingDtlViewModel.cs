@@ -184,22 +184,6 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => TravelAgencyRid, ref __travelAgencyRid, value); }
         }
 
-        private Option __SelectedTravelAgency;
-        public Option SelectedTravelAgency {
-            get { return __SelectedTravelAgency; }
-            set {
-                Set(() => SelectedTravelAgency, ref __SelectedTravelAgency, value);
-                TravelAgencyRid = value == null ? 0 : value.Key.TryParse<long>();
-            }
-        }
-
-        private string __travelAgencyName;
-        public string TravelAgencyName {
-            get { return __travelAgencyName; }
-            set { Set(() => TravelAgencyName, ref __travelAgencyName, value); }
-        }
-
-
         private Option __selectedRegion;
         public Option SelectedRegion {
             get { return __selectedRegion; }
@@ -445,10 +429,6 @@ namespace CRM.Booking.ViewModel {
                 this.PageActionType = ParamIn.bActionType;
                 UcStrCounterAndAccountVM.PageActionType = this.PageActionType;
             }
-            if (TravelAgencyRid > 0) {
-                var _agencyLst = Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(includeTerminate: true);
-                SelectedTravelAgency = _agencyLst.FirstOrDefault(item => item.Key == TravelAgencyRid.ToString());
-            }
 
             KeepOldBookingResult();
 
@@ -573,7 +553,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(false);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(true);
         }
         #endregion
 
@@ -1526,23 +1506,6 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
             }
-            //供應商
-            if (SelectedTravelAgency == null) {
-                if (!string.IsNullOrWhiteSpace(TravelAgencyName) && TravelAgencyLst != null && TravelAgencyLst.Count > 0) {
-                    if (TravelAgencyLst.Where(obj => obj.Title == TravelAgencyName).ToList().Count == 0) {
-                        TravelAgencyName = string.Empty;
-                        ShowMessage(DialogType.Warning, Lang.msgSupplierError);
-                        return false;
-                    } else {
-                        SelectedTravelAgency = TravelAgencyLst.Where(dl => dl.Title == TravelAgencyName).FirstOrDefault();
-                    }
-                } else if (!string.IsNullOrWhiteSpace(TravelAgencyName) && (TravelAgencyLst == null || TravelAgencyLst.Count == 0)) {
-                    TravelAgencyName = string.Empty;
-                    ShowMessage(DialogType.Warning, Lang.msgSupplierError);
-                    return false;
-                }
-            }
-
             return true;
         }
         #endregion

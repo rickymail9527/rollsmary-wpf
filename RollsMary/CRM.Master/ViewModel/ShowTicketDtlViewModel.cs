@@ -67,20 +67,6 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private Option __selectedSupplier;
-        public Option SelectedSupplier {
-            get { return __selectedSupplier; }
-            set {
-                Set(() => SelectedSupplier, ref __selectedSupplier, value);
-            }
-        }
-        private string __supplierName;
-        public string SupplierName {
-            get { return __supplierName; }
-            set { Set(() => SupplierName, ref __supplierName, value); }
-        }
-
-
         #region Constructor
         public ShowTicketDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
@@ -335,11 +321,6 @@ namespace CRM.Master.ViewModel {
                (string.Equals(ShowResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
                string.Equals(ShowResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
 
-            if (ShowResultData.wSupplier > 0) {
-                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(includeTerminate: true);
-                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == ShowResultData.wSupplier.ToString());
-            }
-
             this.PageActionType = ParamIn.bActionType;
             base.Preload();
         }
@@ -426,7 +407,6 @@ namespace CRM.Master.ViewModel {
         #endregion
         #region before_Save
         public override bool Before_SaveCommand() {
-            if (!ValiAutoCompleteData()) return false;
 
             if ((string.IsNullOrEmpty(ShowResultData.wShowName))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShow, " " + Lang.wName)));
@@ -498,23 +478,10 @@ namespace CRM.Master.ViewModel {
             return false;
         }
 
-        private async void LoadTravelAgency() {
-            IsBusy = true;
-            try {
-                ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-                GetTravelAgencyRp _u = await __repository.GetTravelAgencyAsync(new GetTravelAgencyRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                travelAgencyList.Add(new Option { Title = string.Empty, Key = "-1" });
-                if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                    foreach (GetTravelAgencyResult result in _u.wLst.Where(obj => obj.wIsShowTic == 'Y'))
-                        travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-                }
-                TravelAgencyLst = travelAgencyList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Show Ticket Details", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetShowTicketTravelAgencyLst(true);
         }
+
 
         private async void LoadTicketData(long pwShowID) {
             IsBusy = true;
@@ -546,7 +513,7 @@ namespace CRM.Master.ViewModel {
             StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
             RegionLst = Helper.Utils.GetLookupList("REGION").ToList();
             CategoryLst = Helper.Utils.GetLookupList("SHOW_CATEGORY").ToList();
-            LoadTravelAgency();
+            TravelAgencyLst = LoadTravelAgency();
         }
 
         private void SaveDataShow() {
@@ -674,26 +641,6 @@ namespace CRM.Master.ViewModel {
                 wUpdDt = DateTime.Now
             };
             return result;
-        }
-
-        private bool ValiAutoCompleteData() {
-            //供應商
-            if (SelectedSupplier == null) {
-                if (!string.IsNullOrWhiteSpace(SupplierName) && TravelAgencyLst != null && TravelAgencyLst.Count > 0) {
-                    if (TravelAgencyLst.Where(obj => obj.Title == SupplierName).ToList().Count == 0) {
-                        SupplierName = string.Empty;
-                        ShowMessage(DialogType.Warning, Lang.msgSupplierError);
-                        return false;
-                    } else {
-                        SelectedSupplier = TravelAgencyLst.Where(dl => dl.Title == SupplierName).FirstOrDefault();
-                    }
-                } else if (!string.IsNullOrWhiteSpace(SupplierName) && (TravelAgencyLst == null || TravelAgencyLst.Count == 0)) {
-                    SupplierName = string.Empty;
-                    ShowMessage(DialogType.Warning, Lang.msgSupplierError);
-                    return false;
-                }
-            }
-            return true;
         }
 
         #endregion

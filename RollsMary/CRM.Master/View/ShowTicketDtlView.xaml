@@ -11,16 +11,11 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
-    xmlns:editors="http://wpfcontrols.com/">
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
     <local:BaseCore.Resources>
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <Color x:Key="LowlightColor">#FF4D4D4D</Color>
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-        <OptionSuggestionProvider x:Key="OptionSuggestionProvider" />
-        <DataTemplate x:Key="AutoTemplate">
-            <TextBlock Text="{Binding Path=Title}" />
-        </DataTemplate>
 
         <SolidColorBrush
             x:Key="LowlightBrush"
@@ -35,6 +30,14 @@
             <Setter Property="MinWidth" Value="100" />
             <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
             <Setter Property="Margin" Value="0,0,5,0" />
+        </Style>
+
+        <Style x:Key="AgencyComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
     </local:BaseCore.Resources>
     <DockPanel>
@@ -200,17 +203,15 @@
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wSupplier}" />
                                 </TextBlock>
-                                <editors:AutoCompleteTextBox
-                                        Width="220"
-                                        Height="26"
-                                        Margin="5,5,0,0"
-                                        VerticalAlignment="Top"
-                                        CharacterCasing="Upper"
-                                        DisplayMember="Title"
-                                        Text="{Binding SupplierName, Mode=TwoWay}"
-                                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                        Provider="{Binding TravelAgencyLst, Converter={StaticResource OptionSuggestionProvider}, Mode=OneWay}"
-                                        SelectedItem="{Binding SelectedSupplier, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" RenderTransformOrigin="0.5,-0.731" />
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    VerticalAlignment="Top"
+                                    DisplayMemberPath="Title"
+                                    ItemContainerStyle="{StaticResource AgencyComboBoxItemStyle}"
+                                    ItemsSource="{Binding TravelAgencyLst,Mode=OneWay}"
+                                    SelectedValue="{Binding ShowResultData.wSupplier, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />                            
                             </StackPanel>
                         </StackPanel>
                         <!--  Updated By User Control  -->

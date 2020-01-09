@@ -2010,7 +2010,7 @@ namespace CRM.Booking.ViewModel {
             ReceiptNo = BookingVisaResult.wReceiptNo;
 
             if (BookingVisaResult.wTravelAgencyRid > 0) {
-                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(includeTerminate: true);
+                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(includeTerminate: true);
                 SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingVisaResult.wTravelAgencyRid.ToString());
             }
 
