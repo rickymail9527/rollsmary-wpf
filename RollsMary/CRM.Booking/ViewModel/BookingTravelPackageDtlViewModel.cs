@@ -7,6 +7,7 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -1027,7 +1028,7 @@ namespace CRM.Booking.ViewModel {
                          () => _travelPackageLst = Utils.GetLookupList(CRMConstant.PackageType),
                          () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
                          () => _travelPackageTypeLst = LoadTravelPackageType(),
-                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyList.GetTravelPkgTravelAgencyLst(true));
+                         () => _travelAgencyLst = TravelAgencyList.GetTravelPkgTravelAgencyLst());
                 });
 
                 PaymentMethodLst = _paymentMethodLst;

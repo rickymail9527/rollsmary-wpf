@@ -36,7 +36,9 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Width" Value="160" />
         </Style>
-        <Style x:Key="AgencyComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
+        
+        <Style x:Key="ComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
+            <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsEnabled}" Value="False">
                     <Setter Property="Visibility" Value="Collapsed" />
@@ -154,7 +156,7 @@
                         <ComboBox
                             Margin="5,0,0,0"
                             Width="220"
-                            ItemContainerStyle="{StaticResource AgencyComboBoxItemStyle}"
+                            ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
                             DisplayMemberPath="Title"
                             SelectedValuePath="Key"
                             SelectedValue="{Binding TravelAgencyRid, Mode=TwoWay}"

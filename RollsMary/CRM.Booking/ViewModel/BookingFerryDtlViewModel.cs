@@ -7,6 +7,7 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -919,8 +920,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (BookingFerryResult.wTravelAgencyRid > 0) {
-                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(true);
-                SelectedSupplier = _supplierLst.FirstOrDefault(x => x.Key == BookingFerryResult.wTravelAgencyRid.ToString());
+                SelectedSupplier = this.TravelAgencyLst?.FirstOrDefault(x => x.Key == BookingFerryResult.wTravelAgencyRid.ToString());
             }
 
             if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0)
@@ -1303,8 +1303,8 @@ namespace CRM.Booking.ViewModel {
                         () => _paymentMethodLst = Utils.GetLookupList(CRMConstant.PaymentType),
                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
                         () => _routeLst = Share.Global.OptionLst.RouteLst.GetFerryRouteLst(),
-                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(),
-                        () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst(),
+                        () => _travelAgencyLst = TravelAgencyList.GetFerryTicketTravelAgencyLst(),
+                        () => _ticketCollectionPointLst = TicketCollectionPointList.GetFerryTicketCollectionPointLst(),
                         () => _ferryURLTypeLst = Utils.GetLookupList(CRMConstant.FerryURLType));
                 });
 
@@ -1313,11 +1313,8 @@ namespace CRM.Booking.ViewModel {
                 TravelClassLst = _travelClassLst;
                 PaymentMethodLst = _paymentMethodLst;
                 GiftReasonLst = _giftReasonLst;
-
                 TravelAgencyLst = _travelAgencyLst;
-
                 RouteLst = _routeLst;
-
                 TicketCollectionPointLst = _ticketCollectionPointLst;
                 FerryURLTypeLst = _ferryURLTypeLst;
             } catch (Exception e) {
@@ -1547,8 +1544,7 @@ namespace CRM.Booking.ViewModel {
                     TicketCollectionResult.wCollDate = TicketCollectionResult.wCollDateTime.TryParse<DateTime>();
 
                 if (!string.IsNullOrWhiteSpace(TicketCollectionResult?.wTicCollPoint)) {
-                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
-                    SelectedTicCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                    SelectedTicCollPoint = this.TicketCollectionPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
                 }
 
 
@@ -2857,8 +2853,7 @@ namespace CRM.Booking.ViewModel {
             TicketCollectionResult.wCollRemark = pTicketCollectionResult.wCollRemark;
             TicketCollectionResult.wTicCollPoint = pTicketCollectionResult.wTicCollPoint;
             if (!string.IsNullOrWhiteSpace(TicketCollectionResult?.wTicCollPoint)) {
-                var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
-                SelectedTicCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                SelectedTicCollPoint = this.TicketCollectionPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
             }
         }
         #endregion

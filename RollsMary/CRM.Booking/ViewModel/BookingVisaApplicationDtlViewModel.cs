@@ -6,6 +6,7 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -568,13 +569,11 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentMethod_DC = false;
 
             if (!string.IsNullOrWhiteSpace(VisaCollectionResult.wTicCollPoint)) {
-                var _lst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
-                SelectedCollPoint = _lst.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
+                SelectedCollPoint = this.CollectionPointLst?.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
             }
 
             if (BookingVisaResult.wTravelAgencyRid > 0) {
-                var _lst = CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(true);
-                SelectedSupplier = _lst.FirstOrDefault(item => item.Key == BookingVisaResult.wTravelAgencyRid.ToString());
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(item => item.Key == BookingVisaResult.wTravelAgencyRid.ToString());
             }
 
             //SMS
@@ -894,8 +893,8 @@ namespace CRM.Booking.ViewModel {
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _placeOfIssueLst = Utils.GetLookupList("ID_ISSUE_PLACE"),
                         () => _giftReasonLst = Utils.GetLookupList("GIFT_REASON"),
-                        () => _supplierLst = this.LoadSupplier(),
-                        () => _collectionPointList = this.LoadTicketCollectionPoint());
+                        () => _supplierLst = TravelAgencyList.GetVisaTravelAgencyLst(),
+                        () => _collectionPointList = TicketCollectionPointList.GetVisaTicketCollectionPointLst());
                 });
 
                 PaymentMethodLst = _paymentMethodLst;
@@ -906,14 +905,6 @@ namespace CRM.Booking.ViewModel {
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
             }
-        }
-
-        private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(false);
-        }
-
-        private ObservableCollection<Option> LoadTicketCollectionPoint() {
-            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetVisaTicketCollectionPointLst(false);
         }
         #endregion
 
@@ -1175,8 +1166,7 @@ namespace CRM.Booking.ViewModel {
                 VisaCollectionResult = _rp.wLst.First();
 
                 if (!string.IsNullOrWhiteSpace(VisaCollectionResult.wTicCollPoint)) {
-                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
-                    SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
+                    SelectedCollPoint = this.CollectionPointLst?.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
                 }
 
                 VisaCollectionResult.wCollDate = VisaCollectionResult.wCollDateTime.TryParse<DateTime>(VisaCollectionResult.wCollDate.GetValueOrDefault());
@@ -2010,8 +2000,7 @@ namespace CRM.Booking.ViewModel {
             ReceiptNo = BookingVisaResult.wReceiptNo;
 
             if (BookingVisaResult.wTravelAgencyRid > 0) {
-                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(includeTerminate: true);
-                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingVisaResult.wTravelAgencyRid.ToString());
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(item => item.Key == BookingVisaResult.wTravelAgencyRid.ToString());
             }
 
 

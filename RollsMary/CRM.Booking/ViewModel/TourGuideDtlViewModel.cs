@@ -7,6 +7,7 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -605,8 +606,7 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentMethod_DC = false;
 
             if (BookingTourResult.wTravelAgencyRid > 0) {
-                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(true);
-                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingTourResult.wTravelAgencyRid.ToString());
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(item => item.Key == BookingTourResult.wTravelAgencyRid.ToString());
             }
 
             __originalBookingStatus = BookingTourResult.wBookingStatus;
@@ -911,7 +911,7 @@ namespace CRM.Booking.ViewModel {
                         () => _languageLst = Utils.GetLookupList("SPEAK_LANG"),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _travelAgencyLst = this.LoadSupplier());
+                        () => _travelAgencyLst = TravelAgencyList.GetTourGuideTravelAgencyLst());
                 });
 
                 RegionLst = _regionLst;
@@ -922,10 +922,6 @@ namespace CRM.Booking.ViewModel {
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
-        }
-
-        private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(false);
         }
         #endregion
 
@@ -2011,8 +2007,7 @@ namespace CRM.Booking.ViewModel {
                 SelectedRegion = RegionLst.FirstOrDefault(item => item.Key == BookingTourResult.wRegion);
 
             if (!string.IsNullOrEmpty(BookingTourResult.wTravelAgencyRid.ToString())) {
-                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(true);
-                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingTourResult.wTravelAgencyRid.ToString());
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(item => item.Key == BookingTourResult.wTravelAgencyRid.ToString());
             }
 
             TotalAmount = BookingTourResult.wTotalAmt;

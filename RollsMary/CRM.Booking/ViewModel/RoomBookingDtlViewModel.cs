@@ -5,6 +5,7 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -821,8 +822,7 @@ namespace CRM.Booking.ViewModel {
             this.SelectedAllotmentRoom = AllotmentRoomLst.FirstOrDefault(item => item.Key == AllotmentGroupRid.ToString());
             this.SelectedRoom = RoomLst.FirstOrDefault(item => item.Key == BookingRoomResult.wHotelRoomRid.ToString());
             if (BookingRoomResult.wTravelAgencyRid > 0) {
-                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(includeTerminate: true);
-                this.SelectedSupplier = _supplierLst?.FirstOrDefault(item => item.Key == BookingRoomResult.wTravelAgencyRid.ToString());
+                this.SelectedSupplier = this.SupplierLst?.FirstOrDefault(item => item.Key == BookingRoomResult.wTravelAgencyRid.ToString());
             }
 
             if (ParamIn != null) {
@@ -1260,7 +1260,7 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         // () => HotelRoomLst.Get(),
-                        () => _travelAgencyLst = this.LoadTravelAgency(),
+                        () => _travelAgencyLst = TravelAgencyList.GetHotelTravelAgencyLst(),
                         () => _bedTypeLst = Utils.GetLookupList("BED_TYPE"),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE_HOTEL"),
                         () => _keyCollectionMethodLst = Utils.GetLookupList("GET_KEY_METHOD", false),
@@ -1277,10 +1277,6 @@ namespace CRM.Booking.ViewModel {
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingRoom, ParamIn.bActionType.ToString(), e.Message));
             }
-        }
-
-        private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(false);
         }
 
         // 加載酒店訂單指定地區的酒店選項

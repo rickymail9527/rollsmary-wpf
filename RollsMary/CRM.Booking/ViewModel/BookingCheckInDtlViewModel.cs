@@ -6,6 +6,7 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -628,19 +629,17 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentMethod_DC = false;
 
             if (!string.IsNullOrWhiteSpace(DepartAirport) || !string.IsNullOrWhiteSpace(Destination)) {
-                var _airportLst = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(true);
+                var _airportLst = CRM.Share.Global.OptionLst.AirportList.GetAirportLst(true);
                 SelectedDestination = _airportLst?.FirstOrDefault(item => item.Key == BookingCheckInServiceResult.wDestination);
                 SelectedDepartAirport = _airportLst?.FirstOrDefault(item => item.Key == BookingCheckInServiceResult.wDepartAirport);
             }
 
             if (BookingCheckInServiceResult.wSupplier > 0) {
-                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetCheckInTravelAgencyLst(true);
-                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingCheckInServiceResult.wSupplier.ToString());
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(item => item.Key == BookingCheckInServiceResult.wSupplier.ToString());
             }
 
             if (!string.IsNullOrWhiteSpace(TicketCollectionResult.wTicCollPoint)) {
-                var _collPointLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
-                SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                SelectedCollPoint = this.TicketCollectionPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
             }
 
             // SMS
@@ -954,9 +953,9 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _giftReasonLst = Utils.GetLookupList("GIFT_REASON"),
-                        () => _supplierLst = this.LoadSupplier(),
-                        () => _airportLst = this.LoadAirport(),
-                        () => _ticketCollectionPointLst = this.LoadTicketCollectionPoint());
+                        () => _supplierLst = TravelAgencyList.GetCheckInTravelAgencyLst(),
+                        () => _airportLst = AirportList.GetAirportLst(false),
+                        () => _ticketCollectionPointLst = TicketCollectionPointList.GetCheckInTicketCollectionPointLst());
                 });
 
                 PaymentMethodLst = _paymentMethodLst;
@@ -967,18 +966,6 @@ namespace CRM.Booking.ViewModel {
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
             }
-        }
-
-        private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetCheckInTravelAgencyLst(false);
-        }
-
-        private ObservableCollection<Option> LoadAirport() {
-            return CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(false);
-        }
-
-        private ObservableCollection<Option> LoadTicketCollectionPoint() {
-            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetCheckInTicketCollectionPointLst(false);
         }
         #endregion
 
@@ -1209,8 +1196,7 @@ namespace CRM.Booking.ViewModel {
                 TicketCollectionResult = _rp.wLst.FirstOrDefault();
 
                 if (!string.IsNullOrWhiteSpace(TicketCollectionResult?.wTicCollPoint)) {
-                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
-                    SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                    SelectedCollPoint = this.TicketCollectionPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
                 }
                 TicketCollectionResult.wCollDate = TicketCollectionResult.wCollDateTime.TryParse<DateTime>(TicketCollectionResult.wCollDate.GetValueOrDefault());
             }

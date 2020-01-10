@@ -1562,8 +1562,7 @@ namespace CRM.Booking.ViewModel {
                 UcAdditionalExpensesDtlVM.OrderNo = AdditionalExpenseResult.wOrderNo;
                 UcAdditionalExpensesDtlVM.TravelAgencyRid = AdditionalExpenseResult.wTravelAgencyRid;
                 if (UcAdditionalExpensesDtlVM.TravelAgencyRid > 0) {
-                    var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(includeTerminate: true);
-                    UcAdditionalExpensesDtlVM.SelectedSupplier = _supplierLst.FirstOrDefault(x => x.Key == UcAdditionalExpensesDtlVM.TravelAgencyRid.ToString());
+                    UcAdditionalExpensesDtlVM.SelectedSupplier = UcAdditionalExpensesDtlVM.SupplierLst?.FirstOrDefault(x => x.Key == UcAdditionalExpensesDtlVM.TravelAgencyRid.ToString());
                 }
 
                 UcAdditionalExpensesDtlVM.Remarks = AdditionalExpenseResult.wRemark;

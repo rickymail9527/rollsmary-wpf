@@ -2,6 +2,7 @@
 using CRM.Master.Service;
 using CRM.Master.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -478,11 +479,6 @@ namespace CRM.Master.ViewModel {
             return false;
         }
 
-        private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetShowTicketTravelAgencyLst(true);
-        }
-
-
         private async void LoadTicketData(long pwShowID) {
             IsBusy = true;
             _ticketPriceListCount = 0;
@@ -513,7 +509,7 @@ namespace CRM.Master.ViewModel {
             StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
             RegionLst = Helper.Utils.GetLookupList("REGION").ToList();
             CategoryLst = Helper.Utils.GetLookupList("SHOW_CATEGORY").ToList();
-            TravelAgencyLst = LoadTravelAgency();
+            TravelAgencyLst = TravelAgencyList.GetShowTicketTravelAgencyLst();
         }
 
         private void SaveDataShow() {
