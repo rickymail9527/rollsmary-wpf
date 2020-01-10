@@ -4196,7 +4196,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 _rtn.wAgentCodeIn = result.wAgentCodeIn;
                                 _rtn.wAgentCode = result.wAgentCode;
                                 _rtn.wAgentName = result.wCName;
-                                _rtn.wCode = 1;
+                                _rtn.wCode = 0;
                                 _rtn.wSuccess = true;
                                 _rtn.wMessage = "Success";
                             } else {
