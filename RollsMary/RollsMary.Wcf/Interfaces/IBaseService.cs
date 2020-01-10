@@ -903,6 +903,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetSuggestCompAmount")]
         GetAgentSuggestCompAmountRp GetSuggestCompAmount(GetSuggestCompAmountRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallModifyBenefits")]
+        CallModifyBenefitsRp CallModifyBenefits(CallModifyBenefitsRt pRt);
+
         #region "SUNERP"
         [OperationInspectorBehavior]
         [OperationContract]

@@ -388,6 +388,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFileStreamID);
 			return ((ISingleResult<GetDeptRoomRequestChatImageResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNVIP_SetSunPeopleIMMessage")]
+		public int SUNVIP_SetSunPeopleIMMessage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML);
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNVIP_GetTipsOptionLstResult

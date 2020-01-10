@@ -80,14 +80,14 @@ namespace IM.WebAPI.IMService {
         //}
 
 
-        TaskCompletionSource<bool> loginResult = null;
+        TaskCompletionSource<string> loginResult = null;
         /// <summary>
         /// 登录XMPP service
         /// </summary>
         /// <param name="name"></param>
         /// <param name="password"></param>
-        public Task<bool> Login(string name, string password) {
-            loginResult = new TaskCompletionSource<bool>();
+        public Task<string> Login(string name, string password) {
+            loginResult = new TaskCompletionSource<string>();
             Jid jid = XMPPHelper.GetJid(name);
             __currentUser = jid;
             __xmppClient.Password = password;
@@ -104,7 +104,7 @@ namespace IM.WebAPI.IMService {
         }
 
         private void __xmppClient_OnSocketError(object sender, Exception ex) {
-            loginResult?.TrySetResult(false);
+            loginResult?.TrySetResult("SocketError: "+ex.Message);
         }
 
         private void __xmppClient_OnStreamError(object sender, agsXMPP.Xml.Dom.Element e) {
@@ -160,13 +160,13 @@ namespace IM.WebAPI.IMService {
         /// <param name="nickname">聊天室里使用的昵称</param>
         /// <param name="roomid">roomid</param>
         public Task<bool> EnterRoom(string nickname, string roomid = null) {
+            __nickname = nickname;
             if (roomid != null) {
                 __roomJid = XMPPHelper.GetRoomJid(roomid);
             }
             if (__roomJid != null && !IsInRoom(__roomJid.ToString())) {
                 enterRoomResult = new TaskCompletionSource<bool>();
                 __roomInChating.TryAdd(__roomJid.ToString(), (byte)1);
-                __nickname = nickname;
                 __xmppClient.MessageGrabber.Add(__roomJid, new BareJidComparer(), new MessageCB(MessageCallback), null);
                 __xmppClient.PresenceGrabber.Add(__roomJid, new BareJidComparer(), new PresenceCB(PresenceCallback), null);
                 __mm.JoinRoom(__roomJid, nickname, true);
@@ -218,13 +218,13 @@ namespace IM.WebAPI.IMService {
         //}
 
 
-        TaskCompletionSource<bool> sendMessageResult = null;
+        TaskCompletionSource<string> sendMessageResult = null;
         /// <summary>
         /// 进入聊天室后，发群组讯息
         /// </summary>
         /// <param name="msg">讯息</param>
-        public Task<bool> SendGroupChatMessage(string msg, string roomid = null) {
-            sendMessageResult = new TaskCompletionSource<bool>();
+        public Task<string> SendGroupChatMessage(string msg, string roomid = null) {
+            sendMessageResult = new TaskCompletionSource<string>();
             if (roomid != null) {
                 __roomJid = XMPPHelper.GetRoomJid(roomid);
             }
@@ -241,8 +241,8 @@ namespace IM.WebAPI.IMService {
             return sendMessageResult.Task;
         }
 
-        public Task<bool> SendGroupChatMessageWithFile(string msg, eFile[] files, string roomid = null) {
-            sendMessageResult = new TaskCompletionSource<bool>();
+        public Task<string> SendGroupChatMessageWithFile(string msg, eFile[] files, string roomid = null) {
+            sendMessageResult = new TaskCompletionSource<string>();
             if (roomid != null) {
                 __roomJid = XMPPHelper.GetRoomJid(roomid);
             }
@@ -349,17 +349,17 @@ namespace IM.WebAPI.IMService {
 
         //group chat
         private void MessageCallback(object sender, agsXMPP.protocol.client.Message msg, object data) {
-            if (IsInRoom(msg.From.Bare.ToString()) && msg.Type == agsXMPP.protocol.client.MessageType.groupchat) {
-                var dept = "";
-                var userid = "";
-                var name = "";
-                ProccessMessage(msg.From.Resource, ref dept, ref userid, ref name);
-                if (sendMessageResult != null) {
-                    if (__userid == userid) {
-                        sendMessageResult.TrySetResult(true);
-                    } else {
-                        sendMessageResult.TrySetResult(false);
-                    }
+            if (__nickname == msg.From.Resource)//驗證自己發的消息
+            {
+                if (msg.Error != null){
+                    sendMessageResult.TrySetResult(String.Format("{0}:{1}",msg.Error.Code.ToString(), msg.Error.ErrorText));
+                } 
+                else if (IsInRoom(msg.From.Bare.ToString()) && msg.Type == agsXMPP.protocol.client.MessageType.groupchat) {
+                    sendMessageResult.TrySetResult("OK");
+                }
+                else
+                {
+                    sendMessageResult.TrySetResult("Not in room");
                 }
             }
         }
@@ -401,7 +401,7 @@ namespace IM.WebAPI.IMService {
             //__xmppClient.Close();
             //__instance = null;
             //__isAuth = false;
-            loginResult?.TrySetResult(false);
+            loginResult?.TrySetResult("Error:"+ex.Message);
         }
 
         private void __xmppClient_OnAuthError(object sender, agsXMPP.Xml.Dom.Element e) {
@@ -416,7 +416,16 @@ namespace IM.WebAPI.IMService {
             __xmppClient.Close();
             __instance = null;
             __isAuth = false;
-            loginResult?.TrySetResult(false);
+            agsXMPP.protocol.sasl.Failure failure = e as agsXMPP.protocol.sasl.Failure;
+            if (failure != null)
+            {
+                loginResult?.TrySetResult(failure.Condition.ToString());
+            }
+            else
+            {
+                loginResult?.TrySetResult("AuthError");
+            }
+            
             ////if (OnAuthError != null) {
             ////    OnAuthError("Auth failure");
             ////}
@@ -426,7 +435,7 @@ namespace IM.WebAPI.IMService {
         private void __xmppClient_OnLogin(object sender) {
             __isAuth = true;
             __isSessionConflict = false;
-            loginResult?.SetResult(true);
+            loginResult?.SetResult("OK");
         }
 
     }

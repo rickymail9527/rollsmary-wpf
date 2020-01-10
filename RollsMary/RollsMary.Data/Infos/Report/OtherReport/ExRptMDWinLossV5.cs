@@ -5492,9 +5492,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtGamingHistory;
-            _ws.Cells["AX" + (CurrRow + 1)].Value = Lang.txtIntermediaryGamingYears + " " +
-                        ((LstMDInfo.Count() > 0 && !string.IsNullOrEmpty(LstMDInfo.Select(s => s.wAgentExperience).FirstOrDefault())) ?
-                                IntermediaryGamingYearsOptLst.Options.Where(q => q.Key == LstMDInfo.Select(s => s.wAgentExperience).FirstOrDefault()).Select(s => s.Title).FirstOrDefault() : ("[" + Lang.txtNoRelativeData + "]")) + " ";
+
             FormatFreeStyle(_ws, "A", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "C", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 2, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "AX", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Right, false, "", true, 17, 49, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -5641,8 +5639,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     //title row
                     CurrRow++;
                     _ws.Cells["C" + (CurrRow + 1)].Value = _rc.wOtherCompName;
-                    _ws.Cells["AX" + (CurrRow + 1)].Value = (_rc.wStartDateTime.Value == null ? "" : _rc.wStartDateTime.Value.ToString("yyyy-MM")) + Lang.txtTo + Environment.NewLine +
-                                                           (_rc.wEndDateTime.Value == null ? "" : _rc.wEndDateTime.Value.ToString("yyyy-MM"));
+                    _ws.Cells["AX" + (CurrRow + 1)].Value = (string.IsNullOrEmpty(_rc.GamblingType) ? string.Empty : string.Format("[{0}] ", _rc.GamblingType)) + (_rc.wStartDateTime.Value == null ? string.Empty : _rc.wStartDateTime.Value.ToString("yyyy-MM")) + Lang.txtTo + Environment.NewLine +
+                                                           (_rc.wEndDateTime.Value == null ? string.Empty : _rc.wEndDateTime.Value.ToString("yyyy-MM"));
                     FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 2, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     FormatFreeStyle(_ws, "AX", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 550, HorizontalAlignmentStyle.Right, false, "", true, 17, 49, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -13729,7 +13727,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["G" + (CurrRow + 1)].Value = Convert.ToString(CreditControlExtSummary__PENALTY.Cnt + CreditControlExtSummary__PENALTY_lvl.Cnt);
 
             if (CreditControlExtSummary__PENALTY.InputDate != null && CreditControlExtSummary__PENALTY_lvl.InputDate != null) {
-                _ws.Cells["K" + (CurrRow + 1)].Value = (CreditControlExtSummary__PENALTY.InputDate > CreditControlExtSummary__PENALTY_lvl.InputDate) ? ((DateTime)(CreditControlExtSummary__SPECCOMM.InputDate)).ToString("yyyy-MM-dd") : ((DateTime)(CreditControlExtSummary__SPECCOMM_Lvl.InputDate)).ToString("yyyy-MM-dd");
+                _ws.Cells["K" + (CurrRow + 1)].Value = (CreditControlExtSummary__PENALTY.InputDate > CreditControlExtSummary__PENALTY_lvl.InputDate) ? ((DateTime)(CreditControlExtSummary__PENALTY.InputDate)).ToString("yyyy-MM-dd") : ((DateTime)(CreditControlExtSummary__PENALTY_lvl.InputDate)).ToString("yyyy-MM-dd");
                 _ws.Cells["O" + (CurrRow + 1)].Value = (CreditControlExtSummary__PENALTY.InputDate > CreditControlExtSummary__PENALTY_lvl.InputDate) ?
                  FormatAgentInfoAmount((decimal)CreditControlExtSummary__PENALTY.LatestAmt, ConstantString.STR_AMT_FORMAT_SHORT) : FormatAgentInfoAmount((decimal)CreditControlExtSummary__PENALTY_lvl.TotalAmt, ConstantString.STR_AMT_FORMAT_SHORT);
                 ;

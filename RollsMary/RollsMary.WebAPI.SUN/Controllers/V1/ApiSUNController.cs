@@ -6,6 +6,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
@@ -1440,6 +1441,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
 
+            return _rtn;
+        }
+        //2019-12-13 OP#35685,一熊API特批會籍解凍狀態sync過mary
+        //1.1.1 Sync Account Status(一熊戶口同步特批會籍解凍狀態)
+        [HttpPost]
+        public RequestRtn SyncAccountStatus(string pData) {
+            RequestRtn _rtn = new RequestRtn();
+            string __errMsg = String.Empty;
+            int? __errCode = 0;
+            string _pBaseJson = string.Empty;
+            bool _isValid = true;
+            try {
+                if (_isValid) {
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = "",
+                        NonceToken = "",
+                        LastUpdDT = ""
+                    };
+                    _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                    _dc.SUN_SyncAccountStatus(_pBaseJson, pData, 'N', ref __errCode, ref __errMsg);
+                    if (__errCode != 0) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += __errMsg;
+                    } else {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg = "";
+                    }
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
             return _rtn;
         }
 

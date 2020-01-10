@@ -8,6 +8,7 @@
         public const string CONTACT_PIT = "PIT";
         public const string CONTACT_CREDIT = "CREDIT";
         public const string CONTACT_OTHER = "OTHER";
+        public const string CONTACT_MEETUP = "MEETUP";
 
         public const string BOOKING_LIMO = "LIMO";
         public const string BOOKING_HOTEL = "HOTEL";

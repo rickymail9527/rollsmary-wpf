@@ -125,6 +125,7 @@
     <Compile Include="Models\RequestModels\GetPokerEndRt.cs" />
     <Compile Include="Models\RequestModels\SetNewLoginPasswordRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerAddCapitalRequestRt.cs" />
+    <Compile Include="Models\RequestModels\SetProcessDeviceIdentityMappingRt.cs" />
     <Compile Include="Models\RequestModels\SetSendTPWDRt.cs" />
     <Compile Include="Models\RequestModels\ValidateTPWDRt.cs" />
     <Compile Include="Models\RequestModels\SetLoginPasswordRt.cs" />
@@ -142,6 +143,7 @@
     <Compile Include="Models\RequestModels\SetProcessPokerTranPokerRt.cs" />
     <Compile Include="Models\ResponseModels\CheckAppChangeRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerAgentAddCapitalDtlRp.cs" />
+    <Compile Include="Models\ResponseModels\GetOneTimePasswordRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerLoginAccountRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerPlayerByTelRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerReserveLstRp.cs" />

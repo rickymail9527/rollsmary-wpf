@@ -214,5 +214,15 @@ namespace RollsMary.Share.IM.Service {
             }
             return true;
         }
+
+        public SetDeptRoomSunPeopleIMMessageRp SetDeptRoomSunPeopleIMMessage(SetDeptRoomSunPeopleIMMessageRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.SetDeptRoomSunPeopleIMMessage(pRt);
+                } catch (Exception e) {
+                    return new SetDeptRoomSunPeopleIMMessageRp { wMsg = e.Message };
+                }
+            }
+        }
     }
 }

@@ -184,9 +184,9 @@ namespace RollsMary.Poker.ViewModel {
                     //本月有轉碼
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.CheckBox1,
-                        pVisibility = false,
+                        pVisibility = true,
                         pSeq = 11,
-                        pCheckBox_Content = Lang.txtHaveRollingOnly,
+                        pCheckBox_Content = Lang.txtHavePokerRollOnly,
                         pParentPanel = ParentPanel.AdvPanel
                     });
                     //佣金率
@@ -731,7 +731,7 @@ namespace RollsMary.Poker.ViewModel {
             if (LoginInfo.wNotForRolling != "Y") {
                 _spvm.UcList1VM.SelectedItem = _spvm.UcList1VM.ItemList.Where(e => e.Key == "0").FirstOrDefault();
                 _spvm.UcList3VM.SelectedItem = _spvm.UcList3VM.ItemList.Where(e => e.Key == "O").FirstOrDefault();
-                _spvm.wCheckBox1 = "N";
+                _spvm.wCheckBox1 = "Y";
                 _spvm.UcCompanyVM.wLocation = LoginInfo.wLocation;
                 RoleCheck();
             }

@@ -128,6 +128,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNTrip {
             [XmlAttribute]
             public string wNeedUploadID { get; set; }
 
+            [JsonProperty("immediate")]
+            [XmlAttribute]
+            public string wUploadIDImmediately { get; set; }
+
             [JsonProperty("noOfRoomPerId")]
             [XmlAttribute]
             public int wRoomQtyOfPerID { get; set; }
