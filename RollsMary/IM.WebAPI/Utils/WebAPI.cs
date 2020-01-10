@@ -2,7 +2,7 @@
 
 namespace IM.WebAPI.Utils {
     public static class WebAPI {
-        private static readonly string __sunapi = ConfigurationManager.AppSettings["SunApiAdress"];
+        private static readonly string __sunapi = ConfigurationManager.AppSettings["SunApiAddress"];
 
         public static void SendSunPeopleIMMessage(string pRequestNo, string pSender) {
             try {

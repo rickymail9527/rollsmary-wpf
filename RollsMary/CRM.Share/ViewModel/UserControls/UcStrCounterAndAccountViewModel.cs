@@ -370,6 +370,7 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
+
         private StaffSuggestionProvider __staffFollstProvide;
         public StaffSuggestionProvider StaffFollProvide {
             get { return __staffFollstProvide; }
