@@ -76857,6 +76857,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 單場單次.
+        /// </summary>
+        public static string typePROGRAM_ROOT_Core {
+            get {
+                return ResourceManager.GetString("typePROGRAM_ROOT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 推廣 RoomID.
         /// </summary>
         public static string typePROMOTION_ROOM_ID_Core {
@@ -80669,6 +80678,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_PIT_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_PIT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 單場單次管理.
+        /// </summary>
+        public static string typeSUNERP_PROGRAMMANAGEMENT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PROGRAMMANAGEMENT_Core", resourceCulture);
             }
         }
         

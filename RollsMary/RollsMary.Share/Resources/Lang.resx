@@ -33281,4 +33281,10 @@
   <data name="action_SHOWWINLOSS_type" xml:space="preserve">
     <value>顯示上下數</value>
   </data>
+  <data name="typeSUNERP_PROGRAMMANAGEMENT_Core" xml:space="preserve">
+    <value>單場單次管理</value>
+  </data>
+  <data name="typePROGRAM_ROOT_Core" xml:space="preserve">
+    <value>單場單次</value>
+  </data>
 </root>
