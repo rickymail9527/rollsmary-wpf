@@ -809,7 +809,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         pCompNo = __UcCompanyVM.wCompNo,
                         pChipCode = ((GetAgentSummary_RollingAmtResult)UcPopUpControlObject.pRecord).wChipCode,
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)UcPopUpControlObject.pRecord).wCurrCode,
-                        pShowType = ((GetAgentSummary_RollingAmtResult)UcPopUpControlObject.pRecord).wCounterType
+                        pShowType = ((GetAgentSummary_RollingAmtResult)UcPopUpControlObject.pRecord).wCounterType,
+                        pShowSubLevel = "N"
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {

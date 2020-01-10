@@ -1652,7 +1652,7 @@
                                                             TextWrapping="Wrap"
                                                             VerticalScrollBarVisibility="Auto" />
                                                     </StackPanel>
-                                                    <StackPanel Orientation="Horizontal">
+                                                    <!--<StackPanel Orientation="Horizontal">
                                                         <TextBlock
                                                             Width="250"
                                                             Margin="5"
@@ -1667,7 +1667,7 @@
                                                             ItemsSource="{Binding DownlineSettingsExpensesLst}"
                                                             SelectedValue="{Binding IsResponsibleForExpensesUpliner, Mode=TwoWay}"
                                                             SelectedValuePath="Key" />
-                                                    </StackPanel>
+                                                    </StackPanel>-->
                                                 </StackPanel>
                                             </StackPanel>
                                         </StackPanel>

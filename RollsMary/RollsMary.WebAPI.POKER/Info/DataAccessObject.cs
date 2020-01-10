@@ -13,6 +13,10 @@ using RollsMary.WebAPI.POKER.Models.ResponseModels;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Text;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -1705,6 +1709,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                         }
 
                         var finalString = new String(stringChars);
+
+                        _rp.CaptchaCode = Convert.ToBase64String(GenerateImage2(finalString));
+                        _rp.CaptchaToken = "";
                         _rp.VerificationCode = finalString;
                         _rp.TPWD = _lst.FirstOrDefault().OneTimePassword ?? 0;
                         string _smsResultMsg = "";
@@ -1763,6 +1770,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                     }
 
                     var finalString = new String(stringChars);
+
+                    string base64String = Convert.ToBase64String(GenerateImage2(finalString));
+
                     _rp.VerificationCode = finalString;
                     _rp.TPWD = 804304;
                 }
@@ -2338,6 +2348,110 @@ namespace RollsMary.WebAPI.POKER.Info {
             return _rp;
         }
 
+        private byte[] GenerateImage2(string finalString) {
+            ////////////////////////
+            int iHeight = 80;
+            int iWidth = 190;
 
+            Random oRandom = new Random();
+
+            int[] aBackgroundNoiseColor = new int[] { 150, 150, 150 };
+            int[] aTextColor = new int[] { 0, 0, 0 };
+            int[] aFontEmSizes = new int[] { 20 };
+
+            string[] aFontNames = new string[]
+            {
+                "Comic Sans MS",
+                "Arial",
+                "Times New Roman",
+                "Georgia",
+                "Verdana",
+                "Geneva"
+            };
+            System.Drawing.FontStyle[] aFontStyles = new System.Drawing.FontStyle[]
+            {
+                System.Drawing.FontStyle.Bold,
+                System.Drawing.FontStyle.Italic,
+                System.Drawing.FontStyle.Regular,
+                System.Drawing.FontStyle.Strikeout,
+                System.Drawing.FontStyle.Underline
+            };
+            //HatchStyle[] aHatchStyles = new HatchStyle[]
+            //{
+            //    HatchStyle.BackwardDiagonal, HatchStyle.Cross,
+            //       HatchStyle.DashedDownwardDiagonal, HatchStyle.DashedHorizontal,
+            //    HatchStyle.DashedUpwardDiagonal, HatchStyle.DashedVertical,
+            //       HatchStyle.DiagonalBrick, HatchStyle.DiagonalCross,
+            //    HatchStyle.Divot, HatchStyle.DottedDiamond, HatchStyle.DottedGrid,
+            //       HatchStyle.ForwardDiagonal, HatchStyle.Horizontal,
+            //    HatchStyle.HorizontalBrick, HatchStyle.LargeCheckerBoard,
+            //       HatchStyle.LargeConfetti, HatchStyle.LargeGrid,
+            //    HatchStyle.LightDownwardDiagonal, HatchStyle.LightHorizontal,
+            //       HatchStyle.LightUpwardDiagonal, HatchStyle.LightVertical,
+            //    HatchStyle.Max, HatchStyle.Min, HatchStyle.NarrowHorizontal,
+            //       HatchStyle.NarrowVertical, HatchStyle.OutlinedDiamond,
+            //    HatchStyle.Plaid, HatchStyle.Shingle, HatchStyle.SmallCheckerBoard,
+            //       HatchStyle.SmallConfetti, HatchStyle.SmallGrid,
+            //    HatchStyle.SolidDiamond, HatchStyle.Sphere, HatchStyle.Trellis,
+            //       HatchStyle.Vertical, HatchStyle.Wave, HatchStyle.Weave,
+            //    HatchStyle.WideDownwardDiagonal, HatchStyle.WideUpwardDiagonal, HatchStyle.ZigZag
+            //};
+
+            //Get Captcha in Session
+            string sCaptchaText = finalString;
+
+            //Creates an output Bitmap
+            Bitmap oOutputBitmap = new Bitmap(iWidth, iHeight);
+            Graphics oGraphics = Graphics.FromImage(oOutputBitmap);
+            oGraphics.TextRenderingHint = TextRenderingHint.AntiAlias;
+
+            //Create a Drawing area
+            RectangleF oRectangleF = new RectangleF(0, 0, iWidth, iHeight);
+            System.Drawing.Brush oBrush = default(System.Drawing.Brush);
+
+            //Draw background (Lighter colors RGB 100 to 255)
+            ////oBrush = new HatchBrush(aHatchStyles[oRandom.Next
+            ////    (aHatchStyles.Length - 1)], System.Drawing.Color.FromArgb((oRandom.Next(100, 255)),
+            ////    (oRandom.Next(100, 255)), (oRandom.Next(100, 255))), System.Drawing.Color.White);
+            ////oGraphics.FillRectangle(oBrush, oRectangleF);
+
+            System.Drawing.Drawing2D.Matrix oMatrix = new System.Drawing.Drawing2D.Matrix();
+            int i = 0;
+            for (i = 0; i <= sCaptchaText.Length - 1; i++) {
+                oMatrix.Reset();
+                int iChars = sCaptchaText.Length;
+                int x = iWidth / (iChars + 1) * i;
+                int y = iHeight / 2;
+
+                //Rotate text Random
+                oMatrix.RotateAt(oRandom.Next(0, 0), new PointF(x, y));
+                oGraphics.Transform = oMatrix;
+
+                //Draw the letters with Random Font Type, Size and Color
+                oGraphics.DrawString
+                (
+                //Text
+                sCaptchaText.Substring(i, 1),
+                //Random Font Name and Style
+                new Font(aFontNames[oRandom.Next(aFontNames.Length - 1)],
+                   aFontEmSizes[oRandom.Next(aFontEmSizes.Length - 1)],
+                   aFontStyles[oRandom.Next(aFontStyles.Length - 1)]),
+                //Random Color (Darker colors RGB 0 to 100)
+                new SolidBrush(System.Drawing.Color.Red),
+                x,
+                y//oRandom.Next(10, 40)
+                );
+                oGraphics.ResetTransform();
+            }
+
+            MemoryStream oMemoryStream = new MemoryStream();
+            oOutputBitmap.Save(oMemoryStream, System.Drawing.Imaging.ImageFormat.Png);
+            byte[] oBytes = oMemoryStream.GetBuffer();
+
+            oOutputBitmap.Dispose();
+            oMemoryStream.Close();
+
+            return oBytes;
+        }
     }
 }

@@ -5,6 +5,12 @@ namespace RollsMary.WebAPI.POKER.Models.ResponseModels {
         [JsonProperty(PropertyName = "verificationCode")]
         public string VerificationCode { get; set; }
 
+        [JsonProperty(PropertyName = "captcha_code")]
+        public string CaptchaCode { get; set; }
+
+        [JsonProperty(PropertyName = "captcha_token")]
+        public string CaptchaToken { get; set; }
+
         [JsonProperty(PropertyName = "TPWD")]
         public int TPWD { get; set; }
 

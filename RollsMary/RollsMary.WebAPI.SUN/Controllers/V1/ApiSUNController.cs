@@ -1460,7 +1460,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         LastUpdDT = ""
                     };
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
-                    _dc_api.SUN_SyncAccountStatus(_pBaseJson, pData, 'N', ref __errCode, ref __errMsg);
+                    _dc.SUN_SyncAccountStatus(_pBaseJson, pData, 'N', ref __errCode, ref __errMsg);
                     if (__errCode != 0) {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += __errMsg;
