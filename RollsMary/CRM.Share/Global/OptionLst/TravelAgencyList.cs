@@ -42,8 +42,8 @@ namespace CRM.Share.Global.OptionLst {
 
             var _list = Get();
             if (_list?.Length > 0) {
-                var _lst = _list.Where(result => predicate.Invoke(result) && (includeTerminate || result.wStatus == 'A'));
-                _travelAgencyLst.AddRange(_lst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString(), IsEnabled = result.wStatus == 'A' }));
+                var _lst = _list.Where(result => (includeTerminate || result.wStatus == 'A'));
+                _travelAgencyLst.AddRange(_lst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString(), IsEnabled = result.wStatus == 'A' && predicate.Invoke(result) }));
             }
 
             return _travelAgencyLst;

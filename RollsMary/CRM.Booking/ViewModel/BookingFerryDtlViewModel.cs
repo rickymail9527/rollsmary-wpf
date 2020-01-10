@@ -1547,7 +1547,7 @@ namespace CRM.Booking.ViewModel {
                     TicketCollectionResult.wCollDate = TicketCollectionResult.wCollDateTime.TryParse<DateTime>();
 
                 if (!string.IsNullOrWhiteSpace(TicketCollectionResult?.wTicCollPoint)) {
-                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst(true);
+                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
                     SelectedTicCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
                 }
 
@@ -2856,8 +2856,10 @@ namespace CRM.Booking.ViewModel {
         private void UpdateTicketCollectionByCopyData(SetTicketCollectionResult pTicketCollectionResult) {
             TicketCollectionResult.wCollRemark = pTicketCollectionResult.wCollRemark;
             TicketCollectionResult.wTicCollPoint = pTicketCollectionResult.wTicCollPoint;
-            if (!string.IsNullOrEmpty(TicketCollectionResult.wTicCollPoint) && TicketCollectionPointLst?.Count > 0)
-                SelectedTicCollPoint = TicketCollectionPointLst.FirstOrDefault(x => x.Key == TicketCollectionResult.wTicCollPoint);
+            if (!string.IsNullOrWhiteSpace(TicketCollectionResult?.wTicCollPoint)) {
+                var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
+                SelectedTicCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+            }
         }
         #endregion
 

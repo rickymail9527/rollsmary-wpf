@@ -757,7 +757,7 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentMethod_DC = false;
 
             if (!string.IsNullOrEmpty(TicketCollectionResult?.wTicCollPoint)) {
-                var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst(isIncludeTerminate: true);
+                var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
                 SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
             }
 
@@ -1272,7 +1272,7 @@ namespace CRM.Booking.ViewModel {
 
                 HandleBy = TicketCollectionResult.wCollStaff;
                 if (!string.IsNullOrWhiteSpace(TicketCollectionResult.wTicCollPoint)) {
-                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst(isIncludeTerminate: true);
+                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
                     SelectedCollPoint = _collPointLst.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
                 }
 
@@ -2169,8 +2169,10 @@ namespace CRM.Booking.ViewModel {
             if (pTicketCollectionResult != null) {
                 TicketCollectionResult = new GetTicketCollectionByBookingRidResult();
                 TicketCollectionResult.wTicCollPoint = pTicketCollectionResult.wTicCollPoint;
-                if (!string.IsNullOrWhiteSpace(pTicketCollectionResult.wTicCollPoint) && TicketCollectionPointLst?.Count > 0)
-                    SelectedCollPoint = TicketCollectionPointLst.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                if (!string.IsNullOrWhiteSpace(pTicketCollectionResult.wTicCollPoint)) {
+                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
+                    SelectedCollPoint = _collPointLst.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                }
 
                 TicketCollectionResult.wCollRemark = pTicketCollectionResult.wCollRemark;
                 HandleBy = TicketCollectionResult.wCollStaff;

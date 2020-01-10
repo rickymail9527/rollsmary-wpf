@@ -639,7 +639,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (!string.IsNullOrWhiteSpace(TicketCollectionResult.wTicCollPoint)) {
-                var _collPointLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetCheckInTicketCollectionPointLst(true);
+                var _collPointLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
                 SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
             }
 
@@ -1209,7 +1209,7 @@ namespace CRM.Booking.ViewModel {
                 TicketCollectionResult = _rp.wLst.FirstOrDefault();
 
                 if (!string.IsNullOrWhiteSpace(TicketCollectionResult?.wTicCollPoint)) {
-                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst(isIncludeTerminate: true);
+                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
                     SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
                 }
                 TicketCollectionResult.wCollDate = TicketCollectionResult.wCollDateTime.TryParse<DateTime>(TicketCollectionResult.wCollDate.GetValueOrDefault());

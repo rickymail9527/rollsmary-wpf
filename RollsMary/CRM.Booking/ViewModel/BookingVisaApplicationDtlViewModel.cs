@@ -568,7 +568,7 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentMethod_DC = false;
 
             if (!string.IsNullOrWhiteSpace(VisaCollectionResult.wTicCollPoint)) {
-                var _lst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetVisaTicketCollectionPointLst(true);
+                var _lst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
                 SelectedCollPoint = _lst.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
             }
 
@@ -1175,7 +1175,7 @@ namespace CRM.Booking.ViewModel {
                 VisaCollectionResult = _rp.wLst.First();
 
                 if (!string.IsNullOrWhiteSpace(VisaCollectionResult.wTicCollPoint)) {
-                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst(isIncludeTerminate: true);
+                    var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAllTicketCollectionPointLst();
                     SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
                 }
 

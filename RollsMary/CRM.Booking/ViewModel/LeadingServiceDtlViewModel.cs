@@ -1615,8 +1615,9 @@ namespace CRM.Booking.ViewModel {
                 IsUpdatingText = !IsUpdatingText;
                 SelectedRegion = RegionLst.FirstOrDefault(x => x.Key == BookingLeadingResult.wRegion);
             }
-            if (!string.IsNullOrEmpty(BookingLeadingResult.wTravelAgencyRid.ToString()) && SupplierLst?.Count > 0) {
-                SelectedSupplier = SupplierLst.FirstOrDefault(x => x.Key == BookingLeadingResult.wTravelAgencyRid.ToString());
+            if (!string.IsNullOrEmpty(BookingLeadingResult.wTravelAgencyRid.ToString())) {
+                var _supplierlst = CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(true);
+                SelectedSupplier = _supplierlst.FirstOrDefault(x => x.Key == BookingLeadingResult.wTravelAgencyRid.ToString());
             }
             UcDebitDateVM.UcUpdatedbyVM.wUpdByCName = BookingLeadingResult.wUpdByCName;
             UcDebitDateVM.UcUpdatedbyVM.wUpdDt = BookingLeadingResult.wUpdDt;

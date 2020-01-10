@@ -39,6 +39,23 @@ namespace CRM.Share.Global.OptionLst {
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
+        public static ObservableCollection<Option> GetAllTicketCollectionPointLst() {
+            var _ticketCollectionPointLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty } };
+
+            if (__ticketCollectionPointLst?.Any() != true) {
+                var _rp = GetTicketCollectionPointLst();
+                if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
+                    __ticketCollectionPointLst = _rp.wLst;
+                } else {
+                    __ticketCollectionPointLst = null;
+                }
+            }
+
+            _ticketCollectionPointLst.AddRange(__ticketCollectionPointLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+            return _ticketCollectionPointLst;
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
         public static ObservableCollection<Option> GetAirTicketCollectionPointLst(bool isIncludeTerminate = false) {
             if (__ticketCollectionPointLst?.Any() != true) {
                 var _rp = GetTicketCollectionPointLst();

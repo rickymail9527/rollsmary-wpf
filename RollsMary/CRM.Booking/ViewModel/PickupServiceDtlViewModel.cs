@@ -2026,8 +2026,10 @@ namespace CRM.Booking.ViewModel {
             if (!string.IsNullOrWhiteSpace(Destination) && AirportLst?.Count > 0)
                 SelectedDestination = AirportLst.FirstOrDefault(item => item.Key == Destination);
 
-            if (BookingPickUpResult.wTravelAgencyRid > 0 && SupplierLst?.Count > 0)
-                SelectedSupplier = SupplierLst.FirstOrDefault(item => item.Key == BookingPickUpResult.wTravelAgencyRid.ToString());
+            if (BookingPickUpResult.wTravelAgencyRid > 0) {
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPickupTravelAgencyLst(true);
+                SelectedSupplier = _supplierLst?.FirstOrDefault(item => item.Key == BookingPickUpResult.wTravelAgencyRid.ToString());
+            }
 
             UcDebitDateVM.UcUpdatedbyVM.wUpdByCName = BookingPickUpResult.wUpdByCName;
             UcDebitDateVM.UcUpdatedbyVM.wUpdDt = BookingPickUpResult.wUpdDt;
