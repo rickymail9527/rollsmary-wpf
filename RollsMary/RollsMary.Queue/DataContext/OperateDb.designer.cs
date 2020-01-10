@@ -118,13 +118,6 @@ namespace RollsMary.Queue.DataContext
 			return ((ISingleResult<GetSMSOperateCustStatus_ResendResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOpSMSShareTotalAmt")]
-		public ISingleResult<GetOpSMSShareTotalAmtResult> GetOpSMSShareTotalAmt([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pTemplateType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pOperateTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCurrentSectionNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsUpdateRatio)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTemplateType, pOperateTranDtlRID, pCurrentSectionNo, pIsUpdateRatio);
-			return ((ISingleResult<GetOpSMSShareTotalAmtResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSOperateManageTelLst")]
 		public ISingleResult<GetSMSOperateManageTelLstResult> GetSMSOperateManageTelLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSectionNo)
 		{
@@ -168,6 +161,13 @@ namespace RollsMary.Queue.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOperateTranDtlRID);
 			return ((ISingleResult<GetOperateTranSectionTempResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOpSMSShareTotalAmt")]
+		public ISingleResult<GetOpSMSShareTotalAmtResult> GetOpSMSShareTotalAmt([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pTemplateType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pOperateTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCurrentSectionNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsUpdateRatio)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTemplateType, pOperateTranDtlRID, pCurrentSectionNo, pIsUpdateRatio);
+			return ((ISingleResult<GetOpSMSShareTotalAmtResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -3065,140 +3065,6 @@ namespace RollsMary.Queue.DataContext
 		}
 	}
 	
-	public partial class GetOpSMSShareTotalAmtResult
-	{
-		
-		private System.Nullable<long> _wOperateTranCompRID;
-		
-		private System.Nullable<decimal> _wTotalRolling;
-		
-		private System.Nullable<decimal> _wTotalRollingHKD;
-		
-		private System.Nullable<decimal> _wTotalRollingHKD_Comp;
-		
-		private System.Nullable<decimal> _wTotalWinLoss;
-		
-		private System.Nullable<decimal> _wTotalWinLossHKD;
-		
-		private System.Nullable<decimal> _wTotalWinLossHKD_Comp;
-		
-		public GetOpSMSShareTotalAmtResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateTranCompRID", DbType="BigInt")]
-		public System.Nullable<long> wOperateTranCompRID
-		{
-			get
-			{
-				return this._wOperateTranCompRID;
-			}
-			set
-			{
-				if ((this._wOperateTranCompRID != value))
-				{
-					this._wOperateTranCompRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRolling", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wTotalRolling
-		{
-			get
-			{
-				return this._wTotalRolling;
-			}
-			set
-			{
-				if ((this._wTotalRolling != value))
-				{
-					this._wTotalRolling = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRollingHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wTotalRollingHKD
-		{
-			get
-			{
-				return this._wTotalRollingHKD;
-			}
-			set
-			{
-				if ((this._wTotalRollingHKD != value))
-				{
-					this._wTotalRollingHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRollingHKD_Comp", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wTotalRollingHKD_Comp
-		{
-			get
-			{
-				return this._wTotalRollingHKD_Comp;
-			}
-			set
-			{
-				if ((this._wTotalRollingHKD_Comp != value))
-				{
-					this._wTotalRollingHKD_Comp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLoss", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wTotalWinLoss
-		{
-			get
-			{
-				return this._wTotalWinLoss;
-			}
-			set
-			{
-				if ((this._wTotalWinLoss != value))
-				{
-					this._wTotalWinLoss = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLossHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wTotalWinLossHKD
-		{
-			get
-			{
-				return this._wTotalWinLossHKD;
-			}
-			set
-			{
-				if ((this._wTotalWinLossHKD != value))
-				{
-					this._wTotalWinLossHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLossHKD_Comp", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wTotalWinLossHKD_Comp
-		{
-			get
-			{
-				return this._wTotalWinLossHKD_Comp;
-			}
-			set
-			{
-				if ((this._wTotalWinLossHKD_Comp != value))
-				{
-					this._wTotalWinLossHKD_Comp = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetSMSOperateManageTelLstResult
 	{
 		
@@ -4022,7 +3888,7 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml", CanBeNull=true)]
 		public System.Xml.Linq.XElement wXMLOperateTranCompLst
 		{
 			get
@@ -4322,6 +4188,302 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wOpenAmountStr != value))
 				{
 					this._wOpenAmountStr = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetOpSMSShareTotalAmtResult
+	{
+		
+		private System.Nullable<long> _wOperateTranCompRID;
+		
+		private System.Nullable<decimal> _wTotalRolling;
+		
+		private System.Nullable<decimal> _wTotalRollingHKD;
+		
+		private System.Nullable<decimal> _wTotalRollingHKD_Comp;
+		
+		private System.Nullable<decimal> _wTotalWinLoss;
+		
+		private System.Nullable<decimal> _wTotalWinLossHKD;
+		
+		private System.Nullable<decimal> _wTotalWinLossHKD_Comp;
+		
+		private string _wCapitalSMSStr;
+		
+		private string _wCapitalSMS_HKDStr;
+		
+		private string _wCapitalSMS_HKD_CompStr;
+		
+		private string _wOpenAmountSMSStr;
+		
+		private string _wOpenAmountSMS_HKDStr;
+		
+		private string _wOpenAmountSMS_HKD_CompStr;
+		
+		private System.Nullable<int> _wCompSeqNo;
+		
+		private string _wIsNewOpen;
+		
+		private System.Nullable<bool> _wIsNeedSend;
+		
+		public GetOpSMSShareTotalAmtResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateTranCompRID", DbType="BigInt")]
+		public System.Nullable<long> wOperateTranCompRID
+		{
+			get
+			{
+				return this._wOperateTranCompRID;
+			}
+			set
+			{
+				if ((this._wOperateTranCompRID != value))
+				{
+					this._wOperateTranCompRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRolling", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalRolling
+		{
+			get
+			{
+				return this._wTotalRolling;
+			}
+			set
+			{
+				if ((this._wTotalRolling != value))
+				{
+					this._wTotalRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRollingHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalRollingHKD
+		{
+			get
+			{
+				return this._wTotalRollingHKD;
+			}
+			set
+			{
+				if ((this._wTotalRollingHKD != value))
+				{
+					this._wTotalRollingHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRollingHKD_Comp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalRollingHKD_Comp
+		{
+			get
+			{
+				return this._wTotalRollingHKD_Comp;
+			}
+			set
+			{
+				if ((this._wTotalRollingHKD_Comp != value))
+				{
+					this._wTotalRollingHKD_Comp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLoss", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalWinLoss
+		{
+			get
+			{
+				return this._wTotalWinLoss;
+			}
+			set
+			{
+				if ((this._wTotalWinLoss != value))
+				{
+					this._wTotalWinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLossHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalWinLossHKD
+		{
+			get
+			{
+				return this._wTotalWinLossHKD;
+			}
+			set
+			{
+				if ((this._wTotalWinLossHKD != value))
+				{
+					this._wTotalWinLossHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLossHKD_Comp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalWinLossHKD_Comp
+		{
+			get
+			{
+				return this._wTotalWinLossHKD_Comp;
+			}
+			set
+			{
+				if ((this._wTotalWinLossHKD_Comp != value))
+				{
+					this._wTotalWinLossHKD_Comp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalSMSStr", DbType="VarChar(200)")]
+		public string wCapitalSMSStr
+		{
+			get
+			{
+				return this._wCapitalSMSStr;
+			}
+			set
+			{
+				if ((this._wCapitalSMSStr != value))
+				{
+					this._wCapitalSMSStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalSMS_HKDStr", DbType="VarChar(200)")]
+		public string wCapitalSMS_HKDStr
+		{
+			get
+			{
+				return this._wCapitalSMS_HKDStr;
+			}
+			set
+			{
+				if ((this._wCapitalSMS_HKDStr != value))
+				{
+					this._wCapitalSMS_HKDStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalSMS_HKD_CompStr", DbType="VarChar(200)")]
+		public string wCapitalSMS_HKD_CompStr
+		{
+			get
+			{
+				return this._wCapitalSMS_HKD_CompStr;
+			}
+			set
+			{
+				if ((this._wCapitalSMS_HKD_CompStr != value))
+				{
+					this._wCapitalSMS_HKD_CompStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOpenAmountSMSStr", DbType="NVarChar(200)")]
+		public string wOpenAmountSMSStr
+		{
+			get
+			{
+				return this._wOpenAmountSMSStr;
+			}
+			set
+			{
+				if ((this._wOpenAmountSMSStr != value))
+				{
+					this._wOpenAmountSMSStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOpenAmountSMS_HKDStr", DbType="NVarChar(200)")]
+		public string wOpenAmountSMS_HKDStr
+		{
+			get
+			{
+				return this._wOpenAmountSMS_HKDStr;
+			}
+			set
+			{
+				if ((this._wOpenAmountSMS_HKDStr != value))
+				{
+					this._wOpenAmountSMS_HKDStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOpenAmountSMS_HKD_CompStr", DbType="NVarChar(200)")]
+		public string wOpenAmountSMS_HKD_CompStr
+		{
+			get
+			{
+				return this._wOpenAmountSMS_HKD_CompStr;
+			}
+			set
+			{
+				if ((this._wOpenAmountSMS_HKD_CompStr != value))
+				{
+					this._wOpenAmountSMS_HKD_CompStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompSeqNo", DbType="Int")]
+		public System.Nullable<int> wCompSeqNo
+		{
+			get
+			{
+				return this._wCompSeqNo;
+			}
+			set
+			{
+				if ((this._wCompSeqNo != value))
+				{
+					this._wCompSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsNewOpen", DbType="VarChar(1)")]
+		public string wIsNewOpen
+		{
+			get
+			{
+				return this._wIsNewOpen;
+			}
+			set
+			{
+				if ((this._wIsNewOpen != value))
+				{
+					this._wIsNewOpen = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsNeedSend", DbType="Bit")]
+		public System.Nullable<bool> wIsNeedSend
+		{
+			get
+			{
+				return this._wIsNeedSend;
+			}
+			set
+			{
+				if ((this._wIsNeedSend != value))
+				{
+					this._wIsNeedSend = value;
 				}
 			}
 		}
