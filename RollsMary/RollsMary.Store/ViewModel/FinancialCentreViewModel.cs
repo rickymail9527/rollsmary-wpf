@@ -5394,8 +5394,9 @@ namespace RollsMary.Store.ViewModel {
                 _exchangeRateRemark = string.Concat("(", UcAmountVM.wCurrCodeCName.First(), Lang.txtExchangeSimple, UcAmountVM_To.wCurrCodeCName.First(), "@", wExchangeFxRate.ToString(), ")");
             }
 
+
             if (!string.IsNullOrEmpty(_exchangeRateRemark)) {
-                wSysRemark = string.Concat(wSysRemark, _exchangeRateRemark);
+                //wSysRemark = string.Concat(wSysRemark, _exchangeRateRemark);
                 wSysRemark_Org = string.Concat(wSysRemark_Org, _exchangeRateRemark);
             }
 

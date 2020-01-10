@@ -164,10 +164,11 @@ namespace RollsMary.Data.Infos.Report {
                 var _OnTelb = _info.GetRptSysTableFirst("ON_TELB");
                 if (_OnTelb != null && _OnTelb.wCompNo == 0 && _OnTelb.wType == "SYS"&&!string.IsNullOrEmpty(_OnTelb.wValue)) {
                     __IsTelB = _OnTelb.wValue == "Y";
-
-                    string _appLang = "zh-SG";
-                    Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
-                    Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
+                    if (__IsTelB) {
+                        string _appLang = "zh-SG";
+                        Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(_appLang);
+                        Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(_appLang);
+                    }
                 }
 
                 //__compGroupName += _info.GetMSysTableByItemCode("COMPANY_GROUP").FirstOrDefault().wValue;

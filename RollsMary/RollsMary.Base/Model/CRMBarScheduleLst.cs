@@ -7,7 +7,7 @@ namespace RollsMary.Base.Model {
         public string wStartTime { get; set; }
         public string wEndDate { get; set; }
         public string wEndTime { get; set; }
-        public bool wNoEndTime { get; set; }
+        public bool wIsShowEndDateTime { get; set; }
         public bool wIsPast { get; set; }
         public string wType { get; set; }
         public string wTypeImage { get; set; }

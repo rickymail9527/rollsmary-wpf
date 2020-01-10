@@ -55,6 +55,7 @@
         public const string AGENT_FOLLOWHISTORY = "AGENT_FOLLOWHISTORY";
         public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
         public const string POPUPIOUREJECT = "POPUPIOUREJECT";
+        public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
 
         //Place
         public const string PLACE = "PLACE";

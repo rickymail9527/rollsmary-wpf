@@ -13,6 +13,10 @@ using RollsMary.WebAPI.POKER.Models.ResponseModels;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Text;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -1692,9 +1696,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                     //_rp.RollTranNo = _lst.Select(s => s.RollTranNo).FirstOrDefault();
                     //_rp.code = _errCode.ToString();
                     //_rp.msg = _errMsg;
-                    string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
+                    //string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
                     List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
-                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, _tel, "SET", 0, ref _errCode, ref _errMsg).ToList();
+                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "SET", 0, ref _errCode, ref _errMsg).ToList();
                     if (_lst.Count > 0) {
                         var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
                         var stringChars = new char[5];
@@ -1705,6 +1709,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                         }
 
                         var finalString = new String(stringChars);
+
+                        _rp.CaptchaCode = Convert.ToBase64String(GenerateImage2(finalString));
+                        _rp.CaptchaToken = "";
                         _rp.VerificationCode = finalString;
                         _rp.TPWD = _lst.FirstOrDefault().OneTimePassword ?? 0;
                         string _smsResultMsg = "";
@@ -1763,6 +1770,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                     }
 
                     var finalString = new String(stringChars);
+
+                    string base64String = Convert.ToBase64String(GenerateImage2(finalString));
+
                     _rp.VerificationCode = finalString;
                     _rp.TPWD = 804304;
                 }
@@ -1787,9 +1797,9 @@ namespace RollsMary.WebAPI.POKER.Info {
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
-                    string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
+                    //string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
                     List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
-                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, _tel, "CHECK", pRt.TPWD, ref _errCode, ref _errMsg).ToList();
+                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "CHECK", pRt.TPWD, ref _errCode, ref _errMsg).ToList();
                     if (_lst.Count() > 0) {
                         _rp.Message = "Success";
                         _rp.StatusCode = 200;
@@ -2009,6 +2019,10 @@ namespace RollsMary.WebAPI.POKER.Info {
             var _system = request.Headers.GetValues("X-Client-System").FirstOrDefault();
             var _code = request.Headers.GetValues("X-Language-Code").FirstOrDefault();
             var _client = request.Headers.GetValues("X-Client").FirstOrDefault();
+            var _clientSource = request.Headers.GetValues("X-Client-Source").FirstOrDefault();
+            var _clientSignature = request.Headers.GetValues("X-Client-Signature").FirstOrDefault();
+            var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
+            var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
 
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
@@ -2051,6 +2065,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         public GetPokerLoginAccountRp GetPokerLoginAccount(GetPokerLoginAccountRt pRt, HttpRequestMessage request) {
             GetPokerLoginAccountRp _rp = new GetPokerLoginAccountRp();
             DateTime _now = DateTime.UtcNow;
+            bool _loginValid = false;
             int? _errCode = 0;
             string _errMsg = string.Empty;
             var _accept = request.Headers.GetValues("Accept").FirstOrDefault();
@@ -2061,6 +2076,10 @@ namespace RollsMary.WebAPI.POKER.Info {
             var _system = request.Headers.GetValues("X-Client-System").FirstOrDefault();
             var _code = request.Headers.GetValues("X-Language-Code").FirstOrDefault();
             var _client = request.Headers.GetValues("X-Client").FirstOrDefault();
+            var _clientSource = request.Headers.GetValues("X-Client-Source").FirstOrDefault();
+            var _clientSignature = request.Headers.GetValues("X-Client-Signature").FirstOrDefault();
+            var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
+            var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
             var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
 
             try {
@@ -2068,50 +2087,93 @@ namespace RollsMary.WebAPI.POKER.Info {
                     _dc.CommandTimeout = 45;
                     TokenHelper _token = new TokenHelper();
                     TokenInfo _tokenInfo = new TokenInfo();
-                    List<UserItem> _tmpUsers = new List<UserItem>();
-
                     _tokenInfo = _token.DecodeToken(_authorization.Replace("Bearer ", ""));
 
-                    var _tel = _tokenInfo.TelCode + "-" + _tokenInfo.Tel;
-                    List<GetPokerLoginAccountLstResult> _lst = new List<GetPokerLoginAccountLstResult>();
-                    _lst = _dc.GetPokerLoginAccountLst(_tel, pRt.Password).ToList();
-                    if (_lst.Count > 0) {
-                        foreach (GetPokerLoginAccountLstResult item in _lst) {
-                            _tmpUsers.Add(new UserItem() {
-                                ID = item.RowID,
-                                Status = "N",
-                                MemberID = 0,
-                                AgentType = item.AgentType,
-                                AgentCode = item.AgentCode,
-                                OldAgentCode = "",
-                                AgentCodeIn = item.AgentCodeIn,
-                                AgentCnName = item.AgentCName,
-                                AgentEnName = item.AgentEName,
-                                AccountTypeName = item.AccountTypeName,
-                                AgentTiers = "",
-                                CardNo = "",
-                                Active = item.ActiveStatus == "A" ? true : false,
-                                MobileID = 0,
-                                IsResetPassword = false,
-                                IsSame = false,
-                                MatchDynamicPassword = false,
-                                ActiveStatus = item.ActiveStatus,
-                                Members = null
-                            });
+
+                    List<SetProcessDeviceIdentityMappingResult> _lstByDeviceID = new List<SetProcessDeviceIdentityMappingResult>();
+                    List<SetProcessDeviceIdentityMappingRt> _lstByDeviceIDLst = new List<SetProcessDeviceIdentityMappingRt>();
+                    _lstByDeviceIDLst.Add(new SetProcessDeviceIdentityMappingRt() {
+                        IdentityType = "POKER",
+                        ReferTable = "",
+                        ReferRID = 0,
+                        Tel = _tokenInfo.Tel,
+                        DialCode = _tokenInfo.TelCode,
+                        Model = _model,
+                        DeviceID = _client,
+                        RecStatus = 'A',
+                        UpdBy = 0,
+                        UpdDt = DateTime.UtcNow.AddHours(8),
+                        CrtBy = 0,
+                        CrtTimestamp = DateTime.UtcNow.AddHours(8)
+                    });
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetProcessDeviceIdentityMappingRt>(_lstByDeviceIDLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "CHECK", 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                    if (_lstByDeviceID.Count() > 0) {
+                        _loginValid = true;
+                    } else if (pRt.ActiveDevice) {
+                        _loginValid = true;
+                        _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "SET", 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                    } else if (!string.IsNullOrEmpty(pRt.OPT)) {
+                        List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
+                        _lst = _dc.SetProcessPokerOTP(0, _tokenInfo.TelCode, _tokenInfo.Tel, "CHECK", Convert.ToInt32(pRt.OPT), ref _errCode, ref _errMsg).ToList();
+                        if (_lst.Count() > 0) {
+                            _loginValid = true;
+                            _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "SET", 0, 0, null, ref _errCode, ref _errMsg).ToList();
                         }
+                    }
 
-                        _rp.ID = 0;
-                        _rp.Status = "N";
-                        _rp.Users = _tmpUsers;
-                        _tokenInfo.CreatedAt = DateTime.UtcNow.AddHours(8);
-                        _rp.Token = _token.GenToken(_tokenInfo);
 
-                        _rp.code = "447";
-                        _rp.msg = "Success";
+                    if (_loginValid) {
+                        List<UserItem> _tmpUsers = new List<UserItem>();
+                        var _tel = _tokenInfo.TelCode + "-" + _tokenInfo.Tel;
+                        List<GetPokerLoginAccountLstResult> _lst = new List<GetPokerLoginAccountLstResult>();
+                        _lst = _dc.GetPokerLoginAccountLst(_tel, pRt.Password).ToList();
+                        if (_lst.Count > 0) {
+                            foreach (GetPokerLoginAccountLstResult item in _lst) {
+                                _tmpUsers.Add(new UserItem() {
+                                    ID = item.RowID,
+                                    Status = "N",
+                                    MemberID = 0,
+                                    AgentType = item.AgentType,
+                                    AgentCode = item.AgentCode,
+                                    OldAgentCode = "",
+                                    AgentCodeIn = item.AgentCodeIn,
+                                    AgentCnName = item.AgentCName,
+                                    AgentEnName = item.AgentEName,
+                                    AccountTypeName = item.AccountTypeName,
+                                    AgentTiers = "",
+                                    CardNo = "",
+                                    Active = item.ActiveStatus == "A" ? true : false,
+                                    MobileID = 0,
+                                    IsResetPassword = false,
+                                    IsSame = false,
+                                    MatchDynamicPassword = false,
+                                    ActiveStatus = item.ActiveStatus,
+                                    Members = null
+                                });
+                            }
+
+                            _rp.ID = 0;
+                            _rp.Status = "N";
+                            _rp.Users = _tmpUsers;
+                            _tokenInfo.CreatedAt = DateTime.UtcNow.AddHours(8);
+                            _rp.Token = _token.GenToken(_tokenInfo);
+
+                            _rp.code = "447";
+                            _rp.msg = "Success";
+                        } else {
+                            _rp.code = "448";
+                            _rp.msg = "Failed";
+                        }
                     } else {
                         _rp.code = "448";
                         _rp.msg = "Failed";
                     }
+
                 }
             } catch (Exception _ex) {
                 _rp.code = "999";
@@ -2136,6 +2198,10 @@ namespace RollsMary.WebAPI.POKER.Info {
             var _system = request.Headers.GetValues("X-Client-System").FirstOrDefault();
             var _code = request.Headers.GetValues("X-Language-Code").FirstOrDefault();
             var _client = request.Headers.GetValues("X-Client").FirstOrDefault();
+            var _clientSource = request.Headers.GetValues("X-Client-Source").FirstOrDefault();
+            var _clientSignature = request.Headers.GetValues("X-Client-Signature").FirstOrDefault();
+            var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
+            var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
             var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
 
             try {
@@ -2235,5 +2301,157 @@ namespace RollsMary.WebAPI.POKER.Info {
         }
 
 
+        //4.7 oneTimePassword
+        public GetOneTimePasswordRp GetOneTimePassword(HttpRequestMessage request) {
+            GetOneTimePasswordRp _rp = new GetOneTimePasswordRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            var _accept = request.Headers.GetValues("Accept").FirstOrDefault();
+            var _model = request.Headers.GetValues("X-Client-Model").FirstOrDefault();
+            var _version = request.Headers.GetValues("X-Client-Version").FirstOrDefault();
+            var _type = request.Headers.GetValues("X-Client-Type").FirstOrDefault();
+            var _build = request.Headers.GetValues("X-Client-Build").FirstOrDefault();
+            var _system = request.Headers.GetValues("X-Client-System").FirstOrDefault();
+            var _code = request.Headers.GetValues("X-Language-Code").FirstOrDefault();
+            var _client = request.Headers.GetValues("X-Client").FirstOrDefault();
+            var _clientSource = request.Headers.GetValues("X-Client-Source").FirstOrDefault();
+            var _clientSignature = request.Headers.GetValues("X-Client-Signature").FirstOrDefault();
+            var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
+            var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
+            var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
+                    TokenHelper _token = new TokenHelper();
+                    TokenInfo _tokenInfo = _token.DecodeToken(_authorization.Replace("Bearer ", ""));
+
+                    //var _tel = _tokenInfo.TelCode + "-" + _tokenInfo.Tel;
+                    _lst = _dc.SetProcessPokerOTP(0, _tokenInfo.TelCode, _tokenInfo.Tel, "SET", 0, ref _errCode, ref _errMsg).ToList();
+
+                    if (_lst.Count > 0) {
+                        _rp.OPT = _lst.FirstOrDefault().OneTimePassword ?? 0;
+                        _rp.code = "447";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+            Logging("oneTimePassword", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        private byte[] GenerateImage2(string finalString) {
+            ////////////////////////
+            int iHeight = 80;
+            int iWidth = 190;
+
+            Random oRandom = new Random();
+
+            int[] aBackgroundNoiseColor = new int[] { 150, 150, 150 };
+            int[] aTextColor = new int[] { 0, 0, 0 };
+            int[] aFontEmSizes = new int[] { 20 };
+
+            string[] aFontNames = new string[]
+            {
+                "Comic Sans MS",
+                "Arial",
+                "Times New Roman",
+                "Georgia",
+                "Verdana",
+                "Geneva"
+            };
+            System.Drawing.FontStyle[] aFontStyles = new System.Drawing.FontStyle[]
+            {
+                System.Drawing.FontStyle.Bold,
+                System.Drawing.FontStyle.Italic,
+                System.Drawing.FontStyle.Regular,
+                System.Drawing.FontStyle.Strikeout,
+                System.Drawing.FontStyle.Underline
+            };
+            //HatchStyle[] aHatchStyles = new HatchStyle[]
+            //{
+            //    HatchStyle.BackwardDiagonal, HatchStyle.Cross,
+            //       HatchStyle.DashedDownwardDiagonal, HatchStyle.DashedHorizontal,
+            //    HatchStyle.DashedUpwardDiagonal, HatchStyle.DashedVertical,
+            //       HatchStyle.DiagonalBrick, HatchStyle.DiagonalCross,
+            //    HatchStyle.Divot, HatchStyle.DottedDiamond, HatchStyle.DottedGrid,
+            //       HatchStyle.ForwardDiagonal, HatchStyle.Horizontal,
+            //    HatchStyle.HorizontalBrick, HatchStyle.LargeCheckerBoard,
+            //       HatchStyle.LargeConfetti, HatchStyle.LargeGrid,
+            //    HatchStyle.LightDownwardDiagonal, HatchStyle.LightHorizontal,
+            //       HatchStyle.LightUpwardDiagonal, HatchStyle.LightVertical,
+            //    HatchStyle.Max, HatchStyle.Min, HatchStyle.NarrowHorizontal,
+            //       HatchStyle.NarrowVertical, HatchStyle.OutlinedDiamond,
+            //    HatchStyle.Plaid, HatchStyle.Shingle, HatchStyle.SmallCheckerBoard,
+            //       HatchStyle.SmallConfetti, HatchStyle.SmallGrid,
+            //    HatchStyle.SolidDiamond, HatchStyle.Sphere, HatchStyle.Trellis,
+            //       HatchStyle.Vertical, HatchStyle.Wave, HatchStyle.Weave,
+            //    HatchStyle.WideDownwardDiagonal, HatchStyle.WideUpwardDiagonal, HatchStyle.ZigZag
+            //};
+
+            //Get Captcha in Session
+            string sCaptchaText = finalString;
+
+            //Creates an output Bitmap
+            Bitmap oOutputBitmap = new Bitmap(iWidth, iHeight);
+            Graphics oGraphics = Graphics.FromImage(oOutputBitmap);
+            oGraphics.TextRenderingHint = TextRenderingHint.AntiAlias;
+
+            //Create a Drawing area
+            RectangleF oRectangleF = new RectangleF(0, 0, iWidth, iHeight);
+            System.Drawing.Brush oBrush = default(System.Drawing.Brush);
+
+            //Draw background (Lighter colors RGB 100 to 255)
+            ////oBrush = new HatchBrush(aHatchStyles[oRandom.Next
+            ////    (aHatchStyles.Length - 1)], System.Drawing.Color.FromArgb((oRandom.Next(100, 255)),
+            ////    (oRandom.Next(100, 255)), (oRandom.Next(100, 255))), System.Drawing.Color.White);
+            ////oGraphics.FillRectangle(oBrush, oRectangleF);
+
+            System.Drawing.Drawing2D.Matrix oMatrix = new System.Drawing.Drawing2D.Matrix();
+            int i = 0;
+            for (i = 0; i <= sCaptchaText.Length - 1; i++) {
+                oMatrix.Reset();
+                int iChars = sCaptchaText.Length;
+                int x = iWidth / (iChars + 1) * i;
+                int y = iHeight / 2;
+
+                //Rotate text Random
+                oMatrix.RotateAt(oRandom.Next(0, 0), new PointF(x, y));
+                oGraphics.Transform = oMatrix;
+
+                //Draw the letters with Random Font Type, Size and Color
+                oGraphics.DrawString
+                (
+                //Text
+                sCaptchaText.Substring(i, 1),
+                //Random Font Name and Style
+                new Font(aFontNames[oRandom.Next(aFontNames.Length - 1)],
+                   aFontEmSizes[oRandom.Next(aFontEmSizes.Length - 1)],
+                   aFontStyles[oRandom.Next(aFontStyles.Length - 1)]),
+                //Random Color (Darker colors RGB 0 to 100)
+                new SolidBrush(System.Drawing.Color.Red),
+                x,
+                y//oRandom.Next(10, 40)
+                );
+                oGraphics.ResetTransform();
+            }
+
+            MemoryStream oMemoryStream = new MemoryStream();
+            oOutputBitmap.Save(oMemoryStream, System.Drawing.Imaging.ImageFormat.Png);
+            byte[] oBytes = oMemoryStream.GetBuffer();
+
+            oOutputBitmap.Dispose();
+            oMemoryStream.Close();
+
+            return oBytes;
+        }
     }
 }

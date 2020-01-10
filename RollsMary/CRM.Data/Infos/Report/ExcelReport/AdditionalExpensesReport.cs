@@ -120,32 +120,30 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[row, 9].Value = item.FollowUsrName;
                     //代訂人
                     ws.Cells[row, 10].Value = item.AssistantBooker;
-                    //代訂人電話
-                    ws.Cells[row, 11].Value = item.AssistantBookerPhone;
                     //活動代碼
-                    ws.Cells[row, 12].Value = item.EventCode;
+                    ws.Cells[row, 11].Value = item.EventCode;
                     //消費類型
-                    ws.Cells[row, 13].Value = item.ExpName;
+                    ws.Cells[row, 12].Value = item.ExpName;
                     //消費副類型
-                    ws.Cells[row, 14].Value = item.SubExpName;
+                    ws.Cells[row, 13].Value = item.SubExpName;
                     //消費單號
-                    ws.Cells[row, 15].Value = item.OrderNo;
+                    ws.Cells[row, 14].Value = item.OrderNo;
                     //餐廳名稱
-                    ws.Cells[row, 16].Value = item.RestaurantName;
+                    ws.Cells[row, 15].Value = item.RestaurantName;
                     //總值
-                    ws.Cells[row, 17].Value = item.TotalAmount;
+                    ws.Cells[row, 16].Value = item.TotalAmount;
                     //消費額
-                    ws.Cells[row, 18].Value = item.ExpAmount;
+                    ws.Cells[row, 17].Value = item.ExpAmount;
                     //付款方式
-                    ws.Cells[row, 19].Value = item.PayName;
+                    ws.Cells[row, 18].Value = item.PayName;
                     //現金單號
-                    ws.Cells[row, 20].Value = item.ReceiptNo;
+                    ws.Cells[row, 19].Value = item.ReceiptNo;
                     //備註
-                    ws.Cells[row, 21].Value = item.Remark;
+                    ws.Cells[row, 20].Value = item.Remark;
                     //相關訂單編號
-                    ws.Cells[row, 22].Value = item.RelatedBookingRefNo;
+                    ws.Cells[row, 21].Value = item.RelatedBookingRefNo;
                     //訂單狀態
-                    ws.Cells[row, 23].Value = item.BookingStatus;
+                    ws.Cells[row, 22].Value = item.BookingStatus;
                 }
 
                 if (excel.Worksheets.Count > 1)

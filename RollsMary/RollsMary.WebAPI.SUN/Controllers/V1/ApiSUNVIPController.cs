@@ -2070,13 +2070,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 xmpp = XMPPChatService.GetSingleton();
                 isSuccess = await xmpp.Login(userId, XMPPHelper.LoginKey);
             }
+
             if (isSuccess) {
                 await xmpp.EnterRoom(nickname, XMPPHelper.RoomId_Prefix + requestNo);
-                await xmpp.SendGroupChatMessage(message);
+                isSuccess = await xmpp.SendGroupChatMessage(message);
                 xmpp.Logout();
             }
 
-
+            if (isSuccess) {
+                try {
+                    this.SendSunPeopleIMMessage(new SenSendSunPeopleIMMessageRt { pRequestNo = requestNo, pSender = userId });
+                } catch { }
+            }
         }
 
         // 5.4 酒店房間管理（狀態）
@@ -2241,6 +2246,29 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        // 5.8 Send SunPeople IM Message
+        [HttpPost]
+        public JsonResult<SenSendSunPeopleIMMessageRp> SendSunPeopleIMMessage([FromBody]SenSendSunPeopleIMMessageRt pRt) {
+            var _rp = new SenSendSunPeopleIMMessageRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                var _xml = $"<DataSet><Record wRequestNo=\"{pRt?.pRequestNo}\" wUserId=\"{pRt?.pSender}\"/></DataSet>";
+
+                using (var _dc = new SUNVIPDataContext(__cs)) {
+                    _dc.SUNVIP_SetSunPeopleIMMessage(XElement.Parse(_xml));
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
         #endregion
 
         #region 訂務需求

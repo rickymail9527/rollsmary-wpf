@@ -2330,8 +2330,7 @@ namespace RollsMary.Wcf.Services {
                             count_total = (item.count_total == -1) ? Share.Resources.Lang.txtUnlimited : item.count_total.ToString(),
                             count_unused = (item.count_unused == -1) ? Share.Resources.Lang.txtUnlimited : item.count_unused.ToString(),
                             count_exchanging = item.count_exchanging,
-                            count_exchanged = item.count_exchanged,
-                            count_cancelled = item.count_cancelled,
+                            count_exchanged = item.count_exchanged
 
                         });
                     }
@@ -3215,6 +3214,23 @@ namespace RollsMary.Wcf.Services {
                 _rp.CompAmount = sCompAmount;
                 _rp.ThisMthCompAmount = sThisMthCompAmount;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public CallModifyBenefitsRp CallModifyBenefits(CallModifyBenefitsRt pRt) {
+            CallModifyBenefitsRp _rp = new CallModifyBenefitsRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _info.CallModifyBenefits(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }

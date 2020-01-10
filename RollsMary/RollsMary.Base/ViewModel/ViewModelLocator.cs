@@ -51,6 +51,7 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV2ViewModel>();
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV3ViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupExpenseSMSPreviewViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupModifyBenefitsViewModel>();
 
                 //   SimpleIoc.Default.Register<UserControls.UcAgentViewV2Model>();
 
@@ -96,6 +97,7 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV2ViewModel>();
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV3ViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupExpenseSMSPreviewViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupModifyBenefitsViewModel>();
                 //   SimpleIoc.Default.Register<UserControls.UcAgentViewV2Model>();
 
             }
@@ -358,6 +360,13 @@ namespace RollsMary.Base.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupModifyBenefitsViewModel PopupModifyBenefits(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupModifyBenefitsViewModel>(pKey);
+            Popup.PopupModifyBenefitsViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupModifyBenefitsViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         //public static UserControls.UcAgentViewV2Model UcAgentViewV2(string pKey) {
         //    string _key = Func.Get_RealKey<UserControls.UcAgentViewV2Model>(pKey);
         //    UserControls.UcAgentViewV2Model _vm = ServiceLocator.Current.GetInstance<UserControls.UcAgentViewV2Model>(_key);
@@ -407,6 +416,7 @@ namespace RollsMary.Base.ViewModel {
             SimpleIoc.Default.Unregister<CRMDashboard.UCMDAgentListV2ViewModel>();
             SimpleIoc.Default.Unregister<CRMDashboard.UCMDAgentListV3ViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupExpenseSMSPreviewViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupModifyBenefitsViewModel>();
             //     SimpleIoc.Default.Unregister<UserControls.UcAgentViewV2Model>();
 
         }

@@ -3,10 +3,6 @@ using IM.WebAPI.IMService;
 using IM.WebAPI.RequestModels.API;
 using IM.WebAPI.ResponseModels;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Http;
@@ -27,7 +23,7 @@ namespace IM.WebAPI.Controllers.V1 {
             if (!ModelState.IsValid) {
                 _rp.wSuccess = false;
                 foreach (var value in ModelState.Values) {
-                    if(value.Errors.Count > 0) {
+                    if (value.Errors.Count > 0) {
                         _rp.wMessage += (value.Errors[0].ErrorMessage + " ");
                     }
                 }
@@ -43,26 +39,21 @@ namespace IM.WebAPI.Controllers.V1 {
                 //int timeout = 2 * 60 * 1000;
                 var returnMsg = "";
                 var task = SendMessage(pRt.pRequestNo, pRt.pDeptCd_CRM, pRt.pUserId, pRt.pUserName, pRt.pMessage, pRt.pImageData, pRt.pImageExt, pRt.pImageName);
-                using (var timeoutCancellationTokenSource = new CancellationTokenSource())
-                {
-                    if (await Task.WhenAny(task, Task.Delay(TimeSpan.FromSeconds(90), timeoutCancellationTokenSource.Token)) == task)
-                    {
+                using (var timeoutCancellationTokenSource = new CancellationTokenSource()) {
+                    if (await Task.WhenAny(task, Task.Delay(TimeSpan.FromSeconds(90), timeoutCancellationTokenSource.Token)) == task) {
                         timeoutCancellationTokenSource.Cancel();
                         returnMsg = task.Result;
-                    }
-                    else
-                    {
+                    } else {
                         returnMsg = "time out";
                     }
                 }
-                    
-                if (returnMsg != "OK")
-                {
+
+                if (returnMsg != "OK") {
                     _rp.wSuccess = false;
                     _rp.wMessage = returnMsg;
                 }
             }
-            
+
             return Json(_rp);
         }
 
@@ -70,27 +61,21 @@ namespace IM.WebAPI.Controllers.V1 {
             var xmpp = XMPPChatService.GetSingleton();
             var returnMessage = "";
             var isSuccess = false;
-            try
-            {
+            try {
                 var nickname = deptCd + "_" + userId + "_" + userCName + "_imapi";//加上_imapi区别resource name，能够mary，sun, imapi同时在线
                 returnMessage = await xmpp.Login(userId, XMPPHelper.LoginKey);
-               
-                if(returnMessage.StartsWith("SocketError"))
-                {
+
+                if (returnMessage.StartsWith("SocketError")) {
                     return returnMessage;
-                }
-                else if (returnMessage!="OK")
-                {
+                } else if (returnMessage != "OK") {
                     isSuccess = await XMPPHelper.CreateUser(userId, XMPPHelper.LoginKey);
                     xmpp = XMPPChatService.GetSingleton();
                     returnMessage = await xmpp.Login(userId, XMPPHelper.LoginKey);
                 }
 
-                if (returnMessage == "OK")
-                {
+                if (returnMessage == "OK") {
                     await xmpp.EnterRoom(nickname, XMPPHelper.RoomId_Prefix + requestNo);
-                    if (!String.IsNullOrWhiteSpace(imageData))
-                    {
+                    if (!String.IsNullOrWhiteSpace(imageData)) {
                         var data = Convert.FromBase64String(imageData);
 
                         returnMessage = await xmpp.SendGroupChatMessageWithFile(message, new[] { new eFile() {
@@ -101,16 +86,16 @@ namespace IM.WebAPI.Controllers.V1 {
                             wDocExt = imageExt,
                             wDocName = imageName
                         } });
-                    }
-                    else
-                    {
+                    } else {
                         returnMessage = await xmpp.SendGroupChatMessage(message);
                     }
                 }
-            }
-            finally
-            {
+            } finally {
                 xmpp.Logout();
+            }
+
+            if (isSuccess) {
+                Utils.WebAPI.SendSunPeopleIMMessage(requestNo, userId);
             }
 
             return returnMessage;

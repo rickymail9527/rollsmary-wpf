@@ -115,38 +115,36 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[row, 9].Value = item.FollowUsrName;
                     //代訂人
                     ws.Cells[row, 10].Value = item.AssistantBooker;
-                    //代訂人電話
-                    ws.Cells[row, 11].Value = item.AssistantBookerPhone;
                     //活動代碼
-                    ws.Cells[row, 12].Value = item.EventCode;
+                    ws.Cells[row, 11].Value = item.EventCode;
                     //單號/確認號
-                    ws.Cells[row, 13].Value = item.OrderNo;
+                    ws.Cells[row, 12].Value = item.OrderNo;
                     //供應商
-                    ws.Cells[row, 14].Value = item.SupplierName;
+                    ws.Cells[row, 13].Value = item.SupplierName;
                     //航班編號
-                    ws.Cells[row, 15].Value = item.FlightNo;
+                    ws.Cells[row, 14].Value = item.FlightNo;
                     //出發地點
-                    ws.Cells[row, 16].Value = item.DepartureCity;
+                    ws.Cells[row, 15].Value = item.DepartureCity;
                     //目的地點
-                    ws.Cells[row, 17].Value = item.ArivalCity;
+                    ws.Cells[row, 16].Value = item.ArivalCity;
                     //航班時間
-                    ws.Cells[row, 18].Value = item.DepartureDateTime.ToString("yyyy/MM/dd HH:mm");
+                    ws.Cells[row, 17].Value = item.DepartureDateTime.ToString("yyyy/MM/dd HH:mm");
                     //人數
-                    ws.Cells[row, 19].Value = item.PassengerQuantity;
+                    ws.Cells[row, 18].Value = item.PassengerQuantity;
                     //總值
-                    ws.Cells[row, 20].Value = item.TotalAmount;
+                    ws.Cells[row, 19].Value = item.TotalAmount;
                     //消費額
-                    ws.Cells[row, 21].Value = item.ExpAmount;
+                    ws.Cells[row, 20].Value = item.ExpAmount;
                     //付款方式
-                    ws.Cells[row, 22].Value = item.PayName;
+                    ws.Cells[row, 21].Value = item.PayName;
                     //現金單號
-                    ws.Cells[row, 23].Value = item.ReceiptNo;
+                    ws.Cells[row, 22].Value = item.ReceiptNo;
                     //備註
-                    ws.Cells[row, 24].Value = item.Remark;
+                    ws.Cells[row, 23].Value = item.Remark;
                     //相關套票編號
-                    ws.Cells[row, 25].Value = item.TravePkgRefNo;
+                    ws.Cells[row, 24].Value = item.TravePkgRefNo;
                     //訂單狀態
-                    ws.Cells[row, 26].Value = item.BookingStatus;
+                    ws.Cells[row, 25].Value = item.BookingStatus;
                 }
 
                 if (excel.Worksheets.Count > 1)

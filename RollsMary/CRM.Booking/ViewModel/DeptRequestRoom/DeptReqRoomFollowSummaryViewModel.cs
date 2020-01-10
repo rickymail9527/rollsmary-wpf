@@ -60,7 +60,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 if (_rp.wLst?.Length > 0) {
                     var _lst = _rp.wLst.OrderBy(item => item.UnCompletedQty == 0)
                                        .ThenBy(item => item.UnCompletedQty)
-                                       .ThenBy(item => item.CompletedQty == 0)
                                        .ThenBy(item => item.CompletedQty).ToList();
 
                     this.FollowSummaryLst = new ObservableCollection<GetDeptReqRoomFollowSummaryResult>(_lst);

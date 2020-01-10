@@ -31,7 +31,7 @@ namespace RollsMary.Share.IM.ViewModel {
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<Tuple<string, string>>(this, "WeChat_Title", false, (req) => {
                 __requestNo = req.Item1;
                 __initTitle = req.Item2;
-                if(__xmpp != null && __xmpp.IsOnline) {
+                if (__xmpp != null && __xmpp.IsOnline) {
                     Title = String.Format("{0} ({1})", __initTitle, Lang.txtOnline);
                     TitleColor = Brushes.White;
                     ReconnectButtonVisibility = Visibility.Hidden;
@@ -40,7 +40,7 @@ namespace RollsMary.Share.IM.ViewModel {
                     TitleColor = Brushes.Red;
                     ReconnectButtonVisibility = Visibility.Visible;
                 }
-                
+
             });
 
 
@@ -129,7 +129,7 @@ namespace RollsMary.Share.IM.ViewModel {
 
             __assemblyName = this.GetType().Assembly.GetName().Name;
 
-            
+
 
             __xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
             __xmpp.UserDisconnected += Xmpp_UserDisconnected;
@@ -162,10 +162,10 @@ namespace RollsMary.Share.IM.ViewModel {
                     Title = String.Format(Lang.reconnectTimes, __initTitle, reconnectCount + 1);
                     TitleColor = Brushes.Yellow;
                 }));
-                System.Threading.Thread.Sleep((3+ reconnectCount) * 1000);
+                System.Threading.Thread.Sleep((3 + reconnectCount) * 1000);
                 result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
                 reconnectCount++;
-                
+
             }
             while (!result && reconnectCount < reconnectMax);
 
@@ -345,6 +345,8 @@ namespace RollsMary.Share.IM.ViewModel {
             } else {
                 __xmpp.SendGroupChatMessage(message, XMPPHelper.RoomId_Prefix + __requestNo);
             }
+
+            new IMChatRepository().SetDeptRoomSunPeopleIMMessage(new SetDeptRoomSunPeopleIMMessageRt { pRequestNo = __requestNo, pSender = LoginInfo.wUserId });
         }
 
         //public IEnumerable<System.Windows.Controls.Image> GetImages(FlowDocument doc) {
@@ -539,13 +541,11 @@ namespace RollsMary.Share.IM.ViewModel {
         //private int index = 0;
         private void Xmpp_NewGroupChatMessage(User user, string roomid, string message, string[] fileIDs, DateTime stamp) {
             //判断是不是同一房间
-            if((XMPPHelper.RoomId_Prefix + __requestNo).ToLower() == roomid)
-            {
+            if ((XMPPHelper.RoomId_Prefix + __requestNo).ToLower() == roomid) {
                 //使用agsXMPP类库后需要调用UI线程
                 DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
 
-                    var msg = new MessageModel(user.UserID, Model.MessageType.Text)
-                    {
+                    var msg = new MessageModel(user.UserID, Model.MessageType.Text) {
                         Message = message,
                         PhotoIDs = fileIDs,
                         DeptCd = user.Dept,
@@ -558,16 +558,13 @@ namespace RollsMary.Share.IM.ViewModel {
                     };
                     this.MessageLst.Add(msg);
 
-                    if (fileIDs != null)
-                    {
+                    if (fileIDs != null) {
                         Task.Factory.StartNew(() => {
                             var files = __xmpp.GetChatFiles(fileIDs);
-                            if (files != null && files.Count() > 0)
-                            {
+                            if (files != null && files.Count() > 0) {
                                 byte[] binaryData = files.FirstOrDefault().wFileData;
                                 msg.Files = files;
-                                using (var mem = new MemoryStream(binaryData))
-                                {
+                                using (var mem = new MemoryStream(binaryData)) {
                                     BitmapImage bi = new BitmapImage();
                                     bi.BeginInit();
                                     bi.CreateOptions = BitmapCreateOptions.None;
@@ -589,7 +586,7 @@ namespace RollsMary.Share.IM.ViewModel {
                     }
                 }), null);
             }
-            
+
 
 
         }

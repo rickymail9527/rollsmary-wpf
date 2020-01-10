@@ -360,8 +360,8 @@ namespace CRM.Share.ViewModel.UserControls {
                 StaffReqID = value?.Key != null ? value.wDescr : string.Empty;
 
                 //OP#32969，自動填入要求客人
-                if (this.__isAutoCompleteCoordinator && (this.SelectedDepartment.Key != "ROOM")) {
-                    this.wCoordinator = value?.Title ?? string.Empty;
+                if (!this.IsInitState && this.IsAutoCompleteCoordinator && this.SelectedDepartment.Key != "ROOM") {
+                    this.wCoordinator = (value?.Title).IsNull(wCoordinator);
                 }
 
                 // OP#25327 Booking SMS 抬頭優化
@@ -369,6 +369,7 @@ namespace CRM.Share.ViewModel.UserControls {
                     this.wCoordinator = (value?.Title).IsNull(wCoordinator);
             }
         }
+
 
         private StaffSuggestionProvider __staffFollstProvide;
         public StaffSuggestionProvider StaffFollProvide {
