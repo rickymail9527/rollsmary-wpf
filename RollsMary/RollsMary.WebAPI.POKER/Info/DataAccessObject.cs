@@ -2174,7 +2174,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         };
 
 
-                        foreach (GetPokerLoginAccountLstResult item in _lst.Where(q => q.RowID != pRt.AgentID)) {
+                        foreach (GetPokerLoginAccountLstResult item in _lst) {
                             _tmpUsers.Add(new UserItem() {
                                 ID = item.RowID,
                                 Status = "N",
