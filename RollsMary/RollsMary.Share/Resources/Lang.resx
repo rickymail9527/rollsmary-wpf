@@ -30288,7 +30288,7 @@
     <value>現金</value>
   </data>
   <data name="txtFollowAction" xml:space="preserve">
-    <value>跟進動作</value>
+    <value>跟進行動</value>
   </data>
   <data name="txtReturnLastMonthRolling" xml:space="preserve">
     <value>退上月碼</value>
@@ -33215,9 +33215,6 @@
   <data name="txtRollType" xml:space="preserve">
     <value>本金類型</value>
   </data>
-  <data name="txtFollowAction" xml:space="preserve">
-    <value>跟進行動</value>
-  </data>
   <data name="typeCRMBAR_CONSUMPTION_Core" xml:space="preserve">
     <value>可禮遇數</value>
   </data>
@@ -33286,5 +33283,8 @@
   </data>
   <data name="typePROGRAM_ROOT_Core" xml:space="preserve">
     <value>單場單次</value>
+  </data>
+  <data name="typeSUNERP_PROGRAMSETTING_Core" xml:space="preserve">
+    <value>單場單次設定</value>
   </data>
 </root>
