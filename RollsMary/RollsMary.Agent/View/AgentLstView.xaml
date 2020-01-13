@@ -64,8 +64,8 @@
                                                     Header="{x:Static lang:Lang.wCName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.wSex}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wTel}" 
-                                                    Header="{x:Static lang:Lang.wTel}"/>
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wTel}" 
+                                                    Header="{x:Static lang:Lang.wTel}"/>-->
                             <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.txtAgentType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" 
@@ -162,8 +162,8 @@
                                                     Header="{x:Static lang:Lang.wNickName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.wSex}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wTel}" 
-                                                    Header="{x:Static lang:Lang.wTel}" Width="180"/>
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wTel}" 
+                                                    Header="{x:Static lang:Lang.wTel}" Width="180"/>-->
                             <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}" 
                                                     Header="{x:Static lang:Lang.txtAgentType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" 
