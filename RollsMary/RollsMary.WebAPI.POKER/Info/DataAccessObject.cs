@@ -2100,7 +2100,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                     if (_lstByDeviceID.Count() > 0) {
                         _captchaType = "NONE";
                     } else {
-                        _captchaType = "OTP";
+                        _captchaType = "OPT";
                     }
                     _lst = _dc.GetPokerLoginAccountLst(_tel, "").ToList();
                     if (_lst.Count > 0) {
@@ -2321,7 +2321,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         };
 
 
-                        foreach (GetPokerLoginAccountLstResult item in _lst.Where(q => q.RowID != pRt.AgentID)) {
+                        foreach (GetPokerLoginAccountLstResult item in _lst) {
                             _tmpUsers.Add(new UserItem() {
                                 ID = item.RowID,
                                 Status = "N",
