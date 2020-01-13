@@ -1774,7 +1774,7 @@ namespace RollsMary.WebAPI.POKER.Info {
 
                     var finalString = new String(stringChars);
 
-                   // string base64String = Convert.ToBase64String(GenerateImage2(finalString));
+                    // string base64String = Convert.ToBase64String(GenerateImage2(finalString));
 
                     _rp.CaptchaCode = Convert.ToBase64String(GenerateImage2(finalString));
                     _rp.CaptchaToken = "";
@@ -2010,9 +2010,34 @@ namespace RollsMary.WebAPI.POKER.Info {
             }
         }
 
+        private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestHeader, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid) {
+            if (ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
+                string _elasticEndpoint = ConfigurationManager.AppSettings["ElasticSearchEndPoint"].ToString();
+                string _indexName = "rollsmary-webapi-poker-" + Utils.Now.ToString("yyyyMMdd");
+                Share.WebAPI.Models.APICallLoggingModel _log = new Share.WebAPI.Models.APICallLoggingModel() {
+                    RequestTimeUTC = pRequestTimeUTC,
+                    ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                    App = "POKER",
+                    Direction = Share.WebAPI.Models.LoggingDirection.IN,
+                    ApiName = pApiName,
+                    ClientRequestTime = new DateTime(1990, 1, 1),
+                    ResponseTimeUTC = DateTime.UtcNow,
+                    RequestHeader = pRequestHeader,
+                    RequestBody = pRequestBody,
+                    ResponseStatus = pResponseStatus,
+                    ResponseBody = pResponseBody,
+                    UserRID = pUserRid
+
+                };
+
+                Share.WebAPI.Helper.Utils.ElasticLoggingApiCall(_elasticEndpoint, _indexName, _log);
+            }
+        }
+
         //4.7 mobile
         public GetPokerPlayerByTelRp GetPokerPlayerByTel(GetPokerPlayerByTelRt pRt, HttpRequestMessage request) {
             GetPokerPlayerByTelRp _rp = new GetPokerPlayerByTelRp();
+            string _requestHeader = "";
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -2028,6 +2053,19 @@ namespace RollsMary.WebAPI.POKER.Info {
             var _clientSignature = request.Headers.GetValues("X-Client-Signature").FirstOrDefault();
             var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
             var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
+
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+                "X-Client-Model:" + _model + "\r\n" +
+                "X-Client-Version:" + _version + "\r\n" +
+                "X-Client-Type:" + _type + "\r\n" +
+                "X-Client-Build:" + _build + "\r\n" +
+                "X-Client-System:" + _system + "\r\n" +
+                "X-Language-Code:" + _code + "\r\n" +
+                "X-Client:" + _client + "\r\n" +
+                "X-Client-Source:" + _clientSource + "\r\n" +
+                "X-Client-Signature:" + _clientSignature + "\r\n" +
+                "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+                "X-Client-Nonce:" + _clientNonce + "\r\n";
 
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
@@ -2061,7 +2099,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("mobile", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("mobile", _now, _requestHeader, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -2184,7 +2222,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("login", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("login", _now, JsonConvert.SerializeObject(request.Headers), JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
