@@ -14,7 +14,6 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.IO;
 using System.Linq;
@@ -2137,6 +2136,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         //4.8 login
         public GetPokerLoginAccountRp GetPokerLoginAccount(GetPokerLoginAccountRt pRt, HttpRequestMessage request) {
             GetPokerLoginAccountRp _rp = new GetPokerLoginAccountRp();
+            string _requestHeader = "";
             DateTime _now = DateTime.UtcNow;
             bool _loginValid = false;
             int? _errCode = 0;
@@ -2154,6 +2154,21 @@ namespace RollsMary.WebAPI.POKER.Info {
             var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
             var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
             var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
+
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+                "X-Client-Model:" + _model + "\r\n" +
+                "X-Client-Version:" + _version + "\r\n" +
+                "X-Client-Type:" + _type + "\r\n" +
+                "X-Client-Build:" + _build + "\r\n" +
+                "X-Client-System:" + _system + "\r\n" +
+                "X-Language-Code:" + _code + "\r\n" +
+                "X-Client:" + _client + "\r\n" +
+                "X-Client-Source:" + _clientSource + "\r\n" +
+                "X-Client-Signature:" + _clientSignature + "\r\n" +
+                "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+                "X-Client-Nonce:" + _clientNonce + "\r\n" +
+                "Authorization:" + _authorization + "\r\n"
+                ;
 
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
@@ -2252,7 +2267,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("login", _now, JsonConvert.SerializeObject(request.Headers), JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("login", _now, _requestHeader, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -2260,6 +2275,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         //4.9 switchAccount
         public GetPokerSwitchAccountInfoRp GetPokerSwitchAccountInfo(GetPokerSwitchAccountInfoRt pRt, HttpRequestMessage request) {
             GetPokerSwitchAccountInfoRp _rp = new GetPokerSwitchAccountInfoRp();
+            string _requestHeader = "";
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -2276,6 +2292,21 @@ namespace RollsMary.WebAPI.POKER.Info {
             var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
             var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
             var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
+
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+               "X-Client-Model:" + _model + "\r\n" +
+               "X-Client-Version:" + _version + "\r\n" +
+               "X-Client-Type:" + _type + "\r\n" +
+               "X-Client-Build:" + _build + "\r\n" +
+               "X-Client-System:" + _system + "\r\n" +
+               "X-Language-Code:" + _code + "\r\n" +
+               "X-Client:" + _client + "\r\n" +
+               "X-Client-Source:" + _clientSource + "\r\n" +
+               "X-Client-Signature:" + _clientSignature + "\r\n" +
+               "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+               "X-Client-Nonce:" + _clientNonce + "\r\n" +
+               "Authorization:" + _authorization + "\r\n"
+               ;
 
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
@@ -2369,7 +2400,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("switchAccount", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("switchAccount", _now, _requestHeader, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -2377,6 +2408,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         //4.7 oneTimePassword
         public GetOneTimePasswordRp GetOneTimePassword(HttpRequestMessage request) {
             GetOneTimePasswordRp _rp = new GetOneTimePasswordRp();
+            string _requestHeader = "";
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -2393,6 +2425,21 @@ namespace RollsMary.WebAPI.POKER.Info {
             var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
             var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
             var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
+
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+               "X-Client-Model:" + _model + "\r\n" +
+               "X-Client-Version:" + _version + "\r\n" +
+               "X-Client-Type:" + _type + "\r\n" +
+               "X-Client-Build:" + _build + "\r\n" +
+               "X-Client-System:" + _system + "\r\n" +
+               "X-Language-Code:" + _code + "\r\n" +
+               "X-Client:" + _client + "\r\n" +
+               "X-Client-Source:" + _clientSource + "\r\n" +
+               "X-Client-Signature:" + _clientSignature + "\r\n" +
+               "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+               "X-Client-Nonce:" + _clientNonce + "\r\n" +
+               "Authorization:" + _authorization + "\r\n"
+               ;
 
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
@@ -2417,7 +2464,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("oneTimePassword", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("oneTimePassword", _now, _requestHeader, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
