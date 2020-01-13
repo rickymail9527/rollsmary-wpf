@@ -7437,7 +7437,8 @@ namespace RollsMary.Agent.ViewModel {
                         pCompNo = __UcCompanyVM.wCompNo,
                         pChipCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wChipCode,
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wCurrCode,
-                        pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType
+                        pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType,
+                        pShowSubLevel = wRbStanda ? "N" : "Y"
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {
