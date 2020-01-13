@@ -2071,8 +2071,37 @@ namespace RollsMary.WebAPI.POKER.Info {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
                     var _tel = pRt.TelCode + "-" + pRt.Tel;
+                    var _captchaType = "";
                     List<GetPokerLoginAccountLstResult> _lst = new List<GetPokerLoginAccountLstResult>();
                     TokenHelper _token = new TokenHelper();
+
+                    List<SetProcessDeviceIdentityMappingResult> _lstByDeviceID = new List<SetProcessDeviceIdentityMappingResult>();
+                    List<SetProcessDeviceIdentityMappingRt> _lstByDeviceIDLst = new List<SetProcessDeviceIdentityMappingRt>();
+                    _lstByDeviceIDLst.Add(new SetProcessDeviceIdentityMappingRt() {
+                        IdentityType = "POKER",
+                        ReferTable = "",
+                        ReferRID = 0,
+                        Tel = pRt.Tel,
+                        DialCode = pRt.TelCode,
+                        Model = _model,
+                        DeviceID = _client,
+                        RecStatus = 'A',
+                        UpdBy = 0,
+                        UpdDt = DateTime.UtcNow.AddHours(8),
+                        CrtBy = 0,
+                        CrtTimestamp = DateTime.UtcNow.AddHours(8)
+                    });
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetProcessDeviceIdentityMappingRt>(_lstByDeviceIDLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "CHECK", 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                    if (_lstByDeviceID.Count() > 0) {
+                        _captchaType = "NONE";
+                    } else {
+                        _captchaType = "OTP";
+                    }
                     _lst = _dc.GetPokerLoginAccountLst(_tel, "").ToList();
                     if (_lst.Count > 0) {
                         _rp = new GetPokerPlayerByTelRp() {
@@ -2086,12 +2115,13 @@ namespace RollsMary.WebAPI.POKER.Info {
                             AuthID = null,
                             AgentID = null,
                             ActiveStatus = "A",
-                            ActiveCode = ""
+                            ActiveCode = "",
+                            CaptchaType = _captchaType
                         };
-                        _rp.code = "447";
+                        _rp.code = "200";
                         _rp.msg = "Success";
                     } else {
-                        _rp.code = "448";
+                        _rp.code = "999";
                         _rp.msg = "Failed";
                     }
                 }
@@ -2206,14 +2236,14 @@ namespace RollsMary.WebAPI.POKER.Info {
                             _tokenInfo.CreatedAt = DateTime.UtcNow.AddHours(8);
                             _rp.Token = _token.GenToken(_tokenInfo);
 
-                            _rp.code = "447";
+                            _rp.code = "200";
                             _rp.msg = "Success";
                         } else {
-                            _rp.code = "448";
+                            _rp.code = "999";
                             _rp.msg = "Failed";
                         }
                     } else {
-                        _rp.code = "448";
+                        _rp.code = "999";
                         _rp.msg = "Failed";
                     }
 
@@ -2328,10 +2358,10 @@ namespace RollsMary.WebAPI.POKER.Info {
                         _rp.Token = _token.GenToken(_tokenInfo);
 
 
-                        _rp.code = "447";
+                        _rp.code = "200";
                         _rp.msg = "Success";
                     } else {
-                        _rp.code = "448";
+                        _rp.code = "999";
                         _rp.msg = "Failed";
                     }
                 }
@@ -2376,7 +2406,7 @@ namespace RollsMary.WebAPI.POKER.Info {
 
                     if (_lst.Count > 0) {
                         _rp.OPT = _lst.FirstOrDefault().OneTimePassword ?? 0;
-                        _rp.code = "447";
+                        _rp.code = "200";
                         _rp.msg = "Success";
                     } else {
                         _rp.code = _errCode.ToString();
