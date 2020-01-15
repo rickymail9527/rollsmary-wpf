@@ -19,7 +19,7 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
-        private string __function_url = "Program/Setting";
+        private string __function_url = "Program";
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.SUNERP_PROGRAMSETTING;
