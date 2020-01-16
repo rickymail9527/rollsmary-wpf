@@ -69,7 +69,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 LoadRollingCard(_rst.wBatchGuid);
 
                 ICRRst = _rst;
-
+                wPitTranRequestRefRID = ((RollingTranModel)ParamIn).wPitTranRequestRefRID;
+                wPitTranRequestRID = ((RollingTranModel)ParamIn).wPitTranRequestRID;
             }
 
             UcCustomerVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
@@ -315,6 +316,30 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
+        private long _wPitTranRequestRefRID = 0;
+        public long wPitTranRequestRefRID {
+            get {
+                return _wPitTranRequestRefRID;
+            }
+            set {
+                Set(() => wPitTranRequestRefRID, ref _wPitTranRequestRefRID, value);
+
+            }
+
+        }
+
+        private long _wPitTranRequestRID = 0;
+        public long wPitTranRequestRID {
+            get {
+                return _wPitTranRequestRID;
+            }
+            set {
+                Set(() => wPitTranRequestRID, ref _wPitTranRequestRID, value);
+
+            }
+
+        }
+
 
         private DataList<GetRollingCenterSourceHistory_RollingCardResult> _GetRollingCenterSourceHistory_RollingCardLst;
 
@@ -457,7 +482,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     if (_rp.wLst != null)
                         _rp.wLst.ToList().ForEach(e => {
                             Base.BaseService.SetTransferCentreResult _castedResult = e.CastWithPropertyNames<Base.BaseService.SetTransferCentreResult>();
-                            _castedResult.wCName = e.wCname;
+                            _castedResult.wCName = e.wCName;
                             _castedResult.wCardCode = e.wCardCode;
                             _castedResult.wRolling = e.wRolling;
                             _castedResult.wKey = e.wKey;
@@ -474,6 +499,9 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         item.wAuthBy = __UpdateAuthRid ?? 0;
                     }
                     rt.pRollingXML = _RollingXML.ToArray();
+                    PitRequestModel _pitReqModel = new PitRequestModel();
+                    rt.pPitTranRequestRID = wPitTranRequestRID;
+                    rt.pPitTranRequestRefRID = _wPitTranRequestRefRID;
 
                     if (rtn) {
                         rt.pTryRun = 'N';

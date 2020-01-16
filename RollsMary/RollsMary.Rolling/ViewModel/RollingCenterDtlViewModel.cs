@@ -3776,8 +3776,9 @@ namespace RollsMary.Rolling.ViewModel {
                         wRateType = Convert.ToChar(RateType),
                         wCardCode = pRecord.wCardCode,
                         wShowType = pRecord.wType,
-                        wChipCode = wChipCode
-
+                        wChipCode = wChipCode,
+                        wPitTranRequestRefRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().ReferRID : 0 ) : 0),
+                        wPitTranRequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0),
                     }, true);
                 }
 

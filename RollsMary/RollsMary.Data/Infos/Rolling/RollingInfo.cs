@@ -2593,7 +2593,19 @@ namespace RollsMary.Data.Infos.Rolling {
                     string _pXMLDtlStr = Transform.ToXML<RollingCentreChipIDtlModel>(pRt.pRollingDtlXML).InnerXml;
                     pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
 
-                    _rtnList = _dc.SetRollingCentreChipI_Withdraw(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                    XElement pPitRequest = null;
+                    List<PitRequestModel> _pitRequest = new List<PitRequestModel>();
+                    _pitRequest.Add(new PitRequestModel() {
+                        RowID = pRt.pPitTranRequestRID,
+                        PitTranRequestRID = pRt.pPitTranRequestRefRID
+                    });
+
+                    if (_pitRequest != null) {
+                        string _pPitXMLStr = Transform.ToXML<PitRequestModel>(_pitRequest).InnerXml;
+                        pPitRequest = XElement.Parse(_pPitXMLStr);
+                    }
+
+                    _rtnList = _dc.SetRollingCentreChipI_Withdraw(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, pPitRequest, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
                 }
 
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
