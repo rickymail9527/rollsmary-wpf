@@ -1,6 +1,7 @@
 ﻿using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Windows;
 
@@ -89,13 +90,9 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             if (_rt.pRecStatus == "W") {
                 _rt.pUpdBy = UpdateUserRid ?? 0;
             }
-            //if (_rt.pAction == "R") {
-            //    if (_rt.pUpdBy == UpdateUserRid) {
-            //        Check_ActionCodeProcess("REJECTREQUEST", new ModelBase(), "POPUPPITREQUESTREMARK");
-            //    } else {
-            //        ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
-            //    }
-            //}
+            if (_rt.pAction == "R") {
+                Check_ActionCodeProcess("REJECTREQUEST", new ModelBase(), "POPUPPITREQUESTREMARK");
+            }
 
             Save_Data(_rt);
             base.Run_SaveCommand();
@@ -118,11 +115,11 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
-        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-        //    if (pActionType == "REJECTREQUEST") {
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "REJECTREQUEST") {
 
-        //    }
-        //}
+            }
+        }
         #endregion
     }
 }
