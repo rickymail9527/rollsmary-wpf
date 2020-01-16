@@ -14,7 +14,6 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.IO;
 using System.Linq;
@@ -2071,8 +2070,37 @@ namespace RollsMary.WebAPI.POKER.Info {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
                     var _tel = pRt.TelCode + "-" + pRt.Tel;
+                    var _captchaType = "";
                     List<GetPokerLoginAccountLstResult> _lst = new List<GetPokerLoginAccountLstResult>();
                     TokenHelper _token = new TokenHelper();
+
+                    List<SetProcessDeviceIdentityMappingResult> _lstByDeviceID = new List<SetProcessDeviceIdentityMappingResult>();
+                    List<SetProcessDeviceIdentityMappingRt> _lstByDeviceIDLst = new List<SetProcessDeviceIdentityMappingRt>();
+                    _lstByDeviceIDLst.Add(new SetProcessDeviceIdentityMappingRt() {
+                        IdentityType = "POKER",
+                        ReferTable = "",
+                        ReferRID = 0,
+                        Tel = pRt.Tel,
+                        DialCode = pRt.TelCode,
+                        Model = _model,
+                        DeviceID = _client,
+                        RecStatus = 'A',
+                        UpdBy = 0,
+                        UpdDt = DateTime.UtcNow.AddHours(8),
+                        CrtBy = 0,
+                        CrtTimestamp = DateTime.UtcNow.AddHours(8)
+                    });
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetProcessDeviceIdentityMappingRt>(_lstByDeviceIDLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "CHECK", 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                    if (_lstByDeviceID.Count() > 0) {
+                        _captchaType = "NONE";
+                    } else {
+                        _captchaType = "OPT";
+                    }
                     _lst = _dc.GetPokerLoginAccountLst(_tel, "").ToList();
                     if (_lst.Count > 0) {
                         _rp = new GetPokerPlayerByTelRp() {
@@ -2086,12 +2114,13 @@ namespace RollsMary.WebAPI.POKER.Info {
                             AuthID = null,
                             AgentID = null,
                             ActiveStatus = "A",
-                            ActiveCode = ""
+                            ActiveCode = "",
+                            CaptchaType = _captchaType
                         };
-                        _rp.code = "447";
+                        _rp.code = "200";
                         _rp.msg = "Success";
                     } else {
-                        _rp.code = "448";
+                        _rp.code = "999";
                         _rp.msg = "Failed";
                     }
                 }
@@ -2107,6 +2136,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         //4.8 login
         public GetPokerLoginAccountRp GetPokerLoginAccount(GetPokerLoginAccountRt pRt, HttpRequestMessage request) {
             GetPokerLoginAccountRp _rp = new GetPokerLoginAccountRp();
+            string _requestHeader = "";
             DateTime _now = DateTime.UtcNow;
             bool _loginValid = false;
             int? _errCode = 0;
@@ -2124,6 +2154,21 @@ namespace RollsMary.WebAPI.POKER.Info {
             var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
             var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
             var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
+
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+                "X-Client-Model:" + _model + "\r\n" +
+                "X-Client-Version:" + _version + "\r\n" +
+                "X-Client-Type:" + _type + "\r\n" +
+                "X-Client-Build:" + _build + "\r\n" +
+                "X-Client-System:" + _system + "\r\n" +
+                "X-Language-Code:" + _code + "\r\n" +
+                "X-Client:" + _client + "\r\n" +
+                "X-Client-Source:" + _clientSource + "\r\n" +
+                "X-Client-Signature:" + _clientSignature + "\r\n" +
+                "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+                "X-Client-Nonce:" + _clientNonce + "\r\n" +
+                "Authorization:" + _authorization + "\r\n"
+                ;
 
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
@@ -2206,14 +2251,14 @@ namespace RollsMary.WebAPI.POKER.Info {
                             _tokenInfo.CreatedAt = DateTime.UtcNow.AddHours(8);
                             _rp.Token = _token.GenToken(_tokenInfo);
 
-                            _rp.code = "447";
+                            _rp.code = "200";
                             _rp.msg = "Success";
                         } else {
-                            _rp.code = "448";
+                            _rp.code = "999";
                             _rp.msg = "Failed";
                         }
                     } else {
-                        _rp.code = "448";
+                        _rp.code = "999";
                         _rp.msg = "Failed";
                     }
 
@@ -2222,7 +2267,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("login", _now, JsonConvert.SerializeObject(request.Headers), JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("login", _now, _requestHeader, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -2230,6 +2275,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         //4.9 switchAccount
         public GetPokerSwitchAccountInfoRp GetPokerSwitchAccountInfo(GetPokerSwitchAccountInfoRt pRt, HttpRequestMessage request) {
             GetPokerSwitchAccountInfoRp _rp = new GetPokerSwitchAccountInfoRp();
+            string _requestHeader = "";
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -2246,6 +2292,21 @@ namespace RollsMary.WebAPI.POKER.Info {
             var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
             var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
             var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
+
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+               "X-Client-Model:" + _model + "\r\n" +
+               "X-Client-Version:" + _version + "\r\n" +
+               "X-Client-Type:" + _type + "\r\n" +
+               "X-Client-Build:" + _build + "\r\n" +
+               "X-Client-System:" + _system + "\r\n" +
+               "X-Language-Code:" + _code + "\r\n" +
+               "X-Client:" + _client + "\r\n" +
+               "X-Client-Source:" + _clientSource + "\r\n" +
+               "X-Client-Signature:" + _clientSignature + "\r\n" +
+               "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+               "X-Client-Nonce:" + _clientNonce + "\r\n" +
+               "Authorization:" + _authorization + "\r\n"
+               ;
 
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
@@ -2291,7 +2352,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         };
 
 
-                        foreach (GetPokerLoginAccountLstResult item in _lst.Where(q => q.RowID != pRt.AgentID)) {
+                        foreach (GetPokerLoginAccountLstResult item in _lst) {
                             _tmpUsers.Add(new UserItem() {
                                 ID = item.RowID,
                                 Status = "N",
@@ -2328,10 +2389,10 @@ namespace RollsMary.WebAPI.POKER.Info {
                         _rp.Token = _token.GenToken(_tokenInfo);
 
 
-                        _rp.code = "447";
+                        _rp.code = "200";
                         _rp.msg = "Success";
                     } else {
-                        _rp.code = "448";
+                        _rp.code = "999";
                         _rp.msg = "Failed";
                     }
                 }
@@ -2339,7 +2400,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("switchAccount", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("switchAccount", _now, _requestHeader, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -2347,6 +2408,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         //4.7 oneTimePassword
         public GetOneTimePasswordRp GetOneTimePassword(HttpRequestMessage request) {
             GetOneTimePasswordRp _rp = new GetOneTimePasswordRp();
+            string _requestHeader = "";
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -2364,6 +2426,21 @@ namespace RollsMary.WebAPI.POKER.Info {
             var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
             var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
 
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+               "X-Client-Model:" + _model + "\r\n" +
+               "X-Client-Version:" + _version + "\r\n" +
+               "X-Client-Type:" + _type + "\r\n" +
+               "X-Client-Build:" + _build + "\r\n" +
+               "X-Client-System:" + _system + "\r\n" +
+               "X-Language-Code:" + _code + "\r\n" +
+               "X-Client:" + _client + "\r\n" +
+               "X-Client-Source:" + _clientSource + "\r\n" +
+               "X-Client-Signature:" + _clientSignature + "\r\n" +
+               "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+               "X-Client-Nonce:" + _clientNonce + "\r\n" +
+               "Authorization:" + _authorization + "\r\n"
+               ;
+
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
@@ -2376,7 +2453,7 @@ namespace RollsMary.WebAPI.POKER.Info {
 
                     if (_lst.Count > 0) {
                         _rp.OPT = _lst.FirstOrDefault().OneTimePassword ?? 0;
-                        _rp.code = "447";
+                        _rp.code = "200";
                         _rp.msg = "Success";
                     } else {
                         _rp.code = _errCode.ToString();
@@ -2387,7 +2464,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("oneTimePassword", _now, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("oneTimePassword", _now, _requestHeader, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
