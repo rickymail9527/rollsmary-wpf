@@ -281,15 +281,14 @@ namespace CRM.Master.ViewModel {
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 rp = __repository.SetSpaDetail(rt, ParamIn.bActionType);
 
-                if (!rp.msg.Equals("OK") && rp.msg.Contains("50001")) {
-                    string _msg = rp.msg.Replace("(50001)", "");
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Route Details ", ParamIn.bActionType.ToString(), _msg));
+                if (!rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Spa Details ", ParamIn.bActionType.ToString(), rp.msg));
                 } else {
                     Run_CloseCommand();
                 }
 
             } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Route Details ", ParamIn.bActionType.ToString(), ex.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Spa Details ", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
                 IsBusy = false;
             }
