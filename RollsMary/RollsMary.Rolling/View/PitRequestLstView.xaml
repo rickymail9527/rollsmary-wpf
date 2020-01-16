@@ -1130,7 +1130,7 @@
                                                                                     Header="{x:Static lang:Lang.wAction}" />-->
                                                                                 <GridViewColumn
                                                                                     Width="auto"
-                                                                                    DisplayMemberBinding="{Binding ReferNo}"
+                                                                                    DisplayMemberBinding="{Binding ATARefNoWithCardCode}"
                                                                                     Header="{x:Static lang:Lang.wRefNo}" />
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtTransferAgentCodeIn}">
                                                                                     <GridViewColumn.CellTemplate>
