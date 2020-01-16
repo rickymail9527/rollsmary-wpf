@@ -421,6 +421,8 @@ namespace RollsMary.Rolling.ViewModel {
                         GetPitRequestLst = new List<GetPitRequestListResult>();
                         GetPitRequestLst_Normal = new List<GetPitRequestListResult>();
                         GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
+                        this.PitItemLst_Normal = new List<PitListItem>();
+                        this.PitItemLst_WorkStart = new List<PitListItem>();
                     } else {
                         GetPitRequestLst = _rp.wLst.ToList();
                         this.PitItemLst_Normal = new List<PitListItem>();
@@ -1043,9 +1045,12 @@ namespace RollsMary.Rolling.ViewModel {
                     CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL,
                          new ModelBase() {
                              bActionType = ActionType.EDIT,
+                             bFunctionCd = FunctionCd,
                              bAgentCodeIn = _rp.wLst.FirstOrDefault().AgentCodeIn,
                              bGuid = _rp.wLst.FirstOrDefault().wBatchGuid,
-                             bRefNo = ATARefNo
+                             bRefNo = ATARefNo,
+                             bData = _rp
+
                          }, ActionType.EDIT);
                 }
             }

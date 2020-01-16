@@ -48,7 +48,7 @@ namespace RollsMary.Store.ViewModel {
                     ModuleTitle = Lang.txtCapitalTranM;
                     this.capitalType = 'M';
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pSeq = 6,
+                        pSeq = 7,
                         pControl = SearchControl.Text3,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
@@ -59,6 +59,20 @@ namespace RollsMary.Store.ViewModel {
                     base.FunctionCd = ViewModelCode.CAPITALTRAN_H_LST;
                     ModuleTitle = "CapitalTran H Lst";
                     this.capitalType = 'H';
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList1,
+                        pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsAll,
+                        pUcList_ShowType = UcListShowType.ComboBox,
+                        pUcList_ItemListName = Lang.txtCRMDept,
+                        pVisibility = true,
+                        pSeq = 3,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+
+                    if (((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING)
+                        __spvm.UcList1VM.SelectedItem = __spvm.UcList1VM.ItemList.FirstOrDefault(m => m.Key == "ROOM");
+                    else
+                        __spvm.UcList1VM.SelectedItem = __spvm.UcList1VM.ItemList.FirstOrDefault(m => m.Key == LoginInfo.wDept);
                 }
             }
             foreach (CommandLst command in Enum.GetValues(typeof(CommandLst))) {
@@ -105,27 +119,27 @@ namespace RollsMary.Store.ViewModel {
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.DateTimePeriod
                         ,
-                        pSeq = 3,
+                        pSeq = 4,
                         pVisibility = true
                         ,
                         pParentPanel = ParentPanel.NormalPanel
                     });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pSeq = 4,
+                        pSeq = 5,
                         pControl = SearchControl.Text1,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pText_Text = Lang.global_txtName
                     });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pSeq = 5,
+                        pSeq = 6,
                         pControl = SearchControl.Text2,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
                         pText_Text = Lang.global_txtRefNo
                     });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pSeq = 7,
+                        pSeq = 8,
                         pControl = SearchControl.CheckBox1,
                         pVisibility = true,
                         pParentPanel = ParentPanel.AdvPanel,
@@ -240,6 +254,7 @@ namespace RollsMary.Store.ViewModel {
                     pToDate = __spvm.UcDateTimePeriodVM.wToDateTime,
                     pShowStoreOutstanding = (__spvm.wCheckBox1 ?? "").FirstOrDefault(),
                     pDayIssueInterest = _dayIssueInterest,
+                    pDept = __spvm.UcList1VM.SelectedItem.Key,
                     bSort = _UcPagerVM.SortParam,
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize

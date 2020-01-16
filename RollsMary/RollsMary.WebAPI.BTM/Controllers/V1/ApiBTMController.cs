@@ -57,7 +57,7 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
                                 _rtn.wAgentCode = result[0].wAgentCode;
                                 _rtn.wIdentity = result[0].wType;
                                 _rtn.wAgentName = result[0].wCName;
-                                _rtn.wCode = 1;
+                                _rtn.wCode = 0;
                                 _rtn.wMessage = "Success";
                             } else {
                                 _rtn.wCode = 20002003;
