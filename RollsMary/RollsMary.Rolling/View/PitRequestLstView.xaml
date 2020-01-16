@@ -1072,6 +1072,9 @@
                                                                                                             <DataTrigger Binding="{Binding CanConfirmIVR}" Value="N">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
                                                                                                             </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding IsIVR}" Value="N">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
                                                                                                 </Button.Style>
