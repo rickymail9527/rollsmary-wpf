@@ -40,6 +40,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
+        private long? __UpdatedUserRID;
+        public long? UpdatedUserRID {
+            get { return __UpdatedUserRID; }
+            set {
+                Set(() => UpdatedUserRID, ref __UpdatedUserRID, value);
+            }
+        }
+
         private string __Tel;
         public string Tel {
             get { return __Tel; }
@@ -87,6 +95,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         public override void Run_SaveCommand() {
             _rt.pResponseRemark = Remark;
+            UpdatedUserRID = UpdateUserRid;
             if (_rt.pRecStatus == "W") {
                 _rt.pUpdBy = UpdateUserRid ?? 0;
             }
@@ -102,7 +111,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             if (pRt.pRecStatus == "W") {
                 pRt.pUpdBy = UpdateUserRid ?? 0;
             }
-            if (pRt.pUpdBy == UpdateUserRid) {
+            if (pRt.pUpdBy == UpdatedUserRID) {
                 string _rtn = await _repository.SetPitRequestCageAction(pRt);
                 if (_rtn == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);

@@ -42207,6 +42207,9 @@ namespace RollsMary.Rolling.RollingService {
         private string ATARefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ATARefNoWithCardCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> AUCOMMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -42241,6 +42244,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool CanConfirmIVRField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CurrCodeField;
@@ -42381,6 +42387,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.ATARefNoField, value) != true)) {
                     this.ATARefNoField = value;
                     this.RaisePropertyChanged("ATARefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ATARefNoWithCardCode {
+            get {
+                return this.ATARefNoWithCardCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ATARefNoWithCardCodeField, value) != true)) {
+                    this.ATARefNoWithCardCodeField = value;
+                    this.RaisePropertyChanged("ATARefNoWithCardCode");
                 }
             }
         }
@@ -42537,6 +42556,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.CanConfirmIVRField.Equals(value) != true)) {
                     this.CanConfirmIVRField = value;
                     this.RaisePropertyChanged("CanConfirmIVR");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardCode {
+            get {
+                return this.CardCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardCodeField, value) != true)) {
+                    this.CardCodeField = value;
+                    this.RaisePropertyChanged("CardCode");
                 }
             }
         }

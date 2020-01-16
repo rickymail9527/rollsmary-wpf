@@ -520,7 +520,8 @@ namespace RollsMary.Rolling.ViewModel {
                                                              item.AUIOU,
                                                              item.AUSTORE,
                                                              item.StatusStr,
-                                                             item.CanConfirmIVR
+                                                             item.CanConfirmIVR,
+                                                             item.ATARefNoWithCardCode
                                                          } into x
                                                          select new PitTicketItemModel_WorkStart {
                                                              TicketNumber = x.Key.TicketNumber,
@@ -545,7 +546,8 @@ namespace RollsMary.Rolling.ViewModel {
                                                              AUIOU = x.Key.AUIOU ?? 'N',
                                                              AUSTORE = x.Key.AUSTORE ?? 'N',
                                                              StatusStr = x.Key.StatusStr,
-                                                             CanConfirmIVR = x.Key.CanConfirmIVR
+                                                             CanConfirmIVR = x.Key.CanConfirmIVR,
+                                                             ATARefNoWithCardCode = x.Key.ATARefNoWithCardCode
                                                          };
                             List<PitListItem> _lst_WorkStart = new List<PitListItem>();
 
@@ -743,8 +745,10 @@ namespace RollsMary.Rolling.ViewModel {
                 GetPitRequestLst_WorkStart.Where(w => w.RowID == RedoIVRRequestedRID).ToList().ForEach(i => i.CanConfirmIVR = false);
             } else if (pFunctionCd == "ROLLCENTERDTL") {
                 LoadData();
+                CancelIVR();
             } else if (pFunctionCd == "BPLAY_DTL") {
                 LoadData();
+                CancelIVR();
             }
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
@@ -896,7 +900,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _rt.pUpdBy = ((GetPitRequestListResult)pData).UpdBy ?? 0;
                 }
 
-                Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                Check_ActionCodeProcess("FINISH", new ModelBase() {
                     bActionType = ActionType.UPDATE,
                     bData = _rt
                 });
@@ -929,11 +933,20 @@ namespace RollsMary.Rolling.ViewModel {
             if (MessageBox.Show(Lang.msgIVRAccessRightNotMatchShowType, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                 return;
             } else {
+                Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                string _privatekey = "BwIAAACkAABSU0EyAAQAAAEAAQBRH43oQATwVEfTpOCMq2Rs8YKVFat0dX9B5US7UZhEjjp5agDS6a5vNsfqlifF8FneEbcYyEIvdxyoF5OQS1IgWb+KGAHn3lT4/aHSK0BkiRSU5hPdvWcXscIXzJh74GdROkKh7HsOnL35dwxG4G1mVCsudXPHj5yia0gWA9ozx2Nt0CFekGOJhOboumOh2O29irpU9cK36LlYifiU1rxMXFJ1BU5+4fPQcK+PPuf927rkU2M8XbbwC2bsmPQpFf67aL8kChZYqqbismVuv2gmAy4yOeiLam6tvPghffvlj/AkKUxPSeKScKEOO1rIe615hevyoDw50DancpWjq7TINdfREh/AygR9pkWUjLC8goXGfwIxrquYw9vzr4OAUVQ4w5W9IPuT5L2dl+IuWBu3S9CJfDKq5uYZrIYp8BYCX2m9bkQN8tAmpqpBNsQSUCMHcBJRMKE6e0go3L750iw4jvU+84qYEKfzmU1fCp7tpu8V+qMnnxlI7q9fRkubcla6ENU40iz4hpWasZTL5hGBP2N3DzyDeB68vhuRIlYcS3Lz4DNYRQpdh89B15gRM7wEktaq1frmyorLwsqJAHBKEavgSIGZvj1m4EJ2q237GFJu8mTzGXmGywCaphT5MPBH2zjbvhGi8YTx0kmGB4blqkL+iKkspDkEDRKhEupSkmiDNQCLL9ZVcMgRoonxXuW6VvSVN2g33FyQvanSPQRMZNKbRb6wdEHA4Ip1jOjJwu1dVwEGhlFj8DsRx4FCt6E=";
+                string _IVRPassword_PARTIAL = "";
+                if (string.IsNullOrEmpty(((GetPitRequestListResult)pData).IVRPwd)) {
+                    _IVRPassword_PARTIAL = "";
+                } else {
+                    _IVRPassword_PARTIAL = Share.Helper.API_Cryptography.Decrypt(_privatekey, ((GetPitRequestListResult)pData).IVRPwd);
+
+                }
                 SysInfo.IVR = new IVRModel();
                 SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                 SysInfo.IVR.wAgentCodeIn = ((GetPitRequestListResult)pData).AgentCodeIn;
                 SysInfo.IVR.wCheckAgentCodeIn = ((GetPitRequestListResult)pData).AuthAgentCodeIn;
-                SysInfo.IVR.wIVRpw = ((GetPitRequestListResult)pData).IVRPwd;
+                SysInfo.IVR.wIVRpw = _symCrpt.Encrypt(_IVRPassword_PARTIAL);
                 SysInfo.IVR.wAgentCode_Display = ((GetPitRequestListResult)pData).AuthAgentCodeInDisplay;
             }
 
@@ -1068,6 +1081,15 @@ namespace RollsMary.Rolling.ViewModel {
                 , ViewModelCode.COUNTERROLLING
                 , new ModelBase() { bRowID = -1, bActionType = ActionType.EDIT, bFunctionCd = FunctionCd, bData = _rp });
             }
+        }
+
+        private void CancelIVR() {
+            SysInfo.IVR = new IVRModel();
+            SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
+            SysInfo.IVR.wAgentCodeIn = "";
+            SysInfo.IVR.wCheckAgentCodeIn = "";
+            SysInfo.IVR.wIVRpw = "";
+            SysInfo.IVR.wAgentCode_Display = "";
         }
         #endregion
     }
@@ -1217,5 +1239,6 @@ namespace RollsMary.Rolling.ViewModel {
         public char AUSTORE { get; set; }
         public string StatusStr { get; set; }
         public bool CanConfirmIVR { get; set; }
+        public string ATARefNoWithCardCode { get; set; }
     }
 }
