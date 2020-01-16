@@ -2596,8 +2596,8 @@ namespace RollsMary.Data.Infos.Rolling {
                     XElement pPitRequest = null;
                     List<PitRequestModel> _pitRequest = new List<PitRequestModel>();
                     _pitRequest.Add(new PitRequestModel() {
-                        RowID = pRt.pPitTranRequestRID,
-                        PitTranRequestRID = pRt.pPitTranRequestRefRID
+                        RowID = pRt.pPitTranRequestRefRID,
+                        PitTranRequestRID = pRt.pPitTranRequestRID
                     });
 
                     if (_pitRequest != null) {

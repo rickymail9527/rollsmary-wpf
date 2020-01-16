@@ -51,6 +51,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 LoadRollingCard(((RollingTranModel)ParamIn).wBatchGuid);
                 wCardCode = ((RollingTranModel)ParamIn).wCardCode;
                 wChipCode = ((RollingTranModel)ParamIn).wChipCode;
+                wPitTranRequestRefRID = ((RollingTranModel)ParamIn).wPitTranRequestRefRID;
+                wPitTranRequestRID = ((RollingTranModel)ParamIn).wPitTranRequestRID;
             } else {
 
                 GetRollingCenterSourceHistoryICR_RollingCardResult _rst = (GetRollingCenterSourceHistoryICR_RollingCardResult)((ModelBase)ParamIn).bData;
@@ -69,8 +71,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 LoadRollingCard(_rst.wBatchGuid);
 
                 ICRRst = _rst;
-                wPitTranRequestRefRID = ((RollingTranModel)ParamIn).wPitTranRequestRefRID;
-                wPitTranRequestRID = ((RollingTranModel)ParamIn).wPitTranRequestRID;
+                //wPitTranRequestRefRID = ((RollingTranModel)ParamIn).wPitTranRequestRefRID;
+                //wPitTranRequestRID = ((RollingTranModel)ParamIn).wPitTranRequestRID;
             }
 
             UcCustomerVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
