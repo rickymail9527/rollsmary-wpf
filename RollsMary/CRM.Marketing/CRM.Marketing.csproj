@@ -34,6 +34,22 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\ActiveReports.XlsExport.dll</HintPath>
     </Reference>
+    <Reference Include="CefSharp, Version=75.1.143.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\CefSharp.Common.75.1.143\CefSharp\x86\CefSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.Core, Version=75.1.143.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\CefSharp.Common.75.1.143\CefSharp\x86\CefSharp.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.WinForms, Version=75.1.143.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\CefSharp.WinForms.75.1.143\CefSharp\x86\CefSharp.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.Wpf, Version=75.1.143.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\CefSharp.Wpf.75.1.143\CefSharp\x86\CefSharp.Wpf.dll</HintPath>
+    </Reference>
     <Reference Include="FontAwesome.WPF">
       <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
     </Reference>
@@ -53,9 +69,17 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\GemBox.Spreadsheet.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\SunERP.Sms\SunERP.SMS\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
@@ -64,6 +88,7 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
@@ -76,6 +101,7 @@
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
     <Reference Include="WindowsBase" />
+    <Reference Include="WindowsFormsIntegration" />
     <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\WpfControls.dll</HintPath>
@@ -86,6 +112,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\MaryToReactFunction.cs" />
+    <Compile Include="Helper\MenuHandler.cs" />
+    <Compile Include="Helper\SerializeLoginInfo.cs" />
+    <Compile Include="Helper\Utils.cs" />
     <Compile Include="Model\Extend\GetContactTranParticipantLstResult.cs" />
     <Compile Include="Model\Extend\GetCorpEventLstResult.cs" />
     <Compile Include="Model\Extend\GetTabControlElementsTemplate.cs" />
@@ -108,6 +138,7 @@
     <Compile Include="Service\IMarketingRepository.cs" />
     <Compile Include="Service\MarketingRepository.cs" />
     <Compile Include="ViewModel\AgentPreferenceLstViewModel.cs" />
+    <Compile Include="ViewModel\OtherContactViewModel.cs" />
     <Compile Include="ViewModel\ContactTranDtlViewModel.cs" />
     <Compile Include="ViewModel\ContactTranLstViewModel.cs" />
     <Compile Include="ViewModel\ContactTranUsrDtlViewModel.cs" />
@@ -170,6 +201,9 @@
     </Compile>
     <Compile Include="View\PromotionSMSAgentPreviewView.xaml.cs">
       <DependentUpon>PromotionSMSAgentPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OtherContactView.xaml.cs">
+      <DependentUpon>OtherContactView.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -417,6 +451,10 @@
     <Page Include="View\PromotionSMSAgentPreviewView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OtherContactView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
   </ItemGroup>
   <ItemGroup>
