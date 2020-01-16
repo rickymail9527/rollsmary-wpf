@@ -529,6 +529,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 完成.
+        /// </summary>
+        public static string action_FINISH_type {
+            get {
+                return ResourceManager.GetString("action_FINISH_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 重置密碼.
         /// </summary>
         public static string action_FIRST_SET_PWD_type {
@@ -822,6 +831,15 @@ namespace RollsMary.Share.Resources {
         public static string action_REJECT_type {
             get {
                 return ResourceManager.GetString("action_REJECT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 拒絕請求.
+        /// </summary>
+        public static string action_REJECTREQUEST_type {
+            get {
+                return ResourceManager.GetString("action_REJECTREQUEST_type", resourceCulture);
             }
         }
         

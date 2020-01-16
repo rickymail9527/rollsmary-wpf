@@ -33281,4 +33281,10 @@
   <data name="action_SHOWWINLOSS_type" xml:space="preserve">
     <value>顯示上下數</value>
   </data>
+  <data name="action_FINISH_type" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="action_REJECTREQUEST_type" xml:space="preserve">
+    <value>拒絕請求</value>
+  </data>
 </root>
