@@ -3789,7 +3789,9 @@ namespace RollsMary.Rolling.ViewModel {
                 CreatePopup(typeof(PopupRollingCenterICRView), pRtnToken, new RollingTranModel() {
                     bAgentCodeIn = pRecord.wAgentCodeIn,
                     bData = pRecord,
-                    wChipCode = wChipCode
+                    wChipCode = wChipCode,
+                    wPitTranRequestRefRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().ReferRID : 0) : 0),
+                    wPitTranRequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0)
                 }, true);
             }
         }

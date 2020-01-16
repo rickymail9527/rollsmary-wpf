@@ -744,9 +744,11 @@ namespace RollsMary.Rolling.ViewModel {
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pFunctionCd == "POPUPPITREQUESTREMARK" && pRtnType == PopupResultType.Success) {
-                LoadData();
+                //LoadData();
+                Run_SearchCommand();
             } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success && pFunctionCd != "IVR") {
-                LoadData();
+                //LoadData();
+                Run_SearchCommand();
             } else if (pFunctionCd == "IVR" && pRtnType == PopupResultType.Success) {
                 //SetPitRequestCageIVRRt _rt = new SetPitRequestCageIVRRt();
                 var _rt = pRtn.bData as GetPitRequestListResult;
@@ -767,10 +769,12 @@ namespace RollsMary.Rolling.ViewModel {
                 Save_IVR(_rtIVR);
                 GetPitRequestLst_WorkStart.Where(w => w.RowID == RedoIVRRequestedRID).ToList().ForEach(i => i.CanConfirmIVR = false);
             } else if (pFunctionCd == "ROLLCENTERDTL") {
-                LoadData();
+                //LoadData();
+                Run_SearchCommand();
                 CancelIVR();
             } else if (pFunctionCd == "BPLAY_DTL") {
-                LoadData();
+                //LoadData();
+                Run_SearchCommand();
                 CancelIVR();
             }
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
@@ -927,6 +931,8 @@ namespace RollsMary.Rolling.ViewModel {
                     bActionType = ActionType.UPDATE,
                     bData = _rt
                 });
+
+                CancelIVR();
             }
         }
 
@@ -957,7 +963,8 @@ namespace RollsMary.Rolling.ViewModel {
                 return;
             } else {
                 Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-                string _privatekey = "BwIAAACkAABSU0EyAAQAAAEAAQBRH43oQATwVEfTpOCMq2Rs8YKVFat0dX9B5US7UZhEjjp5agDS6a5vNsfqlifF8FneEbcYyEIvdxyoF5OQS1IgWb+KGAHn3lT4/aHSK0BkiRSU5hPdvWcXscIXzJh74GdROkKh7HsOnL35dwxG4G1mVCsudXPHj5yia0gWA9ozx2Nt0CFekGOJhOboumOh2O29irpU9cK36LlYifiU1rxMXFJ1BU5+4fPQcK+PPuf927rkU2M8XbbwC2bsmPQpFf67aL8kChZYqqbismVuv2gmAy4yOeiLam6tvPghffvlj/AkKUxPSeKScKEOO1rIe615hevyoDw50DancpWjq7TINdfREh/AygR9pkWUjLC8goXGfwIxrquYw9vzr4OAUVQ4w5W9IPuT5L2dl+IuWBu3S9CJfDKq5uYZrIYp8BYCX2m9bkQN8tAmpqpBNsQSUCMHcBJRMKE6e0go3L750iw4jvU+84qYEKfzmU1fCp7tpu8V+qMnnxlI7q9fRkubcla6ENU40iz4hpWasZTL5hGBP2N3DzyDeB68vhuRIlYcS3Lz4DNYRQpdh89B15gRM7wEktaq1frmyorLwsqJAHBKEavgSIGZvj1m4EJ2q237GFJu8mTzGXmGywCaphT5MPBH2zjbvhGi8YTx0kmGB4blqkL+iKkspDkEDRKhEupSkmiDNQCLL9ZVcMgRoonxXuW6VvSVN2g33FyQvanSPQRMZNKbRb6wdEHA4Ip1jOjJwu1dVwEGhlFj8DsRx4FCt6E=";
+                _symCrpt.Salt = Share.Resources.DbLang.wSalt;
+                string _privatekey = "BwIAAACkAABSU0EyAAQAAAEAAQCxdmy5umTFSiHetj1UKUnbGPS/1f2eymDmOrqgaqNV6LCBhoZQnT62sxCMKC8nwTxuKa+HdE+KOGEk5P7M/0ULlhVWHP02rdkkg2D/9zufrlzYukbCq4kKSEiJfpjSCNZnyWBYC4LDn0bxgfRtp6vx4WRqtCQi6fpkG3THvf/rreuoIMfIU8sGsBgy40H5NvnZgV0HpQ1KNE2zI+hyVYsED0mPaCHWofab1i1yXPa5SUet5GH5uUqXR7qr9f7YJsPTd/SBjSjyELq0h7FXVcHnEK6ECmFiMpLvrmO1W91ZTSOMyb0uncqtR83JE4ZQlDKqcpSqadUT6RhUFq07kSbk6XfyX3i5lpLkNJnZJPJoCYaRtY9KRqJogMGRPXYPP43dFyF/m7KwPfdgfhGSHgnlfpA/JUJ0aFH5xCJU/adZwVUyYryj0AV8BT7Oj9p2dCdipNyHCAWa8QWM/tPW43ThEqhYlnBhzgCMuZdvNdmSmfcKTbAzOkkpUDw82WQtoKPM7hfOPwhr4p/dnH6m4rLFQM83+o+xI4Oj6u7i35k0c214DjJyKrrDrYLm3BtEOYWEzZ/s684AQbGlS5E0oVNH9RYbj+NKAL0pYgvmg5ysReqq4XA8HqH/drpBkTeVEDKm1j9w4Y8N9rfKTUKWPjlhmp+a/wxo3n0PvUYlTcGc/n05q/nxZjnQ2XL3uXFXoW8baOCwuLTgHtesrEE8oGOcb2lNm6KPVeSCi0/GUxgH0YXpuxH5bsPRUnepCfGov5s=";
                 string _IVRPassword_PARTIAL = "";
                 if (string.IsNullOrEmpty(((GetPitRequestListResult)pData).IVRPwd)) {
                     _IVRPassword_PARTIAL = "";

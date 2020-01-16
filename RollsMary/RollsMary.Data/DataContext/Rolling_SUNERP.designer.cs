@@ -1201,7 +1201,7 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IVRPwd", DbType="VarChar(64)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IVRPwd", DbType="VarChar(500)")]
 		public string IVRPwd
 		{
 			get

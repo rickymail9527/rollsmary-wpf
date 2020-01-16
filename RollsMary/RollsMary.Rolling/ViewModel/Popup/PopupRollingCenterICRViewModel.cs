@@ -64,7 +64,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 wCardCode = _rst.wCardCode;
                 wCurrCode = _rst.wCurrCode;
                 wChipCode = ((RollingTranModel)ParamIn).wChipCode;
-
+                wPitTranRequestRefRID = ((RollingTranModel)ParamIn).wPitTranRequestRefRID;
+                wPitTranRequestRID = ((RollingTranModel)ParamIn).wPitTranRequestRID;
                 wDrawAmount = _rst.wICRAmount;
 
 
