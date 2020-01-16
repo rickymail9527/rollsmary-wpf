@@ -113,4 +113,13 @@
       <Column Name="IsOver" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetSMSQueProcsPitTran10MLoss" Method="SetSMSQueProcsPitTran10MLoss">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUUID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetSMSQueProcsPitTran10MLossResult">
+      <Column Name="IsOver" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
