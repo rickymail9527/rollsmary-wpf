@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.RollingContext
     #endregion
 		
 		public RollingDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsmaryConnectionString6, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
