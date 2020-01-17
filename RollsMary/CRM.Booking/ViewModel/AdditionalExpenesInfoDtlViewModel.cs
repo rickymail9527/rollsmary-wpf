@@ -1008,7 +1008,8 @@ namespace CRM.Booking.ViewModel {
                 wUpdDt = RollsMary.Share.Utils.Now,
                 wCoordinator = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wCoordinator,
                 wIsUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
-                wUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser
+                wUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser,
+                wProgramRid = UcAdditionalExpensesDtlVM.ProgramId
             };
 
             if (new[] { "RF", "CL" }.Contains(pBookingStatus)) {
@@ -1966,6 +1967,13 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if (UcAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.txtDebitDate)));
+                    return false;
+                }
+            }
+
+            if (UcAdditionalExpensesDtlVM.PaymentMethod == "PR") {
+                if (UcAdditionalExpensesDtlVM.ProgramId == 0) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + "ProgramID")));
                     return false;
                 }
             }

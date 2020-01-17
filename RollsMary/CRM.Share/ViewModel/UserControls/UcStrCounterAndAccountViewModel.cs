@@ -282,6 +282,12 @@ namespace CRM.Share.ViewModel.UserControls {
             set { Set(() => IsAutoCompleteCoordinator, ref __isAutoCompleteCoordinator, value); }
         }
 
+        private bool __isProgarmEnabled = false;
+        public bool IsProgarmEnabled {
+            get { return __isProgarmEnabled; }
+            set { Set(() => IsProgarmEnabled, ref __isProgarmEnabled, value); }
+        }
+
         private decimal __wDepositAmt;
         public decimal wDepositAmt {
             get { return __wDepositAmt; }
@@ -1457,6 +1463,12 @@ namespace CRM.Share.ViewModel.UserControls {
                         IsEnableClientReqDetail = true;
                         wDebitAccount = UcAgentVM1.AgentData.wAgentCodeIn;
                         wDebitAccountName = UcAgentVM1.AgentData.wCName;
+                        //OP#36050 [Mary] 新增 單場單次Program 功能
+                        if (UcAgentVM1.AgentData.wAgentCode_Old == "ZZ2992" || UcAgentVM1.AgentData.wAgentCode_Old == "ZZ2994") {
+                            IsProgarmEnabled = true;
+                        } else {
+                            IsProgarmEnabled = false;
+                        }
                         // 此處不能用異步處理，否則如果Get使用戶口比較慢，扣數戶口比較快的時候，使用戶口會把扣數戶口覆蓋掉
                         DebitAccountRequestLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM1.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                         if (DebitAccountRequestLst.msg.Equals("OK") && DebitAccountRequestLst.wRecordCount > 0) {

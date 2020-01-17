@@ -649,6 +649,25 @@ namespace CRM.Booking.ViewModel.UserControls {
             get { return __isVisPaymentMethod_GC; }
             set { Set(() => IsVisPaymentMethod_GC, ref __isVisPaymentMethod_GC, value); }
         }
+
+        private Visibility __isVisProgramId = Visibility.Collapsed;
+        public Visibility IsVisProgramId {
+            get { return __isVisProgramId; }
+            set { Set(() => IsVisProgramId, ref __isVisProgramId, value); }
+        }
+
+        private ObservableCollection<Option> __programLst;
+        public ObservableCollection<Option> ProgramLst {
+            get { return __programLst; }
+            set { Set(() => ProgramLst, ref __programLst, value); }
+        }
+
+        private long __programId;
+        public long ProgramId {
+            get { return __programId; }
+            set { Set(() => ProgramId, ref __programId, value); }
+        }
+
         #endregion
 
         #region ICOMMAND
@@ -726,6 +745,16 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private void UcStrCounterAndAccountVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "IsProgarmEnabled":
+                    if (__ucStrCounterAndAccountVM.IsProgarmEnabled) {
+                        this.PaymentMethodLst.FirstOrDefault(item => item.Key == "PR").IsEnabled = true;
+                        PaymentMethod = "PR";
+                    } else {
+                        this.PaymentMethodLst.FirstOrDefault(item => item.Key == "PR").IsEnabled = false;
+                    }
+                    break;
+            }
             RaisePropertyChanged("UcStrCounterAndAccountVM" + "_" + e.PropertyName);
         }
 
@@ -872,6 +901,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
                 case "ST-WC": // Sun Travel-WeChat
+                case "PR":
                     AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = TotalAmoumt;
                     ExpAmount = TotalAmoumt;
                     break;
@@ -884,6 +914,13 @@ namespace CRM.Booking.ViewModel.UserControls {
                     AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = 0;
                     ExpAmount = 0;
                     break;
+            }
+
+            if (PaymentMethod == "PR") {
+                IsVisProgramId = Visibility.Visible;
+                LoadProgramLst();
+            } else {
+                IsVisProgramId = Visibility.Collapsed;
             }
 
             if (PaymentMethod == "GC" || PaymentMethod == "GC0") {
@@ -955,8 +992,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         private ObservableCollection<Option> LoadPaymentMethod() {
             var _paymentMethodLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
-            _paymentMethodLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "PAYMENT_TYPE").Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode.ToString() }));
-
+            _paymentMethodLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "PAYMENT_TYPE").Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode.ToString(), IsEnabled = (item.wCode != "PR") }));
             return _paymentMethodLst;
         }
 
@@ -1075,6 +1111,16 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
 
             ExpenseSubTypeLst = this.LoadExpenseSubType(expenseTypeRid);
+        }
+
+        private void LoadProgramLst() {
+            var _programLst = new ObservableCollection<Option>();
+            var _rt = new GetProgramLstRt {
+                pAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount
+            };
+            var _rp = __repository.GetProgramLst(_rt);
+            _programLst.AddRange(_rp.wLst?.Where(item => item.wStatus == "A").Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
+            ProgramLst = _programLst;
         }
 
         public void RefreshAdditionalExpensesDtlModel(AdditionalExpensesModel additionalExpensesModel) {

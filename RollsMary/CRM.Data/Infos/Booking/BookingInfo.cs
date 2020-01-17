@@ -283,7 +283,7 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetProgramLstResult> GetProgramLst(GetProgramLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetProgramLst(pRt.pBookingRid), pRt, ref pMsg);
+            var _lst = this.CRM_Get(_dc => _dc.GetProgramLst(pRt.pAgentCodeIn), pRt, ref pMsg);
 
             return _lst;
         }
