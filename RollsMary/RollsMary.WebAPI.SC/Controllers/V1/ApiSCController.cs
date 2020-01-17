@@ -1041,7 +1041,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 }
                                 break;
                             case "SUN":
-                            CaseSUN:
+                                CaseSUN:
                                 switch (_requestData.sys_function) {
                                     case "SETTRANSFERCENTRE":
                                         #region SETTRANSFERCENTRE
@@ -2205,15 +2205,16 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             _rtn.wSuccess = _rtn.wSuccess || (_syncExpRtn.wMsgNo == 0);
                                             if (_syncExpRtn.wSuccess) {
                                                 _rtnExpenseRid.Add(_rtn.wRtnStr);
-                                            } else {
-                                                return _rtn;
                                             }
+                                            //else {
+                                            //    return _rtn;
+                                            //}
                                         }
-                                        _rtn.wRtnStr = _rtnExpenseRid.Aggregate((i, j) => i + "," + j);
-
                                         if (_rtnExpenseRid.Count > 0) {
-                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            _rtn.wRtnStr = _rtnExpenseRid.Aggregate((i, j) => i + "," + j);
                                         }
+
+                                        _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", (_syncExpRtn.wSuccess) ? 'Y' : 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         #endregion
                                         break;
                                 }
