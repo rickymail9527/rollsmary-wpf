@@ -3477,6 +3477,7 @@ namespace RollsMary.Rolling.ViewModel {
                     bFunctionCd = FunctionCd,
                     bFlowCd = FunctionCd,
                     wAmount = pAmount,
+                    RequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0)
                 }, true, ActionType.NONE, false);
             } else {
 
@@ -3543,7 +3544,8 @@ namespace RollsMary.Rolling.ViewModel {
                         wAmount = pAmount,
                         MarkerActionType = pMarkerActionType,
                         wSettleCurrCode = wSettleCurrCode,
-                        wRateType = RateType
+                        wRateType = RateType,
+                        RequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0)
                     }, true, ActionType.INSERT, false);
 
             } else {
