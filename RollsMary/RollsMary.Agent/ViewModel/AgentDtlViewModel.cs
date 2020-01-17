@@ -200,6 +200,27 @@ namespace RollsMary.Agent.ViewModel {
 
 
         public override bool Before_SaveCommand() {
+            string errorMessage = "";
+            bool noBindingMobileSunApps = false;
+
+            foreach (var item in UcTelVM.TelData)
+            {
+                    SMSTelModel _stm = new SMSTelModel();
+                    _stm = item as SMSTelModel;
+
+                    if (UcTelInputVM.InputDataList.Where(a => (a.wDialCode == _stm.wDialCode) && (a.wTel == _stm.wTel)).Count() == 0)
+                    {
+                    noBindingMobileSunApps = true;
+                        errorMessage += errorMessage == "" ? ("(+" + _stm.wDialCode + ")" + _stm.wTel) : (";(+" + _stm.wDialCode + ")" + _stm.wTel);
+                    }
+            }
+
+            if (noBindingMobileSunApps)
+            {
+                ShowMessage(DialogType.Error, Lang.global_txtTel + errorMessage + Lang.txtIsNotBindingMobileSunApps );
+                return false;
+            }
+
 
             if (AgentDtlResult == null || OverseasAreaList == null) {
                 return false;
