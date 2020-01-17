@@ -1072,6 +1072,9 @@
                                                                                                             <DataTrigger Binding="{Binding CanConfirmIVR}" Value="N">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
                                                                                                             </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding IsIVR}" Value="N">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
                                                                                                 </Button.Style>
@@ -1127,7 +1130,7 @@
                                                                                     Header="{x:Static lang:Lang.wAction}" />-->
                                                                                 <GridViewColumn
                                                                                     Width="auto"
-                                                                                    DisplayMemberBinding="{Binding ReferNo}"
+                                                                                    DisplayMemberBinding="{Binding ATARefNoWithCardCode}"
                                                                                     Header="{x:Static lang:Lang.wRefNo}" />
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtTransferAgentCodeIn}">
                                                                                     <GridViewColumn.CellTemplate>

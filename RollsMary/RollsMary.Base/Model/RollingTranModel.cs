@@ -61,8 +61,9 @@ namespace RollsMary.Base.Model {
 
         public string wCardStatus { get; set; }
 
+        public long wPitTranRequestRefRID { get; set; }
 
-
+        public long wPitTranRequestRID { get; set; }
 
     }
 
