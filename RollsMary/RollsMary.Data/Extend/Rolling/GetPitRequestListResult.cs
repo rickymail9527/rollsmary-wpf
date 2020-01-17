@@ -155,7 +155,7 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
         public string ATARefNoWithCardCode {
             get {
                 if (!string.IsNullOrEmpty(ATARefNo)) {
-                    _ATARefNoWithCardCode = ATARefNo + "(" + CardCode + ")";
+                    _ATARefNoWithCardCode = ATARefNo;
                 } else {
                     _ATARefNoWithCardCode = "";
                 }
@@ -163,6 +163,33 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
             }
             set {
                 _ATARefNoWithCardCode = value;
+            }
+        }
+
+        private string _OperateRemark = "";
+        [DataMember]
+        public string OperateRemark {
+            get {
+                _OperateRemark = Lang.global_txtChipTranTypeI + ": " + ReferNo + "\n"
+                                 + Lang.global_txtRemark + ": " + RequestRemark;
+                return _OperateRemark;
+            }
+            set {
+                _OperateRemark = value;
+            }
+        }
+
+        private string _RollingCard = "";
+        [DataMember]
+        public string RollingCard {
+            get {
+                if (!string.IsNullOrEmpty(CardCode)) {
+                    _RollingCard = AgentCodeInDisplay + CardCode;
+                }
+                return _RollingCard;
+            }
+            set {
+                _RollingCard = value;
             }
         }
     }
