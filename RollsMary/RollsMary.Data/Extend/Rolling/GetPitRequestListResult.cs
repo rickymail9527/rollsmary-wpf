@@ -149,5 +149,21 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
                 _CanConfirmIVR = value;
             }
         }
+
+        private string _ATARefNoWithCardCode = "";
+        [DataMember]
+        public string ATARefNoWithCardCode {
+            get {
+                if (!string.IsNullOrEmpty(ATARefNo)) {
+                    _ATARefNoWithCardCode = ATARefNo + "(" + CardCode + ")";
+                } else {
+                    _ATARefNoWithCardCode = "";
+                }
+                return _ATARefNoWithCardCode;
+            }
+            set {
+                _ATARefNoWithCardCode = value;
+            }
+        }
     }
 }

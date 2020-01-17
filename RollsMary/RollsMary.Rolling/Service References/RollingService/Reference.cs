@@ -13648,6 +13648,12 @@ namespace RollsMary.Rolling.RollingService {
         private string pGUIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pPitTranRequestRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pPitTranRequestRefRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Models.RollingCentreChipIDtlModel[] pRollingDtlXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -13675,6 +13681,32 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.pGUIDField, value) != true)) {
                     this.pGUIDField = value;
                     this.RaisePropertyChanged("pGUID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pPitTranRequestRID {
+            get {
+                return this.pPitTranRequestRIDField;
+            }
+            set {
+                if ((this.pPitTranRequestRIDField.Equals(value) != true)) {
+                    this.pPitTranRequestRIDField = value;
+                    this.RaisePropertyChanged("pPitTranRequestRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pPitTranRequestRefRID {
+            get {
+                return this.pPitTranRequestRefRIDField;
+            }
+            set {
+                if ((this.pPitTranRequestRefRIDField.Equals(value) != true)) {
+                    this.pPitTranRequestRefRIDField = value;
+                    this.RaisePropertyChanged("pPitTranRequestRefRID");
                 }
             }
         }
@@ -33187,6 +33219,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<decimal> wAmountHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -33194,9 +33229,6 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCardCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCnameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompCNameField;
@@ -33380,6 +33412,19 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCName {
+            get {
+                return this.wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
+                    this.wCNameField = value;
+                    this.RaisePropertyChanged("wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCageCName {
             get {
                 return this.wCageCNameField;
@@ -33414,19 +33459,6 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wCardCodeField, value) != true)) {
                     this.wCardCodeField = value;
                     this.RaisePropertyChanged("wCardCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCname {
-            get {
-                return this.wCnameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCnameField, value) != true)) {
-                    this.wCnameField = value;
-                    this.RaisePropertyChanged("wCname");
                 }
             }
         }
@@ -42175,6 +42207,9 @@ namespace RollsMary.Rolling.RollingService {
         private string ATARefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ATARefNoWithCardCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> AUCOMMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -42209,6 +42244,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool CanConfirmIVRField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CurrCodeField;
@@ -42349,6 +42387,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.ATARefNoField, value) != true)) {
                     this.ATARefNoField = value;
                     this.RaisePropertyChanged("ATARefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ATARefNoWithCardCode {
+            get {
+                return this.ATARefNoWithCardCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ATARefNoWithCardCodeField, value) != true)) {
+                    this.ATARefNoWithCardCodeField = value;
+                    this.RaisePropertyChanged("ATARefNoWithCardCode");
                 }
             }
         }
@@ -42505,6 +42556,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.CanConfirmIVRField.Equals(value) != true)) {
                     this.CanConfirmIVRField = value;
                     this.RaisePropertyChanged("CanConfirmIVR");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardCode {
+            get {
+                return this.CardCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardCodeField, value) != true)) {
+                    this.CardCodeField = value;
+                    this.RaisePropertyChanged("CardCode");
                 }
             }
         }

@@ -34,5 +34,7 @@
         public string wIsAddCapital { get; set; }
 
         public string wChipCode { get; set; }
+
+        public long wPitRequestRID { get; set; }
     }
 }

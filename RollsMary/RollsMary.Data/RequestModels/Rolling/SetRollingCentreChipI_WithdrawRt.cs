@@ -21,6 +21,11 @@ namespace RollsMary.Data.RequestModels.Rolling {
         [DataMember]
         public List<RollingCentreChipIDtlModel> pRollingDtlXML { get; set; }
 
+        [DataMember]
+        public long pPitTranRequestRefRID { get; set; }
+
+        [DataMember]
+        public long pPitTranRequestRID { get; set; }
 
     }
 }

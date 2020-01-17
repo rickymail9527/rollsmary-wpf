@@ -1471,6 +1471,7 @@ namespace RollsMary.Data.Infos.WebApi {
                 GetAgentByAgentCodeStatusTypeResult _agent = null;
                 //
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _agent = _dc.GetAgentByAgentCodeStatusType(pRt.pAgentCode).FirstOrDefault();
                     if (_agent != null) {
                         //Call Month end sp to calculate                                                
@@ -8805,6 +8806,7 @@ namespace RollsMary.Data.Infos.WebApi {
             int? _code = 0;
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAgentPointExpByComp(pRt.pYearMth, pRt.pAgentCodeIn, pRt.pUpLvlAgentCodeIn, pRt.pLineGrp, ref _code, ref pMsg).ToList();
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 }
@@ -8820,6 +8822,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<GetMthEndCommResult> _rtnList = new List<GetMthEndCommResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     string _agentCodeIn = "";
                     if (!string.IsNullOrEmpty(pRt.pAgentCode)) {
                         _agentCodeIn = _dc.GetAgentByAgentCodeStatusType(pRt.pAgentCode).Select(q => q.wAgentCodeIn).FirstOrDefault();

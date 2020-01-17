@@ -10,6 +10,7 @@ namespace RollsMary.Data.DataContext.BPlayDataContext {
         private decimal _wTelbOrgRolling = 0;
         private string _wShowBtnEdit = "Y";
         private decimal _wMaxIOUHoldAmtTemp = 0;
+        private long _PitTranRequestRID = 0;
 
         [DataMember]
         public bool wIsOneTime {
@@ -122,6 +123,17 @@ namespace RollsMary.Data.DataContext.BPlayDataContext {
 
             set {
                 _wMaxIOUHoldAmtTemp = value;
+            }
+        }
+
+        [DataMember]
+        public long PitTranRequestRID {
+            get {
+                return _PitTranRequestRID;
+            }
+
+            set {
+                _PitTranRequestRID = value;
             }
         }
     }
