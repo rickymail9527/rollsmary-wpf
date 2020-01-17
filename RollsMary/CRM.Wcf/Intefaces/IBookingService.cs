@@ -44,6 +44,11 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetMUsr_ById")]
         GetMUsr_ByIdRp GetMUsr_ById(GetMUsr_ByIdRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetProgramLst")]
+        GetProgramLstRp GetProgramLst(GetProgramLstRt pRt);
+
         #region 其他消費
         [OperationInspectorBehavior]
         [OperationContract]

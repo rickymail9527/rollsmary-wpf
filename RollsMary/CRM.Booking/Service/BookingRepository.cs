@@ -59,6 +59,10 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetMUsr_ById(pRt));
         }
 
+        public GetProgramLstRp GetProgramLst(GetProgramLstRt pRt) {
+            return this.Invoke(_client => _client.GetProgramLst(pRt));
+        }
+
         #region 其他消費
         public ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long pBookingRid, ActionType pType) {
             return this.Invoke(_client => _client.ActionBookingAdditionalExpenses(pRt, pBookingRid, pType));
