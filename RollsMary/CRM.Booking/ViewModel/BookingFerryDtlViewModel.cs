@@ -793,11 +793,6 @@ namespace CRM.Booking.ViewModel {
                     base.PopupClose();
                     return;
                 }
-
-                // 使用戶口Program Setting
-                if (this.PaymentMethod == "PR") {
-                    await this.LoadProgramLst(BookingResult.wReqAgentCodeIn);
-                }
             }
 
             var _bookingStatus = BookingFerryResult.wBookingStatus?.ToUpper() ?? "P";
@@ -923,10 +918,6 @@ namespace CRM.Booking.ViewModel {
                 BookingResult = _bookingResult;
                 BookingFerryResult = _bookingFerryResult;
 
-                // 使用戶口Program Setting
-                if (this.PaymentMethod == "PR") {
-                    await this.LoadProgramLst(BookingResult.wReqAgentCodeIn);
-                }
                 //取票地点
                 UpdateTicketCollectionByCopyData(actionBooking.pTicketCollectionResult);
                 //场馆及户口
@@ -969,12 +960,17 @@ namespace CRM.Booking.ViewModel {
                 SelectedSupplier = _supplierLst.FirstOrDefault(x => x.Key == BookingFerryResult.wTravelAgencyRid.ToString());
             }
 
-            if (BookingResult.wProgramCentreRid > 0) {
-                SelectedProgram = ProgramLst?.FirstOrDefault(item => item.Key == BookingResult.wProgramCentreRid.ToString());
-            }
-
             if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0) {
                 IsPaymentMethod_DC = false;
+            }
+
+            // 使用戶口Program Setting
+            if (BookingFerryResult.wPaymentMethod == "PR") {
+                await this.LoadProgramLst(BookingResult.wReqAgentCodeIn);
+            }
+
+            if (BookingResult.wProgramCentreRid > 0) {
+                SelectedProgram = ProgramLst?.FirstOrDefault(item => item.Key == BookingResult.wProgramCentreRid.ToString());
             }
 
             //即使被T掉的数据也能显示出来
