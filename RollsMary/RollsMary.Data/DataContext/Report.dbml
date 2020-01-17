@@ -15077,4 +15077,70 @@
       <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="test.TestGetRptSplitIOUPenaltyStatus" Method="TestGetRptSplitIOUPenaltyStatus">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
+    <Parameter Name="pMonth" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pCutOffDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pShowPenaltyOpt" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pShowLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pMType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIsShowRtn" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pPreviewSettle" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="TestGetRptSplitIOUPenaltyStatusResult">
+      <Column Name="wRecType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wDetailType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wPenaltyRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCompLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wCreditDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIOUAmount10k" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPenaltyStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLvlPenaltyStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wRemainAmt10k" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPassDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPenaltyDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wLvlAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wLvlPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCompanyPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRtnPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRemainPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wSettleRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wSettleDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wSettleAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wDirectCredit_AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDirectCredit_DiffPenaltyDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDirectCredit_Penalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDirectCredit_AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDirectCredit_CreditDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wFreezeAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wFreezeAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFreezeStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wFreezeAmt10k" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wFreezeSettleAmt10k" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wFreezeRemainAmt10k" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wFreezeAgentPenaltyAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wFreezeEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wFreezeCutOffDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wPenaltyRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wUnFreezeDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wFreezeCutOffDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

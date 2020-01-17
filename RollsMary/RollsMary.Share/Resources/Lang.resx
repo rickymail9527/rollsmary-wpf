@@ -33287,4 +33287,25 @@
   <data name="typeSUNERP_OTHERCONTACT_Core" xml:space="preserve">
     <value>其他部門接觸</value>
   </data>
+  <data name="txtPreviewSettle" xml:space="preserve">
+    <value>預視月結</value>
+  </data>
+  <data name="typeRSPLITIOUPENALTYSTATUS_Report" xml:space="preserve">
+    <value>拆息明細現況報表</value>
+  </data>
+  <data name="txtLvlAgentCode_Old" xml:space="preserve">
+    <value>上線應收戶口</value>
+  </data>
+  <data name="txtLvlPenalty" xml:space="preserve">
+    <value>上線應收罰息</value>
+  </data>
+  <data name="txtBFPenaltyRecord" xml:space="preserve">
+    <value>前欠罰息記錄</value>
+  </data>
+  <data name="txtCurrPenaltyRecord" xml:space="preserve">
+    <value>本月罰息記錄</value>
+  </data>
+  <data name="txtTotalPenaltyRecord" xml:space="preserve">
+    <value>累計罰息記錄</value>
+  </data>
 </root>
