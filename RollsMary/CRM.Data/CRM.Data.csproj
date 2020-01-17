@@ -355,6 +355,7 @@
     <Compile Include="RequestModels\Booking\GetHotelCheckInLstByHotelChangeRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomRequestSummaryLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetPersonAuthRt.cs" />
+    <Compile Include="RequestModels\Booking\GetProgramAgentLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetProgramLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetRollingWinLossForDeptRoomRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingRoomByBookingHotelRidRt.cs" />

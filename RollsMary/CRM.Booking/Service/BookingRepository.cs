@@ -59,6 +59,10 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetMUsr_ById(pRt));
         }
 
+        public GetProgramAgentLstRp GetProgramAgentLst(GetProgramAgentLstRt pRt) {
+            return this.Invoke(_client => _client.GetProgramAgentLst(pRt));
+        }
+
         public GetProgramLstRp GetProgramLst(GetProgramLstRt pRt) {
             return this.Invoke(_client => _client.GetProgramLst(pRt));
         }

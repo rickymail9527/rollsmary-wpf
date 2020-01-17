@@ -46,6 +46,11 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetProgramAgentLst")]
+        GetProgramAgentLstRp GetProgramAgentLst(GetProgramAgentLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetProgramLst")]
         GetProgramLstRp GetProgramLst(GetProgramLstRt pRt);
 

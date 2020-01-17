@@ -14641,6 +14641,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Program ID輸入不正確，請重新填寫.
+        /// </summary>
+        public static string msgProgramIDError {
+            get {
+                return ResourceManager.GetString("msgProgramIDError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 採購狀態已更改了, 必須儲存或退出, 才可繼續進行運作.
         /// </summary>
         public static string msgPurchaseStatusChanged {
@@ -93586,6 +93595,15 @@ namespace RollsMary.Share.Resources {
         public static string wProfitAmt {
             get {
                 return ResourceManager.GetString("wProfitAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Program ID.
+        /// </summary>
+        public static string wProgramID {
+            get {
+                return ResourceManager.GetString("wProgramID", resourceCulture);
             }
         }
         

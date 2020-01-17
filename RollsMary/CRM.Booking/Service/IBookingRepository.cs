@@ -17,6 +17,8 @@ namespace CRM.Booking.Service {
 
         GetMUsr_ByIdRp GetMUsr_ById(GetMUsr_ByIdRt pRt);
 
+        GetProgramAgentLstRp GetProgramAgentLst(GetProgramAgentLstRt pRt);
+
         GetProgramLstRp GetProgramLst(GetProgramLstRt pRt);
 
         #region 其他消費
