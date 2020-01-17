@@ -794,7 +794,10 @@ namespace CRM.Booking.ViewModel {
                     return;
                 }
 
-                await this.LoadProgramLst(BookingResult.wReqAgentCodeIn); // 使用戶口Program Setting
+                // 使用戶口Program Setting
+                if (this.PaymentMethod == "PR") {
+                    await this.LoadProgramLst(BookingResult.wReqAgentCodeIn);
+                }
             }
 
             var _bookingStatus = BookingFerryResult.wBookingStatus?.ToUpper() ?? "P";
@@ -920,6 +923,10 @@ namespace CRM.Booking.ViewModel {
                 BookingResult = _bookingResult;
                 BookingFerryResult = _bookingFerryResult;
 
+                // 使用戶口Program Setting
+                if (this.PaymentMethod == "PR") {
+                    await this.LoadProgramLst(BookingResult.wReqAgentCodeIn);
+                }
                 //取票地点
                 UpdateTicketCollectionByCopyData(actionBooking.pTicketCollectionResult);
                 //场馆及户口
@@ -2863,7 +2870,8 @@ namespace CRM.Booking.ViewModel {
                 wDepositDebitDt = DateTime.Now.Date,
                 wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
                 wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
-                wUser = UcStrCounterAndAccountVM.wUser
+                wUser = UcStrCounterAndAccountVM.wUser,
+                wProgramCentreRid = BookingResult.wProgramCentreRid
             };
 
             actionBooking.pBookingFerryResult = new GetBookingFerryResult {
