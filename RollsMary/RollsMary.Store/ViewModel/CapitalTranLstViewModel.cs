@@ -33,7 +33,7 @@ namespace RollsMary.Store.ViewModel {
         private StoreRepository __repository = new StoreRepository();
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.CAPITALTRAN_M_LST;
+            FunctionCd = "ALLPASS_INCODE"; //ViewModelCode.CAPITALTRAN_M_LST;
             ModuleTitle = Lang.txtCapitalTranM;
             base.TitleName = Lang.txtCapitalTranM;
             base.Set_ViewModel();

@@ -39,7 +39,7 @@ namespace RollsMary.Store.ViewModel {
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.CHIPTRAN_I_LST_DICJ;
+            FunctionCd = "ALLPASS_INCODE"; //ViewModelCode.CHIPTRAN_I_LST_DICJ;
 
             //TitleName = Lang.txtChipTranI;
             base.Set_ViewModel();
