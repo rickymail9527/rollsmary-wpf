@@ -95,7 +95,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws = __excel.Worksheets[_excelSheet];
                     _lst = _tmplst.Where(q => q.wCompLocation == _header.wCompLocation && q.wCurrCode == _header.wCurrCode).ToList();
                     _lst = (from e in _lst
-                            orderby e.wAgentCode_Display, e.wAgentCodeIn, e.wRefNo, e.wPenaltyRID, ((e.wSettleDate.HasValue) ? __localDateTimeNow : e.wSettleDate), e.wSettleRID
+                            orderby e.wPenaltyRID, e.wRecType descending, e.wAgentCode_Display, e.wAgentCName, e.wRefNo, ((e.wSettleDate.HasValue) ? __localDateTimeNow : e.wSettleDate), e.wSettleRID
                             select e).ToList();
 
 
@@ -132,14 +132,6 @@ namespace RollsMary.Data.Infos.Report {
                     string _rowNumStr = _rowNum.ToString();
                     string _txtUpLvl = "";
 
-                    //總數
-                    decimal _LvlPenaltySum = 0;
-                    decimal _CompanyPenaltySum = 0;
-                    decimal _RtnPenaltySum = 0;
-                    decimal _RemainPenaltySum = 0;
-                    decimal _FreezeAgentPenaltyAmtSum = 0;
-
-
                     //插入列(取最大)
                     _upLvllst = _lst.Where(q => q.wRecType == "D" && q.wDetailType == "LVLAGENT").ToList();
                     if (_upLvllst.Count > 0) {
@@ -154,6 +146,13 @@ namespace RollsMary.Data.Infos.Report {
                         }
                         _ws.Cells[3, 12 + i].Value = _txtUpLvl;
                     }
+                    //總數
+                    decimal[] _LvlPenaltySum = new decimal[upLvlcount];
+                    decimal _CompanyPenaltySum = 0;
+                    decimal _RtnPenaltySum = 0;
+                    decimal _RemainPenaltySum = 0;
+                    decimal _FreezeAgentPenaltyAmtSum = 0;
+
 
 
                     foreach (var item in _lst) {
@@ -180,6 +179,8 @@ namespace RollsMary.Data.Infos.Report {
                             foreach (var upLvlitem in _upLvllst) {
                                 _ws.Cells[_rowNum - 1, col++].Value = upLvlitem.wLvlAgentCode_Old;//上線應收戶口
                                 _ws.Cells[_rowNum - 1, col++].Value = upLvlitem.wLvlPenalty;//上線應收罰息
+                                _LvlPenaltySum[(col - 15) / 2] = _LvlPenaltySum[(col - 15) / 2] + upLvlitem.wLvlPenalty ?? 0;
+
                             }
                             _colNum = 13 + upLvlcount * 2;
                             if (item.wRecType == "H") {
@@ -250,8 +251,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     int k = 14;
                     for (k = 14; k < 13 + upLvlcount * 2; k += 2) {
-                        _LvlPenaltySum = _lst.Where(q => q.wRecType == "D" && q.wDetailType == "LVLAGENT").Sum(s => s.wLvlPenalty ?? 0);
-                        _ws.Cells[_rowNum - 1, k].Value = _LvlPenaltySum;
+                        _ws.Cells[_rowNum - 1, k].Value = _LvlPenaltySum[(k - 14) / 2];
                         _ws.Cells[_rowNum - 1, k].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                     }
 
