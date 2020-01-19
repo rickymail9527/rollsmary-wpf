@@ -15130,6 +15130,7 @@
       <Column Name="wDirectCredit_AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wDirectCredit_CreditDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wFreezeAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wFreezeAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wFreezeAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wFreezeStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wFreezeAmt10k" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
