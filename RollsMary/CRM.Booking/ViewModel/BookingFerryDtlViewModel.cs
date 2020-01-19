@@ -1337,7 +1337,7 @@ namespace CRM.Booking.ViewModel {
                             this.ProgramLst?.Clear();
                         }
 
-                        this.SelectedProgram = this.ProgramLst?.FirstOrDefault();
+                        this.SelectedProgram = this.ProgramLst?.Where(item => item.IsEnabled).FirstOrDefault();
                         this.IsPaymentMethod_DC = this.PaymentMethod != "PR";
                         var _isProgramAgent = this.__programAgentLst?.Count(item => item.wAgentCodeIn == this.UcStrCounterAndAccountVM.UcAgentVM?.wAgentCodeIn) > 0;
                         this.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR" || !_isProgramAgent;
