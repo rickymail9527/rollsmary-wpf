@@ -35,16 +35,14 @@
             <Setter Property="Width" Value="160" />
         </Style>
 
-        <Style x:Key="ComboBoxItemStyle" TargetType="ComboBoxItem">
-            <Setter Property="IsEnabled" Value="{Binding IsEnabled}"/>
+        <Style x:Key="PaymentMethodItemStyle" TargetType="{x:Type ComboBoxItem}">
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="IsEnabled" Value="False" />
                     <Setter Property="Visibility" Value="Collapsed" />
                 </DataTrigger>
             </Style.Triggers>
-
-        </Style>
-        
+        </Style>        
     </local:BaseCore.Resources>
 
     <DockPanel>
@@ -89,12 +87,12 @@
                     Margin="5,0,0,0"
                     IsEditable="True"
                     DisplayMemberPath="Title"
-                    ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
+                    ItemContainerStyle="{StaticResource PaymentMethodItemStyle}"
                     IsEnabled="{Binding IsPaymentMethod_DC}"
                     ItemsSource="{Binding PaymentMethodLst}"
                     SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
                     SelectedValuePath="Key" />
-                <TextBlock Style="{StaticResource LabelStyle}"  Visibility="{Binding IsVisProgramId}">
+                <!--<TextBlock Style="{StaticResource LabelStyle}"  Visibility="{Binding IsVisProgramId}">
                     <Run Text="ProgramID"/>
                     <Run Foreground="Red" Text="*" />
                 </TextBlock>
@@ -106,20 +104,34 @@
                     Visibility="{Binding IsVisProgramId}"
                     ItemsSource="{Binding ProgramLst}"
                     SelectedValue="{Binding ProgramId, Mode=TwoWay}"
-                    SelectedValuePath="Key" />
-
-                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wReceiptNo}" />
-                <TextBox
+                    SelectedValuePath="Key" />-->
+                <StackPanel Orientation="Horizontal" Visibility="{Binding PaymentMethod, Converter={ValueToVisibility Operator=NotEqual}, ConverterParameter='PR'}">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wReceiptNo}" />
+                    <TextBox
                     Width="220"
                     Margin="5,0,0,0"
                     Style="{StaticResource TextBoxStyle}"
                     Text="{Binding ReceiptNo, Mode=TwoWay}" />
-                <Button
+                    <Button
                     Margin="5,0,0,0"
                     Command="{Binding OpenRelatedCashTransferCommand}"
                     Content="{x:Static lang:Lang.global_btnRelatedCashTransfer}"
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding IsVisPaymentMethod_DC}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsProgramIDEnabled}" Visibility="{Binding PaymentMethod, Converter={ValueToVisibility Operator=Equal}, ConverterParameter='PR'}">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wProgramID}" />
+                    <editors:AutoCompleteTextBox
+                                Width="220"
+                                Height="26"
+                                Margin="5,0,0,0"
+                                CharacterCasing="Upper"
+                                DisplayMember="Title"
+                                Text="{Binding ProgramName, Mode=TwoWay}"
+                                ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                Provider="{Binding ProgramLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=Title}}"
+                                SelectedItem="{Binding SelectedProgram, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtGiftReason}" Visibility="{Binding IsVisPaymentMethod_GC}" />
