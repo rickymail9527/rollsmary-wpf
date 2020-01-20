@@ -12,6 +12,7 @@ namespace RollsMary.DataTests.Infos.Report {
         [OneTimeSetUp]
         public void Setup() {
             UnitTest.Data.Repository.InitRepository("ROLLSMARY");
+            UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");        
 
             if (__testCaseList == null) {
                 __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "Report");

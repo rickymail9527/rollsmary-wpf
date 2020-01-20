@@ -35,7 +35,7 @@ namespace CRM.DataTests.StepDefinitions {
         [Given(@"load AccountRelationshipsAnalysis List")]
         public void GivenLoadAccountRelationshipsAnalysisList() {
             var _rt = new GetAccountRelationshipAnalysisLstRt() {
-                pAgentCodeIn = "1000010180",
+                pAgentCodeIn = "1000010181",
                 pAgentLevel = 0,
                 bPageSize = 20,
                 bPageNum = 1
@@ -68,6 +68,8 @@ namespace CRM.DataTests.StepDefinitions {
                 wWaytoRemindRemarks = __defaultValueForDownliner.wWaytoRemindRemarks,
                 wIsResponsibleForExpenses = __defaultValueForDownliner.wIsResponsibleForExpenses,
                 wUplineSettingsType = "DEF",
+                wIsContactInBarrierLanRegion = "YES",
+                wIsNotContactInWorld = "YES",
                 wAgentCodeIn = __agentCodeIn,
                 wDownlineAgentCodeIn = null,
                 wCrtBy = (__defaultValueForDownliner.RowID > 0) ? __defaultValueForDownliner.wCrtBy : (long)LoginInfo.wUserRid,
@@ -94,6 +96,8 @@ namespace CRM.DataTests.StepDefinitions {
                 wUplineSettingsType = __downlineSettingsType ?? "",
                 wAgentCodeIn = (__defaultValueFromUpliners.RowID > 0) ? __defaultValueFromUpliners.wAgentCodeIn : __agentCodeIn, // "4000025393",//"1000010182",// will get the upline agent from the list view data
                 wDownlineAgentCodeIn = __agentCodeIn,
+                wIsContactInBarrierLanRegion = "YES",
+                wIsNotContactInWorld = "YES",
                 wCrtBy = (__defaultValueFromUpliners.RowID > 0) ? __defaultValueFromUpliners.wCrtBy : (long)LoginInfo.wUserRid,
                 wCrtDt = (__defaultValueFromUpliners.RowID > 0) ? __defaultValueFromUpliners.wCrtDt : DateTime.Now,
                 wUpdDt = DateTime.Now,
@@ -213,6 +217,8 @@ namespace CRM.DataTests.StepDefinitions {
                 __defaultValueForDownliner.wEventInvitation = string.Empty;
                 __defaultValueForDownliner.wWaytoRemind = string.Empty;
                 __defaultValueForDownliner.wIsResponsibleForExpenses = string.Empty;
+                __defaultValueForDownliner.wGiftRemark = string.Empty;
+                __defaultValueForDownliner.wWaytoRemindRemarks = string.Empty;
             }
         }
 

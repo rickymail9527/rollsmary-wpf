@@ -870,9 +870,12 @@ namespace RollsMary.UnitTest {
                             */
 
                             // for testing (capture the result for review the accurate of input)
-                            string _captureReturnList = "N";
+                            string _captureReturnList = "Y";
                             if (pRtnList != null && _captureReturnList == "Y") {
                                 if ((pRtnList is IList) && ((IList)pRtnList).Count > 0) {
+                                    _returnData = JsonConvert.SerializeObject(pRtnList);
+                                    _returnData = _returnData.Substring(0, (_returnData.Length > 50 ? 50 : _returnData.Length));
+                                } else if (pRtnList.GetType().FullName.Contains("System.Collections.Generic.Dictionary")) {
                                     _returnData = JsonConvert.SerializeObject(pRtnList);
                                     _returnData = _returnData.Substring(0, (_returnData.Length > 50 ? 50 : _returnData.Length));
                                 } else {

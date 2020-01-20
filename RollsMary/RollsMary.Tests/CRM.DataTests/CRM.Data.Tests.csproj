@@ -43,8 +43,9 @@
     <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <Private>False</Private>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\Newtonsoft.Json.10.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="nunit.framework, Version=3.12.0.0, Culture=neutral, PublicKeyToken=2638cd05610744eb, processorArchitecture=MSIL">
       <HintPath>..\..\packages\NUnit.3.12.0\lib\net45\nunit.framework.dll</HintPath>
@@ -69,26 +70,6 @@
     <Otherwise />
   </Choose>
   <ItemGroup>
-    <Compile Include="Features\ActionAccountRelationshipsAnalysis.feature.cs">
-      <DependentUpon>ActionAccountRelationshipsAnalysis.feature</DependentUpon>
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-    </Compile>
-    <Compile Include="Features\ActionAllotmentHotel.feature.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>ActionAllotmentHotel.feature</DependentUpon>
-    </Compile>
-    <Compile Include="Features\ActionBookingAdditionalExpenses.feature.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>ActionBookingAdditionalExpenses.feature</DependentUpon>
-    </Compile>
-    <Compile Include="Features\ActionBookingAirTicket.feature.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>ActionBookingAirTicket.feature</DependentUpon>
-    </Compile>
     <Compile Include="Infos\Agent\AgentInfoTests.cs" />
     <Compile Include="Infos\Booking\BookingInfoTests.cs" />
     <Compile Include="Infos\IM\IMInfoTests.cs" />
@@ -113,10 +94,6 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="StepDefinitions\ActionAccountRelationshipsAnalysisSteps.cs" />
-    <Compile Include="StepDefinitions\ActionAllotmentHotelSteps.cs" />
-    <Compile Include="StepDefinitions\ActionBookingAdditionalExpensesSteps.cs" />
-    <Compile Include="StepDefinitions\ActionBookingAirTicketSteps.cs" />
     <Compile Include="Helpers\Utils.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -129,22 +106,6 @@
     </None>
     <None Include="DBConfigForAllUAT.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="Features\ActionAccountRelationshipsAnalysis.feature">
-      <Generator>SpecFlowSingleFileGenerator</Generator>
-      <LastGenOutput>ActionAccountRelationshipsAnalysis.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\ActionAllotmentHotel.feature">
-      <Generator>SpecFlowSingleFileGenerator</Generator>
-      <LastGenOutput>ActionAllotmentHotel.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\ActionBookingAdditionalExpenses.feature">
-      <Generator>SpecFlowSingleFileGenerator</Generator>
-      <LastGenOutput>ActionBookingAdditionalExpenses.feature.cs</LastGenOutput>
-    </None>
-    <None Include="Features\ActionBookingAirTicket.feature">
-      <Generator>SpecFlowSingleFileGenerator</Generator>
-      <LastGenOutput>ActionBookingAirTicket.feature.cs</LastGenOutput>
     </None>
     <None Include="packages.config">
       <SubType>Designer</SubType>

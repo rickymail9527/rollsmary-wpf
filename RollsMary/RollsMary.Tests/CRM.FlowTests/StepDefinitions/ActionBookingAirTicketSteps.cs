@@ -1,4 +1,5 @@
-﻿using CRM.Data.DataContext.BookingDataContext;
+﻿
+using CRM.Data.DataContext.BookingDataContext;
 using CRM.Data.DataContext.ShareContext;
 using CRM.Data.Helpers;
 using CRM.Data.Infos.Booking;
