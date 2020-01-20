@@ -3723,11 +3723,11 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptMDContactTranListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="test.TestGetRptSplitIOUPenaltyStatus")]
-		public ISingleResult<TestGetRptSplitIOUPenaltyStatusResult> TestGetRptSplitIOUPenaltyStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMonth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pCutOffDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowPenaltyOpt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pShowLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pMType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsShowRtn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeInactiveAccount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pPreviewSettle)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptSplitIOUPenaltyStatus")]
+		public ISingleResult<GetRptSplitIOUPenaltyStatusResult> GetRptSplitIOUPenaltyStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMonth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pCutOffDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pShowPenaltyOpt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pShowLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pMType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsShowRtn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeInactiveAccount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pPreviewSettle)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pMonth, pFromDate, pToDate, pCutOffDate, pShowPenaltyOpt, pLineGrp, pShowLineGrp, pMType, pShowSubLevel, pIsShowRtn, pIncludeInactiveAccount, pPreviewSettle);
-			return ((ISingleResult<TestGetRptSplitIOUPenaltyStatusResult>)(result.ReturnValue));
+			return ((ISingleResult<GetRptSplitIOUPenaltyStatusResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -204149,7 +204149,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class TestGetRptSplitIOUPenaltyStatusResult
+	public partial class GetRptSplitIOUPenaltyStatusResult
 	{
 		
 		private string _wRecType;
@@ -204157,12 +204157,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private string _wDetailType;
 		
 		private System.Nullable<long> _wPenaltyRID;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wRollSource;
-		
-		private string _wLocationGrp;
 		
 		private string _wCompLocation;
 		
@@ -204179,6 +204173,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private System.Nullable<System.DateTime> _wCreateDate;
 		
 		private System.Nullable<int> _wCreditDays;
+		
+		private System.Nullable<decimal> _wPenaltyRate;
 		
 		private System.Nullable<decimal> _wIOUAmount10k;
 		
@@ -204244,13 +204240,11 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private System.Nullable<System.DateTime> _wFreezeCutOffDate;
 		
-		private System.Nullable<decimal> _wPenaltyRate;
-		
 		private System.Nullable<int> _wUnFreezeDays;
 		
 		private System.Nullable<int> _wFreezeCutOffDays;
 		
-		public TestGetRptSplitIOUPenaltyStatusResult()
+		public GetRptSplitIOUPenaltyStatusResult()
 		{
 		}
 		
@@ -204298,54 +204292,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wPenaltyRID != value))
 				{
 					this._wPenaltyRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollSource", DbType="VarChar(15)")]
-		public string wRollSource
-		{
-			get
-			{
-				return this._wRollSource;
-			}
-			set
-			{
-				if ((this._wRollSource != value))
-				{
-					this._wRollSource = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationGrp", DbType="VarChar(15)")]
-		public string wLocationGrp
-		{
-			get
-			{
-				return this._wLocationGrp;
-			}
-			set
-			{
-				if ((this._wLocationGrp != value))
-				{
-					this._wLocationGrp = value;
 				}
 			}
 		}
@@ -204474,6 +204420,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wCreditDays != value))
 				{
 					this._wCreditDays = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPenaltyRate", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wPenaltyRate
+		{
+			get
+			{
+				return this._wPenaltyRate;
+			}
+			set
+			{
+				if ((this._wPenaltyRate != value))
+				{
+					this._wPenaltyRate = value;
 				}
 			}
 		}
@@ -204986,22 +204948,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wFreezeCutOffDate != value))
 				{
 					this._wFreezeCutOffDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPenaltyRate", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wPenaltyRate
-		{
-			get
-			{
-				return this._wPenaltyRate;
-			}
-			set
-			{
-				if ((this._wPenaltyRate != value))
-				{
-					this._wPenaltyRate = value;
 				}
 			}
 		}

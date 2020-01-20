@@ -48,9 +48,9 @@ namespace RollsMary.Data.Infos.Report {
             string _templatePath = __currDirectory + "ExcelTemplate\\RptSplitIOUPenaltyStatus.xlsx";
             //wcf start
             var rpt = new ReportInfo();
-            List<TestGetRptSplitIOUPenaltyStatusResult> _tmplst = new List<TestGetRptSplitIOUPenaltyStatusResult>();
-            List<TestGetRptSplitIOUPenaltyStatusResult> _lst = new List<TestGetRptSplitIOUPenaltyStatusResult>();
-            List<TestGetRptSplitIOUPenaltyStatusResult> _upLvllst = new List<TestGetRptSplitIOUPenaltyStatusResult>();
+            List<GetRptSplitIOUPenaltyStatusResult> _tmplst = new List<GetRptSplitIOUPenaltyStatusResult>();
+            List<GetRptSplitIOUPenaltyStatusResult> _lst = new List<GetRptSplitIOUPenaltyStatusResult>();
+            List<GetRptSplitIOUPenaltyStatusResult> _upLvllst = new List<GetRptSplitIOUPenaltyStatusResult>();
             List<GetRptLookUpResult> _countryName = rpt.GetRptLookUpList("", "COUNTRY", "", "");
 
             string _year = "";
@@ -62,14 +62,6 @@ namespace RollsMary.Data.Infos.Report {
             string _pFDate = (pFDate == null) ? "" : ((DateTime)pFDate).ToString("yyyy-MM-dd");
             string _pTDate = (pTDate == null) ? "" : ((DateTime)pTDate).ToString("yyyy-MM-dd");
             _tmplst = rpt.GetRptSplitIOUPenaltyStatus(pAgentCodeIn, _year, _month, pFDate, pTDate, pCutOffDate, pShowReturn, pLineGrp, pShowLineGrp, pPenaltyType, pShowSubLevel, pPreviewSettle, pShowPenaltyOpt, pIncludeInactiveAccount);
-            //if (_tmplst.Count() > 0) {//暫時去掉,不確定要不要,如果要變的話，所有日期都要變
-            //    foreach (TestGetRptSplitIOUPenaltyStatusResult _rec in _tmplst) {
-            //        if (!__isMacauTime && _rec.wSettleDate != null) {
-            //            _rec.wSettleDate = ((DateTime)_rec.wSettleDate).AddHours(-8).AddHours(__timeZoneDiff);
-            //            ((DateTime)_rec.wSettleDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wSettleDate)) ? 1 : 0);
-            //        }
-            //    }
-            //}
             int _excelSheet = 0;
             __excel = ExcelFile.Load(_templatePath);
             ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
@@ -130,18 +122,18 @@ namespace RollsMary.Data.Infos.Report {
                     }
 
                     for (int i = 1; i <= upLvlcount * 2; i++) {
-                        _ws.Columns.InsertCopy(12 + i, _ws.Columns["N"]);
+                        _ws.Columns.InsertCopy(13 + i, _ws.Columns["N"]);
                         if (i % 2 == 0) {
                             _txtUpLvl = Lang.txtLvlPenalty;
                         } else {
                             _txtUpLvl = Lang.txtLvlAgentCode_Old;
                         }
-                        _ws.Cells[3, 12 + i].Value = _txtUpLvl;
+                        _ws.Cells[3, 13 + i].Value = _txtUpLvl;
                     }
 
                     Dictionary<int, decimal> _upLvlPenaltyList = new Dictionary<int, decimal>();
 
-                    int _upLvlColNum = 13;//上線應收戶口開始的列
+                    int _upLvlColNum = 14;//上線應收戶口開始的列
                     int _settleInfoRowNum = _rowNum;//歸還資料開始的行
                     int _settleInfoColNum = _upLvlColNum + upLvlcount * 2 + 4;//歸還資料開始的列
                     int _freezeRowNum = _rowNum;//凍結資料開始的行
@@ -150,7 +142,7 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (var item in _lst) {
                         // Header
                         if (_penaltyRID != item.wPenaltyRID) {
-                            if(_penaltyRID != null) {
+                            if (_penaltyRID != null) {
                                 if (_rowNum == _settleInfoRowNum && _rowNum == _freezeRowNum) {
                                     _rowNum++;
                                 } else {
@@ -159,7 +151,7 @@ namespace RollsMary.Data.Infos.Report {
                             }
                             _penaltyRID = item.wPenaltyRID;
 
-                            _upLvlColNum = 13;
+                            _upLvlColNum = 14;
                             _settleInfoRowNum = _rowNum;
                             _freezeRowNum = _rowNum;
                             _colNum = 0;
@@ -170,6 +162,7 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wRefNo;//單號碼
                                 _ws.Cells[_rowNum, _colNum++].Value = (item.wCreateDate == null) ? "" : ((DateTime)item.wCreateDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//開單日期
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wCreditDays;//天期
+                                _ws.Cells[_rowNum, _colNum++].Value = item.wPenaltyRate;//息率	
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wIOUAmount10k;//金額(萬)
                                 _ws.Cells[_rowNum, _colNum++].Value = (item.wPenaltyStartDate == null) ? "" : ((DateTime)item.wPenaltyStartDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//罰息日期
                                 _ws.Cells[_rowNum, _colNum++].Value = (item.wLvlPenaltyStartDate == null) ? "" : ((DateTime)item.wLvlPenaltyStartDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//起始日(當月歸上線利息日)
@@ -225,9 +218,8 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells[_freezeRowNum, _freezeColNum + 7].Value = item.wFreezeAgentPenaltyAmt;//當月利息歸凍結戶	
                                 _ws.Cells[_freezeRowNum, _freezeColNum + 8].Value = (item.wFreezeEndDate == null) ? "" : ((DateTime)item.wFreezeEndDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//解凍日期	
                                 _ws.Cells[_freezeRowNum, _freezeColNum + 9].Value = (item.wFreezeCutOffDate == null) ? "" : ((DateTime)item.wFreezeCutOffDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//截數日期(當月最後一日)	
-                                _ws.Cells[_freezeRowNum, _freezeColNum + 10].Value = item.wPenaltyRate;//息率	
-                                _ws.Cells[_freezeRowNum, _freezeColNum + 11].Value = item.wUnFreezeDays;//天數(解凍日期)	
-                                _ws.Cells[_freezeRowNum, _freezeColNum + 12].Value = item.wFreezeCutOffDays;//天數(截數日期)
+                                _ws.Cells[_freezeRowNum, _freezeColNum + 10].Value = item.wUnFreezeDays;//天數(解凍日期)	
+                                _ws.Cells[_freezeRowNum, _freezeColNum + 11].Value = item.wFreezeCutOffDays;//天數(截數日期)
                                 _freezeRowNum++;
                             }
                         }
@@ -242,22 +234,21 @@ namespace RollsMary.Data.Infos.Report {
                     }
 
                     //填充顏色
-                    FormatCell(_ws, _rowNum - 1, 0, 11, Color.FromArgb(226, 239, 218));
-                    FormatCell(_ws, _rowNum - 1, 12, 16 + upLvlcount * 2, Color.FromArgb(204, 239, 255));
-                    FormatCell(_ws, _rowNum - 1, 17 + upLvlcount * 2, 19 + upLvlcount * 2, Color.FromArgb(226, 239, 218));
-                    FormatCell(_ws, _rowNum - 1, 20 + upLvlcount * 2, 23 + upLvlcount * 2, Color.FromArgb(255, 240, 225));
-                    FormatCell(_ws, _rowNum - 1, 24 + upLvlcount * 2, 36 + upLvlcount * 2, Color.FromArgb(255, 255, 204));
+                    FormatCell(_ws, _rowNum - 1, 0, 12, Color.FromArgb(226, 239, 218));
+                    FormatCell(_ws, _rowNum - 1, 13, 17 + upLvlcount * 2, Color.FromArgb(204, 239, 255));
+                    FormatCell(_ws, _rowNum - 1, 18 + upLvlcount * 2, 20 + upLvlcount * 2, Color.FromArgb(226, 239, 218));
+                    FormatCell(_ws, _rowNum - 1, 21 + upLvlcount * 2, 24 + upLvlcount * 2, Color.FromArgb(255, 240, 225));
+                    FormatCell(_ws, _rowNum - 1, 25 + upLvlcount * 2, 36 + upLvlcount * 2, Color.FromArgb(255, 255, 204));
 
                     //總和
                     _ws.Cells[_rowNum, 0].Value = Lang.txtSum + ":";
 
-                    //_ws.Cells[_rowNum, 12].Formula = String.Format("=SUM(M{0}:M{1})", _startRowNum + 1, _rowNum);
-                    _ws.Cells[_rowNum, 12].Value = _lst.Where(q => q.wRecType == "H").Sum(s => s.wTotPenalty ?? 0);//公司應收罰息總和
-                    _ws.Cells[_rowNum, 12].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+                    _ws.Cells[_rowNum, 13].Value = _lst.Where(q => q.wRecType == "H").Sum(s => s.wTotPenalty ?? 0);//總利息總和
+                    _ws.Cells[_rowNum, 13].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
 
 
-                    int k = 14;
-                    for (k = 14; k < 13 + upLvlcount * 2; k += 2) {//上線罰息總和
+                    int k = 15;
+                    for (k = 15; k < 14 + upLvlcount * 2; k += 2) {//上線罰息總和
                         _ws.Cells[_rowNum, k].Value = _upLvlPenaltyList[k];
                         _ws.Cells[_rowNum, k].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                     }
@@ -271,11 +262,11 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_rowNum, k + 1].Value = _lst.Where(q => q.wRecType == "H").Sum(s => s.wRemainPenalty ?? 0);//未還罰息總和
                     _ws.Cells[_rowNum, k + 1].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
 
-                    _ws.Cells[_rowNum, k + 17].Value = _lst.Where(q => q.wRecType == "D" && q.wDetailType == "FREEZE").Sum(s => s.wFreezeAgentPenaltyAmt ?? 0);//當月利息歸凍結戶總和
-                    _ws.Cells[_rowNum, k + 17].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+                    _ws.Cells[_rowNum, k + 18].Value = _lst.Where(q => q.wRecType == "D" && q.wDetailType == "FREEZE").Sum(s => s.wFreezeAgentPenaltyAmt ?? 0);//當月利息歸凍結戶總和
+                    _ws.Cells[_rowNum, k + 18].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
 
                     //總數加框
-                    FormatLineCell(_ws, _rowNum - 1, 36 + upLvlcount * 2);
+                    FormatLineCell(_ws, _rowNum, 36 + upLvlcount * 2);
 
                     _excelSheet++;
                 }
@@ -299,7 +290,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 _ws.Cells["A" + _startRowNum.ToString()].Value = Lang.txtMsgNoRecord;
             }
-            //*/
+
             return ExportExcelStream(__excel);
         }
         private void FormatCell(ExcelWorksheet ws, int currRow, int startCol, int currCol, Color _color) {

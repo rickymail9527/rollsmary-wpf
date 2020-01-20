@@ -347,12 +347,12 @@ namespace RollsMary.Data.Infos {
         }
 
         //TestGetRptSplitIOUPenaltyStatus
-        public List<TestGetRptSplitIOUPenaltyStatusResult> GetRptSplitIOUPenaltyStatus(string pAgentCodeIn, string pYear, string pMonth, DateTime? pFromDate, DateTime? pToDate, DateTime? pCutOffDate, string pShowSettle,
+        public List<GetRptSplitIOUPenaltyStatusResult> GetRptSplitIOUPenaltyStatus(string pAgentCodeIn, string pYear, string pMonth, DateTime? pFromDate, DateTime? pToDate, DateTime? pCutOffDate, string pShowSettle,
                                                                               string pLineGrp, string pShowLineGrp, string pMType, string pShowSubLevel, string pPreviewSettle, string pShowPenaltyOpt, string pIncludeInactiveAccount = "Y") {
             try {
-                List<TestGetRptSplitIOUPenaltyStatusResult> _return = null;
+                List<GetRptSplitIOUPenaltyStatusResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.TestGetRptSplitIOUPenaltyStatus(pAgentCodeIn, pYear, pMonth, pFromDate, pToDate, pCutOffDate, pShowSettle, pLineGrp, pShowLineGrp, pMType, pShowSubLevel, pIncludeInactiveAccount, pPreviewSettle, pShowPenaltyOpt).ToList();
+                    _return = _db.GetRptSplitIOUPenaltyStatus(pAgentCodeIn, pYear, pMonth, pFromDate, pToDate, pCutOffDate, pShowSettle, pLineGrp, pShowLineGrp, pMType, pShowSubLevel, pIncludeInactiveAccount, pPreviewSettle, pShowPenaltyOpt).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

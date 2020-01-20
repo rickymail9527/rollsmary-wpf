@@ -446,6 +446,7 @@
     <Content Include="ExcelTemplate\RptMDWinLossFormV5.xlsx" />
     <Content Include="ExcelTemplate\RptAgentAccTypeGInternalCond.xlsx" />
     <Content Include="ExcelTemplate\RptAgentAccTypeGUpDownLevel.xlsx" />
+    <Content Include="ExcelTemplate\RptSplitIOUPenaltyStatus.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
