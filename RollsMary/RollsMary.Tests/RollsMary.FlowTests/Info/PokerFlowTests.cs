@@ -1,88 +1,49 @@
-﻿using NUnit.Framework;
-using Newtonsoft.Json;
-using RollsMary.UnitTest;
-using RollsMary.UnitTest.Models;
+﻿using Newtonsoft.Json;
+using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Diagnostics;
-//using RollsMaryPokerWebApiInfo = RollsMary.WebAPI.POKER.Info.DataAccessObject;
+using System.Xml.Linq;
+
+using RollsMary.UnitTest.Models;
+
+using RollsMary.Data.DataContext;
+using RollsMary.Data.DataContext.RollingContext;
+using RollsMary.Data.FlowTests.Models;
+using RollsMary.Data.RequestModels.Poker;
+using RollsMary.Data.RequestModels.Rolling;
+using RollsMary.Data.RequestModels.SMS;
+
 using RollsMaryPokerInfo = RollsMary.Data.Infos.Poker.PokerInfo;
 using RollsMaryRollingInfo = RollsMary.Data.Infos.Rolling.RollingInfo;
 using RollsMarySMSInfo = RollsMary.Data.Infos.SMS.SMSInfo;
 
-using RollsMary.Data.RequestModels.Poker;
-//using RollsMary.WebAPI.POKER.Models.RequestModels;
-//using RollsMary.WebAPI.POKER.Models.ResponseModels;
-using RollsMary.Data.RequestModels.Base;
-using RollsMary.Data.DataContext.BaseContext;
-using RollsMary.Data.DataContext;
-using RollsMary.Data.RequestModels.Rolling;
-using RollsMary.Data.DataContext.RollingContext;
-using System.Xml.Linq;
-using RollsMary.Data.RequestModels.SMS;
-using RollsMary.Data.DataContext.SMSContext;
-using RollsMary.Data.FlowTests.Models;
-
-
-
 namespace RollsMary.Data.FlowTests {
+
     [TestFixture()]
-    public class PokerFlowTests {
-        private List<TestFlowCaseModel> __testCaseList = null;
-        //  private DataAccessObject __webapiInfo = null;
-        private RollsMaryPokerInfo __pokerInfo = new RollsMaryPokerInfo();
-        private RollsMaryRollingInfo __rollingInfo = new RollsMaryRollingInfo();
-        private RollsMarySMSInfo __smsInfo = new RollsMarySMSInfo();
-        private string __testLogConnection = "";
-        private string __projectName = "RollsMary";
+    public class PokerFlowTests : FlowTestCore {
 
-        private List<TestFlowResultDtlModel> __testresultlist = null;
-        DateTime __dtTestStartTime;
-        string __sGUIDForTestBatchNo = null;
-        string __testProcessID = null;
+        private class TestController : TestControllerCore {
 
-        [OneTimeSetUp]
-        public void Setup() {
-            try {
-                __testLogConnection = System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString;
-                UnitTest.Data.Repository.InitRepository("ROLLSMARY");
-                UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
-                UnitTest.Data.Repository.InitRepository("SUNERP");
+            private RollsMaryPokerInfo _pokerInfo = null;
+            private RollsMaryRollingInfo _rollingInfo = null;
+            private RollsMarySMSInfo _smsInfo = null;
 
-                if (__testCaseList == null) {
-                    __testCaseList = UnitTest.Data.Repository.GetFlowTestQueryList("ROLLSMARY");
-                }
+            private TestSetKeyModel_Poker _setKey = null;
 
+            private long _refTestRID = 0;
+            private string _refRtnKey = "";
 
-                if (__testresultlist == null)
-                    __testresultlist = new List<TestFlowResultDtlModel>();
-
-                RollsMary.UnitTest.Global.TestInfo.Init(ref __testProcessID, ref __sGUIDForTestBatchNo, ref __dtTestStartTime, "Rollsmary");
-
-            } catch (System.Exception ex) {
-
-                throw;
+            public TestController(string p_processGrp, string p_projectName, string p_sGUIDForTestBatchNo, string p_testLogConnection)
+                : base(p_processGrp, p_projectName, p_sGUIDForTestBatchNo, p_testLogConnection) {
+                ;
             }
-        }
 
-        [Test()]
-        public void SetProcessPokerTranTest() {
-            SetFlowTest("SetProcessPokerTran");
-        }
-
-        public void SetFlowTest(string pProcessGrp) {
-            if (__testCaseList.Any(x => x.wProcessGrp == pProcessGrp)) {
-                List<TestFlowCaseModel> _tcl = __testCaseList.Where(w => w.wProcessGrp == pProcessGrp && w.wStep > 0).OrderBy(s => s.wStep).ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string rtnMsg = "";
-                string refKey = "";
-                long refRID = 0;
-                bool _isContinue = true;
-
-                TestSetKeyModel_Poker _setKey = new TestSetKeyModel_Poker {
+            protected override void onSetCaseList() {
+                _pokerInfo = new RollsMaryPokerInfo();
+                _rollingInfo = new RollsMaryRollingInfo();
+                _smsInfo = new RollsMarySMSInfo();
+                _setKey = new TestSetKeyModel_Poker {
                     AgentCodeIn = "",
                     PokerTranRID = 0,
                     RefNo = "",
@@ -97,400 +58,443 @@ namespace RollsMary.Data.FlowTests {
                     RollingGuid = "",
                     RollingRID = 0
                 };
+            }
 
-                SetTransferCentreRt _transferCentreRt = new SetTransferCentreRt();
-                List<SetTransferCentreResult> _transferCentreRp = new List<SetTransferCentreResult>();
-                foreach (TestFlowCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnList = null;
-                    //long _dummyValue = 0;
-                    string _tmpStr = "";
+            protected override string getSetKeyJsonStr() {
+                return JsonConvert.SerializeObject(_setKey);
+            }
 
-                    try {
-                        if (_t.wAction == "Set" && _t.wMethod == "SetPokerReserveWithPokerNickName" && _isContinue) {
-                            SetPokerReserveWithPokerNickName(_t, ref refKey, ref refRID, ref _rtnList, ref _rtnMsg);
-                            // _setKey.AgentCodeIn = refKey;
-                            // _setKey.PokerTranRID = refRID;
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessPokerAddCapitalRequest" && _isContinue) {
-                            SetProcessPokerAddCapitalRequestRt _rt = JsonConvert.DeserializeObject<SetProcessPokerAddCapitalRequestRt>(_t.wParams);
-                            _setKey.AgentCodeIn = _rt.PokerAddCapitalList.Select(s => s.AgentCodeIn).FirstOrDefault();
-                            _setKey.PokerTranRID = _rt.PokerAddCapitalList.Select(s => s.PokerTranRID).FirstOrDefault();
-                            //_rt.PokerAddCapitalList.ForEach(fe => fe.AgentCodeIn = _setKey.AgentCodeIn);
-                            SetProcessPokerAddCapitalRequest(_t, _rt, ref refRID, ref _rtnList, ref _rtnMsg);
-                            //if (_rtnMsg == "OK") {
-                            //    _setKey.CentreApprRID = refRID;
-                            //}
-                        } else if (_t.wAction == "Get" && _t.wMethod == "GetPokerTranCentreRequest" && _setKey.AgentCodeIn != "" && _isContinue) {
-                            GetPokerTranCentreRequestRt _rt = JsonConvert.DeserializeObject<GetPokerTranCentreRequestRt>(_t.wParams);
-                            List<GetPokerTranCentreRequestResult> _rp = new List<GetPokerTranCentreRequestResult>();
-                            GetPokerTranCentreRequest(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
-                            if (_rp != null) {
-                                GetPokerTranCentreRequestResult _rc = _rp.Where(s => s.AgentCodeIn == _setKey.AgentCodeIn && s.PokerTranRID == _setKey.PokerTranRID).FirstOrDefault();
-                                _setKey.CentreApprRID = (long)_rc.RowID;
-                            }
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetPokerTranCentreApproval" && _setKey.CentreApprRID > 0 && _isContinue) {
-                            SetPokerTranCentreApprovalRt _rt = JsonConvert.DeserializeObject<SetPokerTranCentreApprovalRt>(_t.wParams);
-                            _rt.pRowid = _setKey.CentreApprRID;
-                            SetPokerTranCentreApproval(_t, _rt, ref _tmpStr, ref _rtnList, ref _rtnMsg);
+            protected override bool onRunStep(string p_key, ref TestFlowCaseModel p_t, ref object p_rtnList, ref string p_rtnMsg) {
 
-                        } else if (_t.wAction == "Get" && _t.wMethod == "GetPokerTranLst" && _setKey.AgentCodeIn != "" && _isContinue) {
-                            GetPokerTranLstRt _rt = JsonConvert.DeserializeObject<GetPokerTranLstRt>(_t.wParams);
-                            List<GetPokerTranLstResult> _rp = new List<GetPokerTranLstResult>();
-                            _rt.pAgentCodeIn = _setKey.AgentCodeIn;
-                            GetPokerTranLst(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
-                            if (_rp != null) {
-                                GetPokerTranLstResult _rc = _rp.FirstOrDefault();
-                                _setKey.PokaiAppRID = _rc.PokaiAppRID;
-                                _setKey.TableRID = _rc.TableRID;
+                string tmpStr = "";
 
-                            }
-
-                        } else if (_t.wAction == "Get" && _t.wMethod == "GetPokerTranAgentLst" && _setKey.AgentCodeIn != "" && _isContinue) {
-                            GetPokerTranAgentLstRt _rt = JsonConvert.DeserializeObject<GetPokerTranAgentLstRt>(_t.wParams);
-                            List<GetPokerTranAgentLstResult> _rp = new List<GetPokerTranAgentLstResult>();
-                            _rt.pPokerTranRID = _setKey.PokerTranRID;
-                            GetPokerTranAgentLst(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
-                            if (_rp != null) {
-                                GetPokerTranAgentLstResult _rc = _rp.Where(s => s.AgentCodeIn == _setKey.AgentCodeIn).FirstOrDefault();
-                                _setKey.PokerTranAgentRollRID = (long)_rc.PokerTranAgentRollRID;
-                                _setKey.PokerAgentRollRID = (long)_rc.PokerAgentRollRID;
-                                _setKey.RollingCentreBatchGuid = _rc.RollingCentreBatchGuid;
-                                _setKey.RollingCentreRefNo = _rc.RollingCentreRefNo;
-                            }
-
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetProcessPokerTranAgent" && _setKey.PokerTranRID > 0 && _isContinue) {
-                            SetProcessPokerTranAgentRt _rt = JsonConvert.DeserializeObject<SetProcessPokerTranAgentRt>(_t.wParams);
-                            _rt.PokerTranRID = _setKey.PokerTranRID;
-
-                            if (_rt.pTableRID == 0) {
-                                _rt.PokaiAppRID = _setKey.PokaiAppRID;
-                                _rt.pTableRID = _setKey.TableRID;
-                            }
-                            _rt.pAgentList.ForEach(fe => fe.PokerTranAgentRollRID = _setKey.PokerTranAgentRollRID);
-                            _rt.pAgentList.ForEach(fe => fe.PokerAgentRollRID = _setKey.PokerAgentRollRID);
-                            _rt.pAgentList.ForEach(fe => fe.AgentCodeIn = _setKey.AgentCodeIn);
-                            _rt.pAgentList.ForEach(fe => fe.AuthAgentCodeIn = _setKey.AgentCodeIn);
-                            _rt.pAgentList.ForEach(fe => fe.StartDT = DateTime.Now);
-                            _rt.pAgentList.ForEach(fe => fe.UpdDT = DateTime.Now);
-                            SetProcessPokerTranAgent(_t, _rt, ref _rtnList, ref _rtnMsg);
-
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRollingV2" && _setKey.PokerTranRID > 0 && _isContinue) {
-                            SetRollingBatchRt _rt = JsonConvert.DeserializeObject<SetRollingBatchRt>(_t.wParams);
-                            List<SetRollingV2Result> _rp = new List<SetRollingV2Result>();
-                            _rt.pBatchGuid = _setKey.RollingCentreBatchGuid;
-                            _rt.pAgentCodeIn = _setKey.AgentCodeIn;
-                            _rt.pRollingModel.RollingHdr.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
-                            _rt.pRollingModel.RollingHdr.ForEach(fe => fe.wBatchGuid = _setKey.RollingCentreBatchGuid);
-                            _rt.pRollingModel.RollingDtl.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
-
-                            if (!string.IsNullOrEmpty(_setKey.RollTranNo)) {
-                                _rt.pRollingModel.RollingDtl.ForEach(fe => fe.wTranRowID = Convert.ToInt64(_setKey.RollTranNo));
-                                _rt.pRollingModel.RollingDtl.ForEach(fe => fe.wTranNo = _setKey.RollTranNo);
-                                //_setKey.RollTranNo = "";
-                            }
-
-                            SetRollingV2(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
-
-                        } else if (_t.wAction == "Get" && _t.wMethod == "GetRollTranDtl_ByGuid" && _setKey.AgentCodeIn != "" && _isContinue) {
-                            GetRollTranDtl_ByGuidRt _rt = JsonConvert.DeserializeObject<GetRollTranDtl_ByGuidRt>(_t.wParams);
-                            List<GetRollTranDtl_ByGuidResult> _rp = new List<GetRollTranDtl_ByGuidResult>();
-                            if (string.IsNullOrEmpty(_rt.pGuid) && !string.IsNullOrEmpty(_setKey.RollingGuid)) {
-                                _rt.pGuid = _setKey.RollingGuid;
-                                _setKey.RollingGuid = "";
-                            }
-                            GetRollTranDtl_ByGuid(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
-                            if (_rp != null && _rp.Count > 0 && string.IsNullOrEmpty(_setKey.RollTranNo)) {
-                                GetRollTranDtl_ByGuidResult _rc = _rp.FirstOrDefault();
-                                _setKey.RollTranNo = _rc.wTranNo;
-                            }
-                            if (_rp != null && _rp.Count > 0) {
-                                GetRollTranDtl_ByGuidResult _rc = _rp.FirstOrDefault();
-                                _setKey.RollingRID = _rc.RowID;
-                            }
-
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRollingCentrePoker" && _setKey.RollTranNo != "" && _isContinue) {
-                            SetRollingCentrePokerRt _rt = JsonConvert.DeserializeObject<SetRollingCentrePokerRt>(_t.wParams);
-                            List<SetRollingCentrePokerResult> _rp = new List<SetRollingCentrePokerResult>();
-                            _rt.pRollingXML.ForEach(fe => fe.wBatchGuid = _setKey.RollingCentreBatchGuid);
-                            _rt.pRollingXML.ForEach(fe => fe.wRollTranNo = _setKey.RollTranNo);
-                            _rt.pRollingXML.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
-                            string _guid = "";
-                            SetRollingCentrePoker(_t, _rt, ref _rp, ref _guid, ref _rtnList, ref _rtnMsg);
-                            if (_rtnMsg == "OK" && _rp != null && _rp.Count > 0 && _guid != "") {
-                                _setKey.RollingGuid = _guid;
-                            } else {
-                                _setKey.RollingGuid = "";
-                            }
-
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTransferSMS" && _isContinue) {
-                            SetTransferSMSRt _rt = JsonConvert.DeserializeObject<SetTransferSMSRt>(_t.wParams);
-                            List<Share.Models.SMS.SMSResultModel> _rp = new List<Share.Models.SMS.SMSResultModel>();
-                            if (_setKey.RollingRID > 0) {
-                                _rt.pRowID = _setKey.RollingRID;
-                                SetTransferSMS(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
-                            } else {
-                                _rtnMsg = "Missing RowID";
-                                _rtnList = _rtnMsg;
-                                _t.wRtnErrCode = 999;
-                                _t.wRtnMsg = _rtnMsg;
-                            }
-                            _setKey.RollingRID = 0;
-
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetRollingCentreExchange" && _setKey.RollTranNo != "" && _isContinue) {
-                            SetRollingCentreExchangeRt _rt = JsonConvert.DeserializeObject<SetRollingCentreExchangeRt>(_t.wParams);
-                            List<SetRollingCentreExchangeResult> _rp = new List<SetRollingCentreExchangeResult>();
-                            _rt.pRollingXML.ForEach(fe => fe.wBatchGuid = _setKey.RollingCentreBatchGuid);
-                            _rt.pRollingXML.ForEach(fe => fe.wRollTranNo = _setKey.RollTranNo);
-                            _rt.pRollingXML.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
-                            SetRollingCentreExchange(_t, _rt, ref _rp, ref _rtnList, ref _rtnMsg);
-                            if (_rtnMsg == "OK" && _rp != null && _rp.Count > 0) {
-                                _setKey.RollingGuid = _rp.Select(s => s.wGUID).FirstOrDefault();
-                            } else {
-                                _setKey.RollingGuid = "";
-                            }
-
-                        } else if (_t.wAction == "Set" && _t.wMethod == "DataCompare") {
-                            Func.DataCompare(__sGUIDForTestBatchNo, _t, JsonConvert.SerializeObject(_setKey), _isContinue, __testLogConnection, __projectName, ref _rtnMsg);
-
-                        } else if (_t.wAction == "Set" && _t.wMethod == "SetTestFlowTranDel") {
-                            Func.SetTestFlowTranDel(__sGUIDForTestBatchNo, _t.RowID, _t, __testLogConnection, ref _rtnMsg);
-
+                if (p_key == "Get:GetPokerTranAgentLst".ToLower()) {
+                    if (_isContinue && _setKey.AgentCodeIn != "") {
+                        GetPokerTranAgentLstRt rt = JsonConvert.DeserializeObject<GetPokerTranAgentLstRt>(p_t.wParams);
+                        List<GetPokerTranAgentLstResult> rp = new List<GetPokerTranAgentLstResult>();
+                        rt.pPokerTranRID = _setKey.PokerTranRID;
+                        GetPokerTranAgentLst(p_t, rt, ref rp, ref p_rtnList, ref p_rtnMsg);
+                        if (rp != null) {
+                            GetPokerTranAgentLstResult rc = rp.Where(s => s.AgentCodeIn == _setKey.AgentCodeIn).FirstOrDefault();
+                            _setKey.PokerTranAgentRollRID = (long)rc.PokerTranAgentRollRID;
+                            _setKey.PokerAgentRollRID = (long)rc.PokerAgentRollRID;
+                            _setKey.RollingCentreBatchGuid = rc.RollingCentreBatchGuid;
+                            _setKey.RollingCentreRefNo = rc.RollingCentreRefNo;
                         }
-
-                        TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    } catch (Exception _ex) {
-                        TestFlowResultDtlModel _testResultDtlModel = Func.AddToTestFlowResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-                        TestResult = "Fail";
-                        _isContinue = false;
-                        rtnMsg = _testResultDtlModel.wTestResultMessage;
                     }
-                    iTestCaseSeqNo++;
-                }
+                } else if (p_key == "Get:GetPokerTranCentreRequest".ToLower()) {
+                    if (_isContinue && _setKey.AgentCodeIn != "") {
+                        GetPokerTranCentreRequestRt rt = JsonConvert.DeserializeObject<GetPokerTranCentreRequestRt>(p_t.wParams);
+                        List<GetPokerTranCentreRequestResult> rp = new List<GetPokerTranCentreRequestResult>();
+                        GetPokerTranCentreRequest(p_t, rt, ref rp, ref p_rtnList, ref p_rtnMsg);
+                        if (rp != null) {
+                            GetPokerTranCentreRequestResult rc = rp.Where(s => s.AgentCodeIn == _setKey.AgentCodeIn && s.PokerTranRID == _setKey.PokerTranRID).FirstOrDefault();
+                            _setKey.CentreApprRID = (long)rc.RowID;
+                        }
+                    }
+                } else if (p_key == "Get:GetPokerTranLst".ToLower()) {
+                    if (_isContinue && _setKey.AgentCodeIn != "") {
+                        GetPokerTranLstRt rt = JsonConvert.DeserializeObject<GetPokerTranLstRt>(p_t.wParams);
+                        List<GetPokerTranLstResult> rp = new List<GetPokerTranLstResult>();
+                        rt.pAgentCodeIn = _setKey.AgentCodeIn;
+                        GetPokerTranLst(p_t, rt, ref rp, ref p_rtnList, ref p_rtnMsg);
+                        if (rp != null) {
+                            GetPokerTranLstResult rc = rp.FirstOrDefault();
+                            _setKey.PokaiAppRID = rc.PokaiAppRID;
+                            _setKey.TableRID = rc.TableRID;
+                        }
+                    }
+                } else if (p_key == "Get:GetRollTranDtl_ByGuid".ToLower()) {
+                    if (_isContinue && _setKey.AgentCodeIn != "") {
+                        GetRollTranDtl_ByGuidRt rt = JsonConvert.DeserializeObject<GetRollTranDtl_ByGuidRt>(p_t.wParams);
+                        List<GetRollTranDtl_ByGuidResult> rp = new List<GetRollTranDtl_ByGuidResult>();
+                        if (string.IsNullOrEmpty(rt.pGuid) && !string.IsNullOrEmpty(_setKey.RollingGuid)) {
+                            rt.pGuid = _setKey.RollingGuid;
+                            _setKey.RollingGuid = "";
+                        }
+                        GetRollTranDtl_ByGuid(p_t, rt, ref rp, ref p_rtnList, ref p_rtnMsg);
+                        if (rp != null && rp.Count > 0 && string.IsNullOrEmpty(_setKey.RollTranNo)) {
+                            GetRollTranDtl_ByGuidResult rc = rp.FirstOrDefault();
+                            _setKey.RollTranNo = rc.wTranNo;
+                        }
+                        if (rp != null && rp.Count > 0) {
+                            GetRollTranDtl_ByGuidResult rc = rp.FirstOrDefault();
+                            _setKey.RollingRID = rc.RowID;
+                        }
+                    }
+                } else if (p_key == "Set:SetPokerReserveWithPokerNickName".ToLower()) {
+                    if (_isContinue) {
+                        SetPokerReserveWithPokerNickName(p_t, ref _refRtnKey, ref _refTestRID, ref p_rtnList, ref p_rtnMsg);
+                    }
+                } else if (p_key == "Set:SetPokerTranCentreApproval".ToLower()) {
+                    if (_isContinue && _setKey.CentreApprRID > 0) {
+                        SetPokerTranCentreApprovalRt rt = JsonConvert.DeserializeObject<SetPokerTranCentreApprovalRt>(p_t.wParams);
+                        rt.pRowid = _setKey.CentreApprRID;
+                        SetPokerTranCentreApproval(p_t, rt, ref tmpStr, ref p_rtnList, ref p_rtnMsg);
+                    }
+                } else if (p_key == "Set:SetProcessPokerAddCapitalRequest".ToLower()) {
+                    if (_isContinue) {
+                        SetProcessPokerAddCapitalRequestRt rt = JsonConvert.DeserializeObject<SetProcessPokerAddCapitalRequestRt>(p_t.wParams);
+                        _setKey.AgentCodeIn = rt.PokerAddCapitalList.Select(s => s.AgentCodeIn).FirstOrDefault();
+                        _setKey.PokerTranRID = rt.PokerAddCapitalList.Select(s => s.PokerTranRID).FirstOrDefault();
+                        SetProcessPokerAddCapitalRequest(p_t, rt, ref _refTestRID, ref p_rtnList, ref p_rtnMsg);
+                    }
+                } else if (p_key == "Set:SetProcessPokerTranAgent".ToLower()) {
+                    if (_isContinue && _setKey.PokerTranRID > 0) {
+                        SetProcessPokerTranAgentRt rt = JsonConvert.DeserializeObject<SetProcessPokerTranAgentRt>(p_t.wParams);
+                        rt.PokerTranRID = _setKey.PokerTranRID;
+                        if (rt.pTableRID == 0) {
+                            rt.PokaiAppRID = _setKey.PokaiAppRID;
+                            rt.pTableRID = _setKey.TableRID;
+                        }
+                        rt.pAgentList.ForEach(fe => fe.PokerTranAgentRollRID = _setKey.PokerTranAgentRollRID);
+                        rt.pAgentList.ForEach(fe => fe.PokerAgentRollRID = _setKey.PokerAgentRollRID);
+                        rt.pAgentList.ForEach(fe => fe.AgentCodeIn = _setKey.AgentCodeIn);
+                        rt.pAgentList.ForEach(fe => fe.AuthAgentCodeIn = _setKey.AgentCodeIn);
+                        rt.pAgentList.ForEach(fe => fe.StartDT = DateTime.Now);
+                        rt.pAgentList.ForEach(fe => fe.UpdDT = DateTime.Now);
+                        SetProcessPokerTranAgent(p_t, rt, ref p_rtnList, ref p_rtnMsg);
+                    }
+                } else if (p_key == "Set:SetRollingCentreExchange".ToLower()) {
+                    if (_isContinue && _setKey.RollTranNo != "") {
+                        SetRollingCentreExchangeRt rt = JsonConvert.DeserializeObject<SetRollingCentreExchangeRt>(p_t.wParams);
+                        List<SetRollingCentreExchangeResult> rp = new List<SetRollingCentreExchangeResult>();
+                        rt.pRollingXML.ForEach(fe => fe.wBatchGuid = _setKey.RollingCentreBatchGuid);
+                        rt.pRollingXML.ForEach(fe => fe.wRollTranNo = _setKey.RollTranNo);
+                        rt.pRollingXML.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
+                        SetRollingCentreExchange(p_t, rt, ref rp, ref p_rtnList, ref p_rtnMsg);
+                        if (p_rtnMsg == "OK" && rp != null && rp.Count > 0) {
+                            _setKey.RollingGuid = rp.Select(s => s.wGUID).FirstOrDefault();
+                        } else {
+                            _setKey.RollingGuid = "";
+                        }
+                    }
+                } else if (p_key == "Set:SetRollingCentrePoker".ToLower()) {
+                    if (_isContinue && _setKey.RollTranNo != "") {
+                        SetRollingCentrePokerRt rt = JsonConvert.DeserializeObject<SetRollingCentrePokerRt>(p_t.wParams);
+                        List<SetRollingCentrePokerResult> rp = new List<SetRollingCentrePokerResult>();
+                        rt.pRollingXML.ForEach(fe => fe.wBatchGuid = _setKey.RollingCentreBatchGuid);
+                        rt.pRollingXML.ForEach(fe => fe.wRollTranNo = _setKey.RollTranNo);
+                        rt.pRollingXML.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
+                        string guid = "";
+                        SetRollingCentrePoker(p_t, rt, ref rp, ref guid, ref p_rtnList, ref p_rtnMsg);
+                        if (p_rtnMsg == "OK" && rp != null && rp.Count > 0 && guid != "") {
+                            _setKey.RollingGuid = guid;
+                        } else {
+                            _setKey.RollingGuid = "";
+                        }
+                    }
+                } else if (p_key == "Set:SetRollingV2".ToLower()) {
+                    if (_isContinue && _setKey.PokerTranRID > 0) {
+                        SetRollingBatchRt rt = JsonConvert.DeserializeObject<SetRollingBatchRt>(p_t.wParams);
+                        List<SetRollingV2Result> rp = new List<SetRollingV2Result>();
+                        rt.pBatchGuid = _setKey.RollingCentreBatchGuid;
+                        rt.pAgentCodeIn = _setKey.AgentCodeIn;
+                        rt.pRollingModel.RollingHdr.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
+                        rt.pRollingModel.RollingHdr.ForEach(fe => fe.wBatchGuid = _setKey.RollingCentreBatchGuid);
+                        rt.pRollingModel.RollingDtl.ForEach(fe => fe.wAgentCodeIn = _setKey.AgentCodeIn);
 
+                        if (!string.IsNullOrEmpty(_setKey.RollTranNo)) {
+                            rt.pRollingModel.RollingDtl.ForEach(fe => fe.wTranRowID = Convert.ToInt64(_setKey.RollTranNo));
+                            rt.pRollingModel.RollingDtl.ForEach(fe => fe.wTranNo = _setKey.RollTranNo);
+                        }
 
-                if (TestResult == "Fail") {
-                    Assert.Fail(rtnMsg);
+                        SetRollingV2(p_t, rt, ref rp, ref p_rtnList, ref p_rtnMsg);
+                    }
+                } else if (p_key == "Set:SetTransferSMS".ToLower()) {
+                    if (_isContinue) {
+                        SetTransferSMSRt rt = JsonConvert.DeserializeObject<SetTransferSMSRt>(p_t.wParams);
+                        List<Share.Models.SMS.SMSResultModel> rp = new List<Share.Models.SMS.SMSResultModel>();
+                        if (_setKey.RollingRID > 0) {
+                            rt.pRowID = _setKey.RollingRID;
+                            SetTransferSMS(p_t, rt, ref rp, ref p_rtnList, ref p_rtnMsg);
+                        } else {
+                            p_rtnMsg = "Missing RowID";
+                            p_rtnList = p_rtnMsg;
+                            p_t.wRtnErrCode = 999;
+                            p_t.wRtnMsg = p_rtnMsg;
+                        }
+                        _setKey.RollingRID = 0;
+                    }
                 } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                    return false;
                 }
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into RollsMary_TestFlow table for testing.";
-                __testresultlist.Add(Func.AddToTestFlowResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
-                Assert.Fail(msg);
+
+                return true;
             }
-        }
 
-        private void SetPokerReserveWithPokerNickName(TestFlowCaseModel pTestCase, ref string pRefKey, ref long pRefRID, ref object pRtnList, ref string pRtnMsg) {
-            int? _rtnErrorCode = 0;
-            string _rtnMsg = "";
-            SetPokerReserveWithPokerNickNameRt _rt = JsonConvert.DeserializeObject<SetPokerReserveWithPokerNickNameRt>(pTestCase.wParams);
-            string _rp = __pokerInfo.SetPokerReserveWithPokerNickName(_rt, ref _rtnErrorCode, ref _rtnMsg);
+            public bool stepGetPokerTranAgentLst() { return runStep("Get", "GetPokerTranAgentLst", 0); }
 
-            if (_rtnErrorCode == 0) {
-                pRefKey = _rt.PokerAgentCodeIn;
-                if (_rt.pLst.Count > 0) {
-                    pRefRID = _rt.pLst.Select(s => s.PokerTranRID).FirstOrDefault();
+            public bool stepGetPokerTranCentreRequest() { return runStep("Get", "GetPokerTranCentreRequest", 0); }
+
+            public bool stepGetPokerTranLst() { return runStep("Get", "GetPokerTranLst", 0); }
+
+            public bool stepGetRollTranDtl_ByGuid(int p_step) { return runStep("Get", "GetRollTranDtl_ByGuid", p_step); }
+
+            public bool stepSetPokerTranCentreApproval() { return runStep("Set", "SetPokerTranCentreApproval", 0); }
+
+            public bool stepSetProcessPokerAddCapitalRequest() { return runStep("Set", "SetProcessPokerAddCapitalRequest", 0); }
+
+            public bool stepSetProcessPokerTranAgent(int p_step) { return runStep("Set", "SetProcessPokerTranAgent", p_step); }
+
+            public bool stepSetRollingCentreExchange() { return runStep("Set", "SetRollingCentreExchange", 0); }
+
+            public bool stepSetRollingCentrePoker() { return runStep("Set", "SetRollingCentrePoker", 0); }
+
+            public bool stepSetRollingV2(int p_step) { return runStep("Set", "SetRollingV2", p_step); }
+
+            public bool stepSetTransferSMS(int p_step) { return runStep("Set", "SetTransferSMS", p_step); }
+
+            private void SetPokerReserveWithPokerNickName(TestFlowCaseModel pTestCase, ref string pRefKey, ref long pRefRID, ref object pRtnList, ref string pRtnMsg) {
+                int? _rtnErrorCode = 0;
+                string _rtnMsg = "";
+                SetPokerReserveWithPokerNickNameRt _rt = JsonConvert.DeserializeObject<SetPokerReserveWithPokerNickNameRt>(pTestCase.wParams);
+                string _rp = _pokerInfo.SetPokerReserveWithPokerNickName(_rt, ref _rtnErrorCode, ref _rtnMsg);
+
+                if (_rtnErrorCode == 0) {
+                    pRefKey = _rt.PokerAgentCodeIn;
+                    if (_rt.pLst.Count > 0) {
+                        pRefRID = _rt.pLst.Select(s => s.PokerTranRID).FirstOrDefault();
+                    }
+                    pRtnList = _rp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = "OK";
+                } else {
+                    pTestCase.wRtnErrCode = _rtnErrorCode;
+                    pTestCase.wRtnMsg = _rtnMsg;
                 }
-                pRtnList = _rp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = "OK";
-            } else {
-                pTestCase.wRtnErrCode = _rtnErrorCode;
-                pTestCase.wRtnMsg = _rtnMsg;
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
 
-        private void SetProcessPokerAddCapitalRequest(TestFlowCaseModel pTestCase, SetProcessPokerAddCapitalRequestRt pRt, ref long pRefRID, ref object pRtnList, ref string pRtnMsg) {
-            int? _rtnErrorCode = 0;
-            string _rtnMsg = "";
-            List<DataContext.SetProcessPokerAddCapitalRequestResult> _rp = __pokerInfo.SetProcessPokerAddCapitalRequest(pRt, ref _rtnErrorCode, ref _rtnMsg);
+            private void SetProcessPokerAddCapitalRequest(TestFlowCaseModel pTestCase, SetProcessPokerAddCapitalRequestRt pRt, ref long pRefRID, ref object pRtnList, ref string pRtnMsg) {
+                int? _rtnErrorCode = 0;
+                string _rtnMsg = "";
+                List<DataContext.SetProcessPokerAddCapitalRequestResult> _rp = _pokerInfo.SetProcessPokerAddCapitalRequest(pRt, ref _rtnErrorCode, ref _rtnMsg);
 
-            if (_rtnErrorCode == 0) {
-                pRtnList = _rp;
-                pRefRID = (long)_rp.Select(s => s.RowID).FirstOrDefault();
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = "OK";
-            } else {
-                pTestCase.wRtnErrCode = _rtnErrorCode;
-                pTestCase.wRtnMsg = _rtnMsg;
+                if (_rtnErrorCode == 0) {
+                    pRtnList = _rp;
+                    pRefRID = (long)_rp.Select(s => s.RowID).FirstOrDefault();
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = "OK";
+                } else {
+                    pTestCase.wRtnErrCode = _rtnErrorCode;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
 
-        private void SetPokerTranCentreApproval(TestFlowCaseModel pTestCase, SetPokerTranCentreApprovalRt pRt, ref string pRefNo, ref object pRtnList, ref string pRtnMsg) {
-            int? _rtnErrorCode = 0;
-            string _rtnMsg = "";
-            string _rp = __pokerInfo.SetPokerTranCentreApproval(pRt, ref _rtnErrorCode, ref _rtnMsg);
+            private void SetPokerTranCentreApproval(TestFlowCaseModel pTestCase, SetPokerTranCentreApprovalRt pRt, ref string pRefNo, ref object pRtnList, ref string pRtnMsg) {
+                int? _rtnErrorCode = 0;
+                string _rtnMsg = "";
+                string _rp = _pokerInfo.SetPokerTranCentreApproval(pRt, ref _rtnErrorCode, ref _rtnMsg);
 
-            if (_rtnErrorCode == 0) {
-                pRtnList = _rp;
-                pRefNo = _rp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = "OK";
-            } else {
-                pTestCase.wRtnErrCode = _rtnErrorCode;
-                pTestCase.wRtnMsg = _rtnMsg;
+                if (_rtnErrorCode == 0) {
+                    pRtnList = _rp;
+                    pRefNo = _rp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = "OK";
+                } else {
+                    pTestCase.wRtnErrCode = _rtnErrorCode;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
 
-        private void SetProcessPokerTranAgent(TestFlowCaseModel pTestCase, SetProcessPokerTranAgentRt pRt, ref object pRtnList, ref string pRtnMsg) {
-            int? _rtnErrorCode = 0;
-            string _rtnMsg = "";
-            string _rp = __pokerInfo.SetProcessPokerTranAgent(pRt, ref _rtnErrorCode, ref _rtnMsg);
+            private void SetProcessPokerTranAgent(TestFlowCaseModel pTestCase, SetProcessPokerTranAgentRt pRt, ref object pRtnList, ref string pRtnMsg) {
+                int? _rtnErrorCode = 0;
+                string _rtnMsg = "";
+                string _rp = _pokerInfo.SetProcessPokerTranAgent(pRt, ref _rtnErrorCode, ref _rtnMsg);
 
-            if (_rtnErrorCode == 0) {
-                pRtnList = _rp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = "OK";
-            } else {
-                pTestCase.wRtnErrCode = _rtnErrorCode;
-                pTestCase.wRtnMsg = _rtnMsg;
+                if (_rtnErrorCode == 0) {
+                    pRtnList = _rp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = "OK";
+                } else {
+                    pTestCase.wRtnErrCode = _rtnErrorCode;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
 
-        private void SetRollingV2(TestFlowCaseModel pTestCase, SetRollingBatchRt pRt, ref List<SetRollingV2Result> pRp, ref object pRtnList, ref string pRtnMsg) {
-            int? _rtnErrorCode = 0;
-            string _rtnMsg = "";
-            pRp = __rollingInfo.SetRollingV2(pRt, ref _rtnErrorCode, ref _rtnMsg);
+            private void SetRollingV2(TestFlowCaseModel pTestCase, SetRollingBatchRt pRt, ref List<SetRollingV2Result> pRp, ref object pRtnList, ref string pRtnMsg) {
+                int? _rtnErrorCode = 0;
+                string _rtnMsg = "";
+                pRp = _rollingInfo.SetRollingV2(pRt, ref _rtnErrorCode, ref _rtnMsg);
 
-            if (_rtnErrorCode == 0) {
-                pRtnList = pRp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = "OK";
-            } else {
-                pTestCase.wRtnErrCode = _rtnErrorCode;
-                pTestCase.wRtnMsg = _rtnMsg;
+                if (_rtnErrorCode == 0) {
+                    pRtnList = pRp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = "OK";
+                } else {
+                    pTestCase.wRtnErrCode = _rtnErrorCode;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
-        private void SetRollingCentrePoker(TestFlowCaseModel pTestCase, SetRollingCentrePokerRt pRt, ref List<SetRollingCentrePokerResult> pRp, ref string pGuid, ref object pRtnList, ref string pRtnMsg) {
-            int? _rtnErrorCode = 0;
-            string _rtnMsg = "";
-            pRp = __rollingInfo.SetRollingCentrePoker(pRt, ref pGuid, ref _rtnErrorCode, ref _rtnMsg);
 
-            if (_rtnErrorCode == 0) {
-                pRtnList = pRp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = "OK";
-            } else {
-                pTestCase.wRtnErrCode = _rtnErrorCode;
-                pTestCase.wRtnMsg = _rtnMsg;
+            private void SetRollingCentrePoker(TestFlowCaseModel pTestCase, SetRollingCentrePokerRt pRt, ref List<SetRollingCentrePokerResult> pRp, ref string pGuid, ref object pRtnList, ref string pRtnMsg) {
+                int? _rtnErrorCode = 0;
+                string _rtnMsg = "";
+                pRp = _rollingInfo.SetRollingCentrePoker(pRt, ref pGuid, ref _rtnErrorCode, ref _rtnMsg);
+
+                if (_rtnErrorCode == 0) {
+                    pRtnList = pRp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = "OK";
+                } else {
+                    pTestCase.wRtnErrCode = _rtnErrorCode;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
 
-        private void SetTransferSMS(TestFlowCaseModel pTestCase, SetTransferSMSRt pRt, ref List<Share.Models.SMS.SMSResultModel> pRp, ref object pRtnList, ref string pRtnMsg) {
-            //int? _rtnErrorCode = 0;
-            string _rtnMsg = "";
-            pRp = __smsInfo.SetTransferSMS(pRt, ref _rtnMsg);
+            private void SetTransferSMS(TestFlowCaseModel pTestCase, SetTransferSMSRt pRt, ref List<Share.Models.SMS.SMSResultModel> pRp, ref object pRtnList, ref string pRtnMsg) {
+                //int? _rtnErrorCode = 0;
+                string _rtnMsg = "";
+                pRp = _smsInfo.SetTransferSMS(pRt, ref _rtnMsg);
 
-            if (_rtnMsg == "") {
-                pRtnList = pRp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = "OK";
-            } else {
-                pTestCase.wRtnErrCode = 9999;
-                pTestCase.wRtnMsg = _rtnMsg;
+                if (_rtnMsg == "") {
+                    pRtnList = pRp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = "OK";
+                } else {
+                    pTestCase.wRtnErrCode = 9999;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
 
-        private void SetRollingCentreExchange(TestFlowCaseModel pTestCase, SetRollingCentreExchangeRt pRt, ref List<SetRollingCentreExchangeResult> pRp, ref object pRtnList, ref string pRtnMsg) {
-            int? _rtnErrorCode = 0;
-            string _rtnMsg = "";
-            string _guid = "";
-            XElement _transferXml = null;
-            pRp = __rollingInfo.SetRollingCentreExchange(pRt, ref _transferXml, ref _guid, ref _rtnErrorCode, ref _rtnMsg);
+            private void SetRollingCentreExchange(TestFlowCaseModel pTestCase, SetRollingCentreExchangeRt pRt, ref List<SetRollingCentreExchangeResult> pRp, ref object pRtnList, ref string pRtnMsg) {
+                int? _rtnErrorCode = 0;
+                string _rtnMsg = "";
+                string _guid = "";
+                XElement _transferXml = null;
+                pRp = _rollingInfo.SetRollingCentreExchange(pRt, ref _transferXml, ref _guid, ref _rtnErrorCode, ref _rtnMsg);
 
-            if (_rtnErrorCode == 0) {
-                pRtnList = pRp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = "OK";
-            } else {
-                pTestCase.wRtnErrCode = _rtnErrorCode;
-                pTestCase.wRtnMsg = _rtnMsg;
+                if (_rtnErrorCode == 0) {
+                    pRtnList = pRp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = "OK";
+                } else {
+                    pTestCase.wRtnErrCode = _rtnErrorCode;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
 
-        private void GetPokerTranLst(TestFlowCaseModel pTestCase, GetPokerTranLstRt pRt, ref List<GetPokerTranLstResult> pRp, ref object pRtnList, ref string pRtnMsg) {
-            string _rtnMsg = "";
-            List<GetPokerTranLstResult> _rp = __pokerInfo.GetPokerTranLst(pRt, ref _rtnMsg);
+            private void GetPokerTranLst(TestFlowCaseModel pTestCase, GetPokerTranLstRt pRt, ref List<GetPokerTranLstResult> pRp, ref object pRtnList, ref string pRtnMsg) {
+                string _rtnMsg = "";
+                List<GetPokerTranLstResult> _rp = _pokerInfo.GetPokerTranLst(pRt, ref _rtnMsg);
 
-            if (_rtnMsg == "OK") {
-                pRtnList = _rp;
-                pRp = _rp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = _rtnMsg;
-            } else {
-                pTestCase.wRtnErrCode = 999;
-                pTestCase.wRtnMsg = _rtnMsg;
+                if (_rtnMsg == "OK") {
+                    pRtnList = _rp;
+                    pRp = _rp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                } else {
+                    pTestCase.wRtnErrCode = 999;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
 
-        private void GetPokerTranCentreRequest(TestFlowCaseModel pTestCase, GetPokerTranCentreRequestRt pRt, ref List<GetPokerTranCentreRequestResult> pRp, ref object pRtnList, ref string pRtnMsg) {
-            string _rtnMsg = "";
-            List<GetPokerTranCentreRequestResult> _rp = __pokerInfo.GetPokerTranCentreRequest(pRt, ref _rtnMsg);
+            private void GetPokerTranCentreRequest(TestFlowCaseModel pTestCase, GetPokerTranCentreRequestRt pRt, ref List<GetPokerTranCentreRequestResult> pRp, ref object pRtnList, ref string pRtnMsg) {
+                string _rtnMsg = "";
+                List<GetPokerTranCentreRequestResult> _rp = _pokerInfo.GetPokerTranCentreRequest(pRt, ref _rtnMsg);
 
-            if (_rtnMsg == "OK") {
-                pRtnList = _rp;
-                pRp = _rp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = _rtnMsg;
-            } else {
-                pTestCase.wRtnErrCode = 999;
-                pTestCase.wRtnMsg = _rtnMsg;
+                if (_rtnMsg == "OK") {
+                    pRtnList = _rp;
+                    pRp = _rp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                } else {
+                    pTestCase.wRtnErrCode = 999;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
 
-        private void GetPokerTranAgentLst(TestFlowCaseModel pTestCase, GetPokerTranAgentLstRt pRt, ref List<GetPokerTranAgentLstResult> pRp, ref object pRtnList, ref string pRtnMsg) {
-            string _rtnMsg = "";
-            List<GetPokerTranAgentLstResult> _rp = __pokerInfo.GetPokerTranAgentLst(pRt, ref _rtnMsg);
+            private void GetPokerTranAgentLst(TestFlowCaseModel pTestCase, GetPokerTranAgentLstRt pRt, ref List<GetPokerTranAgentLstResult> pRp, ref object pRtnList, ref string pRtnMsg) {
+                string _rtnMsg = "";
+                List<GetPokerTranAgentLstResult> _rp = _pokerInfo.GetPokerTranAgentLst(pRt, ref _rtnMsg);
 
-            if (_rtnMsg == "OK") {
-                pRtnList = _rp;
-                pRp = _rp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = _rtnMsg;
-            } else {
-                pTestCase.wRtnErrCode = 999;
-                pTestCase.wRtnMsg = _rtnMsg;
+                if (_rtnMsg == "OK") {
+                    pRtnList = _rp;
+                    pRp = _rp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                } else {
+                    pTestCase.wRtnErrCode = 999;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
-        private void GetRollTranDtl_ByGuid(TestFlowCaseModel pTestCase, GetRollTranDtl_ByGuidRt pRt, ref List<GetRollTranDtl_ByGuidResult> pRp, ref object pRtnList, ref string pRtnMsg) {
-            string _rtnMsg = "";
-            List<GetRollTranDtl_ByGuidResult> _rp = __rollingInfo.GetRollTranDtl_ByGuid(pRt, ref _rtnMsg);
 
-            if (_rtnMsg == "OK") {
-                pRtnList = _rp;
-                pRp = _rp;
-                pTestCase.wRtnErrCode = 0;
-                pTestCase.wRtnMsg = _rtnMsg;
-            } else {
-                pTestCase.wRtnErrCode = 999;
-                pTestCase.wRtnMsg = _rtnMsg;
+            private void GetRollTranDtl_ByGuid(TestFlowCaseModel pTestCase, GetRollTranDtl_ByGuidRt pRt, ref List<GetRollTranDtl_ByGuidResult> pRp, ref object pRtnList, ref string pRtnMsg) {
+                string _rtnMsg = "";
+                List<GetRollTranDtl_ByGuidResult> _rp = _rollingInfo.GetRollTranDtl_ByGuid(pRt, ref _rtnMsg);
+
+                if (_rtnMsg == "OK") {
+                    pRtnList = _rp;
+                    pRp = _rp;
+                    pTestCase.wRtnErrCode = 0;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                } else {
+                    pTestCase.wRtnErrCode = 999;
+                    pTestCase.wRtnMsg = _rtnMsg;
+                }
+                pRtnMsg = pTestCase.wRtnMsg;
             }
-            pRtnMsg = pTestCase.wRtnMsg;
-        }
-
-        [OneTimeTearDown]
-        public void AfterAllTest() {
-            //Save result to DB.
-            Func.SaveTestFlowResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, __testLogConnection, __testProcessID);
 
         }
+
+        protected override void onSetup() {
+            __projectName = "RollsMary";
+
+            UnitTest.Data.Repository.InitRepository("ROLLSMARY");
+            UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
+            UnitTest.Data.Repository.InitRepository("SUNERP");
+
+            if (__testCaseList == null)
+                __testCaseList = UnitTest.Data.Repository.GetFlowTestQueryList("ROLLSMARY");
+        }
+
+        protected override ITestController createCtrl() {
+            return new TestController(_processGrp, __projectName, __sGUIDForTestBatchNo, __testLogConnection);
+        }
+
+        //  [Test()]
+        public void TestSetTestFlowTranDel() {
+            runSetTestFlowTranDel("SetProcessPokerTran", "a713d28d-8b75-4970-95a4-a9b58cab912d");
+        }
+
+        //  [Test()]
+        public void SetProcessPokerTranTest() {
+            SetFlowTest("SetProcessPokerTran");
+        }
+
+        public bool stepGetPokerTranAgentLst() { return safeStep(((TestController)_ctrl).stepGetPokerTranAgentLst()); }
+
+        public bool stepGetPokerTranCentreRequest() { return safeStep(((TestController)_ctrl).stepGetPokerTranCentreRequest()); }
+
+        public bool stepGetPokerTranLst() { return safeStep(((TestController)_ctrl).stepGetPokerTranLst()); }
+
+        public bool stepGetRollTranDtl_ByGuid(int p_step) { return safeStep(((TestController)_ctrl).stepGetRollTranDtl_ByGuid(p_step)); }
+
+        public bool stepSetPokerTranCentreApproval() { return safeStep(((TestController)_ctrl).stepSetPokerTranCentreApproval()); }
+
+        public bool stepSetProcessPokerAddCapitalRequest() { return safeStep(((TestController)_ctrl).stepSetProcessPokerAddCapitalRequest()); }
+
+        public bool stepSetProcessPokerTranAgent(int p_step) { return safeStep(((TestController)_ctrl).stepSetProcessPokerTranAgent(p_step)); }
+
+        public bool stepSetRollingCentreExchange() { return safeStep(((TestController)_ctrl).stepSetRollingCentreExchange()); }
+
+        public bool stepSetRollingCentrePoker() { return safeStep(((TestController)_ctrl).stepSetRollingCentrePoker()); }
+
+        public bool stepSetRollingV2(int p_step) { return safeStep(((TestController)_ctrl).stepSetRollingV2(p_step)); }
+
+        public bool stepSetTransferSMS(int p_step) { return safeStep(((TestController)_ctrl).stepSetTransferSMS(p_step)); }
+
     }
 
 }

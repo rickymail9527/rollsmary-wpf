@@ -72,7 +72,7 @@ namespace CRM.DataTests.StepDefinitions {
         public void GivenLoadAllotmentGroupDataAndSelectAllotmentGroup() {
             string _msg = "";
             GetRoomAllotmentRt _rt = new GetRoomAllotmentRt() {
-                pStatus = 'A',
+                pStatus = "A",
                 bPageNum = 1,
                 bPageSize = 999,
                 bIp = LoginInfo.wCurrentIp

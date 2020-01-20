@@ -447,5 +447,9 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pHighDeposit { get; set; }
         public DateTime? pCreateDateFm { get; set; }
         public DateTime? pCreateDateTo { get; set; }
+        public string pSpecialIdentity { get; set; }
+        public string pSource { get; set; }
+        public string pToCheck { get; set; }
+
     }
 }

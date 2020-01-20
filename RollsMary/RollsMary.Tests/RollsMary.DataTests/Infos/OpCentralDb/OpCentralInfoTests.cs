@@ -27,6 +27,8 @@ namespace RollsMary.Data.Infos.OpCentralDb.Tests {
 
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY_OPERATE_CENTRAL");
+                UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
+          
 
                 if (__testCaseList == null) {
                     __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "OpCentral");

@@ -790,7 +790,7 @@ namespace RollsMary.Agent.ViewModel {
                 try {
                     //OP#34846  FEATURE [新會籍] 尊悅條件更新 
                     ParamJsonModel pJson = new ParamJsonModel() {
-                        Data = DateTime.UtcNow.AddHours(8),
+                        pDate = DateTime.UtcNow.AddHours(8),
                         TestModel = 0,
                         UpdDataSource = "AgentExtViewModel",
                         UpdDataAction = "MANUAL_RECAL",
