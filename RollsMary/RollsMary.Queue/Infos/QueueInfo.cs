@@ -4902,7 +4902,7 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
-        public void SetAgentAccountType_GSMS(long pRowID,string pIsSendVIPFollow) {
+        public void SetAgentAccountType_GSMS(long pRowID, string pIsSendVIPFollow) {
             try {
                 string pMsg = string.Empty;
 
@@ -6628,6 +6628,24 @@ namespace RollsMary.Queue.Infos {
                 try {
                     using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
                         dc.SetSMSQueProcsIOUForOverOutstandingHalf(pGuid, pIsSpecial, ref pErrCode, ref ErrMsg);
+                    }
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex); ;
+                    throw new Exception(_ex.Message);
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetSMSQueProcsPitTran10MLoss(long? pRowID, string pUUID, ref int? pErrCode, ref string ErrMsg) {
+            try {
+
+                try {
+                    using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                        dc.SetSMSQueProcsPitTran10MLoss(pRowID, pUUID, ref pErrCode, ref ErrMsg);
                     }
                 } catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;
