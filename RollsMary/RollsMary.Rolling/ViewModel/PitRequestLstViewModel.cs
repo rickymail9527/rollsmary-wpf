@@ -728,9 +728,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                 // Core View
                 SetPitRequestCageActionRt _rt = (SetPitRequestCageActionRt)pParam.bData;
-                _rt.pUpdBy = 1000000000;
                 if (_rt.pRecStatus == "W") {
-                    _rt.pUpdBy = 1000000000;
                     _rt.pUpdBy = base.UpdateUserRid ?? 0;
                 }
                 if (_rt.pAction == "W" || _rt.pUpdBy == base.UpdateUserRid) {
