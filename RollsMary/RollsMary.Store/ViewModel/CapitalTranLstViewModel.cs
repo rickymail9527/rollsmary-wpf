@@ -33,7 +33,7 @@ namespace RollsMary.Store.ViewModel {
         private StoreRepository __repository = new StoreRepository();
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.CAPITALTRAN_M_LST;
+            FunctionCd = "ALLPASS_INCODE"; //ViewModelCode.CAPITALTRAN_M_LST;
             ModuleTitle = Lang.txtCapitalTranM;
             base.TitleName = Lang.txtCapitalTranM;
             base.Set_ViewModel();
@@ -254,7 +254,7 @@ namespace RollsMary.Store.ViewModel {
                     pToDate = __spvm.UcDateTimePeriodVM.wToDateTime,
                     pShowStoreOutstanding = (__spvm.wCheckBox1 ?? "").FirstOrDefault(),
                     pDayIssueInterest = _dayIssueInterest,
-                    pDept = __spvm.UcList1VM.SelectedItem.Key,
+                    pDept = __spvm.UcList1VM?.SelectedItem?.Key ?? "",
                     bSort = _UcPagerVM.SortParam,
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize
@@ -334,12 +334,12 @@ namespace RollsMary.Store.ViewModel {
         private void OnExportExcel() {
             String strExtend = string.Format("pReport={0}&pAgentCName={1}&pCompNo={2}&pAgentCodeIn={3}"
                                                 + "&pFDate={4}&pTDate={5}"
-                                                + "&pType={6}&pTranType={7}&pLineGrp={8}&pStatus={9}&pIssueInterestDay={10}&pRefNo={11}"
+                                                + "&pType={6}&pTranType={7}&pLineGrp={8}&pStatus={9}&pIssueInterestDay={10}&pRefNo={11}&pDept={12}"
                                                 , "rCapitalTranReport", __spvm.wText1, __spvm.UcCompanyVM.wCompNo, __spvm.UcAgentCodeVM.wAgentCodeIn
                                                 , (SearchPanelVM.UcDateTimePeriodVM.wFmTime == null) ? "" : ((DateTime)SearchPanelVM.UcDateTimePeriodVM.wFmTime).ToString(ConstantString.STR_DATETIME), (SearchPanelVM.UcDateTimePeriodVM.wToTime == null) ? "" : ((DateTime)SearchPanelVM.UcDateTimePeriodVM.wToTime).ToString(ConstantString.STR_DATETIME)
                                                 , this.capitalType, (__spvm.wCheckBox1 == "Y") ? "CS" : "", LoginInfo.wLineGrp,
                                                 (__spvm.wCheckBox1 == "Y") ? "O" : "",
-                                                __spvm.wText3, __spvm.wText2);
+                                                __spvm.wText3, __spvm.wText2, __spvm.UcList1VM?.SelectedItem?.Key ?? "");
             Call_ExcelExport(strExtend, "rCapitalTranReport");
         }
 

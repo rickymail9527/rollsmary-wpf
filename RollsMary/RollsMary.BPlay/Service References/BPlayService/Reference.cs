@@ -4288,6 +4288,9 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long PitTranRequestRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4711,6 +4714,19 @@ namespace RollsMary.BPlay.BPlayService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long PitTranRequestRID {
+            get {
+                return this.PitTranRequestRIDField;
+            }
+            set {
+                if ((this.PitTranRequestRIDField.Equals(value) != true)) {
+                    this.PitTranRequestRIDField = value;
+                    this.RaisePropertyChanged("PitTranRequestRID");
+                }
             }
         }
         
