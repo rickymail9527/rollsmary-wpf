@@ -27,6 +27,7 @@ namespace CRM.Data.Infos.IM.Tests {
         public void Setup() {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM");
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM_DOC");
+            RollsMary.UnitTest.Data.Repository.InitRepository("IM");
 
             if (__testCaseList == null)
                 __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "IM");
@@ -148,6 +149,10 @@ namespace CRM.Data.Infos.IM.Tests {
                                 _rtnList = new List<ofMessageArchive>();
                                 _rtnList.Add(_result);
                             } else if (_rtnMsg.ToUpper() == "OK" && _result == null) {
+                                _result = new ofMessageArchive();
+                                _rtnList = new List<ofMessageArchive>();
+                                _rtnList.Add(_result);
+                            } else if (_rtnMsg == "" && _result == null) {
                                 _result = new ofMessageArchive();
                                 _rtnList = new List<ofMessageArchive>();
                                 _rtnList.Add(_result);

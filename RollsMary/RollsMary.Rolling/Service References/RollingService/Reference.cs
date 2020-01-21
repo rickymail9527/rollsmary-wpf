@@ -42303,6 +42303,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<char> LabelCreditSecretPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string OperateRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> RecStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -42325,6 +42328,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RollTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RollingCardField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> RowIDField;
@@ -42808,6 +42814,19 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string OperateRemark {
+            get {
+                return this.OperateRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.OperateRemarkField, value) != true)) {
+                    this.OperateRemarkField = value;
+                    this.RaisePropertyChanged("OperateRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<char> RecStatus {
             get {
                 return this.RecStatusField;
@@ -42907,6 +42926,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.RollTypeField, value) != true)) {
                     this.RollTypeField = value;
                     this.RaisePropertyChanged("RollType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RollingCard {
+            get {
+                return this.RollingCardField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RollingCardField, value) != true)) {
+                    this.RollingCardField = value;
+                    this.RaisePropertyChanged("RollingCard");
                 }
             }
         }

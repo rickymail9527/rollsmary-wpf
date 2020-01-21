@@ -521,7 +521,9 @@ namespace RollsMary.Rolling.ViewModel {
                                                              item.AUSTORE,
                                                              item.StatusStr,
                                                              item.CanConfirmIVR,
-                                                             item.ATARefNoWithCardCode
+                                                             item.ATARefNoWithCardCode,
+                                                             item.RollingCard,
+                                                             item.OperateRemark
                                                          } into x
                                                          select new PitTicketItemModel_WorkStart {
                                                              TicketNumber = x.Key.TicketNumber,
@@ -547,7 +549,9 @@ namespace RollsMary.Rolling.ViewModel {
                                                              AUSTORE = x.Key.AUSTORE ?? 'N',
                                                              StatusStr = x.Key.StatusStr,
                                                              CanConfirmIVR = x.Key.CanConfirmIVR,
-                                                             ATARefNoWithCardCode = x.Key.ATARefNoWithCardCode
+                                                             ATARefNoWithCardCode = x.Key.ATARefNoWithCardCode,
+                                                             RollingCard = x.Key.RollingCard,
+                                                             OperateRemark = x.Key.OperateRemark,
                                                          };
                             List<PitListItem> _lst_WorkStart = new List<PitListItem>();
 
@@ -729,9 +733,12 @@ namespace RollsMary.Rolling.ViewModel {
                     ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
                 }
             } else {
+
                 // Core View
                 SetPitRequestCageActionRt _rt = (SetPitRequestCageActionRt)pParam.bData;
+                _rt.pUpdBy = 1000000000;
                 if (_rt.pRecStatus == "W") {
+                    _rt.pUpdBy = 1000000000;
                     _rt.pUpdBy = base.UpdateUserRid ?? 0;
                 }
                 if (_rt.pAction == "W" || _rt.pUpdBy == base.UpdateUserRid) {
@@ -1271,5 +1278,8 @@ namespace RollsMary.Rolling.ViewModel {
         public string StatusStr { get; set; }
         public bool CanConfirmIVR { get; set; }
         public string ATARefNoWithCardCode { get; set; }
+        public string RollingCard { get; set; }
+        public string OperateRemark { get; set; }
+
     }
 }

@@ -421,12 +421,12 @@
                                                                                                 Command="{Binding Path=DataContext.FinishCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.global_txtComplete}"
-                                                                                                Style="{StaticResource ButtonStyle_Global}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                                Style="{StaticResource ButtonStyle_Global}" />
+                                                                                            <!--  Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}" />  -->
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
-                                                                                <GridViewColumn Width="80" Header="">
+                                                                                <!--<GridViewColumn Width="80" Header="">
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button
@@ -438,7 +438,7 @@
                                                                                                 Visibility="{Binding RecStatus, ConverterParameter='W', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
-                                                                                </GridViewColumn>
+                                                                                </GridViewColumn>-->
 
                                                                                 <GridViewColumn Width="80" Header="">
                                                                                     <GridViewColumn.CellTemplate>
@@ -448,7 +448,8 @@
                                                                                                 Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtReject}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                Style="{StaticResource ButtonStyle_Global}">
+                                                                                                <!--  Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
                                                                                                 <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
@@ -458,7 +459,7 @@
                                                                                                             </DataTrigger>
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
-                                                                                                </Button.Style>
+                                                                                                </Button.Style>-->
                                                                                             </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
@@ -470,8 +471,9 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RemarkCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.global_txtRemark}">
-                                                                                                <Button.Style>
+                                                                                                Content="{x:Static lang:Lang.global_txtRemark}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}">
+                                                                                                <!--  <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
                                                                                                         <Style.Triggers>
@@ -480,7 +482,7 @@
                                                                                                             </DataTrigger>
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
-                                                                                                </Button.Style>
+                                                                                                </Button.Style>-->
                                                                                             </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
@@ -494,7 +496,7 @@
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding RecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestStatusLst.Options}}"
                                                                                     Header="{x:Static lang:Lang.txtStatus}" />
-                                                                                <GridViewColumn
+                                                                                <!--<GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding CurrCode}"
                                                                                     Header="{x:Static lang:Lang.wCurrCode}" />
@@ -510,6 +512,7 @@
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding ReferNo}"
                                                                                     Header="{x:Static lang:Lang.wRefNo}" />
+
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtTransferAgentCodeIn}">
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
@@ -534,7 +537,7 @@
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding Amt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                                    Header="{x:Static lang:Lang.global_txtAmount10k}" />
+                                                                                    Header="{x:Static lang:Lang.global_txtAmount10k}" />-->
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtOperatRemark}">
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
@@ -1132,6 +1135,10 @@
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding ATARefNoWithCardCode}"
                                                                                     Header="{x:Static lang:Lang.wRefNo}" />
+                                                                                <GridViewColumn
+                                                                                    Width="auto"
+                                                                                    DisplayMemberBinding="{Binding RollingCard}"
+                                                                                    Header="{x:Static lang:Lang.wCardCode}" />
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtTransferAgentCodeIn}">
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
@@ -1164,7 +1171,7 @@
                                                                                                 <TextBlock
                                                                                                     MinWidth="200"
                                                                                                     MaxWidth="250"
-                                                                                                    Text="{Binding RequestRemark}"
+                                                                                                    Text="{Binding OperateRemark}"
                                                                                                     TextWrapping="Wrap" />
                                                                                             </StackPanel>
                                                                                         </DataTemplate>
