@@ -545,7 +545,6 @@ namespace CRM.Booking.ViewModel {
                     return;
                 }
 
-                await this.LoadProgramLst(BookingResult.wReqAgentCodeIn); // 使用戶口Program Setting
             }
 
             if (ParamIn.bPageActionType?.ToString() == "TourGuideTravelPackage") {
@@ -641,6 +640,10 @@ namespace CRM.Booking.ViewModel {
 
             if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0) {
                 IsPaymentMethod_DC = false;
+            }
+            // 使用戶口Program Setting
+            if (BookingTourResult.wPaymentMethod == "PR") {
+                await this.LoadProgramLst(BookingResult.wReqAgentCodeIn);
             }
 
             if (BookingResult.wProgramCentreRid > 0) {
@@ -1644,7 +1647,8 @@ namespace CRM.Booking.ViewModel {
                 wDepositDebitDt = DateTime.Now.Date,
                 wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
                 wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
-                wUser = UcStrCounterAndAccountVM.wUser
+                wUser = UcStrCounterAndAccountVM.wUser,
+                wProgramCentreRid = BookingResult.wProgramCentreRid
             };
             actionBooking.pBookingTourResult = new GetBookingTourGuideResult {
                 RowID = -1,
@@ -2177,7 +2181,10 @@ namespace CRM.Booking.ViewModel {
 
             if (string.IsNullOrEmpty(pBookingStatus)) {
                 IsReceiptShow = true;
-
+                //COPY 狀態無設置
+                UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR";
+                IsPaymentMethod_DC = this.PaymentMethod != "PR"; // Program付款方式不可以修改
+                IsProgramIDEnabled = true;
                 return;
             }
 

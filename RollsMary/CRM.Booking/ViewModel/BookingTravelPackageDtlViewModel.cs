@@ -600,7 +600,6 @@ namespace CRM.Booking.ViewModel {
                     return;
                 }
 
-                await this.LoadProgramLst(BookingResult.wReqAgentCodeIn); // 使用戶口Program Setting
             }
 
             UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Visible;
@@ -660,6 +659,10 @@ namespace CRM.Booking.ViewModel {
 
             if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0) {
                 IsPaymentMethod_DC = false;
+            }
+            // 使用戶口Program Setting
+            if (BookingTravelPkgResult.wPaymentMethod == "PR") {
+                await this.LoadProgramLst(BookingResult.wReqAgentCodeIn);
             }
 
             if (BookingResult.wProgramCentreRid > 0) {
@@ -2148,6 +2151,7 @@ namespace CRM.Booking.ViewModel {
                 BookingResult.wCoordinator = pBookingResult.wCoordinator;
                 BookingResult.wIsUser = pBookingResult.wIsUser;
                 BookingResult.wUser = pBookingResult.wUser;
+                BookingResult.wProgramCentreRid = pBookingResult.wProgramCentreRid;
 
                 await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(
                     BookingResult.wDebitCounterRid,
@@ -2186,12 +2190,13 @@ namespace CRM.Booking.ViewModel {
                 BookingTravelPkgResult.wTravelAgencyRid = pBookingTravelPkgResult.wTravelAgencyRid;
                 BookingTravelPkgResult.wRemark = pBookingTravelPkgResult.wRemark;
                 BookingTravelPkgResult.wCurrCode = pBookingTravelPkgResult.wCurrCode;
+                BookingTravelPkgResult.wPaymentMethod = pBookingTravelPkgResult.wPaymentMethod;
                 wStartDate = pBookingTravelPkgResult.wStartDt;
                 wEndDate = pBookingTravelPkgResult.wEndDt;
                 TotalAmount = pBookingTravelPkgResult.wTotalAmt;
                 TotalCost = pBookingTravelPkgResult.wTotalCost;
                 wNoOfPassenger = 0;
-
+                PaymentMethod = pBookingTravelPkgResult.wPaymentMethod;
                 if (!string.IsNullOrEmpty(BookingTravelPkgResult.wDeptCd) && CityLst?.Count > 0) {
                     DepartureCity = CityLst.FirstOrDefault(x => x.Key == BookingTravelPkgResult.wDeptCd);
                 }
@@ -3640,6 +3645,10 @@ namespace CRM.Booking.ViewModel {
 
             if (string.IsNullOrWhiteSpace(pBookingStatus)) {
                 IsReceiptShow = true;
+                //COPY 狀態無設置
+                UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR";
+                IsPaymentMethod_DC = this.PaymentMethod != "PR"; // Program付款方式不可以修改
+                IsProgramIDEnabled = true;
                 return;
             }
 
