@@ -15107,7 +15107,7 @@
       <Column Name="wPenaltyRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wIOUAmount10k" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wPenaltyStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wLvlPenaltyStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLvlPenaltyEndDateNextDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wRemainAmt10k" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wPassDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wPenaltyDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
@@ -15122,12 +15122,10 @@
       <Column Name="wSettleDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wSettleAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="wDirectCredit_AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wDirectCredit_DiffPenaltyDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wDirectCredit_Penalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wDirectCredit_AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wDirectCredit_CreditDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wFreezeAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wFreezeAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wFreezeAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wFreezeStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />

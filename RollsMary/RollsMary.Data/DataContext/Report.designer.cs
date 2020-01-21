@@ -204180,7 +204180,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private System.Nullable<System.DateTime> _wPenaltyStartDate;
 		
-		private System.Nullable<System.DateTime> _wLvlPenaltyStartDate;
+		private System.Nullable<System.DateTime> _wLvlPenaltyEndDateNextDate;
 		
 		private System.Nullable<decimal> _wRemainAmt10k;
 		
@@ -204210,8 +204210,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wRemark;
 		
-		private string _wDirectCredit_AgentCodeIn;
-		
 		private System.Nullable<int> _wDirectCredit_DiffPenaltyDay;
 		
 		private System.Nullable<decimal> _wDirectCredit_Penalty;
@@ -204219,8 +204217,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private string _wDirectCredit_AgentCode_Display;
 		
 		private System.Nullable<int> _wDirectCredit_CreditDays;
-		
-		private string _wFreezeAgentCodeIn;
 		
 		private string _wFreezeAgentCode_Display;
 		
@@ -204472,18 +204468,18 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLvlPenaltyStartDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wLvlPenaltyStartDate
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLvlPenaltyEndDateNextDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wLvlPenaltyEndDateNextDate
 		{
 			get
 			{
-				return this._wLvlPenaltyStartDate;
+				return this._wLvlPenaltyEndDateNextDate;
 			}
 			set
 			{
-				if ((this._wLvlPenaltyStartDate != value))
+				if ((this._wLvlPenaltyEndDateNextDate != value))
 				{
-					this._wLvlPenaltyStartDate = value;
+					this._wLvlPenaltyEndDateNextDate = value;
 				}
 			}
 		}
@@ -204712,22 +204708,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDirectCredit_AgentCodeIn", DbType="VarChar(14)")]
-		public string wDirectCredit_AgentCodeIn
-		{
-			get
-			{
-				return this._wDirectCredit_AgentCodeIn;
-			}
-			set
-			{
-				if ((this._wDirectCredit_AgentCodeIn != value))
-				{
-					this._wDirectCredit_AgentCodeIn = value;
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDirectCredit_DiffPenaltyDay", DbType="Int")]
 		public System.Nullable<int> wDirectCredit_DiffPenaltyDay
 		{
@@ -204788,22 +204768,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wDirectCredit_CreditDays != value))
 				{
 					this._wDirectCredit_CreditDays = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeAgentCodeIn", DbType="VarChar(14)")]
-		public string wFreezeAgentCodeIn
-		{
-			get
-			{
-				return this._wFreezeAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wFreezeAgentCodeIn != value))
-				{
-					this._wFreezeAgentCodeIn = value;
 				}
 			}
 		}

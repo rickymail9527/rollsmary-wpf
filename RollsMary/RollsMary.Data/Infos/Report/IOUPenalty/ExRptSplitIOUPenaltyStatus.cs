@@ -165,7 +165,7 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wPenaltyRate;//息率	
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wIOUAmount10k;//金額(萬)
                                 _ws.Cells[_rowNum, _colNum++].Value = (item.wPenaltyStartDate == null) ? "" : ((DateTime)item.wPenaltyStartDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//罰息日期
-                                _ws.Cells[_rowNum, _colNum++].Value = (item.wLvlPenaltyStartDate == null) ? "" : ((DateTime)item.wLvlPenaltyStartDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//起始日(當月歸上線利息日)
+                                _ws.Cells[_rowNum, _colNum++].Value = (item.wLvlPenaltyEndDateNextDate == null) ? "" : ((DateTime)item.wLvlPenaltyEndDateNextDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//起始日(扣除天期差日期)
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wRemainAmt10k;//剩餘金額(萬)
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wPassDays;//已簽天數
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wPenaltyDays;//計息日數
@@ -190,7 +190,7 @@ namespace RollsMary.Data.Infos.Report {
                             if (item.wRecType == "D" && item.wDetailType == "LVLAGENT") {
                                 _ws.Cells[_rowNum, _upLvlColNum++].Value = item.wLvlAgentCode_Old;//上線應收戶口
 
-                                if (!_upLvlPenaltyList.Keys.Contains(_upLvlColNum)) {//為了統計每一列為
+                                if (!_upLvlPenaltyList.Keys.Contains(_upLvlColNum)) {//為了統計上線戶口的沒一列的罰息
                                     _upLvlPenaltyList.Add(_upLvlColNum, item.wLvlPenalty ?? 0);
                                 } else {
                                     _upLvlPenaltyList[_upLvlColNum] += item.wLvlPenalty ?? 0;
