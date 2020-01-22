@@ -1697,6 +1697,8 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
 
         [Test()]
         public void GetPokerLoginAccountTest() {
+            /*
+              // This is Set
             if (__testCaseList.Any(x => x.wFunctionName == "GetPokerLoginAccount")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPokerLoginAccount").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -1745,6 +1747,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
+            */
         }
 
 
