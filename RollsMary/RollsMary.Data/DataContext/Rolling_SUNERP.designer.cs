@@ -525,6 +525,8 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		
 		private string _CardCode;
 		
+		private string _BTARefNo;
+		
 		public GetPitRequestListResult()
 		{
 		}
@@ -1229,6 +1231,22 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._CardCode != value))
 				{
 					this._CardCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BTARefNo", DbType="VarChar(30)")]
+		public string BTARefNo
+		{
+			get
+			{
+				return this._BTARefNo;
+			}
+			set
+			{
+				if ((this._BTARefNo != value))
+				{
+					this._BTARefNo = value;
 				}
 			}
 		}

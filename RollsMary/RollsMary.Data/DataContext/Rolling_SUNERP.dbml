@@ -112,6 +112,7 @@
       <Column Name="SeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="IVRPwd" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
       <Column Name="CardCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="BTARefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
