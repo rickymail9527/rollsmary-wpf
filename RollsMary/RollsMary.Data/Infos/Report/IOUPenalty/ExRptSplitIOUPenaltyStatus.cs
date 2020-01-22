@@ -122,22 +122,22 @@ namespace RollsMary.Data.Infos.Report {
                     }
 
                     for (int i = 1; i <= upLvlcount * 2; i++) {
-                        _ws.Columns.InsertCopy(13 + i, _ws.Columns["N"]);
+                        _ws.Columns.InsertCopy(12 + i, _ws.Columns["N"]);
                         if (i % 2 == 0) {
                             _txtUpLvl = Lang.txtLvlPenalty;
                         } else {
                             _txtUpLvl = Lang.txtLvlAgentCode_Old;
                         }
-                        _ws.Cells[3, 13 + i].Value = _txtUpLvl;
+                        _ws.Cells[3, 12 + i].Value = _txtUpLvl;
                     }
 
                     Dictionary<int, decimal> _upLvlPenaltyList = new Dictionary<int, decimal>();
 
-                    int _upLvlColNum = 14;//上線應收戶口開始的列
+                    int _upLvlColNum = 13;//上線應收戶口開始的列
                     int _settleInfoRowNum = _rowNum;//歸還資料開始的行
-                    int _settleInfoColNum = _upLvlColNum + upLvlcount * 2 + 4;//歸還資料開始的列
+                    int _settleInfoColNum = _upLvlColNum + upLvlcount * 2 + 5;//歸還資料開始的列
                     int _freezeRowNum = _rowNum;//凍結資料開始的行
-                    int _freezeColNum = _upLvlColNum + upLvlcount * 2 + 11;//凍結資料開始的列
+                    int _freezeColNum = _upLvlColNum + upLvlcount * 2 + 12;//凍結資料開始的列
 
                     foreach (var item in _lst) {
                         // Header
@@ -151,7 +151,7 @@ namespace RollsMary.Data.Infos.Report {
                             }
                             _penaltyRID = item.wPenaltyRID;
 
-                            _upLvlColNum = 14;
+                            _upLvlColNum = 13;
                             _settleInfoRowNum = _rowNum;
                             _freezeRowNum = _rowNum;
                             _colNum = 0;
@@ -167,7 +167,6 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells[_rowNum, _colNum++].Value = (item.wPenaltyStartDate == null) ? "" : ((DateTime)item.wPenaltyStartDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//罰息日期
                                 _ws.Cells[_rowNum, _colNum++].Value = (item.wLvlPenaltyEndDateNextDate == null) ? "" : ((DateTime)item.wLvlPenaltyEndDateNextDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//起始日(扣除天期差日期)
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wRemainAmt10k;//剩餘金額(萬)
-                                _ws.Cells[_rowNum, _colNum++].Value = item.wPassDays;//已簽天數
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wPenaltyDays;//計息日數
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wTotPenalty;//總利息
 
@@ -175,6 +174,7 @@ namespace RollsMary.Data.Infos.Report {
 
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wCompanyPenalty;//公司應收罰息
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wRtnPenalty;//已還罰息
+                                _ws.Cells[_rowNum, _colNum++].Value = item.wCurMthRtnPenalty;//本月已還罰息
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wRemainPenalty;//未還罰息
                                 _ws.Cells[_rowNum, _colNum++].Value = item.wYearMth;//罰息期
 
@@ -234,8 +234,8 @@ namespace RollsMary.Data.Infos.Report {
                     }
 
                     //填充顏色
-                    FormatCell(_ws, _rowNum - 1, 0, 12, Color.FromArgb(226, 239, 218));
-                    FormatCell(_ws, _rowNum - 1, 13, 17 + upLvlcount * 2, Color.FromArgb(204, 239, 255));
+                    FormatCell(_ws, _rowNum - 1, 0, 11, Color.FromArgb(226, 239, 218));
+                    FormatCell(_ws, _rowNum - 1, 12, 17 + upLvlcount * 2, Color.FromArgb(204, 239, 255));
                     FormatCell(_ws, _rowNum - 1, 18 + upLvlcount * 2, 20 + upLvlcount * 2, Color.FromArgb(226, 239, 218));
                     FormatCell(_ws, _rowNum - 1, 21 + upLvlcount * 2, 24 + upLvlcount * 2, Color.FromArgb(255, 240, 225));
                     FormatCell(_ws, _rowNum - 1, 25 + upLvlcount * 2, 36 + upLvlcount * 2, Color.FromArgb(255, 255, 204));
@@ -243,12 +243,12 @@ namespace RollsMary.Data.Infos.Report {
                     //總和
                     _ws.Cells[_rowNum, 0].Value = Lang.txtSum + ":";
 
-                    _ws.Cells[_rowNum, 13].Value = _lst.Where(q => q.wRecType == "H").Sum(s => s.wTotPenalty ?? 0);//總利息總和
-                    _ws.Cells[_rowNum, 13].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+                    _ws.Cells[_rowNum, 12].Value = _lst.Where(q => q.wRecType == "H").Sum(s => s.wTotPenalty ?? 0);//總利息總和
+                    _ws.Cells[_rowNum, 12].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
 
 
-                    int k = 15;
-                    for (k = 15; k < 14 + upLvlcount * 2; k += 2) {//上線罰息總和
+                    int k = 14;
+                    for (k = 14; k < 13 + upLvlcount * 2; k += 2) {//上線罰息總和
                         _ws.Cells[_rowNum, k].Value = _upLvlPenaltyList[k];
                         _ws.Cells[_rowNum, k].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                     }
@@ -259,8 +259,11 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_rowNum, k].Value = _lst.Where(q => q.wRecType == "H").Sum(s => s.wRtnPenalty ?? 0);//已還罰息總和
                     _ws.Cells[_rowNum, k].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
 
-                    _ws.Cells[_rowNum, k + 1].Value = _lst.Where(q => q.wRecType == "H").Sum(s => s.wRemainPenalty ?? 0);//未還罰息總和
+                    _ws.Cells[_rowNum, k + 1].Value = _lst.Where(q => q.wRecType == "H").Sum(s => s.wCurMthRtnPenalty ?? 0);//本月已還罰息總和
                     _ws.Cells[_rowNum, k + 1].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+
+                    _ws.Cells[_rowNum, k + 2].Value = _lst.Where(q => q.wRecType == "H").Sum(s => s.wRemainPenalty ?? 0);//未還罰息總和
+                    _ws.Cells[_rowNum, k + 2].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
 
                     _ws.Cells[_rowNum, k + 18].Value = _lst.Where(q => q.wRecType == "D" && q.wDetailType == "FREEZE").Sum(s => s.wFreezeAgentPenaltyAmt ?? 0);//當月利息歸凍結戶總和
                     _ws.Cells[_rowNum, k + 18].Style.NumberFormat = "#,##0.0###;-#,##0.0###";

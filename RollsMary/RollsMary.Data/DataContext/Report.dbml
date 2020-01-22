@@ -15109,13 +15109,13 @@
       <Column Name="wPenaltyStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wLvlPenaltyEndDateNextDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wRemainAmt10k" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wPassDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wPenaltyDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wTotPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wLvlAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wLvlPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wCompanyPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRtnPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurMthRtnPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRemainPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
       <Column Name="wSettleRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
