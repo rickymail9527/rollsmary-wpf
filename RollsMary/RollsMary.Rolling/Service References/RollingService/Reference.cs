@@ -14607,6 +14607,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsAccessAgentSummaryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14637,6 +14640,19 @@ namespace RollsMary.Rolling.RollingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsAccessAgentSummary {
+            get {
+                return this.IsAccessAgentSummaryField;
+            }
+            set {
+                if ((this.IsAccessAgentSummaryField.Equals(value) != true)) {
+                    this.IsAccessAgentSummaryField = value;
+                    this.RaisePropertyChanged("IsAccessAgentSummary");
+                }
             }
         }
         
@@ -42303,6 +42319,12 @@ namespace RollsMary.Rolling.RollingService {
         private bool IsShowRequestDtlField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char IsShowType_A_With_AddCapitalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char IsShowType_B_With_AddCapitalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> LabelCashSecretPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -42815,6 +42837,32 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.IsShowRequestDtlField.Equals(value) != true)) {
                     this.IsShowRequestDtlField = value;
                     this.RaisePropertyChanged("IsShowRequestDtl");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char IsShowType_A_With_AddCapital {
+            get {
+                return this.IsShowType_A_With_AddCapitalField;
+            }
+            set {
+                if ((this.IsShowType_A_With_AddCapitalField.Equals(value) != true)) {
+                    this.IsShowType_A_With_AddCapitalField = value;
+                    this.RaisePropertyChanged("IsShowType_A_With_AddCapital");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char IsShowType_B_With_AddCapital {
+            get {
+                return this.IsShowType_B_With_AddCapitalField;
+            }
+            set {
+                if ((this.IsShowType_B_With_AddCapitalField.Equals(value) != true)) {
+                    this.IsShowType_B_With_AddCapitalField = value;
+                    this.RaisePropertyChanged("IsShowType_B_With_AddCapital");
                 }
             }
         }
