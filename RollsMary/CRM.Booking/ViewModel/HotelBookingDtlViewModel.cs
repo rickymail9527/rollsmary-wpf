@@ -488,7 +488,6 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsInitState = false;
             this.IsDirty = false;
             this.IsBusy = false;
-            this.IsInitState = false;
         }
 
         protected override void PreCheckUpdateActionBar() {
@@ -1290,7 +1289,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false; //Debit Service Counter
                 UcStrCounterAndAccountVM.IsAccReqEnable = true; //Account Requested
                 UcStrCounterAndAccountVM.IsClientReqEnable = true; //Requested Agent
-                UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = true; //Debit Account
+                //UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = true; //Debit Account
                 UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = false; //Debit Agent
 
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true; //Service Counter Requested
@@ -1383,6 +1382,7 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.IsCancelDebitVisible = false;
                 UcDebitDateVM.IsDebitDateEnable = false;
                 IsProcessEnable = false;
+                IsPaymentMethodEnabled = this.PaymentMethod != "PR";
                 IsProgramIDEnabled = false;
                 //} else if (status != null && status.Key.ToLower().Equals("uq")) { // Unqualified
             } else if (pBookingStatus == "UQ") { // Unqualified
@@ -1452,7 +1452,7 @@ namespace CRM.Booking.ViewModel {
                 }
             }
             if (PaymentMethod == "PR" && BookingResult.wProgramCentreRid <= 0) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wProgramID)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wProgramID)));
                 return false;
             }
 

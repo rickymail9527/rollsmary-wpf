@@ -3687,7 +3687,7 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
                 if (PaymentMethod == "PR" && BookingResult.wProgramCentreRid <= 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wProgramID)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wProgramID)));
                     return false;
                 }
             }

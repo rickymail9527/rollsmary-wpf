@@ -569,10 +569,29 @@ namespace CRM.Booking.ViewModel {
             RaisePropertyChanged("UcAdditionalExpensesDtlVM" + "_" + e.PropertyName);
         }
 
-        private void UcAdditionalExpensesDtlVM_UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private async void UcAdditionalExpensesDtlVM_UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wAgentCodeIn":
                     UcAdditionalExpensesDtlVM.TaskSheetLstRt.pRelateAgentCodeIn = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn;
+                    if (!this.IsInitState) {
+                        var _programAgent = UcAdditionalExpensesDtlVM.ProgramAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
+                        UcAdditionalExpensesDtlVM.PaymentMethodLst.Where(item => item.Key == "PR").Foreach(item => item.IsEnabled = _programAgent != null);
+                        UcAdditionalExpensesDtlVM.PaymentMethod = _programAgent != null ? "PR" : (UcAdditionalExpensesDtlVM.PaymentMethod == "PR" ? "DA" : UcAdditionalExpensesDtlVM.PaymentMethod);
+
+                        if (_programAgent != null) {
+                            UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = string.Compare(_programAgent.wLocation, "macau", true) == 0 ? "ZZ2992" : "ZZ2994";
+                            UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
+                            await UcAdditionalExpensesDtlVM.LoadProgramLst(_programAgent.wAgentCodeIn);
+                        } else {
+                            UcAdditionalExpensesDtlVM.ProgramLst?.Clear();
+                        }
+
+                        UcAdditionalExpensesDtlVM.SelectedProgram = UcAdditionalExpensesDtlVM.ProgramLst?.Where(item => item.IsEnabled).FirstOrDefault();
+                        UcAdditionalExpensesDtlVM.IsPaymentMethod_DC = UcAdditionalExpensesDtlVM.PaymentMethod != "PR";
+                        var _isProgramAgent = UcAdditionalExpensesDtlVM.ProgramAgentLst?.Count(item => item.wAgentCodeIn == UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM?.wAgentCodeIn) > 0;
+                        UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = UcAdditionalExpensesDtlVM.PaymentMethod != "PR" || !_isProgramAgent;
+                    }
+
                     break;
             }
 
@@ -1943,6 +1962,9 @@ namespace CRM.Booking.ViewModel {
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, _param.bActionType);
             }
         }
+
+
+
         #endregion
 
         #region Validate Or Compare
@@ -1982,9 +2004,6 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if ((string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wUser)));
-                    return false;
-                } else if (UcAdditionalExpensesDtlVM.PaymentMethod == "PR" && BookingResult.wProgramCentreRid <= 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wProgramID)));
                     return false;
                 }
             }
@@ -2222,6 +2241,10 @@ namespace CRM.Booking.ViewModel {
                         UcAdditionalExpensesDtlVM.BookingStatus = "P";
                     if (string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.ReceiptNo)) {
                         UcAdditionalExpensesDtlVM.ReceiptNo = string.Empty;
+                    }
+                    if (UcAdditionalExpensesDtlVM.PaymentMethod == "PR" && BookingResult.wProgramCentreRid <= 0) {
+                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wProgramID)));
+                        return false;
                     }
                 }
                 if (UcAdditionalExpensesDtlVM.ExpenseTypeId <= 0 && strStatus != "CL" && strStatus != "UQ") {

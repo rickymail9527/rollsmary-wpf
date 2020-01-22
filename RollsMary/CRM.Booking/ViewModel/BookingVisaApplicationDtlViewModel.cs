@@ -2558,7 +2558,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingVisa, " " + Lang.wTotalAmount)));
                     return false;
                 } else if (PaymentMethod == "PR" && BookingResult.wProgramCentreRid <= 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wProgramID)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingVisa, " " + Lang.wProgramID)));
                     return false;
                 }
 

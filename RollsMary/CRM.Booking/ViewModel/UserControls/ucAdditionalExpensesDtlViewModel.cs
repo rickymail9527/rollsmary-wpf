@@ -29,7 +29,6 @@ namespace CRM.Booking.ViewModel.UserControls {
             //Clean all the vm which u use in this vm
             if (__ucStrCounterAndAccountVM != null) {
                 __ucStrCounterAndAccountVM.PropertyChanged -= UcStrCounterAndAccountVM_PropertyChanged;
-                __ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged -= UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
                 __ucStrCounterAndAccountVM.Cleanup();
             }
             if (__ucDebitDateVM != null) {
@@ -142,7 +141,6 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (__ucStrCounterAndAccountVM == null) {
                     __ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
                     __ucStrCounterAndAccountVM.PropertyChanged += UcStrCounterAndAccountVM_PropertyChanged;
-                    __ucStrCounterAndAccountVM.UcAgentVM.PropertyChanged += UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged;
                 }
 
                 return __ucStrCounterAndAccountVM;
@@ -453,6 +451,11 @@ namespace CRM.Booking.ViewModel.UserControls {
         public ObservableCollection<Option> ProgramLst {
             get { return __programLst; }
             set { Set(() => ProgramLst, ref __programLst, value); }
+        }
+
+        public ReadOnlyCollection<GetProgramAgentLstResult> ProgramAgentLst {
+            get { return __programAgentLst; }
+            set { Set(() => ProgramAgentLst, ref __programAgentLst, value); }
         }
 
 
@@ -767,33 +770,6 @@ namespace CRM.Booking.ViewModel.UserControls {
         private void UcStrCounterAndAccountVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcStrCounterAndAccountVM" + "_" + e.PropertyName);
         }
-
-        private async void UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wAgentCodeIn":
-                    TaskSheetLstRt.pRelateAgentCodeIn = UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn;
-                    if (!this.IsInitState) {
-                        var _programAgent = this.__programAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
-                        this.PaymentMethodLst.Where(item => item.Key == "PR").Foreach(item => item.IsEnabled = _programAgent != null);
-                        this.PaymentMethod = _programAgent != null ? "PR" : (this.PaymentMethod == "PR" ? "DA" : this.PaymentMethod);
-
-                        if (_programAgent != null) {
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = string.Compare(_programAgent.wLocation, "macau", true) == 0 ? "ZZ2992" : "ZZ2994";
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
-                            await this.LoadProgramLst(_programAgent.wAgentCodeIn);
-                        } else {
-                            this.ProgramLst?.Clear();
-                        }
-
-                        this.SelectedProgram = this.ProgramLst?.Where(item => item.IsEnabled).FirstOrDefault();
-                        this.IsPaymentMethod_DC = this.PaymentMethod != "PR";
-                        var _isProgramAgent = this.__programAgentLst?.Count(item => item.wAgentCodeIn == this.UcStrCounterAndAccountVM.UcAgentVM?.wAgentCodeIn) > 0;
-                        this.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR" || !_isProgramAgent;
-                    }
-                    break;
-            }
-        }
-
 
         private void UcTaskSheetLstVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcTaskSheetLstVM" + "_" + e.PropertyName);
@@ -1154,7 +1130,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             var _lst = new ObservableCollection<GetProgramAgentLstResult>();
             _lst.AddRange(_rp.wLst);
 
-            this.__programAgentLst = new ReadOnlyCollection<GetProgramAgentLstResult>(_lst);
+            this.ProgramAgentLst = new ReadOnlyCollection<GetProgramAgentLstResult>(_lst);
         }
 
         public async Task LoadProgramLst(string pAgentCodeIn) {

@@ -2471,7 +2471,7 @@ namespace CRM.Booking.ViewModel {
                 //Cancel invisible
                 UcDebitDateVM.IsCancelVisible = false;
                 IsAdditionalEnable = true;
-                IsProgramIDEnabled = true;
+                IsProgramIDEnabled = false;
             } else if (pBookingStatus.ToLower().Equals("cl")) { // Cancelled
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true; //Service Counter Requested
                 UcStrCounterAndAccountVM.IsDeptReqEnable = true; //Department Requested
@@ -2510,7 +2510,7 @@ namespace CRM.Booking.ViewModel {
                 //UCDebitDateVM.IsCancelReasonVisible = true;
                 UcDebitDateVM.IsCancelVisible = true;
                 IsAdditionalEnable = true;
-                IsProgramIDEnabled = true;
+                IsProgramIDEnabled = false;
 
             } else if (pBookingStatus.ToLower().Equals("rf")) { // Refunded
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true; //Service Counter Requested
@@ -2547,7 +2547,7 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.IsCancelDebitVisible = true;
                 UcDebitDateVM.IsCancelReasonEnable = true;
                 IsAdditionalEnable = true;
-                IsProgramIDEnabled = true;
+                IsProgramIDEnabled = false;
             } else if (pBookingStatus.ToLower().Equals("uq")) { // Unqualified
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true; //Service Counter Requested
                 UcStrCounterAndAccountVM.IsDeptReqEnable = true; //Department Requested
@@ -2579,7 +2579,7 @@ namespace CRM.Booking.ViewModel {
                 //ucAdditionalExpensesLstVM.IsEnableDeleteAdditionalExpBtn = true;
                 //ucAdditionalExpensesLstVM.IsEnableEditAdditionalExpBtn = true;
                 IsAdditionalEnable = true;
-                IsProgramIDEnabled = true;
+                IsProgramIDEnabled = false;
             } else if (pBookingStatus.ToLower().Equals("dl")) {//delete
                 IsCounterViewEnable = false;
                 IsBookingEnable = false;
@@ -2587,7 +2587,7 @@ namespace CRM.Booking.ViewModel {
                 IsTicketDetailEnable = false;
                 IsTicketPriceEnabled = false;
                 IsAdditionalEnable = false;
-                IsProgramIDEnabled = true;
+                IsProgramIDEnabled = false;
             }
         }
         #endregion
