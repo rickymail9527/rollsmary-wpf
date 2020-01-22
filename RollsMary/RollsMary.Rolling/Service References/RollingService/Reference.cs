@@ -42211,6 +42211,9 @@ namespace RollsMary.Rolling.RollingService {
         private string AuthAgentCodeInDisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BTARefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool CanConfirmIVRField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -42242,6 +42245,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> IsARollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsAccessAgentSummaryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> IsBRollingField;
@@ -42522,6 +42528,19 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BTARefNo {
+            get {
+                return this.BTARefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BTARefNoField, value) != true)) {
+                    this.BTARefNoField = value;
+                    this.RaisePropertyChanged("BTARefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool CanConfirmIVR {
             get {
                 return this.CanConfirmIVRField;
@@ -42660,6 +42679,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.IsARollingField.Equals(value) != true)) {
                     this.IsARollingField = value;
                     this.RaisePropertyChanged("IsARolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsAccessAgentSummary {
+            get {
+                return this.IsAccessAgentSummaryField;
+            }
+            set {
+                if ((this.IsAccessAgentSummaryField.Equals(value) != true)) {
+                    this.IsAccessAgentSummaryField = value;
+                    this.RaisePropertyChanged("IsAccessAgentSummary");
                 }
             }
         }

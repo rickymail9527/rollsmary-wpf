@@ -44404,6 +44404,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 處理中的請求不可以多於一個.
+        /// </summary>
+        public static string txtMsgProcessRequestCannotMoreThanOne {
+            get {
+                return ResourceManager.GetString("txtMsgProcessRequestCannotMoreThanOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 原因未填.
         /// </summary>
         public static string txtMsgReasonMissing {
