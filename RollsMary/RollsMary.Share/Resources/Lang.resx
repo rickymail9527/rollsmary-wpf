@@ -33293,4 +33293,7 @@
   <data name="action_REJECTREQUEST_type" xml:space="preserve">
     <value>拒絕請求</value>
   </data>
+  <data name="txtMsgProcessRequestCannotMoreThanOne" xml:space="preserve">
+    <value>處理中的請求不可以多於一個</value>
+  </data>
 </root>

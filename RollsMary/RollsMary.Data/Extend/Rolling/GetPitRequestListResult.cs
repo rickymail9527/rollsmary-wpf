@@ -137,6 +137,18 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
             }
         }
 
+        private bool _IsAccessAgentSummary = false;
+        [DataMember]
+        public bool IsAccessAgentSummary {
+            get {
+                _IsAccessAgentSummary = true;
+                return _IsAccessAgentSummary;
+            }
+            set {
+                _IsAccessAgentSummary = value;
+            }
+        }
+
 
         private bool _CanConfirmIVR = true;
         [DataMember]

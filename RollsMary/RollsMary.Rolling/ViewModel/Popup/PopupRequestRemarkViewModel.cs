@@ -101,10 +101,10 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
             if (_rt.pAction == "R") {
                 Check_ActionCodeProcess("REJECTREQUEST", new ModelBase(), "POPUPPITREQUESTREMARK");
+            } else {
+                Save_Data(_rt);
+                base.Run_SaveCommand();
             }
-
-            Save_Data(_rt);
-            base.Run_SaveCommand();
         }
 
         private async void Save_Data(SetPitRequestCageActionRt pRt) {
@@ -126,7 +126,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == "REJECTREQUEST") {
-
+                Save_Data(_rt);
+                base.Run_SaveCommand();
             }
         }
         #endregion
