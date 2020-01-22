@@ -33290,4 +33290,7 @@
   <data name="txtMsgProcessRequestCannotMoreThanOne" xml:space="preserve">
     <value>處理中的請求不可以多於一個</value>
   </data>
+  <data name="txtMsgGoToAgentSummaryMainViewFirst" xml:space="preserve">
+    <value>請先去查數易先</value>
+  </data>
 </root>

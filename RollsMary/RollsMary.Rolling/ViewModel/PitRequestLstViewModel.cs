@@ -1,4 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Rolling.RollingService;
@@ -153,11 +154,11 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private RelayCommand<string> __Base_PopPageCommand;
-        public RelayCommand<string> Base_PopPageCommand {
+        private RelayCommand<object> __Base_PopPageCommand;
+        public RelayCommand<object> Base_PopPageCommand {
             get {
                 if (__Base_PopPageCommand == null) {
-                    __Base_PopPageCommand = new RelayCommand<string>((param) => CreatePopup_AgentSummary(param));
+                    __Base_PopPageCommand = new RelayCommand<object>((param) => CreatePopup_AgentSummary(param));
                 }
                 return __Base_PopPageCommand;
             }
@@ -329,6 +330,14 @@ namespace RollsMary.Rolling.ViewModel {
             get { return __RedoIVRRequestedRID; }
             set {
                 Set(() => RedoIVRRequestedRID, ref __RedoIVRRequestedRID, value);
+            }
+        }
+
+        private long? __AccessToAgentSummaryRID = 0;
+        public long? AccessToAgentSummaryRID {
+            get { return __AccessToAgentSummaryRID; }
+            set {
+                Set(() => AccessToAgentSummaryRID, ref __AccessToAgentSummaryRID, value);
             }
         }
 
@@ -526,7 +535,11 @@ namespace RollsMary.Rolling.ViewModel {
                                                              item.RollingCard,
                                                              item.OperateRemark,
                                                              item.UpdBy,
-                                                             item.RecStatus
+                                                             item.RecStatus,
+                                                             item.RowID,
+                                                             item.IsAccessAgentSummary,
+                                                             item.IsShowType_A_With_AddCapital,
+                                                             item.IsShowType_B_With_AddCapital
                                                          } into x
                                                          select new PitTicketItemModel_WorkStart {
                                                              TicketNumber = x.Key.TicketNumber,
@@ -556,7 +569,11 @@ namespace RollsMary.Rolling.ViewModel {
                                                              RollingCard = x.Key.RollingCard,
                                                              OperateRemark = x.Key.OperateRemark,
                                                              UpdBy = x.Key.UpdBy ?? 0,
-                                                             RecStatus = x.Key.RecStatus
+                                                             RecStatus = x.Key.RecStatus,
+                                                             RowID = x.Key.RowID,
+                                                             IsAccessAgentSummary = x.Key.IsAccessAgentSummary,
+                                                             IsShowType_A_With_AddCapital = x.Key.IsShowType_A_With_AddCapital,
+                                                             IsShowType_B_With_AddCapital = x.Key.IsShowType_B_With_AddCapital
                                                          };
                             List<PitListItem> _lst_WorkStart = new List<PitListItem>();
 
@@ -564,15 +581,27 @@ namespace RollsMary.Rolling.ViewModel {
 
 
 
-
-                            foreach (PitTicketItemModel_WorkStart item in _ticketQuery_WorkStart) {
-                                var _ticketItem_WorkStart = GetPitRequestLst_WorkStart.Where(x => x.TicketNumber == item.TicketNumber).ToList();
-                                item.GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
-                                item.GetPitRequestLst_WorkStart = _ticketItem_WorkStart.ToList();
-                                //2019-3-27 預設所有ROW 都是打開的
-                                item.IsShowRequestDtl = true;
-                                _ticketLst_WorkStart.Add(item);
+                            if (_ticketQuery_WorkStart.Where(q => q.RecStatus == 'I' && q.UpdBy == base.UpdateUserRid).Count() > 0) {
+                                foreach (PitTicketItemModel_WorkStart item in _ticketQuery_WorkStart.Where(q => q.RecStatus == 'I' && q.UpdBy == base.UpdateUserRid)) {
+                                    var _ticketItem_WorkStart = GetPitRequestLst_WorkStart.Where(x => x.TicketNumber == item.TicketNumber).ToList();
+                                    item.GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
+                                    item.GetPitRequestLst_WorkStart = _ticketItem_WorkStart.ToList();
+                                    //2019-3-27 預設所有ROW 都是打開的
+                                    item.IsShowRequestDtl = true;
+                                    _ticketLst_WorkStart.Add(item);
+                                }
+                            } else {
+                                foreach (PitTicketItemModel_WorkStart item in _ticketQuery_WorkStart) {
+                                    var _ticketItem_WorkStart = GetPitRequestLst_WorkStart.Where(x => x.TicketNumber == item.TicketNumber).ToList();
+                                    item.GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
+                                    item.GetPitRequestLst_WorkStart = _ticketItem_WorkStart.ToList();
+                                    //2019-3-27 預設所有ROW 都是打開的
+                                    item.IsShowRequestDtl = true;
+                                    _ticketLst_WorkStart.Add(item);
+                                }
                             }
+                            WorkStartPitRequestCount = _ticketLst_WorkStart.Count();
+
 
                             _lst_WorkStart.Add(new PitListItem {
                                 GetPitTicketLst_WorkStart = _ticketLst_WorkStart
@@ -749,7 +778,34 @@ namespace RollsMary.Rolling.ViewModel {
 
                     } else if (pParam.bType == "ONBROLLING") {
                         Save_Data(_rt);
-                        CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = _pitReqData.AgentCodeIn, wCapital = _pitReqData.Amt ?? 0, wCurrCode = _pitReqData.CurrCode }, ActionType.INSERT);
+                        // CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = _pitReqData.AgentCodeIn, wCapital = _pitReqData.Amt ?? 0, wCurrCode = _pitReqData.CurrCode }, ActionType.INSERT);
+                        if (!string.IsNullOrEmpty(_pitReqData.BTARefNo) && _pitReqData.TranType == "ADDCAPITAL") {
+                            GetBPlayTranDtlRt _rtBPlay = new GetBPlayTranDtlRt() {
+                                pRowID = null,
+                                pAgentCodeIn = null,
+                                pBPlayTranRefNo = _pitReqData.BTARefNo,
+                                pStartDate = null,
+                                pEndDate = null,
+                                pSettleDate = null,
+                                pStatusBPlay = null,
+                                pGameSite = 0,
+                                pRollTranYearMth = "",
+                                pLineGrp = "",
+                                pCageCodeIn = ""
+                            };
+                            GetBPlayTranDtlRp _rpBPlay = _repository.GetBPlayTranDtl(_rtBPlay);
+                            if (_rpBPlay.msg == "OK") {
+                                if (_rpBPlay.wRecordCount > 0) {
+                                    GetBPlayTranDtlResult _pRecord = _rpBPlay.wLst.FirstOrDefault();
+                                    CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _pRecord.wRefNo, pCapitalType = _pRecord.wCapitalType, pCapLimit = _pRecord.wCapLimit ?? 'N', pBPlayRollSource = _pRecord.wRollSource, bActionType = ActionType.EDIT, pRateType = _pRecord.wRateType }, new BPlayModel() { bRowID = _pRecord.RowID, bRefNo = _pRecord.wRefNo, pBPlayTranRID = _pRecord.wBPlayTranRID }, ActionType.EDIT);
+                                } else {
+                                    CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = _pitReqData.AgentCodeIn, wCapital = _pitReqData.Amt ?? 0, wCurrCode = _pitReqData.CurrCode }, ActionType.INSERT);
+                                }
+                            }
+
+                        } else {
+                            CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = _pitReqData.AgentCodeIn, wCapital = _pitReqData.Amt ?? 0, wCurrCode = _pitReqData.CurrCode }, ActionType.INSERT);
+                        }
                     }
 
                 } else {
@@ -763,14 +819,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _rt.pUpdBy = base.UpdateUserRid ?? 0;
                 }
                 if (_rt.pAction == "W" || _rt.pUpdBy == base.UpdateUserRid) {
-
-                    if (_rt.pAction == "I" && PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.UpdBy == base.UpdateUserRid && q.RecStatus == 'I').Count() > 0) {
-                        PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.UpdBy == base.UpdateUserRid && q.RecStatus == 'I').ToList();
-                        WorkStartPitRequestCount = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.UpdBy == base.UpdateUserRid && q.RecStatus == 'I').Count();
-                        ShowMessage(DialogType.WarningConfirm, Lang.txtMsgProcessRequestCannotMoreThanOne);
-                    } else {
-                        Save_Data(_rt);
-                    }
+                    Save_Data(_rt);
                 } else {
                     ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
                 }
@@ -780,7 +829,7 @@ namespace RollsMary.Rolling.ViewModel {
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pFunctionCd == "POPUPPITREQUESTREMARK" && pRtnType == PopupResultType.Success) {
                 LoadData();
-            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success && pFunctionCd != "IVR") {
+            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success && pFunctionCd != "IVR" && pFunctionCd != "AGENT_SUMMARY") {
                 LoadData();
             } else if (pFunctionCd == "IVR") {
                 SetPitRequestCageIVRRt _rt = new SetPitRequestCageIVRRt();
@@ -792,8 +841,11 @@ namespace RollsMary.Rolling.ViewModel {
             } else if (pFunctionCd == "BPLAY_DTL") {
                 LoadData();
                 CancelIVR();
-            } else if (pFunctionCd == "POPUPREMARK") {
-
+            } else if (pFunctionCd == "AGENT_SUMMARY" && pRtnType == PopupResultType.Success) {
+                var _list = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.RowID == AccessToAgentSummaryRID);
+                foreach (var item in _list) {
+                    item.GetPitRequestLst_WorkStart.Where(q => q.RowID == AccessToAgentSummaryRID).ToList().ForEach(x => x.IsAccessAgentSummary = true);
+                }
             }
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
@@ -828,6 +880,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnProgress(object pData) {
             if (pData != null) {
+
                 SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
 
                 _rt.pCompNo = LoginInfo.wCompNo;
@@ -914,13 +967,18 @@ namespace RollsMary.Rolling.ViewModel {
                         bActionType = ActionType.UPDATE,
                         bData = _rt
                     });
-                    // LoadData();
+                    LoadData();
                 } else {
-                    Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                        bActionType = ActionType.INSERT,
-                        bData = pData,
-                        bType = "ONPROGRESS"
-                    });
+                    if (((GetPitRequestListResult)pData).IsAccessAgentSummary) {
+                        Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                            bActionType = ActionType.INSERT,
+                            bData = pData,
+                            bType = "ONPROGRESS"
+                        });
+                    } else {
+                        ShowMessage(DialogType.WarningConfirm, Lang.txtMsgGoToAgentSummaryMainViewFirst);
+                    }
+
                 }
 
             }
@@ -952,23 +1010,29 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnARolling(object pData) {
-
-            Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                bActionType = ActionType.INSERT,
-                bData = pData,
-                bType = "ONAROLLING",
-            });
+            if (((GetPitRequestListResult)pData).IsAccessAgentSummary) {
+                Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                    bActionType = ActionType.INSERT,
+                    bData = pData,
+                    bType = "ONAROLLING",
+                });
+            } else {
+                ShowMessage(DialogType.WarningConfirm, "請先去查數易先");
+            }
 
         }
 
 
         private void OnBRolling(object pData) {
-
-            Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                bActionType = ActionType.INSERT,
-                bData = pData,
-                bType = "ONBROLLING"
-            });
+            if (((GetPitRequestListResult)pData).IsAccessAgentSummary) {
+                Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                    bActionType = ActionType.INSERT,
+                    bData = pData,
+                    bType = "ONBROLLING"
+                });
+            } else {
+                ShowMessage(DialogType.WarningConfirm, "請先去查數易先");
+            }
 
         }
 
@@ -1136,6 +1200,55 @@ namespace RollsMary.Rolling.ViewModel {
             SysInfo.IVR.wAgentCode_Display = "";
         }
 
+        private void CreatePopup_AgentSummary(object pData) {
+            PitTicketItemModel_WorkStart _record = pData as PitTicketItemModel_WorkStart;
+            AccessToAgentSummaryRID = _record.RowID;
+            bool _RtnResult = true;
+
+            Messenger.Default.Register<RollsMary.Base.Model.PopupReturnMessage>(this, "AGENT_SUMMARY", m => {
+                Messenger.Default.Unregister<RollsMary.Base.Model.PopupReturnMessage>(this, "AGENT_SUMMARY");
+
+                if (m.pResult == PopupResultType.Success) {
+                    _RtnResult = true;
+                } else {
+                    _RtnResult = false;
+                }
+
+                OnChild_Closed(m.pFunctionCd, m.pResult, m.pResultModel);
+            });
+
+            //Messenger.Default.Register<RollsMary.Base.Model.PopupReturnMessage>(this, "", m => {
+            //    Messenger.Default.Unregister<RollsMary.Base.Model.PopupReturnMessage>(this, "");
+
+            //    if (m.pResult == PopupResultType.Success) {
+            //        _RtnResult = true;
+            //    } else {
+            //        _RtnResult = false;
+            //    }
+
+            //    OnChild_Closed(m.pFunctionCd, m.pResult, m.pResultModel);
+            //});
+
+            //CreatePopup("RollsMary.Agent.dll", "RollsMary.Agent.View.AgentSummaryMainView", "AGENT_SUMMARY",
+            //    new ModelBase() { bAgentCodeIn = pData }, true, ActionType.NONE, true, false);
+
+            Messenger.Default.Send(new Base.Model.FunctionMessage {
+                pLibraryName = "RollsMary.Agent.dll",
+                pNamespace = "RollsMary.Agent.View.AgentSummaryMainView",
+                pRtnToken = "AGENT_SUMMARY",
+                pAuthorized = null,
+                pParentTypeKey = TypeKey,
+                pCallMethod = CallMethod.Popup,
+                IsPopupButton = true,
+                pActionType = ActionType.NONE,
+                IsPopupAutoLocation = false,
+                pScrollBarVisibility = ScrollBarVisibility.Disabled,
+
+                IsPopupFullScreen = true,
+                pParam = new ModelBase() { bAgentCodeIn = _record.AgentCodeIn }
+            });
+        }
+
         #endregion
     }
 
@@ -1289,5 +1402,9 @@ namespace RollsMary.Rolling.ViewModel {
         public string OperateRemark { get; set; }
         public long UpdBy { get; set; }
         public char? RecStatus { get; set; }
+        public long? RowID { get; set; }
+        public bool IsAccessAgentSummary { get; set; }
+        public char IsShowType_A_With_AddCapital { get; set; }
+        public char IsShowType_B_With_AddCapital { get; set; }
     }
 }

@@ -141,7 +141,7 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
         [DataMember]
         public bool IsAccessAgentSummary {
             get {
-                _IsAccessAgentSummary = true;
+                _IsAccessAgentSummary = false;
                 return _IsAccessAgentSummary;
             }
             set {
@@ -202,6 +202,34 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
             }
             set {
                 _RollingCard = value;
+            }
+        }
+
+        private char _IsShowType_A_With_AddCapital = 'N';
+        [DataMember]
+        public char IsShowType_A_With_AddCapital {
+            get {
+                if (ShowType == "A" && TranType == "ADDCAPITAL") {
+                    _IsShowType_A_With_AddCapital = 'Y';
+                }
+                return _IsShowType_A_With_AddCapital;
+            }
+            set {
+                _IsShowType_A_With_AddCapital = value;
+            }
+        }
+
+        private char _IsShowType_B_With_AddCapital = 'N';
+        [DataMember]
+        public char IsShowType_B_With_AddCapital {
+            get {
+                if (ShowType == "B" && TranType == "ADDCAPITAL") {
+                    _IsShowType_B_With_AddCapital = 'Y';
+                }
+                return _IsShowType_B_With_AddCapital;
+            }
+            set {
+                _IsShowType_B_With_AddCapital = value;
             }
         }
     }

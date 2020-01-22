@@ -44080,6 +44080,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請先去查數易先.
+        /// </summary>
+        public static string txtMsgGoToAgentSummaryMainViewFirst {
+            get {
+                return ResourceManager.GetString("txtMsgGoToAgentSummaryMainViewFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 轉碼組合不存在.
         /// </summary>
         public static string txtMsgIncorrectRollCombo {
