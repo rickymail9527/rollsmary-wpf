@@ -20,6 +20,7 @@ namespace RollsMary.Share.Global.OptionLst.Pit {
             _lst.Add(new Option() { Key = "BOSS", Title = Lang.AuthIdentityBOSS });
             _lst.Add(new Option() { Key = "AUTH", Title = Lang.AuthIdentityAUTH });
             _lst.Add(new Option() { Key = "CUST", Title = Lang.global_txtCustomer });
+            _lst.Add(new Option() { Key = "WALKIN", Title = Lang.global_txtCustomer });
             _lst.Add(new Option() { Key = "OTHER", Title = Lang.global_txtAuOther });
         }
 

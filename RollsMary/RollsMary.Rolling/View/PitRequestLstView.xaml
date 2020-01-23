@@ -918,7 +918,7 @@
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="W">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding IsShowType_B_With_AddCapital}" Value="Y">
+                                                                                                            <DataTrigger Binding="{Binding IsExistedRefNo}" Value="Y">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
                                                                                                         </Style.Triggers>
@@ -962,7 +962,7 @@
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="W">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding IsShowType_A_With_AddCapital}" Value="Y">
+                                                                                                            <DataTrigger Binding="{Binding IsExistedRefNo}" Value="Y">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
                                                                                                         </Style.Triggers>
@@ -1008,6 +1008,9 @@
                                                                                                             <DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
                                                                                                                 <Setter Property="Visibility" Value="Visible" />
                                                                                                             </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding IsExistedRefNo}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                                                            </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="C">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
@@ -1023,6 +1026,7 @@
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="M">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
+
 
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
