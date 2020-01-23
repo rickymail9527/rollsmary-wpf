@@ -168,6 +168,8 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
             get {
                 if (!string.IsNullOrEmpty(ATARefNo)) {
                     _ATARefNoWithCardCode = ATARefNo;
+                } else if (!string.IsNullOrEmpty(BTARefNo)) {
+                    _ATARefNoWithCardCode = BTARefNo;
                 } else {
                     _ATARefNoWithCardCode = "";
                 }
@@ -205,31 +207,17 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
             }
         }
 
-        private char _IsShowType_A_With_AddCapital = 'N';
+        private char _IsExistedRefNo = 'N';
         [DataMember]
-        public char IsShowType_A_With_AddCapital {
+        public char IsExistedRefNo {
             get {
-                if (ShowType == "A" && TranType == "ADDCAPITAL") {
-                    _IsShowType_A_With_AddCapital = 'Y';
+                if (!string.IsNullOrEmpty(ATARefNo) || !string.IsNullOrEmpty(BTARefNo)) {
+                    _IsExistedRefNo = 'Y';
                 }
-                return _IsShowType_A_With_AddCapital;
+                return _IsExistedRefNo;
             }
             set {
-                _IsShowType_A_With_AddCapital = value;
-            }
-        }
-
-        private char _IsShowType_B_With_AddCapital = 'N';
-        [DataMember]
-        public char IsShowType_B_With_AddCapital {
-            get {
-                if (ShowType == "B" && TranType == "ADDCAPITAL") {
-                    _IsShowType_B_With_AddCapital = 'Y';
-                }
-                return _IsShowType_B_With_AddCapital;
-            }
-            set {
-                _IsShowType_B_With_AddCapital = value;
+                _IsExistedRefNo = value;
             }
         }
     }

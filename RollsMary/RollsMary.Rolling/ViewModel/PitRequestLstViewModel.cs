@@ -538,8 +538,7 @@ namespace RollsMary.Rolling.ViewModel {
                                                              item.RecStatus,
                                                              item.RowID,
                                                              item.IsAccessAgentSummary,
-                                                             item.IsShowType_A_With_AddCapital,
-                                                             item.IsShowType_B_With_AddCapital
+                                                             item.IsExistedRefNo
                                                          } into x
                                                          select new PitTicketItemModel_WorkStart {
                                                              TicketNumber = x.Key.TicketNumber,
@@ -572,8 +571,7 @@ namespace RollsMary.Rolling.ViewModel {
                                                              RecStatus = x.Key.RecStatus,
                                                              RowID = x.Key.RowID,
                                                              IsAccessAgentSummary = x.Key.IsAccessAgentSummary,
-                                                             IsShowType_A_With_AddCapital = x.Key.IsShowType_A_With_AddCapital,
-                                                             IsShowType_B_With_AddCapital = x.Key.IsShowType_B_With_AddCapital
+                                                             IsExistedRefNo = x.Key.IsExistedRefNo
                                                          };
                             List<PitListItem> _lst_WorkStart = new List<PitListItem>();
 
@@ -702,53 +700,40 @@ namespace RollsMary.Rolling.ViewModel {
                     }
 
                     if (pParam.bType == "ONPROGRESS") {
-
-
-                        //Save_Data(_rt);
-
-                        switch (_pitReqData.ShowType) {
-                            //case "DEPOSIT":
-                            //case "WITHDRAWAL":
-                            //case "TRANSFER":
-                            //    // Call 綜合理財
-                            //    Call_FinancialCentre(_pitReqData);
-                            //    break;
-
-                            case "A":
-                                // Call 一條龍
-                                if (!string.IsNullOrEmpty(_pitReqData.ATARefNo)) {
-                                    Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.EDIT, _pitReqData.ATARefNo);
+                        if (!string.IsNullOrEmpty(_pitReqData.ATARefNo)) {
+                            Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.EDIT, _pitReqData.ATARefNo);
+                        } else if (!string.IsNullOrEmpty(_pitReqData.BTARefNo)) {
+                            GetBPlayTranDtlRt _rtBPlay = new GetBPlayTranDtlRt() {
+                                pRowID = null,
+                                pAgentCodeIn = null,
+                                pBPlayTranRefNo = _pitReqData.BTARefNo,
+                                pStartDate = null,
+                                pEndDate = null,
+                                pSettleDate = null,
+                                pStatusBPlay = null,
+                                pGameSite = 0,
+                                pRollTranYearMth = "",
+                                pLineGrp = "",
+                                pCageCodeIn = ""
+                            };
+                            GetBPlayTranDtlRp _rpBPlay = _repository.GetBPlayTranDtl(_rtBPlay);
+                            if (_rpBPlay.msg == "OK") {
+                                if (_rpBPlay.wRecordCount > 0) {
+                                    GetBPlayTranDtlResult _pRecord = _rpBPlay.wLst.FirstOrDefault();
+                                    CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _pRecord.wRefNo, pCapitalType = _pRecord.wCapitalType, pCapLimit = _pRecord.wCapLimit ?? 'N', pBPlayRollSource = _pRecord.wRollSource, bActionType = ActionType.EDIT, pRateType = _pRecord.wRateType }, new BPlayModel() { bRowID = _pRecord.RowID, bRefNo = _pRecord.wRefNo, pBPlayTranRID = _pRecord.wBPlayTranRID }, ActionType.EDIT);
                                 } else {
-                                    Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.INSERT, _pitReqData.ATARefNo);
+                                    CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = _pitReqData.AgentCodeIn, wCapital = _pitReqData.Amt ?? 0, wCurrCode = _pitReqData.CurrCode }, ActionType.INSERT);
                                 }
-                                break;
-                            case "B":
-                                //Call B數管理
-                                if (!string.IsNullOrEmpty(_pitReqData.BTARefNo) && _pitReqData.TranType == "ADDCAPITAL") {
-                                    GetBPlayTranDtlRt _rtBPlay = new GetBPlayTranDtlRt() {
-                                        pRowID = null,
-                                        pAgentCodeIn = null,
-                                        pBPlayTranRefNo = _pitReqData.BTARefNo,
-                                        pStartDate = null,
-                                        pEndDate = null,
-                                        pSettleDate = null,
-                                        pStatusBPlay = null,
-                                        pGameSite = 0,
-                                        pRollTranYearMth = "",
-                                        pLineGrp = "",
-                                        pCageCodeIn = ""
-                                    };
-                                    GetBPlayTranDtlRp _rpBPlay = _repository.GetBPlayTranDtl(_rtBPlay);
-                                    if (_rpBPlay.msg == "OK") {
-                                        if (_rpBPlay.wRecordCount > 0) {
-                                            GetBPlayTranDtlResult _pRecord = _rpBPlay.wLst.FirstOrDefault();
-                                            CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _pRecord.wRefNo, pCapitalType = _pRecord.wCapitalType, pCapLimit = _pRecord.wCapLimit ?? 'N', pBPlayRollSource = _pRecord.wRollSource, bActionType = ActionType.EDIT, pRateType = _pRecord.wRateType }, new BPlayModel() { bRowID = _pRecord.RowID, bRefNo = _pRecord.wRefNo, pBPlayTranRID = _pRecord.wBPlayTranRID }, ActionType.EDIT);
-                                        } else {
-                                            CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = _pitReqData.AgentCodeIn, wCapital = _pitReqData.Amt ?? 0, wCurrCode = _pitReqData.CurrCode }, ActionType.INSERT);
-                                        }
-                                    }
+                            }
+                        } else if (string.IsNullOrEmpty(_pitReqData.ATARefNo) && string.IsNullOrEmpty(_pitReqData.BTARefNo)) {
+                            switch (_pitReqData.ShowType) {
+                                case "A":
+                                    // Call 一條龍
+                                    Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.INSERT, _pitReqData.ATARefNo);
+                                    break;
+                                case "B":
+                                    //Call B數管理
 
-                                } else {
                                     CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() {
                                         bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT
                                     }, new BPlayModel {
@@ -758,22 +743,9 @@ namespace RollsMary.Rolling.ViewModel {
                                         wPitRequestRID = _pitReqData.RowID ?? 0
                                     },
                                         ActionType.INSERT);
-                                }
-                                break;
 
-                                //case "PAYCOMM":
-                                //    _rt.pCompNo = LoginInfo.wCompNo;
-                                //    _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
-                                //    _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
-                                //    _rt.pAction = "C";
-                                //    _rt.pSettleUUID = "";
-                                //    _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
-
-                                //    Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                                //        bActionType = ActionType.UPDATE,
-                                //        bData = _rt
-                                //    });
-                                //    break;
+                                    break;
+                            }
                         }
 
                     } else if (pParam.bType == "ONAROLLING") {
@@ -827,7 +799,15 @@ namespace RollsMary.Rolling.ViewModel {
                     _rt.pUpdBy = base.UpdateUserRid ?? 0;
                 }
                 if (_rt.pAction == "W" || _rt.pUpdBy == base.UpdateUserRid) {
-                    Save_Data(_rt);
+                    if (_rt.pAction == "I") {
+                        if (PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.UpdBy == base.UpdateUserRid && q.RecStatus == 'I').Count() == 0) {
+                            Save_Data(_rt);
+                        } else {
+                            ShowMessage(DialogType.WarningConfirm, Lang.txtMsgHavingItemInProgress);
+                        }
+                    } else {
+                        Save_Data(_rt);
+                    }
                 } else {
                     ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
                 }
@@ -988,13 +968,12 @@ namespace RollsMary.Rolling.ViewModel {
                     _rt.pSettleUUID = "";
                     _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
                     _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
-
-
                     Check_ActionCodeProcess("UPDATE", new ModelBase() {
                         bActionType = ActionType.UPDATE,
                         bData = _rt
                     });
                     LoadData();
+
                 } else {
                     if (((GetPitRequestListResult)pData).IsAccessAgentSummary) {
                         Check_ActionCodeProcess("UPDATE", new ModelBase() {
@@ -1046,7 +1025,7 @@ namespace RollsMary.Rolling.ViewModel {
                     bType = "ONAROLLING",
                 });
             } else {
-                ShowMessage(DialogType.WarningConfirm, "請先去查數易先");
+                ShowMessage(DialogType.WarningConfirm, Lang.txtMsgGoToAgentSummaryMainViewFirst);
             }
 
         }
@@ -1060,7 +1039,7 @@ namespace RollsMary.Rolling.ViewModel {
                     bType = "ONBROLLING"
                 });
             } else {
-                ShowMessage(DialogType.WarningConfirm, "請先去查數易先");
+                ShowMessage(DialogType.WarningConfirm, Lang.txtMsgGoToAgentSummaryMainViewFirst);
             }
 
         }
@@ -1435,7 +1414,6 @@ namespace RollsMary.Rolling.ViewModel {
         public char? RecStatus { get; set; }
         public long? RowID { get; set; }
         public bool IsAccessAgentSummary { get; set; }
-        public char IsShowType_A_With_AddCapital { get; set; }
-        public char IsShowType_B_With_AddCapital { get; set; }
+        public char IsExistedRefNo { get; set; }
     }
 }

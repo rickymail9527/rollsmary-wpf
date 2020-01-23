@@ -33299,4 +33299,7 @@
   <data name="txtMsgGoToAgentSummaryMainViewFirst" xml:space="preserve">
     <value>請先去查數易先</value>
   </data>
+  <data name="txtMsgHavingItemInProgress" xml:space="preserve">
+    <value>目前有請求處理中</value>
+  </data>
 </root>
