@@ -44089,6 +44089,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 目前有請求處理中.
+        /// </summary>
+        public static string txtMsgHavingItemInProgress {
+            get {
+                return ResourceManager.GetString("txtMsgHavingItemInProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 轉碼組合不存在.
         /// </summary>
         public static string txtMsgIncorrectRollCombo {
