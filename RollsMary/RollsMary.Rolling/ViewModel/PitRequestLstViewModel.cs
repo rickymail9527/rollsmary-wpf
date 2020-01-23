@@ -749,7 +749,15 @@ namespace RollsMary.Rolling.ViewModel {
                                     }
 
                                 } else {
-                                    CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = _pitReqData.AgentCodeIn, wCapital = _pitReqData.Amt ?? 0, wCurrCode = _pitReqData.CurrCode }, ActionType.INSERT);
+                                    CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() {
+                                        bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT
+                                    }, new BPlayModel {
+                                        bAgentCodeIn = _pitReqData.AgentCodeIn,
+                                        wCapital = _pitReqData.Amt ?? 0,
+                                        wCurrCode = _pitReqData.CurrCode,
+                                        wPitRequestRID = _pitReqData.RowID ?? 0
+                                    },
+                                        ActionType.INSERT);
                                 }
                                 break;
 
