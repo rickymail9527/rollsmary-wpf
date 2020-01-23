@@ -6645,6 +6645,7 @@ namespace RollsMary.Queue.Infos {
 
                 try {
                     using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                        dc.CommandTimeout = 300;
                         dc.SetSMSQueProcsPitTran10MLoss(pRowID, pUUID, ref pErrCode, ref ErrMsg);
                     }
                 } catch (Exception _ex) {
