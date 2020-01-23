@@ -1700,17 +1700,17 @@ namespace RollsMary.WebAPI.POKER.Info {
                     //_rp.msg = _errMsg;
                     //string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
                     List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
-                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "SET", 0, ref _errCode, ref _errMsg).ToList();
+                    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+                    var stringChars = new char[5];
+                    var random = new Random();
+
+                    for (int i = 0; i < stringChars.Length; i++) {
+                        stringChars[i] = chars[random.Next(chars.Length)];
+                    }
+
+                    var finalString = new String(stringChars);
+                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "SET", 0, finalString, ref _errCode, ref _errMsg).ToList();
                     if (_lst.Count > 0) {
-                        var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-                        var stringChars = new char[5];
-                        var random = new Random();
-
-                        for (int i = 0; i < stringChars.Length; i++) {
-                            stringChars[i] = chars[random.Next(chars.Length)];
-                        }
-
-                        var finalString = new String(stringChars);
 
                         _rp.CaptchaCode = Convert.ToBase64String(GenerateImage2(finalString));
                         _rp.CaptchaToken = "";
@@ -1773,12 +1773,14 @@ namespace RollsMary.WebAPI.POKER.Info {
 
                     var finalString = new String(stringChars);
 
+                    _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "UPDATE", 0, finalString, ref _errCode, ref _errMsg).ToList();
+
                     // string base64String = Convert.ToBase64String(GenerateImage2(finalString));
 
                     _rp.CaptchaCode = Convert.ToBase64String(GenerateImage2(finalString));
                     _rp.CaptchaToken = "";
                     _rp.VerificationCode = finalString;
-                    _rp.TPWD = 804304;
+                    _rp.TPWD = 0;
                 }
             } catch (Exception _ex) {
                 _rp.code = "999";
@@ -1803,7 +1805,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                     _dc.CommandTimeout = 45;
                     //string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
                     List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
-                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "CHECK", pRt.TPWD, ref _errCode, ref _errMsg).ToList();
+                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "CHECK", pRt.TPWD,pRt.VerificationCode, ref _errCode, ref _errMsg).ToList();
                     if (_lst.Count() > 0) {
                         _rp.Message = "Success";
                         _rp.StatusCode = 200;
@@ -2207,7 +2209,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "SET", 0, 0, null, ref _errCode, ref _errMsg).ToList();
                     } else if (!string.IsNullOrEmpty(pRt.OPT)) {
                         List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
-                        _lst = _dc.SetProcessPokerOTP(0, _tokenInfo.TelCode, _tokenInfo.Tel, "CHECK", Convert.ToInt32(pRt.OPT), ref _errCode, ref _errMsg).ToList();
+                        _lst = _dc.SetProcessPokerOTP(0, _tokenInfo.TelCode, _tokenInfo.Tel, "CHECK", Convert.ToInt32(pRt.OPT),pRt.Captcha, ref _errCode, ref _errMsg).ToList();
                         if (_lst.Count() > 0) {
                             _loginValid = true;
                             _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "SET", 0, 0, null, ref _errCode, ref _errMsg).ToList();
@@ -2449,7 +2451,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                     TokenInfo _tokenInfo = _token.DecodeToken(_authorization.Replace("Bearer ", ""));
 
                     //var _tel = _tokenInfo.TelCode + "-" + _tokenInfo.Tel;
-                    _lst = _dc.SetProcessPokerOTP(0, _tokenInfo.TelCode, _tokenInfo.Tel, "SET", 0, ref _errCode, ref _errMsg).ToList();
+                    _lst = _dc.SetProcessPokerOTP(0, _tokenInfo.TelCode, _tokenInfo.Tel, "SET", 0, "", ref _errCode, ref _errMsg).ToList();
 
                     if (_lst.Count > 0) {
                         _rp.OPT = _lst.FirstOrDefault().OneTimePassword ?? 0;
