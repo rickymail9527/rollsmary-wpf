@@ -579,6 +579,15 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentList);
 			return ((ISingleResult<SUN_GetAgentFollowerResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUN_SyncAccountStatus")]
+		public ISingleResult<SUN_SyncAccountStatusResult> SUN_SyncAccountStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SUN_SyncAccountStatusResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUN_GetAgentActiveRankResult
@@ -22268,6 +22277,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
 				if ((this._wMainFollower != value))
 				{
 					this._wMainFollower = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_SyncAccountStatusResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SUN_SyncAccountStatusResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

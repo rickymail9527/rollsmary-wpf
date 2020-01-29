@@ -6,6 +6,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
@@ -39,6 +40,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         public static string __cs_rpt = ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryRptConnectionString"].ConnectionString;
         public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+        public static string __cs_sunerp = ConfigurationManager.ConnectionStrings["SUNERPConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPConnectionString"].ConnectionString;
         public static string __cs_api_sunerp = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
         public static string __cs_rpt_sunerp = ConfigurationManager.ConnectionStrings["SUNERPRptConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPRptConnectionString"].ConnectionString;
         //private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
@@ -50,6 +52,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public SUNDataContext _dc_api_sunerp = new SUNDataContext(__cs_api_sunerp);
         public SUNDataContext _dc_rpt_sunerp = new SUNDataContext(__cs_rpt_sunerp);
 
+        public SUN_SUNERPDataContext _dc_sun_sunerp = new SUN_SUNERPDataContext(__cs_sunerp);
         public SUN_SUNERPDataContext _dc_api_sun_sunerp = new SUN_SUNERPDataContext(__cs_api_sunerp);
         public SUN_SUNERPDataContext _dc_rpt_sun_sunerp = new SUN_SUNERPDataContext(__cs_rpt_sunerp);
 
@@ -1438,6 +1441,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
 
+            return _rtn;
+        }
+        //2019-12-13 OP#35685,一熊API特批會籍解凍狀態sync過mary
+        //1.1.1 Sync Account Status(一熊戶口同步特批會籍解凍狀態)
+        [HttpPost]
+        public RequestRtn SyncAccountStatus(string pData) {
+            RequestRtn _rtn = new RequestRtn();
+            string __errMsg = String.Empty;
+            int? __errCode = 0;
+            string _pBaseJson = string.Empty;
+            bool _isValid = true;
+            try {
+                if (_isValid) {
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = "",
+                        NonceToken = "",
+                        LastUpdDT = ""
+                    };
+                    _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                    _dc.SUN_SyncAccountStatus(_pBaseJson, pData, 'N', ref __errCode, ref __errMsg);
+                    if (__errCode != 0) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += __errMsg;
+                    } else {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg = "";
+                    }
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
             return _rtn;
         }
 
@@ -4162,7 +4196,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 _rtn.wAgentCodeIn = result.wAgentCodeIn;
                                 _rtn.wAgentCode = result.wAgentCode;
                                 _rtn.wAgentName = result.wCName;
-                                _rtn.wCode = 1;
+                                _rtn.wCode = 0;
                                 _rtn.wSuccess = true;
                                 _rtn.wMessage = "Success";
                             } else {
@@ -4390,7 +4424,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         try {
 
-                            _rtn.result = _dc_api_sun_sunerp.SUN_SetCreditControlNotice("{}", json, 10, 'Y', ref ErrCode, ref pMsg).ToList();
+                            _rtn.result = _dc_sun_sunerp.SUN_SetCreditControlNotice("{}", json, 10, 'Y', ref ErrCode, ref pMsg).ToList();
 
 
                             if (ErrCode == 0) {

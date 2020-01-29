@@ -118,6 +118,9 @@
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
+    <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
     <Compile Include="Global\Constants\DocumentStatus.cs" />
     <Compile Include="Global\Constants\CreditApplicationStatus.cs" />
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
@@ -177,9 +180,11 @@
     <Compile Include="Global\Constants\DocumentType.cs" />
     <Compile Include="Global\Constants\LookupType.cs" />
     <Compile Include="Global\Constants\IsNew.cs" />
+    <Compile Include="Global\Constants\NonStandardLossNotice.cs" />
     <Compile Include="Global\Constants\RecordStatus.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
     <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
     <Compile Include="Global\OptionLst\HighDepositLvlOptLst.cs" />
@@ -1707,9 +1712,7 @@
     <Resource Include="Resources\Images\Calendar_Car.png" />
     <Resource Include="Resources\Images\Calendar_Complaints.png" />
     <Resource Include="Resources\Images\Calendar_Contact.png" />
-    <Resource Include="Resources\Images\Calendar_Flight.png" />
     <Resource Include="Resources\Images\Calendar_Gift.png" />
-    <Resource Include="Resources\Images\Calendar_Hotel.png" />
     <Resource Include="Resources\Images\Calendar_In.png" />
     <Resource Include="Resources\Images\Calendar_On.png" />
     <Resource Include="Resources\Images\Calendar_OnFloor.png" />
@@ -1876,8 +1879,44 @@
     <Resource Include="Resources\Images\Card_S02.jpg" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-consume%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-consume%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-consume.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-down-arrow-light-blue.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-Dropdown-Blue.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Advice.png" />
+    <Resource Include="Resources\Images\Calendar_Ferry.png" />
+    <Resource Include="Resources\Images\Calendar_Gaming.png" />
+    <Resource Include="Resources\Images\Calendar_Helicopter.png" />
+    <Resource Include="Resources\Images\Calendar_Poker.png" />
+    <Resource Include="Resources\Images\Calendar_Request.png" />
+    <Resource Include="Resources\Images\Calendar_Restaurant.png" />
+    <Resource Include="Resources\Images\Calendar_Star.png" />
+    <Resource Include="Resources\Images\Calendar_Ticket.png" />
+    <Resource Include="Resources\Images\Calendar_Train.png" />
+    <Resource Include="Resources\Images\Calendar_Vip.png" />
+    <Resource Include="Resources\Images\Calendar_Yacht.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-inprogress-agent_activity_mark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-up-arrow-light-blue.png" />
+  </ItemGroup>
+  <ItemGroup>
     <Resource Include="Resources\Images\Card_G02.jpg" />
     <Resource Include="Resources\Images\Card_G04.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Flight.png" />
+    <Resource Include="Resources\Images\Calendar_Hotel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\ChipReceipt2.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

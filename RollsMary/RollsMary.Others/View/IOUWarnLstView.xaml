@@ -82,13 +82,14 @@
                         <GridViewColumn Header="{x:Static lang:Lang.global_AuthIdentityOWNER}"
                                                 DisplayMemberBinding="{Binding wAgentCName}"
                                                 />
-                        <GridViewColumn Header="{x:Static lang:Lang.wTelSMS}">
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.wTelSMS}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wTelSMS}" MinWidth="300" TextWrapping="Wrap" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtTtlExpireOutstanding}"
                                                 DisplayMemberBinding="{Binding wShowOverDue}"
                                                 />

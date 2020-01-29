@@ -93,6 +93,11 @@
         public const string Other = "OTHER";
 
         /// <summary>
+        /// Other
+        /// </summary>
+        public const string MaryOther = "MARYOTHER";
+
+        /// <summary>
         /// Telebet
         /// </summary>
         public const string Telebet = "TELEBET";

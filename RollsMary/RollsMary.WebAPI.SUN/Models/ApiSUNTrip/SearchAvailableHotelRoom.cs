@@ -53,6 +53,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNTrip {
             [XmlAttribute]
             public long RowID { get; set; }
 
+            [JsonProperty("date")]
+            [XmlAttribute]
+            public string wDate { get; set; }
+
             [JsonProperty("isAvailable")]
             [XmlAttribute]
             public string wIsEnabled { get; set; }

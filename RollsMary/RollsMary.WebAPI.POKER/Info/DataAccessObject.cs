@@ -13,7 +13,11 @@ using RollsMary.WebAPI.POKER.Models.ResponseModels;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Drawing;
+using System.Drawing.Text;
+using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
 using System.Web;
@@ -344,7 +348,8 @@ namespace RollsMary.WebAPI.POKER.Info {
                                 UpdDT = item.UpdDT,
                                 AgentCodeIn = item.AgentCodeIn,
                                 AgentRecStage = Convert.ToString(__mapping.ReturnToPokerOption("RecStage", item.AgentRecStage, "PokerTranAgent")),
-                                TableType = item.TableType
+                                TableType = item.TableType,
+                                GameType = item.GameType
                             });
                         }
                     }
@@ -553,6 +558,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                             _rtn.UpdByCName = String.IsNullOrEmpty(_result.UpdByCName) ? "" : _result.UpdByCName;
                             _rtn.UpdDT = _result.UpdDT;
                             _rtn.TableType = _result.TableType;
+                            _rtn.GameType = _result.GameType;
                         }
                         if (_resultLst.Count() > 0) {
                             foreach (GetPokerTranAgentLstResult item in _resultLst) {
@@ -659,6 +665,7 @@ namespace RollsMary.WebAPI.POKER.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
+            long? _returnPokerTranRID = 0;
             if (string.IsNullOrEmpty(pRt.CageCodeIn) /*|| pRt.TableRID == 0*/) {
                 _rp.code = "994";
                 _rp.msg = __errorLst.GetErrorMsgByCode(_rp.code);
@@ -702,7 +709,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                             pXMLPlayer = XElement.Parse(_pXMLPlayerStr);
                         }
                         List<SetProcessPokerTranResult> _lst = new List<SetProcessPokerTranResult>();
-                        _lst = _dc.SetProcessPokerTran(pXMLPoker, pXMLPlayer, 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                        _lst = _dc.SetProcessPokerTran(pXMLPoker, pXMLPlayer, 0, 0, null, ref _errCode, ref _errMsg, ref _returnPokerTranRID).ToList();
                         _rp.code = _errCode.ToString();
                         _rp.msg = _errMsg;
                     }
@@ -1243,15 +1250,18 @@ namespace RollsMary.WebAPI.POKER.Info {
                         XElement __pXMLPokerTranAgent = null;
                         XElement __pXMLChipAmt = null;
                         XElement __pXMLTableChipAmt = null;
+                        XElement __pXMLContact = null;
 
                         string __pXMLPokerTranAgentStr = "";
                         string __pXMLChipAmtStr = "";
                         string __pXMLTableChipAmtStr = "";
+                        string __pXMLContactStr = "";
 
                         List<SetProcessPokerTranAgentItem> __PokerTranAgentList = new List<SetProcessPokerTranAgentItem>();
                         SetProcessPokerTranAgentItem __PokerTranAgent = new SetProcessPokerTranAgentItem();
                         List<AmtItem> __ChipAmtList = new List<AmtItem>();
                         List<AmtItem> __TableChipAmtList = new List<AmtItem>();
+                        List<ContactItem> __ContactList = new List<ContactItem>();
 
                         if (pRt != null) {
                             __PokerTranAgent.PokerTranAgentRollRID = pRt.PokerTranAgentRollRID;
@@ -1298,8 +1308,17 @@ namespace RollsMary.WebAPI.POKER.Info {
                             __pXMLTableChipAmt = XElement.Parse(__pXMLTableChipAmtStr);
                         }
 
+                        if (pRt.ContactLst != null) {
+                            pRt.ContactLst.ForEach(q => q.CustRID = __PokerTranAgent.CustRid);
+                            pRt.ContactLst.ForEach(q => q.VoidBy = __PokerTranAgent.UpdBy);
+                            pRt.ContactLst.ForEach(q => q.VoidDT = __PokerTranAgent.UpdDT);
+
+                            __pXMLContactStr = Transform.ToXML<ContactItem>(pRt.ContactLst).InnerXml;
+                            __pXMLContact = XElement.Parse(__pXMLContactStr);
+                        }
+
                         List<SetProcessPokerTranAgentResult> _lst = new List<SetProcessPokerTranAgentResult>();
-                        _lst = _dc.SetProcessPokerTranAgent(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.TableRID, __RecStage, __pXMLPokerTranAgent, __pXMLChipAmt, __pXMLTableChipAmt, 0, 0, ref _errCode, ref _errMsg).ToList();
+                        _lst = _dc.SetProcessPokerTranAgent(pRt.PokerTranRID, pRt.PokaiAppRID, pRt.TableRID, pRt.NewTableRID, __RecStage, __pXMLPokerTranAgent, __pXMLChipAmt, __pXMLTableChipAmt, __pXMLContact, 0, 0, ref _errCode, ref _errMsg).ToList();
                         _rp.code = _errCode.ToString();
                         _rp.msg = _errMsg;
                     }
@@ -1308,9 +1327,6 @@ namespace RollsMary.WebAPI.POKER.Info {
                     _rp.msg = _ex.Message;
                 }
             }
-
-
-
             Logging("set_process_poker_tran_agent", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
@@ -1682,8 +1698,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                     //_rp.RollTranNo = _lst.Select(s => s.RollTranNo).FirstOrDefault();
                     //_rp.code = _errCode.ToString();
                     //_rp.msg = _errMsg;
+                    //string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
                     List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
-                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, "SET", 0, ref _errCode, ref _errMsg).ToList();
+                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "SET", 0, ref _errCode, ref _errMsg).ToList();
                     if (_lst.Count > 0) {
                         var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
                         var stringChars = new char[5];
@@ -1694,6 +1711,9 @@ namespace RollsMary.WebAPI.POKER.Info {
                         }
 
                         var finalString = new String(stringChars);
+
+                        _rp.CaptchaCode = Convert.ToBase64String(GenerateImage2(finalString));
+                        _rp.CaptchaToken = "";
                         _rp.VerificationCode = finalString;
                         _rp.TPWD = _lst.FirstOrDefault().OneTimePassword ?? 0;
                         string _smsResultMsg = "";
@@ -1752,6 +1772,11 @@ namespace RollsMary.WebAPI.POKER.Info {
                     }
 
                     var finalString = new String(stringChars);
+
+                    // string base64String = Convert.ToBase64String(GenerateImage2(finalString));
+
+                    _rp.CaptchaCode = Convert.ToBase64String(GenerateImage2(finalString));
+                    _rp.CaptchaToken = "";
                     _rp.VerificationCode = finalString;
                     _rp.TPWD = 804304;
                 }
@@ -1776,14 +1801,23 @@ namespace RollsMary.WebAPI.POKER.Info {
             try {
                 using (POKERDataContext _dc = new POKERDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
+                    //string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
+                    List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
+                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "CHECK", pRt.TPWD, ref _errCode, ref _errMsg).ToList();
+                    if (_lst.Count() > 0) {
+                        _rp.Message = "Success";
+                        _rp.StatusCode = 200;
+                    } else {
+                        _rp.Message = "Failed";
+                        _rp.StatusCode = 201;
+
+                    }
                     //List<SetPokerRollingCardResult> _lst = new List<SetPokerRollingCardResult>();
                     //_lst = _dc.SetPokerRollingCard(pRt.AgentCodeIn, pRt.MainCompNo, pRt.CageCodeIn, pRt.CompNo, pRt.UpdBy, ref _errCode, ref _errMsg).ToList();
 
                     //_rp.RollTranNo = _lst.Select(s => s.RollTranNo).FirstOrDefault();
                     //_rp.code = _errCode.ToString();
                     //_rp.msg = _errMsg;
-                    _rp.Message = "Success";
-                    _rp.StatusCode = 200;
                 }
             } catch (Exception _ex) {
                 _rp.code = "999";
@@ -1830,7 +1864,7 @@ namespace RollsMary.WebAPI.POKER.Info {
         }
 
 
-        //4.6 set_new_login_password
+        //4.6 updatePassword
         public ResetPasswordRp SetNewLoginPassword(SetNewLoginPasswordRt pRt) {
             ResetPasswordRp _rp = new ResetPasswordRp();
             DateTime _now = DateTime.UtcNow;
@@ -1869,7 +1903,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                 _rp.code = "999";
                 _rp.msg = _ex.Message;
             }
-            Logging("set_new_login_password", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            Logging("updatePassword", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
         }
 
@@ -1975,5 +2009,569 @@ namespace RollsMary.WebAPI.POKER.Info {
             }
         }
 
+        private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestHeader, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid) {
+            if (ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
+                string _elasticEndpoint = ConfigurationManager.AppSettings["ElasticSearchEndPoint"].ToString();
+                string _indexName = "rollsmary-webapi-poker-" + Utils.Now.ToString("yyyyMMdd");
+                Share.WebAPI.Models.APICallLoggingModel _log = new Share.WebAPI.Models.APICallLoggingModel() {
+                    RequestTimeUTC = pRequestTimeUTC,
+                    ClientIP = HttpContext.Current != null ? HttpContext.Current.Request.UserHostAddress : "",
+                    App = "POKER",
+                    Direction = Share.WebAPI.Models.LoggingDirection.IN,
+                    ApiName = pApiName,
+                    ClientRequestTime = new DateTime(1990, 1, 1),
+                    ResponseTimeUTC = DateTime.UtcNow,
+                    RequestHeader = pRequestHeader,
+                    RequestBody = pRequestBody,
+                    ResponseStatus = pResponseStatus,
+                    ResponseBody = pResponseBody,
+                    UserRID = pUserRid
+
+                };
+
+                Share.WebAPI.Helper.Utils.ElasticLoggingApiCall(_elasticEndpoint, _indexName, _log);
+            }
+        }
+
+        //4.7 mobile
+        public GetPokerPlayerByTelRp GetPokerPlayerByTel(GetPokerPlayerByTelRt pRt, HttpRequestMessage request) {
+            GetPokerPlayerByTelRp _rp = new GetPokerPlayerByTelRp();
+            string _requestHeader = "";
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            var _accept = request.Headers.GetValues("Accept").FirstOrDefault();
+            var _model = request.Headers.GetValues("X-Client-Model").FirstOrDefault();
+            var _version = request.Headers.GetValues("X-Client-Version").FirstOrDefault();
+            var _type = request.Headers.GetValues("X-Client-Type").FirstOrDefault();
+            var _build = request.Headers.GetValues("X-Client-Build").FirstOrDefault();
+            var _system = request.Headers.GetValues("X-Client-System").FirstOrDefault();
+            var _code = request.Headers.GetValues("X-Language-Code").FirstOrDefault();
+            var _client = request.Headers.GetValues("X-Client").FirstOrDefault();
+            var _clientSource = request.Headers.GetValues("X-Client-Source").FirstOrDefault();
+            var _clientSignature = request.Headers.GetValues("X-Client-Signature").FirstOrDefault();
+            var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
+            var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
+
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+                "X-Client-Model:" + _model + "\r\n" +
+                "X-Client-Version:" + _version + "\r\n" +
+                "X-Client-Type:" + _type + "\r\n" +
+                "X-Client-Build:" + _build + "\r\n" +
+                "X-Client-System:" + _system + "\r\n" +
+                "X-Language-Code:" + _code + "\r\n" +
+                "X-Client:" + _client + "\r\n" +
+                "X-Client-Source:" + _clientSource + "\r\n" +
+                "X-Client-Signature:" + _clientSignature + "\r\n" +
+                "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+                "X-Client-Nonce:" + _clientNonce + "\r\n";
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    var _tel = pRt.TelCode + "-" + pRt.Tel;
+                    var _captchaType = "";
+                    List<GetPokerLoginAccountLstResult> _lst = new List<GetPokerLoginAccountLstResult>();
+                    TokenHelper _token = new TokenHelper();
+
+                    List<SetProcessDeviceIdentityMappingResult> _lstByDeviceID = new List<SetProcessDeviceIdentityMappingResult>();
+                    List<SetProcessDeviceIdentityMappingRt> _lstByDeviceIDLst = new List<SetProcessDeviceIdentityMappingRt>();
+                    _lstByDeviceIDLst.Add(new SetProcessDeviceIdentityMappingRt() {
+                        IdentityType = "POKER",
+                        ReferTable = "",
+                        ReferRID = 0,
+                        Tel = pRt.Tel,
+                        DialCode = pRt.TelCode,
+                        Model = _model,
+                        DeviceID = _client,
+                        RecStatus = 'A',
+                        UpdBy = 0,
+                        UpdDt = DateTime.UtcNow.AddHours(8),
+                        CrtBy = 0,
+                        CrtTimestamp = DateTime.UtcNow.AddHours(8)
+                    });
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetProcessDeviceIdentityMappingRt>(_lstByDeviceIDLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "CHECK", 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                    if (_lstByDeviceID.Count() > 0) {
+                        _captchaType = "NONE";
+                    } else {
+                        _captchaType = "OPT";
+                    }
+                    _lst = _dc.GetPokerLoginAccountLst(_tel, "").ToList();
+                    if (_lst.Count > 0) {
+                        _rp = new GetPokerPlayerByTelRp() {
+                            ID = 0,
+                            Token = _token.GenToken(new TokenInfo { Tel = pRt.Tel, TelCode = pRt.TelCode, Source = pRt.Source, CreatedAt = DateTime.UtcNow.AddHours(8) }),
+                            IsTemporaryPassword = false,
+                            IsActive = true,
+                            IsResetPassword = false,
+                            User = null,
+                            BindUserCount = _lst.Count(),
+                            AuthID = null,
+                            AgentID = null,
+                            ActiveStatus = "A",
+                            ActiveCode = "",
+                            CaptchaType = _captchaType
+                        };
+                        _rp.code = "200";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = "999";
+                        _rp.msg = "Failed";
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+            Logging("mobile", _now, _requestHeader, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+
+        //4.8 login
+        public GetPokerLoginAccountRp GetPokerLoginAccount(GetPokerLoginAccountRt pRt, HttpRequestMessage request) {
+            GetPokerLoginAccountRp _rp = new GetPokerLoginAccountRp();
+            string _requestHeader = "";
+            DateTime _now = DateTime.UtcNow;
+            bool _loginValid = false;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            var _accept = request.Headers.GetValues("Accept").FirstOrDefault();
+            var _model = request.Headers.GetValues("X-Client-Model").FirstOrDefault();
+            var _version = request.Headers.GetValues("X-Client-Version").FirstOrDefault();
+            var _type = request.Headers.GetValues("X-Client-Type").FirstOrDefault();
+            var _build = request.Headers.GetValues("X-Client-Build").FirstOrDefault();
+            var _system = request.Headers.GetValues("X-Client-System").FirstOrDefault();
+            var _code = request.Headers.GetValues("X-Language-Code").FirstOrDefault();
+            var _client = request.Headers.GetValues("X-Client").FirstOrDefault();
+            var _clientSource = request.Headers.GetValues("X-Client-Source").FirstOrDefault();
+            var _clientSignature = request.Headers.GetValues("X-Client-Signature").FirstOrDefault();
+            var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
+            var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
+            var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
+
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+                "X-Client-Model:" + _model + "\r\n" +
+                "X-Client-Version:" + _version + "\r\n" +
+                "X-Client-Type:" + _type + "\r\n" +
+                "X-Client-Build:" + _build + "\r\n" +
+                "X-Client-System:" + _system + "\r\n" +
+                "X-Language-Code:" + _code + "\r\n" +
+                "X-Client:" + _client + "\r\n" +
+                "X-Client-Source:" + _clientSource + "\r\n" +
+                "X-Client-Signature:" + _clientSignature + "\r\n" +
+                "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+                "X-Client-Nonce:" + _clientNonce + "\r\n" +
+                "Authorization:" + _authorization + "\r\n"
+                ;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    TokenHelper _token = new TokenHelper();
+                    TokenInfo _tokenInfo = new TokenInfo();
+                    _tokenInfo = _token.DecodeToken(_authorization.Replace("Bearer ", ""));
+
+
+                    List<SetProcessDeviceIdentityMappingResult> _lstByDeviceID = new List<SetProcessDeviceIdentityMappingResult>();
+                    List<SetProcessDeviceIdentityMappingRt> _lstByDeviceIDLst = new List<SetProcessDeviceIdentityMappingRt>();
+                    _lstByDeviceIDLst.Add(new SetProcessDeviceIdentityMappingRt() {
+                        IdentityType = "POKER",
+                        ReferTable = "",
+                        ReferRID = 0,
+                        Tel = _tokenInfo.Tel,
+                        DialCode = _tokenInfo.TelCode,
+                        Model = _model,
+                        DeviceID = _client,
+                        RecStatus = 'A',
+                        UpdBy = 0,
+                        UpdDt = DateTime.UtcNow.AddHours(8),
+                        CrtBy = 0,
+                        CrtTimestamp = DateTime.UtcNow.AddHours(8)
+                    });
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetProcessDeviceIdentityMappingRt>(_lstByDeviceIDLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "CHECK", 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                    if (_lstByDeviceID.Count() > 0) {
+                        _loginValid = true;
+                    } else if (pRt.ActiveDevice) {
+                        _loginValid = true;
+                        _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "SET", 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                    } else if (!string.IsNullOrEmpty(pRt.OPT)) {
+                        List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
+                        _lst = _dc.SetProcessPokerOTP(0, _tokenInfo.TelCode, _tokenInfo.Tel, "CHECK", Convert.ToInt32(pRt.OPT), ref _errCode, ref _errMsg).ToList();
+                        if (_lst.Count() > 0) {
+                            _loginValid = true;
+                            _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "SET", 0, 0, null, ref _errCode, ref _errMsg).ToList();
+                        }
+                    }
+
+
+                    if (_loginValid) {
+                        List<UserItem> _tmpUsers = new List<UserItem>();
+                        var _tel = _tokenInfo.TelCode + "-" + _tokenInfo.Tel;
+                        List<GetPokerLoginAccountLstResult> _lst = new List<GetPokerLoginAccountLstResult>();
+                        _lst = _dc.GetPokerLoginAccountLst(_tel, pRt.Password).ToList();
+                        if (_lst.Count > 0) {
+                            foreach (GetPokerLoginAccountLstResult item in _lst) {
+                                _tmpUsers.Add(new UserItem() {
+                                    ID = item.RowID,
+                                    Status = "N",
+                                    MemberID = 0,
+                                    AgentType = item.AgentType,
+                                    AgentCode = item.AgentCode,
+                                    OldAgentCode = "",
+                                    AgentCodeIn = item.AgentCodeIn,
+                                    AgentCnName = item.AgentCName,
+                                    AgentEnName = item.AgentEName,
+                                    AccountTypeName = item.AccountTypeName,
+                                    AgentTiers = "",
+                                    CardNo = "",
+                                    Active = item.ActiveStatus == "A" ? true : false,
+                                    MobileID = 0,
+                                    IsResetPassword = false,
+                                    IsSame = false,
+                                    MatchDynamicPassword = false,
+                                    ActiveStatus = item.ActiveStatus,
+                                    Members = null
+                                });
+                            }
+
+                            _rp.ID = 0;
+                            _rp.Status = "N";
+                            _rp.Users = _tmpUsers;
+                            _tokenInfo.CreatedAt = DateTime.UtcNow.AddHours(8);
+                            _rp.Token = _token.GenToken(_tokenInfo);
+
+                            _rp.code = "200";
+                            _rp.msg = "Success";
+                        } else {
+                            _rp.code = "999";
+                            _rp.msg = "Failed";
+                        }
+                    } else {
+                        _rp.code = "999";
+                        _rp.msg = "Failed";
+                    }
+
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+            Logging("login", _now, _requestHeader, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+
+        //4.9 switchAccount
+        public GetPokerSwitchAccountInfoRp GetPokerSwitchAccountInfo(GetPokerSwitchAccountInfoRt pRt, HttpRequestMessage request) {
+            GetPokerSwitchAccountInfoRp _rp = new GetPokerSwitchAccountInfoRp();
+            string _requestHeader = "";
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            var _accept = request.Headers.GetValues("Accept").FirstOrDefault();
+            var _model = request.Headers.GetValues("X-Client-Model").FirstOrDefault();
+            var _version = request.Headers.GetValues("X-Client-Version").FirstOrDefault();
+            var _type = request.Headers.GetValues("X-Client-Type").FirstOrDefault();
+            var _build = request.Headers.GetValues("X-Client-Build").FirstOrDefault();
+            var _system = request.Headers.GetValues("X-Client-System").FirstOrDefault();
+            var _code = request.Headers.GetValues("X-Language-Code").FirstOrDefault();
+            var _client = request.Headers.GetValues("X-Client").FirstOrDefault();
+            var _clientSource = request.Headers.GetValues("X-Client-Source").FirstOrDefault();
+            var _clientSignature = request.Headers.GetValues("X-Client-Signature").FirstOrDefault();
+            var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
+            var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
+            var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
+
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+               "X-Client-Model:" + _model + "\r\n" +
+               "X-Client-Version:" + _version + "\r\n" +
+               "X-Client-Type:" + _type + "\r\n" +
+               "X-Client-Build:" + _build + "\r\n" +
+               "X-Client-System:" + _system + "\r\n" +
+               "X-Language-Code:" + _code + "\r\n" +
+               "X-Client:" + _client + "\r\n" +
+               "X-Client-Source:" + _clientSource + "\r\n" +
+               "X-Client-Signature:" + _clientSignature + "\r\n" +
+               "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+               "X-Client-Nonce:" + _clientNonce + "\r\n" +
+               "Authorization:" + _authorization + "\r\n"
+               ;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    TokenHelper _token = new TokenHelper();
+                    TokenInfo _tokenInfo = new TokenInfo();
+                    List<UserItem> _tmpUsers = new List<UserItem>();
+                    CurrentUserItem _tmpcurrUser = new CurrentUserItem();
+
+                    _tokenInfo = _token.DecodeToken(_authorization.Replace("Bearer ", ""));
+
+                    var _tel = _tokenInfo.TelCode + "-" + _tokenInfo.Tel;
+                    List<GetPokerLoginAccountLstResult> _lst = new List<GetPokerLoginAccountLstResult>();
+                    _lst = _dc.GetPokerLoginAccountLst(_tel, pRt.Password).ToList();
+                    if (_lst.Count > 0) {
+
+                        GetPokerLoginAccountLstResult _currentUser = _lst.Where(q => q.RowID == pRt.AgentID).FirstOrDefault();
+                        _tmpcurrUser = new CurrentUserItem() {
+                            ID = _currentUser.RowID,
+                            TgMemberID = 0,
+                            TgMemberNo = "",
+                            AcsID = _currentUser.AgentCodeIn,
+                            Sex = _currentUser.Sex,
+                            MemberID = 0,
+                            AgentType = _currentUser.AgentType,
+                            UserType = "",
+                            AgentCodeIn = _currentUser.AgentCodeIn,
+                            AgentCode = _currentUser.AgentCode,
+                            OldAgentCode = "",
+                            AgentCnName = _currentUser.AgentCName,
+                            AgentEnName = _currentUser.AgentEName,
+                            AvatarUrl = "",
+                            AccountTypeName = _currentUser.AccountTypeName,
+                            AgentTiers = "",
+                            CardNo = "",
+                            AuthID = null,
+                            Permissions = null,
+                            Albumbadge = 0,
+                            Chatbadge = 0,
+                            CanIvr = false,
+                            CanSetIvr = false,
+                            CanResetIvr = false
+                        };
+
+
+                        foreach (GetPokerLoginAccountLstResult item in _lst) {
+                            _tmpUsers.Add(new UserItem() {
+                                ID = item.RowID,
+                                Status = "N",
+                                MemberID = 0,
+                                AgentType = item.AgentType,
+                                AgentCode = item.AgentCode,
+                                OldAgentCode = "",
+                                AgentCodeIn = item.AgentCodeIn,
+                                AgentCnName = item.AgentCName,
+                                AgentEnName = item.AgentEName,
+                                AccountTypeName = item.AccountTypeName,
+                                AgentTiers = "",
+                                CardNo = "",
+                                Active = item.ActiveStatus == "A" ? true : false,
+                                MobileID = 0,
+                                IsResetPassword = false,
+                                IsSame = false,
+                                MatchDynamicPassword = false,
+                                ActiveStatus = item.ActiveStatus,
+                                Members = null
+                            });
+                        }
+
+                        _rp.ID = 0;
+                        _rp.Status = "N";
+                        _rp.Tel = _tokenInfo.Tel;
+                        _rp.TelCode = _tokenInfo.TelCode;
+                        _rp.ChatIdentifier = "";
+                        _rp.AccountType = "";
+                        _rp.AccreditActivity = "";
+                        _rp.CurrentAccount = _tmpcurrUser;
+                        _rp.Users = _tmpUsers;
+                        _tokenInfo.CreatedAt = DateTime.UtcNow.AddHours(8);
+                        _rp.Token = _token.GenToken(_tokenInfo);
+
+
+                        _rp.code = "200";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = "999";
+                        _rp.msg = "Failed";
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+            Logging("switchAccount", _now, _requestHeader, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+
+        //4.7 oneTimePassword
+        public GetOneTimePasswordRp GetOneTimePassword(HttpRequestMessage request) {
+            GetOneTimePasswordRp _rp = new GetOneTimePasswordRp();
+            string _requestHeader = "";
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            var _accept = request.Headers.GetValues("Accept").FirstOrDefault();
+            var _model = request.Headers.GetValues("X-Client-Model").FirstOrDefault();
+            var _version = request.Headers.GetValues("X-Client-Version").FirstOrDefault();
+            var _type = request.Headers.GetValues("X-Client-Type").FirstOrDefault();
+            var _build = request.Headers.GetValues("X-Client-Build").FirstOrDefault();
+            var _system = request.Headers.GetValues("X-Client-System").FirstOrDefault();
+            var _code = request.Headers.GetValues("X-Language-Code").FirstOrDefault();
+            var _client = request.Headers.GetValues("X-Client").FirstOrDefault();
+            var _clientSource = request.Headers.GetValues("X-Client-Source").FirstOrDefault();
+            var _clientSignature = request.Headers.GetValues("X-Client-Signature").FirstOrDefault();
+            var _clientTimestamp = request.Headers.GetValues("X-Client-Timestamp").FirstOrDefault();
+            var _clientNonce = request.Headers.GetValues("X-Client-Nonce").FirstOrDefault();
+            var _authorization = request.Headers.GetValues("Authorization").FirstOrDefault();
+
+            _requestHeader += "Accept:" + _accept + "\r\n" +
+               "X-Client-Model:" + _model + "\r\n" +
+               "X-Client-Version:" + _version + "\r\n" +
+               "X-Client-Type:" + _type + "\r\n" +
+               "X-Client-Build:" + _build + "\r\n" +
+               "X-Client-System:" + _system + "\r\n" +
+               "X-Language-Code:" + _code + "\r\n" +
+               "X-Client:" + _client + "\r\n" +
+               "X-Client-Source:" + _clientSource + "\r\n" +
+               "X-Client-Signature:" + _clientSignature + "\r\n" +
+               "X-Client-Timestamp:" + _clientTimestamp + "\r\n" +
+               "X-Client-Nonce:" + _clientNonce + "\r\n" +
+               "Authorization:" + _authorization + "\r\n"
+               ;
+
+            try {
+                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
+                    TokenHelper _token = new TokenHelper();
+                    TokenInfo _tokenInfo = _token.DecodeToken(_authorization.Replace("Bearer ", ""));
+
+                    //var _tel = _tokenInfo.TelCode + "-" + _tokenInfo.Tel;
+                    _lst = _dc.SetProcessPokerOTP(0, _tokenInfo.TelCode, _tokenInfo.Tel, "SET", 0, ref _errCode, ref _errMsg).ToList();
+
+                    if (_lst.Count > 0) {
+                        _rp.OPT = _lst.FirstOrDefault().OneTimePassword ?? 0;
+                        _rp.code = "200";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = _errCode.ToString();
+                        _rp.msg = _errMsg;
+                    }
+                }
+            } catch (Exception _ex) {
+                _rp.code = "999";
+                _rp.msg = _ex.Message;
+            }
+            Logging("oneTimePassword", _now, _requestHeader, "", JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
+            return _rp;
+        }
+
+        private byte[] GenerateImage2(string finalString) {
+            ////////////////////////
+            int iHeight = 80;
+            int iWidth = 190;
+
+            Random oRandom = new Random();
+
+            int[] aBackgroundNoiseColor = new int[] { 150, 150, 150 };
+            int[] aTextColor = new int[] { 0, 0, 0 };
+            int[] aFontEmSizes = new int[] { 20 };
+
+            string[] aFontNames = new string[]
+            {
+                "Comic Sans MS",
+                "Arial",
+                "Times New Roman",
+                "Georgia",
+                "Verdana",
+                "Geneva"
+            };
+            System.Drawing.FontStyle[] aFontStyles = new System.Drawing.FontStyle[]
+            {
+                System.Drawing.FontStyle.Bold,
+                System.Drawing.FontStyle.Italic,
+                System.Drawing.FontStyle.Regular,
+                System.Drawing.FontStyle.Strikeout,
+                System.Drawing.FontStyle.Underline
+            };
+            //HatchStyle[] aHatchStyles = new HatchStyle[]
+            //{
+            //    HatchStyle.BackwardDiagonal, HatchStyle.Cross,
+            //       HatchStyle.DashedDownwardDiagonal, HatchStyle.DashedHorizontal,
+            //    HatchStyle.DashedUpwardDiagonal, HatchStyle.DashedVertical,
+            //       HatchStyle.DiagonalBrick, HatchStyle.DiagonalCross,
+            //    HatchStyle.Divot, HatchStyle.DottedDiamond, HatchStyle.DottedGrid,
+            //       HatchStyle.ForwardDiagonal, HatchStyle.Horizontal,
+            //    HatchStyle.HorizontalBrick, HatchStyle.LargeCheckerBoard,
+            //       HatchStyle.LargeConfetti, HatchStyle.LargeGrid,
+            //    HatchStyle.LightDownwardDiagonal, HatchStyle.LightHorizontal,
+            //       HatchStyle.LightUpwardDiagonal, HatchStyle.LightVertical,
+            //    HatchStyle.Max, HatchStyle.Min, HatchStyle.NarrowHorizontal,
+            //       HatchStyle.NarrowVertical, HatchStyle.OutlinedDiamond,
+            //    HatchStyle.Plaid, HatchStyle.Shingle, HatchStyle.SmallCheckerBoard,
+            //       HatchStyle.SmallConfetti, HatchStyle.SmallGrid,
+            //    HatchStyle.SolidDiamond, HatchStyle.Sphere, HatchStyle.Trellis,
+            //       HatchStyle.Vertical, HatchStyle.Wave, HatchStyle.Weave,
+            //    HatchStyle.WideDownwardDiagonal, HatchStyle.WideUpwardDiagonal, HatchStyle.ZigZag
+            //};
+
+            //Get Captcha in Session
+            string sCaptchaText = finalString;
+
+            //Creates an output Bitmap
+            Bitmap oOutputBitmap = new Bitmap(iWidth, iHeight);
+            Graphics oGraphics = Graphics.FromImage(oOutputBitmap);
+            oGraphics.TextRenderingHint = TextRenderingHint.AntiAlias;
+
+            //Create a Drawing area
+            RectangleF oRectangleF = new RectangleF(0, 0, iWidth, iHeight);
+            System.Drawing.Brush oBrush = default(System.Drawing.Brush);
+
+            //Draw background (Lighter colors RGB 100 to 255)
+            ////oBrush = new HatchBrush(aHatchStyles[oRandom.Next
+            ////    (aHatchStyles.Length - 1)], System.Drawing.Color.FromArgb((oRandom.Next(100, 255)),
+            ////    (oRandom.Next(100, 255)), (oRandom.Next(100, 255))), System.Drawing.Color.White);
+            ////oGraphics.FillRectangle(oBrush, oRectangleF);
+
+            System.Drawing.Drawing2D.Matrix oMatrix = new System.Drawing.Drawing2D.Matrix();
+            int i = 0;
+            for (i = 0; i <= sCaptchaText.Length - 1; i++) {
+                oMatrix.Reset();
+                int iChars = sCaptchaText.Length;
+                int x = iWidth / (iChars + 1) * i;
+                int y = iHeight / 2;
+
+                //Rotate text Random
+                oMatrix.RotateAt(oRandom.Next(0, 0), new PointF(x, y));
+                oGraphics.Transform = oMatrix;
+
+                //Draw the letters with Random Font Type, Size and Color
+                oGraphics.DrawString
+                (
+                //Text
+                sCaptchaText.Substring(i, 1),
+                //Random Font Name and Style
+                new Font(aFontNames[oRandom.Next(aFontNames.Length - 1)],
+                   aFontEmSizes[oRandom.Next(aFontEmSizes.Length - 1)],
+                   aFontStyles[oRandom.Next(aFontStyles.Length - 1)]),
+                //Random Color (Darker colors RGB 0 to 100)
+                new SolidBrush(System.Drawing.Color.Red),
+                x,
+                y//oRandom.Next(10, 40)
+                );
+                oGraphics.ResetTransform();
+            }
+
+            MemoryStream oMemoryStream = new MemoryStream();
+            oOutputBitmap.Save(oMemoryStream, System.Drawing.Imaging.ImageFormat.Png);
+            byte[] oBytes = oMemoryStream.GetBuffer();
+
+            oOutputBitmap.Dispose();
+            oMemoryStream.Close();
+
+            return oBytes;
+        }
     }
 }

@@ -4,6 +4,7 @@ using RollsMary.WebAPI.POKER.Models;
 using RollsMary.WebAPI.POKER.Models.RequestModels;
 using RollsMary.WebAPI.POKER.Models.ResponseModels;
 using System.Collections.Generic;
+using System.Net.Http;
 using System.Web.Http;
 using System.Web.Http.Results;
 
@@ -365,6 +366,43 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
         public JsonResult<CheckAppChangeRp> CheckAppChange() {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.CheckAppChange();
+            return Json(_rp);
+        }
+
+        //4.7
+        [ActionName("mobile")]
+        [HttpPost]
+        public JsonResult<GetPokerPlayerByTelRp> GetPokerPlayerByTel([FromBody] GetPokerPlayerByTelRt pRt, HttpRequestMessage request) {
+
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerPlayerByTel(pRt, request);
+            return Json(_rp);
+        }
+
+        //4.8
+        [ActionName("login")]
+        [HttpPost]
+        public JsonResult<GetPokerLoginAccountRp> GetPokerLoginAccount([FromBody] GetPokerLoginAccountRt pRt, HttpRequestMessage request) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerLoginAccount(pRt, request);
+            return Json(_rp);
+        }
+
+        //4.9
+        [ActionName("switchAccount")]
+        [HttpPost]
+        public JsonResult<GetPokerSwitchAccountInfoRp> GetPokerSwitchAccountInfo([FromBody] GetPokerSwitchAccountInfoRt pRt, HttpRequestMessage request) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetPokerSwitchAccountInfo(pRt, request);
+            return Json(_rp);
+        }
+
+        //5.0
+        [ActionName("oneTimePassword")]
+        [HttpGet]
+        public JsonResult<GetOneTimePasswordRp> GetOneTimePassword(HttpRequestMessage request) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetOneTimePassword(request);
             return Json(_rp);
         }
     }

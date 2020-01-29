@@ -137,6 +137,18 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
             }
         }
 
+        private bool _IsAccessAgentSummary = false;
+        [DataMember]
+        public bool IsAccessAgentSummary {
+            get {
+                _IsAccessAgentSummary = false;
+                return _IsAccessAgentSummary;
+            }
+            set {
+                _IsAccessAgentSummary = value;
+            }
+        }
+
 
         private bool _CanConfirmIVR = true;
         [DataMember]
@@ -147,6 +159,77 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
             }
             set {
                 _CanConfirmIVR = value;
+            }
+        }
+
+        private string _ATARefNoWithCardCode = "";
+        [DataMember]
+        public string ATARefNoWithCardCode {
+            get {
+                if (!string.IsNullOrEmpty(ATARefNo)) {
+                    _ATARefNoWithCardCode = ATARefNo;
+                } else {
+                    _ATARefNoWithCardCode = "";
+                }
+                return _ATARefNoWithCardCode;
+            }
+            set {
+                _ATARefNoWithCardCode = value;
+            }
+        }
+
+        private string _OperateRemark = "";
+        [DataMember]
+        public string OperateRemark {
+            get {
+                _OperateRemark = Lang.global_txtChipTranTypeI + ": " + ReferNo + "\n"
+                                 + Lang.global_txtRemark + ": " + RequestRemark;
+                return _OperateRemark;
+            }
+            set {
+                _OperateRemark = value;
+            }
+        }
+
+        private string _RollingCard = "";
+        [DataMember]
+        public string RollingCard {
+            get {
+                if (!string.IsNullOrEmpty(CardCode)) {
+                    _RollingCard = AgentCodeInDisplay + CardCode;
+                }
+                return _RollingCard;
+            }
+            set {
+                _RollingCard = value;
+            }
+        }
+
+        private char _IsShowType_A_With_AddCapital = 'N';
+        [DataMember]
+        public char IsShowType_A_With_AddCapital {
+            get {
+                if (ShowType == "A" && TranType == "ADDCAPITAL") {
+                    _IsShowType_A_With_AddCapital = 'Y';
+                }
+                return _IsShowType_A_With_AddCapital;
+            }
+            set {
+                _IsShowType_A_With_AddCapital = value;
+            }
+        }
+
+        private char _IsShowType_B_With_AddCapital = 'N';
+        [DataMember]
+        public char IsShowType_B_With_AddCapital {
+            get {
+                if (ShowType == "B" && TranType == "ADDCAPITAL") {
+                    _IsShowType_B_With_AddCapital = 'Y';
+                }
+                return _IsShowType_B_With_AddCapital;
+            }
+            set {
+                _IsShowType_B_With_AddCapital = value;
             }
         }
     }

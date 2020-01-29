@@ -19,6 +19,7 @@ namespace RollsMary.Data.Infos.Core {
         private string connectionString = Properties.Settings.Default.RollsMaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string SUNERPRptConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
 
         public string HealthCheck() {
             try {
@@ -1215,6 +1216,21 @@ namespace RollsMary.Data.Infos.Core {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetHoldChipTranCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSMSDisplayTypeListResult> GetSMSDisplayTypeList(ref string pMsg) {
+            List<GetSMSDisplayTypeListResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(SUNERPRptConnectionString)) {
+                    //pRt.pToCurrCode = (string.IsNullOrEmpty(pRt.pToCurrCode)) ? "HKD" : (pRt.pToCurrCode == "*") ? "" : pRt.pToCurrCode;
+                    _rtnList = _dc.GetSMSDisplayTypeList().ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }

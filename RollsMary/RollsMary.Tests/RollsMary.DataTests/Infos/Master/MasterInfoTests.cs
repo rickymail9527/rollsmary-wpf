@@ -29,7 +29,9 @@ namespace RollsMary.Data.Infos.Master.Tests {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
                 UnitTest.Data.Repository.InitRepository("SUNERP");
                 UnitTest.Data.Repository.InitRepository("SUNERPRPT");
+                UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
                 
+
                 if (__testCaseList == null) {
                     __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "Master");
                 }

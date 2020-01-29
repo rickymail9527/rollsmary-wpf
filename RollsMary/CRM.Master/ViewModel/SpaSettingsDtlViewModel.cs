@@ -6,6 +6,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -280,15 +281,14 @@ namespace CRM.Master.ViewModel {
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 rp = __repository.SetSpaDetail(rt, ParamIn.bActionType);
 
-                if (!rp.msg.Equals("OK") && rp.msg.Contains("50001")) {
-                    string _msg = rp.msg.Replace("(50001)", "");
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Route Details ", ParamIn.bActionType.ToString(), _msg));
+                if (!rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Spa Details ", ParamIn.bActionType.ToString(), rp.msg));
                 } else {
                     Run_CloseCommand();
                 }
 
             } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Route Details ", ParamIn.bActionType.ToString(), ex.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Spa Details ", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
                 IsBusy = false;
             }
@@ -366,25 +366,20 @@ namespace CRM.Master.ViewModel {
         }
 
         private void LoadHotelList() {
+            var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
 
-            ObservableCollection<Option> _hotelList = new ObservableCollection<Option>();
-            GetHotelRt _rt = new GetHotelRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
+            var _rt = new GetHotelRt() {
+                pStatus = ' ',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            GetHotelRp _rp = __repository.GetHotel(_rt);
 
-            _hotelList.Add(new Option { Title = string.Empty, Key = " " });
-            if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
+            var _rp = __repository.GetHotel(_rt);
+            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Title));
 
-                foreach (GetHotel_MasterResult result in _rp.wLst)
-                    _hotelList.Add(new Option { Title = result.wHotelCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-            HotelLst = new ObservableCollection<Option>(from i in _hotelList orderby i.Title select i);
-
+            HotelLst = _hotelLst;
         }
     }
 

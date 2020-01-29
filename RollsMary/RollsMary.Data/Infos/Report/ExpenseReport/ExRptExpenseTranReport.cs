@@ -113,8 +113,8 @@ namespace RollsMary.Data.Infos.Report {
                     } else {
                         //_ws.Cells["M" + (_rowNum - 1).ToString()].Style.NumberFormat = "#,###.0;-#,###.0";
                         //_ws.Cells["M" + (_rowNum - 1).ToString()].Value = _agentExpTotal;
-                        _ws.Cells["U" + (_rowNum - 1).ToString()].Style.NumberFormat = "#,###.0;-#,###.0";
-                        _ws.Cells["U" + (_rowNum - 1).ToString()].Value = _agentExpTotal;
+                        _ws.Cells["T" + (_rowNum - 1).ToString()].Style.NumberFormat = "#,###.0;-#,###.0";
+                        _ws.Cells["T" + (_rowNum - 1).ToString()].Value = _agentExpTotal;
                         _agentExpTotal = (item.wAmount ?? 0);
                         _currentAgent = item.wAgentCodeIn;
                     }
@@ -158,16 +158,17 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["M" + _rowNumStr].Style.NumberFormat = "#,###.0;-#,###.0";
 
                     _ws.Cells["N" + _rowNumStr].Value = item.wCurCode;
-                    _ws.Cells["O" + _rowNumStr].Value = item.wAmount * (item.wFxRateHKD ?? 1);
+                    //OP#35370 消費管理報表刪除折算港幣欄位
+                    //_ws.Cells["O" + _rowNumStr].Value = item.wAmount * (item.wFxRateHKD ?? 1);
 
-                    _ws.Cells["P" + _rowNumStr].Value = (item.wVoucherDt == null) ? "" : ((DateTime)item.wVoucherDt).ToString(ConstantString.STR_DATE);
-                    _ws.Cells["Q" + _rowNumStr].Value = item.wRoomNo;
-                    _ws.Cells["R" + _rowNumStr].Value = item.wRemark;
-                    _ws.Cells["R" + _rowNumStr].Style.WrapText = true;
-                    _ws.Cells["S" + _rowNumStr].Value = item.wExtUpdBy;
-                    _ws.Cells["T" + _rowNumStr].Value = item.wUpdCName;
+                    _ws.Cells["O" + _rowNumStr].Value = (item.wVoucherDt == null) ? "" : ((DateTime)item.wVoucherDt).ToString(ConstantString.STR_DATE);
+                    _ws.Cells["P" + _rowNumStr].Value = item.wRoomNo;
+                    _ws.Cells["Q" + _rowNumStr].Value = item.wRemark;
+                    _ws.Cells["Q" + _rowNumStr].Style.WrapText = true;
+                    _ws.Cells["R" + _rowNumStr].Value = item.wExtUpdBy;
+                    _ws.Cells["S" + _rowNumStr].Value = item.wUpdCName;
 
-                    char[] _ALChars = "ABCDEFGHIJKLMNOPQRSTU".ToCharArray();
+                    char[] _ALChars = "ABCDEFGHIJKLMNOPQRST".ToCharArray();
                     foreach (char _c in _ALChars) {
                         _ws.Cells[_c + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                     }
@@ -177,8 +178,8 @@ namespace RollsMary.Data.Infos.Report {
                 }
                 //_ws.Cells["M" + (_rowNum - 1).ToString()].Style.NumberFormat = "#,###.0;-#,###.0";
                 //_ws.Cells["M" + (_rowNum - 1).ToString()].Value = _agentExpTotal;
-                _ws.Cells["U" + (_rowNum - 1).ToString()].Style.NumberFormat = "#,###.0;-#,###.0";
-                _ws.Cells["U" + (_rowNum - 1).ToString()].Value = _agentExpTotal;
+                _ws.Cells["T" + (_rowNum - 1).ToString()].Style.NumberFormat = "#,###.0;-#,###.0";
+                _ws.Cells["T" + (_rowNum - 1).ToString()].Value = _agentExpTotal;
 
                 //
                 int _endRow = _startRow + _expList.Count();

@@ -344,7 +344,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         public decimal? wWinLoss {
-            get { return wPreTableCheckOutAmt + wTableCheckOutAmt - wRollingKey + wTips + wCashOut; }
+            get { return wPreTableCheckOutAmt + wTableCheckOutAmt - wRollingKey /*+ wTips + wCashOut 前離枱已包括*/; }
             set { }
         }
 

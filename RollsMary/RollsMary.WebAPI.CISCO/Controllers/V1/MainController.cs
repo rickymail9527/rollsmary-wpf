@@ -608,6 +608,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 wAccountTypeName = string.Empty,
                                 wIsHighlyValued = "N",
                                 wIsAuCar = "N",
+                                wIsFreezeService = "N",
                                 wRecordCount = 1
                             });
 
@@ -638,6 +639,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                     wAccountTypeName = _result.wAccountTypeName,
                                     wIsHighlyValued = _result.wIsHighlyValued,
                                     wIsAuCar = _result.wIsAuCar,
+                                    wIsFreezeService = _result.wIsFreezeService,
                                     wRecordCount = 1
                                 });
 

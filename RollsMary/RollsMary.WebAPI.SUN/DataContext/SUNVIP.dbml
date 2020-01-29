@@ -675,4 +675,8 @@
       <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiSet.SUNVIP_SetSunPeopleIMMessage" Method="SUNVIP_SetSunPeopleIMMessage">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>

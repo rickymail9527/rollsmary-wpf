@@ -102,6 +102,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set { this.SetValue(ref __isActionLogVisible, value); }
         }
 
+        //是否顯示分配率
+        private static bool __isFollowSummaryVisible;
+        public bool IsFollowSummaryVisible {
+            get { return __isFollowSummaryVisible; }
+            set { this.SetValue(ref __isFollowSummaryVisible, value); }
+        }
+
         // 允許添加訂房（同時勾選新增、保存權限）
         public bool IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) && this.CheckCommand_Enable(CommandLst.SaveCommand);
         // 允許保存訂房

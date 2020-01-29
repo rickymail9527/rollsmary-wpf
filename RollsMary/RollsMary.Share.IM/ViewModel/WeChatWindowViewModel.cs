@@ -31,7 +31,7 @@ namespace RollsMary.Share.IM.ViewModel {
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<Tuple<string, string>>(this, "WeChat_Title", false, (req) => {
                 __requestNo = req.Item1;
                 __initTitle = req.Item2;
-                if(__xmpp != null && __xmpp.IsOnline) {
+                if (__xmpp != null && __xmpp.IsOnline) {
                     Title = String.Format("{0} ({1})", __initTitle, Lang.txtOnline);
                     TitleColor = Brushes.White;
                     ReconnectButtonVisibility = Visibility.Hidden;
@@ -40,7 +40,7 @@ namespace RollsMary.Share.IM.ViewModel {
                     TitleColor = Brushes.Red;
                     ReconnectButtonVisibility = Visibility.Visible;
                 }
-                
+
             });
 
 
@@ -115,6 +115,9 @@ namespace RollsMary.Share.IM.ViewModel {
         }
 
         public void Window_Closed(object sender, EventArgs e) {
+            __xmpp.NewGroupChatMessage -= Xmpp_NewGroupChatMessage;
+            __xmpp.UserDisconnected -= Xmpp_UserDisconnected;
+            __xmpp.UserConnected -= Xmpp_UserConnected;
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister(this);
         }
 
@@ -126,7 +129,7 @@ namespace RollsMary.Share.IM.ViewModel {
 
             __assemblyName = this.GetType().Assembly.GetName().Name;
 
-            
+
 
             __xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
             __xmpp.UserDisconnected += Xmpp_UserDisconnected;
@@ -159,10 +162,10 @@ namespace RollsMary.Share.IM.ViewModel {
                     Title = String.Format(Lang.reconnectTimes, __initTitle, reconnectCount + 1);
                     TitleColor = Brushes.Yellow;
                 }));
-                System.Threading.Thread.Sleep((3+ reconnectCount) * 1000);
+                System.Threading.Thread.Sleep((3 + reconnectCount) * 1000);
                 result = await XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
                 reconnectCount++;
-                
+
             }
             while (!result && reconnectCount < reconnectMax);
 
@@ -342,6 +345,8 @@ namespace RollsMary.Share.IM.ViewModel {
             } else {
                 __xmpp.SendGroupChatMessage(message, XMPPHelper.RoomId_Prefix + __requestNo);
             }
+
+            new IMChatRepository().SetDeptRoomSunPeopleIMMessage(new SetDeptRoomSunPeopleIMMessageRt { pRequestNo = __requestNo, pSender = LoginInfo.wUserId });
         }
 
         //public IEnumerable<System.Windows.Controls.Image> GetImages(FlowDocument doc) {
@@ -535,50 +540,53 @@ namespace RollsMary.Share.IM.ViewModel {
         //}
         //private int index = 0;
         private void Xmpp_NewGroupChatMessage(User user, string roomid, string message, string[] fileIDs, DateTime stamp) {
-            //使用agsXMPP类库后需要调用UI线程
+            //判断是不是同一房间
+            if ((XMPPHelper.RoomId_Prefix + __requestNo).ToLower() == roomid) {
+                //使用agsXMPP类库后需要调用UI线程
+                DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
 
-            DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
+                    var msg = new MessageModel(user.UserID, Model.MessageType.Text) {
+                        Message = message,
+                        PhotoIDs = fileIDs,
+                        DeptCd = user.Dept,
+                        UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{DeptLst.SupportDept(user.Dept).ToLower()}-people-icon.png",
+                        DeptName = user.Dept,
+                        DeptColor = DeptLst.GetDeptColor(user.Dept),
+                        UserName = user.Name,
+                        BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(user.UserID == LoginInfo.wUserId ? "#FFBEE2F8" : "#FFFFFF")),
+                        MessageDateTime = stamp
+                    };
+                    this.MessageLst.Add(msg);
 
-                var msg = new MessageModel(user.UserID, Model.MessageType.Text) {
-                    Message = message,
-                    PhotoIDs = fileIDs,
-                    DeptCd = user.Dept,
-                    UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{DeptLst.SupportDept(user.Dept).ToLower()}-people-icon.png",
-                    DeptName = user.Dept,
-                    DeptColor = DeptLst.GetDeptColor(user.Dept),
-                    UserName = user.Name,
-                    BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(user.UserID == LoginInfo.wUserId ? "#FFBEE2F8" : "#FFFFFF")),
-                    MessageDateTime = stamp
-                };
-                this.MessageLst.Add(msg);
+                    if (fileIDs != null) {
+                        Task.Factory.StartNew(() => {
+                            var files = __xmpp.GetChatFiles(fileIDs);
+                            if (files != null && files.Count() > 0) {
+                                byte[] binaryData = files.FirstOrDefault().wFileData;
+                                msg.Files = files;
+                                using (var mem = new MemoryStream(binaryData)) {
+                                    BitmapImage bi = new BitmapImage();
+                                    bi.BeginInit();
+                                    bi.CreateOptions = BitmapCreateOptions.None;
+                                    bi.CacheOption = BitmapCacheOption.OnLoad;
+                                    bi.StreamSource = mem;
+                                    bi.EndInit();
+                                    //BitmapImage is DependencyObject so it does matter on which thread it has been created 
+                                    //because you cannot access DependencyProperty of an object 
+                                    //created on another thread unless it's a Freezable object and you can Freeze it.
+                                    bi.Freeze();
 
-                if (fileIDs != null) {
-                    Task.Factory.StartNew(() => {
-                        var files = __xmpp.GetChatFiles(fileIDs);
-                        if (files != null && files.Count() > 0) {
-                            byte[] binaryData = files.FirstOrDefault().wFileData;
-                            msg.Files = files;
-                            using (var mem = new MemoryStream(binaryData)) {
-                                BitmapImage bi = new BitmapImage();
-                                bi.BeginInit();
-                                bi.CreateOptions = BitmapCreateOptions.None;
-                                bi.CacheOption = BitmapCacheOption.OnLoad;
-                                bi.StreamSource = mem;
-                                bi.EndInit();
-                                //BitmapImage is DependencyObject so it does matter on which thread it has been created 
-                                //because you cannot access DependencyProperty of an object 
-                                //created on another thread unless it's a Freezable object and you can Freeze it.
-                                bi.Freeze();
+                                    DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
+                                        msg.Image = bi;
 
-                                DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
-                                    msg.Image = bi;
-
-                                }), null);
+                                    }), null);
+                                }
                             }
-                        }
-                    });
-                }
-            }), null);
+                        });
+                    }
+                }), null);
+            }
+
 
 
         }

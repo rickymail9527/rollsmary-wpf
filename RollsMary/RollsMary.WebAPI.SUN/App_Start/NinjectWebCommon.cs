@@ -6,16 +6,19 @@ using Ninject.Web.Common.WebHost;
 using RollsMary.WebAPI.SUN.DomainService.Agent;
 using RollsMary.WebAPI.SUN.DomainService.AgentMD;
 using RollsMary.WebAPI.SUN.DomainService.CreditApplication;
+using RollsMary.WebAPI.SUN.DomainService.NonStandardLossNotice;
 using RollsMary.WebAPI.SUN.DomainService.OptionList;
 using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
+using RollsMary.WebAPI.SUN.Models.ApiNonStandardLossNotice;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
 using RollsMary.WebAPI.SUN.Validator.Agent;
 using RollsMary.WebAPI.SUN.Validator.CreditApplication;
 using RollsMary.WebAPI.SUN.Validator.General;
+using RollsMary.WebAPI.SUN.Validator.NonStandardLossNotice;
 using System;
 using System.Web;
 
@@ -76,6 +79,8 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IAgentService>().To<AgentService>().InRequestScope();
             kernel.Bind<IDocumentRepository>().To<DocumentRepository>().InRequestScope();
             kernel.Bind<IDocumentService>().To<DocumentService>().InRequestScope();
+            kernel.Bind<INonStandardLossNoticeRepository>().To<NonStandardLossNoticeRepository>().InRequestScope();
+            kernel.Bind<INonStandardLossNoticeService>().To<NonStandardLossNoticeService>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationCreatedRt>>().To<SetCreditApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationExaminedRt>>().To<SetCreditApplicationExaminedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationCancelledRt>>().To<SetCreditApplicationCancelledRtValidator>().InRequestScope();
@@ -96,6 +101,11 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetDocumentsRt>>().To<SetDocumentsRtValidator>().InRequestScope();
             kernel.Bind<IValidator<GetAgentDocumentListRt>>().To<GetAgentDocumentListRtValidator>().InRequestScope();
             kernel.Bind<IValidator<DownloadDocumentRt>>().To<DownloadDocumentRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetNonStandardLossNoticeRt>>().To<SetNonStandardLossNoticeRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetNonStandardLossNotice>>().To<SetNonStandardLossNoticeValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetNonStandardLossNoticeTotalByStatusRt>>().To<GetNonStandardLossNoticeTotalByStatusRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetNonStandardLossNoticeListByStatusRt>>().To<GetNonStandardLossNoticeListByStatusRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetNonStandardLossNoticeRt>>().To<GetNonStandardLossNoticeRtValidator>().InRequestScope();
         }
     }
 }

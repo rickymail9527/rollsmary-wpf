@@ -445,24 +445,6 @@
     <None Include="Service References\RollingService\RollingService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\RollingService\RollingService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService113.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService116.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService113.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\RollingService\RollingService117.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\RollingService\RollingService12.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -622,13 +604,13 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPitRequestDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPitRequestListCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPitRequestListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp3.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRemoteOperationRp.datasource">
@@ -751,9 +733,6 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetProcessCustExternalRollRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetProcessRollingCentreFundProcessingRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -767,6 +746,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreExchangeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreExchangeV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreInOutRp.datasource">

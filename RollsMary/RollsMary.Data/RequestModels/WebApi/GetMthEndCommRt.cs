@@ -1,7 +1,7 @@
 ﻿using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.WebApi {
-    public class GetMthEndCommRt {
+    public class GetMthEndCommRt : BaseListRt {
         [DataMember]
         public int pCompNo { get; set; }
         [DataMember]

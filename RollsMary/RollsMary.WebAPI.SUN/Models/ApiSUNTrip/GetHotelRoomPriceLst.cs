@@ -128,6 +128,14 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNTrip {
             [XmlAttribute]
             public string wNeedUploadID { get; set; }
 
+            [JsonProperty("immediate")]
+            [XmlAttribute]
+            public string wUploadIDImmediately { get; set; }
+
+            [JsonProperty("noOfRoomPerId")]
+            [XmlAttribute]
+            public int wRoomQtyOfPerID { get; set; }
+
             [JsonProperty("deductionCounter")]
             [XmlAttribute]
             public string wDebitCounter { get; set; }
@@ -166,10 +174,6 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNTrip {
             [JsonProperty("roomType_kr")]
             [XmlAttribute]
             public string wKName { get; set; }
-
-            [JsonProperty("noOfRoomPerId")]
-            [XmlAttribute]
-            public int wRoomQtyOfPerID { get; set; }
 
             [JsonProperty("personLimit")]
             [XmlAttribute]

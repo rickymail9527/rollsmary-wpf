@@ -41,7 +41,7 @@ namespace CRM.Booking.Helper.OptionLst {
             var _hotelRoomLst = Get();
 
             if (_hotelRoomLst?.Length > 0 && pHotelRid > 0 && pAllotmentGroupRid > 0 && pServiceCounterRid > 0)
-                return new ObservableCollection<Option>(_hotelRoomLst.Where(item => item.wHotelRid == pHotelRid && item.wAllotmentGroupRid == pAllotmentGroupRid && item.wServiceCounterRid == pServiceCounterRid).Select(item => new Option { KeyID = item.wRoomRid, Title = item.wRoomName, IsEnabled = item.wStatus == 'A' }));
+                return new ObservableCollection<Option>(_hotelRoomLst.Where(item => item.wHotelRid == pHotelRid).Select(item => new Option { KeyID = item.wRoomRid, Title = item.wRoomName, IsEnabled = item.wStatus == "A" && item.wAllotmentGroupRid == pAllotmentGroupRid && item.wServiceCounterRid == pServiceCounterRid }));
 
             return new ObservableCollection<Option>();
         }

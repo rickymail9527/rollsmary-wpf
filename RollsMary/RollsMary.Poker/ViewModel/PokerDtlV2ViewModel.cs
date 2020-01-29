@@ -67,7 +67,7 @@ namespace RollsMary.Poker.ViewModel {
                     VisCustInfoPart3 = false;
                     IsEnableNextStep = true;
                     VisPreStepButton = Visibility.Hidden;
-                    IsAgent = "N";
+                    IsAgentSelfBet = "N";
                 } else {
                     VisCustInfoPart1 = false;
                     VisCustInfoPart2 = false;
@@ -870,7 +870,7 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => PitTranAgentData, ref __PitTranAgentData, value);
                 if (PitTranAgentData != null && PlayType == "AGENT") {
                     IsEnableNextStep = true;
-                } else if (PitTranAgentData != null && PlayType == "PLAYER" && PitTranPlayerData != null) {
+                } else if (PitTranAgentData != null && PlayType == "GAMBLERS" && PitTranPlayerData != null) {
                     IsEnableNextStep = true;
                 } else if (VisCustInfoPart1) {
                     IsEnableNextStep = true;
@@ -936,7 +936,7 @@ namespace RollsMary.Poker.ViewModel {
 
                 if (PitTranAgentData != null && PlayType == "AGENT") {
                     IsEnableNextStep = true;
-                } else if (PitTranAgentData != null && PlayType == "PLAYER" && PitTranPlayerData != null) {
+                } else if (PitTranAgentData != null && PlayType == "GAMBLERS" && PitTranPlayerData != null) {
                     IsEnableNextStep = true;
                 } else if (VisCustInfoPart1) {
                     IsEnableNextStep = true;
@@ -958,14 +958,14 @@ namespace RollsMary.Poker.ViewModel {
             }
         }
 
-        private string __IsAgent;
-        public string IsAgent {
+        private string __IsAgentSelfBet;
+        public string IsAgentSelfBet {
             get {
-                return __IsAgent;
+                return __IsAgentSelfBet;
             }
             set {
-                Set(() => IsAgent, ref __IsAgent, value);
-                PlayType = value == "Y" ? "AGENT" : "PLAYER";
+                Set(() => IsAgentSelfBet, ref __IsAgentSelfBet, value);
+                PlayType = value == "N" ? "AGENT" : "GAMBLERS";
                 if (value == "Y") {
                     CustType = "";
                     CustIDType = "";
@@ -994,7 +994,7 @@ namespace RollsMary.Poker.ViewModel {
                 Set(() => PlayType, ref __PlayType, value);
                 if (PitTranAgentData != null && PlayType == "AGENT") {
                     IsEnableNextStep = true;
-                } else if (PitTranAgentData != null && PlayType == "PLAYER" && PitTranPlayerData != null) {
+                } else if (PitTranAgentData != null && PlayType == "GAMBLERS" && PitTranPlayerData != null) {
                     IsEnableNextStep = true;
                 } else if (VisCustInfoPart1) {
                     IsEnableNextStep = true;
@@ -1731,7 +1731,7 @@ namespace RollsMary.Poker.ViewModel {
                     PokerTranAgentRollStatus = (__AgentData.PokerTranAgentRollStatus).ToString(),
                     CompNo = __AgentData.CompNo,
                     CageCodeIn = __AgentData.CageCodeIn,
-                    PlayType = IsAgent == "Y" ? "AGENT" : "PLAYER",
+                    PlayType = IsAgentSelfBet == "N" ? "AGENT" : "GAMBLERS",
                     CustType = CustType,
                     CustRid = CustRID,
                     CustCName = CustCName,
@@ -1759,7 +1759,7 @@ namespace RollsMary.Poker.ViewModel {
                     PokerTranAgentRollStatus = "A",
                     CompNo = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CompNo,
                     CageCodeIn = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CageCodeIn,
-                    PlayType = IsAgent == "Y" ? "AGENT" : "PLAYER",
+                    PlayType = IsAgentSelfBet == "N" ? "AGENT" : "GAMBLERS",
                     CustType = CustType,
                     CustRid = CustRID,
                     CustCName = CustCName,
@@ -1787,7 +1787,7 @@ namespace RollsMary.Poker.ViewModel {
                     PokerTranAgentRollStatus = "A",
                     CompNo = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CompNo,
                     CageCodeIn = PokerTranLst.Where(q => q.PokerTranRID == PokerTranRID).FirstOrDefault().CageCodeIn,
-                    PlayType = IsAgent == "Y" ? "AGENT" : "PLAYER",
+                    PlayType = IsAgentSelfBet == "N" ? "AGENT" : "GAMBLERS",
                     CustType = CustType,
                     CustRid = CustRID,
                     CustCName = CustCName,
@@ -2306,7 +2306,7 @@ namespace RollsMary.Poker.ViewModel {
                 VisCustInfoPart1 = false;
                 VisCustInfoPart2 = true;
                 VisCustInfoPart3 = false;
-                if (PitTranPlayerData != null && PlayType == "PLAYER" && PitTranAgentData != null) {
+                if (PitTranPlayerData != null && PlayType == "GAMBLERS" && PitTranAgentData != null) {
                     IsEnableNextStep = true;
                 } else if (PlayType == "AGENT" && PitTranAgentData != null) {
                     IsEnableNextStep = true;

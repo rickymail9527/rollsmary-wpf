@@ -10,6 +10,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -788,16 +789,17 @@ namespace CRM.Booking.ViewModel {
         }
 
         private DataList<Option> LoadHotelRequest() {
-            var _hotelReqtLst = new DataList<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
-            var _rp = __repository.GetHotelList(new GetHotelListRt { pIsLoadBaseHotel = '0', bLangCd = LoginInfo.wUsrSysLang, pBookingRid = null, bPageNum = 1, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
+            var _hotelLst = new DataList<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
 
-            if (_rp.wLst?.Length > 0) {
-                foreach (var item in _rp.wLst.Where(item => item.wIsBase == '1')) {
-                    _hotelReqtLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode });
-                }
-            }
+            var _rt = new GetHotelListRt {
+                pOnlyBaseHotel = 'Y',
+                bIp = LoginInfo.wCurrentIp
+            };
 
-            return _hotelReqtLst;
+            var _rp = __repository.GetHotelList(_rt);
+            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, IsEnabled = item.wStatus == 'A' }));
+
+            return _hotelLst;
         }
 
         private DataList<Option> LoadRegion() {

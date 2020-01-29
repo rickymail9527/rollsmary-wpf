@@ -6,6 +6,7 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
     public class UcCRMBarAgentBenefitToListViewModel : ViewModelBase {
@@ -31,7 +32,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
 
             wTitle = Lang.txtBenefitToList;
-            wTitleImage = "/RollsMary.Share;Component/Resources/images/CRMBarImage/combined-bag@2x.png";
+            wTitleImage = "/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-gift.png";
         }
 
         #region commands
@@ -45,6 +46,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         //    }
         //}
 
+        private ICommand _PopPageCommand;
+        public ICommand PopPageCommand {
+            get {
+                if (_PopPageCommand == null) {
+                    _PopPageCommand = new RelayCommand<object>((param) => PopupPage(param));
+                }
+                return _PopPageCommand;
+            }
+        }
         #endregion commands
 
         #region getters and setters
@@ -75,9 +85,6 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private bool __IsShowTab = false;
         public bool IsShowTab { get { return __IsShowTab; } set { Set(() => IsShowTab, ref __IsShowTab, value); } }
-
-        private bool __IsShowDtl = false;
-        public bool IsShowDtl { get { return __IsShowDtl; } set { Set(() => IsShowDtl, ref __IsShowDtl, value); } }
 
 
 
@@ -156,8 +163,6 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
         private void Show_Detail(string DetailTitle) {
-
-
             switch (DetailTitle) {
                 case "SHOWTAB":
                 case "BENEFITTOLIST":
@@ -166,13 +171,21 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                         GetAgentBenefitToList(wAgentCodeIn);
                     }
                     break;
-                case "SHOWDTL":
-                    IsShowDtl = !IsShowDtl;
-
-                    break;
             }
         }
 
+
+        private void PopupPage(object pParamList) {
+            string _pCountType = (pParamList as object[])[0].ToString();
+            BenefitToList_Data _pData = (pParamList as object[])[1] as BenefitToList_Data;
+            if (_pData != null) {
+
+                bool _rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupModifyBenefitsView), "POPUPMODIFYBENEFITS", new ModelBase() { bAgentCodeIn = wAgentCodeIn, bRowID = _pData.id, bType = _pCountType, bMsg = _pData.benefit_type_name });
+                if (_rtnResult) {
+                    GetAgentBenefitToList(wAgentCodeIn);
+                }
+            }
+        }
         #endregion private functions
     }
 

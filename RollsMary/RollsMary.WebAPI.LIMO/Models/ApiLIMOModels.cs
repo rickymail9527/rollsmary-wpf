@@ -85,6 +85,10 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string AccountTypeSubName { get; set; }
             public char? IsAuthFreeCar { get; set; }
             public char? IsAuthChargedCar { get; set; }
+            public char? DeFreezeGift { get; set; }
+            public char? DeFreezeService { get; set; }
+            public char? FreezeGift { get; set; }
+            public char? FreezeService { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {
@@ -163,6 +167,10 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string AccountTypeSubName { get; set; }
             public char? IsAuthFreeCar { get; set; }
             public char? IsAuthChargedCar { get; set; }
+            public char? DeFreezeGift { get; set; }
+            public char? DeFreezeService { get; set; }
+            public char? FreezeGift { get; set; }
+            public char? FreezeService { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {
@@ -317,5 +325,27 @@ namespace RollsMary.WebAPI.LIMO.Models {
         }
 
     }
+
+    public class LIMO_GetProgramCentreAgentList : WsMsg {
+        public List<LIMO_GetProgramCentreAgent> Data { get; set; }
+
+        public LIMO_GetProgramCentreAgentList() {
+            this.Reset();
+        }
+
+        public override void Reset() {
+            base.Reset();
+        }
+
+        public class LIMO_GetProgramCentreAgent {
+            public long RowID { get; set; }
+            public string RefNo { get; set; }
+            public string ProgramName { get; set; }
+            public char RecStatus { get; set; }
+        }
+
+    }
+
+
 
 }

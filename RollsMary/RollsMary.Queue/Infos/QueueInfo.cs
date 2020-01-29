@@ -1087,7 +1087,7 @@ namespace RollsMary.Queue.Infos {
                                                            SMSTemplateType.SMS_AGENTACCOUNTTYPE_G,
                                                 };
                         string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT, SMSTemplateType.SMS_CUSTWINLOSS_OPEN,
-                                                          SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
+                                                          SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW, SMSTemplateType.SMS_IOU,SMSTemplateType.SMS_IOURTN,//R#55392
                                                           SMSTemplateType.SMS_IOURTN_FOREIGN, SMSTemplateType.SMS_IOURTN_OPERATE,//R#55392
                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT,
                                                           SMSTemplateType.SMS_SCMV3_SUNPEOPLE_EASYBET_FUND_OUT,
@@ -2708,7 +2708,9 @@ namespace RollsMary.Queue.Infos {
                                     _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "HOUSEKEEPER", "Y").ToList();//發給VIP主跟進人
                                 } else {
                                     _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agentAccountType_G.wAgentCodeIn, "DEVELOP", "Y").ToList();//發給MD主跟進人
-                                    ManageSMSTypeList.Add(_smsType);//發給GROUPID
+                                    if (!string.IsNullOrEmpty(_agentAccountType_G.wMDFollowStaffCName)) {//如果沒有的話，不需要發給GROUPID:=bw6d3
+                                        ManageSMSTypeList.Add(_smsType);//發給GROUPID
+                                    }
                                 }
 
                                 _smsEbolaKey = "AgentAccountType";
@@ -4900,7 +4902,7 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
-        public void SetAgentAccountType_GSMS(long pRowID,string pIsSendVIPFollow) {
+        public void SetAgentAccountType_GSMS(long pRowID, string pIsSendVIPFollow) {
             try {
                 string pMsg = string.Empty;
 
@@ -6626,6 +6628,24 @@ namespace RollsMary.Queue.Infos {
                 try {
                     using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
                         dc.SetSMSQueProcsIOUForOverOutstandingHalf(pGuid, pIsSpecial, ref pErrCode, ref ErrMsg);
+                    }
+                } catch (Exception _ex) {
+                    LogUtil.Log(LogType.Error, _ex); ;
+                    throw new Exception(_ex.Message);
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetSMSQueProcsPitTran10MLoss(long? pRowID, string pUUID, ref int? pErrCode, ref string ErrMsg) {
+            try {
+
+                try {
+                    using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                        dc.SetSMSQueProcsPitTran10MLoss(pRowID, pUUID, ref pErrCode, ref ErrMsg);
                     }
                 } catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex); ;

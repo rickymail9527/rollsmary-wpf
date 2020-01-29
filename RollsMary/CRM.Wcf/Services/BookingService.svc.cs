@@ -1237,11 +1237,11 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetRoomAllotmentDailyRecordRp GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt pRt) {
-            var _rp = new GetRoomAllotmentDailyRecordRp();
+        public GetHotelAllotmentDailyLstRp GetHotelAllotmentDailyLst(GetHotelAllotmentDailyLstRt pRt) {
+            var _rp = new GetHotelAllotmentDailyLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetRoomAllotmentDailyRecord(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetHotelAllotmentDailyLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -1254,16 +1254,6 @@ namespace CRM.Wcf.Services {
 
             _rp.wLst = this.Invoke(_info => _info.SetRoomAllotmentDailyRecord(pRt, pType, ref _errCode, ref _msg), ref _msg);
             _rp.ErrCode = _errCode;
-            _rp.msg = _msg;
-
-            return _rp;
-        }
-
-        public GetHotelAllotmentDailyRecordRp GetHotelAllotmentDailyRecord(GetHotelAllotmentDailyRecordRt pRt) {
-            var _rp = new GetHotelAllotmentDailyRecordRp();
-            var _msg = string.Empty;
-
-            _rp.wLst = this.Invoke(_info => _info.GetHotelAllotmentDailyRecord(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -1289,7 +1279,7 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt) {
+        public GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentNoServiceCounterRt pRt) {
             var _rp = new GetRoomAllotmentNoServiceCounterRp();
             var _msg = string.Empty;
 
@@ -1857,6 +1847,17 @@ namespace CRM.Wcf.Services {
             _rp.wLst = this.Invoke(_info => _info.SetDeptRequsetRoomTestMode(pRt, ref _errCode, ref _msg), ref _msg);
             _rp.ErrCode = _errCode;
             _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt) {
+            var _rp = new GetDeptReqRoomFollowSummaryRp();
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.GetDeptReqRoomFollowSummary(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.wLst = _lst;
 
             return _rp;
         }

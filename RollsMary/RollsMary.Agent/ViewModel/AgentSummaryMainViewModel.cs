@@ -358,6 +358,7 @@ namespace RollsMary.Agent.ViewModel {
                     LoadAgentSummaryMain();
                 }
             }
+            ShowCRMTopBar = ShowCRMRightBar = false;
 
         }
         public override void Run_SaveCommand() {
@@ -365,6 +366,15 @@ namespace RollsMary.Agent.ViewModel {
                 this.AgentSummary_DICJViewModel.Run_SaveCommand();
             } else if (ShowAgentSummary) {
                 this.AgentSummaryViewModel.Run_SaveCommand();
+            }
+        }
+
+        public override void Run_CloseCommand() {
+
+            if (AgentSummaryViewModel.AgentSummaryData.RowID != 0) {
+                base.Run_CloseCommand(PopupResultType.Success);
+            } else {
+                base.Run_CloseCommand(PopupResultType.Error);
             }
         }
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {

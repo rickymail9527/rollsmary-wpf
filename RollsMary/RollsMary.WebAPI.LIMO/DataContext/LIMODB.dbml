@@ -1,35 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="LIMODBDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.WebAPI.LIMO.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
-  <Function Name="apiSet.LIMO_SetExpTran" Method="LIMO_SetExpTran">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pLIMORefSysId" Type="System.String" DbType="VarChar(40)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pInvoiceDatetime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pCurrency" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pExpDesc" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pAmountActual_LIMO" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pVoucherNo" Type="System.String" DbType="NVarChar(400)" />
-    <Parameter Name="pCardNo" Type="System.String" DbType="VarChar(100)" />
-    <Parameter Name="pExtUpdBy" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
-    <Parameter Name="pAuthorizerName" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="pAcsId_In" Type="System.Int64" DbType="BigInt" Direction="InOut" />
-    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="LIMO_SetExpTranResult">
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wPeriod" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.LIMO_GetCustomerProfile_Tel" Method="LIMO_GetCustomerProfile_Tel">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <ElementType Name="LIMO_GetCustomerProfile_TelResult">
@@ -291,6 +261,10 @@
       <Column Name="wAccountTypeSubName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wIsAuthFreeCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wIsAuthChargedCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wDeFreezeGift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wDeFreezeService" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wFreezeGift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wFreezeService" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.LIMO_GetCustomerProfileByAgentCodeIn" Method="LIMO_GetCustomerProfileByAgentCodeIn">
@@ -346,6 +320,46 @@
       <Column Name="wAccountTypeSubName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wIsAuthFreeCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wIsAuthChargedCar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wDeFreezeGift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wDeFreezeService" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wFreezeGift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wFreezeService" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.LIMO_SetExpTran" Method="LIMO_SetExpTran">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLIMORefSysId" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pInvoiceDatetime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pCurrency" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pExpDesc" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmountActual_LIMO" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pVoucherNo" Type="System.String" DbType="NVarChar(400)" />
+    <Parameter Name="pCardNo" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pExtUpdBy" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pAuthorizerName" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pProgramCentreRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAcsId_In" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="LIMO_SetExpTranResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wErrMsg" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetProgramCentreAgent" Method="GetProgramCentreAgent">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetProgramCentreAgentResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="ProgramName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

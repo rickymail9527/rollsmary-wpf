@@ -380,5 +380,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetHoldChipTranCount")]
         GetHoldChipTranCountRp GetHoldChipTranCount(GetHoldChipTranCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSDisplayTypeList")]
+        GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
     }
 }

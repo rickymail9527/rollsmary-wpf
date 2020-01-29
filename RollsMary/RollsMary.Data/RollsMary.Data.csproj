@@ -176,10 +176,12 @@
     <Compile Include="Api\RequestModels\GameRecordRt.cs" />
     <Compile Include="Api\RequestModels\LiveGameMemberRt.cs" />
     <Compile Include="Api\RequestModels\MemberMaxWinLimitRt.cs" />
+    <Compile Include="Api\RequestModels\ModifyBenefitsRt.cs" />
     <Compile Include="Api\RequestModels\OperationMonitorTableRt.cs" />
     <Compile Include="Api\ResponseModels\BenefitToListRp.cs" />
     <Compile Include="Api\ResponseModels\CreateLiveGameAdmissionRp.cs" />
     <Compile Include="Api\ResponseModels\GameRecordRp.cs" />
+    <Compile Include="Api\ResponseModels\ModifyBenefitsRp.cs" />
     <Compile Include="Api\ResponseModels\OperationMonitorTableRp.cs" />
     <Compile Include="Converters\AmountWordConvertor.cs" />
     <Compile Include="DataContext\AccountingContext\Accounting.designer.cs">
@@ -1960,9 +1962,14 @@
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentAccountTypeRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
+    <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
+    <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityCountRt.cs" />
+    <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityListRt.cs" />
+    <Compile Include="RequestModels\Base\SUNCRM_GetAgentCalendarRt.cs" />
+    <Compile Include="RequestModels\Base\GetLookUpItemListByTypesRt.cs" />
     <Compile Include="RequestModels\Base\GetIVRAuthPersonRt.cs" />
     <Compile Include="RequestModels\Base\BaseTestModel.cs" />
     <Compile Include="RequestModels\Base\GetSMSHistoryBySMSTypeRt.cs" />
@@ -1995,6 +2002,7 @@
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetTeamMemberList_CreditControlRt.cs" />
+    <Compile Include="RequestModels\CRMBar\GetSuggestCompAmountRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
     <Compile Include="RequestModels\IVR\BaseIVRListRt.cs" />
     <Compile Include="RequestModels\IVR\GetApiLookUpRt.cs" />
@@ -4048,6 +4056,7 @@
     <Compile Include="RequestModels\WebApi\WriteApiLogRt.cs" />
     <Compile Include="RequestModels\WebApi\WriteCustTelebetLogRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_GetAgentRt.cs" />
+    <Compile Include="ResultModels\Base\SUNCRM_GetAgentActivityCountResult.cs" />
     <Compile Include="Service References\WS_CRM\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

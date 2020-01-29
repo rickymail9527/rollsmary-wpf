@@ -2625,13 +2625,13 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetRoomAllotmentDailyRecordResult> GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt pRt, ref string pMsg) {
+        public List<GetHotelAllotmentDailyLstResult> GetHotelAllotmentDailyLst(GetHotelAllotmentDailyLstRt pRt, ref string pMsg) {
             #region 時間轉換
             pRt.pFromDate = pRt.pFromDt.TryParse(pRt.pFromDate);
             pRt.pToDate = pRt.pToDt.TryParse(pRt.pToDate);
             #endregion
 
-            var _lst = this.CRM_Get(_dc => _dc.GetRoomAllotmentDailyRecord(
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelAllotmentDailyLst(
                 pRt.pHotelRid,
                 pRt.pFromDate,
                 pRt.pToDate,
@@ -2672,17 +2672,6 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetHotelAllotmentDailyRecordResult> GetHotelAllotmentDailyRecord(GetHotelAllotmentDailyRecordRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetHotelAllotmentDailyRecord(
-                pRt.pStatus,
-                pRt.bPageSize,
-                pRt.bPageNum,
-                pRt.bLangCd
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
         public List<GetRoomPricingDetailsByRoomIdAllotmentIdResult> GetRoomPricingDetailsByRoomIdAllotmentId(GetRoomPricingDetailsByRoomIdAllotmentIdRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetRoomPricingDetailsByRoomIdAllotmentId(
                 pRt.pRoomRid,
@@ -2703,7 +2692,7 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetRoomAllotmentNotServiceCounter_BookingResult> GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt, ref string pMsg) {
+        public List<GetRoomAllotmentNotServiceCounter_BookingResult> GetRoomAllotmentNoServiceCounter(GetRoomAllotmentNoServiceCounterRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetRoomAllotmentNotServiceCounter_Booking(
                 pRt.pStatus,
                 pRt.pServiceCounterRid,
@@ -2719,9 +2708,7 @@ namespace CRM.Data.Infos.Booking {
         public List<GetHotelRoom_BookingResult> GetHotelRoom(GetHotelRoomRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetHotelRoom_Booking(
                 pRt.pStatus,
-                pRt.bLangCd,
-                pRt.bPageSize,
-                pRt.bPageNum
+                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
@@ -2729,11 +2716,7 @@ namespace CRM.Data.Infos.Booking {
 
         public List<GetRoomAllotment_BookingResult> GetRoomAllotment(GetRoomAllotmentRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetRoomAllotment_Booking(
-                pRt.pStatus,
                 pRt.pServiceCounterRid,
-                pRt.bLangCd,
-                pRt.bPageSize,
-                pRt.bPageNum,
                 pRt.pHotelRid
             ), pRt, ref pMsg);
 
@@ -3746,12 +3729,17 @@ namespace CRM.Data.Infos.Booking {
 
         public List<GetHotelListResult> GetHotelList(GetHotelListRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetHotelList(
-                pRt.pIsLoadBaseHotel,
-                pRt.pHotelRequestRid,
-                pRt.pBookingRid,
-                pRt.bLangCd,
-                pRt.bPageSize,
-                pRt.bPageNum
+                pRt.pOnlyBaseHotel,
+                pRt.pBookingRid
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomFollowSummary(
+                pRt.pDeptCd,
+                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;

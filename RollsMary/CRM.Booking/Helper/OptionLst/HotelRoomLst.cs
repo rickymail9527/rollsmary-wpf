@@ -21,10 +21,8 @@ namespace CRM.Booking.Helper.OptionLst {
             if (__hoteRoomlLst?.Any() != true) {
                 try {
                     var _rt = new GetHotelRoomRt() {
-                        pStatus = 'A',
-                        bPageNum = 1,
-                        bPageSize = int.MaxValue,
-                        bLangCd = LoginInfo.wUsrSysLang,
+                        pStatus = ' ',
+                        pLangCd = LoginInfo.wUsrSysLang,
                         bIp = LoginInfo.wCurrentIp
                     };
 
@@ -47,7 +45,7 @@ namespace CRM.Booking.Helper.OptionLst {
             var _hotelRoomLst = Get();
 
             if (_hotelRoomLst?.Length > 0 && pHotelRid > 0)
-                return new ObservableCollection<Option>(_hotelRoomLst.Where(item => item.wHotelRid == pHotelRid).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
+                return new ObservableCollection<Option>(_hotelRoomLst.Where(item => item.wHotelRid == pHotelRid).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName, IsEnabled = item.wStatus == 'A' }));
 
             return new ObservableCollection<Option>();
         }

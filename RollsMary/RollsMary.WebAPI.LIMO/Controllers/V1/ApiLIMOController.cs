@@ -204,6 +204,10 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 AccountTypeSubName = _item.wAccountTypeSubName,
                                 IsAuthFreeCar = _item.wIsAuthFreeCar,
                                 IsAuthChargedCar = _item.wIsAuthChargedCar,
+                                DeFreezeGift = _item.wDeFreezeGift,
+                                DeFreezeService = _item.wDeFreezeService,
+                                FreezeGift = _item.wFreezeGift,
+                                FreezeService = _item.wFreezeService,
                                 RemarkHistoryList = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile.RemarkHistory>(),
                                 TelList = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile.TelModel>()
                             };
@@ -344,6 +348,10 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
                                 IsAuthFreeCar = _item.wIsAuthFreeCar,
                                 IsAuthChargedCar = _item.wIsAuthChargedCar,
 
+                                DeFreezeGift = _item.wDeFreezeGift,
+                                DeFreezeService = _item.wDeFreezeService,
+                                FreezeGift = _item.wFreezeGift,
+                                FreezeService = _item.wFreezeService,
                                 RemarkHistoryList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.RemarkHistory>(),
                                 TelList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.TelModel>()
                             };
@@ -704,6 +712,52 @@ namespace RollsMary.WebAPI.LIMO.Controllers.V1 {
             } catch (Exception ex) {
                 _rtn.ThrowException(ex);
 
+            }
+
+            return _rtn;
+        }
+
+        [HttpPost]
+        public LIMO_GetProgramCentreAgentList GetProgramCentreAgent(LIMO_GetProgramCentreAgentRt _rt) {
+            LIMO_GetProgramCentreAgentList _rtn = new LIMO_GetProgramCentreAgentList();
+            _rtn.Data = new List<LIMO_GetProgramCentreAgentList.LIMO_GetProgramCentreAgent>();
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rt != null) {
+                    if (String.IsNullOrEmpty(_rt.AgentCodeIn)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: AgentCodeIn; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<GetProgramCentreAgentResult> _info = _webApiInfo.GetProgramCentreAgent(_rt, ref __errMsg);
+                    if (_info == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Information Not Found by Agent";
+                        _isValid = false;
+                        return _rtn;
+                    }
+
+
+                    foreach (var _item in _info) {
+                        var _temp = new LIMO_GetProgramCentreAgentList.LIMO_GetProgramCentreAgent() {
+                            RowID = _item.RowID,
+                            RefNo = _item.RefNo,
+                            ProgramName = _item.ProgramName,
+                            RecStatus = _item.RecStatus
+                        };
+                        _rtn.Data.Add(_temp);
+                    }
+                    
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
             }
 
             return _rtn;
