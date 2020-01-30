@@ -8068,6 +8068,9 @@
   <data name="txtIsBindingMobileSunApps" xml:space="preserve">
     <value>綁定太陽城手機應用程式</value>
   </data>
+  <data name="txtIsNotBindingMobileSunApps" xml:space="preserve">
+    <value>未綁定太陽城手機應用程式</value>
+  </data>
   <data name="txtIsBPlayCutOff" xml:space="preserve">
     <value>B仔數(計到十位)</value>
   </data>
