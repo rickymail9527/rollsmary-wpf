@@ -33299,4 +33299,10 @@
   <data name="txtMsgGoToAgentSummaryMainViewFirst" xml:space="preserve">
     <value>請先去查數易先</value>
   </data>
+  <data name="typeMDAGENTDETAILINFO_Core" xml:space="preserve">
+    <value>MD戶口資料完善報表</value>
+  </data>
+  <data name="typeMDAGENTDETAILINFO_Report" xml:space="preserve">
+    <value>MD戶口資料完善報表</value>
+  </data>
 </root>

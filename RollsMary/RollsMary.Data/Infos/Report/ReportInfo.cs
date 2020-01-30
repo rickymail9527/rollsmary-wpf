@@ -2618,6 +2618,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptMDAgentDetailInfoResult> GetRptMDAgentDetailInfo(string pAgentCodeIn, string pIncludeInactiveAccount) {
+            try {
+                List<GetRptMDAgentDetailInfoResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptMDAgentDetailInfo(pAgentCodeIn, pIncludeInactiveAccount).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDAgentDetailInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<DataContext.SUNERP.ReportContext.GetRptBlackListTranLogResult> GetRptBlackListTranLog(DateTime? pFDate, DateTime? pToDate, string pAgentCodeIn, int pCompNo, string pLogTransferType) {
             List<DataContext.SUNERP.ReportContext.GetRptBlackListTranLogResult> _rtnList = null;
             try {
