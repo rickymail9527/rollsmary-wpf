@@ -1545,6 +1545,12 @@ namespace RollsMary.Marker.ViewModel {
                     UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                     //UcAgentVM.wIsEnabled = false;
                 }
+
+                if (ParamIn.bData is SUNAppQRCodeDtlModel) {
+                    UcAmountVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
+                    UcAmountVM.wAmount = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                }
+
                 __isFromIVRAction = false;
                 if (ParamIn.bFunctionCd == "MARKERIVR") {
                     string[] _amt = ParamIn.bMsg.Split(';');

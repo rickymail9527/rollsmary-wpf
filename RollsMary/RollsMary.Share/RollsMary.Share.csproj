@@ -1139,6 +1139,8 @@
     <Compile Include="Models\SqlParamModel.cs" />
     <Compile Include="Models\LocationCodeToTitleModel.cs" />
     <Compile Include="Models\ModelBase.cs" />
+    <Compile Include="Models\SUNAPP\SUNAppQRCodeDtlModel.cs" />
+    <Compile Include="Models\SUNAPP\SUNAppQRCodeModel.cs" />
     <Compile Include="Models\SUNAPP\SUNAppResultModel.cs" />
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SUNERP\GetTelebetGameHistByAdmissionIDModel.cs" />

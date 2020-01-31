@@ -481,6 +481,28 @@ namespace RollsMary.Store.ViewModel {
                     UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                 }
             }
+
+            if (ParamIn.bData is SUNAppQRCodeDtlModel) {
+                if (((SUNAppQRCodeDtlModel)ParamIn.bData).serviceType == 2) {
+                    FinancialServiceType = "DEPOSIT";
+                    FinancialTranType = "CHIPB";
+                    AreaType = "L";
+
+                    UcAmount_DepositTypeVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
+                    UcAmount_DepositTypeVM.wAmount = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                }
+
+                if (((SUNAppQRCodeDtlModel)ParamIn.bData).serviceType == 3) {
+                    FinancialServiceType = "WITHDRAWAL";
+                    FinancialTranType = "CHIPB";
+                    AreaType = "L";
+
+                    UcAmountVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
+                    UcAmountVM.wAmount = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                }
+  
+            }
+
             base.Preload();
         }
 

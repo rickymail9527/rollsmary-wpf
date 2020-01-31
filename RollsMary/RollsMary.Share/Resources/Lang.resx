@@ -33305,4 +33305,16 @@
   <data name="txtMsgHavingItemInProgress" xml:space="preserve">
     <value>目前有請求處理中</value>
   </data>
+  <data name="txtRelatedRefundDetails" xml:space="preserve">
+    <value>相關退存卡記錄</value>
+  </data>
+  <data name="txtCashTransferRefundRefNo" xml:space="preserve">
+    <value>退存卡申請號</value>
+  </data>
+  <data name="txtCashTransferRefundCrtBy" xml:space="preserve">
+    <value>申請人</value>
+  </data>
+  <data name="txtCashTransferRelatedRefNo" xml:space="preserve">
+    <value>對應存卡</value>
+  </data>
 </root>

@@ -815,6 +815,7 @@
     <Compile Include="Extend\WinLossReward.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />
     <Compile Include="Helpers\InitSysInfo.cs" />
+    <Compile Include="Helpers\SUNAPPSUtils.cs" />
     <Compile Include="Helpers\SUNERP_EXUtils.cs" />
     <Compile Include="Helpers\Ipad3BoUtils.cs" />
     <Compile Include="Helpers\SyncLogUtil.cs" />

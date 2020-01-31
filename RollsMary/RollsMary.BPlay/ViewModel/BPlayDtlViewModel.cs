@@ -1116,6 +1116,16 @@ namespace RollsMary.BPlay.ViewModel {
                         break;
                 }
 
+                if (ParamIn.bData is SUNAppQRCodeDtlModel) {
+                    BPlayTranDtlData.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                    BPlayTranDtlData.wCapitalType = "C";
+                    BPlayTranDtlData.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
+                    UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                    UcCustomerVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                    BPlayTranDtlData.wCapital = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+
+                }
+
                 //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
                 if (((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST") {
                     UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;

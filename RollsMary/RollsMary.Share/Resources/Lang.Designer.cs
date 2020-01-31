@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -25360,6 +25360,33 @@ namespace RollsMary.Share.Resources {
         public static string txtCashTransferRefNo {
             get {
                 return ResourceManager.GetString("txtCashTransferRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 申請人.
+        /// </summary>
+        public static string txtCashTransferRefundCrtBy {
+            get {
+                return ResourceManager.GetString("txtCashTransferRefundCrtBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 退存卡申請號.
+        /// </summary>
+        public static string txtCashTransferRefundRefNo {
+            get {
+                return ResourceManager.GetString("txtCashTransferRefundRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 對應存卡.
+        /// </summary>
+        public static string txtCashTransferRelatedRefNo {
+            get {
+                return ResourceManager.GetString("txtCashTransferRelatedRefNo", resourceCulture);
             }
         }
         
@@ -53899,6 +53926,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRelatedRefNoDetails {
             get {
                 return ResourceManager.GetString("txtRelatedRefNoDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 相關退存卡記錄.
+        /// </summary>
+        public static string txtRelatedRefundDetails {
+            get {
+                return ResourceManager.GetString("txtRelatedRefundDetails", resourceCulture);
             }
         }
         
