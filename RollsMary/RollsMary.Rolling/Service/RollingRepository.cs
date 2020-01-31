@@ -1548,6 +1548,18 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetProgramCentreAgentRp> GetProgramCentreAgentAsync(GetProgramCentreAgentRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bDelayTime = Params.DelayTimeLong;
+                    return await _client.GetProgramCentreAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
         #endregion
     }
 }

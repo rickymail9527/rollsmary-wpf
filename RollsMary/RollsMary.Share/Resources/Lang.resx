@@ -33287,4 +33287,10 @@
   <data name="typeSUNERP_PROGRAMSETTING_Core" xml:space="preserve">
     <value>單場單次設定</value>
   </data>
+  <data name="txtAgentHaveProgramCentreMsg" xml:space="preserve">
+    <value>此戶口有參加Program</value>
+  </data>
+  <data name="txtProgramNameTitle" xml:space="preserve">
+    <value>Program名稱</value>
+  </data>
 </root>

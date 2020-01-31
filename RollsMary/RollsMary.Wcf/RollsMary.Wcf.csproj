@@ -935,6 +935,7 @@
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerNewsRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestListCountRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetProgramCentreAgentRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPokerAgentRollInfoRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerReserveLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollDtl_ByRowIDRp.cs" />

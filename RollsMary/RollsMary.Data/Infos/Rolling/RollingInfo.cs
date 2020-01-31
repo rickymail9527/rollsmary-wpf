@@ -20,6 +20,7 @@ namespace RollsMary.Data.Infos.Rolling {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string SUNERPRptConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
 
         public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt, ref string pMsg) {
             int? _errorCode = 0;
@@ -3129,7 +3130,19 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
-
+        public List<DataContext.SUNERP.RollingContext.GetProgramCentreAgentResult> GetProgramCentreAgent(GetProgramCentreAgentRt pRt, out string pMsg) {
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPRptConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    pMsg = "OK";
+                    return _dc.GetProgramCentreAgent(pRt.pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetProgramCentreAgent", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion
 
     }

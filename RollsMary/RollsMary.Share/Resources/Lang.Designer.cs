@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -19857,6 +19857,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentGetReg {
             get {
                 return ResourceManager.GetString("txtAgentGetReg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 此戶口有參加Program.
+        /// </summary>
+        public static string txtAgentHaveProgramCentreMsg {
+            get {
+                return ResourceManager.GetString("txtAgentHaveProgramCentreMsg", resourceCulture);
             }
         }
         
@@ -50792,6 +50801,15 @@ namespace RollsMary.Share.Resources {
         public static string txtProfitRate {
             get {
                 return ResourceManager.GetString("txtProfitRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Program名稱.
+        /// </summary>
+        public static string txtProgramNameTitle {
+            get {
+                return ResourceManager.GetString("txtProgramNameTitle", resourceCulture);
             }
         }
         
