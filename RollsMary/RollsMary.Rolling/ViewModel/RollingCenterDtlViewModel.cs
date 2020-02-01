@@ -1491,7 +1491,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             set {
                 Set(() => ProgramCentreAgentLst, ref _ProgramCentreAgentLst, value);
-                if (value != null && value.Any()) {
+                if (value != null && value.Count() > 2) {
                     AgentHaveProgramCentreVisibility = Visibility.Visible;
                 } else {
                     AgentHaveProgramCentreVisibility = Visibility.Hidden;
