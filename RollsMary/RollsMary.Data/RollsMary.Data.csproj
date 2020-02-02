@@ -2221,6 +2221,7 @@
     <Compile Include="RequestModels\Store\GetBPlayTranDtl_StoreRt.cs" />
     <Compile Include="RequestModels\Store\GetBlackListInfoByMatchKeyRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
+    <Compile Include="RequestModels\Store\GetProgramCentreAgentRt.cs" />
     <Compile Include="RequestModels\Store\GetTelebetPropsChipTranListByRowIDRt.cs" />
     <Compile Include="RequestModels\Store\SendOpTeleBetMonitoringSMSRt.cs" />
     <Compile Include="RequestModels\Store\SetIVRActionVerifyRequestDtlRt.cs" />
