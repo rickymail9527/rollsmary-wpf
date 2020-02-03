@@ -997,6 +997,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示電話.
+        /// </summary>
+        public static string action_SEARCH_TEL_type {
+            get {
+                return ResourceManager.GetString("action_SEARCH_TEL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 搜尋.
         /// </summary>
         public static string action_SEARCH_type {
@@ -1929,6 +1938,15 @@ namespace RollsMary.Share.Resources {
         public static string btnCreditUplvOpen {
             get {
                 return ResourceManager.GetString("btnCreditUplvOpen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示電話.
+        /// </summary>
+        public static string btnDisplayTel {
+            get {
+                return ResourceManager.GetString("btnDisplayTel", resourceCulture);
             }
         }
         

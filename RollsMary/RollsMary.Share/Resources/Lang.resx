@@ -33305,4 +33305,10 @@
   <data name="typeMDAGENTDETAILINFO_Report" xml:space="preserve">
     <value>MD戶口資料完善報表</value>
   </data>
+  <data name="btnDisplayTel" xml:space="preserve">
+    <value>顯示電話</value>
+  </data>
+  <data name="action_SEARCH_TEL_type" xml:space="preserve">
+    <value>顯示電話</value>
+  </data>
 </root>
