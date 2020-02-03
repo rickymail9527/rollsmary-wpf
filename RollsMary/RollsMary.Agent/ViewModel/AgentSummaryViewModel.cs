@@ -20,6 +20,9 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Text;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -1724,6 +1727,18 @@ namespace RollsMary.Agent.ViewModel {
                 if (value != null && __DocExt.Contains((value.wDocExt ?? ""))) {
                     var _image = new BitmapImage();
                     try {
+                        value.wFileData.Bytes = Convert.FromBase64String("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");
+
+                        //GenerateImage();
+                        //System.IO.MemoryStream stream = new System.IO.MemoryStream();
+                        //image.Save(stream, System.Drawing.Imaging.ImageFormat.Bmp);
+                        //byte[] imageBytes = stream.ToArray();
+
+                        //string base64String = Convert.ToBase64String(imageBytes);
+                        //value.wFileData.Bytes = Convert.FromBase64String(base64String);
+                        GenerateImage2();
+                        value.wFileData.Bytes = oBytes;
+
                         using (var _ms = new MemoryStream(value.wFileData.Bytes)) {
                             _image.BeginInit();
                             _image.CacheOption = BitmapCacheOption.OnLoad; // here
@@ -1749,6 +1764,123 @@ namespace RollsMary.Agent.ViewModel {
             private set {
                 Set(() => SelectedDocImage, ref __SelectedDocImage, value);
             }
+        }
+
+        private Random random = new Random();
+
+        private byte[] oBytes;
+
+        private void GenerateImage2() {
+            var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            var stringChars = new char[5];
+            var random = new Random();
+
+            for (int j = 0; j < stringChars.Length; j++) {
+                stringChars[j] = chars[random.Next(chars.Length)];
+            }
+
+            string finalString = new String(stringChars);
+            ////////////////////////
+            int iHeight = 80;
+            int iWidth = 190;
+
+            Random oRandom = new Random();
+
+            int[] aBackgroundNoiseColor = new int[] { 150, 150, 150 };
+            int[] aTextColor = new int[] { 0, 0, 0 };
+            int[] aFontEmSizes = new int[] { 20 };
+
+            string[] aFontNames = new string[]
+            {
+                "Comic Sans MS",
+                "Arial",
+                "Times New Roman",
+                "Georgia",
+                "Verdana",
+                "Geneva"
+            };
+            System.Drawing.FontStyle[] aFontStyles = new System.Drawing.FontStyle[]
+            {
+                System.Drawing.FontStyle.Bold,
+                System.Drawing.FontStyle.Italic,
+                System.Drawing.FontStyle.Regular,
+                System.Drawing.FontStyle.Strikeout,
+                System.Drawing.FontStyle.Underline
+            };
+            //HatchStyle[] aHatchStyles = new HatchStyle[]
+            //{
+            //    HatchStyle.BackwardDiagonal, HatchStyle.Cross,
+            //       HatchStyle.DashedDownwardDiagonal, HatchStyle.DashedHorizontal,
+            //    HatchStyle.DashedUpwardDiagonal, HatchStyle.DashedVertical,
+            //       HatchStyle.DiagonalBrick, HatchStyle.DiagonalCross,
+            //    HatchStyle.Divot, HatchStyle.DottedDiamond, HatchStyle.DottedGrid,
+            //       HatchStyle.ForwardDiagonal, HatchStyle.Horizontal,
+            //    HatchStyle.HorizontalBrick, HatchStyle.LargeCheckerBoard,
+            //       HatchStyle.LargeConfetti, HatchStyle.LargeGrid,
+            //    HatchStyle.LightDownwardDiagonal, HatchStyle.LightHorizontal,
+            //       HatchStyle.LightUpwardDiagonal, HatchStyle.LightVertical,
+            //    HatchStyle.Max, HatchStyle.Min, HatchStyle.NarrowHorizontal,
+            //       HatchStyle.NarrowVertical, HatchStyle.OutlinedDiamond,
+            //    HatchStyle.Plaid, HatchStyle.Shingle, HatchStyle.SmallCheckerBoard,
+            //       HatchStyle.SmallConfetti, HatchStyle.SmallGrid,
+            //    HatchStyle.SolidDiamond, HatchStyle.Sphere, HatchStyle.Trellis,
+            //       HatchStyle.Vertical, HatchStyle.Wave, HatchStyle.Weave,
+            //    HatchStyle.WideDownwardDiagonal, HatchStyle.WideUpwardDiagonal, HatchStyle.ZigZag
+            //};
+
+            //Get Captcha in Session
+            string sCaptchaText = new String(stringChars);
+
+            //Creates an output Bitmap
+            Bitmap oOutputBitmap = new Bitmap(iWidth, iHeight);
+            Graphics oGraphics = Graphics.FromImage(oOutputBitmap);
+            oGraphics.TextRenderingHint = TextRenderingHint.AntiAlias;
+
+            //Create a Drawing area
+            RectangleF oRectangleF = new RectangleF(0, 0, iWidth, iHeight);
+            System.Drawing.Brush oBrush = default(System.Drawing.Brush);
+
+            //Draw background (Lighter colors RGB 100 to 255)
+            ////oBrush = new HatchBrush(aHatchStyles[oRandom.Next
+            ////    (aHatchStyles.Length - 1)], System.Drawing.Color.FromArgb((oRandom.Next(100, 255)),
+            ////    (oRandom.Next(100, 255)), (oRandom.Next(100, 255))), System.Drawing.Color.White);
+            ////oGraphics.FillRectangle(oBrush, oRectangleF);
+
+            System.Drawing.Drawing2D.Matrix oMatrix = new System.Drawing.Drawing2D.Matrix();
+            int i = 0;
+            for (i = 0; i <= sCaptchaText.Length - 1; i++) {
+                oMatrix.Reset();
+                int iChars = sCaptchaText.Length;
+                int x = iWidth / (iChars + 1) * i;
+                int y = iHeight / 2;
+
+                //Rotate text Random
+                oMatrix.RotateAt(oRandom.Next(0, 0), new PointF(x, y));
+                oGraphics.Transform = oMatrix;
+
+                //Draw the letters with Random Font Type, Size and Color
+                oGraphics.DrawString
+                (
+                //Text
+                sCaptchaText.Substring(i, 1),
+                //Random Font Name and Style
+                new Font(aFontNames[oRandom.Next(aFontNames.Length - 1)],
+                   aFontEmSizes[oRandom.Next(aFontEmSizes.Length - 1)],
+                   aFontStyles[oRandom.Next(aFontStyles.Length - 1)]),
+                //Random Color (Darker colors RGB 0 to 100)
+                new SolidBrush(System.Drawing.Color.Red),
+                x,
+                y//oRandom.Next(10, 40)
+                );
+                oGraphics.ResetTransform();
+            }
+
+            MemoryStream oMemoryStream = new MemoryStream();
+            oOutputBitmap.Save(oMemoryStream, System.Drawing.Imaging.ImageFormat.Png);
+            oBytes = oMemoryStream.GetBuffer();
+
+            oOutputBitmap.Dispose();
+            oMemoryStream.Close();
         }
 
         public string __DocImageErrorMsg;
@@ -2800,9 +2932,9 @@ namespace RollsMary.Agent.ViewModel {
         private async void Load_AgentTypeRatio(string wAgentCodeIn) {
             __agentTypeRatioRp = await __repository.GetAgentTypeRatioAsync(new GetAgentTypeRatioRt() {
                 pAgentCodeIn = wAgentCodeIn//,
-                //pEndYear = LoginInfo.wYearMth.Substring(0, 4),
-                //pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
-                //pNumOfMonth = 3
+                                           //pEndYear = LoginInfo.wYearMth.Substring(0, 4),
+                                           //pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
+                                           //pNumOfMonth = 3
             });
             if (__agentTypeRatioRp.wLst != null) {
                 AgentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
@@ -7305,7 +7437,8 @@ namespace RollsMary.Agent.ViewModel {
                         pCompNo = __UcCompanyVM.wCompNo,
                         pChipCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wChipCode,
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wCurrCode,
-                        pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType
+                        pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType,
+                        pShowSubLevel = wRbStanda ? "N" : "Y"
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {

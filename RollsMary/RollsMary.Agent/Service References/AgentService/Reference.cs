@@ -25509,6 +25509,9 @@ namespace RollsMary.Agent.AgentService {
         private string pLocationGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pShowSubLevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pShowTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -25561,6 +25564,16 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pLocationGrpField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pShowSubLevel {
+            get {
+                return this.pShowSubLevelField;
+            }
+            set {
+                this.pShowSubLevelField = value;
             }
         }
         

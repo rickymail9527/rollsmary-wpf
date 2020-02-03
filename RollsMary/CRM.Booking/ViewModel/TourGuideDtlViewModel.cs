@@ -20,6 +20,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -92,6 +93,8 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<SeteVoucherResult> __oldVoucherLst;
 
         private List<SetPassengerTravelDocResult> __setPassengerTravelDocLst;
+
+        private ReadOnlyCollection<GetProgramAgentLstResult> __programAgentLst;
         #endregion
 
         #region PROPERTY
@@ -206,7 +209,7 @@ namespace CRM.Booking.ViewModel {
 
         private GetBookingTourGuideByBookingRidResult __bookingTourResult;
         public GetBookingTourGuideByBookingRidResult BookingTourResult {
-            get { return __bookingTourResult ?? (__bookingTourResult = new GetBookingTourGuideByBookingRidResult()); }
+            get { return __bookingTourResult ?? (__bookingTourResult = new GetBookingTourGuideByBookingRidResult { wBookingStatus = "P" }); }
             set { Set(() => BookingTourResult, ref __bookingTourResult, value); }
         }
 
@@ -331,6 +334,12 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => SupplierLst, ref __supplierLst, value); }
         }
 
+        private ObservableCollection<Option> __programLst;
+        public ObservableCollection<Option> ProgramLst {
+            get { return __programLst; }
+            set { Set(() => ProgramLst, ref __programLst, value); }
+        }
+
         private Option __selectedRegion;
         public Option SelectedRegion {
             get { return __selectedRegion; }
@@ -387,6 +396,10 @@ namespace CRM.Booking.ViewModel {
                     if (!this.IsInitState)
                         SelectedGiftReasonCd = string.Empty;
                 }
+
+                if (value != "PR" && !this.IsInitState) {
+                    this.SelectedProgram = null;
+                }
             }
         }
 
@@ -400,6 +413,23 @@ namespace CRM.Booking.ViewModel {
         public string SelectedGiftReasonCd {
             get { return __selectedGiftReasonCd ?? (__selectedGiftReasonCd = string.Empty); }
             set { Set(() => SelectedGiftReasonCd, ref __selectedGiftReasonCd, value); }
+        }
+
+        private Option __selectedProgram;
+        public Option SelectedProgram {
+            get { return __selectedProgram; }
+            set {
+                Set(() => SelectedProgram, ref __selectedProgram, value);
+                if (BookingResult != null) {
+                    BookingResult.wProgramCentreRid = (value?.Key).TryParse<long>();
+                }
+            }
+        }
+
+        private string __programName;
+        public string ProgramName {
+            get { return __programName; }
+            set { Set(() => ProgramName, ref __programName, value); }
         }
 
         private Visibility __isVisAddMode = Visibility.Collapsed;
@@ -418,6 +448,12 @@ namespace CRM.Booking.ViewModel {
         public Visibility IsVisPaymentMethod_GC {
             get { return __isVisPaymentMethod_GC; }
             set { Set(() => IsVisPaymentMethod_GC, ref __isVisPaymentMethod_GC, value); }
+        }
+
+        private bool __isProgramIDEnabled;
+        public bool IsProgramIDEnabled {
+            get { return __isProgramIDEnabled; }
+            set { Set(() => IsProgramIDEnabled, ref __isProgramIDEnabled, value); }
         }
         #endregion
 
@@ -508,6 +544,7 @@ namespace CRM.Booking.ViewModel {
                     base.PopupClose();
                     return;
                 }
+
             }
 
             if (ParamIn.bPageActionType?.ToString() == "TourGuideTravelPackage") {
@@ -601,8 +638,17 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.PageActionType = this.PageActionType;
             }
 
-            if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0)
+            if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0) {
                 IsPaymentMethod_DC = false;
+            }
+            // 使用戶口Program Setting
+            if (BookingTourResult.wPaymentMethod == "PR") {
+                await this.LoadProgramLst(BookingResult.wReqAgentCodeIn);
+            }
+
+            if (BookingResult.wProgramCentreRid > 0) {
+                SelectedProgram = ProgramLst?.FirstOrDefault(item => item.Key == BookingResult.wProgramCentreRid.ToString());
+            }
 
             if (BookingTourResult.wTravelAgencyRid > 0) {
                 var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(true);
@@ -867,10 +913,28 @@ namespace CRM.Booking.ViewModel {
             RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
         }
 
-        private void UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private async void UcStrCounterAndAccountVM_UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wAgentCodeIn":
-                    TaskSheetLstRt.pRelateAgentCodeIn = __ucStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn;
+                    TaskSheetLstRt.pRelateAgentCodeIn = UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn;
+                    if (!this.IsInitState) {
+                        var _programAgent = this.__programAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
+                        this.PaymentMethodLst.Where(item => item.Key == "PR").Foreach(item => item.IsEnabled = _programAgent != null);
+                        this.PaymentMethod = _programAgent != null ? "PR" : (this.PaymentMethod == "PR" ? "DA" : this.PaymentMethod);
+
+                        if (_programAgent != null) {
+                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = string.Compare(_programAgent.wLocation, "macau", true) == 0 ? "ZZ2992" : "ZZ2994";
+                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
+                            await this.LoadProgramLst(_programAgent.wAgentCodeIn);
+                        } else {
+                            this.ProgramLst?.Clear();
+                        }
+
+                        this.SelectedProgram = this.ProgramLst?.FirstOrDefault();
+                        this.IsPaymentMethod_DC = this.PaymentMethod != "PR";
+                        var _isProgramAgent = this.__programAgentLst?.Count(item => item.wAgentCodeIn == this.UcStrCounterAndAccountVM.UcAgentVM?.wAgentCodeIn) > 0;
+                        this.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR" || !_isProgramAgent;
+                    }
                     break;
             }
         }
@@ -911,14 +975,15 @@ namespace CRM.Booking.ViewModel {
                         () => _languageLst = Utils.GetLookupList("SPEAK_LANG"),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _travelAgencyLst = this.LoadSupplier());
+                        () => _travelAgencyLst = this.LoadSupplier(),
+                        () => this.LoadProgramAgentLst());
                 });
 
                 RegionLst = _regionLst;
                 LanguageLst = _languageLst;
-                PaymentMethodLst = _paymentMethodLst;
                 GiftReasonLst = _giftReasonLst;
                 SupplierLst = _travelAgencyLst;
+                PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
@@ -926,6 +991,25 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadSupplier() {
             return CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(false);
+        }
+
+
+        private void LoadProgramAgentLst() {
+            var _rt = new GetProgramAgentLstRt { bIp = LoginInfo.wCurrentIp };
+            var _rp = this.__repository.GetProgramAgentLst(_rt);
+            var _lst = new ObservableCollection<GetProgramAgentLstResult>();
+            _lst.AddRange(_rp.wLst);
+
+            this.__programAgentLst = new ReadOnlyCollection<GetProgramAgentLstResult>(_lst);
+        }
+
+        private async Task LoadProgramLst(string pAgentCodeIn) {
+            var _rt = new GetProgramLstRt { pAgentCodeIn = pAgentCodeIn, bIp = LoginInfo.wCurrentIp };
+            var _rp = await Task.Run(() => this.__repository.GetProgramLst(_rt));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = $"{item.wRefNo} - {item.wName}", IsEnabled = item.wStatus == "A" }).OrderBy(item => item.Title));
+
+            this.ProgramLst = new ObservableCollection<Option>(_lst);
         }
         #endregion
 
@@ -1349,7 +1433,8 @@ namespace CRM.Booking.ViewModel {
                 wBookingStatus = pBookingStatus,
                 wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
                 wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
-                wUser = UcStrCounterAndAccountVM.wUser
+                wUser = UcStrCounterAndAccountVM.wUser,
+                wProgramCentreRid = BookingResult.wProgramCentreRid
             };
 
             _bookingResult.wDepositDebitDate = _bookingResult.wDepositDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
@@ -1562,7 +1647,8 @@ namespace CRM.Booking.ViewModel {
                 wDepositDebitDt = DateTime.Now.Date,
                 wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
                 wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
-                wUser = UcStrCounterAndAccountVM.wUser
+                wUser = UcStrCounterAndAccountVM.wUser,
+                wProgramCentreRid = BookingResult.wProgramCentreRid
             };
             actionBooking.pBookingTourResult = new GetBookingTourGuideResult {
                 RowID = -1,
@@ -1950,6 +2036,7 @@ namespace CRM.Booking.ViewModel {
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
                 case "ST-WC": // Sun Travel-WeChat
+                case "PR": // Program
                     BookingTourResult.wExpenseAmt = TotalAmount.GetValueOrDefault(0);
                     break;
                 case "GC": //Gifts from company
@@ -2094,7 +2181,10 @@ namespace CRM.Booking.ViewModel {
 
             if (string.IsNullOrEmpty(pBookingStatus)) {
                 IsReceiptShow = true;
-
+                //COPY 狀態無設置
+                UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR";
+                IsPaymentMethod_DC = this.PaymentMethod != "PR"; // Program付款方式不可以修改
+                IsProgramIDEnabled = true;
                 return;
             }
 
@@ -2104,7 +2194,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = true;
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true;
                 UcStrCounterAndAccountVM.IsAccReqEnable = true;
-                UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = true;
+                UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR";
                 UcStrCounterAndAccountVM.IsAsstBookerEnable = true;
                 UcStrCounterAndAccountVM.IsAsstBookerPhoneEnable = true;
                 UcStrCounterAndAccountVM.IsClientReqEnable = true;
@@ -2122,6 +2212,8 @@ namespace CRM.Booking.ViewModel {
                 //Booking Details
                 IsEnableBookingDetails = true;
                 IsBookingCompleted = true;
+                IsPaymentMethod_DC = this.PaymentMethod != "PR"; // Program付款方式不可以修改
+                IsProgramIDEnabled = true;
             } else if (pBookingStatus.ToLower().Equals("c")) { // Completed
                 //Service Counter Fields
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false;
@@ -2146,6 +2238,7 @@ namespace CRM.Booking.ViewModel {
                 IsEnableBookingDetails = false;
                 IsPaymentMethod_DC = false;
                 IsBookingCompleted = true;
+                IsProgramIDEnabled = false;
 
                 //Debit Date Control
                 UcDebitDateVM.IsCancelVisible = false;
@@ -2182,6 +2275,7 @@ namespace CRM.Booking.ViewModel {
                 IsEnableBookingDetails = false;
                 IsPaymentMethod_DC = false;
                 IsBookingCompleted = false;
+                IsProgramIDEnabled = false;
             } else if (pBookingStatus.ToLower().Equals("uq")) { // unqualified
                 //Service Counter Fields
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false;
@@ -2209,6 +2303,7 @@ namespace CRM.Booking.ViewModel {
                 IsEnableBookingDetails = false;
                 IsPaymentMethod_DC = false;
                 IsBookingCompleted = false;
+                IsProgramIDEnabled = false;
             } else if (pBookingStatus.ToLower().Equals("dl")) {//delete
                 IsCounterViewEnable = false;
                 IsBookingEnable = false;
@@ -2216,6 +2311,7 @@ namespace CRM.Booking.ViewModel {
                 IsClientDetailsEnable = false;
                 IsVoucherAndAdditionalEnable = false;
                 IsRelatedDocumentEnable = false;
+                IsProgramIDEnabled = false;
             } else {
                 //Service Counter Fields
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false;
@@ -2238,6 +2334,7 @@ namespace CRM.Booking.ViewModel {
                 //Booking Details
                 IsEnableBookingDetails = true;
                 IsBookingCompleted = true;
+                IsProgramIDEnabled = false;
             }
         }
 
@@ -2317,6 +2414,7 @@ namespace CRM.Booking.ViewModel {
             BookingResult.wCoordinator = UcStrCounterAndAccountVM.wCoordinator;
             BookingResult.wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N';
             BookingResult.wUser = UcStrCounterAndAccountVM.wUser;
+            BookingResult.wProgramCentreRid = (this.SelectedProgram?.Key).TryParse<long>();
 
             if (UcDebitDateVM.IsEnable) {
                 BookingResult.wDebitDt = (DateTime)UcDebitDateVM.wDebitDate;
@@ -2377,6 +2475,9 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingTour, " " + Lang.wUser)));
+                    return false;
+                } else if (PaymentMethod == "PR" && BookingResult.wProgramCentreRid <= 0) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wProgramID)));
                     return false;
                 }
             }
@@ -2568,6 +2669,19 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
             }
+
+            // Program ID
+            if (SelectedProgram == null) {
+                if (!string.IsNullOrWhiteSpace(ProgramName)) {
+                    SelectedProgram = ProgramLst?.FirstOrDefault(item => item.Title == ProgramName);
+                    if (SelectedProgram == null) {
+                        ProgramName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgProgramIDError);
+                        return false;
+                    }
+                }
+            }
+
             return true;
         }
 

@@ -523,6 +523,8 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		
 		private string _IVRPwd;
 		
+		private string _CardCode;
+		
 		public GetPitRequestListResult()
 		{
 		}
@@ -1199,7 +1201,7 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IVRPwd", DbType="VarChar(64)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IVRPwd", DbType="VarChar(500)")]
 		public string IVRPwd
 		{
 			get
@@ -1211,6 +1213,22 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._IVRPwd != value))
 				{
 					this._IVRPwd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CardCode", DbType="NVarChar(5)")]
+		public string CardCode
+		{
+			get
+			{
+				return this._CardCode;
+			}
+			set
+			{
+				if ((this._CardCode != value))
+				{
+					this._CardCode = value;
 				}
 			}
 		}

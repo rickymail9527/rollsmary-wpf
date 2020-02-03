@@ -33,6 +33,7 @@ namespace CRM.Marketing.ViewModel {
                 SimpleIoc.Default.Register<AgentPreferenceLstViewModel>();
                 SimpleIoc.Default.Register<PromotionSMSAgentLstViewModel>();
                 SimpleIoc.Default.Register<PromotionSMSAgentPreviewViewModel>();
+                SimpleIoc.Default.Register<OtherContactViewModel>();
             } else {
                 SimpleIoc.Default.Register<IMarketingRepository, MarketingRepository>();
                 SimpleIoc.Default.Register<ContactTranLstViewModel>();
@@ -50,6 +51,7 @@ namespace CRM.Marketing.ViewModel {
                 SimpleIoc.Default.Register<AgentPreferenceLstViewModel>();
                 SimpleIoc.Default.Register<PromotionSMSAgentLstViewModel>();
                 SimpleIoc.Default.Register<PromotionSMSAgentPreviewViewModel>();
+                SimpleIoc.Default.Register<OtherContactViewModel>();
             }
         }
         #region Contact Tran
@@ -162,6 +164,15 @@ namespace CRM.Marketing.ViewModel {
         }
         #endregion
 
+        #region 其他部門接觸
+        internal static OtherContactViewModel OtherContactMain(string pKey) {
+            string _key = Func.Get_RealKey<OtherContactViewModel>(pKey);
+            OtherContactViewModel _vm = ServiceLocator.Current.GetInstance<OtherContactViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        #endregion
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -183,6 +194,7 @@ namespace CRM.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<AgentPreferenceLstViewModel>();
             SimpleIoc.Default.Unregister<PromotionSMSAgentLstViewModel>();
             SimpleIoc.Default.Unregister<PromotionSMSAgentPreviewViewModel>();
+            SimpleIoc.Default.Unregister<OtherContactViewModel>();
         }
     }
 }

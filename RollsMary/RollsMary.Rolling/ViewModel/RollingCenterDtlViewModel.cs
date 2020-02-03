@@ -1983,6 +1983,37 @@ namespace RollsMary.Rolling.ViewModel {
 
 
             if (ParamIn != null) {
+                if (ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) {
+                    if (!string.IsNullOrEmpty(((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().CurrCode)) {
+                        wRollCombo = RollComboLst.Where(q => q.wCurrCode == ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().CurrCode).Select(s => s.wRollCombo).FirstOrDefault();
+                    } else {
+                        wRollCombo = RollComboLst.Where(q => q.wCurrCode == LoginInfo.wCurrCode).Select(s => s.wRollCombo).FirstOrDefault();
+                    }
+
+                    foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
+                        switch (item.RollType) {
+                            case "IOU":
+                                InputIOU = item.Amt;
+                                break;
+                            case "CASH":
+                                InputCash = item.Amt;
+                                break;
+                            case "CHIPB":
+                                InputChip = item.Amt;
+                                break;
+                            case "CHIPNN":
+                                InputNNChip = item.Amt;
+                                break;
+                            case "CHIPC":
+                                InputCashChip = item.Amt;
+                                break;
+                            case "CHIPI":
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
                 switch (ParamIn.bActionType) {
                     case ActionType.EDIT:
                         wRefNo = ParamIn.bRefNo;
@@ -2005,37 +2036,7 @@ namespace RollsMary.Rolling.ViewModel {
                             UcAgentVM.wIsEnabled = true;
                         }
 
-                        if (ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) {
-                            if (!string.IsNullOrEmpty(((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().CurrCode)) {
-                                wRollCombo = RollComboLst.Where(q => q.wCurrCode == ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().CurrCode).Select(s => s.wRollCombo).FirstOrDefault();
-                            } else {
-                                wRollCombo = RollComboLst.Where(q => q.wCurrCode == LoginInfo.wCurrCode).Select(s => s.wRollCombo).FirstOrDefault();
-                            }
 
-                            foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
-                                switch (item.RollType) {
-                                    case "IOU":
-                                        InputIOU = item.Amt;
-                                        break;
-                                    case "CASH":
-                                        InputCash = item.Amt;
-                                        break;
-                                    case "CHIPB":
-                                        InputChip = item.Amt;
-                                        break;
-                                    case "CHIPNN":
-                                        InputNNChip = item.Amt;
-                                        break;
-                                    case "CHIPC":
-                                        InputCashChip = item.Amt;
-                                        break;
-                                    case "CHIPI":
-                                        break;
-                                    default:
-                                        break;
-                                }
-                            }
-                        }
 
                         break;
                 }
@@ -3834,8 +3835,9 @@ namespace RollsMary.Rolling.ViewModel {
                         wRateType = Convert.ToChar(RateType),
                         wCardCode = pRecord.wCardCode,
                         wShowType = pRecord.wType,
-                        wChipCode = wChipCode
-
+                        wChipCode = wChipCode,
+                        wPitTranRequestRefRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().ReferRID : 0 ) : 0),
+                        wPitTranRequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0),
                     }, true);
                 }
 
@@ -3846,7 +3848,9 @@ namespace RollsMary.Rolling.ViewModel {
                 CreatePopup(typeof(PopupRollingCenterICRView), pRtnToken, new RollingTranModel() {
                     bAgentCodeIn = pRecord.wAgentCodeIn,
                     bData = pRecord,
-                    wChipCode = wChipCode
+                    wChipCode = wChipCode,
+                    wPitTranRequestRefRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().ReferRID : 0) : 0),
+                    wPitTranRequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0)
                 }, true);
             }
         }
