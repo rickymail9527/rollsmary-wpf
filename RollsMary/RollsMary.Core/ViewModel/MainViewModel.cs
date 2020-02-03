@@ -4083,19 +4083,19 @@ namespace RollsMary.Core.ViewModel {
 
         private void QR_Call_RollingCentre() {
             if (UcAgentCdVMCardReader != null) {
-                if (SunAppsQRCodeVlaue.openType == "A") {
-
-                    CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
-                        , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
-                        , true, ActionType.NONE, false);
-                    OnClearAgentFromCardReader();
-                
-                } else {
+                if (SunAppsQRCodeVlaue.openType == "B") {
 
                     CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL
-                         , new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }
-                         , new BPlayModel() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bData = SunAppsQRCodeVlaue }, ActionType.INSERT);
+                           , new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }
+                           , new BPlayModel() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bData = SunAppsQRCodeVlaue }, ActionType.INSERT);
                     OnClearAgentFromCardReader();
+
+                } else {
+                    CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
+                           , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
+                           , true, ActionType.NONE, false);
+                    OnClearAgentFromCardReader();
+             
                 }
             }
            
