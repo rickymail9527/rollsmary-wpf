@@ -85,7 +85,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws = __excel.Worksheets[_excelSheet];
                     _lst = (from e in _tmplst
                             where e.wCompLocation == _groupBySheet.wCompLocation && e.wCurrCode == _groupBySheet.wCurrCode
-                            orderby e.wPenaltyRID, e.wRecType descending, e.wDetailType
+                            orderby e.wAgentCode_Display, e.wRefNo, e.wYearMth, e.wPenaltyRID, e.wRecType descending, e.wDetailType
                             select e).ToList();
 
                     _ws.Cells["A1"].Value = __compGroupName;
@@ -201,6 +201,11 @@ namespace RollsMary.Data.Infos.Report {
                             }
 
                             if (item.wRecType == "D" && item.wDetailType == "SETTLEINFO") {
+                                _ws.Cells[_settleInfoRowNum, 0].Value = item.wShareGrp; //線組
+                                _ws.Cells[_settleInfoRowNum, 1].Value = item.wAgentCode_Display;//戶口
+                                _ws.Cells[_settleInfoRowNum, 2].Value = item.wAgentCName;//戶口姓名
+                                _ws.Cells[_settleInfoRowNum, 3].Value = item.wRefNo;//單號碼
+
                                 _ws.Cells[_settleInfoRowNum, _settleInfoColNum].Value = (item.wSettleDate == null) ? "" : ((DateTime)item.wSettleDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//歸還資料的日期  
                                 _ws.Cells[_settleInfoRowNum, _settleInfoColNum + 1].Value = item.wSettleAmt;//歸還資料的金額  
                                 _ws.Cells[_settleInfoRowNum, _settleInfoColNum + 2].Value = item.wRemark;//歸還資料的備註
@@ -208,6 +213,11 @@ namespace RollsMary.Data.Infos.Report {
                             }
 
                             if (item.wRecType == "D" && item.wDetailType == "FREEZE") {
+                                _ws.Cells[_freezeRowNum, 0].Value = item.wShareGrp; //線組
+                                _ws.Cells[_freezeRowNum, 1].Value = item.wAgentCode_Display;//戶口
+                                _ws.Cells[_freezeRowNum, 2].Value = item.wAgentCName;//戶口姓名
+                                _ws.Cells[_freezeRowNum, 3].Value = item.wRefNo;//單號碼
+
                                 _ws.Cells[_freezeRowNum, _freezeColNum].Value = item.wFreezeAgentCode_Display;//凍結戶口	
                                 _ws.Cells[_freezeRowNum, _freezeColNum + 1].Value = item.wFreezeAgentCName;//凍結戶口姓名	
                                 _ws.Cells[_freezeRowNum, _freezeColNum + 2].Value = (item.wFreezeStartDate == null) ? "" : ((DateTime)item.wFreezeStartDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//凍結日期	
