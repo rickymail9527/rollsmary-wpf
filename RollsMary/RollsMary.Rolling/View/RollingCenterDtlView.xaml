@@ -2108,7 +2108,7 @@
                                                                 <GridViewColumn.CellTemplate>
                                                                     <DataTemplate>
                                                                         <ComboBox
-                                                                            DisplayMemberPath="ProgramName"
+                                                                            DisplayMemberPath="ProgramNameDisplayTitle"
                                                                             IsEnabled="{Binding wProgramCentreEnabled}"
                                                                             ItemsSource="{Binding Path=DataContext.ProgramCentreAgentLst, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                             SelectedValue="{Binding wProgramCentreRID}"

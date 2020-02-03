@@ -55,7 +55,6 @@ namespace RollsMary.Rolling.ViewModel {
         private string _ProvinceCode_Org = "";
         private string _CountyCode_Org = "";
         private string _CityCode_Org = "";
-        private int CardSeq = 0;
         private bool __bInputBtnClicked = true;
 
         public override void Set_ViewModel() {

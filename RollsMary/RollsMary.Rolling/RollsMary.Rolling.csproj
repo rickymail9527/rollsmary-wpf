@@ -105,6 +105,7 @@
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
     <Compile Include="Helper\SerializeStatic.cs" />
+    <Compile Include="Model\Extend\GetProgramCentreAgentResult.cs" />
     <Compile Include="Model\Extend\GetRollingCentreExchangeCurrResult.cs" />
     <Compile Include="Model\Extend\GetCounterRollingPrincipalDtlForRollingCentreResult.cs" />
     <Compile Include="Model\Extend\GetRollTranDtlByTranNoResult.cs" />
