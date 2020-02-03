@@ -294,6 +294,16 @@ namespace CRM.Booking.ViewModel {
                 && UcAdditionalExpensesDtlVM?.UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0)
                 UcAdditionalExpensesDtlVM.IsPaymentMethod_DC = false;
 
+            // 使用戶口Program Setting
+            if (AdditionalExpenseResult.wPaymentMethod == "PR") {
+                await UcAdditionalExpensesDtlVM.LoadProgramLst(BookingResult.wReqAgentCodeIn);
+            }
+
+            if (BookingResult.wProgramCentreRid > 0) {
+                UcAdditionalExpensesDtlVM.SelectedProgram = UcAdditionalExpensesDtlVM.ProgramLst?.FirstOrDefault(item => item.Key == BookingResult.wProgramCentreRid.ToString());
+            }
+
+
             base.Preload();
 
             UcAdditionalExpensesDtlVM.IsFirstLoad = false;
@@ -559,10 +569,29 @@ namespace CRM.Booking.ViewModel {
             RaisePropertyChanged("UcAdditionalExpensesDtlVM" + "_" + e.PropertyName);
         }
 
-        private void UcAdditionalExpensesDtlVM_UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private async void UcAdditionalExpensesDtlVM_UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wAgentCodeIn":
                     UcAdditionalExpensesDtlVM.TaskSheetLstRt.pRelateAgentCodeIn = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn;
+                    if (!this.IsInitState) {
+                        var _programAgent = UcAdditionalExpensesDtlVM.ProgramAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
+                        UcAdditionalExpensesDtlVM.PaymentMethodLst.Where(item => item.Key == "PR").Foreach(item => item.IsEnabled = _programAgent != null);
+                        UcAdditionalExpensesDtlVM.PaymentMethod = _programAgent != null ? "PR" : (UcAdditionalExpensesDtlVM.PaymentMethod == "PR" ? "DA" : UcAdditionalExpensesDtlVM.PaymentMethod);
+
+                        if (_programAgent != null) {
+                            UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = string.Compare(_programAgent.wLocation, "macau", true) == 0 ? "ZZ2992" : "ZZ2994";
+                            UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
+                            await UcAdditionalExpensesDtlVM.LoadProgramLst(_programAgent.wAgentCodeIn);
+                        } else {
+                            UcAdditionalExpensesDtlVM.ProgramLst?.Clear();
+                        }
+
+                        UcAdditionalExpensesDtlVM.SelectedProgram = UcAdditionalExpensesDtlVM.ProgramLst?.Where(item => item.IsEnabled).FirstOrDefault();
+                        UcAdditionalExpensesDtlVM.IsPaymentMethod_DC = UcAdditionalExpensesDtlVM.PaymentMethod != "PR";
+                        var _isProgramAgent = UcAdditionalExpensesDtlVM.ProgramAgentLst?.Count(item => item.wAgentCodeIn == UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM?.wAgentCodeIn) > 0;
+                        UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = UcAdditionalExpensesDtlVM.PaymentMethod != "PR" || !_isProgramAgent;
+                    }
+
                     break;
             }
 
@@ -830,6 +859,7 @@ namespace CRM.Booking.ViewModel {
                 UcAdditionalExpensesDtlVM.CheckOutDate = _roomBookingResult.wEndtDate.ToString(ConstantString.STR_DATE);
             }
         }
+
         #endregion
 
         #region Save Booking
@@ -1008,7 +1038,8 @@ namespace CRM.Booking.ViewModel {
                 wUpdDt = RollsMary.Share.Utils.Now,
                 wCoordinator = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wCoordinator,
                 wIsUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
-                wUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser
+                wUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser,
+                wProgramCentreRid = UcAdditionalExpensesDtlVM.ProgramRid
             };
 
             if (new[] { "RF", "CL" }.Contains(pBookingStatus)) {
@@ -1652,6 +1683,7 @@ namespace CRM.Booking.ViewModel {
                 case "P":
                     UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = true;
                     UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true;
+                    UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = UcAdditionalExpensesDtlVM.PaymentMethod != "PR";
                     UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsAccReqEnable = true;
                     UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsAsstBookerEnable = true;
                     UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsAsstBookerPhoneEnable = true;
@@ -1661,7 +1693,6 @@ namespace CRM.Booking.ViewModel {
                     UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsStaffReqEnable = true;
                     UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsOwnerEnable = true;
                     UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsEnableDepositAmt = true;
-                    UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = true;
                     UcAdditionalExpensesDtlVM.UcTravelPackageVM.IsEnable = true;
                     UcAdditionalExpensesDtlVM.IsPaymentInProgress = true;
 
@@ -1678,6 +1709,9 @@ namespace CRM.Booking.ViewModel {
                     //Debit Date Control
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsCancelVisible = false;
                     UcAdditionalExpensesDtlVM.IsNotCancelled = true;
+
+                    UcAdditionalExpensesDtlVM.IsPaymentMethod_DC = UcAdditionalExpensesDtlVM.PaymentMethod != "PR";
+                    UcAdditionalExpensesDtlVM.IsProgramIDEnabled = true;
                     break;
 
                 case "C":
@@ -1710,6 +1744,8 @@ namespace CRM.Booking.ViewModel {
                     UcAdditionalExpensesDtlVM.IsNotCancelled = true;
                     //Debit Date Control
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsCancelVisible = false;
+
+                    UcAdditionalExpensesDtlVM.IsProgramIDEnabled = false;
                     break;
 
                 case "CL":
@@ -1746,6 +1782,8 @@ namespace CRM.Booking.ViewModel {
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsCancelVisible = true;
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsCancelReasonEnable = true;
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsCancelDebitVisible = false;
+
+                    UcAdditionalExpensesDtlVM.IsProgramIDEnabled = false;
                     break;
 
                 case "RF":
@@ -1778,6 +1816,8 @@ namespace CRM.Booking.ViewModel {
                     UcAdditionalExpensesDtlVM.IsBookingDetailsEnable = false;
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsCancelVisible = true;
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsCancelDebitVisible = true;
+
+                    UcAdditionalExpensesDtlVM.IsProgramIDEnabled = false;
                     break;
 
                 case "DL":
@@ -1790,6 +1830,8 @@ namespace CRM.Booking.ViewModel {
 
                     //Voucher grid
                     UcAdditionalExpensesDtlVM.IsVoucherEnable = false;
+
+                    UcAdditionalExpensesDtlVM.IsProgramIDEnabled = false;
                     break;
 
                 default:
@@ -1823,6 +1865,8 @@ namespace CRM.Booking.ViewModel {
 
                     //Debit Date Control
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsCancelVisible = false;
+
+                    UcAdditionalExpensesDtlVM.IsProgramIDEnabled = false;
                     break;
             }
         }
@@ -1887,7 +1931,8 @@ namespace CRM.Booking.ViewModel {
                     wGiftReasonCd = UcAdditionalExpensesDtlVM.SelectedGiftReasonCd.IsNull(string.Empty),
                     wCoordinator = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wCoordinator,
                     wIsUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
-                    wUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser
+                    wUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser,
+                    wProgramCentreRid = UcAdditionalExpensesDtlVM.ProgramRid
                 };
                 actionBooking.pAdditionalExpenseResult = new GetAdditionalExpenseResult {
                     RowID = -1,
@@ -1917,6 +1962,9 @@ namespace CRM.Booking.ViewModel {
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, _param.bActionType);
             }
         }
+
+
+
         #endregion
 
         #region Validate Or Compare
@@ -2144,6 +2192,24 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
             }
+            //program id
+            if (UcAdditionalExpensesDtlVM.SelectedProgram == null) {
+                var _programLst = UcAdditionalExpensesDtlVM.ProgramLst;
+                if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.ProgramName) && _programLst != null) {
+                    if (!_programLst.Where(w => w.Title == UcAdditionalExpensesDtlVM.ProgramName).Any()) {
+                        UcAdditionalExpensesDtlVM.ProgramName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgProgramIDError);
+                        return false;
+                    } else {
+                        UcAdditionalExpensesDtlVM.SelectedProgram = _programLst.Where(dl => dl.Title == UcAdditionalExpensesDtlVM.ProgramName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.ProgramName) && (_programLst == null)) {
+                    UcAdditionalExpensesDtlVM.ProgramName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgProgramIDError);
+                    return false;
+                }
+
+            }
             return true;
         }
 
@@ -2175,6 +2241,10 @@ namespace CRM.Booking.ViewModel {
                         UcAdditionalExpensesDtlVM.BookingStatus = "P";
                     if (string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.ReceiptNo)) {
                         UcAdditionalExpensesDtlVM.ReceiptNo = string.Empty;
+                    }
+                    if (UcAdditionalExpensesDtlVM.PaymentMethod == "PR" && BookingResult.wProgramCentreRid <= 0) {
+                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wProgramID)));
+                        return false;
                     }
                 }
                 if (UcAdditionalExpensesDtlVM.ExpenseTypeId <= 0 && strStatus != "CL" && strStatus != "UQ") {

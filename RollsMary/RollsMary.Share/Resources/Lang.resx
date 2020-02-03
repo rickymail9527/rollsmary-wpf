@@ -33293,4 +33293,22 @@
   <data name="txtProgramNameTitle" xml:space="preserve">
     <value>Program名稱</value>
   </data>
+  <data name="typeCAPITALTRAN_H_LST_BOOKING_Core" xml:space="preserve">
+    <value>凍結存款單管理</value>
+  </data>
+  <data name="typeSUNERP_OTHERCONTACT_Core" xml:space="preserve">
+    <value>其他部門接觸</value>
+  </data>
+  <data name="action_FINISH_type" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="action_REJECTREQUEST_type" xml:space="preserve">
+    <value>拒絕請求</value>
+  </data>
+  <data name="wProgramID" xml:space="preserve">
+    <value>Program ID</value>
+  </data>
+  <data name="msgProgramIDError" xml:space="preserve">
+    <value>Program ID輸入不正確，請重新填寫</value>
+  </data>
 </root>
