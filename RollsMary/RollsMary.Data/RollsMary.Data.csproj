@@ -852,6 +852,7 @@
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListTranLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReportV2_Cage.cs" />
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
+    <Compile Include="Infos\Report\IOUPenalty\ExRptSplitIOUPenaltyStatus.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
     <Compile Include="Infos\Report\OperateReport\ExRptOperateReport.cs" />

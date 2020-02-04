@@ -22750,6 +22750,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 前欠罰息記錄.
+        /// </summary>
+        public static string txtBFPenaltyRecord {
+            get {
+                return ResourceManager.GetString("txtBFPenaltyRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 前累積分.
         /// </summary>
         public static string txtBFPoint {
@@ -29556,6 +29565,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCurrentSettleAmt_MthEnd_Inst {
             get {
                 return ResourceManager.GetString("txtCurrentSettleAmt_MthEnd_Inst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月罰息記錄.
+        /// </summary>
+        public static string txtCurrPenaltyRecord {
+            get {
+                return ResourceManager.GetString("txtCurrPenaltyRecord", resourceCulture);
             }
         }
         
@@ -40245,6 +40263,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 上線應收戶口.
+        /// </summary>
+        public static string txtLvlAgentCode_Old {
+            get {
+                return ResourceManager.GetString("txtLvlAgentCode_Old", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上線應收罰息.
+        /// </summary>
+        public static string txtLvlPenalty {
+            get {
+                return ResourceManager.GetString("txtLvlPenalty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 澳門.
         /// </summary>
         public static string txtMAC {
@@ -50522,6 +50558,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPreventContent {
             get {
                 return ResourceManager.GetString("txtPreventContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 預視月結.
+        /// </summary>
+        public static string txtPreviewSettle {
+            get {
+                return ResourceManager.GetString("txtPreviewSettle", resourceCulture);
             }
         }
         
@@ -64017,6 +64062,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTotalOverSeaRolling_10M {
             get {
                 return ResourceManager.GetString("txtTotalOverSeaRolling_10M", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 累計罰息記錄.
+        /// </summary>
+        public static string txtTotalPenaltyRecord {
+            get {
+                return ResourceManager.GetString("txtTotalPenaltyRecord", resourceCulture);
             }
         }
         
@@ -79292,6 +79346,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRSPECMARKTRANRPT_Report {
             get {
                 return ResourceManager.GetString("typeRSPECMARKTRANRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 拆息明細現況報表.
+        /// </summary>
+        public static string typeRSPLITIOUPENALTYSTATUS_Report {
+            get {
+                return ResourceManager.GetString("typeRSPLITIOUPENALTYSTATUS_Report", resourceCulture);
             }
         }
         
