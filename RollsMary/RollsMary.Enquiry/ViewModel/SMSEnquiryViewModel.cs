@@ -298,6 +298,10 @@ namespace RollsMary.Enquiry.ViewModel {
             if (pActionType == "SMS_MANUAL") {
                 CreatePopup(typeof(PopupSMSPreviewView), SMSTemplateType.SMS_MANUAL.ToString(), new ModelBase() { });
             } else if (pActionType == "SEARCH_TEL") {
+                if (VisTelList.Where(q => q.KeyID == SMSResult.RowID).Count() == 0) {
+                    VisTelList.Add(new Option { KeyID = SMSResult.RowID, IsSelected = true });
+                }
+                wIsVisTel = true;
             } else {
                 if (__searchSeqNo == false) {
                     SaveLog(false);
@@ -667,10 +671,7 @@ namespace RollsMary.Enquiry.ViewModel {
 
         private void OnShowTel() {
             Check_ActionCodeProcess("SEARCH_TEL", new ModelBase() { }, "SMSENQUIRY");
-            if (VisTelList.Where(q => q.KeyID == SMSResult.RowID).Count() == 0) {
-                VisTelList.Add(new Option { KeyID = SMSResult.RowID, IsSelected = true });
-            }
-            wIsVisTel = true;
+
         }
         #endregion
     }
