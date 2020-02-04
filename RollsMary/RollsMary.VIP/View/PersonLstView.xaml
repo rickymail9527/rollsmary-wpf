@@ -101,22 +101,25 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wRelationshipName}" Header="{x:Static lang:Lang.txtVIPPersonRelationship}" />
                         <!--  性別  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wGender, Converter={StaticResource GenderConverter}}" Header="{x:Static lang:Lang.txtVIPPersonGender}" />
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--  出生日期  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtVIPBirthday}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtVIPBirthday}" />-->
                         <!--  新歷/舊歷  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wCalendarType, Converter={StaticResource CalendarTypeConverter}}" Header="{x:Static lang:Lang.txtCalendarType}" />
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--  慶生日期  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBirthday}" Header="{x:Static lang:Lang.txtBirthday}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wBirthday}" Header="{x:Static lang:Lang.txtBirthday}" />-->
                         <!--  聯繫方式  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wContactWay, Converter={StaticResource ContactWayConverter}}" Header="{x:Static lang:Lang.txtContactWay}" />
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--  電話  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wTelNumber}" Header="{x:Static lang:Lang.txtTelNumber}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wTelNumber}" Header="{x:Static lang:Lang.txtTelNumber}" />-->
                         <!--  Whatsapp  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wWhatsappNumber}" Header="{x:Static lang:Lang.txtWhatsappNumber}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wWhatsappNumber}" Header="{x:Static lang:Lang.txtWhatsappNumber}" />-->
                         <!--  微信號碼  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wWeChatNumber}" Header="{x:Static lang:Lang.txtWeChatNumber}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wWeChatNumber}" Header="{x:Static lang:Lang.txtWeChatNumber}" />-->
                         <!--  微信昵稱  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wWeChatName}" Header="{x:Static lang:Lang.txtWeChatName}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wWeChatName}" Header="{x:Static lang:Lang.txtWeChatName}" />-->
                         <!--  已核實微信  -->
                         <GridViewColumn Header="{x:Static lang:Lang.txtIsWeChatVerify}">
                             <GridViewColumn.CellTemplate>

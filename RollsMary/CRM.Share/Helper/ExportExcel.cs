@@ -44,7 +44,7 @@ namespace CRM.Share.Helper {
                     }
                 }
 
-                string _exportedFilePath = System.IO.Path.Combine(Environment.CurrentDirectory, @"ExportedExcel\");
+                string _exportedFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"ExportedExcel\");
                 if (!Directory.Exists(_exportedFilePath))
                     Directory.CreateDirectory(_exportedFilePath);
 

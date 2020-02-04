@@ -152,6 +152,9 @@ namespace RollsMary.Store.StoreService {
         private int pDayIssueInterestField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeptField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pFmDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -248,6 +251,19 @@ namespace RollsMary.Store.StoreService {
                 if ((this.pDayIssueInterestField.Equals(value) != true)) {
                     this.pDayIssueInterestField = value;
                     this.RaisePropertyChanged("pDayIssueInterest");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDept {
+            get {
+                return this.pDeptField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDeptField, value) != true)) {
+                    this.pDeptField = value;
+                    this.RaisePropertyChanged("pDept");
                 }
             }
         }
@@ -13645,6 +13661,12 @@ namespace RollsMary.Store.StoreService {
         private string wDepositorField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFBPlayRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14264,6 +14286,32 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wDepositorField, value) != true)) {
                     this.wDepositorField = value;
                     this.RaisePropertyChanged("wDepositor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCName {
+            get {
+                return this.wDeptCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCNameField, value) != true)) {
+                    this.wDeptCNameField = value;
+                    this.RaisePropertyChanged("wDeptCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCode {
+            get {
+                return this.wDeptCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCodeField, value) != true)) {
+                    this.wDeptCodeField = value;
+                    this.RaisePropertyChanged("wDeptCode");
                 }
             }
         }

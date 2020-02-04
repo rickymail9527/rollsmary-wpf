@@ -1,6 +1,7 @@
 ﻿using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Windows;
 
@@ -36,6 +37,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             get { return __Remark; }
             set {
                 Set(() => Remark, ref __Remark, value);
+            }
+        }
+
+        private long? __UpdatedUserRID;
+        public long? UpdatedUserRID {
+            get { return __UpdatedUserRID; }
+            set {
+                Set(() => UpdatedUserRID, ref __UpdatedUserRID, value);
             }
         }
 
@@ -86,16 +95,13 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         public override void Run_SaveCommand() {
             _rt.pResponseRemark = Remark;
+            UpdatedUserRID = UpdateUserRid;
             if (_rt.pRecStatus == "W") {
                 _rt.pUpdBy = UpdateUserRid ?? 0;
             }
-            //if (_rt.pAction == "R") {
-            //    if (_rt.pUpdBy == UpdateUserRid) {
-            //        Check_ActionCodeProcess("REJECTREQUEST", new ModelBase(), "POPUPPITREQUESTREMARK");
-            //    } else {
-            //        ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
-            //    }
-            //}
+            if (_rt.pAction == "R") {
+                Check_ActionCodeProcess("REJECTREQUEST", new ModelBase(), "POPUPPITREQUESTREMARK");
+            }
 
             Save_Data(_rt);
             base.Run_SaveCommand();
@@ -105,7 +111,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             if (pRt.pRecStatus == "W") {
                 pRt.pUpdBy = UpdateUserRid ?? 0;
             }
-            if (pRt.pUpdBy == UpdateUserRid) {
+            if (pRt.pUpdBy == UpdatedUserRID) {
                 string _rtn = await _repository.SetPitRequestCageAction(pRt);
                 if (_rtn == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
@@ -118,11 +124,11 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
-        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-        //    if (pActionType == "REJECTREQUEST") {
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "REJECTREQUEST") {
 
-        //    }
-        //}
+            }
+        }
         #endregion
     }
 }

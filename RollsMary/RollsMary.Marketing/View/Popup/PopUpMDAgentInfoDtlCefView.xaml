@@ -17,7 +17,7 @@
     <DockPanel
         x:Name="Container"
         Width="1000"
-        Height="960"
+        Height="880"
         LastChildFill="True">
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />

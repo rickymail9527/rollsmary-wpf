@@ -56,5 +56,8 @@ namespace RollsMary.Data.RequestModels.Store {
 
         [DataMember]
         public string pIOURefNo { get; set; }
+
+        [DataMember]
+        public string pDept { get; set; }
     }
 }
