@@ -1241,7 +1241,7 @@ namespace CRM.Booking.ViewModel {
         private async Task LoadProgramLst(string pAgentCodeIn) {
             var _rt = new GetProgramLstRt { pAgentCodeIn = pAgentCodeIn, bIp = LoginInfo.wCurrentIp };
             var _rp = await Task.Run(() => this.__repository.GetProgramLst(_rt));
-            var _lst = new ObservableCollection<Option>();
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0", IsEnabled = true } };
             _lst.AddRange(_rp?.wLst?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = $"{item.wRefNo} - {item.wName}", IsEnabled = item.wStatus == "A" }).OrderBy(item => item.Title));
 
             this.ProgramLst = new ObservableCollection<Option>(_lst);
