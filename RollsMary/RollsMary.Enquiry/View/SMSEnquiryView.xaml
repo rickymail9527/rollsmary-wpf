@@ -206,12 +206,12 @@
                 <StackPanel>
 
                     <Button
-                        x:Name="btnSMS1"
+                        x:Name="DisplayTel"
                         Width="100"
                         Margin="0,0,15,0"
                         HorizontalAlignment="Right"
                         Command="{Binding ShowTelCommand}"
-                        Content="{x:Static lang:Lang.txtSMSManual}"
+                        Content="{x:Static lang:Lang.btnDisplayTel}"
                         IsEnabled="{Binding IsEnableSMSManual}" />
                     <sc:ListViewEx
                         x:Name="lvSMSListDtl"
