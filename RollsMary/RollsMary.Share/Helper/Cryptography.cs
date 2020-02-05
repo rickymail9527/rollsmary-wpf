@@ -986,6 +986,163 @@ namespace RollsMary.Share.Helper {
 
             return plainText;
         }
+
+        public static string DecryptAppsQRCode(string privateKey, string encryptedText) {
+
+            byte[] encryptedBytes = Convert.FromBase64String(encryptedText);
+
+            RSACryptoServiceProvider rsaProvider = CreateRsaProviderFromPrivateKey(ConvertPKCS1PemToDer(privateKey));
+
+            //rsaProvider.ImportCspBlob(ConvertPKCS1PemToDer(privateKey));
+
+            string plainText = "";
+            var Orgsize = encryptedBytes.Length;           
+            double blocksize = 128;
+            var size = blocksize * (int)Math.Floor(Orgsize / blocksize);
+            var chunkCount = (int)Math.Ceiling(size / blocksize);
+
+            var bufferArray = new byte[chunkCount][];
+
+            for (var i = 0; i < chunkCount; i++) {
+
+                bufferArray[i] = new byte[(int)blocksize];
+
+                for (var j = 0; j < blocksize && i * blocksize + j < size; j++) {
+                    bufferArray[i][j] = encryptedBytes[i * (int)blocksize + j];
+                }
+            }
+
+            foreach (var item in bufferArray) {
+                byte[] plainBytes = rsaProvider.Decrypt(item, false);
+
+                plainText = plainText + Encoding.ASCII.GetString(plainBytes, 0, plainBytes.Length);
+
+                plainBytes = null;
+            }
+
+            string plainText_withchinese = "";
+            int loopcount = 0;
+
+            foreach (var item in plainText.Split(new string[] { "\\u" }, StringSplitOptions.None)) {
+                if (loopcount == 0) {
+                    plainText_withchinese = plainText_withchinese + item;
+                } else {
+                    try {
+                        string unicodetext = item.Substring(0, 4);
+                        string unicodetext_dst = UnicodeToString("\\u" + unicodetext);
+
+                        plainText_withchinese = plainText_withchinese + unicodetext_dst + item.Substring(4, item.Length - 4);
+                    } catch (Exception ex) {
+
+                        plainText_withchinese = plainText_withchinese + item;
+                    }
+
+                }
+
+                loopcount++;             
+                
+            }
+
+
+
+            return plainText_withchinese;
+
+            
+        }
+
+        private static byte[] ConvertPKCS1PemToDer(string pemContents) {
+            return Convert.FromBase64String(pemContents
+                .TrimStart("-----BEGIN RSA PRIVATE KEY-----".ToCharArray())
+                .TrimEnd("-----END RSA PRIVATE KEY-----".ToCharArray())
+                .Replace("\r\n", ""));
+        }
+
+
+        private static RSACryptoServiceProvider CreateRsaProviderFromPrivateKey(byte[] privateKeyBits) {
+            var RSA = new RSACryptoServiceProvider();
+            var RSAparams = new RSAParameters();
+
+            using (BinaryReader binr = new BinaryReader(new MemoryStream(privateKeyBits))) {
+                byte bt = 0;
+                ushort twobytes = 0;
+                twobytes = binr.ReadUInt16();
+                if (twobytes == 0x8130)
+                    binr.ReadByte();
+                else if (twobytes == 0x8230)
+                    binr.ReadInt16();
+                else
+                    throw new Exception("Unexpected value read binr.ReadUInt16()");
+
+                twobytes = binr.ReadUInt16();
+                if (twobytes != 0x0102)
+                    throw new Exception("Unexpected version");
+
+                bt = binr.ReadByte();
+                if (bt != 0x00)
+                    throw new Exception("Unexpected value read binr.ReadByte()");
+
+                RSAparams.Modulus = binr.ReadBytes(GetIntegerSize(binr));
+                RSAparams.Exponent = binr.ReadBytes(GetIntegerSize(binr));
+                RSAparams.D = binr.ReadBytes(GetIntegerSize(binr));
+                RSAparams.P = binr.ReadBytes(GetIntegerSize(binr));
+                RSAparams.Q = binr.ReadBytes(GetIntegerSize(binr));
+                RSAparams.DP = binr.ReadBytes(GetIntegerSize(binr));
+                RSAparams.DQ = binr.ReadBytes(GetIntegerSize(binr));
+                RSAparams.InverseQ = binr.ReadBytes(GetIntegerSize(binr));
+            }
+
+            RSA.ImportParameters(RSAparams);
+            return RSA;
+        }
+
+        private static int GetIntegerSize(BinaryReader binr) {
+            byte bt = 0;
+            byte lowbyte = 0x00;
+            byte highbyte = 0x00;
+            int count = 0;
+            bt = binr.ReadByte();
+            if (bt != 0x02)
+                return 0;
+            bt = binr.ReadByte();
+
+            if (bt == 0x81)
+                count = binr.ReadByte();
+            else
+                if (bt == 0x82) {
+                highbyte = binr.ReadByte();
+                lowbyte = binr.ReadByte();
+                byte[] modint = { lowbyte, highbyte, 0x00, 0x00 };
+                count = BitConverter.ToInt32(modint, 0);
+            } else {
+                count = bt;
+            }
+
+            while (binr.ReadByte() == 0x00) {
+                count -= 1;
+            }
+            binr.BaseStream.Seek(-1, SeekOrigin.Current);
+            return count;
+        }
+
+
+        private static string UnicodeToString(string srcText) {
+            string dst = "";
+            string src = srcText;
+            int len = srcText.Length / 6;
+
+            for (int i = 0; i <= len - 1; i++) {
+                string str = "";
+                str = src.Substring(0, 6).Substring(2);
+                src = src.Substring(6);
+                byte[] bytes = new byte[2];
+                bytes[1] = byte.Parse(int.Parse(str.Substring(0, 2), System.Globalization.NumberStyles.HexNumber).ToString());
+                bytes[0] = byte.Parse(int.Parse(str.Substring(2, 2), System.Globalization.NumberStyles.HexNumber).ToString());
+                dst += Encoding.Unicode.GetString(bytes);
+            }
+            return dst;
+        }
+
+
     }
     #endregion
 }

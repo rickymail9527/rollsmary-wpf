@@ -105,6 +105,8 @@ namespace RollsMary.Store.Service {
 
         Task<GetAgentProfileHoldChipTranListRp> GetAgentProfileHoldChipTranListAsync(GetAgentProfileHoldChipTranListRt pRt);
 
+        Task<GetProgramCentreAgentRp> GetProgramCentreAgentAsync(GetProgramCentreAgentRt pRt);
+
         #endregion "SUNERP"
     }
 }

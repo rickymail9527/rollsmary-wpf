@@ -188,6 +188,12 @@ namespace RollsMary.Share.Models {
         public string wRollingCentrePlayType { get { return _wRollingCentrePlayType; } set { _wRollingCentrePlayType = value; } }
 
         /// <summary>
+        /// ProgramCentre RID
+        /// </summary>
+        private long? _wProgramCentreRID = null;
+        public long? wProgramCentreRID { get { return _wProgramCentreRID; } set { _wProgramCentreRID = value; } }
+
+        /// <summary>
         /// SUNERP, 場面V3 PitTranRequest RID
         /// </summary>
         private long _wRequestRID = 0;

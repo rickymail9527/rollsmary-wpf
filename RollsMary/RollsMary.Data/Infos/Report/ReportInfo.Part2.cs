@@ -346,6 +346,20 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //TestGetRptSplitIOUPenaltyStatus
+        public List<GetRptSplitIOUPenaltyStatusResult> GetRptSplitIOUPenaltyStatus(string pAgentCodeIn, string pYear, string pMonth, DateTime? pFromDate, DateTime? pToDate, DateTime? pCutOffDate, string pShowSettle,
+                                                                              string pLineGrp, string pShowLineGrp, string pMType, string pShowSubLevel, string pPreviewSettle, string pShowPenaltyOpt, string pIncludeInactiveAccount = "Y") {
+            try {
+                List<GetRptSplitIOUPenaltyStatusResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptSplitIOUPenaltyStatus(pAgentCodeIn, pYear, pMonth, pFromDate, pToDate, pCutOffDate, pShowSettle, pLineGrp, pShowLineGrp, pMType, pShowSubLevel, pIncludeInactiveAccount, pPreviewSettle, pShowPenaltyOpt).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //GetRptFreezePenaltyStatus
         public List<GetRptFreezePenaltyStatusResult> GetRptFreezePenaltyStatus(string pAgentCodeIn, string pYear, string pMonth,
                                                             string pLineGrp, string pShowLineGrp, string pPenaltyType, string pShowSubLevel, DateTime? pCutOffDate, string pUsePeriod, string pIncludeInactiveAccount = "Y") {

@@ -973,6 +973,14 @@
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
 
+                                    <DataGridTemplateColumn Header="{x:Static lang:Lang.txtProgramNameTitle}">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock HorizontalAlignment="Center" Text="{Binding wProgramName}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    
                                     <DataGridTemplateColumn Header="{x:Static lang:Lang.wStatus}">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -2096,6 +2104,27 @@
                                                                 </GridViewColumn.CellTemplate>
                                                             </GridViewColumn>
 
+                                                            <GridViewColumn Header="{x:Static lang:Lang.txtProgramNameTitle}">
+                                                                <GridViewColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <ComboBox
+                                                                            DisplayMemberPath="ProgramNameDisplayTitle"
+                                                                            IsEnabled="{Binding wProgramCentreEnabled}"
+                                                                            ItemsSource="{Binding Path=DataContext.ProgramCentreAgentLst, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                            SelectedValue="{Binding wProgramCentreRID}"
+                                                                            SelectedValuePath="RowID" />
+
+                                                                    </DataTemplate>
+                                                                </GridViewColumn.CellTemplate>
+                                                            </GridViewColumn>
+
+                                                            <GridViewColumn>
+                                                                <GridViewColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock Style="{StaticResource LabelStyle}" Visibility="{Binding Path=DataContext.AgentHaveProgramCentreVisibility, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" Text="{x:Static lang:Lang.txtAgentHaveProgramCentreMsg}" />
+                                                                    </DataTemplate>
+                                                                </GridViewColumn.CellTemplate>
+                                                            </GridViewColumn>
                                                         </GridView>
                                                     </b:ListViewEx.View>
                                                 </b:ListViewEx>
