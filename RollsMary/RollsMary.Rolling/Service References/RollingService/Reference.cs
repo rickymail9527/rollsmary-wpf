@@ -9624,6 +9624,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wPlayTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wProgramCentreRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wPrtPageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10405,6 +10408,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wPlayTypeField, value) != true)) {
                     this.wPlayTypeField = value;
                     this.RaisePropertyChanged("wPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wProgramCentreRID {
+            get {
+                return this.wProgramCentreRIDField;
+            }
+            set {
+                if ((this.wProgramCentreRIDField.Equals(value) != true)) {
+                    this.wProgramCentreRIDField = value;
+                    this.RaisePropertyChanged("wProgramCentreRID");
                 }
             }
         }
@@ -15693,6 +15709,51 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.pUuidRollingField, value) != true)) {
                     this.pUuidRollingField = value;
                     this.RaisePropertyChanged("pUuidRolling");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProgramCentreAgentRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetProgramCentreAgentRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
                 }
             }
         }
@@ -39298,6 +39359,12 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<System.DateTime> wOutDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wProgramCentreRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProgramNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -39558,6 +39625,32 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wOutDateTimeField.Equals(value) != true)) {
                     this.wOutDateTimeField = value;
                     this.RaisePropertyChanged("wOutDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wProgramCentreRID {
+            get {
+                return this.wProgramCentreRIDField;
+            }
+            set {
+                if ((this.wProgramCentreRIDField.Equals(value) != true)) {
+                    this.wProgramCentreRIDField = value;
+                    this.RaisePropertyChanged("wProgramCentreRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProgramName {
+            get {
+                return this.wProgramNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProgramNameField, value) != true)) {
+                    this.wProgramNameField = value;
+                    this.RaisePropertyChanged("wProgramName");
                 }
             }
         }
@@ -48910,6 +49003,120 @@ namespace RollsMary.Rolling.RollingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProgramCentreAgentRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetProgramCentreAgentRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Rolling.RollingService.GetProgramCentreAgentResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Rolling.RollingService.GetProgramCentreAgentResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetProgramCentreAgentResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.Rolling" +
+        "Context")]
+    [System.SerializableAttribute()]
+    public partial class GetProgramCentreAgentResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProgramNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char RecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProgramName {
+            get {
+                return this.ProgramNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProgramNameField, value) != true)) {
+                    this.ProgramNameField = value;
+                    this.RaisePropertyChanged("ProgramName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char RecStatus {
+            get {
+                return this.RecStatusField;
+            }
+            set {
+                if ((this.RecStatusField.Equals(value) != true)) {
+                    this.RecStatusField = value;
+                    this.RaisePropertyChanged("RecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RefNo {
+            get {
+                return this.RefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RefNoField, value) != true)) {
+                    this.RefNoField = value;
+                    this.RaisePropertyChanged("RefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentOverdueMarkerSummaryByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
     [System.SerializableAttribute()]
     public partial class GetAgentOverdueMarkerSummaryByAgentCodeInRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -49673,6 +49880,12 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetPokerAgentRollInfo", ReplyAction="http://tempuri.org/IRollingService/GetPokerAgentRollInfoResponse")]
         System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp> GetPokerAgentRollInfoAsync(RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetProgramCentreAgent", ReplyAction="http://tempuri.org/IRollingService/GetProgramCentreAgentResponse")]
+        RollsMary.Rolling.RollingService.GetProgramCentreAgentRp GetProgramCentreAgent(RollsMary.Rolling.RollingService.GetProgramCentreAgentRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetProgramCentreAgent", ReplyAction="http://tempuri.org/IRollingService/GetProgramCentreAgentResponse")]
+        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetProgramCentreAgentRp> GetProgramCentreAgentAsync(RollsMary.Rolling.RollingService.GetProgramCentreAgentRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -50580,6 +50793,14 @@ namespace RollsMary.Rolling.RollingService {
         
         public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRp> GetPokerAgentRollInfoAsync(RollsMary.Rolling.RollingService.GetPokerAgentRollInfoRt pRt) {
             return base.Channel.GetPokerAgentRollInfoAsync(pRt);
+        }
+        
+        public RollsMary.Rolling.RollingService.GetProgramCentreAgentRp GetProgramCentreAgent(RollsMary.Rolling.RollingService.GetProgramCentreAgentRt pRt) {
+            return base.Channel.GetProgramCentreAgent(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetProgramCentreAgentRp> GetProgramCentreAgentAsync(RollsMary.Rolling.RollingService.GetProgramCentreAgentRt pRt) {
+            return base.Channel.GetProgramCentreAgentAsync(pRt);
         }
     }
 }

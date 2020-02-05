@@ -14641,6 +14641,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Program ID輸入不正確，請重新填寫.
+        /// </summary>
+        public static string msgProgramIDError {
+            get {
+                return ResourceManager.GetString("msgProgramIDError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 採購狀態已更改了, 必須儲存或退出, 才可繼續進行運作.
         /// </summary>
         public static string msgPurchaseStatusChanged {
@@ -19875,6 +19884,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentGetReg {
             get {
                 return ResourceManager.GetString("txtAgentGetReg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 此戶口有參加Program.
+        /// </summary>
+        public static string txtAgentHaveProgramCentreMsg {
+            get {
+                return ResourceManager.GetString("txtAgentHaveProgramCentreMsg", resourceCulture);
             }
         }
         
@@ -50922,6 +50940,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Program名稱.
+        /// </summary>
+        public static string txtProgramNameTitle {
+            get {
+                return ResourceManager.GetString("txtProgramNameTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 跟進中&amp;待處理.
         /// </summary>
         public static string txtProgressOrUntreated {
@@ -77010,6 +77037,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 單場單次.
+        /// </summary>
+        public static string typePROGRAM_ROOT_Core {
+            get {
+                return ResourceManager.GetString("typePROGRAM_ROOT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 推廣 RoomID.
         /// </summary>
         public static string typePROMOTION_ROOM_ID_Core {
@@ -80840,6 +80876,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_PIT_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_PIT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 單場單次管理.
+        /// </summary>
+        public static string typeSUNERP_PROGRAMMANAGEMENT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PROGRAMMANAGEMENT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 單場單次設定.
+        /// </summary>
+        public static string typeSUNERP_PROGRAMSETTING_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PROGRAMSETTING_Core", resourceCulture);
             }
         }
         
@@ -93721,6 +93775,15 @@ namespace RollsMary.Share.Resources {
         public static string wProfitAmt {
             get {
                 return ResourceManager.GetString("wProfitAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Program ID.
+        /// </summary>
+        public static string wProgramID {
+            get {
+                return ResourceManager.GetString("wProgramID", resourceCulture);
             }
         }
         

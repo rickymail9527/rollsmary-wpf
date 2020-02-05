@@ -1349,5 +1349,9 @@
         //SUNERP LookUpItem
         public const string EDITABLELOOKUPITEMLST = "EDITABLELOOKUPITEMLST";
         public const string EDITABLELOOKUPITEMDTL = "EDITABLELOOKUPITEMDTL";
+
+        //SUNERP Program
+        public const string SUNERP_PROGRAMMANAGEMENT = "SUNERP_PROGRAMMANAGEMENT";
+        public const string SUNERP_PROGRAMSETTING = "SUNERP_PROGRAMSETTING";
     }
 }

@@ -30291,7 +30291,7 @@
     <value>現金</value>
   </data>
   <data name="txtFollowAction" xml:space="preserve">
-    <value>跟進動作</value>
+    <value>跟進行動</value>
   </data>
   <data name="txtReturnLastMonthRolling" xml:space="preserve">
     <value>退上月碼</value>
@@ -33218,9 +33218,6 @@
   <data name="txtRollType" xml:space="preserve">
     <value>本金類型</value>
   </data>
-  <data name="txtFollowAction" xml:space="preserve">
-    <value>跟進行動</value>
-  </data>
   <data name="typeCRMBAR_CONSUMPTION_Core" xml:space="preserve">
     <value>可禮遇數</value>
   </data>
@@ -33284,6 +33281,21 @@
   <data name="action_SHOWWINLOSS_type" xml:space="preserve">
     <value>顯示上下數</value>
   </data>
+  <data name="typeSUNERP_PROGRAMMANAGEMENT_Core" xml:space="preserve">
+    <value>單場單次管理</value>
+  </data>
+  <data name="typePROGRAM_ROOT_Core" xml:space="preserve">
+    <value>單場單次</value>
+  </data>
+  <data name="typeSUNERP_PROGRAMSETTING_Core" xml:space="preserve">
+    <value>單場單次設定</value>
+  </data>
+  <data name="txtAgentHaveProgramCentreMsg" xml:space="preserve">
+    <value>此戶口有參加Program</value>
+  </data>
+  <data name="txtProgramNameTitle" xml:space="preserve">
+    <value>Program名稱</value>
+  </data>
   <data name="typeCAPITALTRAN_H_LST_BOOKING_Core" xml:space="preserve">
     <value>凍結存款單管理</value>
   </data>
@@ -33337,5 +33349,12 @@
   </data>
   <data name="txtTotalPenaltyRecord" xml:space="preserve">
     <value>累計罰息記錄</value>
+  </data>
+</root>
+  <data name="wProgramID" xml:space="preserve">
+    <value>Program ID</value>
+  </data>
+  <data name="msgProgramIDError" xml:space="preserve">
+    <value>Program ID輸入不正確，請重新填寫</value>
   </data>
 </root>
