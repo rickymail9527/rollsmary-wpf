@@ -1885,8 +1885,8 @@ namespace RollsMary.Store.ViewModel {
         private ObservableCollection<GetChipIIOURefNo_ByAgentResult> __ChipIIOU_Data;
         public ObservableCollection<GetChipIIOURefNo_ByAgentResult> ChipIIOU_Data { get { return __ChipIIOU_Data; } set { Set(() => ChipIIOU_Data, ref __ChipIIOU_Data, value); } }
 
-        private List<GetProgramCentreAgentResult> _ProgramCentreAgentLst;
-        public List<GetProgramCentreAgentResult> ProgramCentreAgentLst {
+        private ObservableCollection<GetProgramCentreAgentResult> _ProgramCentreAgentLst;
+        public ObservableCollection<GetProgramCentreAgentResult> ProgramCentreAgentLst {
             get {
                 return _ProgramCentreAgentLst;
             }
@@ -6589,9 +6589,13 @@ namespace RollsMary.Store.ViewModel {
                 GetProgramCentreAgentRp programCentreRp = await __repository.GetProgramCentreAgentAsync(_rt);
                 if (programCentreRp.msg == "OK") {
                     if (programCentreRp.wLst != null && programCentreRp.wLst.Any()) {
-                        ProgramCentreAgentLst = new List<GetProgramCentreAgentResult>()
+                        ProgramCentreAgentLst = new ObservableCollection<GetProgramCentreAgentResult>()
                         { new GetProgramCentreAgentResult() { RowID = 0, ProgramName = string.Empty } };
-                        ProgramCentreAgentLst.AddRange(programCentreRp.wLst);         
+
+                        foreach (var item in programCentreRp.wLst) {
+                            ProgramCentreAgentLst.Add(item);
+                        }
+                      
                     } else {
                         ProgramCentreAgentLst = null;
                     }
