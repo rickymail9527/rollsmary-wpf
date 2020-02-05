@@ -93,7 +93,7 @@ namespace CRM.Booking.ViewModel {
         private string __oldTicketType = string.Empty;
         private string __originalBookingStatus = string.Empty;
 
-        private IBookingRepository __repository;
+        private readonly IBookingRepository __repository;
 
         private GetBookingResult __oldBookingResult;
         private GetBookingFerryByBookingRidResult __oldBookingFerryResult;
@@ -599,7 +599,7 @@ namespace CRM.Booking.ViewModel {
                 // 由Program付款方式切換到其他付款方式，扣數戶口自動切換回使用戶口
                 if (_oldValue == "PR" && value != "PR" && !this.IsInitState) {
                     this.SelectedProgram = null;
-                    UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.AgentData.wAgentCode_Old;
+                    UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wAgentCode_Old;
                     UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
                 }
 

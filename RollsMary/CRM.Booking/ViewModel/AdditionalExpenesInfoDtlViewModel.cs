@@ -25,9 +25,8 @@ using System.Windows;
 
 namespace CRM.Booking.ViewModel {
     public class AdditionalExpenesInfoDtlViewModel : BookingBase {
-        //Cleanup Action
+        #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
             if (__ucAdditionalExpensesDtlVM != null) {
                 __ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.PropertyChanged -= UcAdditionalExpensesDtlVM_UcAgentVM_PropertyChanged;
                 __ucAdditionalExpensesDtlVM.PropertyChanged -= UcAdditionalExpensesDtlVM_PropertyChanged;
@@ -40,13 +39,13 @@ namespace CRM.Booking.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AdditionalExpenesInfoDtlViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion
 
-        #region private properties
+        #region PRIVATE VARIABLES
         private string __oldBookingStatus = "P"; // 订单Get到数据后，Save后的状态，Save时此值需要回传，除了LoadAdditionalExpeneDataCallback，其他地方禁止设置此值 
 
-        private IBookingRepository __repository;
+        private readonly IBookingRepository __repository;
 
-        private const string __errorMessageFormat = "Additional Expense Detail {0} - {1}";
         private string __nonceGuid = Guid.NewGuid().ToString();
 
         // SMS
@@ -55,13 +54,12 @@ namespace CRM.Booking.ViewModel {
 
         private GetAdditionalExpenseByBookingRefRidResult __oldAdditionalExpenseResult;
         private ObservableCollection<VoucherDetails> __oldVoucherLst;
-        #endregion private properties
+        #endregion
 
         #region PROPERTY
         private UcAdditionalExpensesDtlViewModel __ucAdditionalExpensesDtlVM;
         public UcAdditionalExpensesDtlViewModel UcAdditionalExpensesDtlVM {
             get {
-                //Load when using control
                 if (__ucAdditionalExpensesDtlVM == null) {
                     __ucAdditionalExpensesDtlVM = new UcAdditionalExpensesDtlViewModel();
                     __ucAdditionalExpensesDtlVM.PropertyChanged += UcAdditionalExpensesDtlVM_PropertyChanged;
@@ -97,9 +95,8 @@ namespace CRM.Booking.ViewModel {
         }
         #endregion
 
-        #region OVERRIDE FUNCTIONS
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.ADDITIONALEXPENESINFODTL;
             ModuleTitle = "ADDITIONALEXPENESINFODTL";
             TitleName = Lang.typeADDITIONALEXPENSESDTL_Core;
