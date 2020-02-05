@@ -380,7 +380,7 @@ namespace CRM.Booking.ViewModel {
                 }
                 if (_oldValue == "PR" && value != "PR" && !this.IsInitState) {
                     this.SelectedProgram = null;
-                    UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.AgentData.wAgentCode_Old;
+                    UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wAgentCode_Old;
                     UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
                 }
 

@@ -595,7 +595,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 PaymentMethodAction();
                 if (_oldValue == "PR" && PaymentMethod != "PR" && !this.IsInitState) {
                     this.SelectedProgram = null;
-                    UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.AgentData.wAgentCode_Old;
+                    UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wAgentCode_Old;
                     UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
                 }
                 if (_oldValue != "PR" && PaymentMethod == "PR" && !this.IsInitState) {
