@@ -86,9 +86,6 @@ namespace RollsMary.Enquiry.ViewModel {
         private List<Option> _SMSStatusType = SMSStatusLst.Options;
         public List<Option> SMSStatusType { get { return _SMSStatusType; } set { Set(() => SMSStatusType, ref _SMSStatusType, value); } }
 
-        private List<Option> _VisTelList = new List<Option>();
-        public List<Option> VisTelList { get { return _VisTelList; } set { Set(() => VisTelList, ref _VisTelList, value); } }
-
         private bool _wIsVisTel = false;
         public bool wIsVisTel { get { return _wIsVisTel; } set { Set(() => wIsVisTel, ref _wIsVisTel, value); } }
 
@@ -298,9 +295,6 @@ namespace RollsMary.Enquiry.ViewModel {
             if (pActionType == "SMS_MANUAL") {
                 CreatePopup(typeof(PopupSMSPreviewView), SMSTemplateType.SMS_MANUAL.ToString(), new ModelBase() { });
             } else if (pActionType == "SEARCH_TEL") {
-                if (VisTelList.Where(q => q.KeyID == SMSResult.RowID).Count() == 0) {
-                    VisTelList.Add(new Option { KeyID = SMSResult.RowID, IsSelected = true });
-                }
                 wIsVisTel = true;
             } else {
                 if (__searchSeqNo == false) {
@@ -494,7 +488,7 @@ namespace RollsMary.Enquiry.ViewModel {
                     bPageSize = UcPagerVM.PageSize,
                     pSource = ""
                 };
-                VisTelList = new List<Option>();
+                wIsVisTel = false;
                 GetSMSRp _u = await __repository.GetSMS(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
@@ -531,17 +525,10 @@ namespace RollsMary.Enquiry.ViewModel {
 
                     GetSMSDtlRt _rt = new GetSMSDtlRt() { pRefRowID = SMSResult.RowID, pSource = SMSResult.wSource };
                     GetSMSDtlRp _u = await __repository.GetSMSDtl(_rt);
-                    wIsVisTel = false;
                     if (_u.msg == "OK") {
                         if (_u.wRecordCount > 0) {
                             SMSDtl = new ObservableCollection<GetSMSDtlResult>(_u.wLst);
                             //SMSDtlResult = SMSDtl.FirstOrDefault();
-                            if (VisTelList.Count() > 0)
-                                foreach (Option item in VisTelList) {
-                                    if (SMSDtl.FirstOrDefault().wRefRowID == item.KeyID) {
-                                        wIsVisTel = true;
-                                    }
-                                }
                         }
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
