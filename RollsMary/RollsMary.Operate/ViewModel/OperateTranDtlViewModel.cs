@@ -755,6 +755,16 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        private Visibility _VisComm = Visibility.Collapsed;
+        public Visibility VisComm {
+            get {
+                return _VisComm;
+            }
+            set {
+                Set(() => VisComm, ref _VisComm, value);
+            }
+        }
+
         private Visibility _VisAddSpecialCapital = Visibility.Collapsed;
         public Visibility VisAddSpecialCapital {
             get {
@@ -879,6 +889,19 @@ namespace RollsMary.Operate.ViewModel {
             }
             set {
                 Set(() => CommTypeOptLst, ref _CommTypeOptLst, value);
+            }
+        }
+
+        private List<Share.Models.Option> _CommOptLst;
+        public List<Share.Models.Option> CommOptLst {
+            get {
+                if (_CommOptLst == null) {
+                    _CommOptLst = new List<Share.Models.Option>();
+                }
+                return _CommOptLst;
+            }
+            set {
+                Set(() => CommOptLst, ref _CommOptLst, value);
             }
         }
 
@@ -1188,6 +1211,15 @@ namespace RollsMary.Operate.ViewModel {
                     CalcwAmount();//#35269 2017-07-20 结算金额是可以手动填的，默认是本金 * 汇率
                 }
             }
+        }
+
+        private string _TxtComm;
+        public string TxtComm {
+            get {
+
+                return _TxtComm;
+            }
+            set { Set(() => TxtComm, ref _TxtComm, value); }
         }
 
         private bool _IsEnableCbPlayType = true;
@@ -2085,7 +2117,7 @@ namespace RollsMary.Operate.ViewModel {
         //}
 
         private void LoadLookUpByTypeLst() {
-            var rp = __repositoryDb.GetLookUpByTypeLst(new GetLookUpByTypeLstRt() { pType = "COMMTYPERATE|COMMTYPE|COMMTYPERATE_D" });//2017-08-23將這個function改成同步的
+            var rp = __repositoryDb.GetLookUpByTypeLst(new GetLookUpByTypeLstRt() { pType = "COMMTYPERATE|COMMTYPE|COMMTYPERATE_D|COMM" });//2017-08-23將這個function改成同步的
 
             if (rp.msg != "OK") {
                 ShowMessage(DialogType.Error, rp.msg);
@@ -2094,6 +2126,10 @@ namespace RollsMary.Operate.ViewModel {
                 if (rp.wRecordCount > 0) {
                     LookUpByTypeLst = new ObservableCollection<GetLookUpByTypeLstResult>(rp.wLst);
                     CommTypeOptLst = LookUpByTypeLst.Where(s => s.wType == "COMMTYPE").Select(x => new Option() {
+                        Key = x.wCode,
+                        Title = x.wTitle
+                    }).ToList();
+                    CommOptLst = LookUpByTypeLst.Where(s => s.wType == "COMM").Select(x => new Option() {
                         Key = x.wCode,
                         Title = x.wTitle
                     }).ToList();
@@ -2107,6 +2143,10 @@ namespace RollsMary.Operate.ViewModel {
 
                     if (CommTypeOptLst != null) {
                         CommTypeOptLst.Clear();
+                    }
+
+                    if (CommOptLst != null) {
+                        CommOptLst.Clear();
                     }
                 }
             }
@@ -3522,7 +3562,7 @@ namespace RollsMary.Operate.ViewModel {
                     OperateTranDtl.wCommRate = 0;
                 }
             }
-
+            SetComm();//2020-02-05 R#67922,OP#36187,營運代理佣金率及SMS修改,這裡的代理佣金只是顯示用，不參與計算
         }
 
         private void SetVisCommDay() {
@@ -3531,6 +3571,18 @@ namespace RollsMary.Operate.ViewModel {
             } else {
 
                 VisCommDay = Visibility.Collapsed;
+            }
+        }
+
+        private void SetComm() {
+            if (CommOptLst != null && CommOptLst.Count() > 0) {
+                TxtComm = Lang.wAgentComm + ":" + CommOptLst.Where(s => s.Key == OperateTranDtl.wCommType).Select(p => p.Title).FirstOrDefault() ?? string.Empty;
+                if (OperateTranDtl != null && OperateTranDtl.wCommType == "7") {
+                    VisComm = Visibility.Visible;
+                } else {
+
+                    VisComm = Visibility.Collapsed;
+                }
             }
         }
 
