@@ -770,6 +770,7 @@
     <Compile Include="Extend\SMS\SMSWinLossTripRecoveryModel.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_FreezeResult.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_GroupMResult.cs" />
+    <Compile Include="Extend\Store\GetCapitalTran_Store_RefNoResult.cs" />
     <Compile Include="Extend\Store\GetIVRActionVerifyRequestDtlByRid_StoreResult.cs" />
     <Compile Include="Extend\Store\GetRollTranForGroupMarkerInfoResult.cs" />
     <Compile Include="Extend\Store\GetIOUAllowFreeze_ByAgentResult.cs" />

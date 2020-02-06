@@ -16166,6 +16166,12 @@ namespace RollsMary.Store.StoreService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProgramNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProgramRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16301,6 +16307,9 @@ namespace RollsMary.Store.StoreService {
         private string wPeriodCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProgramNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wPrtPageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16364,6 +16373,32 @@ namespace RollsMary.Store.StoreService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProgramName {
+            get {
+                return this.ProgramNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProgramNameField, value) != true)) {
+                    this.ProgramNameField = value;
+                    this.RaisePropertyChanged("ProgramName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProgramRefNo {
+            get {
+                return this.ProgramRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProgramRefNoField, value) != true)) {
+                    this.ProgramRefNoField = value;
+                    this.RaisePropertyChanged("ProgramRefNo");
+                }
             }
         }
         
@@ -16948,6 +16983,19 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wPeriodCodeInField, value) != true)) {
                     this.wPeriodCodeInField = value;
                     this.RaisePropertyChanged("wPeriodCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProgramName {
+            get {
+                return this.wProgramNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProgramNameField, value) != true)) {
+                    this.wProgramNameField = value;
+                    this.RaisePropertyChanged("wProgramName");
                 }
             }
         }
