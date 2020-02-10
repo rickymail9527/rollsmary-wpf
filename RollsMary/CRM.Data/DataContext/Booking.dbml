@@ -6213,12 +6213,6 @@
       <Column Name="wBookingStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetDeptRoomOptionLst" Method="GetDeptRoomOptionLst">
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetDeptRoomOptionLstResult">
-      <Column Name="wValue" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetDeptRoomWeekCalendarSummary" Method="GetDeptRoomWeekCalendarSummary">
     <Parameter Name="pFilterXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pLandCd" Type="System.String" DbType="VarChar(10)" />
@@ -6710,15 +6704,6 @@
       <Column Name="wStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetDeptReqRoomFollowSummary" Method="GetDeptReqRoomFollowSummary">
-    <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetDeptReqRoomFollowSummaryResult">
-      <Column Name="FollowStaff" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UnCompletedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CompletedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetBookingRoom" Method="GetBookingRoom">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetBookingRoomResult">
@@ -6896,6 +6881,43 @@
       <Column Name="wVIPCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wVIPNo" Type="System.String" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDeptRoomOptionLst" Method="GetDeptRoomOptionLst">
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pResult" Type="System.Xml.Linq.XElement" DbType="Xml" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetDeptRoomFollowQuery" Method="GetDeptRoomFollowQuery">
+    <Parameter Name="pUserRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="Char(10)" />
+    <ElementType Name="GetDeptRoomFollowQueryResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(64) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetDeptRoomFollowQuery" Method="SetDeptRoomFollowQuery">
+    <Parameter Name="pUserRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFollowUser" Type="System.String" DbType="VarChar(4000)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pReturnResult" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetDeptRoomFollowQueryResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDeptReqRoomFollowSummary" Method="GetDeptReqRoomFollowSummary">
+    <Parameter Name="pUserRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetDeptReqRoomFollowSummaryResult">
+      <Column Name="FollowStaff" Type="System.String" DbType="NVarChar(64)" CanBeNull="true" />
+      <Column Name="UnCompletedQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CompletedQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

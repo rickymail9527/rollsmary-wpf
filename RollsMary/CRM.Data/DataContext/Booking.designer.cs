@@ -1822,13 +1822,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<SetHotelDailyCheckInRecordResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomOptionLst")]
-		public ISingleResult<GetDeptRoomOptionLstResult> GetDeptRoomOptionLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLangCd);
-			return ((ISingleResult<GetDeptRoomOptionLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomWeekCalendarSummary")]
 		public ISingleResult<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFilterXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLandCd)
 		{
@@ -1985,13 +1978,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<GetAllotmentRoomLstForBookingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptReqRoomFollowSummary")]
-		public ISingleResult<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pLangCd);
-			return ((ISingleResult<GetDeptReqRoomFollowSummaryResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBookingRoom")]
 		public ISingleResult<GetBookingRoomResult> GetBookingRoom([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
@@ -2004,6 +1990,37 @@ namespace CRM.Data.DataContext.BookingDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBookingRid, pBookingRoomRid, pLangCd);
 			return ((ISingleResult<GetBookingRoomByBookingRidResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomOptionLst")]
+		public int GetDeptRoomOptionLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] ref System.Xml.Linq.XElement pResult)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLangCd, pResult);
+			pResult = ((System.Xml.Linq.XElement)(result.GetParameterValue(1)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomFollowQuery")]
+		public ISingleResult<GetDeptRoomFollowQueryResult> GetDeptRoomFollowQuery([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserRID, pLangCd);
+			return ((ISingleResult<GetDeptRoomFollowQueryResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetDeptRoomFollowQuery")]
+		public ISingleResult<SetDeptRoomFollowQueryResult> SetDeptRoomFollowQuery([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4000)")] string pFollowUser, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResult, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserRID, pUpdBy, pFollowUser, pMainCompNo, pReturnResult, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((ISingleResult<SetDeptRoomFollowQueryResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptReqRoomFollowSummary")]
+		public ISingleResult<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserRID, pDeptCd, pLangCd);
+			return ((ISingleResult<GetDeptReqRoomFollowSummaryResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -80725,32 +80742,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetDeptRoomOptionLstResult
-	{
-		
-		private System.Xml.Linq.XElement _wValue;
-		
-		public GetDeptRoomOptionLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="Xml")]
-		public System.Xml.Linq.XElement wValue
-		{
-			get
-			{
-				return this._wValue;
-			}
-			set
-			{
-				if ((this._wValue != value))
-				{
-					this._wValue = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetDeptRoomWeekCalendarSummaryResult
 	{
 		
@@ -86789,68 +86780,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetDeptReqRoomFollowSummaryResult
-	{
-		
-		private string _FollowStaff;
-		
-		private int _UnCompletedQty;
-		
-		private int _CompletedQty;
-		
-		public GetDeptReqRoomFollowSummaryResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FollowStaff", DbType="NVarChar(30)")]
-		public string FollowStaff
-		{
-			get
-			{
-				return this._FollowStaff;
-			}
-			set
-			{
-				if ((this._FollowStaff != value))
-				{
-					this._FollowStaff = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UnCompletedQty", DbType="Int NOT NULL")]
-		public int UnCompletedQty
-		{
-			get
-			{
-				return this._UnCompletedQty;
-			}
-			set
-			{
-				if ((this._UnCompletedQty != value))
-				{
-					this._UnCompletedQty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompletedQty", DbType="Int NOT NULL")]
-		public int CompletedQty
-		{
-			get
-			{
-				return this._CompletedQty;
-			}
-			set
-			{
-				if ((this._CompletedQty != value))
-				{
-					this._CompletedQty = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetBookingRoomResult
 	{
 		
@@ -89868,6 +89797,156 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDeptRoomFollowQueryResult
+	{
+		
+		private long _RowID;
+		
+		private string _wCName;
+		
+		private string _wEName;
+		
+		public GetDeptRoomFollowQueryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(64) NOT NULL", CanBeNull=false)]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="NVarChar(64) NOT NULL", CanBeNull=false)]
+		public string wEName
+		{
+			get
+			{
+				return this._wEName;
+			}
+			set
+			{
+				if ((this._wEName != value))
+				{
+					this._wEName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetDeptRoomFollowQueryResult
+	{
+		
+		private long _RowID;
+		
+		public SetDeptRoomFollowQueryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDeptReqRoomFollowSummaryResult
+	{
+		
+		private string _FollowStaff;
+		
+		private System.Nullable<int> _UnCompletedQty;
+		
+		private System.Nullable<int> _CompletedQty;
+		
+		public GetDeptReqRoomFollowSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FollowStaff", DbType="NVarChar(64)")]
+		public string FollowStaff
+		{
+			get
+			{
+				return this._FollowStaff;
+			}
+			set
+			{
+				if ((this._FollowStaff != value))
+				{
+					this._FollowStaff = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UnCompletedQty", DbType="Int")]
+		public System.Nullable<int> UnCompletedQty
+		{
+			get
+			{
+				return this._UnCompletedQty;
+			}
+			set
+			{
+				if ((this._UnCompletedQty != value))
+				{
+					this._UnCompletedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompletedQty", DbType="Int")]
+		public System.Nullable<int> CompletedQty
+		{
+			get
+			{
+				return this._CompletedQty;
+			}
+			set
+			{
+				if ((this._CompletedQty != value))
+				{
+					this._CompletedQty = value;
 				}
 			}
 		}

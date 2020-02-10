@@ -346,6 +346,7 @@
     <Compile Include="RequestModels\Booking\GetDeptResponseRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomActionLogByDeptRespRoomRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomCalendarSummaryRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomFollowQueryRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomOptionsRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomRequestHotelLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomWeekCalendarSummaryRt.cs" />
@@ -368,6 +369,7 @@
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomTestModeRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
+    <Compile Include="RequestModels\Booking\SetDeptRoomFollowQueryRt.cs" />
     <Compile Include="RequestModels\Booking\SUNTrip_GetHotelChangeRt.cs" />
     <Compile Include="RequestModels\IM\EditMessageRt.cs" />
     <Compile Include="RequestModels\IM\GetChatFilesRt.cs" />

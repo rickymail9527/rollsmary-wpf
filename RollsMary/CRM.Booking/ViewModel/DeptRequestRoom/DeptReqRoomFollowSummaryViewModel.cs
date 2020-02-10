@@ -43,6 +43,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private GetDeptReqRoomFollowSummaryRp LoadDeptReqRoomFollowSummary(string pDeptCd) {
             try {
                 var _rt = new GetDeptReqRoomFollowSummaryRt {
+                    pUserRID = LoginInfo.wUserRid.GetValueOrDefault(0),
                     pDeptCd = pDeptCd,
                     pLangCd = LoginInfo.wUsrSysLang
                 };

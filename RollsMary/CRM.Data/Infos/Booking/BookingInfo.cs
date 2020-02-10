@@ -76,6 +76,10 @@ namespace CRM.Data.Infos.Booking {
             return this.DB_Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
         }
 
+        private int CRM_Get(Func<BookingDataContext, int> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
+            return this.DB_Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc), pRt, ref pMsg, pCallerMemberName);
+        }
+
         private List<TResult> CRMDoc_Set<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
             return this.DB_Invoke(crmdocConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
         }
@@ -3372,13 +3376,15 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public GetDeptRoomOptionsResult GetDeptRoomOptions(GetDeptRoomOptionsRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomOptionLst(pRt.pLangCd), pRt, ref pMsg);
+            var pResult = default(XElement);
+
+            this.CRM_Get(_dc => _dc.GetDeptRoomOptionLst(pRt.pLangCd, ref pResult), pRt, ref pMsg);
 
             var _result = default(GetDeptRoomOptionsResult);
 
-            if (_lst?.Count > 0) {
+            if (pResult != null) {
                 var _serializer = new XmlSerializer(typeof(GetDeptRoomOptionsResult));
-                _result = ((GetDeptRoomOptionsResult)_serializer.Deserialize(new StringReader(_lst[0].wValue.ToString())));
+                _result = ((GetDeptRoomOptionsResult)_serializer.Deserialize(new StringReader(pResult.ToString())));
             }
 
             return _result;
@@ -3406,6 +3412,46 @@ namespace CRM.Data.Infos.Booking {
 
             pErrCode = _errCode;
             pMsg = _msg;
+
+            return _lst;
+        }
+
+        public List<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomFollowSummary(
+                pRt.pUserRID,
+                pRt.pDeptCd,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<SetDeptRoomFollowQueryResult> SetDeptRoomFollowQuery(SetDeptRoomFollowQueryRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetDeptRoomFollowQuery(
+                pRt.pUserRID,
+                pRt.pUpdBy,
+                pRt.pFollowUser?.Length > 0 ? string.Join(",", pRt.pFollowUser) : string.Empty,
+                pRt.bMainCompNo,
+                'Y',
+                0,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref pMsg);
+
+            pErrCode = _errCode;
+            pMsg = _msg;
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomFollowQueryResult> GetDeptRoomFollowQuery(GetDeptRoomFollowQueryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomFollowQuery(
+                pRt.pUserRID,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
 
             return _lst;
         }
@@ -3731,15 +3777,6 @@ namespace CRM.Data.Infos.Booking {
             var _lst = this.CRM_Get(_dc => _dc.GetHotelList(
                 pRt.pOnlyBaseHotel,
                 pRt.pBookingRid
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomFollowSummary(
-                pRt.pDeptCd,
-                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
