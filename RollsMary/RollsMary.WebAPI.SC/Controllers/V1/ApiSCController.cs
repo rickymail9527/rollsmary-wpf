@@ -324,7 +324,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                     } else if (!(_rp.sys_source == "TG" && (_rp.sys_function == "SETEXPTRANSFER" || _rp.sys_function == "SETEXPTRANSFER_V2"))
-                        && !(_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETIVR", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_rp.sys_function))
+                        && !(_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETIVR", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL",
+                            "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS",
+                            "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION",
+                            "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET",
+                            "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET",
+                            "RESERVATION_IVR"
+                        }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE", "SYNC_EXPENSE_V2", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
                         && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
@@ -334,7 +340,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wMsg += "Parameter: sys_source and sys_function not match";
                         _isValid = false;
                     } else if (_rp.sys_source != "PITPAD"
-                        && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_rp.sys_function))
+                        && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET", "RESERVATION_IVR" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
                         && _rp.TG_SetExpTransfer_Data.Count == 0
                         && _rp.SUN_SetTransferCentre_Data.Count == 0
@@ -385,7 +391,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                     //Add verify_digits
-                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_rp.sys_function)) ||
+                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" , "RESERVATION_IVR" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "BTM" && new string[] { "QR_EXPENSE" }.Contains(_rp.sys_function))) {
                         if (_ivr != null) {
@@ -460,7 +466,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         string _smsResultMsg = "";
                         if (!(_rp.sys_source == "TG" && _rp.sys_function == "SETEXPTRANSFER_V2")
                         && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT" ,
-                         "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP","SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_rp.sys_function))
+                         "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP",
+                         "SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE_V2" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
                         && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
@@ -2088,6 +2095,17 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                                             _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         }
+                                        #endregion
+                                        break;
+                                    case "RESERVATION_IVR":
+                                        #region RESERVATION_IVR
+                                        _rtn.wStatus = "OK";
+                                        _rtn.wStatusMsg = "Password OK";
+                                        _rtn.wMsgNo = 0;
+                                        _rtn.wSuccess = true;
+                                        _rtn.wMsg = "Success";
+
+                                        _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         #endregion
                                         break;
                                 }
