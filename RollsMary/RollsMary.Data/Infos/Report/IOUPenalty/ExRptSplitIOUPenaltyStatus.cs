@@ -29,20 +29,22 @@ namespace RollsMary.Data.Infos.Report {
             DateTime? pCutOffDate = new DateTime(1900, 1, 1);
             string pPreviewSettle = "";
             string pShowPenaltyOpt = "";
+            string pIsShowRtn = "N";
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentCName"] is string) pAgentName = __valCollect["pAgentCName"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
             if (__valCollect["pCutOffDate"] is string) pCutOffDate = Utils.StringToDateTime(__valCollect["pCutOffDate"].ToString());
-            if (__valCollect["pShowSettle"] is string) pShowReturn = __valCollect["pShowSettle"].ToString();
+            if (__valCollect["pShowPenaltyOpt"] is string) pShowPenaltyOpt = __valCollect["pShowPenaltyOpt"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pShowLineGrp"] is string) pShowLineGrp = __valCollect["pShowLineGrp"].ToString();
             if (__valCollect["pPenaltyType"] is string) pPenaltyType = __valCollect["pPenaltyType"].ToString();
             if (__valCollect["pShowSubLevel"] is string) pShowSubLevel = __valCollect["pShowSubLevel"].ToString();
+            if (__valCollect["pIsShowRtn"] is string) pIsShowRtn = __valCollect["pIsShowRtn"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             if (__valCollect["pPreviewSettle"] is string) pPreviewSettle = __valCollect["pPreviewSettle"].ToString();
-            if (__valCollect["pShowPenaltyOpt"] is string) pShowPenaltyOpt = __valCollect["pShowPenaltyOpt"].ToString();
+
 
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptSplitIOUPenaltyStatus.xlsx";
@@ -61,7 +63,7 @@ namespace RollsMary.Data.Infos.Report {
             }
             string _pFDate = (pFDate == null) ? "" : ((DateTime)pFDate).ToString("yyyy-MM-dd");
             string _pTDate = (pTDate == null) ? "" : ((DateTime)pTDate).ToString("yyyy-MM-dd");
-            _tmplst = rpt.GetRptSplitIOUPenaltyStatus(pAgentCodeIn, _year, _month, pFDate, pTDate, pCutOffDate, pShowReturn, pLineGrp, pShowLineGrp, pPenaltyType, pShowSubLevel, pPreviewSettle, pShowPenaltyOpt, pIncludeInactiveAccount);
+            _tmplst = rpt.GetRptSplitIOUPenaltyStatus(pAgentCodeIn, _year, _month, pFDate, pTDate, pCutOffDate, pShowPenaltyOpt, pLineGrp, pShowLineGrp, pPenaltyType, pShowSubLevel, pIsShowRtn, pIncludeInactiveAccount, pPreviewSettle);
             int _excelSheet = 0;
             __excel = ExcelFile.Load(_templatePath);
             ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
