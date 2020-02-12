@@ -2104,7 +2104,7 @@
                                                                 </GridViewColumn.CellTemplate>
                                                             </GridViewColumn>
 
-                                                            <GridViewColumn Header="{x:Static lang:Lang.txtProgramNameTitle}">
+                                                            <GridViewColumn Header="{x:Static lang:Lang.txtProgramNameTitle}" Width="250">
                                                                 <GridViewColumn.CellTemplate>
                                                                     <DataTemplate>
                                                                         <ComboBox
