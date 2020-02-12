@@ -80754,6 +80754,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 結算.
+        /// </summary>
+        public static string typeSUNERP_PROGRAMMANAGEMENT_EXCHANGE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PROGRAMMANAGEMENT_EXCHANGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 單場單次設定.
         /// </summary>
         public static string typeSUNERP_PROGRAMSETTING_Core {

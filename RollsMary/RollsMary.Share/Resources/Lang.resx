@@ -33311,4 +33311,7 @@
   <data name="msgProgramIDError" xml:space="preserve">
     <value>Program ID輸入不正確，請重新填寫</value>
   </data>
+  <data name="typeSUNERP_PROGRAMMANAGEMENT_EXCHANGE_Core" xml:space="preserve">
+    <value>結算</value>
+  </data>
 </root>
