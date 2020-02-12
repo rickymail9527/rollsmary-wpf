@@ -72,6 +72,9 @@ namespace RollsMary.Data.RequestModels.Enquiry {
         [DataMember]
         public string pIncludeDownAgent { get; set; }
 
+        [DataMember]
+        public string pIncludeProgramRolling { get; set; }
+
 
     }
 }

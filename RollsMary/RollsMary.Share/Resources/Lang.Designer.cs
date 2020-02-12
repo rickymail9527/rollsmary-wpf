@@ -36726,6 +36726,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包括.
+        /// </summary>
+        public static string txtIncludeProgramRolling {
+            get {
+                return ResourceManager.GetString("txtIncludeProgramRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 包下線連二線.
         /// </summary>
         public static string txtIncludeSecLine {
@@ -45916,6 +45925,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不包括.
+        /// </summary>
+        public static string txtNotIncludeProgramRolling {
+            get {
+                return ResourceManager.GetString("txtNotIncludeProgramRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不包臨時額.
         /// </summary>
         public static string txtNotIncludeTmpCredit {
@@ -46326,6 +46344,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOnlyImagePreview {
             get {
                 return ResourceManager.GetString("txtOnlyImagePreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 只顯示Program轉碼.
+        /// </summary>
+        public static string txtOnlyIncludeProgramRolling {
+            get {
+                return ResourceManager.GetString("txtOnlyIncludeProgramRolling", resourceCulture);
             }
         }
         
@@ -50837,6 +50864,15 @@ namespace RollsMary.Share.Resources {
         public static string txtProgramNameTitle {
             get {
                 return ResourceManager.GetString("txtProgramNameTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Program轉碼.
+        /// </summary>
+        public static string txtProgramRolling {
+            get {
+                return ResourceManager.GetString("txtProgramRolling", resourceCulture);
             }
         }
         
@@ -80754,11 +80790,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 結算.
+        ///   Looks up a localized string similar to 交易.
         /// </summary>
         public static string typeSUNERP_PROGRAMMANAGEMENT_EXCHANGE_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_PROGRAMMANAGEMENT_EXCHANGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 結算.
+        /// </summary>
+        public static string typeSUNERP_PROGRAMMANAGEMENT_SETTLE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PROGRAMMANAGEMENT_SETTLE_Core", resourceCulture);
             }
         }
         
