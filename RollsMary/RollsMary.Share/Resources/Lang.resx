@@ -33312,6 +33312,9 @@
     <value>Program ID輸入不正確，請重新填寫</value>
   </data>
   <data name="typeSUNERP_PROGRAMMANAGEMENT_EXCHANGE_Core" xml:space="preserve">
+    <value>交易</value>
+  </data>
+  <data name="typeSUNERP_PROGRAMMANAGEMENT_SETTLE_Core" xml:space="preserve">
     <value>結算</value>
   </data>
   <data name="txtIncludeProgramRolling" xml:space="preserve">
