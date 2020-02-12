@@ -33305,4 +33305,10 @@
   <data name="txtMsgHavingItemInProgress" xml:space="preserve">
     <value>目前有請求處理中</value>
   </data>
+  <data name="action_SHOWTEL_type" xml:space="preserve">
+    <value>顯示電話</value>
+  </data>
+  <data name="txtMsgPlsInputOneSearchField" xml:space="preserve">
+    <value>請輸入任一項資料</value>
+  </data>
 </root>
