@@ -20655,9 +20655,10 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this                            
-                            _rtnList = __info.GetRptMembership(rt.pAgentCodeIn, rt.pMembershipCard, rt.pInlucdeAgentType_Company, rt.pInlucdeAgentType_Oversea, 
+                            _rtnList = __info.GetRptMembership(rt.pAgentCodeIn, rt.pMembershipCard, rt.pInlucdeAgentType_Company, rt.pInlucdeAgentType_Oversea,
                                 rt.pInlucdeAgentType_Sleep_A, rt.pInlucdeAgentType_Sleep_G, rt.pInlucdeAgentType_Notype, rt.pInlucdeAgentType_Expense, rt.pHighDeposit,
-                                rt.pCreateDateFm, rt.pCreateDateTo, rt.pLineGrp);                       }
+                                rt.pCreateDateFm, rt.pCreateDateTo, rt.pLineGrp);
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptMembershipResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -20840,6 +20841,52 @@ namespace RollsMary.Data.Infos.Report.Tests {
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptMonthTotalPointResult), __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        //__testresultlist.Add(_testResultDtlModel);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void GetRptSplitIOUPenaltyStatusTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetRptSplitIOUPenaltyStatus")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptSplitIOUPenaltyStatus").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<GetRptSplitIOUPenaltyStatusResult> _rtnList = null;
+                    try {
+                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this                            
+                            _rtnList = __info.GetRptSplitIOUPenaltyStatus(rt.pAgentCodeIn, rt.pYear, rt.pMonth, rt.pFromDate, rt.pToDate, rt.pCutOffDate, rt.pShowPenaltyOpt, rt.pLineGrp
+                                                                            , rt.pShowLineGrp, rt.pMType, rt.pShowSubLevel, rt.pIsShowRtn, rt.pIncludeInactiveAccount, rt.pPreviewSettle);
+                        }
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptSplitIOUPenaltyStatusResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";

@@ -450,6 +450,9 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pSpecialIdentity { get; set; }
         public string pSource { get; set; }
         public string pToCheck { get; set; }
+        public string pPreviewSettle { get; set; }
+        public string pShowPenaltyOpt { get; set; }
+        public string pIsShowRtn { get; set; }
 
     }
 }
