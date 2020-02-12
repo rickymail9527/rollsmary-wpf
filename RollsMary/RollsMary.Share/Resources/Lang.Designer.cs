@@ -14668,6 +14668,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Program付款方式扣數戶口不正確.
+        /// </summary>
+        public static string msgProgramPayDebitAgentError {
+            get {
+                return ResourceManager.GetString("msgProgramPayDebitAgentError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 採購狀態已更改了, 必須儲存或退出, 才可繼續進行運作.
         /// </summary>
         public static string msgPurchaseStatusChanged {
@@ -33898,7 +33907,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 跟進行動.
+        ///   Looks up a localized string similar to 跟進動作.
         /// </summary>
         public static string txtFollowAction {
             get {

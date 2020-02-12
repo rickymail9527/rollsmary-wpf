@@ -33362,6 +33362,9 @@
   <data name="msgProgramIDError" xml:space="preserve">
     <value>Program ID輸入不正確，請重新填寫</value>
   </data>
+  <data name="msgProgramPayDebitAgentError" xml:space="preserve">
+    <value>Program付款方式扣數戶口不正確</value>
+  </data>
   <data name="typeSUNERP_PROGRAMMANAGEMENT_EXCHANGE_Core" xml:space="preserve">
     <value>交易</value>
   </data>
