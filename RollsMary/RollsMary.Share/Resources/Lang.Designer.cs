@@ -1033,6 +1033,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 訂房記錄.
+        /// </summary>
+        public static string action_SHOWDEPTROOMLOG_type {
+            get {
+                return ResourceManager.GetString("action_SHOWDEPTROOMLOG_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示酒店房數列表.
         /// </summary>
         public static string action_SHOWEEKCALENDAR_type {
@@ -47988,7 +47997,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 待定.
+        ///   Looks up a localized string similar to 待覆.
         /// </summary>
         public static string txtPending {
             get {

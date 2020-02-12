@@ -24977,6 +24977,9 @@
   <data name="txtUpdateTitle" xml:space="preserve">
     <value>更新數據</value>
   </data>
+  <data name="action_SHOWDEPTROOMLOG_type" xml:space="preserve">
+    <value>訂房記錄</value>
+  </data>
   <data name="txtDeptReqRoomLogTitle" xml:space="preserve">
     <value>訂房記錄</value>
   </data>
@@ -30652,6 +30655,9 @@
   </data>
   <data name="txtDeptRoomUnGetKey" xml:space="preserve">
     <value>未取匙</value>
+  </data>
+  <data name="txtPending" xml:space="preserve">
+    <value>待覆</value>
   </data>
   <data name="txtDeptRoomCrtUsr" xml:space="preserve">
     <value>建立人(場館客服)</value>

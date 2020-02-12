@@ -1,23 +1,36 @@
-﻿using RollsMary.Base.ViewModel;
+﻿using CRM.Booking.Service;
+using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public abstract class DeptRoomBase : MvvmObserver {
-        // 是否可以顯示Busy View
-        private bool __showBusyCtrl = true;
-        public virtual bool ShowBusyCtrl {
-            get { return __showBusyCtrl; }
-            set { this.SetValue(ref __showBusyCtrl, value); }
-        }
+        // 默認地區
+        protected static string DefaultRegion { get; } = "MFM";
+
+        protected static IBookingRepository Repository { get; } = new BookingRepository();
+
+        // 界面加载完成
+        private static bool __isLoaded;
+        protected bool IsLoaded => __isLoaded;
 
         // 2019-03-06： 刪掉Response的權限，全部用Request的權限
         // 一個頁面分開了幾個模塊，所以此處定義一個static property方便其他模塊取用
-        public static string wFunctionCd { get; set; }
+        protected static string wFunctionCd { get; set; }
+
+        // 向哪個部門申請酒店房間
+        private static string __deptCd;
+        public string DeptCd {
+            get { return __deptCd; }
+            set { this.SetValue(ref __deptCd, value, !string.IsNullOrWhiteSpace(value)); }
+        }
 
         // 2019-02-25
         // 登錄部門
@@ -48,18 +61,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        // 中央訂房部可以走哂流程的部門（多個部門用 “,” 隔開）
-        //private static string __workflowDept;
-        //public string WorkflowDept {
-        //    get {
-        //        if (__workflowDept == null && this.LoginDept == "CS_ROOM") {
-        //            __workflowDept = string.Join(",", WorkflowDeptLst);
-        //        }
-
-        //        return __workflowDept ?? (__workflowDept = string.Empty);
-        //    }
-        //}
-
+        // 中央訂房部可以走哂流程的部門
         private static List<string> __workflowDept;
         public List<string> WorkflowDept {
             get {
@@ -81,6 +83,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        public ReadOnlyCollection<Option> CalendarViewLst { get; } = new ReadOnlyCollection<Option>(new[] {
+                new Option { Key = "Calendar", Title = Lang.txtDeptReqRoomCalandarView },
+                new Option { Key = "HotelRoom", Title = Lang.txtDeptReqRoomHotelRoomView },
+                new Option { Key = "Hotel", Title = Lang.txtDeptReqRoomHotelView}
+            }
+        );
+
+        private static string __selectedCalendarView;
+        public virtual string SelectedCalendarView {
+            get { return __selectedCalendarView; }
+            set { this.SetValue(ref __selectedCalendarView, value, !string.IsNullOrWhiteSpace(value)); }
+        }
+
         // 是否顯房額/日曆
         private static bool __isCalendarVisible;
         public bool IsCalendarVisible {
@@ -95,6 +110,27 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set { this.SetValue(ref __isWeekCalendarVisible, value); }
         }
 
+        // 是否顯示訂房備註
+        private static bool __isDeptRoomLogVisible;
+        public bool IsDeptRoomLogVisible {
+            get { return __isDeptRoomLogVisible; }
+            set { this.SetValue(ref __isDeptRoomLogVisible, value); }
+        }
+
+        // 是否顯示分配率
+        private static bool __isFollowSummaryVisible;
+        public bool IsFollowSummaryVisible {
+            get { return __isFollowSummaryVisible; }
+            set { this.SetValue(ref __isFollowSummaryVisible, value); }
+        }
+
+        // 是否显示每日房间配置跳转
+        private static bool __isRoomAllotmentLinkVisible;
+        public bool IsRoomAllotmentLinkVisible {
+            get { return __isRoomAllotmentLinkVisible; }
+            set { this.SetValue(ref __isRoomAllotmentLinkVisible, value); }
+        }
+
         // 是否顯示Action Log Button
         private static bool __isActionLogVisible;
         public bool IsActionLogVisible {
@@ -102,36 +138,22 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set { this.SetValue(ref __isActionLogVisible, value); }
         }
 
-        //是否顯示分配率
-        private static bool __isFollowSummaryVisible;
-        public bool IsFollowSummaryVisible {
-            get { return __isFollowSummaryVisible; }
-            set { this.SetValue(ref __isFollowSummaryVisible, value); }
-        }
-
-        private static bool __isRoomAllotmentLinkVisible;
-        public bool IsRoomAllotmentLinkVisible {
-            get { return __isRoomAllotmentLinkVisible; }
-            set { this.SetValue(ref __isRoomAllotmentLinkVisible, value); }
-        }
-
-
-        // 允許添加訂房（同時勾選新增、保存權限）
-        public bool IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) && this.CheckCommand_Enable(CommandLst.SaveCommand);
-        // 允許保存訂房
-        public bool IsSaveEnabled => this.CheckCommand_Enable(CommandLst.SaveCommand);
-        // 允許刪除訂房
-        public bool IsDeleteEnabled => this.CheckCommand_Enable(CommandLst.DelCommand);
-        // 允許勾選模擬
-        public bool IsTestModeEnabled => LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "TEST");
-        // 允許切換部門狀態：需求申請/客人自訂
-        public bool IsResetDeptStatusEnabled => LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "RESETDEPTSTATUS");
-
         // 保存訂房
-        public ICommand SaveCommand => this.Binding_RelayCommand(CommandLst.SaveCommand);
-
+        public virtual ICommand SaveCommand => this.Binding_RelayCommand(CommandLst.SaveCommand);
         // 刪除訂房
-        public ICommand DeleteCommand => this.Binding_RelayCommand(CommandLst.DelCommand);
+        public virtual ICommand DeleteCommand => this.Binding_RelayCommand(CommandLst.DelCommand);
+        // 是否允許搜索
+        public virtual bool IsSearchEnabled => this.CheckCommand_Enable(CommandLst.SearchCommand);
+        // 允許添加訂房（同時勾選新增、保存權限）
+        public virtual bool IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) && this.CheckCommand_Enable(CommandLst.SaveCommand);
+        // 允許保存訂房
+        public virtual bool IsSaveEnabled => this.CheckCommand_Enable(CommandLst.SaveCommand);
+        // 允許刪除訂房
+        public virtual bool IsDeleteEnabled => this.CheckCommand_Enable(CommandLst.DelCommand);
+        // 允許勾選模擬
+        public virtual bool IsTestModeEnabled => LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "TEST");
+        // 允許切換部門狀態：需求申請/客人自訂
+        public virtual bool IsResetDeptStatusEnabled => LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "RESETDEPTSTATUS");
 
         protected void ResetCommand() {
             this.Set_CommandEnable(CommandLst.AddCommand, false, false);
@@ -144,9 +166,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.NotifyPropertyChanged(nameof(this.IsResetDeptStatusEnabled));
         }
 
-        public override void Cleanup() {
+        protected virtual void OnLoaded() {
+            __isLoaded = true;
+        }
+
+        protected virtual void OnUnloaded() {
+            __isLoaded = false;
             __loginDept = null;
             __workflowDept = null;
+            __selectedCalendarView = null;
 
             base.Cleanup();
         }

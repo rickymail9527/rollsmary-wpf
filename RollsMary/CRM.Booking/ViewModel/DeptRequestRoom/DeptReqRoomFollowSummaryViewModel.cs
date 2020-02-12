@@ -1,5 +1,4 @@
 ﻿using CRM.Booking.BookingService;
-using CRM.Booking.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -10,52 +9,41 @@ using System.Threading.Tasks;
 using System.Windows;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
-    public class DeptReqRoomFollowSummaryViewModel : DeptRoomBase {
-        private string __deptCd;
-
-        private readonly IBookingRepository __repositoty = new BookingRepository();
-
+    public sealed class DeptReqRoomFollowSummaryViewModel : DeptRoomBase {
         private ObservableCollection<GetDeptReqRoomFollowSummaryResult> __followSummaryLst;
         public ObservableCollection<GetDeptReqRoomFollowSummaryResult> FollowSummaryLst {
-            get { return __followSummaryLst ?? (__followSummaryLst = new ObservableCollection<GetDeptReqRoomFollowSummaryResult>()); }
+            get { return __followSummaryLst; }
             set { this.SetValue(ref __followSummaryLst, value); }
-
         }
 
-        public DeptReqRoomFollowSummaryViewModel(string pDeptCd) {
-            __deptCd = pDeptCd;
-        }
-
-        public void OnLoaded(object sender, RoutedEventArgs e) {
-            this.LoadData();
-        }
-
-        private async void LoadData() {
+        public async void OnLoaded(object sender, RoutedEventArgs e) {
             this.IsBusy = true;
 
-            var _rp = await Task.Run(() => this.LoadDeptReqRoomFollowSummary(this.__deptCd));
-
-            this.LoadDeptReqRoomFollowSummaryCallback(_rp);
+            await this.LoadDeptReqRoomFollowSummary();
 
             this.IsBusy = false;
         }
 
-        private GetDeptReqRoomFollowSummaryRp LoadDeptReqRoomFollowSummary(string pDeptCd) {
+        private async Task LoadDeptReqRoomFollowSummary() {
+            var _rp = default(GetDeptReqRoomFollowSummaryRp);
+
             try {
                 var _rt = new GetDeptReqRoomFollowSummaryRt {
-                    pDeptCd = pDeptCd,
-                    pLangCd = LoginInfo.wUsrSysLang
+                    pUserRID = LoginInfo.wUserRid.GetValueOrDefault(0),
+                    pDeptCd = this.DeptCd,
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
-                return this.__repositoty.GetDeptReqRoomFollowSummary(_rt);
+                _rp = await Task.Run(() => Repository.GetDeptReqRoomFollowSummary(_rt));
             } catch (Exception e) {
-                return new GetDeptReqRoomFollowSummaryRp { msg = e.Message };
+                _rp = new GetDeptReqRoomFollowSummaryRp { msg = e.Message };
+            } finally {
+                this.LoadDeptReqRoomFollowSummaryCallback(_rp);
             }
         }
 
         private void LoadDeptReqRoomFollowSummaryCallback(GetDeptReqRoomFollowSummaryRp _rp) {
-            this.FollowSummaryLst.Clear();
-
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
                     var _lst = _rp.wLst.OrderBy(item => item.UnCompletedQty == 0)

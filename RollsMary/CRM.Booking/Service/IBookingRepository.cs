@@ -224,8 +224,6 @@ namespace CRM.Booking.Service {
         GetLockServiceCounterForHotelRequestRp GetLockServiceCounterForHotelRequest(GetLockServiceCounterForHotelRequestRt pRt);
 
         SetLockServiceCounterForHotelRequestRp SetLockServiceCounterForHotelRequest(SetLockServiceCounterForHotelRequestRt pRt, ActionType pType);
-
-        GetPersonListRp GetPersonList();
         #endregion
 
         #region 酒店
@@ -293,8 +291,6 @@ namespace CRM.Booking.Service {
 
         GetPassengerByBookingRidRp GetPassengerByBookingRid(GetPassengerByBookingRidRt pRt);
 
-        GetPassengerDuplicateValuesRp GetPassengerDuplicateValues(GetPassengerDuplicateValuesRt pRt);
-
         GetPassengerDetailsByAirTicketNoRp GetPassengerDetailsByAirTicketNo(GetPassengerDetailsByAirTicketNoRt pRt);
 
         GetPassengerDetailListByTypeRp GetPassengerDetailListByType(GetPassengerDetailListByTypeRt pRt);
@@ -321,9 +317,9 @@ namespace CRM.Booking.Service {
         #endregion
 
         #region 部門酒店訂房管理    
-        GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt);
+        GetDeptRoomSummaryRp GetDeptRoomSummary(GetDeptRoomSummaryRt pRt);
 
-        GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt);
+        GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt);
 
         SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt);
 
@@ -332,14 +328,6 @@ namespace CRM.Booking.Service {
         GetDeptRequestRoomLstRp GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt);
 
         GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt);
-
-        GetDeptReqRoomSummaryRp GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt);
-
-        GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt);
-
-        GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt);
-
-        GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt);
 
         GetRollingWinLossForDeptRoomRp GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt);
 

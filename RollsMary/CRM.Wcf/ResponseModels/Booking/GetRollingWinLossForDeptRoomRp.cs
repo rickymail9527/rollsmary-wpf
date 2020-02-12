@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System;
+using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Booking {
@@ -15,6 +16,9 @@ namespace CRM.Wcf.ResponseModels.Booking {
         [DataMember]
         [XmlElement("ExpPoint")]
         public ExpPoint ExpPoint { get; set; }
+
+        [DataMember]
+        public DateTime? wLatestCheckIn { get; set; }
     }
 
     [DataContract]

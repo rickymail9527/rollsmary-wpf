@@ -15,11 +15,6 @@
     TextBlock.FontSize="14"
     UseLayoutRounding="True"
     SnapsToDevicePixels="True">
-    <i:Interaction.Triggers>
-        <i:EventTrigger EventName="Loaded">
-            <ei:CallMethodAction MethodName="OnLoaded" TargetObject="{Binding}" />
-        </i:EventTrigger>
-    </i:Interaction.Triggers>
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -335,7 +330,7 @@
                                                 DisplayMemberPath="Title"
                                                 SelectedValuePath="Key"
                                                 SelectedValue="{Binding wReqStatus, Mode=TwoWay}"
-                                                ItemsSource="{Binding Value.RequestRoomStatusLst, Source={StaticResource DataContextProxy}}">
+                                                ItemsSource="{Binding Value.RequestStatusLst, Source={StaticResource DataContextProxy}}">
                                                 <ComboBox.Style>
                                                     <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
                                                         <Style.Triggers>
@@ -629,7 +624,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
+                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="True" />
                                                                         <Condition Binding="{Binding IsEdit}" Value="True" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
@@ -659,7 +654,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
+                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="True" />
                                                                         <Condition Binding="{Binding IsEdit}" Value="False" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
@@ -684,7 +679,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
+                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="True" />
                                                                         <Condition Binding="{Binding IsEdit}" Value="True" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
@@ -715,7 +710,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding Value.IsDeleteEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
+                                                                        <Condition Binding="{Binding Value.IsDeleteEnabled, Source={StaticResource DataContextProxy}}" Value="True" />
                                                                         <Condition Binding="{Binding IsEdit}" Value="False" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />

@@ -1077,4 +1077,15 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    <Style TargetType="{x:Type Hyperlink}">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="#FF0C6ED3" />
+        <Setter Property="TextDecorations" Value="None" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="TextDecorations" Value="UnderLine" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
 </ResourceDictionary>
