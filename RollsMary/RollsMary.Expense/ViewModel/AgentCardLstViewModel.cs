@@ -1,4 +1,8 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -10,10 +14,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows.Input;
 
 namespace RollsMary.Expense.ViewModel {
     /// <summary>
@@ -164,6 +164,17 @@ namespace RollsMary.Expense.ViewModel {
             }
         }
 
+        private ICommand _showDetailCommand;
+
+        public ICommand showDetailCommand {
+            get {
+                if (_showDetailCommand == null) {
+                    _showDetailCommand = new RelayCommand<object>((param) => OnShowDetailCommand(param));
+                }
+                return _showDetailCommand;
+            }
+        }
+
         #region Function
         //private void OnExcelReport() {
         //    int _compNo = (SearchPanelVM.UcCompanyVM.SelectedCompany == null) ? 0 : (SearchPanelVM.UcCompanyVM.SelectedCompany).wCompNo;
@@ -300,6 +311,22 @@ namespace RollsMary.Expense.ViewModel {
                 case ViewModelCode.AGENTCARDCASHTRAN:
                     CreatePopupAgentCardCashTran(pParam);
                     break;
+
+                case ViewModelCode.AGENTCARDLST:
+                    if (pActionType == "SHOWCARDCODE") {
+                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowCardCode = true);
+                    } else if (pActionType == "SHOWHOLDERCNAME") {
+                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowHolderCName = true);
+                    } else if (pActionType == "SHOWBIRTHDATE") {
+                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowBirthDate = true);
+                    } else if (pActionType == "SHOWIDNO") {
+                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowIDNo = true);
+                    } else if (pActionType == "SHOWCOUNTRYCODE") {
+                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowCountryCode = true);
+                    } else if (pActionType == "SHOWTELNO") {
+                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowTelNo = true); ;
+                    }
+                    break;
             }
 
         }
@@ -335,6 +362,46 @@ namespace RollsMary.Expense.ViewModel {
                     }
                     break;
             }
+        }
+
+        private void OnShowDetailCommand(object pValue) {
+            string _pShowField = (pValue as object[])[0].ToString();
+            string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
+            object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
+            GetAgentCardResult GetAgentCardResult = new GetAgentCardResult();
+
+            switch (_pShowField) {
+                case "ShowCardCode":
+                    GetAgentCardResult = _pRecord as GetAgentCardResult;
+                    Check_ActionCodeProcess("SHOWCARDCODE", new ModelBase { bFunctionCd = ViewModelCode.AGENTCARDLST, bData = GetAgentCardResult, bType = "ShowCardCode" }, ViewModelCode.AGENTCARDLST, null);
+                    break;
+
+                case "ShowHolderCName":
+                    GetAgentCardResult = _pRecord as GetAgentCardResult;
+                    Check_ActionCodeProcess("SHOWHOLDERCNAME", new ModelBase { bFunctionCd = ViewModelCode.AGENTCARDLST, bData = GetAgentCardResult, bType = "ShowHolderCName" }, ViewModelCode.AGENTCARDLST, null);
+                    break;
+
+                case "ShowBirthDate":
+                    GetAgentCardResult = _pRecord as GetAgentCardResult;
+                    Check_ActionCodeProcess("SHOWBIRTHDATE", new ModelBase { bFunctionCd = ViewModelCode.AGENTCARDLST, bData = GetAgentCardResult, bType = "ShowBirthDate" }, ViewModelCode.AGENTCARDLST, null);
+                    break;
+
+                case "ShowIDNo":
+                    GetAgentCardResult = _pRecord as GetAgentCardResult;
+                    Check_ActionCodeProcess("SHOWIDNO", new ModelBase { bFunctionCd = ViewModelCode.AGENTCARDLST, bData = GetAgentCardResult, bType = "ShowIDNo" }, ViewModelCode.AGENTCARDLST, null);
+                    break;
+
+                case "ShowTelNo":
+                    GetAgentCardResult = _pRecord as GetAgentCardResult;
+                    Check_ActionCodeProcess("SHOWTELNO", new ModelBase { bFunctionCd = ViewModelCode.AGENTCARDLST, bData = GetAgentCardResult, bType = "ShowTelNo" }, ViewModelCode.AGENTCARDLST, null);
+                    break;
+
+                case "ShowCountryCode":
+                    GetAgentCardResult = _pRecord as GetAgentCardResult;
+                    Check_ActionCodeProcess("SHOWCOUNTRYCODE", new ModelBase { bFunctionCd = ViewModelCode.AGENTCARDLST, bData = GetAgentCardResult, bType = "ShowCountryCode" }, ViewModelCode.AGENTCARDLST, null);
+                    break;
+            }
+
         }
 
         #endregion

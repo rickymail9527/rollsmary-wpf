@@ -1,4 +1,16 @@
-﻿using DevExpress.Xpf.Grid;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using DevExpress.Xpf.Grid;
 using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
@@ -17,21 +29,6 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Text;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 //using RollsMary.Base.View.Popup;
 
@@ -304,6 +301,7 @@ namespace RollsMary.Agent.ViewModel {
             EditMDAgentCommand = new RelayCommand(OnEditMDAgent);
             EditAgentSMSTypeCommand = new RelayCommand(EditAgentSMSType);
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
+            ShowMemberIDTelNoCommand = new RelayCommand<object>((param) => OnShowMemberIDTelNoCommand(param));
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
             Messenger.Default.Register<MessengerAction>(this, OnReladData);
@@ -373,6 +371,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand EditMDAgentCommand { get; private set; }
 
         public RelayCommand EditAgentSMSTypeCommand { get; private set; }
+
+        public RelayCommand<object> ShowMemberIDTelNoCommand { get; private set; }
 
         private ICommand __RemarkHisListCommand;
 
@@ -4762,7 +4762,6 @@ namespace RollsMary.Agent.ViewModel {
                 case "CREDITCONTROL":
                 case "LASTESTWINLOSS":
                 case "POKERLASTESTWINLOSS":
-                case "MEMBERCARD":
                 case "ROLLINGAMT":
                 case "AGENTDOC":
                 case "AGENTRELATEDDOC":
@@ -4773,6 +4772,20 @@ namespace RollsMary.Agent.ViewModel {
                     __Authorized = Authorized;
 
                     Show_Detail(pFunctionCd);
+
+                    break;
+
+                case "MEMBERCARD":
+                    if (pActionType == "SHOWMEMBERIDNO" && pParam.bType == "ShowMemberIDNo") {
+                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberIDNo = true);
+                    } else if (pActionType == "SHOWMEMBERTELNO" && pParam.bType == "ShowMemberTelNo") {
+                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberTelNo = true);
+                    } else {
+                        __Authorized = Authorized;
+
+                        Show_Detail(pFunctionCd);
+                    }
+
                     break;
                 case "AGENT_SUMMARY":
 
@@ -4825,9 +4838,15 @@ namespace RollsMary.Agent.ViewModel {
                             }
                         }
 
-
+                    //if (pActionType == "SHOWMEMBERIDNO" && pParam.bType == "ShowMemberIDNo") {
+                    //    (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberIDNo = true);
+                    //} else if (pActionType == "SHOWMEMBERTELNO" && pParam.bType == "ShowMemberTelNo") {
+                    //    (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberTelNo = true);
+                    //}
 
                     break;
+
+
                 case "AGENTDTL":
                     if (base.BaseIsTelB) {
                         CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
@@ -5002,6 +5021,30 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
             }
+        }
+
+        private void OnShowMemberIDTelNoCommand(object pValue) {
+            string _pShowField = (pValue as object[])[0].ToString();
+            string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
+            object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
+            GetAgentCardInfoResult GetAgentCardInfoResult = new GetAgentCardInfoResult();
+
+            switch (_pShowField) {
+                case "ShowMemberIDNo":
+                    SearchStr = "會員卡 - 證件號碼";
+                    GetAgentCardInfoResult = _pRecord as GetAgentCardInfoResult;
+                    Check_ActionCodeProcess("SHOWMEMBERIDNO", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bData = GetAgentCardInfoResult, bType = "ShowMemberIDNo" }, "MEMBERCARD", null);
+                    SearchStr = "";
+                    break;
+
+                case "ShowMemberTelNo":
+                    SearchStr = "會員卡 - 電話號碼";
+                    GetAgentCardInfoResult = _pRecord as GetAgentCardInfoResult;
+                    Check_ActionCodeProcess("SHOWMEMBERTELNO", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bData = GetAgentCardInfoResult, bType = "ShowMemberTelNo" }, "MEMBERCARD", null);
+                    SearchStr = "";
+                    break;
+            }
+
         }
 
         #endregion private functions

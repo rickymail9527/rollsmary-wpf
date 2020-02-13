@@ -66275,6 +66275,12 @@ namespace RollsMary.Agent.AgentService {
         private string wIdNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowMemberIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowMemberTelNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wMainCardField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -66574,6 +66580,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wIdNoField, value) != true)) {
                     this.wIdNoField = value;
                     this.RaisePropertyChanged("wIdNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowMemberIDNo {
+            get {
+                return this.wIsShowMemberIDNoField;
+            }
+            set {
+                if ((this.wIsShowMemberIDNoField.Equals(value) != true)) {
+                    this.wIsShowMemberIDNoField = value;
+                    this.RaisePropertyChanged("wIsShowMemberIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowMemberTelNo {
+            get {
+                return this.wIsShowMemberTelNoField;
+            }
+            set {
+                if ((this.wIsShowMemberTelNoField.Equals(value) != true)) {
+                    this.wIsShowMemberTelNoField = value;
+                    this.RaisePropertyChanged("wIsShowMemberTelNo");
                 }
             }
         }
@@ -66932,6 +66964,12 @@ namespace RollsMary.Agent.AgentService {
         private string wIdNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowMemberIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowMemberTelNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wMainCardField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -67231,6 +67269,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wIdNoField, value) != true)) {
                     this.wIdNoField = value;
                     this.RaisePropertyChanged("wIdNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowMemberIDNo {
+            get {
+                return this.wIsShowMemberIDNoField;
+            }
+            set {
+                if ((this.wIsShowMemberIDNoField.Equals(value) != true)) {
+                    this.wIsShowMemberIDNoField = value;
+                    this.RaisePropertyChanged("wIsShowMemberIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowMemberTelNo {
+            get {
+                return this.wIsShowMemberTelNoField;
+            }
+            set {
+                if ((this.wIsShowMemberTelNoField.Equals(value) != true)) {
+                    this.wIsShowMemberTelNoField = value;
+                    this.RaisePropertyChanged("wIsShowMemberTelNo");
                 }
             }
         }
