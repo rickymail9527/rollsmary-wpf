@@ -435,7 +435,7 @@ AS
 
             UPDATE br
             SET br.wTotalAmount       = price.RoomPrice,
-                br.wActualTotalAmount = IIF(br.wPaymentMethod IN ('RC', 'GC', 'DA', 'ST-CASH', 'ST-AP', 'ST-BT', 'ST-CC', 'ST-WC'), price.RoomPrice, 0 ),
+                br.wActualTotalAmount = IIF(br.wPaymentMethod IN ('RC', 'GC', 'DA', 'ST-CASH', 'ST-AP', 'ST-BT', 'ST-CC', 'ST-WC', 'PR'), price.RoomPrice, 0 ),
                 br.wTotalCost         = price.Cost,
                 wUpdDt                = @sNow,
                 wUpdBy                = @sUpdBy

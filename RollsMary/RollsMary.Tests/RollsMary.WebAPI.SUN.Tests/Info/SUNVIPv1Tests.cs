@@ -1364,6 +1364,144 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             }
         }
 
+        [Test()]
+        public void ConvertTipsTranStatusToCharTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "ConvertTipsTranStatusToChar")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ConvertTipsTranStatusToChar").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<TestReturnModel> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this
+                            TestRequestModel _rt = JsonConvert.DeserializeObject<TestRequestModel>(_t.wInputJson);
+                            char? _rtn;
+                            _rtn = __info.ConvertTipsTranStatusToChar(_rt.pStatus);
+                            _rtnList = new List<TestReturnModel>();
+                            _rtnList.Add(new TestReturnModel() { wType = "Result", wStatus = _rtn.ToString() });                            
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRequestOrderOptionListRp), __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void InTouchStatusConverterTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "InTouchStatusConverter")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "InTouchStatusConverter").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<TestReturnModel> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this
+                            TestRequestModel _rt = JsonConvert.DeserializeObject<TestRequestModel>(_t.wInputJson);
+                            char _rtn;
+                            _rtn = __info.InTouchStatusConverter(_rt.pStatus);
+                            _rtnList = new List<TestReturnModel>();
+                            _rtnList.Add(new TestReturnModel() { wType = "Result", wStatus = _rtn.ToString() });
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRequestOrderOptionListRp), __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void ServiceStatusConverterTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "ServiceStatusConverter")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ServiceStatusConverter").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string rtnMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    List<TestReturnModel> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this
+                            TestRequestModel _rt = JsonConvert.DeserializeObject<TestRequestModel>(_t.wInputJson);
+                            char _rtn;
+                            _rtn = __info.ServiceStatusConverter(_rt.pStatus);
+                            _rtnList = new List<TestReturnModel>();
+                            _rtnList.Add(new TestReturnModel() { wType = "Result", wStatus = _rtn.ToString() });
+                        }
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRequestOrderOptionListRp), __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        rtnMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+
+                if (TestResult == "Fail") {
+                    Assert.Fail(rtnMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                Assert.Fail(msg);
+            }
+        }
+
         //    [Test()]
         //    public void GetVIPRollTranInTouchListModel_InTouchAgentIdentityLstTest {
         //        private method

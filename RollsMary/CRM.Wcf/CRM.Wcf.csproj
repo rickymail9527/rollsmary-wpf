@@ -199,6 +199,8 @@
     <Compile Include="ResponseModels\Booking\GetBookingTravelPackageByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingVisaByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelChangeCheckInListByRoomBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetProgramAgentLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetProgramLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetVoucherByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingFerryByTravelPkgRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingHeliByTravelPkgRidRp.cs" />

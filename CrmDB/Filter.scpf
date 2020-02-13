@@ -108,7 +108,7 @@
       </ServiceBinding>
       <StoredProcedure version="1">
         <Include>False</Include>
-        <Expression>(@SCHEMA = 'test')</Expression>
+        <Expression>(@SCHEMA LIKE 'test%')</Expression>
       </StoredProcedure>
       <SymmetricKey version="1">
         <Include>True</Include>
@@ -120,7 +120,7 @@
       </Synonym>
       <Table version="1">
         <Include>False</Include>
-        <Expression>(@SCHEMA = 'test')</Expression>
+        <Expression>(@SCHEMA LIKE 'test%')</Expression>
       </Table>
       <User version="1">
         <Include>True</Include>

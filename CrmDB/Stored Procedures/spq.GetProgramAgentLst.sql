@@ -13,7 +13,7 @@ AS
                 mc.wLocation
         FROM SUNERP.dbo.ProgramCentre pc WITH(NOLOCK)
         INNER JOIN RollsMary.dbo.mCompany mc WITH(NOLOCK) ON mc.wCompNo = pc.CompNo
-        WHERE pc.RecStatus <> 'T'
+        WHERE pc.RecStatus IN ('R','A')
             --AND @sNow BETWEEN pc.StartDate AND pc.EndDate
         GROUP BY pc.AgentCodeIn, mc.wLocation;
     END

@@ -29,5 +29,8 @@ namespace RollsMary.Data.RequestModels.Rolling {
 
         [DataMember]
         public string pRecStatus { get; set; }
+
+        [DataMember]
+        public bool IsAccessAgentSummary { get; set; }
     }
 }

@@ -66,6 +66,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         #region FIELDS
         private IBookingRepository __repository;
+        private ReadOnlyCollection<GetProgramAgentLstResult> __programAgentLst;
         #endregion
 
         #region PROPERTY
@@ -361,6 +362,12 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => TravelAgencyRid, ref __travelAgencyRid, value); }
         }
 
+        public long __programRid;
+        public long ProgramRid {
+            get { return __programRid; }
+            set { Set(() => ProgramRid, ref __programRid, value); }
+        }
+
         private List<GetExpenseType_BookingResult> __expenseTypeResultLst;
         public List<GetExpenseType_BookingResult> ExpenseTypeResultLst {
             get { return __expenseTypeResultLst; }
@@ -441,6 +448,18 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => VoucherLst, ref __voucherLst, value); }
         }
 
+        private ObservableCollection<Option> __programLst;
+        public ObservableCollection<Option> ProgramLst {
+            get { return __programLst; }
+            set { Set(() => ProgramLst, ref __programLst, value); }
+        }
+
+        public ReadOnlyCollection<GetProgramAgentLstResult> ProgramAgentLst {
+            get { return __programAgentLst; }
+            set { Set(() => ProgramAgentLst, ref __programAgentLst, value); }
+        }
+
+
         private long __expenseTypeSettingId;
         public long ExpenseTypeSettingId {
             get { return __expenseTypeSettingId; }
@@ -488,6 +507,30 @@ namespace CRM.Booking.ViewModel.UserControls {
                 Set(() => SelectedSupplier, ref __selectedSupplier, value);
                 TravelAgencyRid = value == null ? 0 : value.Key.TryParse<long>();
             }
+        }
+
+        private Option __selectedProgram;
+        public Option SelectedProgram {
+            get { return __selectedProgram; }
+            set {
+                Set(() => SelectedProgram, ref __selectedProgram, value);
+                ProgramRid = (value?.Key).TryParse<long>();
+
+                if (!this.IsInitState) {
+                    this.IsPaymentMethod_DC = ProgramRid <= 0;// 是否可以選擇付款方式（如果選擇了Program ID，禁止揀選其他付款方式）
+                    this.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR"; //ProgramRid <= 0; // 是否可以修改扣數戶口（如果選擇了Program ID，禁止修改其他扣數戶口，只能用公司戶口）
+
+                    if (ProgramRid > 0 && UcStrCounterAndAccountVM.UcAgentVM1.AgentData?.wAgentCode_Old != this.PRDebitAgentCode) {
+                        UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = this.PRDebitAgentCode;
+                        UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
+                    }
+                }
+            }
+        }
+
+        private string __PRDebitAgentCode;
+        public string PRDebitAgentCode {
+            get { return __PRDebitAgentCode ?? (__PRDebitAgentCode = SysInfo.mSysTable?.FirstOrDefault(item => item.wItemCode == "PR_DEBIT_AGENT")?.wValue); }
         }
 
         private Option __spaOption;
@@ -551,6 +594,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         public string PaymentMethod {
             get { return __paymentMethod; }
             set {
+                var _oldValue = __paymentMethod;
                 Set(() => PaymentMethod, ref __paymentMethod, value);
                 if (!string.IsNullOrWhiteSpace(__paymentMethod) && PaymentMethodLst?.Count > 0) {
                     if (PaymentMethodLst.FirstOrDefault(item => item.Key == __paymentMethod) != null) {
@@ -558,6 +602,15 @@ namespace CRM.Booking.ViewModel.UserControls {
                     }
                 }
                 PaymentMethodAction();
+
+                if (_oldValue == "PR" && PaymentMethod != "PR" && !this.IsInitState) {
+                    this.SelectedProgram = null;
+                    UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wAgentCode_Old;
+                    UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
+                }
+                if (_oldValue != "PR" && PaymentMethod == "PR" && !this.IsInitState) {
+                    this.SetProgramPaymentMethodValue();
+                }
             }
         }
 
@@ -627,6 +680,12 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => SpaName, ref __spaName, value); }
         }
 
+        private string __programName;
+        public string ProgramName {
+            get { return __programName; }
+            set { Set(() => ProgramName, ref __programName, value); }
+        }
+
         private Visibility __isVisAddMode = Visibility.Collapsed;
         public Visibility IsVisAddMode {
             get { return __isVisAddMode; }
@@ -649,6 +708,12 @@ namespace CRM.Booking.ViewModel.UserControls {
         public Visibility IsVisPaymentMethod_GC {
             get { return __isVisPaymentMethod_GC; }
             set { Set(() => IsVisPaymentMethod_GC, ref __isVisPaymentMethod_GC, value); }
+        }
+
+        private bool __isProgramIDEnabled;
+        public bool IsProgramIDEnabled {
+            get { return __isProgramIDEnabled; }
+            set { Set(() => IsProgramIDEnabled, ref __isProgramIDEnabled, value); }
         }
         #endregion
 
@@ -737,11 +802,11 @@ namespace CRM.Booking.ViewModel.UserControls {
         private void UcTravelPackageVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "IsUseTravelPackage":
-                    if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == null || AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == "P") {
+                    if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus.IsNull("P") == "P" && !UcTravelPackageVM.IsInitState) {
                         if (__ucTravelPackageVM.IsUseTravelPackage) {
                             PaymentMethod = "TP";
                             AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = 0;
-                        } else {
+                        } else if (PaymentMethod == "TP") {
                             PaymentMethod = "DA";
                         }
                     }
@@ -873,6 +938,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
                 case "ST-WC": // Sun Travel-WeChat
+                case "PR": //Program
                     AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = TotalAmoumt;
                     ExpAmount = TotalAmoumt;
                     break;
@@ -887,6 +953,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     break;
             }
 
+
             if (PaymentMethod == "GC" || PaymentMethod == "GC0") {
                 IsVisPaymentMethod_GC = Visibility.Visible;
                 IsVisPaymentMethod_DC = Visibility.Collapsed;
@@ -900,6 +967,19 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (!IsInitState)
                     SelectedGiftReasonCd = string.Empty;
             }
+        }
+
+        private async void SetProgramPaymentMethodValue() {
+            var _programAgent = this.__programAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
+            if (_programAgent != null) {
+                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = this.PRDebitAgentCode;
+                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
+                await this.LoadProgramLst(_programAgent.wAgentCodeIn);
+            } else {
+                this.ProgramLst?.Clear();
+            }
+
+            this.SelectedProgram = this.ProgramLst?.Where(item => item.Key.TryParse<long>() > 0 && item.IsEnabled).FirstOrDefault();
         }
 
         private void RemoveVoucher(object pRecord) {
@@ -922,6 +1002,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
+                        () => this.LoadProgramAgentLst(),
                         () => _statusLst = this.LoadStatus(),
                         () => _paymentMethodLst = this.LoadPaymentMethod(),
                         () => _expenseTypeLst = this.LoadExpenseType(),
@@ -932,7 +1013,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 });
 
                 StatusLst = _statusLst;
-                PaymentMethodLst = _paymentMethodLst;
+                PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
                 ExpenseTypeLst = _expenseTypeLst;
                 SpaAllLst = _spaLst;
                 SpaLst = new ObservableCollection<Option>(_spaLst.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Key));
@@ -957,8 +1038,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         private ObservableCollection<Option> LoadPaymentMethod() {
             var _paymentMethodLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
-            _paymentMethodLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "PAYMENT_TYPE").Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode.ToString() }));
-
+            _paymentMethodLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "PAYMENT_TYPE").Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode.ToString(), IsEnabled = (item.wCode != "PR") }));
             return _paymentMethodLst;
         }
 
@@ -1075,6 +1155,23 @@ namespace CRM.Booking.ViewModel.UserControls {
             ExpenseSubTypeLst = this.LoadExpenseSubType(expenseTypeRid);
         }
 
+        private void LoadProgramAgentLst() {
+            var _rt = new GetProgramAgentLstRt { bIp = LoginInfo.wCurrentIp };
+            var _rp = this.__repository.GetProgramAgentLst(_rt);
+            var _lst = new ObservableCollection<GetProgramAgentLstResult>();
+            _lst.AddRange(_rp.wLst);
+
+            this.ProgramAgentLst = new ReadOnlyCollection<GetProgramAgentLstResult>(_lst);
+        }
+
+        public async Task LoadProgramLst(string pAgentCodeIn) {
+            var _rt = new GetProgramLstRt { pAgentCodeIn = pAgentCodeIn, bIp = LoginInfo.wCurrentIp };
+            var _rp = await Task.Run(() => this.__repository.GetProgramLst(_rt));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = $"{item.wRefNo} - {item.wName}", IsEnabled = item.wStatus == "A" }).OrderBy(item => item.Title));
+
+            this.ProgramLst = new ObservableCollection<Option>(_lst);
+        }
         public void RefreshAdditionalExpensesDtlModel(AdditionalExpensesModel additionalExpensesModel) {
             AdditionalExpensesModel = additionalExpensesModel;
         }

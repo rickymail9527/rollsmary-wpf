@@ -11,7 +11,7 @@ AS
         SELECT  RowID ,
                 wBookingType ,
                 wRefNo ,
-                [GUID] wGUID ,
+                wGUID = [GUID]
                 wReqCounterRid ,
                 wDebitCounterRid ,
                 wReqAgentCodeIn ,
@@ -34,7 +34,7 @@ AS
                 wCrtBy ,
                 wUpdDt ,
                 wUpdBy ,
-				wUseTravelPkg,
+                wUseTravelPkg,
                 wTravePkgRid ,
                 wEventCodeRid ,
                 wAsstBookerEmail ,

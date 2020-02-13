@@ -17,6 +17,10 @@ namespace CRM.Booking.Service {
 
         GetMUsr_ByIdRp GetMUsr_ById(GetMUsr_ByIdRt pRt);
 
+        GetProgramAgentLstRp GetProgramAgentLst(GetProgramAgentLstRt pRt);
+
+        GetProgramLstRp GetProgramLst(GetProgramLstRt pRt);
+
         #region 其他消費
         ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long pBookingRid, ActionType pType);
 

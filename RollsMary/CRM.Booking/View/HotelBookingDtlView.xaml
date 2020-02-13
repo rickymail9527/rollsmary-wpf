@@ -36,7 +36,7 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Width" Value="160" />
         </Style>
-        
+
         <Style x:Key="ComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
             <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
             <Style.Triggers>
@@ -46,6 +46,14 @@
             </Style.Triggers>
         </Style>
 
+        <Style x:Key="PaymentMethodItemStyle" TargetType="{x:Type ComboBoxItem}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="IsEnabled" Value="False" />
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </local:BaseCore.Resources>
     <!--  禁用 Popup Window ScrollViewer Bar（不顯示）  -->
     <i:Interaction.Triggers>
@@ -108,14 +116,29 @@
                             IsTextSearchEnabled="True"
                             SelectedValuePath="Key"
                             SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
-                            ItemsSource="{Binding PaymentMethodLst, Mode=OneWay}">
+                            ItemsSource="{Binding PaymentMethodLst, Mode=OneWay}"
+                            ItemContainerStyle="{StaticResource PaymentMethodItemStyle}">
                             <ComboBox.IsEnabled>
                                 <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
                                     <Binding Path="IsProcessEnable" />
+                                    <Binding Path="IsPaymentMethodEnabled" />
                                     <!--<Binding Path="BookingHotelResult.wSource" Converter="{Comparison Operator=NotEqual}" ConverterParameter="SunTrip"/>-->
                                 </MultiBinding>
                             </ComboBox.IsEnabled>
                         </ComboBox>
+                        <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsProgramIDEnabled}" Visibility="{Binding PaymentMethod, Converter={ValueToVisibility Operator=Equal}, ConverterParameter='PR'}">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wProgramID}" />
+                            <editors:AutoCompleteTextBox
+                                Width="220"
+                                Height="26"
+                                Margin="5,0,0,0"
+                                CharacterCasing="Upper"
+                                DisplayMember="Title"
+                                Text="{Binding ProgramName, Mode=TwoWay}"
+                                ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                Provider="{Binding ProgramLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=Title}}"
+                                SelectedItem="{Binding SelectedProgram, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                        </StackPanel>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">

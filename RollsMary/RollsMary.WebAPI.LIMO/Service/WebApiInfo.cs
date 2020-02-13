@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.LIMO.Service {
             try {
                 using (LIMODBDataContext _dc = new LIMODBDataContext(connectionString)) {
                     _rtnList = _dc.LIMO_SetExpTran(pRt.AcsId, pRt.LimoSysId, pRt.CompNo, pRt.AgentId, pRt.CustName, pRt.ExpDatetime, pRt.InvoiceDatetime, pRt.Currency,
-                                    pRt.PaymentMethod, pRt.ExpAmount, pRt.RefAmount, pRt.ReferenceNo, pRt.CardNo, pRt.ExtUpdBy, pRt.Remark, pRt.AuthorizerName,
+                                    pRt.PaymentMethod, pRt.ExpAmount, pRt.RefAmount, pRt.ReferenceNo, pRt.CardNo, pRt.ExtUpdBy, pRt.Remark, pRt.AuthorizerName, pRt.ProgramCentreRID,
                                     ref pRowID, ref pErrCode, ref pErrMsg).ToList();
                     pMsg = "OK";
                 }
@@ -308,5 +308,22 @@ namespace RollsMary.WebAPI.LIMO.Service {
             }
             return _rtn;
         }
+
+        public List<GetProgramCentreAgentResult> GetProgramCentreAgent(LIMO_GetProgramCentreAgentRt pRt, ref string pMsg) {
+            List<GetProgramCentreAgentResult> _rtn = new List<GetProgramCentreAgentResult>();
+            try {
+                using (LIMODBDataContext _dc = new LIMODBDataContext(connectionString_api)) {
+                    _rtn = _dc.GetProgramCentreAgent(pRt.AgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("LIMO_GetProgramCentreAgent", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+
     }
 }

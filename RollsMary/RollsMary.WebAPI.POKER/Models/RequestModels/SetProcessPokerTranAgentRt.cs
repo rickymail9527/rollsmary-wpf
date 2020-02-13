@@ -14,6 +14,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "table_rid")]
         public long? TableRID { get; set; }
 
+        [JsonProperty(PropertyName = "new_table_rid")]
+        public long? NewTableRID { get; set; }
+
         [JsonProperty(PropertyName = "seat_id")]
         public int? SeatID { get; set; }
 

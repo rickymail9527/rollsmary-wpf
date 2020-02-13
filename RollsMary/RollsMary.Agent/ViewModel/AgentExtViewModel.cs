@@ -564,6 +564,7 @@ namespace RollsMary.Agent.ViewModel {
 
             List<GetAgentExtByAgentCodeInResult> _tempResult = new List<GetAgentExtByAgentCodeInResult>();
             List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = UsrSMSTel_ByUser.GetChange().ToList();
+            List<GetUsrSMSGroupSetResult> _usrSMSGroupChangeList = UsrSMSGroupSet.GetChange().ToList();
             _tempResult.Add(AgentExtByAgentCodeIn);
 
             try {
@@ -652,6 +653,16 @@ namespace RollsMary.Agent.ViewModel {
                     //AgentDtlResult.wAccountType = AgentSummaryData.wAccountType;
                     AgentDtlResult.wNickName = AgentSummaryData.wNickName;
                     AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
+
+                    if (_usrSMSTelChangeList.Count() > 0) {
+                        _usrSMSTelChangeList.ForEach(q => q.wUpdBy = base.UpdateUserRid);
+                        _usrSMSTelChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
+                    }
+
+                    if (_usrSMSGroupChangeList.Count() > 0) {
+                        _usrSMSGroupChangeList.ForEach(q => q.wUpdBy = base.UpdateUserRid ?? 0);
+                        _usrSMSGroupChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
+                    }
 
                     var _rtn = await __repository.SetAgent(
                      new List<GetAgent_ByKeyResult>() { AgentDtlResult },
@@ -790,7 +801,7 @@ namespace RollsMary.Agent.ViewModel {
                 try {
                     //OP#34846  FEATURE [新會籍] 尊悅條件更新 
                     ParamJsonModel pJson = new ParamJsonModel() {
-                        Data = DateTime.UtcNow.AddHours(8),
+                        pDate = DateTime.UtcNow.AddHours(8),
                         TestModel = 0,
                         UpdDataSource = "AgentExtViewModel",
                         UpdDataAction = "MANUAL_RECAL",

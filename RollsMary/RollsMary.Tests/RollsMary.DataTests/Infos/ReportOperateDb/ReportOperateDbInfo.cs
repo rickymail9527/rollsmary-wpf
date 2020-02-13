@@ -25,6 +25,8 @@ namespace RollsMary.Data.Infos.ReportOperateDb.Tests {
             try {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY_OPERATE");
+                UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
+                
 
                 if (__testCaseList == null) {
                     __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "ReportOperateDb");

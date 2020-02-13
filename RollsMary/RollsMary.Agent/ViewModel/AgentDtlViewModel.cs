@@ -200,6 +200,27 @@ namespace RollsMary.Agent.ViewModel {
 
 
         public override bool Before_SaveCommand() {
+            string errorMessage = "";
+            bool noBindingMobileSunApps = false;
+
+            foreach (var item in UcTelVM.TelData)
+            {
+                    SMSTelModel _stm = new SMSTelModel();
+                    _stm = item as SMSTelModel;
+
+                    if (UcTelInputVM.InputDataList.Where(a => (a.wDialCode == _stm.wDialCode) && (a.wTel == _stm.wTel)).Count() == 0)
+                    {
+                    noBindingMobileSunApps = true;
+                        errorMessage += errorMessage == "" ? ("(+" + _stm.wDialCode + ")" + _stm.wTel) : (";(+" + _stm.wDialCode + ")" + _stm.wTel);
+                    }
+            }
+
+            if (noBindingMobileSunApps)
+            {
+                ShowMessage(DialogType.Error, Lang.global_txtTel + errorMessage + Lang.txtIsNotBindingMobileSunApps );
+                return false;
+            }
+
 
             if (AgentDtlResult == null || OverseasAreaList == null) {
                 return false;
@@ -4329,6 +4350,7 @@ namespace RollsMary.Agent.ViewModel {
                 IsBusy = true;
                 try {
                     List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = UsrSMSTel_ByUser.GetChange().ToList();
+                    List<GetUsrSMSGroupSetResult> _usrSMSGroupChangeList = UsrSMSGroupSet.GetChange().ToList();
 
                     if (UcTelInputVM != null && UcTelInputVM.InputDataList != null) {
                         _usrSMSTelChangeList.AddRange(UcTelInputVM.InputDataList.GetChange().Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
@@ -4369,6 +4391,16 @@ namespace RollsMary.Agent.ViewModel {
                         wRollingAmt = 0,
                         wIsManual = 'Y'
                     };
+
+                    if (_usrSMSTelChangeList.Count() > 0) {
+                        _usrSMSTelChangeList.ForEach(q => q.wUpdBy = base.UpdateUserRid);
+                        _usrSMSTelChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
+                    }
+
+                    if (_usrSMSGroupChangeList.Count() > 0) {
+                        _usrSMSGroupChangeList.ForEach(q => q.wUpdBy = base.UpdateUserRid ?? 0);
+                        _usrSMSGroupChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
+                    }
 
                     var _rtn = await _repository.SetAgent(
                          new List<GetAgent_ByKeyResult>() { AgentDtlResult },

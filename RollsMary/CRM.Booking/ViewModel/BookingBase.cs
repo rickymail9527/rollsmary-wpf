@@ -847,5 +847,12 @@ namespace CRM.Booking.ViewModel {
             return SysInfo.mServiceCounter.FirstOrDefault(x => x.RowID == debitCounterRid)?.wCurrCode ?? "HKD";
         }
         #endregion
+
+        #region Program扣數戶口
+        private string __PRDebitAgentCode;
+        protected string PRDebitAgentCode {
+            get { return __PRDebitAgentCode ?? (__PRDebitAgentCode = SysInfo.mSysTable?.FirstOrDefault(item => item.wItemCode == "PR_DEBIT_AGENT")?.wValue); }
+        }
+        #endregion
     }
 }

@@ -526,6 +526,7 @@ namespace RollsMary.Agent.ViewModel {
                 IsBusy = true;
                 try {
                     List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = UsrSMSTel_ByUser.GetChange().ToList();
+                    List<GetUsrSMSGroupSetResult> _usrSMSGroupChangeList = UsrSMSGroupSet.GetChange().ToList();
                     GetAgentAccountTypeTranV2LstResult _agentAccountType = new GetAgentAccountTypeTranV2LstResult {
                         RowID = 0,
                         wDate = DateTime.UtcNow.AddHours(8),
@@ -542,6 +543,16 @@ namespace RollsMary.Agent.ViewModel {
                         wRollingAmt = 0,
                         wIsManual = 'Y'
                     };
+
+                    if (_usrSMSTelChangeList.Count() > 0) {
+                        _usrSMSTelChangeList.ForEach(q => q.wUpdBy = base.UpdateUserRid);
+                        _usrSMSTelChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
+                    }
+
+                    if (_usrSMSGroupChangeList.Count() > 0) {
+                        _usrSMSGroupChangeList.ForEach(q => q.wUpdBy = base.UpdateUserRid ?? 0);
+                        _usrSMSGroupChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
+                    }
                     //  List<GetUsrSMSGroupSetResult> _tmpSMSGroupSetLst = new List<GetUsrSMSGroupSetResult>();
                     var _rtn = await _repository.SetAgent(
                          new List<GetAgent_ByKeyResult>() { AgentDtlResult },

@@ -263,7 +263,7 @@ AS
                                                                    ELSE 1
                                                                  END * tmp.wTotalAmt ,
                                                         wRoomExpAmt = 0 ,
-                                                        wAmount = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC', 'ST-CASH', 'ST-AP', 'ST-BT', 'ST-CC', 'ST-WC','PR' ) THEN 1
+                                                        wAmount = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC', 'ST-CASH', 'ST-AP', 'ST-BT', 'ST-CC', 'ST-WC', 'PR' ) THEN 1
                                                                        ELSE 0
                                                                   END * CASE tmp.wBookingStatus
                                                                           WHEN 'RF' THEN -1

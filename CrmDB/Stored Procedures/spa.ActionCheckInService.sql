@@ -118,6 +118,14 @@ AS
                 END;
             END
 
+            -- 2020-01-19: OP#36050，新增Program付款方式（射數SUNERP ProgramCentreDtl）
+            ---------------------------------------------------
+            EXEC spa.SUNERP_SetProgramCentreDtl @pBookingRID = @pBookingRid,
+                                                @pMainCompNo = @pMainCompNo,
+                                                @pTestMode   = 0,
+                                                @pErrCode    = @pErrCode OUTPUT,
+                                                @pErrMsg     = @pErrMsg OUTPUT;
+
             SET @pBookingRidOut = @pBookingRid;     
          
              -- EXEC [spa].[SetActivityLog] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;                       
