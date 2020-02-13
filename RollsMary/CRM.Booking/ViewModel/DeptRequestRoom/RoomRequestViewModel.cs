@@ -28,6 +28,7 @@ using System.Web;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
+using System.Xml.Linq;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class RoomRequestViewModel : DeptRoomBase {
@@ -46,7 +47,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public PageNavigatorViewModel PageVM {
             get {
                 if (__pageVM == null) {
-                    __pageVM = new PageNavigatorViewModel { PageSize = 15 };
+                    __pageVM = new PageNavigatorViewModel { PageSize = 20 };
                     __pageVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
                             case nameof(__pageVM.PageSize): // 設置每頁記錄數量，需要重新計算頁碼
@@ -582,9 +583,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             var _checkInDate = this.FilterLst.First(item => item.Name == "CheckInDate");
             var _agent = this.FilterLst.First(item => item.Name == "Agent");
             var _requestSatus = this.FilterLst.First(item => item.Name == "RequestSatus");
+            var _startDate = roomReq.CheckInDate.GetValueOrDefault(DateTime.Today);
 
-            if (_checkInDate.StartDate != DateTime.Today || _checkInDate.EndDate != null || _agent.Text != roomReq.AgentCode_Old || _requestSatus.SelectedItem?.Key != "P") {
-                _checkInDate.StartDate = DateTime.Today;
+            if (_checkInDate.StartDate != _startDate || _checkInDate.EndDate != null || _agent.Text != roomReq.AgentCode_Old || _requestSatus.SelectedItem?.Key != "P") {
+                _checkInDate.StartDate = _startDate;
                 _checkInDate.EndDate = null;
                 _agent.Text = roomReq.AgentCode_Old;
                 _requestSatus.SelectedItem = _requestSatus.ItemLst.First(item => item.Key == "P");
@@ -1354,6 +1356,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.UpdByCName = result.wUpdByCName;
                 roomReq.UpdByEName = result.wUpdByEName;
                 roomReq.IsTestMode = result.wIsTestMode == 'Y';
+
+                if (!string.IsNullOrWhiteSpace(result.wBookedHotelLst)) {
+                    var _lst = XElement.Parse(result.wBookedHotelLst).Elements("Hotel").Select(item => new BookedHotelModel { HotelName = item.Attribute("wName").Value, BookedQty = item.Attribute("wRoomQty").Value.TryParse<int>() });
+                    roomReq.BookedHotelLst = new ObservableCollection<BookedHotelModel>(_lst);
+                }
             }
 
             return roomReq;
@@ -1423,6 +1430,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             roomReq.UpdByEName = result.wUpdByEName;
             roomReq.ApplyDeptCd = result.wApplyDepartment;
             roomReq.IsTestMode = result.wIsTestMode == 'Y';
+
+            if (!string.IsNullOrWhiteSpace(result.wBookedHotelLst)) {
+                var _lst = XElement.Parse(result.wBookedHotelLst).Elements("Hotel").Select(item => new BookedHotelModel { HotelName = item.Attribute("wName").Value, BookedQty = item.Attribute("wRoomQty").Value.TryParse<int>() });
+                roomReq.BookedHotelLst = new ObservableCollection<BookedHotelModel>(_lst);
+            }
         }
 
         private BitmapImage ConvertToBitmapImage(byte[] fileData) {

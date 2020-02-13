@@ -6,6 +6,7 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Reflection;
@@ -253,6 +254,14 @@ namespace CRM.Booking.Model {
         public int TotalBookedRoomQty {
             get { return __totalBookedRoomQty; }
             set { this.SetValue(ref __totalBookedRoomQty, value); }
+        }
+
+        // 戶口當日已訂酒店
+        private ObservableCollection<BookedHotelModel> __bookedHotelLst;
+        [JsonIgnore]
+        public ObservableCollection<BookedHotelModel> BookedHotelLst {
+            get { return __bookedHotelLst ?? (__bookedHotelLst = new ObservableCollection<BookedHotelModel>()); }
+            set { this.SetValue(ref __bookedHotelLst, value); }
         }
 
         // 續房

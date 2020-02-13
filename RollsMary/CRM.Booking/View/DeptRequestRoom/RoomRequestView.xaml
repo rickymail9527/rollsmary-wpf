@@ -597,6 +597,31 @@
                     </Style>
                 </Style.Resources>
             </Style>
+
+            <Style x:Key="LightListViewStyle" TargetType="{x:Type ListView}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListView}">
+                            <ScrollViewer>
+                                <ItemsPresenter />
+                            </ScrollViewer>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ListViewItem}">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                        <GridViewRowPresenter />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -2939,7 +2964,7 @@
                                             <Hyperlink Style="{StaticResource {x:Type Hyperlink}}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Click">
-                                                        <i:CallMethodAction MethodName="SetAgentPendingFilter" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding}"/>
+                                                        <i:CallMethodAction MethodName="SetAgentPendingFilter" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding}" />
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Run Text="{Binding AgentReqRoomQty}" />
@@ -2955,7 +2980,41 @@
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Foreground="#FF0C6ED3" Text="{Binding TotalBookedRoomQty}" />
+                                        <StackPanel>
+                                            <ToggleButton
+                                                x:Name="TotalBookedRoomQty"
+                                                Height="32"
+                                                Cursor="Hand"
+                                                Background="{x:Null}"
+                                                Foreground="#FF0C6ED3"
+                                                Content="{Binding TotalBookedRoomQty}"
+                                                Style="{StaticResource StandardToggleButtonStyle}"
+                                                IsChecked="{Binding Source={StaticResource PopupProxy}, Path=Value, Mode=OneWayToSource}"
+                                                IsEnabled="{Binding BookedHotelLst.Count, Converter={Comparison Operator=GreaterThan}, ConverterParameter='0'}" />
+                                            <Popup
+                                                Placement="Top"
+                                                StaysOpen="False"
+                                                AllowsTransparency="True"
+                                                PlacementTarget="{Binding ElementName=TotalBookedRoomQty, Mode=OneWay}"
+                                                IsOpen="{Binding ElementName=TotalBookedRoomQty, Path=IsChecked, Mode=TwoWay}">
+                                                <Label
+                                                    MaxHeight="300"
+                                                    Background="White"
+                                                    HorizontalContentAlignment="Center"
+                                                    VerticalContentAlignment="Center"
+                                                    BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
+                                                    Style="{StaticResource PopupLabelStyle}">
+                                                    <ListView Style="{StaticResource LightListViewStyle}" ItemsSource="{Binding BookedHotelLst, Mode=OneWay, IsAsync=True}">
+                                                        <ListView.View>
+                                                            <GridView>
+                                                                <GridViewColumn DisplayMemberBinding="{Binding HotelName}" />
+                                                                <GridViewColumn DisplayMemberBinding="{Binding BookedQty}" />
+                                                            </GridView>
+                                                        </ListView.View>
+                                                    </ListView>
+                                                </Label>
+                                            </Popup>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
