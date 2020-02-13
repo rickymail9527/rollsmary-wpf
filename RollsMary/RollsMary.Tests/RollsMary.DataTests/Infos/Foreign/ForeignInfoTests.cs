@@ -25,6 +25,7 @@ namespace RollsMary.Data.Infos.Foreign.Tests {
         [OneTimeSetUp]
         public void Setup() {
             UnitTest.Data.Repository.InitRepository("ROLLSMARY");
+            UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
 
             try {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");

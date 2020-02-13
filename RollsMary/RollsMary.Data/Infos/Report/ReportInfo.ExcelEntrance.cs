@@ -145,6 +145,14 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                //2020-01-17 OP#36164,拆息明細現況報表
+                #region 拆息明細現況報表(RSPLITIOUPENALTYSTATUS)
+                // 轉碼系統->罰息現況報表->拆息明細現況報表     
+                case "RSPLITIOUPENALTYSTATUS":
+                    _rpt = new ExRptSplitIOUPenaltyStatus(__valCollect);
+                    break;
+                #endregion
+
                 #region M息現況報表(RIOUPENALTYSTARPT)
                 // M息現況報表 (罰息餘數記錄, 罰息歸還記錄)      --ok
                 case "RIOUPENALTYSTARPT":

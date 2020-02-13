@@ -13,7 +13,7 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
-        
+
 
         private string _wAgentCodeIn;
         public string wAgentCodeIn {
@@ -299,6 +299,14 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
+        private string _wProgramName;
+        public string wProgramName {
+            get { return _wProgramName; }
+            set {
+                _wProgramName = value;
+                OnPropertyChanged("wProgramName");
+            }
+        }
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -307,7 +315,7 @@ namespace RollsMary.Rolling.Model {
             if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
         }
 
- 
+
 
     }
 }

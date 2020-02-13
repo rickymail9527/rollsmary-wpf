@@ -5296,7 +5296,8 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wCardNo}" Header="{x:Static lang:Lang.global_txtMemberCardNo}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wFullCName}" Header="{x:Static lang:Lang.global_txtCName}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wIdNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wTelNo}" Header="{x:Static lang:Lang.global_txtTel}" />
+                                        <!-- OP#35914 [Mary] 介面欄位調整 -->
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wTelNo}" Header="{x:Static lang:Lang.global_txtTel}" />-->
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCardExp_Int}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>

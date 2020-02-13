@@ -282,7 +282,7 @@ namespace CRM.Master.ViewModel {
                 rp = __repository.SetSpaDetail(rt, ParamIn.bActionType);
 
                 if (!rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Spa Detail", ParamIn.bActionType.ToString(), rp?.msg));
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Spa Details ", ParamIn.bActionType.ToString(), rp.msg));
                 } else {
                     ShowMessage(DialogType.Information, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), Lang.global_msgSuccess));
                     Run_CloseCommand();

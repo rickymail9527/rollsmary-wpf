@@ -22,5 +22,26 @@ namespace RollsMary.WebAPI.LIMO.Properties {
                 return defaultInstance;
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True")]
+        public string RollsMaryConnectionString {
+            get {
+                return ((string)(this["RollsMaryConnectionString"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;Use" +
+            "r ID=RollsmaryUser;Password=1qaz@WSX")]
+        public string RollsMaryConnectionString1 {
+            get {
+                return ((string)(this["RollsMaryConnectionString1"]));
+            }
+        }
     }
 }

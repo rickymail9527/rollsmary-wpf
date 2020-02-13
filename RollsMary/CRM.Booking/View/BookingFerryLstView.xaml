@@ -65,8 +65,9 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wReqAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryReqAgentCodeByName}" />
                         <!--  代訂人  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wAsstBooker}" Header="{x:Static lang:Lang.txtQueryAsstBooker}" />
+                        <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--  代訂人電話  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wAssBookerTel}" Header="{x:Static lang:Lang.txtQueryAssBookerTel}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wAssBookerTel}" Header="{x:Static lang:Lang.txtQueryAssBookerTel}" />-->
                         <!--  單號/確認號  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.txtQueryOrderNo}" />
                         <!--  供應商  -->

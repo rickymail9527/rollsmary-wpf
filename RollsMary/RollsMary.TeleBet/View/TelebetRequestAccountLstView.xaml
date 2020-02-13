@@ -47,11 +47,13 @@
                                                     Header="{x:Static lang:Lang.txtFirstNameTel}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding LastName}" 
                                                     Header="{x:Static lang:Lang.txtLastNameTel}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding Address}" 
-                                                    Header="{x:Static lang:Lang.txtAddress}"/>
+                            <!-- OP#35914 [Mary] 介面欄位調整 -->
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding Address}" 
+                                                    Header="{x:Static lang:Lang.txtAddress}"/>-->
                             <GridViewColumn DisplayMemberBinding="{Binding TelbDisplayName}" 
                                                     Header="{x:Static lang:Lang.txtTelbDisplayName}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.txtTelbTel}">
+                            <!-- OP#35914 [Mary] 介面欄位調整 -->
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtTelbTel}">
                                 <GridViewColumn.CellTemplate >
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
@@ -61,7 +63,7 @@
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <GridViewColumn DisplayMemberBinding="{Binding Ratio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                     Header="{x:Static lang:Lang.txtRatioTelb}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding CurrCode}" 
@@ -70,11 +72,13 @@
                                                 Header="{x:Static lang:Lang.txtCreditAmountTelb}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding IsReadyRemittance,Converter={StaticResource OptionConverter} ,ConverterParameter={x:Static opt:YesNoOptLst.Options}}" 
                                                     Header="{x:Static lang:Lang.txtIsReadyRemittance}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding ContactIM}" 
-                                                    Header="{x:Static lang:Lang.txtContactIM}"/>
+                            <!-- OP#35914 [Mary] 介面欄位調整 -->
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding ContactIM}" 
+                                                    Header="{x:Static lang:Lang.txtContactIM}"/>-->
                             <GridViewColumn DisplayMemberBinding="{Binding Remark}" 
                                                     Header="{x:Static lang:Lang.txtRemarkTelb}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.txtUploadID2}">
+                            <!-- OP#35914 [Mary] 介面欄位調整 -->
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtUploadID2}">
                                 <GridViewColumn.CellTemplate >
                                     <DataTemplate>
                                         <Button Command="{Binding Path=DataContext.ShowCerPhotoCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
@@ -83,7 +87,7 @@
                                                 Style="{StaticResource ButtonStyle_ListView_Data}" DataContext="{Binding}"/>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <GridViewColumn  Header="{x:Static lang:Lang.txtApprovedTelb}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>

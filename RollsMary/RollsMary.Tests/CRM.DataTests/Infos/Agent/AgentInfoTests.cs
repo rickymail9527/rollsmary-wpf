@@ -26,7 +26,7 @@ namespace CRM.Data.Infos.Agent.Tests {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM");
             RollsMary.UnitTest.Data.Repository.InitRepository("ROLLSMARY");
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Agent", "CRM");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Agent");
 
             if (__info == null)
                 __info = new AgentInfo();
