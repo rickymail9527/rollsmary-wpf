@@ -1876,6 +1876,29 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public SetDeptRoomFollowQueryRp SetDeptRoomFollowQuery(SetDeptRoomFollowQueryRt pRt) {
+            var _rp = new SetDeptRoomFollowQueryRp();
+            var _msg = string.Empty;
+            int? _errCode = 0;
+
+            this.Invoke(_info => _info.SetDeptRoomFollowQuery(pRt, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetDeptRoomFollowQueryRp GetDeptRoomFollowQuery(GetDeptRoomFollowQueryRt pRt) {
+            var _rp = new GetDeptRoomFollowQueryRp();
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.GetDeptRoomFollowQuery(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.wLst = _lst;
+
+            return _rp;
+        }
         #endregion
 
         #region Cash Transfer

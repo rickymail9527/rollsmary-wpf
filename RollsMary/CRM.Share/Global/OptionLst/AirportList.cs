@@ -8,7 +8,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global.OptionLst {
-    public static class AirportLst {
+    public static class AirportList {
         private static GetAirportListForShareRp __airportRp;
         private static GetAirportListForShareResult[] __airportLst = null;
 

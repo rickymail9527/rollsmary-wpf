@@ -4842,27 +4842,27 @@ namespace RollsMary.Data.Infos.SMS {
             }
             #endregion
             //OP#25436 以下10 Team 的所有SMS 都係Gen多一條去   "id": "=bw5PE", "name": "D-Team 入場總大群"
-            string[] _DTeamLst = { "=bw5Sx", "=bw5RX", "=bw5Sa", "=bw5Sb", "=bw5Sc", "=bw5RV", "=bw5RW", "=bw5RY", "=bw5RZ", "=bw5RG" };
+            //string[] _DTeamLst = { "=bw5Sx", "=bw5RX", "=bw5Sa", "=bw5Sb", "=bw5Sc", "=bw5RV", "=bw5RW", "=bw5RY", "=bw5RZ", "=bw5RG" };
 
             if (!pPreviewMode) {
-                bool isDTeam = false;
-                foreach (eSMSTelDtl _telRecord in smsTelDtl) {
-                    if (_DTeamLst.Contains(_telRecord.wTelNo)) {
-                        isDTeam = true;
-                    }
-                }
-                if (isDTeam) {
-                    smsTelDtl.Add(new eSMSTelDtl {
-                        wLang = __Lang.HKG,
-                        wTelNo = "=bw5PE",
-                        wSMSGrp = "",
-                        wIsIntApp = 'N',
-                        wIsSunPeople = 'A',
-                        wIsUOApp = 'N',
-                        wIsUOSMS = 'N',
-                        wIsSunPeopleID = 'N'
-                    });
-                }
+                //bool isDTeam = false;
+                //foreach (eSMSTelDtl _telRecord in smsTelDtl) {
+                //    if (_DTeamLst.Contains(_telRecord.wTelNo)) {
+                //        isDTeam = true;
+                //    }
+                //}
+                //if (isDTeam) {
+                //    smsTelDtl.Add(new eSMSTelDtl {
+                //        wLang = __Lang.HKG,
+                //        wTelNo = "=bw5PE",
+                //        wSMSGrp = "",
+                //        wIsIntApp = 'N',
+                //        wIsSunPeople = 'A',
+                //        wIsUOApp = 'N',
+                //        wIsUOSMS = 'N',
+                //        wIsSunPeopleID = 'N'
+                //    });
+                //}
 
                 foreach (eSMSTelDtl _telRecord in smsTelDtl.OrderBy(q => q.wTelNo)) {
                     if (!string.IsNullOrEmpty(_telStr))

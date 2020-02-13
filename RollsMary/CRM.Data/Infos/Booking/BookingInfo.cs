@@ -3402,6 +3402,46 @@ namespace CRM.Data.Infos.Booking {
 
             return _lst;
         }
+
+        public List<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomFollowSummary(
+                pRt.pUserRID,
+                pRt.pDeptCd,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<SetDeptRoomFollowQueryResult> SetDeptRoomFollowQuery(SetDeptRoomFollowQueryRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetDeptRoomFollowQuery(
+                pRt.pUserRID,
+                pRt.pUpdBy,
+                pRt.pFollowUser?.Length > 0 ? string.Join(",", pRt.pFollowUser) : string.Empty,
+                pRt.bMainCompNo,
+                'Y',
+                0,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref pMsg);
+
+            pErrCode = _errCode;
+            pMsg = _msg;
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomFollowQueryResult> GetDeptRoomFollowQuery(GetDeptRoomFollowQueryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomFollowQuery(
+                pRt.pUserRID,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
         #endregion
 
         #region Cash Transfer
@@ -3724,16 +3764,6 @@ namespace CRM.Data.Infos.Booking {
             var _lst = this.CRM_Get(_dc => _dc.GetHotelList(
                 pRt.pOnlyBaseHotel,
                 pRt.pBookingRid
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomFollowSummary(
-                pRt.pUserRID,
-                pRt.pDeptCd,
-                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;

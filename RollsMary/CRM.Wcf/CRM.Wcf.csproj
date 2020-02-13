@@ -161,6 +161,7 @@
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomReportRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptResponseRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomActionLogByDeptRespRoomRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRoomFollowQueryRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomOptionsRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomRequestHotelLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomSummaryRp.cs" />
@@ -253,6 +254,7 @@
     <Compile Include="ResponseModels\Booking\SetDeptRequsetRoomRp.cs" />
     <Compile Include="ResponseModels\Booking\SetDeptRequsetRoomTestModeRp.cs" />
     <Compile Include="ResponseModels\Booking\SetDeptResponseRoomRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetDeptRoomFollowQueryRp.cs" />
     <Compile Include="ResponseModels\Booking\SetDocumentRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAlterationOfShareRp.cs" />
     <Compile Include="ResponseModels\Booking\SetHotelBookingRequestRp.cs" />

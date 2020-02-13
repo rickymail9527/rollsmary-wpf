@@ -572,10 +572,14 @@ namespace CRM.Booking.ViewModel {
             switch (e.PropertyName) {
                 case "wAgentCodeIn":
                     UcAdditionalExpensesDtlVM.TaskSheetLstRt.pRelateAgentCodeIn = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn;
+
+                    // 是否可以揀選Program付款方式
                     var _programAgent = UcAdditionalExpensesDtlVM.ProgramAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
                     UcAdditionalExpensesDtlVM.PaymentMethodLst.Where(item => item.Key == "PR").Foreach(item => item.IsEnabled = _programAgent != null);
-                    if (!this.IsInitState) {
-                        UcAdditionalExpensesDtlVM.PaymentMethod = _programAgent != null ? "PR" : (UcAdditionalExpensesDtlVM.PaymentMethod == "PR" ? "DA" : UcAdditionalExpensesDtlVM.PaymentMethod);
+
+                    // 2020-02-12：不需要Default付款方式為Program，如果付款方式原來如果是PR，使用戶口不支持PR，付款方式Default為DA
+                    if (!this.IsInitState && _programAgent == null && UcAdditionalExpensesDtlVM.PaymentMethod == "PR") {
+                        UcAdditionalExpensesDtlVM.PaymentMethod = "DA";
                     }
 
                     break;
@@ -1578,8 +1582,8 @@ namespace CRM.Booking.ViewModel {
 
                 UcAdditionalExpensesDtlVM.OrderNo = AdditionalExpenseResult.wOrderNo;
                 UcAdditionalExpensesDtlVM.TravelAgencyRid = AdditionalExpenseResult.wTravelAgencyRid;
-                if (UcAdditionalExpensesDtlVM.SupplierLst?.Count > 0 && UcAdditionalExpensesDtlVM.TravelAgencyRid > 0) {
-                    UcAdditionalExpensesDtlVM.SelectedSupplier = UcAdditionalExpensesDtlVM.SupplierLst.FirstOrDefault(x => x.Key == UcAdditionalExpensesDtlVM.TravelAgencyRid.ToString());
+                if (UcAdditionalExpensesDtlVM.TravelAgencyRid > 0) {
+                    UcAdditionalExpensesDtlVM.SelectedSupplier = UcAdditionalExpensesDtlVM.SupplierLst?.FirstOrDefault(x => x.Key == UcAdditionalExpensesDtlVM.TravelAgencyRid.ToString());
                 }
 
                 UcAdditionalExpensesDtlVM.Remarks = AdditionalExpenseResult.wRemark;
@@ -2233,6 +2237,12 @@ namespace CRM.Booking.ViewModel {
                         return false;
                     }
                 }
+
+                if (UcAdditionalExpensesDtlVM.PaymentMethod == "PR" && UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.AgentData?.wAgentCode_Old != UcAdditionalExpensesDtlVM.PRDebitAgentCode) {
+                    ShowMessage(DialogType.Caution, Lang.msgProgramPayDebitAgentError);
+                    return false;
+                }
+
                 if (UcAdditionalExpensesDtlVM.ExpenseTypeId <= 0 && strStatus != "CL" && strStatus != "UQ") {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wAddExp, " " + Lang.msgExpenseTypeError)));
                     return false;

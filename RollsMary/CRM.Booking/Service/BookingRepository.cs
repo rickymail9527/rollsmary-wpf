@@ -699,6 +699,14 @@ namespace CRM.Booking.Service {
         public GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt) {
             return this.Invoke(_client => _client.GetDeptReqRoomFollowSummary(pRt));
         }
+
+        public SetDeptRoomFollowQueryRp SetDeptRoomFollowQuery(SetDeptRoomFollowQueryRt pRt) {
+            return this.Invoke(_client => _client.SetDeptRoomFollowQuery(pRt));
+        }
+
+        public GetDeptRoomFollowQueryRp GetDeptRoomFollowQuery(GetDeptRoomFollowQueryRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRoomFollowQuery(pRt));
+        }
         #endregion
 
         #region Cash Transfer
