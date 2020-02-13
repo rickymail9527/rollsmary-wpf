@@ -1580,11 +1580,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptRollingShareResult> GetRptRollingShare(DateTime? pDate, string pLineGrp, string pIncludeInactiveAccount = "Y") {
+        public List<GetRptRollingShareResult> GetRptRollingShare(DateTime? pDate, string pLineGrp, string pIncludeInactiveAccount = "Y", string pIncludeProgramRolling = "N") {
             List<GetRptRollingShareResult> _rtnList = null;
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptRollingShare(pDate, pLineGrp, pIncludeInactiveAccount).ToList();
+                    _rtnList = _dc.GetRptRollingShare(pDate, pLineGrp, pIncludeInactiveAccount, pIncludeProgramRolling).ToList();
                 }
                 //pMsg = "OK";
                 return _rtnList;

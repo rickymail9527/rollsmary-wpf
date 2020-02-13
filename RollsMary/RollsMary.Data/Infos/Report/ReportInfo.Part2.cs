@@ -629,7 +629,7 @@ namespace RollsMary.Data.Infos {
         //GetRptRollingLstDtlResult
         public List<GetRptRollingLstDtlResult> GetRollingListDtl(string pAgentCodeIn, string pShowSubLevel, string pCompNo, string pCageCodeIn, DateTime? pShiftDate, string pShift, DateTime? pFDate,
             DateTime? pTDate, string pIncludeOthLineGrp, string pYearMth, string pLineGrp, string pGroupByCardCode, string pShowTour, string pRtnCur, string pLocationGrp, string pChipType,
-            string pChipCode, string pCurrCode, string pPlayType, string pCustType, string pAgentCodeIn_CompRelate, string pLang, string pIncludeInactiveAccount = "Y", string pIsExcludePropsChipAcctRolling = "N") {
+            string pChipCode, string pCurrCode, string pPlayType, string pCustType, string pAgentCodeIn_CompRelate, string pLang, string pIncludeInactiveAccount = "Y", string pIsExcludePropsChipAcctRolling = "N", string pIncludeProgramRolling = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -638,7 +638,7 @@ namespace RollsMary.Data.Infos {
                 List<GetRptRollingLstDtlResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptRollingLstDtl(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, pGroupByCardCode,
-                        pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAgentCodeIn_CompRelate, pLang, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling).ToList();
+                        pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAgentCodeIn_CompRelate, pLang, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling, pIncludeProgramRolling).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -682,7 +682,7 @@ namespace RollsMary.Data.Infos {
             DateTime? pToDate, string pYearMth, decimal? pRollingAmt, string pIncludeOthLineGrp, string pLineGrp, string pGroupByCardCode, string pGroupByMType, string pShowTour = "", string pRtnCur = "",
             string pLocationGrp = "mac01", string pChipType = "", string pChipCode = "", string pCurrCode = "", string pPlayType = "", string pCustType = "", string pIsCompAcc = "N", string pIsSCMTelB = "N",
             string pAgentCodeIn_CompRelate = "", string pIsSpecialCashAcc = "N", string pIsSpecialMAcc = "N", string pIsSpecAppMAcc = "N", string pIsEasyBet = "N", string pLang = "zh-TW", string pIsIncludeSecLine = "N", string pIncludeInactiveAccount = "Y",
-            string pIsExcludePropsChipAcctRolling = "N") {
+            string pIsExcludePropsChipAcctRolling = "N", string pIncludeProgramRolling = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -691,7 +691,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptRollingSum(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFromDate, pToDate, pYearMth, pRollingAmt, pIncludeOthLineGrp, pLineGrp,
                         pGroupByCardCode, pGroupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, pAgentCodeIn_CompRelate, pIsSpecialCashAcc,
-                        pIsSpecialMAcc, pIsSpecAppMAcc, pIsEasyBet, pLang, pIsIncludeSecLine, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling)
+                        pIsSpecialMAcc, pIsSpecAppMAcc, pIsEasyBet, pLang, pIsIncludeSecLine, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling, pIncludeProgramRolling)
                         .Where(q => pLineGrp == "" || q.wLineGrp == pLineGrp || q.wViewGrp == pLineGrp).ToList();
                 }
                 return _return;
@@ -702,11 +702,11 @@ namespace RollsMary.Data.Infos {
 
         //GetRptRollingDtlResult
         public List<GetRptRollRatioEnqResult> GetRptRollRatioEnq(string pAgentCodeIn, string pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate, string pYearMth, string pIncludeOthLineGrp, string pLineGrp,
-            string pGroupByCardCode, string pShowTour, string pChipType, string pChipCode, string pCurrCode, string pPlayType, string pCustType, decimal? pAmt, string pAgentCodeIn_CompRelate, string pIncludeInactiveAccount = "Y") {
+            string pGroupByCardCode, string pShowTour, string pChipType, string pChipCode, string pCurrCode, string pPlayType, string pCustType, decimal? pAmt, string pAgentCodeIn_CompRelate, string pIncludeInactiveAccount = "Y", string pIncludeProgramRolling = "N") {
             try {
                 List<GetRptRollRatioEnqResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptRollRatioEnq(pAgentCodeIn, Convert.ToInt16(pCompNo), pCageCodeIn, pFromDate, pToDate, pYearMth, pIncludeOthLineGrp, pLineGrp, pGroupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmt, pAgentCodeIn_CompRelate, pIncludeInactiveAccount).ToList();//2015-05-05 pLineGrp的處理已經放到sp裡面
+                    _return = _db.GetRptRollRatioEnq(pAgentCodeIn, Convert.ToInt16(pCompNo), pCageCodeIn, pFromDate, pToDate, pYearMth, pIncludeOthLineGrp, pLineGrp, pGroupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmt, pAgentCodeIn_CompRelate, pIncludeInactiveAccount, pIncludeProgramRolling).ToList();//2015-05-05 pLineGrp的處理已經放到sp裡面
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -2000,11 +2000,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //2018-07-19 OP#19665, 開戶地點轉碼報表
-        public List<GetRptRollingSummaryByShareGrpResult> GetRptRollingSummaryByShareGrp(string pYearMth, string pShareGrpStr, string pIncludeInactiveAccount = "Y") {
+        public List<GetRptRollingSummaryByShareGrpResult> GetRptRollingSummaryByShareGrp(string pYearMth, string pShareGrpStr, string pIncludeInactiveAccount = "Y", string pIncludeProgramRolling = "N") {
             try {
                 List<GetRptRollingSummaryByShareGrpResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr, pIncludeInactiveAccount).ToList();
+                    _return = _db.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr, pIncludeInactiveAccount, pIncludeProgramRolling).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
