@@ -481,6 +481,28 @@ namespace RollsMary.Store.ViewModel {
                     UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                 }
             }
+
+            if (ParamIn.bData is SUNAppQRCodeDtlModel) {
+                if (((SUNAppQRCodeDtlModel)ParamIn.bData).serviceType == 2) {
+                    FinancialServiceType = "DEPOSIT";
+                    FinancialTranType = "CHIPB";
+                    AreaType = "L";
+
+                    UcAmount_DepositTypeVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
+                    UcAmount_DepositTypeVM.wAmount = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                }
+
+                if (((SUNAppQRCodeDtlModel)ParamIn.bData).serviceType == 3) {
+                    FinancialServiceType = "WITHDRAWAL";
+                    FinancialTranType = "CHIPB";
+                    AreaType = "L";
+
+                    UcAmountVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
+                    UcAmountVM.wAmount = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                }
+  
+            }
+
             base.Preload();
         }
 
@@ -718,6 +740,11 @@ namespace RollsMary.Store.ViewModel {
                     if (UcAgentVM.wIsEnabled) {
                         LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
                     }
+
+                    if (Vis_Program) {
+                        LoadProgramCentreAgent(UcAgentVM.wAgentCodeIn);
+                    }
+
                     break;
                 case "AgentData":
                     if (UcAgentVM.AgentData != null) {
@@ -1153,6 +1180,7 @@ namespace RollsMary.Store.ViewModel {
                     break;
             }
         }
+                   
 
         #endregion
 
@@ -1776,6 +1804,9 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private long? __wProgramCentreRID;
+        public long? wProgramCentreRID { get { return __wProgramCentreRID; } set { Set(() => wProgramCentreRID, ref __wProgramCentreRID, value); } }
+
         private ObservableCollection<GetAgentChipsByCageResult> __AgentChipsByCage_Full_Data;
         public ObservableCollection<GetAgentChipsByCageResult> AgentChipsByCage_Full_Data {
             get { return __AgentChipsByCage_Full_Data; }
@@ -1853,6 +1884,17 @@ namespace RollsMary.Store.ViewModel {
 
         private ObservableCollection<GetChipIIOURefNo_ByAgentResult> __ChipIIOU_Data;
         public ObservableCollection<GetChipIIOURefNo_ByAgentResult> ChipIIOU_Data { get { return __ChipIIOU_Data; } set { Set(() => ChipIIOU_Data, ref __ChipIIOU_Data, value); } }
+
+        private ObservableCollection<GetProgramCentreAgentResult> _ProgramCentreAgentLst;
+        public ObservableCollection<GetProgramCentreAgentResult> ProgramCentreAgentLst {
+            get {
+                return _ProgramCentreAgentLst;
+            }
+
+            set {
+                Set(() => ProgramCentreAgentLst, ref _ProgramCentreAgentLst, value);
+            }
+        }
 
         #region Chips ByCage
 
@@ -3058,6 +3100,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wRollingCentreRefNo = wRollingCentreRefNo;
                 pTM.wRollingCentrePlayType = wRollingCentrePlayType;
                 pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
+                pTM.wProgramCentreRID = wProgramCentreRID;
                 pTM.wRequestRID = wRequestRID;
                 pTM.wRequestSkipIVR = RequestDtl != null ? RequestDtl.HaveIVR : 'N';
                 //是否中了黑名單
@@ -6535,6 +6578,36 @@ namespace RollsMary.Store.ViewModel {
             #endregion
         }
 
+
+        private async void LoadProgramCentreAgent(string pAgentCodeIn) {
+            try {
+
+                GetProgramCentreAgentRt _rt = new GetProgramCentreAgentRt() {
+                    pAgentCodeIn = pAgentCodeIn
+                };
+
+                GetProgramCentreAgentRp programCentreRp = await __repository.GetProgramCentreAgentAsync(_rt);
+                if (programCentreRp.msg == "OK") {
+                    if (programCentreRp.wLst != null && programCentreRp.wLst.Any()) {
+                        ProgramCentreAgentLst = new ObservableCollection<GetProgramCentreAgentResult>()
+                        { new GetProgramCentreAgentResult() { RowID = 0, ProgramName = string.Empty } };
+
+                        foreach (var item in programCentreRp.wLst) {
+                            ProgramCentreAgentLst.Add(item);
+                        }
+                      
+                    } else {
+                        ProgramCentreAgentLst = null;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, programCentreRp.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            } finally {
+            }
+        }
+
         //--------------------------------------------------------------------------------------------------------------------------------------------
         private void Reset_ChipIIOU() {
             wIOURefNo = null;
@@ -6706,6 +6779,7 @@ namespace RollsMary.Store.ViewModel {
             RaisePropertyChanged("Vis_OperateRefNo");
             RaisePropertyChanged("Vis_ForeignRefNo");
             RaisePropertyChanged("Vis_BPlayRefNo");
+            RaisePropertyChanged("Vis_Program");
         }
 
         private async void SendMessage(long? rowid, TransferCentreModel pTCM) {
@@ -7374,6 +7448,7 @@ namespace RollsMary.Store.ViewModel {
         public bool Vis_ForeignRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
 
         public bool Vis_BPlayRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
+        public bool Vis_Program { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
 
         public bool Vis_UcAgentVM_Repayment {
             get {

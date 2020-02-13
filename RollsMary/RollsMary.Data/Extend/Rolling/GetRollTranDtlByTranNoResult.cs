@@ -63,6 +63,14 @@ namespace RollsMary.Data.DataContext.RollingContext {
             set { _wTranType = value; }
         }
 
+        private long? _wProgramCentreRID;
+        [DataMember]
+        public long? wProgramCentreRID {
+            get {
 
+                return _wProgramCentreRID;
+            }
+            set { _wProgramCentreRID = value; }
+        }
     }
 }

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="EnquiryDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString5" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetIOEnquiry" Method="GetIOEnquiry">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -400,6 +400,7 @@
     <Parameter Name="pSettleCurrCode" Type="System.String" DbType="VarChar(3)" />
     <Parameter Name="pExcludePropsChipAcct" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pIncludeDownAgent" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIncludeProgramRolling" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetRollEnqResult">
       <Column Name="wRowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
@@ -423,7 +424,7 @@
   <Function Name="spq.GetRollEnq_Grp" Method="GetRollEnq_Grp">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCompNo" Type="System.String" DbType="VarChar(200)" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(500)" />
     <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime" />
     <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -443,6 +444,7 @@
     <Parameter Name="pSettleCurrCode" Type="System.String" DbType="VarChar(3)" />
     <Parameter Name="pExcludePropsChipAcct" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pIncludeDownAgent" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIncludeProgramRolling" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetRollEnq_GrpResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
