@@ -130,6 +130,7 @@
     <Compile Include="Helper\SerializeLoginInfo.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Model\AssignedRoomBookingDetailsModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\BookedHotelModel.cs" />
     <Compile Include="Model\DeptRequestRoom\CheckInModel.cs" />
     <Compile Include="Model\DeptRequestRoom\DeptRequestRoomBaseModel.cs" />
     <Compile Include="Model\DeptRequestRoom\FilterModel.cs" />
@@ -883,6 +884,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BookingService\BookingService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BookingService\BookingService101.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BookingService\BookingService2.xsd">
