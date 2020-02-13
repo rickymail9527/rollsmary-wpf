@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.ReportContext" ContextNamespace="RollsMary.Data.DataContext.ReportContext" Class="ReportDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetRptAgentRoveTran" Method="GetRptAgentRoveTran">
     <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
@@ -10271,33 +10271,6 @@
       <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptMDV4CreditControlContact" Method="GetRptMDV4CreditControlContact">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetRptMDV4CreditControlContactResult">
-      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wOverdueHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wFreezeAmtHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wIOUPenaltyHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wDayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCreditDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wCreditExpiryDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wLatestContactDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wCCCRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wResponse" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="wSolution" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="wFollowDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wAppointmentDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wSolutionExpDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wAppointmentStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wResponseStatus" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wCannotContactDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wAppointmentDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wLastNoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptMDV4CreditControlContactLabel" Method="GetRptMDV4CreditControlContactLabel">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetRptMDV4CreditControlContactLabelResult">
@@ -15139,6 +15112,35 @@
       <Column Name="wFreezeCutOffDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wUnFreezeDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wFreezeCutOffDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDV4CreditControlContact" Method="GetRptMDV4CreditControlContact">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDV4CreditControlContactResult">
+      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wOverdueHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtHKD_OD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtHKD_N" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wIOUPenaltyHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wDayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCreditDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wCreditExpiryDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLatestContactDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCCCRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wResponse" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wSolution" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wFollowDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAppointmentDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wSolutionExpDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wAppointmentStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wResponseStatus" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCannotContactDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAppointmentDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLastNoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
