@@ -122,6 +122,26 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        public GetProgramAgentLstRp GetProgramAgentLst(GetProgramAgentLstRt pRt) {
+            var _rp = new GetProgramAgentLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetProgramAgentLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetProgramLstRp GetProgramLst(GetProgramLstRt pRt) {
+            var _rp = new GetProgramLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetProgramLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
         #region 其他消費
         public ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long pBookingRid, ActionType pType) {
             var _rp = new ActionBookingAdditionalExpensesRp();

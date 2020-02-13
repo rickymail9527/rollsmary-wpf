@@ -399,7 +399,7 @@ namespace RollsMary.WebAPI.POKER.Controllers.V1 {
 
         //5.0
         [ActionName("oneTimePassword")]
-        [HttpPost]
+        [HttpGet]
         public JsonResult<GetOneTimePasswordRp> GetOneTimePassword(HttpRequestMessage request) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetOneTimePassword(request);

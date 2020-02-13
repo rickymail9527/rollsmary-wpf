@@ -1955,6 +1955,9 @@
     <None Include="Service References\BaseService\BaseService232.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService233.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService24.xsd">
       <SubType>Designer</SubType>
     </None>

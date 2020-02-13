@@ -286,6 +286,18 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+        public List<GetProgramAgentLstResult> GetProgramAgentLst(GetProgramAgentLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetProgramAgentLst(), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetProgramLstResult> GetProgramLst(GetProgramLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetProgramLst(pRt.pAgentCodeIn), pRt, ref pMsg);
+
+            return _lst;
+        }
+
         #region 其他消費
         public List<ActionBookingAdditionalExpensesResult> ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, ActionType pType, ref long? pBookingRid, ref int? pErrCode, ref string pMsg) {
             #region 時間轉換

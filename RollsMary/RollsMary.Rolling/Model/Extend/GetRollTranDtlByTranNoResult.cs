@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace RollsMary.Rolling.RollingService {
+﻿namespace RollsMary.Rolling.RollingService {
     public partial class GetRollTranDtlByTranNoResult {
 
         public string wYearMth {
@@ -8,6 +6,16 @@ namespace RollsMary.Rolling.RollingService {
 
                 return wYear + wMonth;
             }
+        }
+
+        private bool _wProgramCentreDisabled;
+
+        public bool wProgramCentreEnabled {
+            get {
+
+                return _wProgramCentreDisabled;
+            }
+            set { _wProgramCentreDisabled = value; }
         }
     }
 
