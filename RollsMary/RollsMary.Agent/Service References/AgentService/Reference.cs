@@ -74220,6 +74220,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> wIsShareGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -74517,6 +74520,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIsShareGrpField.Equals(value) != true)) {
                     this.wIsShareGrpField = value;
                     this.RaisePropertyChanged("wIsShareGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowTel {
+            get {
+                return this.wIsShowTelField;
+            }
+            set {
+                if ((this.wIsShowTelField.Equals(value) != true)) {
+                    this.wIsShowTelField = value;
+                    this.RaisePropertyChanged("wIsShowTel");
                 }
             }
         }

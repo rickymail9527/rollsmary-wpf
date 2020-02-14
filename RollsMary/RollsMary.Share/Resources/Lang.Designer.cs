@@ -1078,6 +1078,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示電話.
+        /// </summary>
+        public static string action_SHOWTEL_type {
+            get {
+                return ResourceManager.GetString("action_SHOWTEL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示上下數.
         /// </summary>
         public static string action_SHOWWINLOSS_type {
@@ -44544,6 +44553,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMsgPleaseUploadAgain {
             get {
                 return ResourceManager.GetString("txtMsgPleaseUploadAgain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請輸入任一項資料.
+        /// </summary>
+        public static string txtMsgPlsInputOneSearchField {
+            get {
+                return ResourceManager.GetString("txtMsgPlsInputOneSearchField", resourceCulture);
             }
         }
         

@@ -500,6 +500,7 @@
     <Compile Include="Extend\Accounting\GetGlVou_ByRowIDResult.cs" />
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentListResult.cs" />
     <Compile Include="Extend\Base\GetAgentCardResult.cs" />
     <Compile Include="Extend\Base\GetDocumentByCategoryDocTypeResult.cs" />
     <Compile Include="Extend\Base\GetSettleTranDtlSumDeduct_BaseResult.cs" />
