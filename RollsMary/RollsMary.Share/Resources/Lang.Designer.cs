@@ -1078,6 +1078,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示電話.
+        /// </summary>
+        public static string action_SHOWTEL_type {
+            get {
+                return ResourceManager.GetString("action_SHOWTEL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示上下數.
         /// </summary>
         public static string action_SHOWWINLOSS_type {
@@ -14664,6 +14673,15 @@ namespace RollsMary.Share.Resources {
         public static string msgProgramIDError {
             get {
                 return ResourceManager.GetString("msgProgramIDError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Program付款方式扣數戶口不正確.
+        /// </summary>
+        public static string msgProgramPayDebitAgentError {
+            get {
+                return ResourceManager.GetString("msgProgramPayDebitAgentError", resourceCulture);
             }
         }
         
@@ -36969,6 +36987,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包括.
+        /// </summary>
+        public static string txtIncludeProgramRolling {
+            get {
+                return ResourceManager.GetString("txtIncludeProgramRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 包下線連二線.
         /// </summary>
         public static string txtIncludeSecLine {
@@ -44719,6 +44746,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請輸入任一項資料.
+        /// </summary>
+        public static string txtMsgPlsInputOneSearchField {
+            get {
+                return ResourceManager.GetString("txtMsgPlsInputOneSearchField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 處理中的請求不可以多於一個.
         /// </summary>
         public static string txtMsgProcessRequestCannotMoreThanOne {
@@ -46222,6 +46258,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不包括.
+        /// </summary>
+        public static string txtNotIncludeProgramRolling {
+            get {
+                return ResourceManager.GetString("txtNotIncludeProgramRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不包臨時額.
         /// </summary>
         public static string txtNotIncludeTmpCredit {
@@ -46632,6 +46677,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOnlyImagePreview {
             get {
                 return ResourceManager.GetString("txtOnlyImagePreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 只顯示Program轉碼.
+        /// </summary>
+        public static string txtOnlyIncludeProgramRolling {
+            get {
+                return ResourceManager.GetString("txtOnlyIncludeProgramRolling", resourceCulture);
             }
         }
         
@@ -51188,6 +51242,15 @@ namespace RollsMary.Share.Resources {
         public static string txtProgramNameTitle {
             get {
                 return ResourceManager.GetString("txtProgramNameTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Program轉碼.
+        /// </summary>
+        public static string txtProgramRolling {
+            get {
+                return ResourceManager.GetString("txtProgramRolling", resourceCulture);
             }
         }
         
@@ -81227,6 +81290,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_PROGRAMMANAGEMENT_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_PROGRAMMANAGEMENT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 交易.
+        /// </summary>
+        public static string typeSUNERP_PROGRAMMANAGEMENT_EXCHANGE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PROGRAMMANAGEMENT_EXCHANGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 結算.
+        /// </summary>
+        public static string typeSUNERP_PROGRAMMANAGEMENT_SETTLE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PROGRAMMANAGEMENT_SETTLE_Core", resourceCulture);
             }
         }
         

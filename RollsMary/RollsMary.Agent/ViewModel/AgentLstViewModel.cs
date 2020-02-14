@@ -194,8 +194,12 @@ namespace RollsMary.Agent.ViewModel {
         public override bool Before_SearchCommand() {
             SearchStr = _spvm.GetSearchStr();
             __PageAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
-
-            return base.Before_SearchCommand();
+            if (_spvm.UcAgentCodeVM.AgentData != null || (_spvm.UcDateTimePeriodVM.wFmDate != null && _spvm.UcDateTimePeriodVM.wToDate != null) || (_spvm.UcDateTimePeriod2VM.wFmDate != null && _spvm.UcDateTimePeriod2VM.wToDate != null)) {
+                return base.Before_SearchCommand();
+            } else {
+                ShowMessage(DialogType.Error, Lang.txtMsgPlsInputOneSearchField);
+                return false;
+            }
         }
 
         public override void Run_SearchCommand() {
@@ -278,6 +282,17 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
         */
+
+        private ICommand _ShowTelCommand;
+        public ICommand ShowTelCommand {
+            get {
+                if (_ShowTelCommand == null) {
+                    _ShowTelCommand = new RelayCommand<object>((param) => OnShowTel());
+                }
+                return _ShowTelCommand;
+            }
+        }
+
 
         #endregion
 
@@ -544,6 +559,10 @@ namespace RollsMary.Agent.ViewModel {
             // Core View
             if (pActionType == "MDEDIT") {
                 CreatePageAgentDtl_MD(pParam);
+            } else if (pActionType == "SHOWTEL") {
+                if (AgentListResult.Count > 0) {
+                    AgentListResult.ToList().ForEach(q => q.wIsShowTel = true);
+                }
             } else {
                 CreatePageAgentDtl(pParam);
             }
@@ -563,6 +582,9 @@ namespace RollsMary.Agent.ViewModel {
             CreatePage(typeof(AgentDtlMDBossView).Module.Name, typeof(AgentDtlMDBossView).FullName, "AGENTDTL", pParam, pParam.bActionType);
         }
 
+        private void OnShowTel() {
+            Check_ActionCodeProcess("SHOWTEL", new ModelBase() { }, "AGENTLST");
+        }
         #endregion
 
 
