@@ -1606,7 +1606,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
                             HttpRequestMessage _req = new HttpRequestMessage();
-                            _req.Headers.Add("Accept", "");
+                            _req.Headers.Add("Accept", "application/vnd.twitchtv.v3+json");
                             _req.Headers.Add("X-Client-Model", "");
                             _req.Headers.Add("X-Client-Version", "");
                             _req.Headers.Add("X-Client-Type", "");
@@ -1614,7 +1614,12 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                             _req.Headers.Add("X-Client-System", "");
                             _req.Headers.Add("X-Language-Code", "");
                             _req.Headers.Add("X-Client", "");
-                            _req.Headers.Add("Authorization", "");
+                            _req.Headers.Add("X-Client-Source", "");
+                            _req.Headers.Add("X-Client-Signature", "");
+                            _req.Headers.Add("X-Client-Timestamp", "");
+                            _req.Headers.Add("X-Client-Nonce", "");
+                            _req.Headers.Add("Authorization", "UT");
+                        
                             _rtnList = __info.GetPokerSwitchAccountInfo(JsonConvert.DeserializeObject<GetPokerSwitchAccountInfoRt>(_t.wInputJson), _req);
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerLoginAccountLstResult), __testresultlist);
@@ -1658,7 +1663,7 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
                             HttpRequestMessage _req = new HttpRequestMessage();
-                            _req.Headers.Add("Accept", "");
+                            _req.Headers.Add("Accept","application/vnd.twitchtv.v3+json");
                             _req.Headers.Add("X-Client-Model", "");
                             _req.Headers.Add("X-Client-Version", "");
                             _req.Headers.Add("X-Client-Type", "");
@@ -1666,7 +1671,10 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                             _req.Headers.Add("X-Client-System", "");
                             _req.Headers.Add("X-Language-Code", "");
                             _req.Headers.Add("X-Client", "");
-                            _req.Headers.Add("Authorization", "");
+                            _req.Headers.Add("X-Client-Source", "");
+                            _req.Headers.Add("X-Client-Signature", "");
+                            _req.Headers.Add("X-Client-Timestamp", "");
+                            _req.Headers.Add("X-Client-Nonce", "");
                             _rtnList = __info.GetPokerPlayerByTel(JsonConvert.DeserializeObject<GetPokerPlayerByTelRt>(_t.wInputJson), _req);
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerLoginAccountLstResult), __testresultlist);
