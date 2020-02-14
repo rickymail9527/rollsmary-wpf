@@ -33362,4 +33362,28 @@
   <data name="msgProgramIDError" xml:space="preserve">
     <value>Program ID輸入不正確，請重新填寫</value>
   </data>
+    <data name="action_SHOWMEMBERIDNO_type" xml:space="preserve">
+    <value>顯示會員卡證件號碼</value>
+  </data>
+	<data name="action_SHOWMEMBERTELNO_type" xml:space="preserve">
+    <value>顯示會員卡電話號碼</value>
+  </data>
+	<data name="action_SHOWIDNO_type" xml:space="preserve">
+    <value>顯示證件號碼</value>
+  </data>
+	<data name="action_SHOWTELNO_type" xml:space="preserve">
+    <value>顯示電話號碼</value>
+  </data>
+	<data name="action_SHOWHOLDERCNAME_type" xml:space="preserve">
+    <value>顯示持卡人姓名</value>
+  </data>
+	<data name="action_SHOWBIRTHDATE_type" xml:space="preserve">
+    <value>顯示生日日期</value>
+  </data>
+	<data name="action_SHOWCOUNTRYCODE_type" xml:space="preserve">
+    <value>顯示國家碼</value>
+  </data>
+	<data name="action_SHOWCARDCODE_type" xml:space="preserve">
+    <value>顯示卡號</value>
+  </data>
 </root>

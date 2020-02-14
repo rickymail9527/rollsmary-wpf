@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -1033,6 +1033,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示生日日期.
+        /// </summary>
+        public static string action_SHOWBIRTHDATE_type {
+            get {
+                return ResourceManager.GetString("action_SHOWBIRTHDATE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示日曆.
         /// </summary>
         public static string action_SHOWCALENDAR_type {
@@ -1051,11 +1060,65 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示卡號.
+        /// </summary>
+        public static string action_SHOWCARDCODE_type {
+            get {
+                return ResourceManager.GetString("action_SHOWCARDCODE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示國家碼.
+        /// </summary>
+        public static string action_SHOWCOUNTRYCODE_type {
+            get {
+                return ResourceManager.GetString("action_SHOWCOUNTRYCODE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示酒店房數列表.
         /// </summary>
         public static string action_SHOWEEKCALENDAR_type {
             get {
                 return ResourceManager.GetString("action_SHOWEEKCALENDAR_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示持卡人姓名.
+        /// </summary>
+        public static string action_SHOWHOLDERCNAME_type {
+            get {
+                return ResourceManager.GetString("action_SHOWHOLDERCNAME_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示證件號碼.
+        /// </summary>
+        public static string action_SHOWIDNO_type {
+            get {
+                return ResourceManager.GetString("action_SHOWIDNO_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示會員卡證件號碼.
+        /// </summary>
+        public static string action_SHOWMEMBERIDNO_type {
+            get {
+                return ResourceManager.GetString("action_SHOWMEMBERIDNO_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示會員卡電話號碼.
+        /// </summary>
+        public static string action_SHOWMEMBERTELNO_type {
+            get {
+                return ResourceManager.GetString("action_SHOWMEMBERTELNO_type", resourceCulture);
             }
         }
         
@@ -1074,6 +1137,15 @@ namespace RollsMary.Share.Resources {
         public static string action_SHOWTBCHECKOUT_type {
             get {
                 return ResourceManager.GetString("action_SHOWTBCHECKOUT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示電話號碼.
+        /// </summary>
+        public static string action_SHOWTELNO_type {
+            get {
+                return ResourceManager.GetString("action_SHOWTELNO_type", resourceCulture);
             }
         }
         
@@ -33898,7 +33970,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 跟進行動.
+        ///   Looks up a localized string similar to 跟進動作.
         /// </summary>
         public static string txtFollowAction {
             get {

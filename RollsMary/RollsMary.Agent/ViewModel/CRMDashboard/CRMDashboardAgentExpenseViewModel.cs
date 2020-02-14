@@ -469,13 +469,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             //        break;
             //}
             switch (pFunctionCd) {
-                case "AGENT_SUMMARY":
-                    if (pActionType == "SEARCH") {
-                        if (pParam.bType == "ShowMemberIDNo") {
-                            (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfo_MDDResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberIDNo = true);
-                        } else if (pParam.bType == "ShowMemberTelNo") {
-                            (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfo_MDDResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberTelNo = true);
-                        }
+                case "MEMBERCARD":
+                    if (pActionType == "SHOWMEMBERIDNO") {
+                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfo_MDDResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberIDNo = true);
+                    } else if (pActionType == "SHOWMEMBERTELNO") {
+                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfo_MDDResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberTelNo = true);
                     }
                     break;
             }
@@ -942,14 +940,14 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 case "ShowMemberIDNo":
                     SearchStr = "會員卡 - 證件號碼";
                     GetAgentCardInfo_MDDResult = _pRecord as GetAgentCardInfo_MDDResult;
-                    Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bData = GetAgentCardInfo_MDDResult, bType = "ShowMemberIDNo" }, ViewModelCode.AGENT_SUMMARY, null);
+                    Check_ActionCodeProcess("SHOWMEMBERIDNO", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bData = GetAgentCardInfo_MDDResult, bType = "ShowMemberIDNo" }, "MEMBERCARD", null);
                     SearchStr = "";
                     break;
 
                 case "ShowMemberTelNo":
                     SearchStr = "會員卡 - 電話號碼";
                     GetAgentCardInfo_MDDResult = _pRecord as GetAgentCardInfo_MDDResult;
-                    Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bData = GetAgentCardInfo_MDDResult, bType = "ShowMemberTelNo" }, ViewModelCode.AGENT_SUMMARY, null);
+                    Check_ActionCodeProcess("SHOWMEMBERTELNO", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bData = GetAgentCardInfo_MDDResult, bType = "ShowMemberTelNo" }, "MEMBERCARD", null);
                     SearchStr = "";
                     break;
             }
