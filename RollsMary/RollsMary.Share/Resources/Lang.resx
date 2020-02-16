@@ -33386,5 +33386,8 @@
   <data name="txtProgramRolling" xml:space="preserve">
     <value>Program轉碼</value>
   </data>
+  <data name="wAgentAccountType" xml:space="preserve">
+    <value>身份</value>
+  </data>  
 </root>
 

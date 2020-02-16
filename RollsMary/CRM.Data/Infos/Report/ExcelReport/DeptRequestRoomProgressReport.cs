@@ -1,5 +1,6 @@
 ﻿using CRM.Data.DataContext.ReportDataContext;
 using GemBox.Spreadsheet;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -18,7 +19,9 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             var _filter = new Dictionary<string, string>();
             _filter.Add("wStartDate", @params["pFDate"]);
             _filter.Add("wEndDate", @params["pTDate"]);
-
+            _filter.Add("wAgentCodeIn", @params["pAgentCodeIn"]);
+            _filter.Add("wAccountType", @params["pAccountType"]);
+            _filter.Add("wDeptCode", @params["pDeptCode"]);
             var _filterXML = $"<Filter {string.Join(" ", _filter.Select(item => $"{item.Key}=\"{item.Value}\""))} />";
 
             var _msg = "OK";
@@ -88,6 +91,12 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[_row, 14].Value = item.wCompleteInterval;
                     //五粒數
                     ws.Cells[_row, 15].Value = item.wReqRoomStatusQty;
+                    //入場需時
+                    ws.Cells[_row, 16].Value = item.wJoinPlaceInterval;
+                    //排隊需時
+                    ws.Cells[_row, 17].Value = item.wQueueInterval;
+                    //續房
+                    ws.Cells[_row, 18].Value = item.wIsExtRoom == 'Y' ? Lang.txtTrue : Lang.txtFalse;
 
                     if (!item.wReqRoom.Contains("\n") && !item.wReqRoom.Contains("\n"))
                         ws.Rows[_row].SetHeight(8, LengthUnit.Millimeter);
