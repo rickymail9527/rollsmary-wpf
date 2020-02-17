@@ -33512,4 +33512,16 @@
   <data name="msg_ToProgramExchange" xml:space="preserve">
     <value>此戶口有參加Program, 是否跳轉到單場單次管理進行交易?</value>
   </data>
+  <data name="txtAgentProgramRecord" xml:space="preserve">
+    <value>參加PROGRAM記錄</value>
+  </data>
+  <data name="txtRollingStatus" xml:space="preserve">
+    <value>轉碼狀態</value>
+  </data>
+  <data name="txtProgramExpFree" xml:space="preserve">
+    <value>消費特批</value>
+  </data>
+  <data name="txtProgramExpFreeAmt" xml:space="preserve">
+    <value>特批金額</value>
+  </data>
 </root>

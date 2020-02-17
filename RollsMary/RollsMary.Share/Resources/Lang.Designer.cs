@@ -20563,6 +20563,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 參加PROGRAM記錄.
+        /// </summary>
+        public static string txtAgentProgramRecord {
+            get {
+                return ResourceManager.GetString("txtAgentProgramRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 代理進場比率(本金).
         /// </summary>
         public static string txtAgentRatioCapital {
@@ -51246,6 +51255,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 消費特批.
+        /// </summary>
+        public static string txtProgramExpFree {
+            get {
+                return ResourceManager.GetString("txtProgramExpFree", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批金額.
+        /// </summary>
+        public static string txtProgramExpFreeAmt {
+            get {
+                return ResourceManager.GetString("txtProgramExpFreeAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Program名稱.
         /// </summary>
         public static string txtProgramNameTitle {
@@ -56257,6 +56284,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRollingSO {
             get {
                 return ResourceManager.GetString("txtRollingSO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼狀態.
+        /// </summary>
+        public static string txtRollingStatus {
+            get {
+                return ResourceManager.GetString("txtRollingStatus", resourceCulture);
             }
         }
         
