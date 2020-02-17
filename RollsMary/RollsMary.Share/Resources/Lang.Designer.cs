@@ -75381,6 +75381,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD戶口資料完善報表.
+        /// </summary>
+        public static string typeMDAGENTDETAILINFO_Core {
+            get {
+                return ResourceManager.GetString("typeMDAGENTDETAILINFO_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD戶口資料完善報表.
+        /// </summary>
+        public static string typeMDAGENTDETAILINFO_Report {
+            get {
+                return ResourceManager.GetString("typeMDAGENTDETAILINFO_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口跟進(批量指派).
         /// </summary>
         public static string typeMDAGENTFOLLOWMOVEMENT_Core {
