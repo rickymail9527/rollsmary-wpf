@@ -181,6 +181,13 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pSpecialAccountType);
 			return ((ISingleResult<GetRptAgentAccTypeGInternalCondResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV4AgentProgramRecord")]
+		public ISingleResult<GetRptMDV4AgentProgramRecordResult> GetRptMDV4AgentProgramRecord([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRptMDV4AgentProgramRecordResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptTelebeWalletTranResult
@@ -5176,6 +5183,266 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._MDFollowStr != value))
 				{
 					this._MDFollowStr = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDV4AgentProgramRecordResult
+	{
+		
+		private string _ProgramName;
+		
+		private string _RefNo;
+		
+		private string _CapitalType;
+		
+		private string _ShowType;
+		
+		private string _HasExpFreeAmt;
+		
+		private string _Remark;
+		
+		private System.Nullable<decimal> _ExpFreeAmtHKD;
+		
+		private System.Nullable<decimal> _RollingHKD;
+		
+		private string _AgentCName;
+		
+		private System.Nullable<decimal> _RollingMultiple;
+		
+		private string _RollingStandard;
+		
+		private System.Nullable<System.DateTime> _StartDate;
+		
+		private System.Nullable<System.DateTime> _EndDate;
+		
+		private string _ProgramYearMth;
+		
+		public GetRptMDV4AgentProgramRecordResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProgramName", DbType="NVarChar(200)")]
+		public string ProgramName
+		{
+			get
+			{
+				return this._ProgramName;
+			}
+			set
+			{
+				if ((this._ProgramName != value))
+				{
+					this._ProgramName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(14)")]
+		public string RefNo
+		{
+			get
+			{
+				return this._RefNo;
+			}
+			set
+			{
+				if ((this._RefNo != value))
+				{
+					this._RefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalType", DbType="VarChar(10)")]
+		public string CapitalType
+		{
+			get
+			{
+				return this._CapitalType;
+			}
+			set
+			{
+				if ((this._CapitalType != value))
+				{
+					this._CapitalType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ShowType", DbType="VarChar(5)")]
+		public string ShowType
+		{
+			get
+			{
+				return this._ShowType;
+			}
+			set
+			{
+				if ((this._ShowType != value))
+				{
+					this._ShowType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HasExpFreeAmt", DbType="VarChar(1)")]
+		public string HasExpFreeAmt
+		{
+			get
+			{
+				return this._HasExpFreeAmt;
+			}
+			set
+			{
+				if ((this._HasExpFreeAmt != value))
+				{
+					this._HasExpFreeAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(1000)")]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExpFreeAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> ExpFreeAmtHKD
+		{
+			get
+			{
+				return this._ExpFreeAmtHKD;
+			}
+			set
+			{
+				if ((this._ExpFreeAmtHKD != value))
+				{
+					this._ExpFreeAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingHKD
+		{
+			get
+			{
+				return this._RollingHKD;
+			}
+			set
+			{
+				if ((this._RollingHKD != value))
+				{
+					this._RollingHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingMultiple", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingMultiple
+		{
+			get
+			{
+				return this._RollingMultiple;
+			}
+			set
+			{
+				if ((this._RollingMultiple != value))
+				{
+					this._RollingMultiple = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingStandard", DbType="VarChar(1)")]
+		public string RollingStandard
+		{
+			get
+			{
+				return this._RollingStandard;
+			}
+			set
+			{
+				if ((this._RollingStandard != value))
+				{
+					this._RollingStandard = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> StartDate
+		{
+			get
+			{
+				return this._StartDate;
+			}
+			set
+			{
+				if ((this._StartDate != value))
+				{
+					this._StartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndDate", DbType="Date")]
+		public System.Nullable<System.DateTime> EndDate
+		{
+			get
+			{
+				return this._EndDate;
+			}
+			set
+			{
+				if ((this._EndDate != value))
+				{
+					this._EndDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProgramYearMth", DbType="VarChar(7)")]
+		public string ProgramYearMth
+		{
+			get
+			{
+				return this._ProgramYearMth;
+			}
+			set
+			{
+				if ((this._ProgramYearMth != value))
+				{
+					this._ProgramYearMth = value;
 				}
 			}
 		}

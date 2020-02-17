@@ -2673,6 +2673,19 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> GetRptMDV4AgentProgramRecord(string pAgentCodeIn) {
+            List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> _rtnList = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4AgentProgramRecord", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 
 }

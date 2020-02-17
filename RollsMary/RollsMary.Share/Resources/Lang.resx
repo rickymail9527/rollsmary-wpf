@@ -33329,4 +33329,16 @@
   <data name="txtProgramRolling" xml:space="preserve">
     <value>Program轉碼</value>
   </data>
+  <data name="txtAgentProgramRecord" xml:space="preserve">
+    <value>參加PROGRAM記錄</value>
+  </data>
+  <data name="txtRollingStatus" xml:space="preserve">
+    <value>轉碼狀態</value>
+  </data>
+  <data name="txtProgramExpFree" xml:space="preserve">
+    <value>消費特批</value>
+  </data>
+  <data name="txtProgramExpFreeAmt" xml:space="preserve">
+    <value>特批金額</value>
+  </data>
 </root>
