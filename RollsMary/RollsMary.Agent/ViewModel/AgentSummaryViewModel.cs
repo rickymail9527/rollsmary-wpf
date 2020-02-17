@@ -4777,9 +4777,9 @@ namespace RollsMary.Agent.ViewModel {
 
                 case "MEMBERCARD":
                     if (pActionType == "SHOWMEMBERIDNO" && pParam.bType == "ShowMemberIDNo") {
-                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberIDNo = true);
+                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wShowIDNo = x.wIdNo);
                     } else if (pActionType == "SHOWMEMBERTELNO" && pParam.bType == "ShowMemberTelNo") {
-                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberTelNo = true);
+                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wShowTelNo = x.wTelNo);
                     } else {
                         __Authorized = Authorized;
 

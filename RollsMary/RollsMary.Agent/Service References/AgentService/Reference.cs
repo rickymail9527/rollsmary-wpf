@@ -66308,10 +66308,16 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> wShowExpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wShowIOUField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wShowRollField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowTelNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wStatusField;
@@ -66728,6 +66734,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowIDNo {
+            get {
+                return this.wShowIDNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowIDNoField, value) != true)) {
+                    this.wShowIDNoField = value;
+                    this.RaisePropertyChanged("wShowIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<char> wShowIOU {
             get {
                 return this.wShowIOUField;
@@ -66749,6 +66768,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wShowRollField.Equals(value) != true)) {
                     this.wShowRollField = value;
                     this.RaisePropertyChanged("wShowRoll");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowTelNo {
+            get {
+                return this.wShowTelNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowTelNoField, value) != true)) {
+                    this.wShowTelNoField = value;
+                    this.RaisePropertyChanged("wShowTelNo");
                 }
             }
         }
