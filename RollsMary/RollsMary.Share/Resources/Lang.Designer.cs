@@ -12823,6 +12823,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 此戶口有參加Program, 是否跳轉到單場單次管理進行交易?.
+        /// </summary>
+        public static string msg_ToProgramExchange {
+            get {
+                return ResourceManager.GetString("msg_ToProgramExchange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 是否確定刪除交易？.
         /// </summary>
         public static string Msg_txtAskDeleteCashTransferDtl {

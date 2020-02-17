@@ -33497,4 +33497,7 @@
   <data name="txtProgramRolling" xml:space="preserve">
     <value>Program轉碼</value>
   </data>
+  <data name="msg_ToProgramExchange" xml:space="preserve">
+    <value>此戶口有參加Program, 是否跳轉到單場單次管理進行交易?</value>
+  </data>
 </root>
