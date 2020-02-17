@@ -1580,11 +1580,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptRollingShareResult> GetRptRollingShare(DateTime? pDate, string pLineGrp, string pIncludeInactiveAccount = "Y") {
+        public List<GetRptRollingShareResult> GetRptRollingShare(DateTime? pDate, string pLineGrp, string pIncludeInactiveAccount = "Y", string pIncludeProgramRolling = "N") {
             List<GetRptRollingShareResult> _rtnList = null;
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptRollingShare(pDate, pLineGrp, pIncludeInactiveAccount).ToList();
+                    _rtnList = _dc.GetRptRollingShare(pDate, pLineGrp, pIncludeInactiveAccount, pIncludeProgramRolling).ToList();
                 }
                 //pMsg = "OK";
                 return _rtnList;
@@ -2283,11 +2283,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptMDKPIRollCommResult> GetRptMDKPIRollComm(long pUsrRid, string pYearMth) {
+        public List<GetRptMDKPIRollCommResult> GetRptMDKPIRollComm(long pUsrRid, string pYearMth, string pIncludeProgramRolling = "N") {
             try {
                 List<GetRptMDKPIRollCommResult> _return = null;
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetRptMDKPIRollComm(pUsrRid, pYearMth).ToList();
+                    _return = _dc.GetRptMDKPIRollComm(pUsrRid, pYearMth, pIncludeProgramRolling).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
