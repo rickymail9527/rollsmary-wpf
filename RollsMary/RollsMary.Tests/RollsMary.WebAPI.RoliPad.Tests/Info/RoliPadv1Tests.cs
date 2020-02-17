@@ -56,6 +56,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetStaffRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -242,6 +243,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetStaffRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -300,6 +302,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetCountryListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -358,6 +361,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetCompListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -416,6 +420,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetCountryListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -474,6 +479,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetCountryListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -532,6 +538,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetLookupListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -590,6 +597,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetLookupListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -648,6 +656,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetStaffRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -764,6 +773,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<AgentRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -822,6 +832,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<AgentDtlRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 

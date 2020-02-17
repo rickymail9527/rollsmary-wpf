@@ -67,6 +67,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SUNCRMApiResponseBase> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
@@ -124,6 +125,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SUNCRMApiResponseBase> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
@@ -181,6 +183,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SUNCRMApiResponseBase> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
@@ -238,6 +241,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SUNCRMApiResponseBase> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
@@ -295,6 +299,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SUNCRMApiResponseBase> _rtnList = null;
 
                     try {
@@ -356,6 +361,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SUNCRMApiResponseBase> _rtnList = null;
 
                     try {
@@ -417,6 +423,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SUNCRMApiResponseBase> _rtnList = null;
 
                     try {
@@ -478,6 +485,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SUNCRMApiResponseBase> _rtnList = null;
 
                     try {

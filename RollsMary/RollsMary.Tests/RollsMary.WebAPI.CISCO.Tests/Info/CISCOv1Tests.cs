@@ -112,6 +112,7 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetCallerInfoResultModel> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -211,6 +212,7 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetTranslatePwdResultModel> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -265,6 +267,7 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<PushDataResultModel> _rtnList = null;
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -322,6 +325,7 @@ namespace RollsMary.WebAPI.CISCO.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<UpdateStatusResultModel> _rtnList = null;
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 

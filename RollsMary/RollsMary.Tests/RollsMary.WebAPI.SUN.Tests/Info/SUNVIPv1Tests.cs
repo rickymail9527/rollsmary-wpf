@@ -59,6 +59,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<getDeptRoomOptionSetRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -117,6 +118,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<getDeptRoomRequestEventListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -175,6 +177,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<getDeptRoomRequestRecordListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -233,6 +236,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetTipsOptionListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -291,6 +295,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetTipsTranFilterRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -349,6 +354,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetVIPInTouchOptionSetListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -407,6 +413,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<getVIPLiveCompStageListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -465,6 +472,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetVIPLiveOnSiteRollTranListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -533,6 +541,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<getVIPLiveStaffMonitorListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -601,6 +610,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetVIPRealTimeWorkOptionSetRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -674,6 +684,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<getVIPRealTimeWorkRecordListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -732,6 +743,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetVIPRollTranInTouchListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -790,6 +802,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetVIPServiceRecordByUsrRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -848,6 +861,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetVIPServicesOptionSetRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -1291,6 +1305,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetRequestOrderListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) // when wType = [STRUCTURE] skip this
@@ -1333,6 +1348,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetRequestOrderOptionListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) // when wType = [STRUCTURE] skip this
@@ -1528,6 +1544,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SetTipsTranRecordRp> _rtnList = null;
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
@@ -1589,6 +1606,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SetTipsTran_AfterDepositRp> _rtnList = null;
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
@@ -1651,6 +1669,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     string _rtnMsg = "";
                     int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SetRequestOrderRp> _rtnList = null;
 
                     try {
@@ -1701,6 +1720,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     string _rtnMsg = "";
                     int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetAgentRollingRoomCntSMSRp> _rtnList = null;
 
                     msg += "J: " + _t.wInputJson + "; ";
@@ -1759,6 +1779,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     string _rtnMsg = "";
                     int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetDeptRoomSummaryReportRp> _rtnList = null;
 
                     msg += "J: " + _t.wInputJson + "; ";
@@ -1818,6 +1839,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     string _rtnMsg = "";
                     int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetDeptRoomRequestChatImageRp> _rtnList = null;
 
                     msg += "J: " + _t.wInputJson + "; ";

@@ -61,6 +61,7 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetAgentPreferenceRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -119,6 +120,7 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetAuthByAgentRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -177,6 +179,7 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetAuthImageRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -235,6 +238,7 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<GetPreferenceOptionListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -293,6 +297,7 @@ namespace RollsMary.WebAPI.SUNKitchen.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object __rtnListfin = null;
                     JsonResult<SetAgentPreferenceRp> _rtnList = null;
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {

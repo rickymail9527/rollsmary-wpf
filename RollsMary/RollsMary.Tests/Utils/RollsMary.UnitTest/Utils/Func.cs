@@ -871,14 +871,17 @@ namespace RollsMary.UnitTest {
 
                             // for testing (capture the result for review the accurate of input)
                             string _captureReturnList = "Y";
+                            string _jsonStr = "";
                             if (pRtnList != null && _captureReturnList == "Y") {
-                                if ((pRtnList is IList) && ((IList)pRtnList).Count > 0) {
+                                try {
+                                    /*
+                                        1. pRtnList is IList and ((IList)pRtnList).Count > 0
+                                        2. pRtnList.GetType().FullName.Contains("System.Collections.Generic.Dictionary")
+                                        3. pRtnList is not List, it class model eg. RollsMary.WebAPI.BTM.Models.GetAgentInfoByQRRp
+                                    */
                                     _returnData = JsonConvert.SerializeObject(pRtnList);
                                     _returnData = _returnData.Substring(0, (_returnData.Length > 50 ? 50 : _returnData.Length));
-                                } else if (pRtnList.GetType().FullName.Contains("System.Collections.Generic.Dictionary")) {
-                                    _returnData = JsonConvert.SerializeObject(pRtnList);
-                                    _returnData = _returnData.Substring(0, (_returnData.Length > 50 ? 50 : _returnData.Length));
-                                } else {
+                                } catch {
                                     _returnData = "None";
                                 }
                             }
