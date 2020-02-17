@@ -48,7 +48,21 @@ namespace RollsMary.Agent.ViewModel {
         public override bool Before_SearchCommand() {
             SearchStr = _spvm.GetSearchStr();
 
-            return base.Before_SearchCommand();
+            bool _isValid = false;
+            if (!string.IsNullOrEmpty(_spvm.wText1) || !string.IsNullOrEmpty(_spvm.wText2) || !string.IsNullOrEmpty(_spvm.UcList1VM.Key) || !string.IsNullOrEmpty(_spvm.wText3) || !string.IsNullOrEmpty(_spvm.wText4)) {
+                _isValid = true;
+            }
+
+            if ((_spvm.UcDateTimePeriodVM.wFmDate != null && _spvm.UcDateTimePeriodVM.wToDate != null) || (_spvm.UcDateTimePeriod2VM.wFmDate != null && _spvm.UcDateTimePeriod2VM.wToDate != null)) {
+                _isValid = true;
+            }
+
+            if (_isValid) {
+                return base.Before_SearchCommand();
+            } else {
+                ShowMessage(DialogType.Error, Lang.txtMsgPlsInputOneSearchField);
+                return false;
+            }
         }
 
         public override void Run_SearchCommand() {

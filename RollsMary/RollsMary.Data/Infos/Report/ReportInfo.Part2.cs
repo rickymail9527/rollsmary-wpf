@@ -2639,5 +2639,50 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptMarkerCutPenaltyListResult> GetRptMarkerCutPenaltyList(string pAgentCodeIn, string pCompNo, string pCageCodeIn, string pRefNo, string pShowSubLevel, string pLineGrp, string pShowOverDueOnly,
+                                                           DateTime? pCutOffDate, string pShowLineGrp, string pIncludeOthLineGrp, string pType, string pIOUSource, string pIncludeInactiveAccount = "Y") {
+            try {
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
+
+                List<GetRptMarkerCutPenaltyListResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMarkerCutPenaltyList(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pRefNo, pShowOverDueOnly, pCutOffDate, pShowLineGrp, pIncludeOthLineGrp, pLineGrp, pType, pIOUSource, pIncludeInactiveAccount).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptSpecialMarkerCutPenaltyLstResult> GetRptSpecialMarkerCutPenaltyLst(string pAgentCodeIn, string pCompNo, string pCageCodeIn, string pRefNo, string pShowSubLevel, string pLineGrp, string pShowOverDueOnly,
+                                           DateTime? pCutOffDate, string pShowLineGrp, string pIncludeOthLineGrp, string pType, string pShowByCurrCode, string pIncludeNonSettle, string pIncludeInactiveAccount = "Y") {
+            try {
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
+
+                List<GetRptSpecialMarkerCutPenaltyLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptSpecialMarkerCutPenaltyLst(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pRefNo, pShowOverDueOnly, pCutOffDate, pShowLineGrp, pIncludeOthLineGrp, pLineGrp, pType, pShowByCurrCode, pIncludeNonSettle, pIncludeInactiveAccount).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptMarkerCutPenalty_AA77770_ChipTranSumResult> GetRptMarkerCutPenalty_AA77770_ChipTranSum(string pIBType, string pLineGrp, string pLocation, string pLocationGrp) {
+            try {
+
+                List<GetRptMarkerCutPenalty_AA77770_ChipTranSumResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMarkerCutPenalty_AA77770_ChipTranSum(pIBType, pLineGrp, pLocation, pLocationGrp).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
