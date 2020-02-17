@@ -30,6 +30,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
                 UnitTest.Data.Repository.InitRepository("CRM");
                 UnitTest.Data.Repository.InitRepository("SUNERP");
+                UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
+                UnitTest.Data.Repository.InitRepository("SUNERPRPT");
 
                 if (__testCaseList == null) {
                     __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "WebApi");

@@ -1600,22 +1600,25 @@
 
 
 
-                        <!--Row 10 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息  注：月息單管理->新增UI 單號碼不顯示-->
+                        <!--  Row 10 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息  注：月息單管理->新增UI 單號碼不顯示  -->
                         <Border
                             Grid.Row="10"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_MIType, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                    <StackPanel Orientation="Horizontal" >
-                                    <TextBlock Text="{x:Static lang:Lang.txtwMIType}" Style="{StaticResource LabelStyle}"></TextBlock>
-                                    <CheckBox Content="" VerticalAlignment="Center" HorizontalAlignment="Center" 
-                                      IsEnabled="{Binding IsInsertMode}"
-                                      IsChecked="{Binding IswMIType,Mode=TwoWay}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtwMIType}" />
+                                    <CheckBox
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Content=""
+                                        IsChecked="{Binding IswMIType, Mode=TwoWay}"
+                                        IsEnabled="{Binding IsInsertMode}" />
                                 </StackPanel>
                             </Border>
                         </Border>
-                        <!--Row 10 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息 END-->
+                        <!--  Row 10 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息 END  -->
                         <!--  Row 10 單號碼 | 存入日期  -->
                         <Border
                             Grid.Row="10"
@@ -1761,7 +1764,29 @@
                             </Border>
                         </Border>
 
-
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="2"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_Program, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtProgramNameTitle}" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="3"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_Program, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <ComboBox
+                                    Margin="10,0"
+                                    DisplayMemberPath="ProgramName"
+                                    ItemsSource="{Binding ProgramCentreAgentLst}"
+                                    SelectedValue="{Binding wProgramCentreRID}"
+                                    SelectedValuePath="RowID" />
+                            </Border>
+                        </Border>
 
 
                         <!--  Row 14 UcAmount From  -->

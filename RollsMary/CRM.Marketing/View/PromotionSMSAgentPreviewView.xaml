@@ -40,8 +40,9 @@
                         <GridView>
                             <!--  戶口編號  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Display}" Header="{x:Static lang:Lang.txtAgentCode_Display}" />
+                            <!-- OP#35914 [Mary] 介面欄位調整 -->
                             <!--  電話  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wSMSTel}" Header="{x:Static lang:Lang.wPhone}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wSMSTel}" Header="{x:Static lang:Lang.wPhone}" />-->
                             <!--  訊息  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wMessage}" Header="{x:Static lang:Lang.txtMessageContent}" />
                         </GridView>

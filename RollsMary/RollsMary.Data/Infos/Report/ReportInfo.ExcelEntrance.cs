@@ -145,6 +145,33 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 截息現況列表 OP#36775,借貸截息列表
+                //借貸截息現況列表
+                case "RMARKERCUTPENALTYLSTRPT":
+                    _rpt = new ExRptMarkerCutPenaltyLstReport(__valCollect);
+                    break;
+                //營運截息現況列表
+                case "ROPSPECMARKERCUTPENALTYLSTRPT":
+                    _rpt = new ExRptSpecialMarkerCutPenaltyLstReport(__valCollect, "Y");
+                    break;
+                //海外截息現況列表
+                case "RFORSPECMARKERCUTPENALTYLSTRPT":
+                    _rpt = new ExRptSpecialMarkerCutPenaltyLstReport(__valCollect, "F");
+                    break;
+                //綜合截息現況列表
+                case "RCOMMARKERCUTPENALTYLSTRPT":
+                    _rpt = new ExRptComMarkerCutPenaltyLstReport(__valCollect);
+                    break;
+                #endregion
+
+                //2020-01-17 OP#36164,拆息明細現況報表
+                #region 拆息明細現況報表(RSPLITIOUPENALTYSTATUS)
+                // 轉碼系統->罰息現況報表->拆息明細現況報表     
+                case "RSPLITIOUPENALTYSTATUS":
+                    _rpt = new ExRptSplitIOUPenaltyStatus(__valCollect);
+                    break;
+                #endregion
+
                 #region M息現況報表(RIOUPENALTYSTARPT)
                 // M息現況報表 (罰息餘數記錄, 罰息歸還記錄)      --ok
                 case "RIOUPENALTYSTARPT":

@@ -18373,6 +18373,12 @@ namespace RollsMary.Core.CoreService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetSMSDisplayTypeList", ReplyAction="http://tempuri.org/ICoreService/GetSMSDisplayTypeListResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetSMSDisplayTypeListRp> GetSMSDisplayTypeListAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/SUNAPPS_GetQRCodeData", ReplyAction="http://tempuri.org/ICoreService/SUNAPPS_GetQRCodeDataResponse")]
+        string SUNAPPS_GetQRCodeData(string pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/SUNAPPS_GetQRCodeData", ReplyAction="http://tempuri.org/ICoreService/SUNAPPS_GetQRCodeDataResponse")]
+        System.Threading.Tasks.Task<string> SUNAPPS_GetQRCodeDataAsync(string pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -18912,6 +18918,14 @@ namespace RollsMary.Core.CoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetSMSDisplayTypeListRp> GetSMSDisplayTypeListAsync() {
             return base.Channel.GetSMSDisplayTypeListAsync();
+        }
+        
+        public string SUNAPPS_GetQRCodeData(string pRt) {
+            return base.Channel.SUNAPPS_GetQRCodeData(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<string> SUNAPPS_GetQRCodeDataAsync(string pRt) {
+            return base.Channel.SUNAPPS_GetQRCodeDataAsync(pRt);
         }
     }
 }

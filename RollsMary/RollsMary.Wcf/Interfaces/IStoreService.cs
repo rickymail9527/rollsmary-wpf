@@ -297,6 +297,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetPropsChipTranListByRowID")]
         GetTelebetPropsChipTranListByRowIDRp GetTelebetPropsChipTranListByRowID(GetTelebetPropsChipTranListByRowIDRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetProgramCentreAgent")]
+        GetProgramCentreAgentRp GetProgramCentreAgent(GetProgramCentreAgentRt pRt);
+
         #endregion "SUNERP"
 
 

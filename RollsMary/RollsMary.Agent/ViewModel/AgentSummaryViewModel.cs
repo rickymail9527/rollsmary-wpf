@@ -20,6 +20,9 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Text;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -1724,6 +1727,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (value != null && __DocExt.Contains((value.wDocExt ?? ""))) {
                     var _image = new BitmapImage();
                     try {
+
                         using (var _ms = new MemoryStream(value.wFileData.Bytes)) {
                             _image.BeginInit();
                             _image.CacheOption = BitmapCacheOption.OnLoad; // here
@@ -2800,9 +2804,9 @@ namespace RollsMary.Agent.ViewModel {
         private async void Load_AgentTypeRatio(string wAgentCodeIn) {
             __agentTypeRatioRp = await __repository.GetAgentTypeRatioAsync(new GetAgentTypeRatioRt() {
                 pAgentCodeIn = wAgentCodeIn//,
-                //pEndYear = LoginInfo.wYearMth.Substring(0, 4),
-                //pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
-                //pNumOfMonth = 3
+                                           //pEndYear = LoginInfo.wYearMth.Substring(0, 4),
+                                           //pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
+                                           //pNumOfMonth = 3
             });
             if (__agentTypeRatioRp.wLst != null) {
                 AgentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
@@ -7305,7 +7309,8 @@ namespace RollsMary.Agent.ViewModel {
                         pCompNo = __UcCompanyVM.wCompNo,
                         pChipCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wChipCode,
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wCurrCode,
-                        pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType
+                        pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType,
+                        pShowSubLevel = wRbStanda ? "N" : "Y"
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {

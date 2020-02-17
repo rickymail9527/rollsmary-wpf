@@ -1325,6 +1325,12 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetPrivatePlaneRouteDtlLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetProgramAgentLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetProgramLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRestaurantSettingByNameRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

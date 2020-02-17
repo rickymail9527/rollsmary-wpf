@@ -50,6 +50,7 @@ namespace RollsMary.Enquiry.ViewModel {
             SearchSMSSeqNoCommand = new RelayCommand(OnSearchSMSData);
             ResendSMSCommand = new RelayCommand<GetSMSDtlResult>(OnResendSMS);
             SMSCommand = new RelayCommand(OnSendSMS);
+            ShowTelCommand = new RelayCommand(OnShowTel);
 
             __searchSeqNo = false;
             wYearMax = wYear = DateTime.UtcNow.AddHours(8).Year;
@@ -84,6 +85,9 @@ namespace RollsMary.Enquiry.ViewModel {
 
         private List<Option> _SMSStatusType = SMSStatusLst.Options;
         public List<Option> SMSStatusType { get { return _SMSStatusType; } set { Set(() => SMSStatusType, ref _SMSStatusType, value); } }
+
+        private bool _wIsVisTel = false;
+        public bool wIsVisTel { get { return _wIsVisTel; } set { Set(() => wIsVisTel, ref _wIsVisTel, value); } }
 
         private SearchPanelViewModel _spvm;
         public SearchPanelViewModel SearchPanelVM {
@@ -247,6 +251,8 @@ namespace RollsMary.Enquiry.ViewModel {
 
         public ICommand ResendSMSCommand { get; set; }
 
+        public ICommand ShowTelCommand { get; set; }
+
         #endregion
 
         #region public functions
@@ -288,6 +294,8 @@ namespace RollsMary.Enquiry.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == "SMS_MANUAL") {
                 CreatePopup(typeof(PopupSMSPreviewView), SMSTemplateType.SMS_MANUAL.ToString(), new ModelBase() { });
+            } else if (pActionType == "SEARCH_TEL") {
+                wIsVisTel = true;
             } else {
                 if (__searchSeqNo == false) {
                     SaveLog(false);
@@ -480,6 +488,7 @@ namespace RollsMary.Enquiry.ViewModel {
                     bPageSize = UcPagerVM.PageSize,
                     pSource = ""
                 };
+                wIsVisTel = false;
                 GetSMSRp _u = await __repository.GetSMS(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
@@ -513,6 +522,7 @@ namespace RollsMary.Enquiry.ViewModel {
                     SMSDtl.Clear();
                 }
                 if (SMSResult != null) {
+
                     GetSMSDtlRt _rt = new GetSMSDtlRt() { pRefRowID = SMSResult.RowID, pSource = SMSResult.wSource };
                     GetSMSDtlRp _u = await __repository.GetSMSDtl(_rt);
                     if (_u.msg == "OK") {
@@ -646,6 +656,10 @@ namespace RollsMary.Enquiry.ViewModel {
             Check_ActionCodeProcess("SMS_MANUAL", new ModelBase() { }, this.FunctionCd);
         }
 
+        private void OnShowTel() {
+            Check_ActionCodeProcess("SEARCH_TEL", new ModelBase() { }, "SMSENQUIRY");
+
+        }
         #endregion
     }
 }

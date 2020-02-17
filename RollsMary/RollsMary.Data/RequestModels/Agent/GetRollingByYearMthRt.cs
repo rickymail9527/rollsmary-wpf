@@ -2,7 +2,7 @@
 
 namespace RollsMary.Data.RequestModels.Agent {
     [DataContract]
-    public class GetRollingByYearMthRt : BaseListRt { 
+    public class GetRollingByYearMthRt : BaseListRt {
         [DataMember]
         public string pAgentCodeIn { get; set; }
         [DataMember]
@@ -17,5 +17,7 @@ namespace RollsMary.Data.RequestModels.Agent {
         public string pCurrCode { get; set; }
         [DataMember]
         public string pShowType { get; set; }
+        [DataMember]
+        public string pShowSubLevel { get; set; }
     }
 }

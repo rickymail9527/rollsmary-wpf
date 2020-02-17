@@ -112,7 +112,7 @@ namespace RollsMary.Data.Infos.Store {
                 using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
                     _rtnList = _dc.GetCapitalTran_Store(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.pLineGrp, pRt.pType, pRt.pStatus, pRt.pTranType, pRt.pRefNo,
                                                         pRt.pCompNo, pRt.bCageCodeIn, pRt.pCurrCode, pRt.pLocation, pRt.pLocationGrp, pRt.pFmDate, pRt.pToDate,
-                                                        pRt.pShowStoreOutstanding, (short)pRt.pDayIssueInterest, pRt.pIOUTType, pRt.pIOURefNo, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                                                        pRt.pShowStoreOutstanding, (short)pRt.pDayIssueInterest, pRt.pIOUTType, pRt.pIOURefNo, pRt.pDept, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1322,7 +1322,7 @@ namespace RollsMary.Data.Infos.Store {
             }
 
         }
-        
+
         public void SetTelebetPropsChipTranByRowId(SetTelebetPropsChipTranByRowIdRt pRt, ref int? pErrCode, ref string pMsg) {
             string _apiMsg = string.Empty;
             bool _apiSuccess = false;
@@ -1374,8 +1374,8 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
         }
-		        
-		public List<DataContext.SUNERP.StoreContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {
+
+        public List<DataContext.SUNERP.StoreContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.StoreContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
@@ -1386,6 +1386,21 @@ namespace RollsMary.Data.Infos.Store {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAgentOverdueMarkerSummaryByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<DataContext.SUNERP.StoreContext.GetProgramCentreAgentResult> GetProgramCentreAgent(GetProgramCentreAgentRt pRt, out string pMsg) {
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    pMsg = "OK";
+                    return _dc.GetProgramCentreAgent(pRt.pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetProgramCentreAgent", _ex);
                 throw new Exception(_ex.Message);
             }
         }

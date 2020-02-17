@@ -99,6 +99,13 @@ namespace RollsMary.Data.DataContext.SUNERP.StoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pLogType, pAgentCodeIn, pCustFromDB, pCustomerRID, pCustName, pCustIDNo, pCustBirthDate);
 			return ((ISingleResult<GetBlackListInfoByMatchKeyResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetProgramCentreAgent")]
+		public ISingleResult<GetProgramCentreAgentResult> GetProgramCentreAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetProgramCentreAgentResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetTelebetPropsChipTranListByRowIDResult
@@ -1298,6 +1305,86 @@ namespace RollsMary.Data.DataContext.SUNERP.StoreContext
 				if ((this._BlackListCompNo != value))
 				{
 					this._BlackListCompNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetProgramCentreAgentResult
+	{
+		
+		private long _RowID;
+		
+		private string _RefNo;
+		
+		private string _ProgramName;
+		
+		private char _RecStatus;
+		
+		public GetProgramCentreAgentResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string RefNo
+		{
+			get
+			{
+				return this._RefNo;
+			}
+			set
+			{
+				if ((this._RefNo != value))
+				{
+					this._RefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProgramName", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string ProgramName
+		{
+			get
+			{
+				return this._ProgramName;
+			}
+			set
+			{
+				if ((this._ProgramName != value))
+				{
+					this._ProgramName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
 				}
 			}
 		}

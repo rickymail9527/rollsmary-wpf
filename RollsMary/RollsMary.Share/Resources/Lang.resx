@@ -8068,6 +8068,9 @@
   <data name="txtIsBindingMobileSunApps" xml:space="preserve">
     <value>綁定太陽城手機應用程式</value>
   </data>
+  <data name="txtIsNotBindingMobileSunApps" xml:space="preserve">
+    <value>未綁定太陽城手機應用程式</value>
+  </data>
   <data name="txtIsBPlayCutOff" xml:space="preserve">
     <value>B仔數(計到十位)</value>
   </data>
@@ -33215,9 +33218,6 @@
   <data name="txtRollType" xml:space="preserve">
     <value>本金類型</value>
   </data>
-  <data name="txtFollowAction" xml:space="preserve">
-    <value>跟進行動</value>
-  </data>
   <data name="typeCRMBAR_CONSUMPTION_Core" xml:space="preserve">
     <value>可禮遇數</value>
   </data>
@@ -33280,5 +33280,221 @@
   </data>
   <data name="action_SHOWWINLOSS_type" xml:space="preserve">
     <value>顯示上下數</value>
+  </data>
+  <data name="typeSUNERP_PROGRAMMANAGEMENT_Core" xml:space="preserve">
+    <value>單場單次管理</value>
+  </data>
+  <data name="typePROGRAM_ROOT_Core" xml:space="preserve">
+    <value>單場單次</value>
+  </data>
+  <data name="typeSUNERP_PROGRAMSETTING_Core" xml:space="preserve">
+    <value>單場單次設定</value>
+  </data>
+  <data name="txtAgentHaveProgramCentreMsg" xml:space="preserve">
+    <value>此戶口有參加Program</value>
+  </data>
+  <data name="txtProgramNameTitle" xml:space="preserve">
+    <value>Program名稱</value>
+  </data>
+  <data name="typeCAPITALTRAN_H_LST_BOOKING_Core" xml:space="preserve">
+    <value>凍結存款單管理</value>
+  </data>
+  <data name="typeSUNERP_OTHERCONTACT_Core" xml:space="preserve">
+    <value>其他部門接觸</value>
+  </data>
+  <data name="action_FINISH_type" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="action_REJECTREQUEST_type" xml:space="preserve">
+    <value>拒絕請求</value>
+  </data>
+  <data name="txtMsgProcessRequestCannotMoreThanOne" xml:space="preserve">
+    <value>處理中的請求不可以多於一個</value>
+  </data>
+  <data name="txtMsgGoToAgentSummaryMainViewFirst" xml:space="preserve">
+    <value>請先去查數易先</value>
+  </data>
+  <data name="txtMsgHavingItemInProgress" xml:space="preserve">
+    <value>目前有請求處理中</value>
+  </data>
+  <data name="action_SHOWTEL_type" xml:space="preserve">
+    <value>顯示電話</value>
+  </data>
+  <data name="txtMsgPlsInputOneSearchField" xml:space="preserve">
+    <value>請輸入任一項資料</value>
+  </data>
+  <data name="btnDisplayTel" xml:space="preserve">
+    <value>顯示電話</value>
+  </data>
+  <data name="action_SEARCH_TEL_type" xml:space="preserve">
+    <value>顯示電話</value>
+  </data>
+  <data name="txtRelatedRefundDetails" xml:space="preserve">
+    <value>相關退存卡記錄</value>
+  </data>
+  <data name="txtCashTransferRefundRefNo" xml:space="preserve">
+    <value>退存卡申請號</value>
+  </data>
+  <data name="txtCashTransferRefundCrtBy" xml:space="preserve">
+    <value>申請人</value>
+  </data>
+  <data name="txtCashTransferRelatedRefNo" xml:space="preserve">
+    <value>對應存卡</value>
+  </data>
+  <data name="txtPreviewSettle" xml:space="preserve">
+    <value>預視月結</value>
+  </data>
+  <data name="typeRSPLITIOUPENALTYSTATUS_Report" xml:space="preserve">
+    <value>拆息明細現況報表</value>
+  </data>
+  <data name="txtLvlAgentCode_Old" xml:space="preserve">
+    <value>上線應收戶口</value>
+  </data>
+  <data name="txtLvlPenalty" xml:space="preserve">
+    <value>上線應收罰息</value>
+  </data>
+  <data name="txtBFPenaltyRecord" xml:space="preserve">
+    <value>前欠罰息記錄</value>
+  </data>
+  <data name="txtCurrPenaltyRecord" xml:space="preserve">
+    <value>本月罰息記錄</value>
+  </data>
+  <data name="txtTotalPenaltyRecord" xml:space="preserve">
+    <value>累計罰息記錄</value>
+  </data>
+  <data name="wProgramID" xml:space="preserve">
+    <value>Program ID</value>
+  </data>
+  <data name="msgProgramIDError" xml:space="preserve">
+    <value>Program ID輸入不正確，請重新填寫</value>
+  </data>
+  <data name="txtAA77770FreezeAmt" xml:space="preserve">
+    <value>AA77770凍結</value>
+  </data>
+  <data name="txtAgentLineGrp" xml:space="preserve">
+    <value>代理線組</value>
+  </data>
+  <data name="txtBelongTo_DirectCredit_CreditDay" xml:space="preserve">
+    <value>屬授信天期</value>
+  </data>
+  <data name="txtBelongTo_DirectCredit_DiffAmt_Round" xml:space="preserve">
+    <value>屬授信天期差金額(四捨五入)</value>
+  </data>
+  <data name="txtBelongTo_DirectCredit_DiffPenalty" xml:space="preserve">
+    <value>屬授信天期差利息</value>
+  </data>
+  <data name="txtCashM" xml:space="preserve">
+    <value>現金M</value>
+  </data>
+  <data name="txtChipFreezeAmt" xml:space="preserve">
+    <value>存卡凍結</value>
+  </data>
+  <data name="txtComMarkerCutPenaltyTotalRpt" xml:space="preserve">
+    <value>綜合截息現況總表</value>
+  </data>
+  <data name="txtCompanyTotalAmt" xml:space="preserve">
+    <value>公司總數</value>
+  </data>
+  <data name="txtCompNoCollect" xml:space="preserve">
+    <value>公司不收</value>
+  </data>
+  <data name="txtCurDayPenalty" xml:space="preserve">
+    <value>當日利息數</value>
+  </data>
+  <data name="txtDayOrMonthSettle" xml:space="preserve">
+    <value>日結/月結數</value>
+  </data>
+  <data name="txtDiffCreditDay" xml:space="preserve">
+    <value>天期差</value>
+  </data>
+  <data name="txtDirectCredit_AgentCName" xml:space="preserve">
+    <value>直接授信戶口名稱</value>
+  </data>
+  <data name="txtDirectCredit_AgentCode_Display" xml:space="preserve">
+    <value>直接授信戶號</value>
+  </data>
+  <data name="txtDirectCredit_CreditDay" xml:space="preserve">
+    <value>天期</value>
+  </data>
+  <data name="txtForSpecMarkerCutPenaltyTotalRpt" xml:space="preserve">
+    <value>海外截息現況總表</value>
+  </data>
+  <data name="txtFreezeOutstanding_Penalty" xml:space="preserve">
+    <value>扣後尚欠利息</value>
+  </data>
+  <data name="txtFreezeOutstanding_Round" xml:space="preserve">
+    <value>扣後尚欠(四捨5入)</value>
+  </data>
+  <data name="txtHoldCommNoCollect" xml:space="preserve">
+    <value>HOLD佣不收</value>
+  </data>
+  <data name="txtMarkerCutPenaltyTotalRpt" xml:space="preserve">
+    <value>借貸截息現況總表</value>
+  </data>
+  <data name="txtOpSpecMarkerCutPenaltyTotalRpt" xml:space="preserve">
+    <value>營運截息現況總表</value>
+  </data>
+  <data name="txtOutstanding_Penalty" xml:space="preserve">
+    <value>尚欠金額利息</value>
+  </data>
+  <data name="txtOutstanding_Round" xml:space="preserve">
+    <value>尚欠金額(四捨5入)</value>
+  </data>
+  <data name="txtPenaltyRate" xml:space="preserve">
+    <value>息率</value>
+  </data>
+  <data name="txtReducePenaltyRate" xml:space="preserve">
+    <value>減息率(或舊數)</value>
+  </data>
+  <data name="txtRptFreezeAmt_Penalty" xml:space="preserve">
+    <value>凍結金額利息</value>
+  </data>
+  <data name="txtRptFreezeAmt_Round" xml:space="preserve">
+    <value>凍結金額(四捨5入)</value>
+  </data>
+  <data name="txtShareLineGrp" xml:space="preserve">
+    <value>股東線組</value>
+  </data>
+  <data name="txtSumAgentAndShareAmt" xml:space="preserve">
+    <value>綜合(代理+股東)</value>
+  </data>
+  <data name="txtTotalCapital" xml:space="preserve">
+    <value>總本金</value>
+  </data>
+  <data name="typeCUTPENALTYLSTRPT_ReportGrp" xml:space="preserve">
+    <value>截息現況列表</value>
+  </data>
+  <data name="typeRCOMMARKERCUTPENALTYLSTRPT_Report" xml:space="preserve">
+    <value>綜合截息現況列表</value>
+  </data>
+  <data name="typeRFORSPECMARKERCUTPENALTYLSTRPT_Report" xml:space="preserve">
+    <value>海外截息現況列表</value>
+  </data>
+  <data name="typeRMARKERCUTPENALTYLSTRPT_Report" xml:space="preserve">
+    <value>借貸截息現況列表</value>
+  </data>
+  <data name="typeROPSPECMARKERCUTPENALTYLSTRPT_Report" xml:space="preserve">
+    <value>營運截息現況列表</value>
+  </data>
+  <data name="msgProgramPayDebitAgentError" xml:space="preserve">
+    <value>Program付款方式扣數戶口不正確</value>
+  </data>
+  <data name="typeSUNERP_PROGRAMMANAGEMENT_EXCHANGE_Core" xml:space="preserve">
+    <value>交易</value>
+  </data>
+  <data name="typeSUNERP_PROGRAMMANAGEMENT_SETTLE_Core" xml:space="preserve">
+    <value>結算</value>
+  </data>
+  <data name="txtIncludeProgramRolling" xml:space="preserve">
+    <value>包括</value>
+  </data>
+  <data name="txtNotIncludeProgramRolling" xml:space="preserve">
+    <value>不包括</value>
+  </data>
+  <data name="txtOnlyIncludeProgramRolling" xml:space="preserve">
+    <value>只顯示Program轉碼</value>
+  </data>
+  <data name="txtProgramRolling" xml:space="preserve">
+    <value>Program轉碼</value>
   </data>
 </root>

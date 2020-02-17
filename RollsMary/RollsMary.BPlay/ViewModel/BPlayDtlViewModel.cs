@@ -99,6 +99,9 @@ namespace RollsMary.BPlay.ViewModel {
             if (!string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
                 UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
             }
+            if (((BPlayModel)ParamIn) != null) {
+                PitRequestRID = ((BPlayModel)ParamIn).wPitRequestRID;
+            }
 
             base.Preload();
         }
@@ -547,6 +550,15 @@ namespace RollsMary.BPlay.ViewModel {
             get { return _adminAction; }
             set {
                 Set(() => AdminAction, ref _adminAction, value);
+            }
+        }
+
+        private long _PitRequestRID = 0;
+
+        public long PitRequestRID {
+            get { return _PitRequestRID; }
+            set {
+                Set(() => PitRequestRID, ref _PitRequestRID, value);
             }
         }
 
@@ -1104,6 +1116,16 @@ namespace RollsMary.BPlay.ViewModel {
                         break;
                 }
 
+                if (ParamIn.bData is SUNAppQRCodeDtlModel) {
+                    BPlayTranDtlData.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                    BPlayTranDtlData.wCapitalType = "C";
+                    BPlayTranDtlData.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
+                    UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                    UcCustomerVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                    BPlayTranDtlData.wCapital = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+
+                }
+
                 //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
                 if (((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST") {
                     UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
@@ -1448,6 +1470,7 @@ namespace RollsMary.BPlay.ViewModel {
 
             BPlayTranDtlData.wSourceCurrCode = BPlayTranDtlData.wRateType == 'D' ? BPlayTranDtlData.wCurrCode : BPlayTranDtlData.wSourceCurrCode;
 
+            BPlayTranDtlData.PitTranRequestRID = PitRequestRID;
 
             if (BPlayTranDtlData.wRollAmount == 0 || BPlayTranDtlData.wCapitalTemp > 0) {
                 BPlayTranDtlData.wRollAmount = (BPlayTranDtlData.wCapitalTemp ?? 0) > 0 ? BPlayTranDtlData.wCapitalTemp ?? 0 : BPlayTranDtlData.wCapital;
