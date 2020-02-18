@@ -6081,6 +6081,7 @@
                                                             Foreground="{StaticResource Brush_AgentSummary_1_Text}"
                                                             Style="{StaticResource TextStyle_Path}"
                                                             Text="{Binding wShowIDNo}"
+                                                            IsEnabled="{Binding IsIDNoEnabled}"
                                                             HorizontalAlignment="Center"
                                                         >
                                                         <TextBlock.InputBindings>

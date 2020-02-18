@@ -261,6 +261,14 @@ namespace RollsMary.Expense.ViewModel {
 
                 if (_u.wRecordCount > 0) {
                     AgentCardResult = new ObservableCollection<GetAgentCardResult>(_u.mLst);
+                    foreach (var info in AgentCardResult) {
+                        info.IsCardCodeEnabled = true;
+                        info.IsHolderCNameEnabled = true;
+                        info.IsBirthDateEnabled = true;
+                        info.IsIDNoEnabled = true;
+                        info.IsCountryCodeEnabled = true;
+                        info.IsTelNoEnabled = true;
+                    }
                     _UcPagerVM.RecordCount = AgentCardResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     if (_spvm != null) {
                         _spvm.ShowShortSearchPanel();
@@ -294,6 +302,7 @@ namespace RollsMary.Expense.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
             // Core View
             switch (pParam.bFunctionCd) {
                 case ViewModelCode.AGENTCARDDTL:
@@ -314,17 +323,29 @@ namespace RollsMary.Expense.ViewModel {
 
                 case ViewModelCode.AGENTCARDLST:
                     if (pActionType == "SHOWCARDCODE") {
-                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowCardCode = true);
+                        var selectedRecord = (GetAgentCardResult)pParam.bData;
+                        selectedRecord.wShowCardCode = selectedRecord.wCardCodeIn;
+                        selectedRecord.IsCardCodeEnabled = false;
                     } else if (pActionType == "SHOWHOLDERCNAME") {
-                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowHolderCName = true);
+                        var selectedRecord = (GetAgentCardResult)pParam.bData;
+                        selectedRecord.wShowHolderCName = selectedRecord.wHolderCName;
+                        selectedRecord.IsHolderCNameEnabled = false;
                     } else if (pActionType == "SHOWBIRTHDATE") {
-                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowBirthDate = true);
+                        var selectedRecord = (GetAgentCardResult)pParam.bData;
+                        selectedRecord.wShowBirthDate = selectedRecord.wBirthDay.ToString();
+                        selectedRecord.IsBirthDateEnabled = false;
                     } else if (pActionType == "SHOWIDNO") {
-                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowIDNo = true);
+                        var selectedRecord = (GetAgentCardResult)pParam.bData;
+                        selectedRecord.wShowIDNo = selectedRecord.wIdNo;
+                        selectedRecord.IsIDNoEnabled = false;
                     } else if (pActionType == "SHOWCOUNTRYCODE") {
-                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowCountryCode = true);
+                        var selectedRecord = (GetAgentCardResult)pParam.bData;
+                        selectedRecord.wShowCountryCode = selectedRecord.wTelCountryCode;
+                        selectedRecord.IsCountryCodeEnabled = false;
                     } else if (pActionType == "SHOWTELNO") {
-                        (from pValue in this.AgentCardResult where pValue.RowID == ((GetAgentCardResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowTelNo = true); ;
+                        var selectedRecord = (GetAgentCardResult)pParam.bData;
+                        selectedRecord.wShowTelNo = selectedRecord.wTelNo;
+                        selectedRecord.IsTelNoEnabled = false;
                     }
                     break;
             }

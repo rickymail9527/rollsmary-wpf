@@ -28,46 +28,46 @@ namespace RollsMary.Data.DataContext.ExpenseContext {
             set { _wHolderEName = value; }
         }
 
-        private bool _wIsShowCardCode = false;
+        private string __wShowCardCode = "*";
         [DataMember]
-        public bool wIsShowCardCode {
-            get { return _wIsShowCardCode; }
-            set { _wIsShowCardCode = value; }
+        public string wShowCardCode {
+            get { return __wShowCardCode ?? "*"; }
+            set { __wShowCardCode = value; }
         }
 
-        private bool _wIsShowHolderCName = false;
+        private string __wShowHolderCName = "*";
         [DataMember]
-        public bool wIsShowHolderCName {
-            get { return _wIsShowHolderCName; }
-            set { _wIsShowHolderCName = value; }
+        public string wShowHolderCName {
+            get { return __wShowHolderCName ?? "*"; }
+            set { __wShowHolderCName = value; }
         }
 
-        private bool _wIsShowBirthDate = false;
+        private string __wShowBirthDate = "*";
         [DataMember]
-        public bool wIsShowBirthDate {
-            get { return _wIsShowBirthDate; }
-            set { _wIsShowBirthDate = value; }
+        public string wShowBirthDate {
+            get { return __wShowBirthDate ?? "*"; }
+            set { __wShowBirthDate = value; }
         }
 
-        private bool _wIsShowIDNo = false;
+        private string __wShowIDNo = "*";
         [DataMember]
-        public bool wIsShowIDNo {
-            get { return _wIsShowIDNo; }
-            set { _wIsShowIDNo = value; }
+        public string wShowIDNo {
+            get { return __wShowIDNo ?? "*"; }
+            set { __wShowIDNo = value; }
         }
 
-        private bool _wIsShowCountryCode = false;
+        private string __wShowCountryCode = "*";
         [DataMember]
-        public bool wIsShowCountryCode {
-            get { return _wIsShowCountryCode; }
-            set { _wIsShowCountryCode = value; }
+        public string wShowCountryCode {
+            get { return __wShowCountryCode ?? "*"; }
+            set { __wShowCountryCode = value; }
         }
 
-        private bool _wIsShowTelNo = false;
+        private string __wShowTelNo = "*";
         [DataMember]
-        public bool wIsShowTelNo {
-            get { return _wIsShowTelNo; }
-            set { _wIsShowTelNo = value; }
+        public string wShowTelNo {
+            get { return __wShowTelNo ?? "*"; }
+            set { __wShowTelNo = value; }
         }
     }
 }

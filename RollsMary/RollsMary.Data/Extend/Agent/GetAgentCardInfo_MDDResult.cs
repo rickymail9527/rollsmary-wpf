@@ -2,18 +2,19 @@
 
 namespace RollsMary.Data.DataContext.AgentContext {
     public partial class GetAgentCardInfo_MDDResult {
-        private bool __wIsShowMemberIDNo = false;
+
+        private string __wShowIDNo = "*";
         [DataMember]
-        public bool wIsShowMemberIDNo {
-            get { return __wIsShowMemberIDNo; }
-            set { __wIsShowMemberIDNo = value; }
+        public string wShowIDNo {
+            get { return __wShowIDNo ?? "*"; }
+            set { __wShowIDNo = value; }
         }
 
-        private bool __wIsShowMemberTelNo = false;
+        private string __wShowTelNo = "*";
         [DataMember]
-        public bool wIsShowMemberTelNo {
-            get { return __wIsShowMemberTelNo; }
-            set { __wIsShowMemberTelNo = value; }
+        public string wShowTelNo {
+            get { return __wShowTelNo ?? "*"; }
+            set { __wShowTelNo = value; }
         }
 
     }

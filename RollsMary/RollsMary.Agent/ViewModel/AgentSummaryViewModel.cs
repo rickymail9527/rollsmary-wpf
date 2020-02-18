@@ -3040,8 +3040,8 @@ namespace RollsMary.Agent.ViewModel {
 
                 //AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst.Where(p => p.wStatus == 'A'));
                 AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst);//wStatus == 'A'已經放到sp裡面
-                foreach(var info in AgentCardInfoDataList)
-                {
+                foreach (var info in AgentCardInfoDataList) {
+                    info.IsIDNoEnabled = true;
                     info.IsTelNoEnabled = true;
                 }
                 _AgentCard_UcPagerVM.RecordCount = AgentCardInfoDataList.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
@@ -4781,11 +4781,13 @@ namespace RollsMary.Agent.ViewModel {
 
                 case "MEMBERCARD":
                     if (pActionType == "SHOWMEMBERIDNO" && pParam.bType == "ShowMemberIDNo") {
-                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wShowIDNo = x.wIdNo);
+                        var selectedRecord = (GetAgentCardInfoResult)pParam.bData;
+                        selectedRecord.IsIDNoEnabled = false;
+                        selectedRecord.wShowIDNo = selectedRecord.wIdNo;
                     } else if (pActionType == "SHOWMEMBERTELNO" && pParam.bType == "ShowMemberTelNo") {
                         var selectedRecord = (GetAgentCardInfoResult)pParam.bData;
                         selectedRecord.IsTelNoEnabled = false;
-                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == selectedRecord.RowID select pValue).ToList().ForEach(x => x.wShowTelNo = x.wTelNo);
+                        selectedRecord.wShowTelNo = selectedRecord.wTelNo;
                     } else {
                         __Authorized = Authorized;
 
@@ -4843,12 +4845,6 @@ namespace RollsMary.Agent.ViewModel {
                                 ShowMessage(DialogType.Warning, "戶口apps未激活");
                             }
                         }
-
-                    //if (pActionType == "SHOWMEMBERIDNO" && pParam.bType == "ShowMemberIDNo") {
-                    //    (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberIDNo = true);
-                    //} else if (pActionType == "SHOWMEMBERTELNO" && pParam.bType == "ShowMemberTelNo") {
-                    //    (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberTelNo = true);
-                    //}
 
                     break;
 

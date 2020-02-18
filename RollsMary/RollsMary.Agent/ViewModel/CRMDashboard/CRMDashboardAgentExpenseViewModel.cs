@@ -419,6 +419,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                 //AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst.Where(p => p.wStatus == 'A'));
                 AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfo_MDDResult>(_agentCardInfoListRp.wLst);//wStatus == 'A'已經放到sp裡面
+                foreach (var info in AgentCardInfoDataList) {
+                    info.IsIDNoEnabled = true;
+                    info.IsTelNoEnabled = true;
+                }
                 _AgentCard_UcPagerVM.RecordCount = AgentCardInfoDataList.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
             } finally {
                 IsMemberCardBusy = false;
@@ -468,12 +472,18 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             //        }
             //        break;
             //}
+
             switch (pFunctionCd) {
+
                 case "MEMBERCARD":
                     if (pActionType == "SHOWMEMBERIDNO") {
-                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfo_MDDResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberIDNo = true);
+                        var selectedRecord = (GetAgentCardInfo_MDDResult)pParam.bData;
+                        selectedRecord.wShowIDNo = selectedRecord.wIdNo;
+                        selectedRecord.IsIDNoEnabled = false;
                     } else if (pActionType == "SHOWMEMBERTELNO") {
-                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfo_MDDResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wIsShowMemberTelNo = true);
+                        var selectedRecord = (GetAgentCardInfo_MDDResult)pParam.bData;
+                        selectedRecord.wShowTelNo = selectedRecord.wTelNo;
+                        selectedRecord.IsTelNoEnabled = false;
                     }
                     break;
             }
