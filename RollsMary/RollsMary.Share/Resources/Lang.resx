@@ -10829,7 +10829,7 @@
     <value>未結算</value>
   </data>
   <data name="txtSettleStatusSettled" xml:space="preserve">
-    <value>已結算</value>
+    <value>已交易</value>
   </data>
   <data name="txtSettleTranInstant" xml:space="preserve">
     <value>即出數</value>

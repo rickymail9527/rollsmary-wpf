@@ -2204,11 +2204,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptAccountingLineGrpRollingResult> GetRptAccountingLineGrpRolling(string pYearMth) {
+        public List<GetRptAccountingLineGrpRollingResult> GetRptAccountingLineGrpRolling(string pYearMth, string pIncludeProgramRolling) {
             try {
                 List<GetRptAccountingLineGrpRollingResult> _return = new List<GetRptAccountingLineGrpRollingResult>();
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetRptAccountingLineGrpRolling(pYearMth).ToList();
+                    _return = _dc.GetRptAccountingLineGrpRolling(pYearMth, pIncludeProgramRolling).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
