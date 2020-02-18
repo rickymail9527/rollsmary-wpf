@@ -85,9 +85,9 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                         _ws.Cells["AG" + _rowNumStr].Value = _i.wCurrTtlRollingTel / TenK;
                         _ws.Cells["AH" + _rowNumStr].Value = _i.wCurrForeign / TenK;
                         _ws.Cells["AI" + _rowNumStr].Value = _i.wRolling_OP / TenK;
-                        _ws.Cells["AJ" + _rowNumStr].Value = _i.wCurrTtlWinLossProgram / TenK;
+                        _ws.Cells["AJ" + _rowNumStr].Value = _i.wCurrTtlRollingProgram / TenK;
                         _ws.Cells["AK" + _rowNumStr].Value = _i.wCurrTtlWinLoss / TenK;
-                        _ws.Cells["AL" + _rowNumStr].Value = _i.wCurrTtlRollingProgram / TenK;
+                        _ws.Cells["AL" + _rowNumStr].Value = _i.wCurrTtlWinLossProgram / TenK;
                         _ws.Cells["AM" + _rowNumStr].Value = _i.wTtlWinLoss_last / TenK;
                         _ws.Cells["AN" + _rowNumStr].Value = _i.wTtlWinLoss_last2 / TenK;
                         _ws.Cells["AO" + _rowNumStr].Value = _i.wTtlWinLoss_last3 / TenK;
