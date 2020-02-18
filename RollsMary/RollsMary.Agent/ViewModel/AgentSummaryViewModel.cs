@@ -3040,6 +3040,10 @@ namespace RollsMary.Agent.ViewModel {
 
                 //AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst.Where(p => p.wStatus == 'A'));
                 AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst);//wStatus == 'A'已經放到sp裡面
+                foreach(var info in AgentCardInfoDataList)
+                {
+                    info.IsTelNoEnabled = true;
+                }
                 _AgentCard_UcPagerVM.RecordCount = AgentCardInfoDataList.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
             } finally {
                 IsMemberCardBusy = false;
@@ -4779,7 +4783,9 @@ namespace RollsMary.Agent.ViewModel {
                     if (pActionType == "SHOWMEMBERIDNO" && pParam.bType == "ShowMemberIDNo") {
                         (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wShowIDNo = x.wIdNo);
                     } else if (pActionType == "SHOWMEMBERTELNO" && pParam.bType == "ShowMemberTelNo") {
-                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == ((GetAgentCardInfoResult)pParam.bData).RowID select pValue).ToList().ForEach(x => x.wShowTelNo = x.wTelNo);
+                        var selectedRecord = (GetAgentCardInfoResult)pParam.bData;
+                        selectedRecord.IsTelNoEnabled = false;
+                        (from pValue in this.AgentCardInfoDataList where pValue.RowID == selectedRecord.RowID select pValue).ToList().ForEach(x => x.wShowTelNo = x.wTelNo);
                     } else {
                         __Authorized = Authorized;
 

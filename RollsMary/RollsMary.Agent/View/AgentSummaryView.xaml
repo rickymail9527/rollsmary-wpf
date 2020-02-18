@@ -6115,6 +6115,7 @@
                                                             Foreground="{StaticResource Brush_AgentSummary_1_Text}"
                                                             Style="{StaticResource TextStyle_Path}"
                                                             Text="{Binding wShowTelNo}"
+                                                            IsEnabled="{Binding IsTelNoEnabled}"
                                                             HorizontalAlignment="Center"
                                                         >
                                                         <TextBlock.InputBindings>
