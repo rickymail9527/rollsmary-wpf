@@ -203,23 +203,21 @@ namespace RollsMary.Agent.ViewModel {
             string errorMessage = "";
             bool noBindingMobileSunApps = false;
 
-            foreach (var item in UcTelVM.TelData)
-            {
-                    SMSTelModel _stm = new SMSTelModel();
-                    _stm = item as SMSTelModel;
+            foreach (var item in UcTelVM.TelData) {
+                SMSTelModel _stm = new SMSTelModel();
+                _stm = item as SMSTelModel;
 
-                    if (UcTelInputVM.InputDataList.Where(a => (a.wDialCode == _stm.wDialCode) && (a.wTel == _stm.wTel)).Count() == 0)
-                    {
+                if (UcTelInputVM.InputDataList.Where(a => (a.wDialCode == _stm.wDialCode) && (a.wTel == _stm.wTel)).Count() == 0) {
                     noBindingMobileSunApps = true;
-                        errorMessage += errorMessage == "" ? ("(+" + _stm.wDialCode + ")" + _stm.wTel) : (";(+" + _stm.wDialCode + ")" + _stm.wTel);
-                    }
+                    errorMessage += errorMessage == "" ? ("(+" + _stm.wDialCode + ")" + _stm.wTel) : (";(+" + _stm.wDialCode + ")" + _stm.wTel);
+                }
             }
 
-            if (noBindingMobileSunApps)
-            {
-                ShowMessage(DialogType.Error, Lang.global_txtTel + errorMessage + Lang.txtIsNotBindingMobileSunApps );
-                return false;
-            }
+            //if (noBindingMobileSunApps)
+            //{
+            //    ShowMessage(DialogType.Error, Lang.global_txtTel + errorMessage + Lang.txtIsNotBindingMobileSunApps );
+            //    return false;
+            //}
 
 
             if (AgentDtlResult == null || OverseasAreaList == null) {
