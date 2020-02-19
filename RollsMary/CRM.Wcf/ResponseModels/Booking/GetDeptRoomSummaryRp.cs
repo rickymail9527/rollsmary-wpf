@@ -27,7 +27,25 @@ namespace CRM.Wcf.ResponseModels.Booking {
         public int wUnCompletedQty { get; set; }
 
         [DataMember]
-        public int wUnGetKeyQty { get; set; }
+        public int wPendingQty { get; set; }
+
+        [DataMember]
+        public int wTUnFollowedQty { get; set; }
+
+        [DataMember]
+        public int wTUnCompletedQty { get; set; }
+
+        [DataMember]
+        public int wTPendingQty { get; set; }
+
+        [DataMember]
+        public int wPUnFollowedQty { get; set; }
+
+        [DataMember]
+        public int wPUnCompletedQty { get; set; }
+
+        [DataMember]
+        public int wPPendingQty { get; set; }
     }
 
     [DataContract]

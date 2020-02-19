@@ -1587,7 +1587,13 @@ namespace CRM.Wcf.Services {
                 if (_result != null) {
                     _rp.wUnFollowedQty = _result.wUnFollowedQty;
                     _rp.wUnCompletedQty = _result.wUnCompletedQty;
-                    _rp.wUnGetKeyQty = _result.wUnGetKeyQty;
+                    _rp.wPendingQty = _result.wPendingQty;
+                    _rp.wTUnFollowedQty = _result.wTUnFollowedQty;
+                    _rp.wTUnCompletedQty = _result.wTUnCompletedQty;
+                    _rp.wTPendingQty = _result.wTPendingQty;
+                    _rp.wPUnFollowedQty = _result.wPUnFollowedQty;
+                    _rp.wPUnCompletedQty = _result.wPUnCompletedQty;
+                    _rp.wPPendingQty = _result.wPPendingQty;
                 }
 
                 _rp.msg = _msg;

@@ -1560,13 +1560,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<GetDeptRequestRoomLstByAgentCodeResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptReqRoomSummary")]
-		public ISingleResult<GetDeptReqRoomSummaryResult> GetDeptReqRoomSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFilterXML)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFilterXML);
-			return ((ISingleResult<GetDeptReqRoomSummaryResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetCashTransfer")]
 		public ISingleResult<SetCashTransferResult> SetCashTransfer(
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, 
@@ -2014,6 +2007,13 @@ namespace CRM.Data.DataContext.BookingDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<GetProgramAgentLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptReqRoomSummary")]
+		public ISingleResult<GetDeptReqRoomSummaryResult> GetDeptReqRoomSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFilterXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFilterXML);
+			return ((ISingleResult<GetDeptReqRoomSummaryResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -67901,68 +67901,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetDeptReqRoomSummaryResult
-	{
-		
-		private int _wUnFollowedQty;
-		
-		private int _wUnCompletedQty;
-		
-		private int _wUnGetKeyQty;
-		
-		public GetDeptReqRoomSummaryResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnFollowedQty", DbType="Int NOT NULL")]
-		public int wUnFollowedQty
-		{
-			get
-			{
-				return this._wUnFollowedQty;
-			}
-			set
-			{
-				if ((this._wUnFollowedQty != value))
-				{
-					this._wUnFollowedQty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnCompletedQty", DbType="Int NOT NULL")]
-		public int wUnCompletedQty
-		{
-			get
-			{
-				return this._wUnCompletedQty;
-			}
-			set
-			{
-				if ((this._wUnCompletedQty != value))
-				{
-					this._wUnCompletedQty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnGetKeyQty", DbType="Int NOT NULL")]
-		public int wUnGetKeyQty
-		{
-			get
-			{
-				return this._wUnGetKeyQty;
-			}
-			set
-			{
-				if ((this._wUnGetKeyQty != value))
-				{
-					this._wUnGetKeyQty = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SetCashTransferResult
 	{
 		
@@ -89896,6 +89834,176 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wLocation != value))
 				{
 					this._wLocation = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDeptReqRoomSummaryResult
+	{
+		
+		private int _wUnFollowedQty;
+		
+		private int _wUnCompletedQty;
+		
+		private int _wPendingQty;
+		
+		private int _wTUnFollowedQty;
+		
+		private int _wTUnCompletedQty;
+		
+		private int _wTPendingQty;
+		
+		private int _wPUnFollowedQty;
+		
+		private int _wPUnCompletedQty;
+		
+		private int _wPPendingQty;
+		
+		public GetDeptReqRoomSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnFollowedQty", DbType="Int NOT NULL")]
+		public int wUnFollowedQty
+		{
+			get
+			{
+				return this._wUnFollowedQty;
+			}
+			set
+			{
+				if ((this._wUnFollowedQty != value))
+				{
+					this._wUnFollowedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnCompletedQty", DbType="Int NOT NULL")]
+		public int wUnCompletedQty
+		{
+			get
+			{
+				return this._wUnCompletedQty;
+			}
+			set
+			{
+				if ((this._wUnCompletedQty != value))
+				{
+					this._wUnCompletedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPendingQty", DbType="Int NOT NULL")]
+		public int wPendingQty
+		{
+			get
+			{
+				return this._wPendingQty;
+			}
+			set
+			{
+				if ((this._wPendingQty != value))
+				{
+					this._wPendingQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTUnFollowedQty", DbType="Int NOT NULL")]
+		public int wTUnFollowedQty
+		{
+			get
+			{
+				return this._wTUnFollowedQty;
+			}
+			set
+			{
+				if ((this._wTUnFollowedQty != value))
+				{
+					this._wTUnFollowedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTUnCompletedQty", DbType="Int NOT NULL")]
+		public int wTUnCompletedQty
+		{
+			get
+			{
+				return this._wTUnCompletedQty;
+			}
+			set
+			{
+				if ((this._wTUnCompletedQty != value))
+				{
+					this._wTUnCompletedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTPendingQty", DbType="Int NOT NULL")]
+		public int wTPendingQty
+		{
+			get
+			{
+				return this._wTPendingQty;
+			}
+			set
+			{
+				if ((this._wTPendingQty != value))
+				{
+					this._wTPendingQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPUnFollowedQty", DbType="Int NOT NULL")]
+		public int wPUnFollowedQty
+		{
+			get
+			{
+				return this._wPUnFollowedQty;
+			}
+			set
+			{
+				if ((this._wPUnFollowedQty != value))
+				{
+					this._wPUnFollowedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPUnCompletedQty", DbType="Int NOT NULL")]
+		public int wPUnCompletedQty
+		{
+			get
+			{
+				return this._wPUnCompletedQty;
+			}
+			set
+			{
+				if ((this._wPUnCompletedQty != value))
+				{
+					this._wPUnCompletedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPendingQty", DbType="Int NOT NULL")]
+		public int wPPendingQty
+		{
+			get
+			{
+				return this._wPPendingQty;
+			}
+			set
+			{
+				if ((this._wPPendingQty != value))
+				{
+					this._wPPendingQty = value;
 				}
 			}
 		}

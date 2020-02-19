@@ -10858,7 +10858,7 @@ namespace CRM.Booking.BookingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Booking.BookingService.SetDeptRequsetRoomResult[] pSetDeptReqRoomModelField;
+        private CRM.Booking.BookingService.SetDeptRequsetRoomResult pDeptReqRoomField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -10871,14 +10871,14 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Booking.BookingService.SetDeptRequsetRoomResult[] pSetDeptReqRoomModel {
+        public CRM.Booking.BookingService.SetDeptRequsetRoomResult pDeptReqRoom {
             get {
-                return this.pSetDeptReqRoomModelField;
+                return this.pDeptReqRoomField;
             }
             set {
-                if ((object.ReferenceEquals(this.pSetDeptReqRoomModelField, value) != true)) {
-                    this.pSetDeptReqRoomModelField = value;
-                    this.RaisePropertyChanged("pSetDeptReqRoomModel");
+                if ((object.ReferenceEquals(this.pDeptReqRoomField, value) != true)) {
+                    this.pDeptReqRoomField = value;
+                    this.RaisePropertyChanged("pDeptReqRoom");
                 }
             }
         }
@@ -56502,13 +56502,101 @@ namespace CRM.Booking.BookingService {
     public partial class GetDeptReqRoomSummaryRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wPPendingQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wPUnCompletedQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wPUnFollowedQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wPendingQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wTPendingQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wTUnCompletedQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wTUnFollowedQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wUnCompletedQtyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wUnFollowedQtyField;
         
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wUnGetKeyQtyField;
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wPPendingQty {
+            get {
+                return this.wPPendingQtyField;
+            }
+            set {
+                this.wPPendingQtyField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wPUnCompletedQty {
+            get {
+                return this.wPUnCompletedQtyField;
+            }
+            set {
+                this.wPUnCompletedQtyField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wPUnFollowedQty {
+            get {
+                return this.wPUnFollowedQtyField;
+            }
+            set {
+                this.wPUnFollowedQtyField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wPendingQty {
+            get {
+                return this.wPendingQtyField;
+            }
+            set {
+                this.wPendingQtyField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wTPendingQty {
+            get {
+                return this.wTPendingQtyField;
+            }
+            set {
+                this.wTPendingQtyField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wTUnCompletedQty {
+            get {
+                return this.wTUnCompletedQtyField;
+            }
+            set {
+                this.wTUnCompletedQtyField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wTUnFollowedQty {
+            get {
+                return this.wTUnFollowedQtyField;
+            }
+            set {
+                this.wTUnFollowedQtyField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int wUnCompletedQty {
@@ -56527,16 +56615,6 @@ namespace CRM.Booking.BookingService {
             }
             set {
                 this.wUnFollowedQtyField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wUnGetKeyQty {
-            get {
-                return this.wUnGetKeyQtyField;
-            }
-            set {
-                this.wUnGetKeyQtyField = value;
             }
         }
     }

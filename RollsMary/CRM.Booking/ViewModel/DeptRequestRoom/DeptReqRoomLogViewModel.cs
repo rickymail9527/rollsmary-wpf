@@ -26,7 +26,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         // 當前選中的訂房備註（保存、刪除需要用，Click界面保存、刪除Button會傳參數過來）
         public DeptRoomLogModel SelectedDeptRoomLog { get; set; }
 
-        private static ReadOnlyCollection<Option> __requestStatusLst;
+        private ReadOnlyCollection<Option> __requestStatusLst;
         public ReadOnlyCollection<Option> RequestStatusLst {
             get { return __requestStatusLst ?? (__requestStatusLst = DeptRoomOptions.GetRequestStatusLst(false)); }
         }

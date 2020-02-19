@@ -13,9 +13,9 @@ using System.Windows.Input;
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public abstract class DeptRoomBase : MvvmObserver {
         // 默認地區
-        protected static string DefaultRegion { get; } = "MFM";
+        protected readonly string DefaultRegion = "MFM";
 
-        protected static IBookingRepository Repository { get; } = new BookingRepository();
+        protected readonly IBookingRepository Repository = new BookingRepository();
 
         // 界面加载完成
         private static bool __isLoaded;
@@ -93,7 +93,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private static string __selectedCalendarView;
         public virtual string SelectedCalendarView {
             get { return __selectedCalendarView; }
-            set { this.SetValue(ref __selectedCalendarView, value, !string.IsNullOrWhiteSpace(value)); }
+            set { this.SetValue(ref __selectedCalendarView, value); }
         }
 
         // 是否顯房額/日曆
@@ -171,12 +171,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         protected virtual void OnUnloaded() {
+            base.Cleanup();
+        }
+
+        public override void Cleanup() {
             __isLoaded = false;
+            __deptCd = null;
             __loginDept = null;
             __workflowDept = null;
             __selectedCalendarView = null;
-
-            base.Cleanup();
         }
     }
 }

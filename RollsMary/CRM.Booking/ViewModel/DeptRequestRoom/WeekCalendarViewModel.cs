@@ -18,13 +18,13 @@ using System.Windows.Controls;
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class WeekCalendarViewModel : DeptRoomBase {
         #region PROPERTY
+        public long SelectedEventRid { get; set; }
+
         // 房數列表篩選條件
         public Filter RoomFilterVM { get; } = new Filter();
 
         // 房額總數列表篩選條件
         public Filter HotelFilterVM { get; } = new Filter();
-
-        public long SelectedEventRid { get; set; }
 
         // 房數列表一個禮拜（8列數據，第一列行頭，7列日期）
         public WeekDay<HotelRoomModel, HotelRoomModel>[] RoomWeekDateLst { get; } = new[] {
@@ -136,8 +136,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     case nameof(region.SelectedItem):
                         var hotel = this.RoomFilterVM["Hotel"] as AutoCompleteTextBoxFilterItem;
                         if (hotel != null) {
-                            var regionCd = region.SelectedItem?.Key;
-                            hotel.ItemsSource = DeptRoomOptions.GetHotelLst(regionCd, false, true);
+                            hotel.ItemsSource = DeptRoomOptions.GetHotelLst(region.SelectedItem?.Key, false, true);
                             hotel.SelectedItem = null;
                         }
                         break;
@@ -256,7 +255,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         #region Load Data
         private void LoadData() {
-            this.NotifyPropertyChanged("WeekCalendarSummary");
+            this.NotifyPropertyChanged("LoadWeekCalendarSummary");
         }
 
         // SignalR
@@ -284,13 +283,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             })() : null;
         }
 
-        public void LoadWeekCalendarSummaryCallback(GetDeptRoomWeekCalendarSummaryRp rp) {
-            if (rp?.wLst?.Length > 0) {
+        public void LoadWeekCalendarSummaryCallback(GetDeptRoomWeekCalendarSummaryRp _rp) {
+            if (_rp?.wLst?.Length > 0) {
                 var _hotelRID = (this.RoomFilterVM["Hotel"] as AutoCompleteTextBoxFilterItem).SelectedItem?.KeyID ?? 0;
 
                 this.RoomWeekDateLst.Foreach(item => {
                     // 房數列表
-                    var _lst = rp.wLst.Where(x => x.wType == "HotelRoom" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
+                    var _lst = _rp.wLst.Where(x => x.wType == "HotelRoom" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
                         HotelRID = _hotelRID,
                         RowID = x.RowID,
                         Code = x.wCode,
@@ -311,7 +310,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 });
 
                 this.HotelWeekDateLst.Foreach(item => {
-                    var _lst = rp.wLst.Where(x => x.wType == "Hotel" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
+                    var _lst = _rp.wLst.Where(x => x.wType == "Hotel" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
                         RowID = x.RowID,
                         Code = x.wCode,
                         Name = x.wName,

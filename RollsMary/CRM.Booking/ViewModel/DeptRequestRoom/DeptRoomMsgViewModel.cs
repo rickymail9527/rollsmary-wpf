@@ -37,7 +37,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         // 戶口身份
-        private static ReadOnlyCollection<Option> __agentIdentityLst;
+        private ReadOnlyCollection<Option> __agentIdentityLst;
         public ReadOnlyCollection<Option> AgentIdentityLst {
             get { return __agentIdentityLst ?? (__agentIdentityLst = DeptRoomOptions.GetAgentIdentityTypeLst()); }
         }
@@ -55,13 +55,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         // 需求狀態
-        private static ReadOnlyCollection<Option> __respStatusLst;
+        private ReadOnlyCollection<Option> __respStatusLst;
         public ReadOnlyCollection<Option> RespStatusLst {
             get { return __respStatusLst ?? (__respStatusLst = DeptRoomOptions.GetRequestStatusLst(false)); }
         }
 
         // 部門狀態
-        private static ReadOnlyCollection<Option> __deptStatusLst;
+        private ReadOnlyCollection<Option> __deptStatusLst;
         public ReadOnlyCollection<Option> DeptStatusLst {
             get { return __deptStatusLst ?? (__deptStatusLst = DeptRoomOptions.GetDeptStatusLst(false)); }
         }

@@ -47,7 +47,7 @@ namespace CRM.Booking.ViewModels {
                     __weekCalendarVM = new WeekCalendarViewModel();
                     __weekCalendarVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
-                            case "WeekCalendarSummary":
+                            case "LoadWeekCalendarSummary":
                                 this.LoadDeptRoomSummary(null, null, null, __weekCalendarVM.GetWeekCalendarSummaryRt());
                                 break;
                         }
@@ -194,7 +194,13 @@ namespace CRM.Booking.ViewModels {
 
         #region OVERRIDE
         public override void Run_ExportCommand() {
-            this.RoomRequestVM.ExportRpt(this.SelectedDept.Title);
+            this.ExportRpt();
+        }
+
+        private async void ExportRpt() {
+            this.IsBusy = true;
+            await this.RoomRequestVM.ExportRpt(this.SelectedDept.Title);
+            this.IsBusy = false;
         }
         #endregion
 
@@ -231,6 +237,8 @@ namespace CRM.Booking.ViewModels {
 
         public void RefreshDataButton_Click(object sender, RoutedEventArgs e) {
             this.RoomRequestVM.LoadData();
+
+            this.LoadDeptRoomSummary(this.RoomRequestVM.GetSummaryRt(), this.RoomRequestSummaryVM.GetSummaryLstRt(), this.CalendarVM.GetCalendarSummaryRt(), this.WeekCalendarVM.GetWeekCalendarSummaryRt());
         }
         #endregion
 
@@ -259,7 +267,7 @@ namespace CRM.Booking.ViewModels {
                 case "Saved_Command":
                     // 如果SignalR連接上，由SignalR推送Update數據
                     if (!SysInfo.SignalRConnected) {
-
+                        this.LoadDeptRoomSummary(this.RoomRequestVM.GetSummaryRt(), this.RoomRequestSummaryVM.GetSummaryLstRt(), this.CalendarVM.GetCalendarSummaryRt(), this.WeekCalendarVM.GetWeekCalendarSummaryRt());
                     }
                     break;
             }
@@ -269,7 +277,6 @@ namespace CRM.Booking.ViewModels {
             // 如果SignalR連接上，由SignalR推送Update數據
             if (!SysInfo.SignalRConnected) {
                 this.RoomRequestVM.LoadData(roomReqRid, false);
-
             }
         }
 
@@ -284,7 +291,7 @@ namespace CRM.Booking.ViewModels {
         }
 
         private void OnDeptRoomDataChanged(Tuple<string, string> message) {
-            if (message != null && !__isSignalRBusy) {
+            if (message != null) {
                 var _queryName = message.Item1;
                 var _changedData = message.Item2;
 
@@ -309,16 +316,10 @@ namespace CRM.Booking.ViewModels {
             }
         }
 
-        private void UpdateCalendarAndSummary() {
-            Application.Current.Dispatcher.Invoke(() => {
-
-            });
-        }
-
         private void UpdateCalendarAndSummary(DateTime[] pChangeDateLst) {
-            if (pChangeDateLst?.Length > 0) {
+            if (pChangeDateLst?.Length > 0 && !this.__isSignalRBusy) {
                 Application.Current.Dispatcher.Invoke(() => {
-
+                    this.LoadDeptRoomSummary(this.RoomRequestVM.GetSummaryRt(), this.RoomRequestSummaryVM.GetSummaryLstRt(pChangeDateLst), this.CalendarVM.GetCalendarSummaryRt(pChangeDateLst), this.WeekCalendarVM.GetWeekCalendarSummaryRt(pChangeDateLst));
                 });
             }
         }
@@ -326,10 +327,7 @@ namespace CRM.Booking.ViewModels {
         private void UpdateRoomRequest(long[] pDeptReqRoomRidLst) {
             if (pDeptReqRoomRidLst?.Length > 0) {
                 Application.Current.Dispatcher.Invoke(() => {
-                    foreach (var rowid in pDeptReqRoomRidLst.Where(id => id > 0).Distinct())
-                        this.RoomRequestVM.LoadData(rowid, true);
-
-
+                    pDeptReqRoomRidLst.Where(id => id > 0).Distinct().Foreach(rowid => this.RoomRequestVM.LoadData(rowid, true));
                 });
             }
         }
@@ -352,6 +350,8 @@ namespace CRM.Booking.ViewModels {
 
         private async void LoadDeptRoomSummary(GetDeptReqRoomSummaryRt pSummaryRt, GetDeptRoomRequestSummaryLstRt pSummaryLstRt, GetDeptRoomCalendarSummaryRt pCalendarSummaryRt, GetDeptRoomWeekCalendarSummaryRt pWeekSummaryRt) {
             try {
+                this.__isSignalRBusy = true;
+
                 if (pSummaryRt != null || pSummaryLstRt != null || pCalendarSummaryRt != null || pWeekSummaryRt != null) {
                     this.CalendarVM.IsBusy = pCalendarSummaryRt != null && !this.IsBusy;
                     this.WeekCalendarVM.IsBusy = pWeekSummaryRt != null && !this.IsBusy;
@@ -370,10 +370,12 @@ namespace CRM.Booking.ViewModels {
                     this.CalendarVM.LoadCalendarSummaryCallback(_rp?.CalendarSummaryRp);
                     this.WeekCalendarVM.LoadWeekCalendarSummaryCallback(_rp?.WeekSummaryRp);
                     this.RoomRequestSummaryVM.LoadSummaryLstCallback(_rp?.SummaryLstRp);
+                    this.RoomRequestVM.LoadDeptReqRoomSummaryCallback(_rp?.SummaryRp);
                 }
             } catch {
 
             } finally {
+                this.__isSignalRBusy = false;
                 this.CalendarVM.IsBusy = false;
                 this.WeekCalendarVM.IsBusy = false;
                 this.RoomRequestSummaryVM.IsBusy = false;

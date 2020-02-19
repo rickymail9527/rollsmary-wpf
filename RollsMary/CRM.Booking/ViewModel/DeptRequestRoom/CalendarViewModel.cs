@@ -99,8 +99,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void LoadCalendarSummaryCallback(GetDeptRoomCalendarSummaryRp _rp) {
-            if (!(_rp?.wLst?.Length > 0)) return;
-
             var _eventLst = DeptRoomOptions.Get()?.Options?.wEventLst;
 
             this.CalendarDateLst?.Foreach(date => {
@@ -110,14 +108,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     date.Schedule = _schedule;
                 }
 
-                var _room = _rp.wLst.FirstOrDefault(item => item.wDate == date.Date);
-                if (_room != null) {
-                    _schedule.AllotmentQty = _room.wAllotmentQty;
-                    _schedule.RequestQty = _room.wRequestQty;
-                    _schedule.CompletedQty = _room.wCompletedQty;
-                    _schedule.QueueQty = _room.wQueueQty;
-                    _schedule.NewRequestQty = _room.wNewRequestQty;
-                }
+                var _room = _rp?.wLst?.FirstOrDefault(item => item.wDate == date.Date);
+                _schedule.AllotmentQty = _room?.wAllotmentQty ?? 0;
+                _schedule.RequestQty = _room?.wRequestQty ?? 0;
+                _schedule.CompletedQty = _room?.wCompletedQty ?? 0;
+                _schedule.QueueQty = _room?.wQueueQty ?? 0;
+                _schedule.NewRequestQty = _room?.wNewRequestQty ?? 0;
 
                 _schedule.SpecialDayLst = new ObservableCollection<SpecialDayModel>();
                 var _lst = _eventLst?.Where(item => date.Date >= item.wStartDate.Date && date.Date <= item.wEndDate.Date);

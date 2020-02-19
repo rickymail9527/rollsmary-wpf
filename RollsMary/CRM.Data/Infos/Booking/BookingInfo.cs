@@ -3200,8 +3200,8 @@ namespace CRM.Data.Infos.Booking {
             var _msg = string.Empty;
 
             XElement _xml = null;
-            if (pRt.pSetDeptReqRoomModel?.Count > 0)
-                _xml = XElement.Parse(Transform.ToXML(pRt.pSetDeptReqRoomModel).InnerXml);
+            if (pRt.pDeptReqRoom != null)
+                _xml = XElement.Parse(Transform.ToXML(new List<SetDeptRequsetRoomResult> { pRt.pDeptReqRoom }).InnerXml);
 
             var _lst = this.CRM_Set(_dc => _dc.SetDeptRequsetRoom(
                 _xml,

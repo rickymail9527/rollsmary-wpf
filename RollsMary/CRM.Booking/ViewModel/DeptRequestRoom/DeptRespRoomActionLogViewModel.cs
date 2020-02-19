@@ -19,13 +19,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private long DeptRespRoomRID { get; }
 
         // 部門狀態
-        private static ReadOnlyCollection<Option> __deptStatusLst;
+        private ReadOnlyCollection<Option> __deptStatusLst;
         public ReadOnlyCollection<Option> DeptStatusLst {
             get { return __deptStatusLst ?? (__deptStatusLst = DeptRoomOptions.GetDeptStatusLst(false)); }
         }
 
         // 需求狀態
-        private static ReadOnlyCollection<Option> __respStatusLst;
+        private ReadOnlyCollection<Option> __respStatusLst;
         public ReadOnlyCollection<Option> RespStatusLst {
             get { return __respStatusLst ?? (__respStatusLst = DeptRoomOptions.GetRequestStatusLst(false)); }
         }
@@ -91,8 +91,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } else {
-                if (_rp != null)
+                if (_rp != null) {
                     ShowMessage(DialogType.Error, _rp.msg);
+                }
             }
         }
     }
