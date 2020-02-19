@@ -110,12 +110,12 @@ namespace RollsMary.Agent.ViewModel {
                     _spvm.UcDateTimePeriod2VM.txtDate = Lang.wBirthDate;
                     _spvm.UcCompanyVM.IsShowAllCompany = true;
                     //戶口號碼，姓名，電話
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.wAgentCode });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 9, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.global_txtName });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 10, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.wNickName });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text4, pSeq = 11, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.global_txtTel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.wAgentCode });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 9, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.global_txtName });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 10, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.wNickName });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text4, pSeq = 11, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.global_txtTel });
                     //ID
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text5, pSeq = 12, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.global_txtIDNo });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text5, pSeq = 12, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.global_txtIDNo });
 
                     _spvm.UcCompanyVM.IsShowAllLocation = _spvm.UcCompanyVM.IsShowComp = _spvm.UcCompanyVM.IsShowCurrCode = _spvm.UcCompanyVM.IsShowLocation = false;
                     _spvm.UcCompanyVM.IsShowDropDownComp = true;
