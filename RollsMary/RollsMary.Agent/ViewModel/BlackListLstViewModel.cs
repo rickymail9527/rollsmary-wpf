@@ -33,7 +33,7 @@ namespace RollsMary.Agent.ViewModel {
             base.Set_ViewModel();
         }
         public override void Preload() {
-            Run_Base_Command(CommandLst.SearchCommand);
+            //Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -53,7 +53,7 @@ namespace RollsMary.Agent.ViewModel {
                 _isValid = true;
             }
 
-            if ((_spvm.UcDateTimePeriodVM.wFmDate != null && _spvm.UcDateTimePeriodVM.wToDate != null) || (_spvm.UcDateTimePeriod2VM.wFmDate != null && _spvm.UcDateTimePeriod2VM.wToDate != null)) {
+            if ((_spvm.UcDateTimePeriodVM.wFmDate != null || _spvm.UcDateTimePeriodVM.wToDate != null) || (_spvm.UcDateTimePeriod2VM.wFmDate != null || _spvm.UcDateTimePeriod2VM.wToDate != null)) {
                 _isValid = true;
             }
 
