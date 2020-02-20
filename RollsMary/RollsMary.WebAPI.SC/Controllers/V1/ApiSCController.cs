@@ -2099,13 +2099,34 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         break;
                                     case "RESERVATION_IVR":
                                         #region RESERVATION_IVR
-                                        _rtn.wStatus = "OK";
-                                        _rtn.wStatusMsg = "Password OK";
-                                        _rtn.wMsgNo = 0;
-                                        _rtn.wSuccess = true;
-                                        _rtn.wMsg = "Success";
 
-                                        _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        _webApiInfo.SetPitTranRequestApi_IVR(new SetPitTranRequestApi_IVRRt() {
+                                            pUUID = _requestData.guid,
+                                            pRequestID = _rp.wRequestID,
+                                            pAgentCodeIn_Auth = (string.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth),
+                                            pIVRPWD = _IVRPassword
+                                        }
+                                        , ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                        if (_apiDone_ErrCode != 0) {
+                                            _rtn.wStatus = "RESERVATION_IVR Failed";
+                                            _rtn.wStatusMsg = "All Password OK But RESERVATION_IVR Failed";
+                                            _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                            _rtn.wSuccess = false;
+                                            _rtn.wMsg += _apiDone_ErrMsg;
+                                            _isValid = false;
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            return _rtn;
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "RESERVATION_IVR OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
                                         #endregion
                                         break;
                                 }
