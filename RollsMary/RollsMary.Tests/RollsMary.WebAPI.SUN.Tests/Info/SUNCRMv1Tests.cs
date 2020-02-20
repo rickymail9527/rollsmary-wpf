@@ -368,7 +368,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentcodeInLstModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
-                               // _result = new AgentcodeInLstModel();
+                                // _result = new AgentcodeInLstModel();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2052,7 +2052,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetEventRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -2111,7 +2111,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetGiftRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -2170,7 +2170,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetGiftOptionListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 

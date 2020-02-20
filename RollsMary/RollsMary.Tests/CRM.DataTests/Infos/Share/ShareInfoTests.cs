@@ -28,7 +28,7 @@ namespace CRM.Data.Infos.Share.Tests {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM");
             RollsMary.UnitTest.Data.Repository.InitRepository("ROLLSMARY");
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Share");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Share", "CRM");
 
             if (__info == null)
                 __info = new ShareInfo();

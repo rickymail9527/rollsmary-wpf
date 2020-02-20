@@ -56,7 +56,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetStaffRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -77,7 +77,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetStaffRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetStaffRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -243,7 +244,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetStaffRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -264,7 +265,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetStaffRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetStaffRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -302,7 +304,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetCountryListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -323,7 +325,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCountryListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCountryListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -361,7 +364,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetCompListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -382,7 +385,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCompListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCompListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -420,7 +424,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetCountryListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -441,7 +445,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCountryListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCountryListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -479,7 +484,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetCountryListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -500,7 +505,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCountryListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCountryListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -538,7 +544,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetLookupListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -559,7 +565,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLookupListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLookupListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -597,7 +604,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetLookupListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -618,7 +625,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLookupListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLookupListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -656,7 +664,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetStaffRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -677,7 +685,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetStaffRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetStaffRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -773,7 +782,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<AgentRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -794,7 +803,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -832,7 +842,7 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<AgentDtlRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -853,7 +863,8 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentDtlRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentDtlRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";

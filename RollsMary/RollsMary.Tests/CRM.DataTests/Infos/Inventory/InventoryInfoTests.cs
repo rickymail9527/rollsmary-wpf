@@ -26,7 +26,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
         public void Setup() {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM");
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Inventory");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Inventory", "CRM");
 
             if (__info == null)
                 __info = new InventoryInfo();

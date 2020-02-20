@@ -11735,8 +11735,11 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<LIMO_GetCustomerProfileResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                            _t.wInputJson = _t.wInputJson.Replace("<<CurStartDate>>", DateTime.Now.AddHours(-1).ToString("yyyy-MM-dd hh:mm:ss"));
+                            _t.wInputJson = _t.wInputJson.Replace("<<CurEndDate>>", DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss"));
                             _rtnList = __info.LIMO_GetCustomerProfile(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileRt>(_t.wInputJson), ref _rtnMsg);
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(LIMO_GetCustomerProfileResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

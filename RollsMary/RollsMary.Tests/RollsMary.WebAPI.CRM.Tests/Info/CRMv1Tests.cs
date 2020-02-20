@@ -63,7 +63,7 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
                         _rtnList = new List<CRM_AgentSummaryLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new CRM_AgentSummaryLst();
+                                //_result = new CRM_AgentSummaryLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -124,7 +124,7 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
                         _rtnList = new List<CRM_AgentExpDrinkLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new CRM_AgentExpDrinkLst();
+                                //_result = new CRM_AgentExpDrinkLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -185,7 +185,7 @@ namespace RollsMary.WebAPI.CRM.Info.Tests {
                         _rtnList = new List<CRM_AgentBalRollingMthLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new CRM_AgentBalRollingMthLst();
+                                //_result = new CRM_AgentBalRollingMthLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);

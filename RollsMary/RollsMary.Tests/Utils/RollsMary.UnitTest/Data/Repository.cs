@@ -84,19 +84,18 @@ namespace RollsMary.UnitTest.Data {
             //set { __testEnvironment = value; }
         }
 
-        public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string projectName = "UNITTEST") {
+        public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string pDBName = "ROLLSMARY", string projectName = "UNITTEST") {
+            string _spName = (pDBName == "ROLLSMARY") ? "RollsmarySpq.GetUnitTest_Rm" : "CrmSpq.GetUnitTest_Crm";
             List<TestCaseModel> _rsltList = new List<TestCaseModel>();
 
             using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
-                using (SqlCommand _sqlCmd = new SqlCommand()) {
-                    _sqlCmd.Connection = _sqlConn;
+                using (SqlCommand _sqlCmd = new SqlCommand(_spName, _sqlConn)) {
+                    _sqlCmd.CommandType = CommandType.StoredProcedure;
+                    _sqlCmd.Parameters.AddWithValue("@pEnvironment", __testEnvironment);
+                    _sqlCmd.Parameters.AddWithValue("@pModule", module);
 
                     if (_sqlCmd.Connection.State != ConnectionState.Open)
                         _sqlCmd.Connection.Open();
-
-                    _sqlCmd.CommandType = CommandType.Text;
-                    _sqlCmd.CommandText = "SELECT * FROM " + __tableNameStr + " WHERE wModule = '" + module + "' AND wEnvironment IN ('COMMON','" + __testEnvironment + "') AND wVersion = '" + version + "' AND wStatus = 'A' ORDER BY wSeq";
-                    _sqlCmd.Notification = null;
 
                     DataTable _tbl = new DataTable();
 
@@ -149,10 +148,10 @@ namespace RollsMary.UnitTest.Data {
 
                     _sqlCmd.CommandType = CommandType.Text;
                     _sqlCmd.CommandText =
-@"SELECT  name AS wColumnName ,
-        system_type_name AS wTypeStr
+            @"SELECT  name AS wColumnName ,
+system_type_name AS wTypeStr
 FROM    sys.dm_exec_describe_first_result_set_for_object(OBJECT_ID('" + schema + "." + storedProcedureName + @"'),
-                                                         NULL); ";
+                                             NULL); ";
 
                     _sqlCmd.Notification = null;
 
@@ -214,13 +213,13 @@ FROM    sys.dm_exec_describe_first_result_set_for_object(OBJECT_ID('" + schema +
 
                     _sqlCmd.CommandType = CommandType.Text;
                     _sqlCmd.CommandText =
-@"SELECT * FROM dbo.mFlowchart
+            @"SELECT * FROM dbo.mFlowchart
 WHERE (wType = '" + type + "'" +
-(type == "" ? " OR 1 = 1" : "") + @")
+            (type == "" ? " OR 1 = 1" : "") + @")
 AND (wActionType = '" + actionType + "'" +
-(actionType == "" ? " OR 1 = 1" : "") + @")
+            (actionType == "" ? " OR 1 = 1" : "") + @")
 AND (wVersion = '" + version + "'" +
-(version == "" ? " OR 1 = 1" : "") + @")
+            (version == "" ? " OR 1 = 1" : "") + @")
 AND wStatus = 'A'";
                     _sqlCmd.Notification = null;
 
@@ -268,3 +267,6 @@ AND wStatus = 'A'";
         }
     }
 }
+
+
+

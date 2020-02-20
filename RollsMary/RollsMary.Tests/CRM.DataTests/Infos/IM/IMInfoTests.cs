@@ -30,7 +30,7 @@ namespace CRM.Data.Infos.IM.Tests {
             RollsMary.UnitTest.Data.Repository.InitRepository("IM");
 
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "IM");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "IM", "CRM");
 
             if (__info == null)
                 __info = new IMInfo();

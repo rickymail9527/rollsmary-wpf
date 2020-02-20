@@ -65,7 +65,7 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<SetTurnoverTranBetHistRp> _rtnList = null;
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {

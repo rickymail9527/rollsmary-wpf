@@ -230,8 +230,12 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_CustomerProfileList _result = null;
                     List<LIMO_CustomerProfileList.LIMO_CustomerProfile> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                        if (Func.IsUnitTestCase(_t.wType)) {// when wType = [STRUCTURE] skip this 
+                            _t.wInputJson = _t.wInputJson.Replace("<<CurStartDate>>", DateTime.Now.AddHours(-1).ToString("yyyy-MM-dd hh:mm:ss"));
+                            _t.wInputJson = _t.wInputJson.Replace("<<CurEndDate>>", DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss"));
                             _result = __info.GetCustomerProfile(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileRt>(_t.wInputJson));
+
+                        }
 
                         if (_result != null) {
                             if (_result.wMsg != "") {

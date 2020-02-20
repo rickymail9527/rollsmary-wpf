@@ -1993,7 +1993,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<AgentSummaryLst> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -4059,7 +4059,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object __rtnListfin = null;
+                    object _rtnListfin = null;
                     JsonResult<GetAgentInfoByQRRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -4067,7 +4067,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
 
                         if (_rtnList != null) {
                             string _msg = _rtnList.Content.wMessage;
-                            
+
                             if (_msg == "QR code expired" || _msg == "Success") {
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";

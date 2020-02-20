@@ -30,7 +30,7 @@ namespace CRM.Data.Infos.Booking.Tests {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM_DOC");
 
             if (__testCaseList == null)
-                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Booking");
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Booking", "CRM");
 
             if (__info == null)
                 __info = new BookingInfo();

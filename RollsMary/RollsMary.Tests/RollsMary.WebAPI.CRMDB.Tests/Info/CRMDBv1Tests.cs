@@ -551,7 +551,7 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     CRMDB_GetAgentLastTran _result = null;
-                    string _rtnList = null;
+                    List<CRMDB_GetAgentLastTran> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetAgentLastTran(JsonConvert.DeserializeObject<CRMDB_GetAgentLastTranRt>(_t.wInputJson));
@@ -561,8 +561,8 @@ namespace RollsMary.WebAPI.CRMDB.Info.Tests {
                                 _t.wRtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;
                             } else {
-                                _rtnList = _result.TranDesc;
-                                _result = new CRMDB_GetAgentLastTran();
+                                _rtnList = new List<CRMDB_GetAgentLastTran>();
+                                _rtnList.Add(_result);
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
