@@ -177,10 +177,18 @@ namespace RollsMary.Data.Infos.Report {
                 string _agentTotalStartRowStr = _totalStartRowStr;
                 _tempTotalWS.Cells["A" + _totalStartRowStr].Value = Lang.txtCompanyTotalAmt;//公司總數
                 foreach (var _char in _ALChars) {
-                    _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Formula = String.Format("=SUM({0}{1}:{0}{2})", _char, _agentTotalSumStartRow, _agentTotalSumEndRow);
+                    if (_agent_ShareGrpLst.Count > 0) {
+                        _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Formula = String.Format("=SUM({0}{1}:{0}{2})", _char, _agentTotalSumStartRow, _agentTotalSumEndRow);
+                    } else {
+                        _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Value = 0;
+                    }
                     _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
                 }
-                _tempTotalWS.Cells["O" + _totalStartRowStr].Formula = String.Format("=SUM(O{0})", _agentTotalSumStartRow);
+                if (_agent_ShareGrpLst.Count > 0) {
+                    _tempTotalWS.Cells["O" + _totalStartRowStr].Formula = String.Format("=SUM(O{0})", _agentTotalSumStartRow);
+                } else {
+                    _tempTotalWS.Cells["O" + _totalStartRowStr].Value = 0;
+                }
                 _tempTotalWS.Cells["O" + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
 
                 _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
@@ -268,10 +276,18 @@ namespace RollsMary.Data.Infos.Report {
 
                 _tempTotalWS.Cells["A" + _totalStartRowStr].Value = Lang.txtCompanyTotalAmt;//公司總數
                 foreach (var _char in _ALChars) {
-                    _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Formula = String.Format("=SUM({0}{1}:{0}{2})", _char, _shareTotalSumStartRow, _shareTotalSumEndRow);
+                    if (_share_ShareGrpLst.Count > 0) {
+                        _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Formula = String.Format("=SUM({0}{1}:{0}{2})", _char, _shareTotalSumStartRow, _shareTotalSumEndRow);
+                    } else {
+                        _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Value = 0;
+                    }
                     _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
                 }
-                _tempTotalWS.Cells["O" + _totalStartRowStr].Formula = String.Format("=SUM(O{0})", _shareTotalSumStartRow);
+                if (_share_ShareGrpLst.Count > 0) {
+                    _tempTotalWS.Cells["O" + _totalStartRowStr].Formula = String.Format("=SUM(O{0})", _shareTotalSumStartRow);
+                } else {
+                    _tempTotalWS.Cells["O" + _totalStartRowStr].Value = 0;
+                }
                 _tempTotalWS.Cells["O" + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
 
                 _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
