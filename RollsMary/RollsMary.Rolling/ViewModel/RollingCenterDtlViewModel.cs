@@ -3043,6 +3043,10 @@ namespace RollsMary.Rolling.ViewModel {
                             }
                         }
                         ProgramCentreAgentLst = programCentreAgentLst;
+                        if(ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0)
+                        {
+                            ShowDialogMessage(Lang.txtAgentHaveProgramCentreMsg, DialogType.Warning);
+                        }
                     } else {
                         totalProgramCentres = 0;
                         ProgramCentreAgentLst = null;

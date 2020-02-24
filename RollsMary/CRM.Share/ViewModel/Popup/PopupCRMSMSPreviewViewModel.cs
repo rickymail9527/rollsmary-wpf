@@ -564,11 +564,11 @@ namespace CRM.Share.ViewModel.Popup {
                 _sendNumber += (!string.IsNullOrEmpty(wExtraNumber) && !string.IsNullOrEmpty(wExtraTelNo)) ? "," + wExtraTelNo : wExtraTelNo;
             }
 
-            if (!string.IsNullOrEmpty(_sendNumber)) {
-                string[] extraNumberLst = _sendNumber.Split(',');
+            if (!string.IsNullOrWhiteSpace(_sendNumber)) {
+                string[] extraNumberLst = _sendNumber.Split(',').Select(number => new { Key = number.Replace("-", "").Trim(), Value = number.Trim() }).GroupBy(item => item.Key).Select(group => group.First().Value).ToArray();
+                _sendNumber = string.Join(",", extraNumberLst);
                 foreach (string number in extraNumberLst) {
-                    if (_agentTelList != null && _agentTelList.Where(p => p.wTelNo == number).Count() == 0)
-                        _agentTelList.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = number, wAgentCodeIn = _sendNumber });
+                    _agentTelList.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = number, wAgentCodeIn = _sendNumber });
                 }
 
                 if (!string.IsNullOrEmpty(_sendGrp))

@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -12823,6 +12823,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 此戶口有參加Program, 是否跳轉到單場單次管理進行交易?.
+        /// </summary>
+        public static string msg_ToProgramExchange {
+            get {
+                return ResourceManager.GetString("msg_ToProgramExchange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 是否確定刪除交易？.
         /// </summary>
         public static string Msg_txtAskDeleteCashTransferDtl {
@@ -20550,6 +20559,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentPhoto {
             get {
                 return ResourceManager.GetString("txtAgentPhoto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 參加PROGRAM記錄.
+        /// </summary>
+        public static string txtAgentProgramRecord {
+            get {
+                return ResourceManager.GetString("txtAgentProgramRecord", resourceCulture);
             }
         }
         
@@ -51237,6 +51255,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 消費特批.
+        /// </summary>
+        public static string txtProgramExpFree {
+            get {
+                return ResourceManager.GetString("txtProgramExpFree", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批金額.
+        /// </summary>
+        public static string txtProgramExpFreeAmt {
+            get {
+                return ResourceManager.GetString("txtProgramExpFreeAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Program名稱.
         /// </summary>
         public static string txtProgramNameTitle {
@@ -56252,6 +56288,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼狀態.
+        /// </summary>
+        public static string txtRollingStatus {
+            get {
+                return ResourceManager.GetString("txtRollingStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 轉碼項目.
         /// </summary>
         public static string txtRollingSubject {
@@ -58385,7 +58430,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 已結算.
+        ///   Looks up a localized string similar to 已交易.
         /// </summary>
         public static string txtSettleStatusSettled {
             get {
@@ -75377,6 +75422,24 @@ namespace RollsMary.Share.Resources {
         public static string typeMD_ACCOUNTDATATRACKINGV2_Core {
             get {
                 return ResourceManager.GetString("typeMD_ACCOUNTDATATRACKINGV2_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD戶口資料完善報表.
+        /// </summary>
+        public static string typeMDAGENTDETAILINFO_Core {
+            get {
+                return ResourceManager.GetString("typeMDAGENTDETAILINFO_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD戶口資料完善報表.
+        /// </summary>
+        public static string typeMDAGENTDETAILINFO_Report {
+            get {
+                return ResourceManager.GetString("typeMDAGENTDETAILINFO_Report", resourceCulture);
             }
         }
         
