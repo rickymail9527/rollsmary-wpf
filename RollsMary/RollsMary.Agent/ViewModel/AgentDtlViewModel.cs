@@ -4369,6 +4369,10 @@ namespace RollsMary.Agent.ViewModel {
                         wRollingAmt = 0,
                         wIsManual = 'Y'
                     };
+                    if (UsrSMSGroupSet.GetChange().ToList().Count() > 0) {
+                        UsrSMSGroupSet.GetChange().ToList().ForEach(q => q.wUpdBy = base.UpdateUserRid ?? 0);
+                        UsrSMSGroupSet.GetChange().ToList().ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
+                    }
 
                     var _rtn = await _repository.SetAgent(
                          new List<GetAgent_ByKeyResult>() { AgentDtlResult },
