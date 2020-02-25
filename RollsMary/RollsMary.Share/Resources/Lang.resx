@@ -33386,4 +33386,7 @@
 	<data name="action_SHOWCARDCODE_type" xml:space="preserve">
     <value>顯示卡號</value>
   </data>
+	<data name="typeSUNERP_REMITTANCE_LOOKUP_Core" xml:space="preserve">
+    <value>匯款戶口管理</value>
+  </data>
 </root>

@@ -81033,6 +81033,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯款戶口管理.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_LOOKUP_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_LOOKUP_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款配對.
         /// </summary>
         public static string typeSUNERP_REMITTANCE_MAP_Core {
