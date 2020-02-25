@@ -33524,4 +33524,13 @@
   <data name="txtProgramExpFreeAmt" xml:space="preserve">
     <value>特批金額</value>
   </data>
+
+  <data name="txtRemittanceFmAgentCode" xml:space="preserve">
+    <value>取款戶口號碼</value>
+  </data>
+  <data name="txtRemittanceToAgentCode" xml:space="preserve">
+    <value>存款戶口號碼</value>
+  </data>
+
+  
 </root>
