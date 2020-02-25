@@ -825,7 +825,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (pFunctionCd == "POPUPPITREQUESTREMARK" && pRtnType == PopupResultType.Success) {
                 //LoadData();
                 Run_SearchCommand();
-            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success && pFunctionCd != "IVR" && pFunctionCd != "AGENT_SUMMARY") {
+            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success && pFunctionCd != "IVR" && pFunctionCd != "AGENT_SUMMARY" && pFunctionCd != "AGENT_SUMMARY" && pFunctionCd != "ROLLCENTERDTL" && pFunctionCd != "BPLAY_DTL") {
                 //LoadData();
                 Run_SearchCommand();
             } else if (pFunctionCd == "IVR" && pRtnType == PopupResultType.Success) {
@@ -851,10 +851,16 @@ namespace RollsMary.Rolling.ViewModel {
                 //LoadData();
                 Run_SearchCommand();
                 CancelIVR();
+                if (GetPitRequestLst_WorkStart.Where(w => w.RecStatus == 'I' && w.UpdBy == UpdateUserRid).Count() > 0) {
+                    ShowMessage(DialogType.Information, Lang.msgCageRequestedAmtNotSameAsOutAmt);
+                }
             } else if (pFunctionCd == "BPLAY_DTL") {
                 //LoadData();
                 Run_SearchCommand();
                 CancelIVR();
+                if (GetPitRequestLst_WorkStart.Where(w => w.RecStatus == 'I' && w.UpdBy == UpdateUserRid).Count() > 0) {
+                    ShowMessage(DialogType.Information, Lang.msgCageRequestedAmtNotSameAsOutAmt);
+                }
             } else if (pFunctionCd == "AGENT_SUMMARY" && pRtnType == PopupResultType.Success) {
                 var _list = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.RowID == AccessToAgentSummaryRID);
                 foreach (var item in _list) {

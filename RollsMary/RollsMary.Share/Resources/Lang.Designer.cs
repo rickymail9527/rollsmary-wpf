@@ -13129,7 +13129,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 開數金額與要求出碼金額不同,是否確定完成.
+        ///   Looks up a localized string similar to 開數金額與要求出碼金額不同.
         /// </summary>
         public static string msgCageRequestedAmtNotSameAsOutAmt {
             get {
