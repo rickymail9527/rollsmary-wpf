@@ -33531,6 +33531,12 @@
   <data name="txtRemittanceToAgentCode" xml:space="preserve">
     <value>存款戶口號碼</value>
   </data>
+  <data name="msgCageShowTypeNotMatchRequested" xml:space="preserve">
+    <value>開數類型與要求不符,是否確定完成</value>
+  </data>
+  <data name="msgCageRequestedAmtNotSameAsOutAmt" xml:space="preserve">
+    <value>開數金額與要求出碼金額不同</value>
+  </data>
 
   
 </root>
