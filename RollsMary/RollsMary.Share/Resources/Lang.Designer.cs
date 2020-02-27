@@ -84257,6 +84257,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 完結時間.
+        /// </summary>
+        public static string wBookDateTimeTo {
+            get {
+                return ResourceManager.GetString("wBookDateTimeTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已訂.
         /// </summary>
         public static string wBookedQty {

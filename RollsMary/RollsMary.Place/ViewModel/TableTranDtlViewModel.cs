@@ -182,7 +182,7 @@ namespace RollsMary.Place.ViewModel {
 
         private async void SaveData() {
             //TableDtlData.wUpdBy = base.UpdateUserRid;
-            TableDtlData.wUpdBy = LoginInfo.wUserRid;
+            TableDtlData.wUpdBy = LoginInfo.wUserRid ?? 0;
             string _rp = await __repository.SetTableTran(TableDtlData, PageActionType);
             if (_rp == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
@@ -194,7 +194,7 @@ namespace RollsMary.Place.ViewModel {
 
         private async void DeleteData() {
             //TableDtlData.wUpdBy = base.UpdateUserRid;
-            TableDtlData.wUpdBy = UpdateUserRid;
+            TableDtlData.wUpdBy = UpdateUserRid ?? 0;
             string _rp = await __repository.SetTableTran(TableDtlData, ActionType.DELETE);
             if (_rp == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);

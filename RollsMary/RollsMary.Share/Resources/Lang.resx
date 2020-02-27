@@ -33524,7 +33524,6 @@
   <data name="txtProgramExpFreeAmt" xml:space="preserve">
     <value>特批金額</value>
   </data>
-
   <data name="txtRemittanceFmAgentCode" xml:space="preserve">
     <value>取款戶口號碼</value>
   </data>
@@ -33537,6 +33536,7 @@
   <data name="msgCageRequestedAmtNotSameAsOutAmt" xml:space="preserve">
     <value>開數金額與要求出碼金額不同</value>
   </data>
-
-  
+  <data name="wBookDateTimeTo" xml:space="preserve">
+    <value>完結時間</value>
+  </data>  
 </root>
