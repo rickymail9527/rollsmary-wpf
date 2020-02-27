@@ -1054,7 +1054,13 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnConfirmIVR(object pData) {
             GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
-            if (_requestData.AUCOMM == 'Y' && _requestData.AUIOU == 'Y' && _requestData.AUSTORE == 'Y') {
+            if (_requestData.AUIOU == 'Y' && _requestData.AUSTORE == 'Y') {
+                ConfirmIVR(pData);
+            } else if (_requestData.AUIOU == 'Y' && _requestData.RollType == "IOU") {
+                ConfirmIVR(pData);
+            } else if (_requestData.AUSTORE == 'Y' && (_requestData.RollType == "CHIPB" || _requestData.RollType == "CHIPI")) {
+                ConfirmIVR(pData);
+            } else if (_requestData.RollType == "CHIPC" || _requestData.RollType == "CHIPNN" || _requestData.RollType == "CASH") {
                 ConfirmIVR(pData);
             } else {
                 if (MessageBox.Show(Lang.msgIVRAccessRightNotMatchShowType, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
