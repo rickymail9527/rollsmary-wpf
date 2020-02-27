@@ -580,7 +580,7 @@
                                 </ItemsControl>
                             </TabItem>
 
-                            <TabItem Name="tabItem2">
+                            <TabItem Name="tabItem2" IsSelected="True">
                                 <TabItem.Header>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock

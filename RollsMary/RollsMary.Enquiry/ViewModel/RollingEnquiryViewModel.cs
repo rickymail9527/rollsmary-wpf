@@ -198,6 +198,14 @@ namespace RollsMary.Enquiry.ViewModel {
                         pCheckBox_Text = Lang.txtGLAcc
 
                     });
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList4,
+                        pSeq = 13,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = Share.Global.OptionLst.RollingIncludeProgramOptLst.Options,
+                        pUcList_ItemListName = Lang.txtProgramRolling
+                    });
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
                     __spvm.UcAgentCodeVM.VisCompRelate = Visibility.Visible;
                     SetInitSearchPanel();
@@ -349,7 +357,8 @@ namespace RollsMary.Enquiry.ViewModel {
                 pSettleCurrCode = __spvm.UcList3VM.SelectedItem.Key,
                 pIncludeLineGrpType = __spvm.wCheckBox6,
                 pExcludePropsChipAcct = __spvm.wCheckBox11,
-                pIncludeDownAgent = __spvm.wCheckBox16
+                pIncludeDownAgent = __spvm.wCheckBox16,
+                pIncludeProgramRolling = __spvm.UcList4VM.SelectedItem.Key
             };
             TotRollingTxt = Lang.global_txtTotalAmount + " : " + Lang.wRolling_10K;
             TotRollingSettleTxt = Lang.txtSettleCurrCode + " : ";
@@ -427,7 +436,7 @@ namespace RollsMary.Enquiry.ViewModel {
             IsBusy = true;
             try {
                 GetRollEnq_GrpRp _u = await _repository.GetRollEnq_Grp(_rt);
-                 if (_u.msg == "OK") {
+                if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         RollEnqGrpData = new ObservableCollection<GetRollEnq_GrpResult>(_u.wLst.Where(q => q.wRecType == "H"));
                         DisplayHdrData = new ObservableCollection<object>(RollEnqGrpData);

@@ -203,23 +203,21 @@ namespace RollsMary.Agent.ViewModel {
             string errorMessage = "";
             bool noBindingMobileSunApps = false;
 
-            foreach (var item in UcTelVM.TelData)
-            {
-                    SMSTelModel _stm = new SMSTelModel();
-                    _stm = item as SMSTelModel;
+            foreach (var item in UcTelVM.TelData) {
+                SMSTelModel _stm = new SMSTelModel();
+                _stm = item as SMSTelModel;
 
-                    if (UcTelInputVM.InputDataList.Where(a => (a.wDialCode == _stm.wDialCode) && (a.wTel == _stm.wTel)).Count() == 0)
-                    {
+                if (UcTelInputVM.InputDataList.Where(a => (a.wDialCode == _stm.wDialCode) && (a.wTel == _stm.wTel)).Count() == 0) {
                     noBindingMobileSunApps = true;
-                        errorMessage += errorMessage == "" ? ("(+" + _stm.wDialCode + ")" + _stm.wTel) : (";(+" + _stm.wDialCode + ")" + _stm.wTel);
-                    }
+                    errorMessage += errorMessage == "" ? ("(+" + _stm.wDialCode + ")" + _stm.wTel) : (";(+" + _stm.wDialCode + ")" + _stm.wTel);
+                }
             }
 
-            if (noBindingMobileSunApps)
-            {
-                ShowMessage(DialogType.Error, Lang.global_txtTel + errorMessage + Lang.txtIsNotBindingMobileSunApps );
-                return false;
-            }
+            //if (noBindingMobileSunApps)
+            //{
+            //    ShowMessage(DialogType.Error, Lang.global_txtTel + errorMessage + Lang.txtIsNotBindingMobileSunApps );
+            //    return false;
+            //}
 
 
             if (AgentDtlResult == null || OverseasAreaList == null) {
@@ -4933,9 +4931,9 @@ namespace RollsMary.Agent.ViewModel {
                                 _contentChangeStr += "<wtxtAgentTelSMS_Exp> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_EXPENSE + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_EXPENSE + Environment.NewLine;
                             }
 
-                            if (CompareIsTelChange(oldTelNoModel.wTelSMS_TELEBET, newTelNoModel.wTelSMS_TELEBET)) {
-                                _contentChangeStr += "<wtxtAgentTelSMS_Telebet> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_TELEBET + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_TELEBET + Environment.NewLine;
-                            }
+                            //if (CompareIsTelChange(oldTelNoModel.wTelSMS_TELEBET, newTelNoModel.wTelSMS_TELEBET)) {
+                            //    _contentChangeStr += "<wtxtAgentTelSMS_Telebet> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_TELEBET + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_TELEBET + Environment.NewLine;
+                            //}
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_PROMO, newTelNoModel.wTelSMS_PROMO)) {
                                 _contentChangeStr += "<wtxtAgentTelSMS_Promo> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_PROMO + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_PROMO + Environment.NewLine;
                             }

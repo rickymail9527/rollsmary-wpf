@@ -1482,6 +1482,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private int totalProgramCentres;
         private List<GetProgramCentreAgentResult> _ProgramCentreAgentLst;
         public List<GetProgramCentreAgentResult> ProgramCentreAgentLst {
             get {
@@ -1490,7 +1491,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             set {
                 Set(() => ProgramCentreAgentLst, ref _ProgramCentreAgentLst, value);
-                if (value != null && value.Count() > 2) {
+                if (value != null && totalProgramCentres > 1) {
                     AgentHaveProgramCentreVisibility = Visibility.Visible;
                 } else {
                     AgentHaveProgramCentreVisibility = Visibility.Hidden;
@@ -3031,16 +3032,23 @@ namespace RollsMary.Rolling.ViewModel {
                 GetProgramCentreAgentRp programCentreRp = await _repository.GetProgramCentreAgentAsync(_rt);
                 if (programCentreRp.msg == "OK") {
                     if (programCentreRp.wLst != null && programCentreRp.wLst.Any()) {
-                        ProgramCentreAgentLst = new List<GetProgramCentreAgentResult>()
+                        totalProgramCentres = programCentreRp.wLst.Count();
+                        var programCentreAgentLst = new List<GetProgramCentreAgentResult>()
                         { new GetProgramCentreAgentResult() { RowID = 0, ProgramName = string.Empty } };
-                        ProgramCentreAgentLst.AddRange(programCentreRp.wLst);
-                        if (CardListData != null && programCentreRp.wLst.Count() == 1) {
+                        programCentreAgentLst.AddRange(programCentreRp.wLst);
+                        if (CardListData != null && totalProgramCentres == 1) {
                             foreach (var card in CardListData) {
                                 if ((card.wProgramCentreRID == null || card.wProgramCentreRID <= 0) && card.wProgramCentreEnabled)
-                                    card.wProgramCentreRID = ProgramCentreAgentLst[1].RowID;
+                                    card.wProgramCentreRID = programCentreAgentLst[1].RowID;
                             }
                         }
+                        ProgramCentreAgentLst = programCentreAgentLst;
+                        if(ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0)
+                        {
+                            ShowDialogMessage(Lang.txtAgentHaveProgramCentreMsg, DialogType.Warning);
+                        }
                     } else {
+                        totalProgramCentres = 0;
                         ProgramCentreAgentLst = null;
                     }
                 } else {
@@ -3837,7 +3845,7 @@ namespace RollsMary.Rolling.ViewModel {
                         wCardCode = pRecord.wCardCode,
                         wShowType = pRecord.wType,
                         wChipCode = wChipCode,
-                        wPitTranRequestRefRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().ReferRID : 0 ) : 0),
+                        wPitTranRequestRefRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().ReferRID : 0) : 0),
                         wPitTranRequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0),
                     }, true);
                 }

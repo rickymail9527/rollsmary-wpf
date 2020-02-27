@@ -275,6 +275,7 @@ namespace RollsMary.Others.ViewModel {
 
                     List<GetRemittanceTranExchangeHeaderModel> result = _u.wLst.GroupBy(g => g.BatchUUID)
                         .Select(s => new GetRemittanceTranExchangeHeaderModel {
+                            FmAgentCodeIn = s.First().FmAgentCodeIn,
                             AgentCodeIn = s.First().AgentCodeIn,
                             BatchUUID = s.First().BatchUUID,
                             IsPriority = s.Max(c => c.IsPriority),

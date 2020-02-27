@@ -513,16 +513,14 @@ namespace CRM.Booking.ViewModel.UserControls {
             get { return __selectedProgram; }
             set {
                 Set(() => SelectedProgram, ref __selectedProgram, value);
-                ProgramRid = value == null ? 0 : value.Key.TryParse<long>();
-                if (!this.IsInitState) {
-                    this.IsPaymentMethod_DC = ProgramRid <= 0;
-                    this.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = ProgramRid <= 0;
-                }
-
+                ProgramRid = (value?.Key).TryParse<long>();
             }
         }
 
-
+        private string __PRDebitAgentCode;
+        public string PRDebitAgentCode {
+            get { return __PRDebitAgentCode ?? (__PRDebitAgentCode = SysInfo.mSysTable?.FirstOrDefault(item => item.wItemCode == "PR_DEBIT_AGENT")?.wValue); }
+        }
 
         private Option __spaOption;
         public Option SpaOption {
@@ -593,11 +591,20 @@ namespace CRM.Booking.ViewModel.UserControls {
                     }
                 }
                 PaymentMethodAction();
+
+                // Program付款方式Lock住扣數戶口唔比改
+                if (!this.IsInitState) {
+                    this.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR";
+                }
+
+                // 由Program付款方式切換到其他付款方式，扣數戶口自動切換回使用戶口
                 if (_oldValue == "PR" && PaymentMethod != "PR" && !this.IsInitState) {
                     this.SelectedProgram = null;
                     UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wAgentCode_Old;
                     UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
                 }
+
+                // 由其他付款方式切換到Program付款方式，扣數戶口自動切換回公司戶口，默認選中首個Program ID
                 if (_oldValue != "PR" && PaymentMethod == "PR" && !this.IsInitState) {
                     this.SetProgramPaymentMethodValue();
                 }
@@ -962,7 +969,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         private async void SetProgramPaymentMethodValue() {
             var _programAgent = this.__programAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
             if (_programAgent != null) {
-                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = string.Compare(_programAgent.wLocation, "macau", true) == 0 ? "ZZ2992" : "ZZ2994";
+                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = this.PRDebitAgentCode;
                 UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
                 await this.LoadProgramLst(_programAgent.wAgentCodeIn);
             } else {
@@ -1003,7 +1010,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 });
 
                 StatusLst = _statusLst;
-                PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
+                PaymentMethodLst = _paymentMethodLst;
                 ExpenseTypeLst = _expenseTypeLst;
                 SpaAllLst = _spaLst;
                 SpaLst = new ObservableCollection<Option>(_spaLst.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Key));
