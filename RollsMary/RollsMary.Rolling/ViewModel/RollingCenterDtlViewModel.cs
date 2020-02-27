@@ -1990,29 +1990,6 @@ namespace RollsMary.Rolling.ViewModel {
                         wRollCombo = RollComboLst.Where(q => q.wCurrCode == LoginInfo.wCurrCode).Select(s => s.wRollCombo).FirstOrDefault();
                     }
 
-                    foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
-                        switch (item.RollType) {
-                            case "IOU":
-                                InputIOU = item.Amt;
-                                break;
-                            case "CASH":
-                                InputCash = item.Amt;
-                                break;
-                            case "CHIPB":
-                                InputChip = item.Amt;
-                                break;
-                            case "CHIPNN":
-                                InputNNChip = item.Amt;
-                                break;
-                            case "CHIPC":
-                                InputCashChip = item.Amt;
-                                break;
-                            case "CHIPI":
-                                break;
-                            default:
-                                break;
-                        }
-                    }
                 }
                 switch (ParamIn.bActionType) {
                     case ActionType.EDIT:
@@ -2024,6 +2001,29 @@ namespace RollsMary.Rolling.ViewModel {
 
                         break;
                     case ActionType.INSERT:
+                        foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
+                            switch (item.RollType) {
+                                case "IOU":
+                                    InputIOU = item.Amt;
+                                    break;
+                                case "CASH":
+                                    InputCash = item.Amt;
+                                    break;
+                                case "CHIPB":
+                                    InputChip = item.Amt;
+                                    break;
+                                case "CHIPNN":
+                                    InputNNChip = item.Amt;
+                                    break;
+                                case "CHIPC":
+                                    InputCashChip = item.Amt;
+                                    break;
+                                case "CHIPI":
+                                    break;
+                                default:
+                                    break;
+                            }
+                        }
                         curBatchGuid = GenGuid(__GuidType);
                         __Guid = GenGuid(__GuidType);
                         //for creating new rollingcentre when other viewmodel passes agentcodein to this viewmodel
