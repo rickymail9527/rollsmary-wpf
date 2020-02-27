@@ -742,7 +742,7 @@ namespace RollsMary.UnitTest {
         }
 
         public static TestResultDtlModel AddToTestResult(object pRtnList, string pGUIDForTestBatchNo, Stopwatch pSw, int pTestCaseSeqNo, TestCaseModel pTestCase, string pRtnMsg, bool pIsError,
-                                                            Type pResultModel = null, List<TestResultDtlModel> pTestResultList = null) {
+                                                            Type pResultModel, List<TestResultDtlModel> pTestResultList) {
 
             /* Checking 
                 => wType = 'UNIT' Or wType = 'UNITCP'  

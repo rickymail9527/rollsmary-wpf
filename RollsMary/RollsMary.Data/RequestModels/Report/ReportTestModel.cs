@@ -453,6 +453,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pPreviewSettle { get; set; }
         public string pShowPenaltyOpt { get; set; }
         public string pIsShowRtn { get; set; }
+        public string pIncludeProgramRolling { get; set; }
 
     }
 }
