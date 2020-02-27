@@ -8305,10 +8305,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow += 2;
 
-            string wBirthDate = "";
+            string wBirthDate = LstMDInfo[0].wBirthDate?.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY); ;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtBirthDay;
-            if (LstMDInfo[0].wBirthDate.HasValue) {
-                wBirthDate = LstMDInfo[0].wBirthDate?.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            if (wBirthDate == "1900/01/01") {
+                wBirthDate = "";
             }
             _ws.Cells["J" + (CurrRow + 1)].Value = wBirthDate;
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
