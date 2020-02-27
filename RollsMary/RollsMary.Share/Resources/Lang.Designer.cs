@@ -13129,7 +13129,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 開數金額與要求出碼金額不同.
+        ///   Looks up a localized string similar to 開數金額與要求出碼金額不同,是否確定完成.
         /// </summary>
         public static string msgCageRequestedAmtNotSameAsOutAmt {
             get {
@@ -13287,6 +13287,15 @@ namespace RollsMary.Share.Resources {
         public static string msgConfirmGiveUpNewRecord {
             get {
                 return ResourceManager.GetString("msgConfirmGiveUpNewRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 確認IVR成功.
+        /// </summary>
+        public static string msgConfirmIVRSuccessed {
+            get {
+                return ResourceManager.GetString("msgConfirmIVRSuccessed", resourceCulture);
             }
         }
         

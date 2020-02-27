@@ -33393,6 +33393,9 @@
     <value>開數類型與要求不符,是否確定完成</value>
   </data>
   <data name="msgCageRequestedAmtNotSameAsOutAmt" xml:space="preserve">
-    <value>開數金額與要求出碼金額不同</value>
+    <value>開數金額與要求出碼金額不同,是否確定完成</value>
+  </data>
+  <data name="msgConfirmIVRSuccessed" xml:space="preserve">
+    <value>確認IVR成功</value>
   </data>
 </root>
