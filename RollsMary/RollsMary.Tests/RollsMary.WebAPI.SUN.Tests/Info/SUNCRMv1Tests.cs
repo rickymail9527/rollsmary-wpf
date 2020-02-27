@@ -2162,7 +2162,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         [Test()]
         public void GetGiftOptionListTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetGiftOptionList")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGiftOptionListOptionList").ToList();
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetGiftOptionList").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";

@@ -30,7 +30,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb.Tests {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY_OPERATE");
                 UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
-                
+
 
                 if (__testCaseList == null) {
                     __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "WebApiOperateDb");
@@ -677,8 +677,8 @@ namespace RollsMary.Data.Infos.WebApiOperateDb.Tests {
 
         [Test()]
         public void OPDB_GetCntValidOpRefNo_SetTransferCentreTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "OPDB_GetValue_CheckBindingOperateRefNo")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OPDB_GetValue_CheckBindingOperateRefNo").ToList();
+            if (__testCaseList.Any(x => x.wFunctionName == "OPDB_GetCntValidOpRefNo_SetTransferCentre")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "OPDB_GetCntValidOpRefNo_SetTransferCentre").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
                 string TestResult = "";

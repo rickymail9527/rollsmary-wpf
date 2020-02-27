@@ -7341,16 +7341,14 @@ namespace CRM.Data.Infos.Booking.Tests {
                     var _sw = Stopwatch.StartNew();
                     List<GetPersonTravelDocListResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-
+                        if (Func.IsUnitTestCase(_t.wType))
                             _rtnList = __info.GetPersonTravelDocList(JsonConvert.DeserializeObject<GetPersonTravelDocListRt>(_t.wInputJson), ref _rtnMsg);
 
-                            TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPersonTravelDocListResult), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPersonTravelDocListResult), __testresultlist);
 
-                            if (_testResultDtlModel.wTestResult == "Fail") {
-                                TestResult = "Fail";
-                                rtnMsg = _testResultDtlModel.wTestResultMessage;
-                            }
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
