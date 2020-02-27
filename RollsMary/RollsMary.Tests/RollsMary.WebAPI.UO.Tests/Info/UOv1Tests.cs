@@ -1926,11 +1926,13 @@ namespace RollsMary.WebAPI.UO.Info.Tests {
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
+                    Stopwatch _sw = Stopwatch.StartNew();                 
+
                     byte[] _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetReportCommission(_t.wInputJson);
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            _rtnList = __info.GetReportCommission(_t.wInputJson);                            
+                        }
                         
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

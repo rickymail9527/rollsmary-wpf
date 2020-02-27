@@ -1477,9 +1477,11 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetPokerReserveLstRp _rtnList = null;
+                    
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) // when wType = [STRUCTURE] skip this
+                        if (Func.IsUnitTestCase(_t.wType)) 
                             _rtnList = __info.GetPokerReserveLst(JsonConvert.DeserializeObject<GetPokerReserveLstRt>(_t.wInputJson));
+
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPokerReserveLstRp), __testresultlist);
                         if (_testResultDtlModel.wTestResult == "Fail") {
@@ -1560,10 +1562,16 @@ namespace RollsMary.WebAPI.POKER.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    GetForgotPasswordRp _rtnList = null;
+                    GetForgotPasswordRp _rtn = null;
+                    List<GetForgotPasswordRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) // when wType = [STRUCTURE] skip this
-                            _rtnList = __info.GetForgotPassword(JsonConvert.DeserializeObject<GetForgotPasswordRt>(_t.wInputJson));
+                            _rtn = __info.GetForgotPassword(JsonConvert.DeserializeObject<GetForgotPasswordRt>(_t.wInputJson));
+
+                        if (_rtn != null) {
+                            _rtnList = new List<GetForgotPasswordRp>();
+                            _rtnList.Add(_rtn);
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetForgotPasswordRp), __testresultlist);
                         if (_testResultDtlModel.wTestResult == "Fail") {

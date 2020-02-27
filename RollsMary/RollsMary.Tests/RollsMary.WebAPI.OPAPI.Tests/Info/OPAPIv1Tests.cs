@@ -346,10 +346,15 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    string _rtnList = null;
+                    string _rtn = null;
+                    List<string> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetList(JsonConvert.DeserializeObject<ListRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            _rtn = __info.GetList(JsonConvert.DeserializeObject<ListRt>(_t.wInputJson));
+                            _rtnList = new List<string>();
+                            _rtnList.Add(_rtn);
+
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

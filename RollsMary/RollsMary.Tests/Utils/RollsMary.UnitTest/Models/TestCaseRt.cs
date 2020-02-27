@@ -32,6 +32,7 @@ namespace RollsMary.UnitTest.Models {
         public int pDelayTime { get; set; }
         public string pStatus { get; set; }
         public long pUpdBy { get; set; }
+        public string pItemCode { get; set; }
 
     }
 }
