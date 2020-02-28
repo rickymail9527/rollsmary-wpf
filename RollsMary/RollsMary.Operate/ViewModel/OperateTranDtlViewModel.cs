@@ -166,11 +166,10 @@ namespace RollsMary.Operate.ViewModel {
                 return false;
             }
 
-            if (UcGameSiteVM.GameSiteData.wHaveStaffField == 1) {//2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
-                if (OperateTranDtl.wStatusOperate == "6" && TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
-                    ShowMessage(DialogType.Caution, Lang.global_msgErrRollAmtCantLessThanlossAmt);
-                    return false;
-                }
+            //2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+            if (UcGameSiteVM.GameSiteData.wHaveStaffField == 1 && OperateTranDtl.wStatusOperate == "6" && TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
+                ShowMessage(DialogType.Caution, Lang.global_msgErrRollAmtCantLessThanlossAmt);
+                return false;
             }
 
             if (OperateTranDtl.wStatusOperate == "7" && !CheckOpSectionTemp()) {
@@ -3057,7 +3056,8 @@ namespace RollsMary.Operate.ViewModel {
         }
 
         private void OnNumWinLoseAndRollingLostFocusCommmand() {
-            if (TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
+            //2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+            if (UcGameSiteVM.GameSiteData.wHaveStaffField == 1 && TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
                 ShowMessage(DialogType.Information, Lang.global_msgErrRollAmtCantLessThanlossAmt);
             }
         }
@@ -3536,6 +3536,7 @@ namespace RollsMary.Operate.ViewModel {
                 _modle.pIsHavePlaceStaff = false;
                 __isHavePlaceStaff = false;
             }
+            _modle.pHaveStaff = OperateTranDtl.wHavePlaceStaff;
             CreatePopup(typeof(PopupOperateSectionRatioView), "SectionRatio", new ModelBase() { bData = _modle }, true, ActionType.INSERT);
         }
 
