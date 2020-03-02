@@ -996,7 +996,7 @@
       <Column Name="RtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="RtnPenaltyAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="SolutionFailCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="PropofOweToReturn" Type="System.Decimal" DbType="Decimal(12,4)" CanBeNull="true" />
+      <Column Name="PropOfOweToReturn" Type="System.Decimal" DbType="Decimal(12,4)" CanBeNull="true" />
       <Column Name="PropOfFailSoultion" Type="System.Decimal" DbType="Decimal(12,4)" CanBeNull="true" />
       <Column Name="PropOfOverdue" Type="System.Decimal" DbType="Decimal(12,4)" CanBeNull="true" />
       <Column Name="RecCount" Type="System.Int32" DbType="Int" CanBeNull="true" />

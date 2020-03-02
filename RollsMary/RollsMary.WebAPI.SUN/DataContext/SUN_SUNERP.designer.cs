@@ -12305,7 +12305,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		
 		private System.Nullable<int> _SolutionFailCount;
 		
-		private System.Nullable<decimal> _PropofOweToReturn;
+		private System.Nullable<decimal> _PropOfOweToReturn;
 		
 		private System.Nullable<decimal> _PropOfFailSoultion;
 		
@@ -12477,18 +12477,18 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PropofOweToReturn", DbType="Decimal(12,4)")]
-		public System.Nullable<decimal> PropofOweToReturn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PropOfOweToReturn", DbType="Decimal(12,4)")]
+		public System.Nullable<decimal> PropOfOweToReturn
 		{
 			get
 			{
-				return this._PropofOweToReturn;
+				return this._PropOfOweToReturn;
 			}
 			set
 			{
-				if ((this._PropofOweToReturn != value))
+				if ((this._PropOfOweToReturn != value))
 				{
-					this._PropofOweToReturn = value;
+					this._PropOfOweToReturn = value;
 				}
 			}
 		}
