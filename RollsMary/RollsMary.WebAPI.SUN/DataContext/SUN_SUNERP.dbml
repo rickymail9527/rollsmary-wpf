@@ -1058,4 +1058,12 @@
       <Column Name="CreditNoticeRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUN_GetCreditControlDashboard" Method="SUN_GetCreditControlDashboard">
+    <ElementType Name="SUN_GetCreditControlDashboardResult">
+      <Column Name="RecType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreditAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IOUAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OverdueAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

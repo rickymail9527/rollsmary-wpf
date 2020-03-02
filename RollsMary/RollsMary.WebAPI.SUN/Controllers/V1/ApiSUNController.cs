@@ -4779,9 +4779,48 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
+        //14.4   信貸跟進監控  SUN_GetCreditControlDashboard -- 信貸系統Dashboard
+        [HttpPost]
+        public GetCreditControlDashboardRp GetCreditControlDashboard()
+        {
+            GetCreditControlDashboardRp _rtn = new GetCreditControlDashboardRp();
+            bool _isValid = true;
+            try
+            {         
+                    if (_isValid)
+                    {
+
+                        try
+                        {
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlDashboard().ToList();
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
+
+                        }
+                        catch (Exception _ex)
+                        {
+                            WriteEvtLog("SUN_GetCreditControlDashboard", _ex);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message;
+                        }
+                    }
+                
+            }
+            catch (Exception ex)
+            {
+                WriteEvtLog("SUN_GetCreditControlDashboard", ex);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
+            }
+            return _rtn;
+
+        }
 
 
-      
+
 
         //----------------------------------------------------------------------------------------------------------------------------------------
 
