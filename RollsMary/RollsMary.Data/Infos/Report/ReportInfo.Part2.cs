@@ -2672,12 +2672,12 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptMarkerCutPenalty_AA77770_ChipTranSumResult> GetRptMarkerCutPenalty_AA77770_ChipTranSum(string pIBType, string pLineGrp, string pLocation, string pLocationGrp) {
+        public List<GetRptMarkerCutPenalty_AA77770_ChipTranSumResult> GetRptMarkerCutPenalty_AA77770_ChipTranSum(string pIBType, string pLineGrp, string pLocation, string pLocationGrp, string pShowByCurrCode) {
             try {
 
                 List<GetRptMarkerCutPenalty_AA77770_ChipTranSumResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptMarkerCutPenalty_AA77770_ChipTranSum(pIBType, pLineGrp, pLocation, pLocationGrp).ToList();
+                    _return = _db.GetRptMarkerCutPenalty_AA77770_ChipTranSum(pIBType, pLineGrp, pLocation, pLocationGrp, pShowByCurrCode).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

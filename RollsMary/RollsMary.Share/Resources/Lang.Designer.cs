@@ -13138,6 +13138,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開數金額與要求出碼金額不同,是否確定完成.
+        /// </summary>
+        public static string msgCageRequestedAmtNotSameAsOutAmt {
+            get {
+                return ResourceManager.GetString("msgCageRequestedAmtNotSameAsOutAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開數類型與要求不符,是否確定完成.
+        /// </summary>
+        public static string msgCageShowTypeNotMatchRequested {
+            get {
+                return ResourceManager.GetString("msgCageShowTypeNotMatchRequested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請確認有關貸款已經電話通知上線.
         /// </summary>
         public static string msgCallBeforeIOU {
@@ -13278,6 +13296,15 @@ namespace RollsMary.Share.Resources {
         public static string msgConfirmGiveUpNewRecord {
             get {
                 return ResourceManager.GetString("msgConfirmGiveUpNewRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 確認IVR成功.
+        /// </summary>
+        public static string msgConfirmIVRSuccessed {
+            get {
+                return ResourceManager.GetString("msgConfirmIVRSuccessed", resourceCulture);
             }
         }
         
@@ -84235,6 +84262,15 @@ namespace RollsMary.Share.Resources {
         public static string wBookDateTime {
             get {
                 return ResourceManager.GetString("wBookDateTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 完結時間.
+        /// </summary>
+        public static string wBookDateTimeTo {
+            get {
+                return ResourceManager.GetString("wBookDateTimeTo", resourceCulture);
             }
         }
         
