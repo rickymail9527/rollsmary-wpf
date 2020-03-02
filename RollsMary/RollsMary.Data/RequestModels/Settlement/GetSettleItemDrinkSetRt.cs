@@ -1,0 +1,54 @@
+﻿using System;
+using System.Runtime.Serialization;
+
+namespace RollsMary.Data.RequestModels.Settlement {
+
+    [DataContract]
+    public class GetSettleItemDrinkSetRt : BaseListRt {
+
+        [DataMember]
+        public int? pCompNo { get; set; }
+
+        [DataMember]
+        public string pYearMth { get; set; }
+
+        [DataMember]
+        public string pRollTypeCode { get; set; }
+
+        [DataMember]
+        public string pType { get; set; }
+
+        [DataMember]
+        public string pStatus { get; set; }
+
+        [DataMember]
+        public string pAgentCodeIn { get; set; }
+
+        [DataMember]
+        public string pAgentSrcMode { get; set; }
+
+        [DataMember]
+        public string pAgentCName { get; set; }
+
+        [DataMember]
+        public string pAgentEName { get; set; }
+
+        [DataMember]
+        public string pTel { get; set; }
+
+        [DataMember]
+        public string pLang { get; set; }
+
+        [DataMember]
+        public DateTime? pOpenFrDate { get; set; }
+
+        [DataMember]
+        public DateTime? pOpenToDate { get; set; }
+
+        [DataMember]
+        public decimal? pDrinkPeriod { get; set; }
+
+        [DataMember]
+        public string pLineGrp { get; set; }
+    }
+}
