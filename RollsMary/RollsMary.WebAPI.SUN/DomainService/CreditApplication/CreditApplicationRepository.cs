@@ -63,9 +63,9 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
                         AgentType = record.Key.AgentType,
                         CurrCode = record.Key.CurrCode,
                         AppliedAmt = record.Key.AppliedAmt.Value,
-                        //AppliedBy = record.Key.AppliedBy,
-                        //AppliedByName = record.Key.AppliedByName,
-                        //AppliedDt = record.Key.AppliedDt,
+                        AppliedBy = record.Key.AppliedBy,
+                        AppliedByName = record.Key.AppliedByName,
+                        AppliedDt = record.Key.AppliedDt,
                         AgentAccountTypeLabel = record.Select(r => new GetCreditApplicationListItemAgentLabel() { Title = r.AgentAccountTypeLabelTitle, FontColor = r.AgentAccountTypeLabelFontColor, BackgroundColor = r.AgentAccountTypeLabelBackGroundColor }).ToList(),
                         AgentTypeLabel = record.Select(r => new GetCreditApplicationListItemAgentLabel() { Title = r.AgentTypeLabelTitle, FontColor = r.AgentTypeLabelFontColor, BackgroundColor = r.AgentTypeLabelBackgroundColor }).ToList()
                     }).ToList();
