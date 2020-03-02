@@ -1990,17 +1990,7 @@ namespace RollsMary.Rolling.ViewModel {
                         wRollCombo = RollComboLst.Where(q => q.wCurrCode == LoginInfo.wCurrCode).Select(s => s.wRollCombo).FirstOrDefault();
                     }
 
-                }
-                switch (ParamIn.bActionType) {
-                    case ActionType.EDIT:
-                        wRefNo = ParamIn.bRefNo;
-                        curBatchGuid = ParamIn.bGuid;
-                        LoadInfo(curBatchGuid);
-                        LoadData(curBatchGuid);
-                        this.TitleName = wViewTitle = Lang.typeROLLCENTERDTL_Core_EDIT;
-
-                        break;
-                    case ActionType.INSERT:
+                    if (ParamIn.bActionType == ActionType.INSERT) {
                         foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
                             switch (item.RollType) {
                                 case "IOU":
@@ -2024,6 +2014,18 @@ namespace RollsMary.Rolling.ViewModel {
                                     break;
                             }
                         }
+                    }
+                }
+                switch (ParamIn.bActionType) {
+                    case ActionType.EDIT:
+                        wRefNo = ParamIn.bRefNo;
+                        curBatchGuid = ParamIn.bGuid;
+                        LoadInfo(curBatchGuid);
+                        LoadData(curBatchGuid);
+                        this.TitleName = wViewTitle = Lang.typeROLLCENTERDTL_Core_EDIT;
+
+                        break;
+                    case ActionType.INSERT:
                         curBatchGuid = GenGuid(__GuidType);
                         __Guid = GenGuid(__GuidType);
                         //for creating new rollingcentre when other viewmodel passes agentcodein to this viewmodel
@@ -2035,9 +2037,6 @@ namespace RollsMary.Rolling.ViewModel {
                         } else {
                             UcAgentVM.wIsEnabled = true;
                         }
-
-
-
                         break;
                 }
             }
