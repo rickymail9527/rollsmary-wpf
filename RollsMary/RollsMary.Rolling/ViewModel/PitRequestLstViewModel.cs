@@ -851,16 +851,12 @@ namespace RollsMary.Rolling.ViewModel {
                 //LoadData();
                 Run_SearchCommand();
                 CancelIVR();
-                if (GetPitRequestLst_WorkStart.Where(w => w.RecStatus == 'I' && w.UpdBy == UpdateUserRid).Count() > 0) {
-                    ShowMessage(DialogType.Information, Lang.msgCageRequestedAmtNotSameAsOutAmt);
-                }
+
             } else if (pFunctionCd == "BPLAY_DTL") {
                 //LoadData();
                 Run_SearchCommand();
                 CancelIVR();
-                if (GetPitRequestLst_WorkStart.Where(w => w.RecStatus == 'I' && w.UpdBy == UpdateUserRid).Count() > 0) {
-                    ShowMessage(DialogType.Information, Lang.msgCageRequestedAmtNotSameAsOutAmt);
-                }
+
             } else if (pFunctionCd == "AGENT_SUMMARY" && pRtnType == PopupResultType.Success) {
                 var _list = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.RowID == AccessToAgentSummaryRID);
                 foreach (var item in _list) {
@@ -1015,6 +1011,13 @@ namespace RollsMary.Rolling.ViewModel {
                     } else {
                         CallAction_Finish(pData);
                     }
+                } else if ((_pData.ShowType == "A" && !string.IsNullOrEmpty(_pData.ATARefNo)) || (_pData.ShowType == "B" && !string.IsNullOrEmpty(_pData.BTARefNo)) && _pData.RecStatus == 'I') {
+                    if (MessageBox.Show(Lang.msgCageRequestedAmtNotSameAsOutAmt, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                        return;
+                    } else {
+                        CallAction_Finish(pData);
+                    }
+
                 } else {
                     CallAction_Finish(pData);
                 }
@@ -1051,7 +1054,13 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnConfirmIVR(object pData) {
             GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
-            if (_requestData.AUCOMM == 'Y' && _requestData.AUIOU == 'Y' && _requestData.AUSTORE == 'Y') {
+            if (_requestData.AUIOU == 'Y' && _requestData.AUSTORE == 'Y') {
+                ConfirmIVR(pData);
+            } else if (_requestData.AUIOU == 'Y' && _requestData.RollType == "IOU") {
+                ConfirmIVR(pData);
+            } else if (_requestData.AUSTORE == 'Y' && (_requestData.RollType == "CHIPB" || _requestData.RollType == "CHIPI")) {
+                ConfirmIVR(pData);
+            } else if (_requestData.RollType == "CHIPC" || _requestData.RollType == "CHIPNN" || _requestData.RollType == "CASH") {
                 ConfirmIVR(pData);
             } else {
                 if (MessageBox.Show(Lang.msgIVRAccessRightNotMatchShowType, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
@@ -1293,6 +1302,10 @@ namespace RollsMary.Rolling.ViewModel {
             SysInfo.IVR.wCheckAgentCodeIn = _requestData.AuthAgentCodeIn;
             SysInfo.IVR.wIVRpw = _symCrpt.Encrypt(_IVRPassword_PARTIAL);
             SysInfo.IVR.wAgentCode_Display = _requestData.AuthAgentCodeInDisplay;
+            if (SysInfo.IVR.wAgentCodeIn == _requestData.AgentCodeIn) {
+                ShowMessage(DialogType.Information, Lang.msgConfirmIVRSuccessed);
+            }
+
 
         }
         #endregion

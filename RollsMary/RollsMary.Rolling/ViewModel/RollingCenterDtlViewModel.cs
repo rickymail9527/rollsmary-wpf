@@ -1990,27 +1990,29 @@ namespace RollsMary.Rolling.ViewModel {
                         wRollCombo = RollComboLst.Where(q => q.wCurrCode == LoginInfo.wCurrCode).Select(s => s.wRollCombo).FirstOrDefault();
                     }
 
-                    foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
-                        switch (item.RollType) {
-                            case "IOU":
-                                InputIOU = item.Amt;
-                                break;
-                            case "CASH":
-                                InputCash = item.Amt;
-                                break;
-                            case "CHIPB":
-                                InputChip = item.Amt;
-                                break;
-                            case "CHIPNN":
-                                InputNNChip = item.Amt;
-                                break;
-                            case "CHIPC":
-                                InputCashChip = item.Amt;
-                                break;
-                            case "CHIPI":
-                                break;
-                            default:
-                                break;
+                    if (ParamIn.bActionType == ActionType.INSERT) {
+                        foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
+                            switch (item.RollType) {
+                                case "IOU":
+                                    InputIOU = item.Amt;
+                                    break;
+                                case "CASH":
+                                    InputCash = item.Amt;
+                                    break;
+                                case "CHIPB":
+                                    InputChip = item.Amt;
+                                    break;
+                                case "CHIPNN":
+                                    InputNNChip = item.Amt;
+                                    break;
+                                case "CHIPC":
+                                    InputCashChip = item.Amt;
+                                    break;
+                                case "CHIPI":
+                                    break;
+                                default:
+                                    break;
+                            }
                         }
                     }
                 }
@@ -2035,9 +2037,6 @@ namespace RollsMary.Rolling.ViewModel {
                         } else {
                             UcAgentVM.wIsEnabled = true;
                         }
-
-
-
                         break;
                 }
             }

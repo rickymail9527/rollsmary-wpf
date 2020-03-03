@@ -40,7 +40,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
                         record.AgentAccountType,
                         record.AgentType,
                         record.CurrCode,
-                        record.AppliedAmt
+                        record.AppliedAmt,
+                        record.AppliedBy,
+                        record.AppliedByName,
+                        record.AppliedDt
                     })
                     .Select(record => new GetCreditApplicationListItemRp() {
                         RowID = record.Key.RowID.Value,
@@ -60,6 +63,9 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
                         AgentType = record.Key.AgentType,
                         CurrCode = record.Key.CurrCode,
                         AppliedAmt = record.Key.AppliedAmt.Value,
+                        AppliedBy = record.Key.AppliedBy,
+                        AppliedByName = record.Key.AppliedByName,
+                        AppliedDt = record.Key.AppliedDt,
                         AgentAccountTypeLabel = record.Select(r => new GetCreditApplicationListItemAgentLabel() { Title = r.AgentAccountTypeLabelTitle, FontColor = r.AgentAccountTypeLabelFontColor, BackgroundColor = r.AgentAccountTypeLabelBackGroundColor }).ToList(),
                         AgentTypeLabel = record.Select(r => new GetCreditApplicationListItemAgentLabel() { Title = r.AgentTypeLabelTitle, FontColor = r.AgentTypeLabelFontColor, BackgroundColor = r.AgentTypeLabelBackgroundColor }).ToList()
                     }).ToList();
@@ -70,7 +76,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
 
         public GetCreditApplicationResultRp RetrieveCreditApplicationBy(long pRowID, long pUserID) {
             Func<SUN_SUNERPDataContext, GetCreditApplicationResultRp> logic =
-                dc => _autoMapper.Mapper.Map<SUN_GetCreditApplicationResult, GetCreditApplicationResultRp>(dc.SUN_GetCreditApplication(pRowID, pUserID, false).FirstOrDefault());
+                dc => _autoMapper.Mapper.Map<SUN_GetCreditApplicationResult, GetCreditApplicationResultRp>(dc.SUN_GetCreditApplication(pRowID, pUserID).FirstOrDefault());
             return RetrieveDataFromSUNERP(logic);
         }
 
