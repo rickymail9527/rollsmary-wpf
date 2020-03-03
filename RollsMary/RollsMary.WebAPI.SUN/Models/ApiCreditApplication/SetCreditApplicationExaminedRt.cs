@@ -11,7 +11,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
         [JsonProperty("rowID")]
         public long RowID { get; set; }
         [JsonProperty("recStatus")]
-        public CreditApplicationStatus RecStatus { get; set; }
+        public CreditApplicationStatus? RecStatus { get; set; }
+        [JsonProperty("appliedAmt")]
+        public decimal? AppliedAmt { get; set; }
         [JsonProperty("examinedReason")]
         public string ExaminedReason { get; set; }
         [JsonProperty("examinedBy")]

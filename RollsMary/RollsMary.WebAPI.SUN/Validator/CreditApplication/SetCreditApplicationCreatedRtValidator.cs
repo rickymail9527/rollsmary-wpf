@@ -10,15 +10,20 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
         private IOptionListService _optionListService;
         public SetCreditApplicationCreatedRtValidator(IOptionListService pOptionListService) {
             _optionListService = pOptionListService;
-            RuleFor(r => r.AgentCodeIn).NotEmpty();
+            RuleFor(r => r.AgentCodeIn).Must(CheckStringValueValid).WithMessage("Please input a valid agentCodeIn");
             RuleFor(r => r.AppliedAmt).NotNull().GreaterThan(0);
-            RuleFor(r => r.AppliedReason).NotEmpty();
+            RuleFor(r => r.AppliedReason).Must(CheckStringValueValid).WithMessage("Please input the applied reason.");
             RuleFor(r => r.CreatedBy).NotEmpty().GreaterThan(0).WithMessage("Please input a valid createdBy id.");
             RuleFor(r => r.EffectiveDate).NotEmpty();
             RuleFor(r => r).Must(CheckCreditExpiryDate).WithMessage("Please input the credit expiry date.");
             RuleFor(r => r.CreditType).NotEmpty().Must(CheckCreditTypeValid).WithMessage("The credit type is not supported.");
             RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
             RuleFor(r => r).Must(CheckEffectiveDateNotGreaterThanExpiryDate).WithMessage("Effective Date cannot be greater than Expiry Date.");
+        }
+
+        private bool CheckStringValueValid(string pValue)
+        {
+            return !string.IsNullOrWhiteSpace(pValue);
         }
 
         private bool CheckCreditExpiryDate(SetCreditApplicationCreatedRt r) {
