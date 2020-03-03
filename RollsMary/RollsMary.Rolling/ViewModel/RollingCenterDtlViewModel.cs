@@ -2001,29 +2001,37 @@ namespace RollsMary.Rolling.ViewModel {
 
                         break;
                     case ActionType.INSERT:
-                        foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
-                            switch (item.RollType) {
-                                case "IOU":
-                                    InputIOU = item.Amt;
-                                    break;
-                                case "CASH":
-                                    InputCash = item.Amt;
-                                    break;
-                                case "CHIPB":
-                                    InputChip = item.Amt;
-                                    break;
-                                case "CHIPNN":
-                                    InputNNChip = item.Amt;
-                                    break;
-                                case "CHIPC":
-                                    InputCashChip = item.Amt;
-                                    break;
-                                case "CHIPI":
-                                    break;
-                                default:
-                                    break;
+                        if (ParamIn.bData != null && ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) {
+                            GetPitRequestDtlRp _rp = ParamIn.bData as GetPitRequestDtlRp;
+                            if (_rp != null) {
+                                if (_rp.wLst.Count() > 0) {
+                                    foreach (var item in _rp.wLst) {
+                                        switch (item.RollType) {
+                                            case "IOU":
+                                                InputIOU = item.Amt;
+                                                break;
+                                            case "CASH":
+                                                InputCash = item.Amt;
+                                                break;
+                                            case "CHIPB":
+                                                InputChip = item.Amt;
+                                                break;
+                                            case "CHIPNN":
+                                                InputNNChip = item.Amt;
+                                                break;
+                                            case "CHIPC":
+                                                InputCashChip = item.Amt;
+                                                break;
+                                            case "CHIPI":
+                                                break;
+                                            default:
+                                                break;
+                                        }
+                                    }
+                                }
                             }
                         }
+
                         curBatchGuid = GenGuid(__GuidType);
                         __Guid = GenGuid(__GuidType);
                         //for creating new rollingcentre when other viewmodel passes agentcodein to this viewmodel
@@ -3043,8 +3051,7 @@ namespace RollsMary.Rolling.ViewModel {
                             }
                         }
                         ProgramCentreAgentLst = programCentreAgentLst;
-                        if(ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0)
-                        {
+                        if (ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0) {
                             ShowDialogMessage(Lang.txtAgentHaveProgramCentreMsg, DialogType.Warning);
                         }
                     } else {
