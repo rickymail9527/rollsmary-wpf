@@ -274,7 +274,7 @@ namespace RollsMary.Data.Infos.SMS {
                 }
 
                 APISMSModel _APISMS = new APISMSModel();
-                if (_agent.wWrittenLang == "CHN" || _agent.wWrittenLang == "HKG") {
+                if ((_agent.wWrittenLang == "CHN" || _agent.wWrittenLang == "HKG") && pDialCode == "86") {
                     _APISMS.wDialCode = pDialCode;
                     _APISMS.wTel = pTel;
                     _APISMS.wRequestID = pRequestID;
