@@ -450,18 +450,18 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((ISingleResult<SUN_GetCreditFollowSnapshotAgentListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditControlDashboard")]
-		public ISingleResult<SUN_GetCreditControlDashboardResult> SUN_GetCreditControlDashboard()
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
-			return ((ISingleResult<SUN_GetCreditControlDashboardResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditControlFollowReportByAgentCodeIn")]
 		public ISingleResult<SUN_GetCreditControlFollowReportByAgentCodeInResult> SUN_GetCreditControlFollowReportByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pRecDate)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pRecDate);
 			return ((ISingleResult<SUN_GetCreditControlFollowReportByAgentCodeInResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditControlDashboard")]
+		public ISingleResult<SUN_GetCreditControlDashboardResult> SUN_GetCreditControlDashboard()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<SUN_GetCreditControlDashboardResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -12809,86 +12809,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		}
 	}
 	
-	public partial class SUN_GetCreditControlDashboardResult
-	{
-		
-		private string _RecType;
-		
-		private System.Nullable<int> _CreditAmt;
-		
-		private System.Nullable<int> _IOUAmt;
-		
-		private System.Nullable<int> _OverdueAmt;
-		
-		public SUN_GetCreditControlDashboardResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="NVarChar(100)")]
-		public string RecType
-		{
-			get
-			{
-				return this._RecType;
-			}
-			set
-			{
-				if ((this._RecType != value))
-				{
-					this._RecType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditAmt", DbType="Int")]
-		public System.Nullable<int> CreditAmt
-		{
-			get
-			{
-				return this._CreditAmt;
-			}
-			set
-			{
-				if ((this._CreditAmt != value))
-				{
-					this._CreditAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUAmt", DbType="Int")]
-		public System.Nullable<int> IOUAmt
-		{
-			get
-			{
-				return this._IOUAmt;
-			}
-			set
-			{
-				if ((this._IOUAmt != value))
-				{
-					this._IOUAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OverdueAmt", DbType="Int")]
-		public System.Nullable<int> OverdueAmt
-		{
-			get
-			{
-				return this._OverdueAmt;
-			}
-			set
-			{
-				if ((this._OverdueAmt != value))
-				{
-					this._OverdueAmt = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SUN_GetCreditControlFollowReportByAgentCodeInResult
 	{
 		
@@ -13450,6 +13370,86 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._CreditNoticeRID != value))
 				{
 					this._CreditNoticeRID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetCreditControlDashboardResult
+	{
+		
+		private string _RecType;
+		
+		private System.Nullable<decimal> _CreditAmt;
+		
+		private System.Nullable<decimal> _IOUAmt;
+		
+		private System.Nullable<decimal> _OverdueAmt;
+		
+		public SUN_GetCreditControlDashboardResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="NVarChar(100)")]
+		public string RecType
+		{
+			get
+			{
+				return this._RecType;
+			}
+			set
+			{
+				if ((this._RecType != value))
+				{
+					this._RecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditAmt", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CreditAmt
+		{
+			get
+			{
+				return this._CreditAmt;
+			}
+			set
+			{
+				if ((this._CreditAmt != value))
+				{
+					this._CreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUAmt", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> IOUAmt
+		{
+			get
+			{
+				return this._IOUAmt;
+			}
+			set
+			{
+				if ((this._IOUAmt != value))
+				{
+					this._IOUAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OverdueAmt", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> OverdueAmt
+		{
+			get
+			{
+				return this._OverdueAmt;
+			}
+			set
+			{
+				if ((this._OverdueAmt != value))
+				{
+					this._OverdueAmt = value;
 				}
 			}
 		}

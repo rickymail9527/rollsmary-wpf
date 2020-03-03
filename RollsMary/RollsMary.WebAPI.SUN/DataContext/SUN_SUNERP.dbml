@@ -1023,14 +1023,6 @@
       <Column Name="RecCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetCreditControlDashboard" Method="SUN_GetCreditControlDashboard">
-    <ElementType Name="SUN_GetCreditControlDashboardResult">
-      <Column Name="RecType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="CreditAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="IOUAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="OverdueAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetCreditControlFollowReportByAgentCodeIn" Method="SUN_GetCreditControlFollowReportByAgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pRecDate" Type="System.DateTime" DbType="Date" />
@@ -1066,6 +1058,14 @@
       <Column Name="Remark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="AgentLabel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="CreditNoticeRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetCreditControlDashboard" Method="SUN_GetCreditControlDashboard">
+    <ElementType Name="SUN_GetCreditControlDashboardResult">
+      <Column Name="RecType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreditAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="IOUAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="OverdueAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
