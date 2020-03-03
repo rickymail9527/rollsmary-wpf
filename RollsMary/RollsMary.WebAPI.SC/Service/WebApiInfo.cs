@@ -1,4 +1,5 @@
 ﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -1404,6 +1405,24 @@ namespace RollsMary.WebAPI.SC.Service {
 
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("BTM_GetCheckExpense", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtn;
+        }
+
+        public SetPitTranRequestApi_IVRResult SetPitTranRequestApi_IVR(SetPitTranRequestApi_IVRRt pRt, ref int? pErrCode, ref string pMsg) {
+            SetPitTranRequestApi_IVRResult _rtn = new SetPitTranRequestApi_IVRResult();
+            try {
+                using (SUNERPApiSCDataContext _dc = new SUNERPApiSCDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.SetPitTranRequestApi_IVR(
+                        JsonConvert.SerializeObject(new BaseJsonModel() {TestMode = "0", NonceToken = "" })
+                        , JsonConvert.SerializeObject(pRt)
+                        , 'Y',ref pErrCode, ref pMsg).FirstOrDefault();
+                }
+
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetPitTranRequestApi_IVR", _ex);
                 throw new Exception(_ex.Message);
             }
 
