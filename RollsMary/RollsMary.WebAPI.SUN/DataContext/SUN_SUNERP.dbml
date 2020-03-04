@@ -915,26 +915,6 @@
       <Column Name="PresidentSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetCreditFollowSnapshot" Method="SUN_GetCreditFollowSnapshot">
-    <Parameter Name="pRecDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SUN_GetCreditFollowSnapshotResult">
-      <Column Name="RecType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="FollowedCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="ToBeFollowed" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="ToBeApproved" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="TeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="RecDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="RtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="RtnPenaltyAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="SolutionFailCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="PropOfOweToReturn" Type="System.Decimal" DbType="Decimal(12,4)" CanBeNull="true" />
-      <Column Name="PropOfFailSoultion" Type="System.Decimal" DbType="Decimal(12,4)" CanBeNull="true" />
-      <Column Name="PropOfOverdue" Type="System.Decimal" DbType="Decimal(12,4)" CanBeNull="true" />
-      <Column Name="RecCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetCreditFollowSnapshotAgentList" Method="SUN_GetCreditFollowSnapshotAgentList">
     <Parameter Name="pRecDate" Type="System.DateTime" DbType="Date" />
     <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
@@ -1072,6 +1052,27 @@
       <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetCreditFollowSnapshot" Method="SUN_GetCreditFollowSnapshot">
+    <Parameter Name="pRecDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDashBoard" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="SUN_GetCreditFollowSnapshotResult">
+      <Column Name="RecType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FollowedCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ToBeFollowed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ToBeApproved" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RecDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="RtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="RtnPenaltyAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="SolutionFailCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PropOfOweToReturn" Type="System.Decimal" DbType="Decimal(12,4)" CanBeNull="true" />
+      <Column Name="PropOfFailSolution" Type="System.Decimal" DbType="Decimal(12,4)" CanBeNull="true" />
+      <Column Name="PropOfOverdue" Type="System.Decimal" DbType="Decimal(12,4)" CanBeNull="true" />
+      <Column Name="RecCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -4664,7 +4664,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         try
                         {
-                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditFollowSnapshot(_rt.RecDate, _rt.UsrID).ToList();                           
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditFollowSnapshot(_rt.RecDate, _rt.UsrID, _rt.DashBoard).ToList();                           
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";

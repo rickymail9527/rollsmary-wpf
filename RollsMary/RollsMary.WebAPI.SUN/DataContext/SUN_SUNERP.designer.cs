@@ -422,13 +422,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((ISingleResult<SUN_GetCreditControlNotice_ByRowIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditFollowSnapshot")]
-		public ISingleResult<SUN_GetCreditFollowSnapshotResult> SUN_GetCreditFollowSnapshot([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pRecDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRecDate, pUsrID);
-			return ((ISingleResult<SUN_GetCreditFollowSnapshotResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditFollowSnapshotAgentList")]
 		public ISingleResult<SUN_GetCreditFollowSnapshotAgentListResult> SUN_GetCreditFollowSnapshotAgentList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pRecDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTeamRID)
 		{
@@ -462,6 +455,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pUserID);
 			return ((ISingleResult<SUN_GetCreditApplicationResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditFollowSnapshot")]
+		public ISingleResult<SUN_GetCreditFollowSnapshotResult> SUN_GetCreditFollowSnapshot([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pRecDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pDashBoard)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRecDate, pUsrID, pDashBoard);
+			return ((ISingleResult<SUN_GetCreditFollowSnapshotResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -11373,266 +11373,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		}
 	}
 	
-	public partial class SUN_GetCreditFollowSnapshotResult
-	{
-		
-		private string _RecType;
-		
-		private System.Nullable<int> _FollowedCount;
-		
-		private System.Nullable<int> _ToBeFollowed;
-		
-		private System.Nullable<int> _ToBeApproved;
-		
-		private System.Nullable<long> _TeamRID;
-		
-		private System.Nullable<long> _UsrRID;
-		
-		private System.Nullable<System.DateTime> _RecDate;
-		
-		private System.Nullable<decimal> _RtnAmt;
-		
-		private System.Nullable<decimal> _RtnPenaltyAmt;
-		
-		private System.Nullable<int> _SolutionFailCount;
-		
-		private System.Nullable<decimal> _PropOfOweToReturn;
-		
-		private System.Nullable<decimal> _PropOfFailSoultion;
-		
-		private System.Nullable<decimal> _PropOfOverdue;
-		
-		private System.Nullable<int> _RecCount;
-		
-		public SUN_GetCreditFollowSnapshotResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="NVarChar(100)")]
-		public string RecType
-		{
-			get
-			{
-				return this._RecType;
-			}
-			set
-			{
-				if ((this._RecType != value))
-				{
-					this._RecType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FollowedCount", DbType="Int")]
-		public System.Nullable<int> FollowedCount
-		{
-			get
-			{
-				return this._FollowedCount;
-			}
-			set
-			{
-				if ((this._FollowedCount != value))
-				{
-					this._FollowedCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ToBeFollowed", DbType="Int")]
-		public System.Nullable<int> ToBeFollowed
-		{
-			get
-			{
-				return this._ToBeFollowed;
-			}
-			set
-			{
-				if ((this._ToBeFollowed != value))
-				{
-					this._ToBeFollowed = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ToBeApproved", DbType="Int")]
-		public System.Nullable<int> ToBeApproved
-		{
-			get
-			{
-				return this._ToBeApproved;
-			}
-			set
-			{
-				if ((this._ToBeApproved != value))
-				{
-					this._ToBeApproved = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamRID", DbType="BigInt")]
-		public System.Nullable<long> TeamRID
-		{
-			get
-			{
-				return this._TeamRID;
-			}
-			set
-			{
-				if ((this._TeamRID != value))
-				{
-					this._TeamRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsrRID", DbType="BigInt")]
-		public System.Nullable<long> UsrRID
-		{
-			get
-			{
-				return this._UsrRID;
-			}
-			set
-			{
-				if ((this._UsrRID != value))
-				{
-					this._UsrRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecDate", DbType="Date")]
-		public System.Nullable<System.DateTime> RecDate
-		{
-			get
-			{
-				return this._RecDate;
-			}
-			set
-			{
-				if ((this._RecDate != value))
-				{
-					this._RecDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RtnAmt", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> RtnAmt
-		{
-			get
-			{
-				return this._RtnAmt;
-			}
-			set
-			{
-				if ((this._RtnAmt != value))
-				{
-					this._RtnAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RtnPenaltyAmt", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> RtnPenaltyAmt
-		{
-			get
-			{
-				return this._RtnPenaltyAmt;
-			}
-			set
-			{
-				if ((this._RtnPenaltyAmt != value))
-				{
-					this._RtnPenaltyAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SolutionFailCount", DbType="Int")]
-		public System.Nullable<int> SolutionFailCount
-		{
-			get
-			{
-				return this._SolutionFailCount;
-			}
-			set
-			{
-				if ((this._SolutionFailCount != value))
-				{
-					this._SolutionFailCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PropOfOweToReturn", DbType="Decimal(12,4)")]
-		public System.Nullable<decimal> PropOfOweToReturn
-		{
-			get
-			{
-				return this._PropOfOweToReturn;
-			}
-			set
-			{
-				if ((this._PropOfOweToReturn != value))
-				{
-					this._PropOfOweToReturn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PropOfFailSoultion", DbType="Decimal(12,4)")]
-		public System.Nullable<decimal> PropOfFailSoultion
-		{
-			get
-			{
-				return this._PropOfFailSoultion;
-			}
-			set
-			{
-				if ((this._PropOfFailSoultion != value))
-				{
-					this._PropOfFailSoultion = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PropOfOverdue", DbType="Decimal(12,4)")]
-		public System.Nullable<decimal> PropOfOverdue
-		{
-			get
-			{
-				return this._PropOfOverdue;
-			}
-			set
-			{
-				if ((this._PropOfOverdue != value))
-				{
-					this._PropOfOverdue = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecCount", DbType="Int")]
-		public System.Nullable<int> RecCount
-		{
-			get
-			{
-				return this._RecCount;
-			}
-			set
-			{
-				if ((this._RecCount != value))
-				{
-					this._RecCount = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SUN_GetCreditFollowSnapshotAgentListResult
 	{
 		
@@ -13576,6 +13316,266 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._AppliedDt != value))
 				{
 					this._AppliedDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetCreditFollowSnapshotResult
+	{
+		
+		private string _RecType;
+		
+		private System.Nullable<int> _FollowedCount;
+		
+		private System.Nullable<int> _ToBeFollowed;
+		
+		private System.Nullable<int> _ToBeApproved;
+		
+		private System.Nullable<long> _TeamRID;
+		
+		private System.Nullable<long> _UsrRID;
+		
+		private System.Nullable<System.DateTime> _RecDate;
+		
+		private System.Nullable<decimal> _RtnAmt;
+		
+		private System.Nullable<decimal> _RtnPenaltyAmt;
+		
+		private System.Nullable<int> _SolutionFailCount;
+		
+		private System.Nullable<decimal> _PropOfOweToReturn;
+		
+		private System.Nullable<decimal> _PropOfFailSolution;
+		
+		private System.Nullable<decimal> _PropOfOverdue;
+		
+		private System.Nullable<int> _RecCount;
+		
+		public SUN_GetCreditFollowSnapshotResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="NVarChar(100)")]
+		public string RecType
+		{
+			get
+			{
+				return this._RecType;
+			}
+			set
+			{
+				if ((this._RecType != value))
+				{
+					this._RecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FollowedCount", DbType="Int")]
+		public System.Nullable<int> FollowedCount
+		{
+			get
+			{
+				return this._FollowedCount;
+			}
+			set
+			{
+				if ((this._FollowedCount != value))
+				{
+					this._FollowedCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ToBeFollowed", DbType="Int")]
+		public System.Nullable<int> ToBeFollowed
+		{
+			get
+			{
+				return this._ToBeFollowed;
+			}
+			set
+			{
+				if ((this._ToBeFollowed != value))
+				{
+					this._ToBeFollowed = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ToBeApproved", DbType="Int")]
+		public System.Nullable<int> ToBeApproved
+		{
+			get
+			{
+				return this._ToBeApproved;
+			}
+			set
+			{
+				if ((this._ToBeApproved != value))
+				{
+					this._ToBeApproved = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamRID", DbType="BigInt")]
+		public System.Nullable<long> TeamRID
+		{
+			get
+			{
+				return this._TeamRID;
+			}
+			set
+			{
+				if ((this._TeamRID != value))
+				{
+					this._TeamRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsrRID", DbType="BigInt")]
+		public System.Nullable<long> UsrRID
+		{
+			get
+			{
+				return this._UsrRID;
+			}
+			set
+			{
+				if ((this._UsrRID != value))
+				{
+					this._UsrRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecDate", DbType="Date")]
+		public System.Nullable<System.DateTime> RecDate
+		{
+			get
+			{
+				return this._RecDate;
+			}
+			set
+			{
+				if ((this._RecDate != value))
+				{
+					this._RecDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RtnAmt", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> RtnAmt
+		{
+			get
+			{
+				return this._RtnAmt;
+			}
+			set
+			{
+				if ((this._RtnAmt != value))
+				{
+					this._RtnAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RtnPenaltyAmt", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> RtnPenaltyAmt
+		{
+			get
+			{
+				return this._RtnPenaltyAmt;
+			}
+			set
+			{
+				if ((this._RtnPenaltyAmt != value))
+				{
+					this._RtnPenaltyAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SolutionFailCount", DbType="Int")]
+		public System.Nullable<int> SolutionFailCount
+		{
+			get
+			{
+				return this._SolutionFailCount;
+			}
+			set
+			{
+				if ((this._SolutionFailCount != value))
+				{
+					this._SolutionFailCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PropOfOweToReturn", DbType="Decimal(12,4)")]
+		public System.Nullable<decimal> PropOfOweToReturn
+		{
+			get
+			{
+				return this._PropOfOweToReturn;
+			}
+			set
+			{
+				if ((this._PropOfOweToReturn != value))
+				{
+					this._PropOfOweToReturn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PropOfFailSolution", DbType="Decimal(12,4)")]
+		public System.Nullable<decimal> PropOfFailSolution
+		{
+			get
+			{
+				return this._PropOfFailSolution;
+			}
+			set
+			{
+				if ((this._PropOfFailSolution != value))
+				{
+					this._PropOfFailSolution = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PropOfOverdue", DbType="Decimal(12,4)")]
+		public System.Nullable<decimal> PropOfOverdue
+		{
+			get
+			{
+				return this._PropOfOverdue;
+			}
+			set
+			{
+				if ((this._PropOfOverdue != value))
+				{
+					this._PropOfOverdue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecCount", DbType="Int")]
+		public System.Nullable<int> RecCount
+		{
+			get
+			{
+				return this._RecCount;
+			}
+			set
+			{
+				if ((this._RecCount != value))
+				{
+					this._RecCount = value;
 				}
 			}
 		}

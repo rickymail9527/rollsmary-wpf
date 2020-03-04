@@ -10,5 +10,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels
         public DateTime? RecDate { get; set; }
         [JsonProperty("usrID")]
         public long UsrID { get; set; }
+        [JsonProperty("dashBoard")]
+        public char DashBoard { get; set; }
     }
 }
