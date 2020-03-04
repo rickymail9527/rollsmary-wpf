@@ -4,8 +4,8 @@ using RollsMary.Share.Resources;
 using System.Collections.Generic;
 
 namespace RollsMary.Report.Helpers.RptOptionLst {
-    public class ShowSettleTypeLst : OptionLstBase {
-        public ShowSettleTypeLst() {
+    public class ShowPenaltyOptLst : OptionLstBase {
+        public ShowPenaltyOptLst() {
             if (Options == null) {
                 Options = new List<Option>();
                 //ALL(累計罰息記錄)/BFMTH(前欠罰息記錄)/CURMTH(本月罰息記錄)

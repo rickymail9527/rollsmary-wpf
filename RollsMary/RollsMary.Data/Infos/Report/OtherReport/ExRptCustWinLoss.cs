@@ -398,6 +398,7 @@ namespace RollsMary.Data.Infos.Report {
                                     _ws.Cells["R" + _rowNumStr].Value = item.wShowType;
                                     _ws.Cells["S" + _rowNumStr].Value = item.wRefNoOperate;
                                     _ws.Cells["T" + _rowNumStr].Value = item.wRefNoBPlay;
+                                    _ws.Cells["U" + _rowNumStr].Value = item.ProgramName;
                                     _rowNum++;
                                     _rowNumStr = _rowNum.ToString();
                                 }
@@ -515,6 +516,7 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["W" + _rowNumStr].Value = item.wShowType;
                                 _ws.Cells["X" + _rowNumStr].Value = item.wRefNoOperate;
                                 _ws.Cells["Y" + _rowNumStr].Value = item.wRefNoBPlay;
+                                _ws.Cells["Z" + _rowNumStr].Value = item.ProgramName;
                                 _rowNum++;
                                 _rowNumStr = _rowNum.ToString();
                             }

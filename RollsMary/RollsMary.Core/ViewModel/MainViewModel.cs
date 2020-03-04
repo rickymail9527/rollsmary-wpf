@@ -405,7 +405,7 @@ namespace RollsMary.Core.ViewModel {
                     ShowQRCodeBtn = true;
                     SunAppsQRCodeVlaue = _res;
                     ShowQRCodeBtnValue = _res.serviceType.ToString();
-                    QRCodeRemark = string.Concat(Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", _res.amount.ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, " ", Lang.Remark, " : ", _res.remarks);
+                    QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.agentName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", _res.amount.ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, " ", Lang.Remark, " : ", _res.remarks);
                     UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName);
                 } catch (Exception _ex) {
 

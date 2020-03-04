@@ -50,6 +50,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pSheetBySettleCurrency = "N";  //OP#25229,以結算貨幣分sheet顯示
             string pIncludeInactiveAccount = "Y";
             string pIsExcludePropsChipAcctRolling = "";
+            string pIncludeProgramRolling = "N";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentID"] is string) pAgentCode = __valCollect["pAgentID"].ToString();
@@ -92,6 +93,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pIsIncludeSecLine"] is string) pIsIncludeSecLine = __valCollect["pIsIncludeSecLine"].ToString();
             if (__valCollect["pSheetBySettleCurrency"] is string) pSheetBySettleCurrency = __valCollect["pSheetBySettleCurrency"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+            if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
 
             if (pLocation == null) {
                 pLocation = "";
@@ -196,7 +198,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                                                                        (pAmt * 10000), pIncludeOthLineGrp, pLineGrp, _groupByCardCode, _groupByMType, pShowTour, pRtnCur, pLocationGrp, pChipType,
                                                                        pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pIsSCMTelB, "", pIsSpecialCashAcc, pIsSpecialMAcc, pIsSpecAppMAcc,
                                                                        pIsEasyBet, pLangCode, pIsIncludeSecLine, pIncludeInactiveAccount,
-                                                                       pIsExcludePropsChipAcctRolling).ToList();
+                                                                       pIsExcludePropsChipAcctRolling, pIncludeProgramRolling).ToList();
                 Dictionary<string, List<GetRptRollingSumResult>> _dict = new Dictionary<string, List<GetRptRollingSumResult>>();
                 //Dictionary<string, List<GetRptRollingSumResult>> _dictSettle = new Dictionary<string, List<GetRptRollingSumResult>>();
                 //Sort By Company
