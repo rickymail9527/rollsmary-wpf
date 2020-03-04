@@ -17,6 +17,7 @@ using System.Xml.Linq;
 using AcsFabric.Data.Helper;
 using System.Runtime.Serialization.Formatters.Binary;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Data.DataContext.SMSContext;
 //test
 namespace RollsMary.UnitTest {
     public static class Func {
@@ -1202,5 +1203,6 @@ namespace RollsMary.UnitTest {
             }
             //return rtnStatus;
         }
+             
     }
 }

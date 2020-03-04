@@ -45,7 +45,8 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
 
         [Test()]
         public void NewCardResultTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "NewCardResult")) {
+            // Set Check
+            /*if (__testCaseList.Any(x => x.wFunctionName == "NewCardResult")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "NewCardResult").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
@@ -102,11 +103,13 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
-            }
+            }*/
         }
 
         [Test()]
         public void ChangeCreditResultTest() {
+            // this is Set_Check
+            /*
             if (__testCaseList.Any(x => x.wFunctionName == "ChangeCreditResult")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ChangeCreditResult").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -163,7 +166,7 @@ namespace RollsMary.WebAPI.BNU.Info.Tests {
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
-            }
+            }*/
         }
 
         [Test()]

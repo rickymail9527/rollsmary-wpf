@@ -33,6 +33,13 @@ namespace RollsMary.UnitTest.Models {
         public string pStatus { get; set; }
         public long pUpdBy { get; set; }
         public string pItemCode { get; set; }
+        public string pCompLst { get; set; }
+        public string pTelNumber { get; set; }
+        public string pCode { get; set; }
+        public string pActionType { get; set; }
+        public string pTelbCustId { get; set; }
+        public long? pTelebetLogRid { get; set; }
+        public System.DateTime? pReserveRollingTime { get; set; } 
 
     }
 }
