@@ -13,16 +13,23 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
         public CreditApplicationRepository(IAutoMapper pAutoMapper) {
             _autoMapper = pAutoMapper;
         }
-        public List<GetCreditApplicationTotalItemRp> RetrieveCreditApplicationTotalByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords) {
-            Func<SUN_SUNERPDataContext, List<GetCreditApplicationTotalItemRp>> logic =
-                dc => _autoMapper.Mapper.Map<IEnumerable<SUN_GetCreditApplicationTotalByStatusResult>, IEnumerable<GetCreditApplicationTotalItemRp>>(dc.SUN_GetCreditApplicationTotalByStatus(pUserID, pCreditType, pRecStatusKeys, pKeywords)).ToList();
+        public Tuple<bool, List<GetCreditApplicationTotalItemRp>> RetrieveCreditApplicationTotalByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords) {
+            Func<SUN_SUNERPDataContext, Tuple<bool, List<GetCreditApplicationTotalItemRp>>> logic =
+                dc =>
+                {
+                    bool? isOnlyApproverRole = null;
+                    var result = _autoMapper.Mapper.Map<IEnumerable<SUN_GetCreditApplicationTotalByStatusResult>, IEnumerable<GetCreditApplicationTotalItemRp>>(dc.SUN_GetCreditApplicationTotalByStatus(pUserID, pCreditType, pRecStatusKeys, pKeywords, ref isOnlyApproverRole)).ToList();
+                    return new Tuple<bool, List<GetCreditApplicationTotalItemRp>>(isOnlyApproverRole ?? false, result);
+
+                };
             return RetrieveDataFromSUNERP(logic);
         }
 
         public Tuple<int, List<GetCreditApplicationListItemRp>> RetrieveCreditApplicationListByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords, int pPage, int pPageSize) {
             Func<SUN_SUNERPDataContext, Tuple<int, List<GetCreditApplicationListItemRp>>> logic =
                 dc => {
-                    var recordCount = dc.SUN_GetCreditApplicationTotalByStatus(pUserID, pCreditType, pRecStatusKeys, pKeywords).Select(r => r.Total).Sum() ?? 0;
+                    bool? isOnlyApproverRole = null;
+                    var recordCount = dc.SUN_GetCreditApplicationTotalByStatus(pUserID, pCreditType, pRecStatusKeys, pKeywords, ref isOnlyApproverRole).Select(r => r.Total).Sum() ?? 0;
                     var result = dc.SUN_GetCreditApplicationListByStatus(pUserID, pCreditType, pRecStatusKeys, pKeywords, pPage, pPageSize).GroupBy(record => new {
                         record.RowID,
                         record.CreditTranRID,
