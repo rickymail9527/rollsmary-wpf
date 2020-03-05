@@ -412,16 +412,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetCreditApplicationTotalByStatus" Method="SUN_GetCreditApplicationTotalByStatus">
-    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pRecStatusKeys" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pKeywords" Type="System.String" DbType="NVarChar(MAX)" />
-    <ElementType Name="SUN_GetCreditApplicationTotalByStatusResult">
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetProcessAgentMD" Method="SetProcessAgentMD">
     <Parameter Name="pAgentMDXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pAgentMDInfoXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -1052,6 +1042,17 @@
       <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetCreditApplicationTotalByStatus" Method="SUN_GetCreditApplicationTotalByStatus">
+    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pRecStatusKeys" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pIsOnlyApproverRole" Type="System.Boolean" DbType="Bit" Direction="InOut" />
+    <ElementType Name="SUN_GetCreditApplicationTotalByStatusResult">
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.SUN_GetCreditFollowSnapshot" Method="SUN_GetCreditFollowSnapshot">
