@@ -29190,6 +29190,69 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 處理中.
+        /// </summary>
+        public static string txtCRMTransferRefundStatus_A {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundStatus_A", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已完成.
+        /// </summary>
+        public static string txtCRMTransferRefundStatus_C {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundStatus_C", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已取消.
+        /// </summary>
+        public static string txtCRMTransferRefundStatus_D {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundStatus_D", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 待處理.
+        /// </summary>
+        public static string txtCRMTransferRefundStatus_P {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundStatus_P", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 付款方式更改.
+        /// </summary>
+        public static string txtCRMTransferRefundType_CHANGE {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundType_CHANGE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人寄賣/取消.
+        /// </summary>
+        public static string txtCRMTransferRefundType_REFUND {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundType_REFUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 員工出錯.
+        /// </summary>
+        public static string txtCRMTransferRefundType_USRFAIL {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundType_USRFAIL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 未聯絡戶口.
         /// </summary>
         public static string txtCRMUnContactAgentCnt {

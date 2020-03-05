@@ -184,6 +184,8 @@
     <Compile Include="Global\Constants\RecordStatus.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\CRM\CRMTransferRefundStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\CRM\CRMTransferRefundTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingIncludeProgramOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />

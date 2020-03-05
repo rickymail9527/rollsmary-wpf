@@ -33531,6 +33531,26 @@
   <data name="txtRemittanceToAgentCode" xml:space="preserve">
     <value>存款戶口號碼</value>
   </data>
-
+  <data name="txtCRMTransferRefundStatus_P" xml:space="preserve">
+    <value>待處理</value>
+  </data>
+  <data name="txtCRMTransferRefundStatus_A" xml:space="preserve">
+    <value>處理中</value>
+  </data>
+  <data name="txtCRMTransferRefundStatus_C" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="txtCRMTransferRefundStatus_D" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="txtCRMTransferRefundType_USRFAIL" xml:space="preserve">
+    <value>員工出錯</value>
+  </data>
+  <data name="txtCRMTransferRefundType_REFUND" xml:space="preserve">
+    <value>客人寄賣/取消</value>
+  </data>
+  <data name="txtCRMTransferRefundType_CHANGE" xml:space="preserve">
+    <value>付款方式更改</value>
+  </data>
   
 </root>

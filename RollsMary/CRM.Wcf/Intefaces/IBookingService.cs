@@ -957,6 +957,27 @@ namespace CRM.Wcf.Interfaces {
         string GetCashTransferRefNo();
         #endregion
 
+        #region Cash Transfer Refund
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferRefundLst")]
+        GetCashTransferRefundLstRp GetCashTransferRefundLst(GetCashTransferRefundLstRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferRefund_RefNo")]
+        GetCashTransferRefund_RefNoRp GetCashTransferRefund_RefNo(GetCashTransferRefund_RefNoRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCashTransferRefund")]
+        SetCashTransferRefundRp SetCashTransferRefund(SetCashTransferRefundRt pRt);
+        #endregion
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTravelAgencyInvoice")]
