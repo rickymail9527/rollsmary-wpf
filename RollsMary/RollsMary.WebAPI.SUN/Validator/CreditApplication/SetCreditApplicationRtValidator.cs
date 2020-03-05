@@ -16,7 +16,7 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             RuleFor(r => r.AppliedReason).Must(CheckStringValueValid).WithMessage("Please input the applied reason.");
             RuleFor(r => r).NotEmpty().Must(CheckExaminedReasonValid).WithMessage("The examined reason can only be inputted when the status is APPROVED/REJECTED. For the status being REJECTED, please input the examined reason.");
             RuleFor(r => r.EffectiveDate).NotEmpty();
-            RuleFor(r => r).Must(CheckCreditExpiryDate).WithMessage("Please input the credit expiry date.");
+            RuleFor(r => r).Must(CheckCreditExpiryDate).WithMessage("For long term credit type, please do not input the credit expiry date. For the others, please input the credit expiry date.");
             RuleFor(r => r.CreditType).NotEmpty().Must(CheckCreditTypeValid).WithMessage("The credit type is not supported.");
             RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
             RuleFor(r => r).Must(CheckEffectiveDateNotGreaterThanExpiryDate).WithMessage("Effective Date cannot be greater than Expiry Date.");
@@ -48,8 +48,9 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
         }
 
         private bool CheckCreditExpiryDate(SetCreditApplicationRt r) {
-            return !(r.CreditType != CreditApplicationCreditType.LONG_TERM && r.CreditExpiryDate == null);
+            return (r.CreditType == CreditApplicationCreditType.LONG_TERM && r.CreditExpiryDate == null) || (r.CreditType != CreditApplicationCreditType.LONG_TERM && r.CreditExpiryDate != null);
         }
+
         private bool CheckEffectiveDateNotGreaterThanExpiryDate(SetCreditApplicationRt r) {
             return r.CreditExpiryDate == null || r.EffectiveDate.CompareTo(r.CreditExpiryDate) <= 0;
         }
