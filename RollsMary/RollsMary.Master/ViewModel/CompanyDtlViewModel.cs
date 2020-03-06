@@ -1,4 +1,9 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.Linq;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using Newtonsoft.Json;
 using RollsMary.Base.Model;
 using RollsMary.Master.MasterService;
@@ -9,11 +14,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Collections.Specialized;
-using System.Linq;
-using System.Windows.Input;
 
 namespace RollsMary.Master.ViewModel {
     public class CompanyDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -447,6 +447,13 @@ namespace RollsMary.Master.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
+
+            if (CompanyResult.wPitTel_Display != "" && !IsPhoneNumber(CompanyResult.wPitTel_Display)) {
+                //msgTelFormatError
+                ShowMessage(DialogType.Caution, string.Format(Lang.msgTelFormatError, Lang.wTel));
+                return false;
+            }
+
             HashSet<string> hashName = new HashSet<string>();
             foreach (GetCompanyCoverageResult model in CompanyCoverage) {
 
@@ -534,6 +541,19 @@ namespace RollsMary.Master.ViewModel {
                 LoadUsrSMSTel_EnquiryTel(CompanyResult.wCompNo);
                 LoadVIPMemClubMapping(CompanyResult.wCompNo);
                 LoadCompanyCoverage(CompanyResult.wCompNo);
+
+                string[] splitPitTel = CompanyResult.wPitTel.Split('-');
+
+                if (CompanyResult.wPitTel != "") {
+                    if (splitPitTel.Length > 1) {
+                        CompanyResult.wPitDialCode = splitPitTel[0];
+                        CompanyResult.wPitTel_Display = splitPitTel[1];
+                    } else {
+                        CompanyResult.wPitTel_Display = CompanyResult.wPitTel;
+                    }
+                } else {
+                    CompanyResult.wPitDialCode = "853";
+                }
                 IsDirty = false;
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -604,7 +624,7 @@ namespace RollsMary.Master.ViewModel {
 
                 UsrSMSStaffCage_Display = new ObservableCollection<SMSTelModel>();
                 oldUsrSMSStaffCage_Display = new ObservableCollection<SMSTelModel>();
-                
+
                 foreach (var item in UsrSMSStaffCage) {
                     var _DisplayData = UsrSMSStaffCage_Display.Where(q => q.wTel == item.wTel);
                     if (!_DisplayData.Any()) {
@@ -802,6 +822,7 @@ namespace RollsMary.Master.ViewModel {
             }
 
             CompanyResult.wTel = _wTel;
+            CompanyResult.wPitTel = "+" + CompanyResult.wPitDialCode + $"-" + CompanyResult.wPitTel_Display;
             CompanyResult.wSmsStaff = _wSMSStaff;
             CompanyResult.wSmsStaffCage = _wSMSStaffCage;
             string _rtn = await _repository.SetCompany(new List<GetCompany_ByRowIDResult>() { CompanyResult });
@@ -918,7 +939,7 @@ namespace RollsMary.Master.ViewModel {
                 }
             }
 
-            
+
             if (!base.Before_CloseCommand()) {
                 Run_Base_Command(CommandLst.SaveCommand);
                 return false;

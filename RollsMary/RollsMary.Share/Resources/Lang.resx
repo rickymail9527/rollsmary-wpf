@@ -33531,6 +33531,8 @@
   <data name="txtRemittanceToAgentCode" xml:space="preserve">
     <value>存款戶口號碼</value>
   </data>
-
+	<data name="wPitTel" xml:space="preserve">
+    <value>場面座枱</value>
+  </data>
   
 </root>
