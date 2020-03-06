@@ -11650,6 +11650,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		
 		private string _LastNoticeTitle;
 		
+		private string _LastNoticeTitleCH;
+		
 		private string _Solution;
 		
 		private string _Response;
@@ -12066,6 +12068,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LastNoticeTitleCH", DbType="NVarChar(50)")]
+		public string LastNoticeTitleCH
+		{
+			get
+			{
+				return this._LastNoticeTitleCH;
+			}
+			set
+			{
+				if ((this._LastNoticeTitleCH != value))
+				{
+					this._LastNoticeTitleCH = value;
+				}
+			}
+		}
+				
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Solution", DbType="NVarChar(1000)")]
 		public string Solution
 		{

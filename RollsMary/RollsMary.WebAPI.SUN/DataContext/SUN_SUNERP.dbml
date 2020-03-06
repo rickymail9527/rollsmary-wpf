@@ -955,6 +955,7 @@
       <Column Name="NextFollowDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="LastNoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="LastNoticeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+	   <Column Name="LastNoticeTitleCH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="Solution" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="Response" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="ResponseUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
