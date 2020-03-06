@@ -535,12 +535,6 @@ namespace RollsMary.Master.ViewModel {
             if (_u.msg == "OK") {
                 CompanyResult = _u.wLst;
                 oldCompanyResult = JsonConvert.DeserializeObject<GetCompany_ByRowIDResult>(JsonConvert.SerializeObject(_u.wLst));
-                LoadUsrSMSTel_Tel(CompanyResult.wCompNo);
-                LoadUsrSMSTel_SMSStaff(CompanyResult.wCompNo);
-                LoadUsrSMSTel_SMSStaffCage(CompanyResult.wCompNo);
-                LoadUsrSMSTel_EnquiryTel(CompanyResult.wCompNo);
-                LoadVIPMemClubMapping(CompanyResult.wCompNo);
-                LoadCompanyCoverage(CompanyResult.wCompNo);
 
                 string[] splitPitTel = CompanyResult.wPitTel.Split('-');
 
@@ -554,6 +548,15 @@ namespace RollsMary.Master.ViewModel {
                 } else {
                     CompanyResult.wPitDialCode = "853";
                 }
+
+                LoadUsrSMSTel_Tel(CompanyResult.wCompNo);
+                LoadUsrSMSTel_SMSStaff(CompanyResult.wCompNo);
+                LoadUsrSMSTel_SMSStaffCage(CompanyResult.wCompNo);
+                LoadUsrSMSTel_EnquiryTel(CompanyResult.wCompNo);
+                LoadVIPMemClubMapping(CompanyResult.wCompNo);
+                LoadCompanyCoverage(CompanyResult.wCompNo);
+
+
                 IsDirty = false;
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
