@@ -23,8 +23,195 @@
                 <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
+            <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <converter:CalculationConverter x:Key="Multiply" OperatorType="Multiply" />
+            <ValueSelector x:Key="FollowSelector" TrueValue='#FF3380CE' FalseValue="#99D9EA" />
+
+
+            <Style x:Key="FollowTextStyle" TargetType="{x:Type TextBox}">
+                <Setter Property="Background" Value="{StaticResource Faded_FF2CA4DE_FF347BCC}" />
+                <Setter Property="BorderBrush" Value="White" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="SnapsToDevicePixels" Value="True" />
+                <Setter Property="BorderProxy.CornerRadius" Value="3" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border 
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{TemplateBinding BorderProxy.CornerRadius}">
+                                <DockPanel>
+                                    <Grid Width="160" Margin="0">
+                                        <TextBox 
+                                                Background="{TemplateBinding Background}"
+                                                Foreground="{TemplateBinding Foreground}"
+                                                BorderBrush="{x:Null}"
+                                                x:Name="PART_FollowHost"
+                                                Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DeptRoomFollow, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBlock 
+                                                Background="Transparent"
+                                                Foreground="{TemplateBinding Foreground}"
+                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                Text="{x:Static lang:Lang.txtSearchFollow}"
+                                                IsHitTestVisible="False"
+                                                x:Name="PART_DefautText"
+                                                Visibility="Hidden"/>
+                                    </Grid>
+                                    <Button 
+                                            Width="30" 
+                                            Background="{TemplateBinding Background}"
+                                            Foreground="{TemplateBinding Foreground}" 
+                                            Cursor="Hand"
+                                            Focusable="False"
+                                            RenderTransformOrigin=".5,.5"
+                                            HorizontalAlignment="Center"
+                                            BorderBrush="{x:Null}"
+                                            x:Name="PART_SearchButton"
+                                            DockPanel.Dock="Right">
+                                        <Path 
+                                                Width="18"
+                                                Height="18"
+                                                Data="M1,6 A6,6 0 1 1 1,7 Z M11,11 L17,17"
+                                                Fill="Transparent"
+                                                Stroke="{TemplateBinding Foreground}"
+                                                StrokeThickness="3" />
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Click">
+                                                <i:CallMethodAction MethodName="Search" TargetObject="{Binding}" Parameter="{Binding ElementName=PART_FollowHost, Path=Text}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </Button>
+
+                                </DockPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition SourceName="PART_FollowHost" Property="Text" Value=""/>
+                                        <Condition Property="IsKeyboardFocusWithin" Value="False"/>
+                                    </MultiTrigger.Conditions>
+                                    <Setter Property="Visibility" TargetName="PART_DefautText" Value="Visible"/>
+                                </MultiTrigger>
+                                <Trigger SourceName="PART_SearchButton" Property="IsPressed" Value="True">
+                                    <Setter Property="BorderBrush" Value="{x:Null}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Background" Value="#FFE0E0E0" />
+                        <Setter Property="BorderBrush" Value="#FFE0E0E0" />
+                    </Trigger>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="BorderBrush" Value="#FF7EB4EA" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="FollowItemStyle" TargetType="{x:Type ListBox}">
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <UniformGrid IsItemsHost="True" Columns="1" VerticalAlignment="Top"/>
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ListBoxItem}">
+                            <Setter Property="IsTabStop" Value="False" />
+                            <Setter Property="Margin" Value="3" />
+                            <Setter Property="Height" Value="48" />
+                            <Setter Property="Width" Value="60"/>
+                            <Setter Property="HorizontalAlignment" Value="Left"/>
+                            <Setter Property="IsSelected" Value="{Binding Mode=TwoWay,Path=IsSelected}"/>
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="Background" Value="{Binding Path=IsSelected,Mode =TwoWay,Converter={StaticResource FollowSelector},ConverterParameter='True'}" />
+                            <Setter Property="BorderProxy.CornerRadius" Value="3" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                        <Border Name="Root" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding BorderProxy.CornerRadius}">
+                                            <TextBlock VerticalAlignment="Center" TextAlignment="Center" LineHeight="20">
+                                                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+                                                </TextBlock>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="FollowQueryStyle" TargetType="{x:Type Control}">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Control}">
+                            <DockPanel>
+                                <TextBox DockPanel.Dock="Top" Height="48" Style="{StaticResource FollowTextStyle}" x:Name="SearchFollow">
+                                    <i:Interaction.Triggers>
+                                        <ei:PropertyChangedTrigger Binding="{Binding ElementName=SearchFollow, Path=DeptRoomFollow}">
+                                            <ei:CallMethodAction MethodName="Clear" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value.TickedDeptRoomFollowLst}"/>
+                                            <ei:CallMethodAction MethodName="Clear" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value.UntickedDeptRoomFollowLst}"/>
+                                        </ei:PropertyChangedTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <DockPanel Background="White">
+                                    <Button 
+                                            DockPanel.Dock="Bottom" 
+                                            Height="45 "
+                                            Width="100"
+                                            Margin="0,4,0,20"
+                                            Style="{StaticResource ConfirmButtonStyle}"
+                                            Content="{x:Static lang:Lang.global_btnSave}"
+                                            Background="{StaticResource Faded_FF2CA4DE_FF347BCC}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Click">
+                                                <i:CallMethodAction MethodName="SetDeptRoomFollow" TargetObject="{Binding}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </Button>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <ListBox 
+                                                    Grid.Row="0"
+                                                    BorderBrush="{x:Null}"
+                                                    ItemsSource="{Binding Source={StaticResource DataContextProxy}, Path=Value.TickedDeptRoomFollowLst}"
+                                                    Style="{StaticResource FollowItemStyle}"
+                                                    SelectionMode="Multiple"/>
+                                            <ListBox 
+                                                    Grid.Row="1"
+                                                    BorderBrush="{x:Null}"
+                                                    ItemsSource="{Binding Source={StaticResource DataContextProxy}, Path=Value.UntickedDeptRoomFollowLst}"
+                                                    Style="{StaticResource FollowItemStyle}"
+                                                    SelectionMode="Multiple"/>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </DockPanel>
+                            </DockPanel>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
 
             <Style x:Key="FollowSummaryItemStyle" TargetType="{x:Type ListBox}">
                 <Setter Property="IsTabStop" Value="False" />
@@ -74,11 +261,17 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+
+
         </ResourceDictionary>
     </UserControl.Resources>
 
     <AdornerDecorator>
-        <Grid Width="1000" Height="600" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay, IsAsync=True}">
+        <Grid Height="600" MinWidth="1000" MaxWidth="1200" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay, IsAsync=True}">
+            <!--<Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="1000"/>
+            </Grid.ColumnDefinitions>-->
             <i:Interaction.Behaviors>
                 <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
             </i:Interaction.Behaviors>
@@ -87,8 +280,30 @@
                     <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
                 </Rectangle.Effect>
             </Rectangle>
-            <DockPanel BorderProxy.RadiusX="8" BorderProxy.RadiusY="8">
-                <Grid DockPanel.Dock="Top" Height="48">
+
+
+            <DockPanel  BorderProxy.RadiusX="8" BorderProxy.RadiusY="8" >
+
+                <Control
+                        x:Name="PART_FollowQuery"
+                        Visibility="{Binding IsVisFollowQuery,Mode=TwoWay}"
+                        Style="{StaticResource FollowQueryStyle}"/>
+
+                <Grid DockPanel.Dock="Top" Height="48" >
+                    <ToggleButton
+                            HorizontalAlignment="Left"
+                            Cursor="Hand"
+                            Height="45"
+                            Margin="16,0"
+                            BorderProxy.CornerRadius="3"                  
+                            Style="{StaticResource StandardToggleButtonStyle}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <i:CallMethodAction MethodName="Search" TargetObject="{Binding}" Parameter=""/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <Path Stroke="White" Style="{StaticResource PlusSignPathStyle}" />
+                    </ToggleButton>
                     <TextBlock
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
@@ -103,6 +318,8 @@
                         </i:Interaction.Triggers>
                     </Button>
                 </Grid>
+
+
                 <DockPanel Background="White">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="MouseLeftButtonDown">
@@ -125,6 +342,7 @@
                     <Rectangle DockPanel.Dock="Bottom" Height="2" Margin="10" Fill="{StaticResource Faded_Blue_FF347BCC}" />
                     <ListBox Margin="10" Style="{StaticResource FollowSummaryItemStyle}" ItemsSource="{Binding FollowSummaryLst, Mode=OneWay}" />
                 </DockPanel>
+
             </DockPanel>
         </Grid>
     </AdornerDecorator>

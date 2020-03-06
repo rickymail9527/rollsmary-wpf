@@ -33388,6 +33388,12 @@
   </data>
   <data name="wAgentAccountType" xml:space="preserve">
     <value>身份</value>
+  </data> 
+  <data name="txtSearchFollow" xml:space="preserve">
+    <value>搜索...</value>
+  </data>
+  <data name="typeDEPTREQUESTROOM_FOLLOWSUMMARY_Core" xml:space="preserve">
+    <value>分配率</value>
   </data>  
 </root>
 

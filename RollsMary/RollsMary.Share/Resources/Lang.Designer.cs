@@ -57359,6 +57359,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 搜索....
+        /// </summary>
+        public static string txtSearchFollow {
+            get {
+                return ResourceManager.GetString("txtSearchFollow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 產品搜尋.
         /// </summary>
         public static string txtSearchItem {
@@ -72704,6 +72713,15 @@ namespace RollsMary.Share.Resources {
         public static string typeDEPTREQUESTROOM_DEVELOP_Core {
             get {
                 return ResourceManager.GetString("typeDEPTREQUESTROOM_DEVELOP_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 分配率.
+        /// </summary>
+        public static string typeDEPTREQUESTROOM_FOLLOWSUMMARY_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOM_FOLLOWSUMMARY_Core", resourceCulture);
             }
         }
         
