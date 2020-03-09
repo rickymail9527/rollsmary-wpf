@@ -894,17 +894,30 @@
       <Column Name="AgentTypeLabelBackgroundColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUN_GetCreditApplicationTotalByStatus" Method="SUN_GetCreditApplicationTotalByStatus">
+    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pRecStatusKeys" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pIsOnlyApproverRole" Type="System.Boolean" DbType="Bit" Direction="InOut" />
+    <ElementType Name="SUN_GetCreditApplicationTotalByStatusResult">
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.SUN_GetCreditApplication" Method="SUN_GetCreditApplication">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="SUN_GetCreditApplicationResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeCancelled" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="CanBeReviewed" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="CanBeApproved" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="CanBeResubmitted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="CreditTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="CreatedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
@@ -927,19 +940,9 @@
       <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AppliedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUN_GetCreditApplicationTotalByStatus" Method="SUN_GetCreditApplicationTotalByStatus">
-    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pRecStatusKeys" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pKeywords" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pIsOnlyApproverRole" Type="System.Boolean" DbType="Bit" Direction="InOut" />
-    <ElementType Name="SUN_GetCreditApplicationTotalByStatusResult">
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
