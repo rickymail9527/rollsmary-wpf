@@ -443,19 +443,19 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((ISingleResult<SUN_GetCreditApplicationListByStatusResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditApplication")]
-		public ISingleResult<SUN_GetCreditApplicationResult> SUN_GetCreditApplication([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pUserID);
-			return ((ISingleResult<SUN_GetCreditApplicationResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditApplicationTotalByStatus")]
 		public ISingleResult<SUN_GetCreditApplicationTotalByStatusResult> SUN_GetCreditApplicationTotalByStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCreditType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatusKeys, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pKeywords, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] ref System.Nullable<bool> pIsOnlyApproverRole)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserID, pCreditType, pRecStatusKeys, pKeywords, pIsOnlyApproverRole);
 			pIsOnlyApproverRole = ((System.Nullable<bool>)(result.GetParameterValue(4)));
 			return ((ISingleResult<SUN_GetCreditApplicationTotalByStatusResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditApplication")]
+		public ISingleResult<SUN_GetCreditApplicationResult> SUN_GetCreditApplication([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pUserID);
+			return ((ISingleResult<SUN_GetCreditApplicationResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditFollowSnapshot")]
@@ -12083,7 +12083,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				}
 			}
 		}
-				
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Solution", DbType="NVarChar(1000)")]
 		public string Solution
 		{
@@ -12737,10 +12737,56 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		}
 	}
 	
+	public partial class SUN_GetCreditApplicationTotalByStatusResult
+	{
+		
+		private System.Nullable<char> _RecStatus;
+		
+		private System.Nullable<int> _Total;
+		
+		public SUN_GetCreditApplicationTotalByStatusResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1)")]
+		public System.Nullable<char> RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Total", DbType="Int")]
+		public System.Nullable<int> Total
+		{
+			get
+			{
+				return this._Total;
+			}
+			set
+			{
+				if ((this._Total != value))
+				{
+					this._Total = value;
+				}
+			}
+		}
+	}
+	
 	public partial class SUN_GetCreditApplicationResult
 	{
 		
 		private long _RowID;
+		
+		private int _CanBeCancelled;
 		
 		private int _CanBeReviewed;
 		
@@ -12753,6 +12799,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		private string _RefNo;
 		
 		private long _CreatedBy;
+		
+		private string _CreatedByUsrID;
 		
 		private string _CreatedByName;
 		
@@ -12798,6 +12846,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		
 		private System.Nullable<long> _AppliedBy;
 		
+		private string _AppliedByUsrID;
+		
 		private string _AppliedByName;
 		
 		private System.Nullable<System.DateTime> _AppliedDt;
@@ -12818,6 +12868,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CanBeCancelled", DbType="Int NOT NULL")]
+		public int CanBeCancelled
+		{
+			get
+			{
+				return this._CanBeCancelled;
+			}
+			set
+			{
+				if ((this._CanBeCancelled != value))
+				{
+					this._CanBeCancelled = value;
 				}
 			}
 		}
@@ -12914,6 +12980,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._CreatedBy != value))
 				{
 					this._CreatedBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedByUsrID", DbType="VarChar(15)")]
+		public string CreatedByUsrID
+		{
+			get
+			{
+				return this._CreatedByUsrID;
+			}
+			set
+			{
+				if ((this._CreatedByUsrID != value))
+				{
+					this._CreatedByUsrID = value;
 				}
 			}
 		}
@@ -13270,6 +13352,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedByUsrID", DbType="VarChar(15)")]
+		public string AppliedByUsrID
+		{
+			get
+			{
+				return this._AppliedByUsrID;
+			}
+			set
+			{
+				if ((this._AppliedByUsrID != value))
+				{
+					this._AppliedByUsrID = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedByName", DbType="NVarChar(30)")]
 		public string AppliedByName
 		{
@@ -13298,50 +13396,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._AppliedDt != value))
 				{
 					this._AppliedDt = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUN_GetCreditApplicationTotalByStatusResult
-	{
-		
-		private System.Nullable<char> _RecStatus;
-		
-		private System.Nullable<int> _Total;
-		
-		public SUN_GetCreditApplicationTotalByStatusResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1)")]
-		public System.Nullable<char> RecStatus
-		{
-			get
-			{
-				return this._RecStatus;
-			}
-			set
-			{
-				if ((this._RecStatus != value))
-				{
-					this._RecStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Total", DbType="Int")]
-		public System.Nullable<int> Total
-		{
-			get
-			{
-				return this._Total;
-			}
-			set
-			{
-				if ((this._Total != value))
-				{
-					this._Total = value;
 				}
 			}
 		}
