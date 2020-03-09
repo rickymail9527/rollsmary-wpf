@@ -3110,6 +3110,10 @@ namespace RollsMary.Store.ViewModel {
                     pTM.wWithStore = 'Y';
                     pTM.wWinFirst = 'Y';
                 }
+                if (FinancialServiceType == "TRANSFER") {
+                    pTM.wIsRecalStoreType = 'Y';
+                }
+
                 TransferModelExtend TCME = new TransferModelExtend();
                 TCME.FinancialTranType = FinancialTranType;
                 TCME.ActionType = FinancialActionType;
@@ -6388,8 +6392,9 @@ namespace RollsMary.Store.ViewModel {
 
                 //Search and fill back the amt to iou
                 if (FinancialServiceType == "WITHDRAWAL" && FinancialActionType == "REPAYMENT") {
+   
                     foreach (GetIOUOutstandingByAgentResult item in Repayment_Full_Data.Where(q => q.wRefNo == _data.wRefNo)) {
-                        item.wInputIOURtnAmt = _data.wWithdrawAmt;
+                        item.wInputIOURtnAmt = Capital_Freeze_Data.Where(q => q.wRefNo == _data.wRefNo && q.wWithdrawAmt > 0).Sum(s => s.wWithdrawAmt);
                     }
                 }
             }

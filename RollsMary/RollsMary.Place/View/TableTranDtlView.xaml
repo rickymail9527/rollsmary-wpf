@@ -52,6 +52,11 @@
                     <inputToolkit:TimePicker x:Name="tpFm" Width="100" Value="{Binding TableDtlData.wBookDateTime,Mode=TwoWay}" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBookDateTimeTo}" />
+                    <DatePicker SelectedDate="{Binding TableDtlData.wBookDateTimeTo,Mode=TwoWay}" Style="{StaticResource DatePickerStyle}" />
+                    <inputToolkit:TimePicker x:Name="tpTo" Width="100" Value="{Binding TableDtlData.wBookDateTimeTo,Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
                     <TextBlock Style="{StaticResource LabelStyle}"  Text="{x:Static lang:Lang.wStatus}" />
                     <b:ListBoxEx x:Name="lbTableTranStatusOptLst" ItemsSource="{x:Static opt:TableTranStatusOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key">
                         <b:ListBoxEx.SelectedValue>

@@ -69,7 +69,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             _spvm.UcList1VM.SelectedValue = "A";
-            Run_Base_Command(CommandLst.SearchCommand);
+            //Run_Base_Command(CommandLst.SearchCommand);
 
             base.Preload();
         }
