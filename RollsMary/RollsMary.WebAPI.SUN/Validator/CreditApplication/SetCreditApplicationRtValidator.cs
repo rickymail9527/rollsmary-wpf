@@ -14,7 +14,6 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             RuleFor(r => r.RecStatus).Must(CheckRecStatusValid).WithMessage("Please input a valid rec status.");
             RuleFor(r => r.AppliedAmt).NotNull().GreaterThan(0);
             RuleFor(r => r.AppliedReason).Must(CheckStringValueValid).WithMessage("Please input the applied reason.");
-            RuleFor(r => r).NotEmpty().Must(CheckExaminedReasonValid).WithMessage("The examined reason can only be inputted when the status is APPROVED/REJECTED. For the status being REJECTED, please input the examined reason.");
             RuleFor(r => r.EffectiveDate).NotEmpty();
             RuleFor(r => r).Must(CheckCreditExpiryDate).WithMessage("Please input the credit expiry date.");
             RuleFor(r => r.CreditType).NotEmpty().Must(CheckCreditTypeValid).WithMessage("The credit type is not supported.");
@@ -31,20 +30,6 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
         private bool CheckRecStatusValid(CreditApplicationStatus? pRecStatus)
         {
             return pRecStatus != null && Share.Global.Constants.CreditApplication.VALID_STATUS_LIST.Any(rs => pRecStatus == rs);
-        }
-
-        private bool CheckExaminedReasonValid(SetCreditApplicationRt r)
-        {
-            var hasExaminedReason = !string.IsNullOrWhiteSpace(r.ExaminedReason);
-            if(hasExaminedReason)
-            {
-                if(r.RecStatus != CreditApplicationStatus.APPROVED && r.RecStatus != CreditApplicationStatus.REJECTED)
-                return false;
-            } else if(r.RecStatus == CreditApplicationStatus.REJECTED)
-            {
-                return false;
-            }
-            return true;
         }
 
         private bool CheckCreditExpiryDate(SetCreditApplicationRt r) {
