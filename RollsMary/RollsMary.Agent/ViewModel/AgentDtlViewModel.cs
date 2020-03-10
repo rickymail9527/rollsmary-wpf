@@ -2967,7 +2967,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnAddTelCommand() {
-            UcTelInputVM.AddData(new GetUsrSMSTel_ByAgentCodeInResult() { wDialCode = "86", wCountryCode = "CHN", wType = AgentDtlResult.wType, wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wSMSGrp = "TEL_GRP_TEL", wSunBinding = 'N' });
+            UcTelInputVM.AddData(new GetUsrSMSTel_ByAgentCodeInResult() { wDialCode = "86", wCountryCode = "CHN", wType = AgentDtlResult.wType, wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wSMSGrp = "TEL_GRP_TEL", wSunBinding = 'N', wIsIVR = 'N' });
         }
 
         private void OnAddSMSTelCommand() {
@@ -3457,9 +3457,9 @@ namespace RollsMary.Agent.ViewModel {
             });
 
             if (_rp.msg == "OK") {
-                UcTelInputVM.InputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("TEL_")).OrderBy(o => o.wSeq).ToList());
-                foreach (GetUsrSMSTel_ByAgentCodeInResult result in _rp.wLst.Where(w => w.wSMSGrp.StartsWith("TEL_")).OrderBy(o => o.wSeq).ToList())
-                    __SMSInputDataList.Add(new GetUsrSMSTel_ByAgentCodeInResult { wDialCode = result.wDialCode, wSeq = result.wSeq, wSMSGrp = result.wSMSGrp, wTel = result.wTel, wType = result.wType, wUserLineGrp = result.wUserLineGrp, wSunBinding = result.wSunBinding });
+                UcTelInputVM.InputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("TEL_")).OrderByDescending(o => o.wIsIVR == 'Y').ThenBy(x => x.wSeq).ToList());
+                foreach (GetUsrSMSTel_ByAgentCodeInResult result in _rp.wLst.Where(w => w.wSMSGrp.StartsWith("TEL_")).OrderByDescending(o => o.wIsIVR == 'Y').ThenBy(x => x.wSeq).ToList())
+                    __SMSInputDataList.Add(new GetUsrSMSTel_ByAgentCodeInResult { wDialCode = result.wDialCode, wSeq = result.wSeq, wSMSGrp = result.wSMSGrp, wTel = result.wTel, wType = result.wType, wUserLineGrp = result.wUserLineGrp, wSunBinding = result.wSunBinding, wIsIVR = result.wIsIVR });
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
