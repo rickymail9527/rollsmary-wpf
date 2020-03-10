@@ -12047,6 +12047,9 @@ namespace RollsMary.Agent.AgentService {
         private string wDialCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsIVRField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wManageLvlAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12160,6 +12163,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wDialCodeField, value) != true)) {
                     this.wDialCodeField = value;
                     this.RaisePropertyChanged("wDialCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsIVR {
+            get {
+                return this.wIsIVRField;
+            }
+            set {
+                if ((this.wIsIVRField.Equals(value) != true)) {
+                    this.wIsIVRField = value;
+                    this.RaisePropertyChanged("wIsIVR");
                 }
             }
         }
@@ -91287,6 +91303,9 @@ namespace RollsMary.Agent.AgentService {
         private string wDialCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsIVRField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wManageLvlAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -91391,6 +91410,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wDialCodeField, value) != true)) {
                     this.wDialCodeField = value;
                     this.RaisePropertyChanged("wDialCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsIVR {
+            get {
+                return this.wIsIVRField;
+            }
+            set {
+                if ((this.wIsIVRField.Equals(value) != true)) {
+                    this.wIsIVRField = value;
+                    this.RaisePropertyChanged("wIsIVR");
                 }
             }
         }
