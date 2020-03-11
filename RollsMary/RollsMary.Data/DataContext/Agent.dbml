@@ -7121,7 +7121,6 @@
       <Column Name="wSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wCountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
       <Column Name="wSunBinding" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsIVR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetUsrSMSTel_ByUser" Method="GetUsrSMSTel_ByUser">
@@ -7139,7 +7138,6 @@
       <Column Name="wManageLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wCountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
-      <Column Name="wIsIVR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wSunBinding" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
