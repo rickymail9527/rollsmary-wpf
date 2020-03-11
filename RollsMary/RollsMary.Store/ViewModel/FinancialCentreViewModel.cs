@@ -3110,6 +3110,10 @@ namespace RollsMary.Store.ViewModel {
                     pTM.wWithStore = 'Y';
                     pTM.wWinFirst = 'Y';
                 }
+                if (FinancialServiceType == "TRANSFER") {
+                    pTM.wIsRecalStoreType = 'Y';
+                }
+
                 TransferModelExtend TCME = new TransferModelExtend();
                 TCME.FinancialTranType = FinancialTranType;
                 TCME.ActionType = FinancialActionType;
