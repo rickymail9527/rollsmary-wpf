@@ -443,6 +443,12 @@ namespace RollsMary.Agent.ViewModel {
                 }
             }
 
+            foreach (var item in UcTelInputVM.InputDataList) {
+                if (item.wSMSGrpDisplay == "TEL_GRP_TEL" && item.TEL_GRP_TEL == 'T' && item.TEL_GRP_APP == 'T') {
+                    ShowMessage(DialogType.Error, Lang.msgIVROrAPPCanNotBeNull);
+                    return false;
+                }
+            }
 
             //----------------------------------------------
 
@@ -613,6 +619,7 @@ namespace RollsMary.Agent.ViewModel {
                     return false;
                 }
             }
+
 
             return base.Before_SaveCommand();
         }

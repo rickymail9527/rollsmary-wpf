@@ -120,6 +120,13 @@ namespace RollsMary.Agent.ViewModel {
                 }
             }
 
+            foreach (var item in UcTelInputVM.InputDataList) {
+                if (item.wSMSGrpDisplay == "TEL_GRP_TEL" && item.TEL_GRP_TEL == 'T' && item.TEL_GRP_APP == 'T') {
+                    ShowMessage(DialogType.Error, Lang.msgIVROrAPPCanNotBeNull);
+                    return false;
+                }
+            }
+
             //----------------------------
             //if (__TelData.Count > UcTelVM.TelData.Count)
             //    __IsAuthNeeded = true;
