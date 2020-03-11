@@ -1,0 +1,2 @@
+﻿[apiGet].[LIMO_GetCustomerProfile]
+[apiGet].[LIMO_GetCustomerProfileByAgentCodeIn]

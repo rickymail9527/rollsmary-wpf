@@ -1,0 +1,30 @@
+USE [RollsMary]
+GO
+
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[mAgentStatusLog](
+	RowID			BIGINT			NOT NULL,
+	wAgentCodeIn	varchar(14)		NOT NULL,
+	wCompNo			INT				NOT NULL,
+	wCageCodeIn		varchar(14)		NOT NULL,	
+	wStatus			char(1)		NOT NULL,
+	wStatus_org		char(1)		NOT NULL,
+	wAuthBy			BIGINT			NOT NULL,
+	wUpdBy 			BIGINT			NOT NULL,
+	wUpdDt			DATETIME2(7)	NOT NULL
+	CONSTRAINT [PK_mAgentStatusLog] PRIMARY KEY CLUSTERED 
+(
+	RowID ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+GO
+
+

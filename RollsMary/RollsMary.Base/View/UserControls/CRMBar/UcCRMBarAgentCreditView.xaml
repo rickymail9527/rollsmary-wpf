@@ -1,0 +1,25 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.CRMBar.UcCRMBarAgentCreditView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share">
+
+    <StackPanel Orientation="Vertical" MinHeight="100">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{x:Static lang:Lang.global_txtSpecialIOULoan}" Style="{StaticResource TextStyle_CRMBarNormalLabel}"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{Binding CreditRemark}" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{x:Static lang:Lang.txtCashType_Credit}" Style="{StaticResource TextStyle_CRMBarNormalLabel}"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{Binding HasCredit}" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
+        </StackPanel>
+    </StackPanel>
+
+</local:BaseCore>

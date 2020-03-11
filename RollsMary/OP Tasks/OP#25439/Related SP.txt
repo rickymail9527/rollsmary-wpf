@@ -1,0 +1,17 @@
+1.[SUNERP].[spq].[GetAgentWynnPointSpecialSetLst]
+2.[SUNERP].[spq].[GetAgentWynnPointSpecialSetByRowID]
+3.[SUNERP].[spa].[SetAgentWynnPointSpecialSet]
+4.[SUNERP].[spa].[SetProcessAgentWynnPointSpecialSet]
+5.[RollsMary].[spq].[GetAgentLabel] 
+6.[RollsMary].[spq].[GetExpenseDtl_BF]
+
+7.Insert data to mAgentLabel:
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mAgentLabel WHERE wLabelCode = 'MONTH_ACCOUNT_TYPE1')
+BEGIN
+	INSERT dbo.mAgentLabel (wLang,wDepartmentCD,wLineGrp,wLabelCode,wSeqNo,wLabelTitle,wBackGroundColorA,wBackGroundColorB,wForeGroundColor)  
+	SELECT 'zh-TW','SYSTEM','','MONTH_ACCOUNT_TYPE1',500,N'月結按尊華會卡','#e5b857','#e5b857','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM','','MONTH_ACCOUNT_TYPE2',500,N'月結按尊悅卡','#e5b857','#e5b857','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM','','MONTH_ACCOUNT_TYPE3',500,N'月結按尊盈卡','#e5b857','#e5b857','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM','','MONTH_ACCOUNT_TYPE4',500,N'月結按尊皇卡','#e5b857','#e5b857','#000000' 
+END

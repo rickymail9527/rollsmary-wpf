@@ -1,0 +1,8 @@
+﻿[spq].[GetRptJ11J12]
+
+Insert data to table:
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'RGAMINGCOMMISRPT' AND wLabelName = 'txtOnlyGreaterThanMaxComm') BEGIN
+	INSERT INTO dbo.mParam(wFunctionCd,wParamName,wLabelName,wParamType,wDesc,wSourceType,wSource,wInputValidation,wIsNull,wInternalRemark,wHasAllOption,wSort)
+	SELECT 'RGAMINGCOMMISRPT','pOnlyGreaterThanMaxComm={0}','txtOnlyGreaterThanMaxComm','CHECKBOX',N'',NULL,NULL,NULL,'N',N'佣金比率大於1.25%','N',3 
+END
