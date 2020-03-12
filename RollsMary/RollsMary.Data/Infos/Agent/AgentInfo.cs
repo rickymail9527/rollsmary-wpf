@@ -818,7 +818,7 @@ namespace RollsMary.Data.Infos.Agent {
                             LogTransferType = "AGENT_INSERT",
                             LogTranType = "",
                             LogFinancialTranType = "",
-                            LogActionType = pRt.bActionType.ToString(),
+                            LogActionType = "",
                             UUID = "",
                             TranNo = "",
                             AuthBy = pRt.pAgentLstData[0].wAuthBy,
