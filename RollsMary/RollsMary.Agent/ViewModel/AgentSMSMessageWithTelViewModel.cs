@@ -1007,7 +1007,7 @@ namespace RollsMary.Agent.ViewModel {
                     });
                 }
                 foreach (var prop in _properties.Where(q => q.Name.Contains("TEL_GRP_"))) {
-                    var _query = UsrSMSTel_ByAgentCodeIn.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name && q.wCountryCode == _wCountryCode);
+                    var _query = UsrSMSTel_ByAgentCodeIn.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name && q.wCountryCode == _wCountryCode, wStatus = 'A');
                     char _itemvalue = prop.GetValue(item);
                     if (_query.Any()) {
                         if (_itemvalue == 'T') {
