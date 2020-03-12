@@ -815,7 +815,7 @@ namespace RollsMary.Data.Infos.Agent {
                             AgentCodeIn = agentCodeIn,
                             CustFromDB = "Rollsmary",
                             CustomerRID = 0,
-                            LogTransferType = "AGENT",
+                            LogTransferType = "AGENT_INSERT",
                             LogTranType = "",
                             LogFinancialTranType = "",
                             LogActionType = pRt.bActionType.ToString(),
