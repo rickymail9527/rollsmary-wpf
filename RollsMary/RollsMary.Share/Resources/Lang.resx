@@ -33541,5 +33541,8 @@
   </data>
   <data name="wBookDateTimeTo" xml:space="preserve">
     <value>完結時間</value>
-  </data>  
+  </data>
+  <data name="msgIVROrAPPCanNotBeNull" xml:space="preserve">
+    <value>IVR和綁定太陽城手機應用程式不能同時為空</value>
+  </data>
 </root>

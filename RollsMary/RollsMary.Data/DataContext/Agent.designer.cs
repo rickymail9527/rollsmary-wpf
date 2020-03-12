@@ -93187,8 +93187,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 		
 		private System.Nullable<char> _wSunBinding;
 		
-		private System.Nullable<char> _wIsIVR;
-		
 		public GetUsrSMSTel_ByAgentCodeInResult()
 		{
 		}
@@ -93384,22 +93382,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsIVR", DbType="Char(1)")]
-		public System.Nullable<char> wIsIVR
-		{
-			get
-			{
-				return this._wIsIVR;
-			}
-			set
-			{
-				if ((this._wIsIVR != value))
-				{
-					this._wIsIVR = value;
-				}
-			}
-		}
 	}
 	
 	public partial class GetUsrSMSTel_ByUserResult
@@ -93426,8 +93408,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 		private int _wSeq;
 		
 		private string _wCountryCode;
-		
-		private System.Nullable<char> _wIsIVR;
 		
 		private System.Nullable<char> _wSunBinding;
 		
@@ -93613,22 +93593,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wCountryCode != value))
 				{
 					this._wCountryCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsIVR", DbType="Char(1)")]
-		public System.Nullable<char> wIsIVR
-		{
-			get
-			{
-				return this._wIsIVR;
-			}
-			set
-			{
-				if ((this._wIsIVR != value))
-				{
-					this._wIsIVR = value;
 				}
 			}
 		}
