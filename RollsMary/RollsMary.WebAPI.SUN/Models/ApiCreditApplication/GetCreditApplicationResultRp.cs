@@ -1,5 +1,7 @@
 ﻿namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication {
     public class GetCreditApplicationResultRp : GetCreditApplicationBaseRp {
+        public System.Nullable<bool> CanBeCancelled { get; set; }
+
         public System.Nullable<bool> CanBeReviewed { get; set; }
 
         public System.Nullable<bool> CanBeApproved { get; set; }

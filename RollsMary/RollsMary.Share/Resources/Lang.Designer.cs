@@ -14263,6 +14263,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to IVR和綁定太陽城手機應用程式不能同時為空.
+        /// </summary>
+        public static string msgIVROrAPPCanNotBeNull {
+            get {
+                return ResourceManager.GetString("msgIVROrAPPCanNotBeNull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 密碼需為全數字及長度為6至10.
         /// </summary>
         public static string msgIVRPWDFormat {
