@@ -6206,9 +6206,10 @@ namespace RollsMary.Agent.ViewModel {
                     });
                     ((Popup.PopupAgentBlackLstViewModel)pav.DataContext).ParentWindow = pav;
                     _IsMatchBlackList = true;
-                    if (pav.ShowDialog() != true) {
-                        return false;
-                    }
+                    pav.ShowDialog();
+                    //if (pav.ShowDialog() != true) {
+                    //    return false;
+                    //}
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
