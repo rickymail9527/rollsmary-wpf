@@ -8692,9 +8692,6 @@ namespace RollsMary.Agent.AgentService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Agent.AgentService.GetUsrSMSTel_ByUserResult[] pUsrSMSTelDataField;
         
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool wIsBlackListTranField;
-        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -8753,19 +8750,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pUsrSMSTelDataField, value) != true)) {
                     this.pUsrSMSTelDataField = value;
                     this.RaisePropertyChanged("pUsrSMSTelData");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool wIsBlackListTran {
-            get {
-                return this.wIsBlackListTranField;
-            }
-            set {
-                if ((this.wIsBlackListTranField.Equals(value) != true)) {
-                    this.wIsBlackListTranField = value;
-                    this.RaisePropertyChanged("wIsBlackListTran");
                 }
             }
         }

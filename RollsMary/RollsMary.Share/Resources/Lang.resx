@@ -33569,9 +33569,6 @@
   <data name="txtCancelAcc" xml:space="preserve">
     <value>取消開戶</value>
   </data>
-  <data name="txtContinueAcc" xml:space="preserve">
-    <value>繼續開戶</value>
-  </data>
   <data name="txtNoCreateAcc" xml:space="preserve">
     <value>不能開戶</value>
   </data>

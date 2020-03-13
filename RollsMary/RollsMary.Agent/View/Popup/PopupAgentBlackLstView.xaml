@@ -62,8 +62,7 @@
                     </StackPanel>
                 </ScrollViewer>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom"  DockPanel.Dock="Bottom" >
-                    <Button Content="{x:Static lang:Lang.txtCancelAcc}" Margin="0,10,10,5" Command="{Binding CloseCommand}" CommandParameter="NO"></Button>
-                    <Button Content="{x:Static lang:Lang.txtContinueAcc}" Margin="30,10,10,5" Command="{Binding CloseCommand}" CommandParameter="OK"></Button>
+                    <Button Content="{x:Static lang:Lang.txtCancelAcc}" Margin="0,10,10,5" Command="{Binding CloseCommand}" CommandParameter="OK"></Button>
                 </StackPanel>
             </DockPanel>
         </DockPanel>

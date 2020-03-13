@@ -965,7 +965,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, bool wIsBlackListTran, char pActionType) {
+        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType) {
             SetAgentRp _rtn = new SetAgentRp();
             using (var _client = CreateClient()) {
                 try {
@@ -976,8 +976,7 @@ namespace RollsMary.Agent.Service {
                         pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
                         pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
                         bActionType = pActionType,
-                        bMainCompNo = LoginInfo.wCompMainNo,
-                        wIsBlackListTran = wIsBlackListTran
+                        bMainCompNo = LoginInfo.wCompMainNo
                     });
                 } catch (Exception ex) {
                     throw ex;

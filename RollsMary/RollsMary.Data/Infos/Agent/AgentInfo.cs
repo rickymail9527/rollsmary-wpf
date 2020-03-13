@@ -797,40 +797,6 @@ namespace RollsMary.Data.Infos.Agent {
                 if (AcsUtils.IsOutputMessageOK(__errMsg, __errorCode)) {
                     __errMsg = "OK";
                 }
-                if (__errMsg == "OK" && pRt.pAgentLstData != null && pRt.wIsBlackListTran) {
-
-                    using (DataContext.SUNERP.AgentContext.AgentDataContext _dcs = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
-                        string _pBaseJson = string.Empty;
-                        string _pJson = string.Empty;
-                        int? _ErrCode = 0;
-                        string _ErrMsg = "";
-                        BaseJsonModel _baseJsonModel = new BaseJsonModel() {
-                            TestMode = "",
-                            NonceToken = ""
-                        };
-                        List<CustBlackHitTranModel> _Json = new List<CustBlackHitTranModel>();
-                        _Json.Add(new CustBlackHitTranModel() {
-                            CompNo = pRt.bMainCompNo,
-                            CageCodeIn = pRt.pAgentLstData[0].wCageCodeIn,
-                            AgentCodeIn = agentCodeIn,
-                            CustFromDB = "Rollsmary",
-                            CustomerRID = 0,
-                            LogTransferType = "AGENT_INSERT",
-                            LogTranType = "",
-                            LogFinancialTranType = "",
-                            LogActionType = "",
-                            UUID = "",
-                            TranNo = "",
-                            AuthBy = pRt.pAgentLstData[0].wAuthBy,
-                            UpdBy = pRt.pAgentLstData[0].wUpdBy
-                        });
-
-                        _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
-                        _pJson = JsonConvert.SerializeObject(_Json);
-                        _dcs.SetProcessBlackListTranLog(_pBaseJson, _pJson, ref _ErrCode, ref _ErrMsg);
-                    }
-
-                }
                 return row;
             }
         }

@@ -122,8 +122,13 @@ namespace RollsMary.Agent.ViewModel {
         private DataList<GetUsrSMSTel_ByAgentCodeInResult> __SMSInputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
         private List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
         //用於記錄Hit中的黑名單
+
+        //用於記錄Hit中的黑名單
+        private List<AgentBlackListCheckModel> _agenBlackListtCheckList = new List<AgentBlackListCheckModel>();
         private bool _IsMatchBlackList = false;
         private byte[] _wBytePhoto;
+        bool _IsCheckBlackListTran = false;
+        bool _IsCheckBlackList = false;
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -618,8 +623,9 @@ namespace RollsMary.Agent.ViewModel {
                 }
             }
 
-            //2020-03-10 OP#37134，新增黑名單提示
-            if (PageActionType == ActionType.INSERT) {
+            _IsCheckBlackListTran = CheckBlackListTran(AgentDtlResult.wCName, AgentDtlResult.wIDNo, AgentDtlResult.wBirthDate);
+            //2020-03-10 OP#37134, 是否check黑名單
+            if (PageActionType == ActionType.INSERT && _IsCheckBlackListTran == false) {
                 return LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, "EMP", "", null, AgentDtlResult.wCName, AgentDtlResult.wIDNo, AgentDtlResult.wBirthDate);
             }
 
@@ -3374,6 +3380,21 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void AgentDtlResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            //2020-03-13 OP#37134 check黑名單
+            if (e.PropertyName == "wCName" || e.PropertyName == "wIDNo" || e.PropertyName == "wBirthDate") {
+                if (!string.IsNullOrEmpty(AgentDtlResult.wCName) && (!string.IsNullOrEmpty(AgentDtlResult.wIDNo) || AgentDtlResult.wBirthDate != null)) {
+                    _IsCheckBlackList = false;
+                    if (PageActionType == ActionType.INSERT) {
+                        _IsCheckBlackList = LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, "EMP", "", null, AgentDtlResult.wCName, AgentDtlResult.wIDNo, AgentDtlResult.wBirthDate);
+                        if (_IsCheckBlackList && _IsMatchBlackList) {
+                            AgentDtlResult.wCName = null;
+                            AgentDtlResult.wIDNo = null;
+                            AgentDtlResult.wBirthDate = null;
+                        }
+                    }
+                }
+            }
+
             List<string> _AuthList = new List<string> {
                 "wFormNumber","wIOUContractNo", "wIsShareGrp", "wLvl2CreditContractNo", "wNickName", "wCreateDate", "wShareJoinDate", "wCName",
                 "wPinyin", "wSex", "wBirthDate", "wAgentType", "wLevelType", "wAcctTpe", "wAppliedBy", "wLang1", "wAccountType", "wWrittenLang",
@@ -4415,15 +4436,12 @@ namespace RollsMary.Agent.ViewModel {
                         _usrSMSGroupChangeList.ForEach(q => q.wUpdBy = base.UpdateUserRid ?? 0);
                         _usrSMSGroupChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
                     }
-
-                    bool wIsBlackListTran = _IsMatchBlackList;
                     var _rtn = await _repository.SetAgent(
                          new List<GetAgent_ByKeyResult>() { AgentDtlResult },
                          //new List<GetUsrSMSTel_ByUserResult>(UsrSMSTel_ByUser.GetChange()),
                          _usrSMSTelChangeList,
                          new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
                          new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
-                         wIsBlackListTran,
                          ((EditAgentMessage)ParamIn).pActionType);
                     if (_rtn.msg == "OK") {
                         //if (AgentDtlResult.wType == "AGENT") {
@@ -4971,7 +4989,7 @@ namespace RollsMary.Agent.ViewModel {
                             if (CompareIsTelChange(_oldAgent.wTelSMS_Exp, _newAgent.wTelSMS_Exp)) {
                                 _contentChangeStr += "<wtxtAgentTelSMS_Exp> \r\n<wtxtFr> " + _oldAgent.wTelSMS_Exp + " <wtxtChangeTo> " + _newAgent.wTelSMS_Exp + Environment.NewLine;
                             }
-                         
+
                             */
 
 
@@ -6135,13 +6153,14 @@ namespace RollsMary.Agent.ViewModel {
 
         }
         //2020-03-10 OP#37134，新增黑名單提示
-        private bool LoadBlackListInfoByMatchKey(int pCompNo, string pLogType, string pCustFromDB, long? pCustomerRID, string pCustName, string pCustIDNo, DateTime? pCustBirthDate) {
+        private bool LoadBlackListInfoByMatchKey(int pCompNo, string pLogType, string pAgentFromDB, long? pCustomerRID, string pAgentName, string pAgentIDNo, DateTime? pAgentBirthDate) {
             _IsMatchBlackList = false;
-            var _rp = _repository.GetBlackListInfoByMatchKey(new GetBlackListInfoByMatchKeyRt { pCompNo = pCompNo, pLogType = pLogType, pAgentCodeIn = "", pCustFromDB = pCustFromDB, pCustomerRID = pCustomerRID, pCustName = pCustName, pCustIDNo = pCustIDNo, pCustBirthDate = pCustBirthDate });
+            bool _isCheck = true;
+            AddCheckBlackList(pAgentName, pAgentIDNo, pAgentBirthDate, _isCheck);
+            var _rp = _repository.GetBlackListInfoByMatchKey(new GetBlackListInfoByMatchKeyRt { pCompNo = pCompNo, pLogType = pLogType, pAgentCodeIn = "", pCustFromDB = pAgentFromDB, pCustomerRID = pCustomerRID, pCustName = pAgentName, pCustIDNo = pAgentIDNo, pCustBirthDate = pAgentBirthDate });
             if (_rp.msg == "OK") {
                 //記錄有提示的黑名單
-                bool _isMatch = (_rp.wLst != null && _rp.wLst.Count() > 0);
-                //AddBlackListMatch(pLogType, pAgentCodeIn, pCustomerRID, pCustName, _isMatch);
+                //bool _isMatch = (_rp.wLst != null && _rp.wLst.Count() > 0);
                 if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                     string _blackCName = Lang.txtAgentBlackCName;
                     List<Popup.BlackListItem> _BlackListItem = new List<Popup.BlackListItem>();
@@ -6198,6 +6217,33 @@ namespace RollsMary.Agent.ViewModel {
             return true;
         }
 
+        private void AddCheckBlackList(string pAgentName, string pAgentIDNo, DateTime? pAgentBirthDate, bool pIsCheck) {
+            AgentBlackListCheckModel _item = _agenBlackListtCheckList.Where(s => s.pAgentName == pAgentName && s.pAgentIDNo == pAgentIDNo && s.pAgentBirthDate == pAgentBirthDate && s.IsCheck == pIsCheck).FirstOrDefault();
+            if (_item != null) {
+                _agenBlackListtCheckList.Remove(_item);
+            }
+            _agenBlackListtCheckList.Add(new AgentBlackListCheckModel() {
+                pAgentName = pAgentName,
+                pAgentIDNo = pAgentIDNo,
+                pAgentBirthDate = pAgentBirthDate,
+                IsCheck = pIsCheck
+            });
+        }
+
+        /// <summary>
+        /// 是否Check黑名單記錄
+        /// </summary>
+        /// <param name="pAgentName"></param>
+        /// <param name="pAgentIDNo"></param>
+        /// <param name="pAgentBirthDate"></param>
+        /// <returns></returns>
+        private bool CheckBlackListTran(string pAgentName, string pAgentIDNo, DateTime? pAgentBirthDate) {
+            if (_agenBlackListtCheckList.Where(s => s.pAgentName == pAgentName && s.pAgentIDNo == pAgentIDNo && s.pAgentBirthDate == pAgentBirthDate && s.IsCheck == true).Count() > 0) {
+                return true;
+            }
+
+            return false;
+        }
         #endregion Function
     }
 }

@@ -20,7 +20,5 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData { get; set; }
 
-        [DataMember]
-        public bool wIsBlackListTran { get; set; }
     }
 }

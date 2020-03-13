@@ -559,7 +559,7 @@ namespace RollsMary.Agent.ViewModel {
                          _usrSMSTelChangeList,
                          new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()), //UsrSMSGroupSet.GetChange()
                          new List<GetAgentAccountTypeTranV2LstResult>() { null }, //_agentAccountType
-                         false, 'U');
+                         'U');
                     if (_rtn.msg == "OK") {
                         // Update CRM SMS Template Setting
                         if (AgentDtlResult.wType == "AGENT") {

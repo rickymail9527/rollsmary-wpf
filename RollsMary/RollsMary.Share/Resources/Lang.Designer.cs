@@ -27552,15 +27552,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 繼續開戶.
-        /// </summary>
-        public static string txtContinueAcc {
-            get {
-                return ResourceManager.GetString("txtContinueAcc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 合同.
         /// </summary>
         public static string txtContract {
