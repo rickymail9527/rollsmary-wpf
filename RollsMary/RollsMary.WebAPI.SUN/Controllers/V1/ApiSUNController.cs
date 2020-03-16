@@ -5944,8 +5944,26 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         NonceToken = "",
                         LastUpdDT = ""
                     };
+
+                    List<BlackListListData> _BlackListListData = new List<BlackListListData>();
+                    foreach (var _item in _rt.Lst) {
+                        _BlackListListData.Add(new BlackListListData() {
+                            RefRID = _item.RefRID,
+                            BlackListName = _item.BlackListName,
+                            BlackListTransliterate = _item.BlackListTransliterate,
+                            Nationality = _item.Nationality,
+                            BirthDate = _item.BirthDate,
+                            IDTypeName = _item.IDTypeName,
+                            IDNo = _item.IDNo,
+                            ProhibitEndDate = _item.ProhibitEndDate,
+                            RecStatus = _item.RecStatus,
+                            State = _item.State,
+                            Remark = _item.Remark
+
+                        });
+                    }
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
-                    _pJson = JsonConvert.SerializeObject(_rt.Lst);
+                    _pJson = JsonConvert.SerializeObject(_BlackListListData);
                     List<SUN_SetBlackListResult> _resultLst = _dc_sun_sunerp.SUN_SetBlackList(_pBaseJson, _pJson, 10, 'N', ref __errCode, ref __errMsg).ToList();
                     //保存圖片
                     if (_resultLst.Any() && _resultLst.Count > 0) {

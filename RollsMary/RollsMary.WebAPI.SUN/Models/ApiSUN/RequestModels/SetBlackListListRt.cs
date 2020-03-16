@@ -7,54 +7,54 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels {
 
         private List<BlackListListRequesData> _Lst = new List<BlackListListRequesData>();
 
-        [JsonProperty(PropertyName = "record")]
+        [JsonProperty("record")]
         public List<BlackListListRequesData> Lst { get { return _Lst; } set { _Lst = value; } }
 
     }
     public class BlackListListRequesData {
-        [JsonProperty(PropertyName = "refRID")]
+        [JsonProperty("refRID")]
         public long RefRID { get; set; }
 
-        [JsonProperty(PropertyName = "chineseName")]
+        [JsonProperty("chineseName")]
         public string BlackListName { get; set; }
 
 
-        [JsonProperty(PropertyName = "englishName")]
+        [JsonProperty("englishName")]
         public string BlackListTransliterate { get; set; }
 
 
-        [JsonProperty(PropertyName = "nationality")]
+        [JsonProperty("nationality")]
         public string Nationality { get; set; }
 
 
-        [JsonProperty(PropertyName = "birthday")]
+        [JsonProperty("birthday")]
         public DateTime? BirthDate { get; set; }
 
 
 
-        [JsonProperty(PropertyName = "idType")]
+        [JsonProperty("idType")]
         public string IDTypeName { get; set; }
 
 
-        [JsonProperty(PropertyName = "idNumber")]
+        [JsonProperty("idNumber")]
         public string IDNo { get; set; }
 
 
-        [JsonProperty(PropertyName = "expireDate")]
+        [JsonProperty("expireDate")]
         public DateTime? ProhibitEndDate { get; set; }
 
 
-        [JsonProperty(PropertyName = "recordState")]
+        [JsonProperty("recordState")]
         public string RecStatus { get; set; }
 
 
-        [JsonProperty(PropertyName = "state")]
+        [JsonProperty("state")]
         public string State { get; set; }
 
-        [JsonProperty(PropertyName = "remark")]
+        [JsonProperty("remark")]
         public string Remark { get; set; }
 
-        [JsonProperty(PropertyName = "imageData")]
+        [JsonProperty("imageData")]
         public string ImageData { get; set; }
     }
 }

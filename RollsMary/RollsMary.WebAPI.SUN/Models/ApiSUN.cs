@@ -2081,4 +2081,31 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         }
     }
+
+    public class BlackListListData {
+        public long RefRID { get; set; }
+
+        public string BlackListName { get; set; }
+
+        public string BlackListTransliterate { get; set; }
+
+        public string Nationality { get; set; }
+
+
+        public DateTime? BirthDate { get; set; }
+
+        public string IDTypeName { get; set; }
+
+        public string IDNo { get; set; }
+
+        public DateTime? ProhibitEndDate { get; set; }
+
+        public string RecStatus { get; set; }
+
+        public string State { get; set; }
+
+        public string Remark { get; set; }
+
+        public string ImageData { get; set; }
+    }
 }
