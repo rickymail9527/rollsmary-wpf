@@ -5924,5 +5924,79 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #endregion
+
+        //2020-03-16 OP #37134新增API 同步人事系統資料 
+        [HttpPost]
+        public RequestRtn SetBlackList(SetBlackListListRt _rt) {
+            RequestRtn _rtn = new RequestRtn();
+            string __errMsg = String.Empty;
+            int? __errCode = 0;
+            string _pBaseJson = string.Empty;
+            string _pJson = string.Empty;
+            bool _isValid = true;
+            string _docName = string.Empty;
+            string _image = string.Empty;
+            List<SetDocumentResult> _rtnLst = null;
+            try {
+                if (_isValid) {
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = "",
+                        NonceToken = "",
+                        LastUpdDT = ""
+                    };
+                    _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                    _pJson = JsonConvert.SerializeObject(_rt.Lst);
+                    List<SUN_SetBlackListResult> _resultLst = _dc_sun_sunerp.SUN_SetBlackList(_pBaseJson, _pJson, 10, 'N', ref __errCode, ref __errMsg).ToList();
+                    //保存圖片
+                    if (_resultLst.Any() && _resultLst.Count > 0) {
+                        foreach (var item in _resultLst) {
+                            _docName = _rt.Lst.Where(s => s.RefRID == item.RefRID).FirstOrDefault().BlackListName;
+                            _image = _rt.Lst.Where(s => s.RefRID == item.RefRID).FirstOrDefault().ImageData;
+                            if (!string.IsNullOrEmpty(_image)) {
+                                GetDocumentResult docResult = new GetDocumentResult() {
+                                    wStatus = 'A',
+                                    wUpdDt = DateTime.UtcNow.AddHours(8),
+                                    wUpdBy = 0,
+                                    wType = "",
+                                    wRefTable = "BlackList",
+                                    wRefRID = Convert.ToInt64(item.RowID),
+                                    wDocName = _docName,
+                                    wDocExt = "",
+                                    wSizeType = 'O',
+                                    wCategory = "",
+                                    wCompNo = 10,
+                                    wCageCodeIn = ""
+                                };
+
+                                SetDocumentRt pSetDocumentRt = new SetDocumentRt() {
+                                    pByteFile = Convert.FromBase64String(_image),
+                                    bActionType = 'I'
+                                };
+
+                                pSetDocumentRt.pDocumentModel = new List<GetDocumentResult>();
+                                pSetDocumentRt.pDocumentModel.Add(docResult);
+
+                                _rtnLst = null;
+                                XElement pXML = null;
+                                string _pXMLStr = Transform.ToXML<GetDocumentResult>(pSetDocumentRt.pDocumentModel).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _rtnLst = _dc.SetDocument(pXML, pSetDocumentRt.bActionType, pSetDocumentRt.bMainCompNo, new System.Data.Linq.Binary(pSetDocumentRt.pByteFile), 'N', pSetDocumentRt.bNonceToken, ref __errCode, ref __errMsg).ToList();
+                            }
+                        }
+                    }
+                    if (__errCode != 0) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += __errMsg;
+                    } else {
+
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg = "";
+                    }
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
     }
 }
