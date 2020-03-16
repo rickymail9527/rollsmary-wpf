@@ -1,7 +1,8 @@
 ﻿namespace RollsMary.Share.Global.Constants {
     public enum CreditApplicationStatus {
         UNKNOWN,
-        PENDING = 'P',
+        REVIEWING = 'W',
+        PENDING = 'P',//申請中
         APPROVED = 'A',
         REJECTED = 'R',
         CANCELLED = 'C'

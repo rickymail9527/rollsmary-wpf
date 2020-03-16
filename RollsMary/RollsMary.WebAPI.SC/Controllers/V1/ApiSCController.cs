@@ -473,8 +473,10 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
                         ) {
                             //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
-                            //if (_rp.dial_code == "86")
-                            _smsResultMsg = _smsInfo.SetOneTimePassword(_rp.dial_code, _rp.tel, _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                            if (_rp.dial_code == "86")
+                                _smsResultMsg = _smsInfo.SetOneTimePassword(_rp.dial_code, _rp.tel, _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                            else
+                                _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
                         } else {
                             _smsResultMsg = "OK";
                         }
@@ -2542,18 +2544,20 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         } else {
                             if (_resultLst.Count > 0) {
                                 SC_SetResetOTPResult _rec = _resultLst.FirstOrDefault();
-                                //Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
-                                //    pTelNo = "+" + _rec.wDial_Code + "-" + _rec.wTel,
-                                //    pAgentCodeIn = _rec.wAgentCodeIn,
-                                //    pResult = _resultLst.FirstOrDefault().wOneTimePassword,
-                                //    pSMSType = SMSTemplateType.SMS_ONETIME_PW,
-                                //    pRowID = _resultLst.FirstOrDefault().wRequestID,
-                                //    pCompNo = 95
-                                //};
+                                Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
+                                    pTelNo = "+" + _rec.wDial_Code + "-" + _rec.wTel,
+                                    pAgentCodeIn = _rec.wAgentCodeIn,
+                                    pResult = _resultLst.FirstOrDefault().wOneTimePassword,
+                                    pSMSType = SMSTemplateType.SMS_ONETIME_PW,
+                                    pRowID = _resultLst.FirstOrDefault().wRequestID,
+                                    pCompNo = 95
+                                };
                                 string _smsResultMsg = "";
                                 //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
-                                //if (_rp.dial_code == "86")
-                                _smsResultMsg = _smsInfo.SetOneTimePassword(_rec.wDial_Code, _rec.wTel, _rec.wAgentCodeIn, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                                if (_rec.wDial_Code == "86")
+                                    _smsResultMsg = _smsInfo.SetOneTimePassword(_rec.wDial_Code, _rec.wTel, _rec.wAgentCodeIn, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                                else
+                                    _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
 
                                 _rtn.wMsgNo = _smsResultMsg == "OK" ? 0 : 999;
                                 _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;

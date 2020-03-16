@@ -47,10 +47,10 @@ namespace RollsMary.Data.Infos.Report {
             try {
 
                 ReportInfo _info = new ReportInfo();
-                List<GetRptSpecialMarkerCutPenaltyLstResult> _lst = _info.GetRptSpecialMarkerCutPenaltyLst(pAgentCodeIn, pSelectedCompany, pCages, pRefNo, pShowSubLevel, pLineGrp, pShowOverDueOnly,
+                List<GetRptSpecialMarkerCutPenaltyLstResult> _allLst = _info.GetRptSpecialMarkerCutPenaltyLst(pAgentCodeIn, pSelectedCompany, pCages, pRefNo, pShowSubLevel, pLineGrp, pShowOverDueOnly,
                                                                       pSettleDate, pShowLineGrp, pIncludeOthLineGrp, _pType, pShowByCurrCode, pIncludeNonSettle, pIncludeInactiveAccount).Where(x => x.wOutstanding_10k != 0).ToList();
-                if (!__isMacauTime && _lst.Count() > 0) {
-                    foreach (GetRptSpecialMarkerCutPenaltyLstResult _rec in _lst) {
+                if (!__isMacauTime && _allLst.Count() > 0) {
+                    foreach (GetRptSpecialMarkerCutPenaltyLstResult _rec in _allLst) {
                         if (_rec.wLoanDateTime != null) {
                             _rec.wLoanDateTime = ((DateTime)_rec.wLoanDateTime).AddHours(-8).AddHours(__timeZoneDiff);
                             ((DateTime)_rec.wLoanDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wLoanDateTime)) ? 1 : 0);
@@ -66,251 +66,39 @@ namespace RollsMary.Data.Infos.Report {
                     }
                 }
 
-                List<string> _sheetKeys = (from p in _lst
-                                           select (string.IsNullOrWhiteSpace(p.wLocaionName) ? "" : p.wLocaionName) + "-" + (string.IsNullOrWhiteSpace(p.wCurrCode) ? "" : p.wCurrCode)).Distinct().ToList();
+                List<string> _sheetKeys = (from p in _allLst
+                                           select (string.IsNullOrWhiteSpace(p.wCurrCode) ? "" : p.wCurrCode)).Distinct().ToList();
+
+                if (_sheetKeys.Count == 0) {
+                    //因為考慮到如果沒記錄的話，要畫界面，所以加了一條空記錄去畫界面
+                    _sheetKeys.Add(string.Empty);
+                }
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptSpecialMarkerCutPenaltyLst.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
-                ExcelWorksheet _tempWS = __excel.Worksheets[1];
 
-                string _locationName = string.Empty;
-                string _currCode = string.Empty;
-                for (int i = 0; i < _sheetKeys.Count; i++) {
-                    _locationName = _sheetKeys[i].Substring(0, _sheetKeys[i].IndexOf("-"));
-                    _currCode = _sheetKeys[i].Substring(_sheetKeys[i].IndexOf("-") + 1);
-                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_sheetKeys[i]) ? "NIL" : _sheetKeys[i], _tempWS);
-                    SetWorkSheet(_ws, _lst.Where(x => x.wLocaionName == _locationName && x.wCurrCode == _currCode).ToList(), _currCode, pLocationName, pShowOverDueOnly);
-                }
-
-                if (_lst.Count == 0) {
-                    _tempWS.Cells["A6"].Value = Lang.txtMsgNoRecord;
-                } else {
-                    __excel.Worksheets[1].Delete();
-                }
-
-                #region 借貸截息現況總表
-                List<GetRptMarkerCutPenalty_AA77770_ChipTranSumResult> _AA77770Lst = _info.GetRptMarkerCutPenalty_AA77770_ChipTranSum(_pType == "Y" ? "FY" : "FF", pLineGrp, pLocation, pLocationGrp);
+                #region 營運/海外 借貸截息現況總表
+                List<GetRptMarkerCutPenalty_AA77770_ChipTranSumResult> _AA77770Lst = _info.GetRptMarkerCutPenalty_AA77770_ChipTranSum(_pType == "Y" ? "FY" : "FF", pLineGrp, pLocation, pLocationGrp, pShowByCurrCode);
 
                 ExcelWorksheet _tempTotalWS = __excel.Worksheets[0];
-                _tempTotalWS.Name = pSettleDate.ToString(ConstantString.STR_DATE) + " " + (_pType == "Y" ? Lang.txtOpSpecMarkerCutPenaltyTotalRpt : Lang.txtForSpecMarkerCutPenaltyTotalRpt);
-                _tempTotalWS.Cells["A1"].Value = Lang.txtDate;//日期
-                _tempTotalWS.Cells["B1"].Value = pSettleDate.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//日期
-                _tempTotalWS.Cells["A2"].Value = _pType == "Y" ? Lang.txtOpSpecMarkerCutPenaltyTotalRpt : Lang.txtForSpecMarkerCutPenaltyTotalRpt;//Title
-                int _totalStartRow = 4;
-                string _totalStartRowStr = _totalStartRow.ToString();
 
-                #region 代理線組
-                _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Merged = true;//合併
-                _tempTotalWS.Cells["A" + _totalStartRow.ToString()].Value = Lang.txtAgentLineGrp;//代理線組
-                _tempTotalWS.Cells["A" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(204, 192, 218));//背景顏色
-
-                _totalStartRow = _totalStartRow + 2;
-                _totalStartRowStr = _totalStartRow.ToString();
-
-                _tempTotalWS.Cells["A" + _totalStartRowStr].Value = Lang.txtLineGrp;//線組
-                _tempTotalWS.Cells["B" + _totalStartRowStr].Value = Lang.txtOutstanding_Round;//尚欠金額(四捨5入)
-                _tempTotalWS.Cells["C" + _totalStartRowStr].Value = Lang.txtReducePenaltyRate;//減息率(或舊數)
-                _tempTotalWS.Cells["D" + _totalStartRowStr].Value = "Credit";//Credit
-                _tempTotalWS.Cells["E" + _totalStartRowStr].Value = Lang.txtCashM;//現金M
-                _tempTotalWS.Cells["F" + _totalStartRowStr].Value = Lang.txtDayOrMonthSettle;//日結/月結數
-                _tempTotalWS.Cells["G" + _totalStartRowStr].Value = Lang.txtBelongTo_DirectCredit_DiffAmt_Round;//屬授信天期差金額(四捨5入)
-                _tempTotalWS.Cells["H" + _totalStartRowStr].Value = Lang.txtHoldCommNoCollect;//HOLD佣不收
-                _tempTotalWS.Cells["I" + _totalStartRowStr].Value = Lang.txtAA77770FreezeAmt;//AA77770凍結
-                _tempTotalWS.Cells["J" + _totalStartRowStr].Value = Lang.txtRptFreezeAmt_Round;//凍結金額(四捨5入)
-                _tempTotalWS.Cells["K" + _totalStartRowStr].Value = Lang.txtChipFreezeAmt;//存卡凍結
-                _tempTotalWS.Cells["L" + _totalStartRowStr].Value = Lang.txtCompNoCollect;//公司不收
-                _tempTotalWS.Cells["M" + _totalStartRowStr].Value = Lang.txtTotalCapital;//總本金
-                _tempTotalWS.Cells["N" + _totalStartRowStr].Value = Lang.txtCurDayPenalty;//當日利息數
-                _tempTotalWS.Cells["P" + _totalStartRowStr].Value = Lang.txtRemark;//備註
-
-                //背景顏色
-                _tempTotalWS.Cells["A" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(255, 255, 0));
-                _tempTotalWS.Cells["B" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(230, 184, 183));
-                _tempTotalWS.Cells["C" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["D" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["E" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["F" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["G" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(255, 192, 0));
-                _tempTotalWS.Cells["H" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["I" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["J" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(216, 228, 188));
-                _tempTotalWS.Cells["K" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["L" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["M" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["N" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["O" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["P" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-
-                _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
-
-                _totalStartRow++;
-                _totalStartRowStr = _totalStartRow.ToString();
-
-                List<string> _agent_ShareGrpLst = new List<string>();
-                List<GetRptSpecialMarkerCutPenaltyLstResult> _agentLineGrp_Lst = _lst.Where(s => s.wLineGrpName == "代理線組").ToList();
-                if (_agentLineGrp_Lst != null && _agentLineGrp_Lst.Count > 0) {
-                    _agent_ShareGrpLst = _agentLineGrp_Lst.Select(s => s.wShareGrp).Distinct().ToList();
-                    foreach (string _shareGrp in _agent_ShareGrpLst) {
-                        _tempTotalWS.Cells["A" + _totalStartRowStr].Value = _shareGrp;//線組
-                        _tempTotalWS.Cells["B" + _totalStartRowStr].Value = Math.Round(_agentLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wOutstandingHKD_10k ?? 0), 1);//尚欠金額(四捨5入
-                        _tempTotalWS.Cells["G" + _totalStartRowStr].Value = Math.Round(_agentLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wBelongTo_DirectCredit_DiffAmtHKD_10k ?? 0), 1); ;//屬授信天期差金額(四捨5入)
-                        _tempTotalWS.Cells["H" + _totalStartRowStr].Value = Math.Round(_agentLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp && s.wRollSource == "HOLD_COMM").Sum(p => p.wFreezeAmtOutstandingHKD_10k ?? 0), 1);//HOLD佣不收
-                        _tempTotalWS.Cells["I" + _totalStartRowStr].Value = Math.Round(_AA77770Lst.Where(s => s.wLineGrpName == "代理線組" && s.wShareGrp == _shareGrp).Select(p => p.wTranAmtHKD ?? 0).FirstOrDefault(), 1);//AA77770凍結
-                        _tempTotalWS.Cells["J" + _totalStartRowStr].Value = Math.Round(_agentLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wFreezeAmtHKD_10k ?? 0), 1);//凍結金額(四捨5入)
-
-                        _tempTotalWS.Cells["M" + _totalStartRowStr].Formula = String.Format("=B{0}-SUM(C{0}:L{0})", _totalStartRowStr);//總本金
-                        _tempTotalWS.Cells["N" + _totalStartRowStr].Formula = String.Format("=M{0}*10", _totalStartRowStr);//當日利息數
-
-                        _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
-
-                        _totalStartRow++;
-                        _totalStartRowStr = _totalStartRow.ToString();
-                    }
-
-                    _tempTotalWS.Cells["O" + (_totalStartRow - _agent_ShareGrpLst.Count).ToString()].Formula = String.Format("=SUM(N{0}:N{1})", _totalStartRow - _agent_ShareGrpLst.Count, _totalStartRow - 1);//總數
-                    _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1 - _agent_ShareGrpLst.Count, 14, _totalStartRow - 2, 14).Merged = true;//合併
+                foreach (string _item in _sheetKeys) {
+                    ExcelWorksheet _totalWS = __excel.Worksheets.AddCopy(pSettleDate.ToString(ConstantString.STR_DATE) + " " + (_pType == "Y" ? Lang.txtOpSpecMarkerCutPenaltyTotalRpt : Lang.txtForSpecMarkerCutPenaltyTotalRpt) + (string.IsNullOrEmpty(_item) ? "" : "-" + (_item)), _tempTotalWS);
+                    SetWorkSheetTotal(_totalWS, _allLst.Where(x => x.wCurrCode == _item).ToList(), _item, _AA77770Lst.Where(s => s.wCurrCode == _item).ToList(), _pType);
                 }
-
-                char[] _ALChars = "BCDEFGHIJKLMN".ToCharArray();
-                int _agentTotalSumStartRow = _totalStartRow - _agent_ShareGrpLst.Count;
-                int _agentTotalSumEndRow = _totalStartRow - 1;
-                string _agentTotalStartRowStr = _totalStartRowStr;
-                _tempTotalWS.Cells["A" + _totalStartRowStr].Value = Lang.txtCompanyTotalAmt;//公司總數
-                foreach (var _char in _ALChars) {
-                    if (_agent_ShareGrpLst.Count > 0) {
-                        _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Formula = String.Format("=SUM({0}{1}:{0}{2})", _char, _agentTotalSumStartRow, _agentTotalSumEndRow);
-                    } else {
-                        _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Value = 0;
-                    }
-                    _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
-                }
-                if (_agent_ShareGrpLst.Count > 0) {
-                    _tempTotalWS.Cells["O" + _totalStartRowStr].Formula = String.Format("=SUM(O{0})", _agentTotalSumStartRow);
-                } else {
-                    _tempTotalWS.Cells["O" + _totalStartRowStr].Value = 0;
-                }
-                _tempTotalWS.Cells["O" + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
-
-                _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
-                _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));//背景顏色
                 #endregion
 
-                _totalStartRow = _totalStartRow + 2;
-                _totalStartRowStr = _totalStartRow.ToString();
+                #region 營運/海外 借貸截息現況列表
+                ExcelWorksheet _tempWS = __excel.Worksheets[1];
 
-                #region 股東線組
-                _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Merged = true;//合併
-                _tempTotalWS.Cells["A" + _totalStartRow.ToString()].Value = Lang.txtShareLineGrp;//股東線組
-                _tempTotalWS.Cells["A" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(204, 192, 218));//背景顏色
-
-                _totalStartRow = _totalStartRow + 2;
-                _totalStartRowStr = _totalStartRow.ToString();
-
-                _tempTotalWS.Cells["A" + _totalStartRowStr].Value = Lang.txtLineGrp;//線組
-                _tempTotalWS.Cells["B" + _totalStartRowStr].Value = Lang.txtOutstanding_Round;//尚欠金額(四捨5入)
-                _tempTotalWS.Cells["C" + _totalStartRowStr].Value = Lang.txtReducePenaltyRate;//減息率(或舊數)
-                _tempTotalWS.Cells["D" + _totalStartRowStr].Value = "Credit";//Credit
-                _tempTotalWS.Cells["E" + _totalStartRowStr].Value = Lang.txtCashM;//現金M
-                _tempTotalWS.Cells["F" + _totalStartRowStr].Value = Lang.txtDayOrMonthSettle;//日結/月結數
-                _tempTotalWS.Cells["G" + _totalStartRowStr].Value = Lang.txtBelongTo_DirectCredit_DiffAmt_Round;//屬授信天期差金額(四捨5入)
-                _tempTotalWS.Cells["H" + _totalStartRowStr].Value = Lang.txtHoldCommNoCollect;//HOLD佣不收
-                _tempTotalWS.Cells["I" + _totalStartRowStr].Value = Lang.txtAA77770FreezeAmt;//AA77770凍結
-                _tempTotalWS.Cells["J" + _totalStartRowStr].Value = Lang.txtRptFreezeAmt_Round;//凍結金額(四捨5入)
-                _tempTotalWS.Cells["K" + _totalStartRowStr].Value = Lang.txtChipFreezeAmt;//存卡凍結
-                _tempTotalWS.Cells["L" + _totalStartRowStr].Value = Lang.txtCompNoCollect;//公司不收
-                _tempTotalWS.Cells["M" + _totalStartRowStr].Value = Lang.txtTotalCapital;//總本金
-                _tempTotalWS.Cells["N" + _totalStartRowStr].Value = Lang.txtCurDayPenalty;//當日利息數
-                _tempTotalWS.Cells["P" + _totalStartRowStr].Value = Lang.txtRemark;//備註
-
-                //背景顏色
-                _tempTotalWS.Cells["A" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(255, 255, 0));
-                _tempTotalWS.Cells["B" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(230, 184, 183));
-                _tempTotalWS.Cells["C" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["D" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["E" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["F" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["G" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(255, 192, 0));
-                _tempTotalWS.Cells["H" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["I" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["J" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(216, 228, 188));
-                _tempTotalWS.Cells["K" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["L" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["M" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["N" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["O" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-                _tempTotalWS.Cells["P" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
-
-                _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
-
-                _totalStartRow++;
-                _totalStartRowStr = _totalStartRow.ToString();
-
-                List<string> _share_ShareGrpLst = new List<string>();
-                List<GetRptSpecialMarkerCutPenaltyLstResult> _shareLineGrp_Lst = _lst.Where(s => s.wLineGrpName == "股東線組").ToList();
-                if (_shareLineGrp_Lst != null && _shareLineGrp_Lst.Count > 0) {
-                    _share_ShareGrpLst = _shareLineGrp_Lst.Select(s => s.wShareGrp).Distinct().ToList();
-                    foreach (string _shareGrp in _share_ShareGrpLst) {
-                        _tempTotalWS.Cells["A" + _totalStartRowStr].Value = _shareGrp;//線組
-                        _tempTotalWS.Cells["B" + _totalStartRowStr].Value = Math.Round(_shareLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wOutstandingHKD_10k ?? 0), 1);//尚欠金額(四捨5入
-                        _tempTotalWS.Cells["G" + _totalStartRowStr].Value = Math.Round(_shareLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wBelongTo_DirectCredit_DiffAmtHKD_10k ?? 0), 1); ;//屬授信天期差金額(四捨5入)
-                        _tempTotalWS.Cells["H" + _totalStartRowStr].Value = Math.Round(_shareLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp && s.wRollSource == "HOLD_COMM").Sum(p => p.wFreezeAmtOutstandingHKD_10k ?? 0), 1);//HOLD佣不收
-                        _tempTotalWS.Cells["I" + _totalStartRowStr].Value = Math.Round(_AA77770Lst.Where(s => s.wLineGrpName == "股東線組" && s.wShareGrp == _shareGrp).Select(p => p.wTranAmtHKD ?? 0).FirstOrDefault(), 1);//AA77770凍結
-                        _tempTotalWS.Cells["J" + _totalStartRowStr].Value = Math.Round(_shareLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wFreezeAmtHKD_10k ?? 0), 1);//凍結金額(四捨5入)
-
-                        _tempTotalWS.Cells["M" + _totalStartRowStr].Formula = String.Format("=B{0}-SUM(C{0}:L{0})", _totalStartRowStr);//總本金
-                        _tempTotalWS.Cells["N" + _totalStartRowStr].Formula = String.Format("=M{0}*10", _totalStartRowStr);//當日利息數
-
-                        _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
-
-                        _totalStartRow++;
-                        _totalStartRowStr = _totalStartRow.ToString();
-                    }
-
-                    _tempTotalWS.Cells["O" + (_totalStartRow - _share_ShareGrpLst.Count).ToString()].Formula = String.Format("=SUM(N{0}:N{1})", _totalStartRow - _share_ShareGrpLst.Count, _totalStartRow - 1);//總數
-                    _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1 - _share_ShareGrpLst.Count, 14, _totalStartRow - 2, 14).Merged = true;//合併
+                foreach (string _item in _sheetKeys) {
+                    ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrEmpty(_item) ? "NIL" : _item, _tempWS);
+                    SetWorkSheetDetail(_ws, _allLst.Where(x => x.wCurrCode == _item).ToList(), _item, pLocationName, pShowOverDueOnly, _pType);
                 }
-
-                int _shareTotalSumStartRow = _totalStartRow - _share_ShareGrpLst.Count;
-                int _shareTotalSumEndRow = _totalStartRow - 1;
-                string _shareTotalStartRowStr = _totalStartRowStr;
-
-                _tempTotalWS.Cells["A" + _totalStartRowStr].Value = Lang.txtCompanyTotalAmt;//公司總數
-                foreach (var _char in _ALChars) {
-                    if (_share_ShareGrpLst.Count > 0) {
-                        _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Formula = String.Format("=SUM({0}{1}:{0}{2})", _char, _shareTotalSumStartRow, _shareTotalSumEndRow);
-                    } else {
-                        _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Value = 0;
-                    }
-                    _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
-                }
-                if (_share_ShareGrpLst.Count > 0) {
-                    _tempTotalWS.Cells["O" + _totalStartRowStr].Formula = String.Format("=SUM(O{0})", _shareTotalSumStartRow);
-                } else {
-                    _tempTotalWS.Cells["O" + _totalStartRowStr].Value = 0;
-                }
-                _tempTotalWS.Cells["O" + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
-
-                _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
-                _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));//背景顏色
                 #endregion
 
-
-                _totalStartRow = _totalStartRow + 3;
-                _totalStartRowStr = _totalStartRow.ToString();
-
-                #region 綜合(代理+股東)
-                _tempTotalWS.Cells["A" + _totalStartRowStr].Value = Lang.txtSumAgentAndShareAmt;//綜合(代理+股東)
-                _ALChars = "BCDEFGHIJKLMNO".ToCharArray();
-                foreach (var _char in _ALChars) {
-                    _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Formula = String.Format("=SUM({0}{1},{0}{2})", _char, _agentTotalStartRowStr, _shareTotalStartRowStr);
-                    _tempTotalWS.Cells[_char.ToString() + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
-                }
-
-                _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
-                _tempTotalWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.FillPattern.SetSolid(Color.FromArgb(217, 217, 217));//背景顏色
-                #endregion
-
-                #endregion
+                __excel.Worksheets[1].Delete();
+                __excel.Worksheets[0].Delete();
 
                 return ExportExcelStream(__excel);
             } catch (Exception ex) {
@@ -320,18 +108,237 @@ namespace RollsMary.Data.Infos.Report {
             return __streamArr;
         }
 
+        private void SetWorkSheetTotal(ExcelWorksheet pWS, List<GetRptSpecialMarkerCutPenaltyLstResult> pLst, string pCurrCode, List<GetRptMarkerCutPenalty_AA77770_ChipTranSumResult> pAA77770Lst, string pType) {
+            pWS.Cells["A1"].Value = Lang.wDate;//日期
+            pWS.Cells["A2"].Value = pType == "Y" ? Lang.txtOpSpecMarkerCutPenaltyTotalRpt : Lang.txtForSpecMarkerCutPenaltyTotalRpt;//Title
+            pWS.Cells["B1"].Value = pSettleDate.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);//日期
 
-        private ExcelWorksheet SetWorkSheet(ExcelWorksheet pWS, List<GetRptSpecialMarkerCutPenaltyLstResult> pLst, string pCurrCode, string pLocationName, string pShowOverDueOnly) {
+            int _totalStartRow = 4;
+            string _totalStartRowStr = _totalStartRow.ToString();
+
+            #region 代理線組
+            pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Merged = true;//合併
+            pWS.Cells["A" + _totalStartRow.ToString()].Value = Lang.txtAgentLineGrp;//代理線組
+            pWS.Cells["A" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(204, 192, 218));//背景顏色
+
+            _totalStartRow = _totalStartRow + 2;
+            _totalStartRowStr = _totalStartRow.ToString();
+
+            pWS.Cells["A" + _totalStartRowStr].Value = Lang.txtLineGrp;//線組
+            pWS.Cells["B" + _totalStartRowStr].Value = Lang.txtOutstanding_Round;//尚欠金額(四捨5入)
+            pWS.Cells["C" + _totalStartRowStr].Value = Lang.txtReducePenaltyRate;//減息率(或舊數)
+            pWS.Cells["D" + _totalStartRowStr].Value = "Credit";//Credit
+            pWS.Cells["E" + _totalStartRowStr].Value = Lang.txtCashM;//現金M
+            pWS.Cells["F" + _totalStartRowStr].Value = Lang.txtDayOrMonthSettle;//日結/月結數
+            pWS.Cells["G" + _totalStartRowStr].Value = Lang.txtBelongTo_DirectCredit_DiffAmt_Round;//屬授信天期差金額(四捨5入)
+            pWS.Cells["H" + _totalStartRowStr].Value = Lang.txtHoldCommNoCollect;//HOLD佣不收
+            pWS.Cells["I" + _totalStartRowStr].Value = Lang.txtAA77770FreezeAmt;//AA77770凍結
+            pWS.Cells["J" + _totalStartRowStr].Value = Lang.txtRptFreezeAmt_Round;//凍結金額(四捨5入)
+            pWS.Cells["K" + _totalStartRowStr].Value = Lang.txtChipFreezeAmt;//存卡凍結
+            pWS.Cells["L" + _totalStartRowStr].Value = Lang.txtCompNoCollect;//公司不收
+            pWS.Cells["M" + _totalStartRowStr].Value = Lang.txtTotalCapital;//總本金
+            pWS.Cells["N" + _totalStartRowStr].Value = Lang.txtCurDayPenalty;//當日利息數
+            pWS.Cells["P" + _totalStartRowStr].Value = Lang.txtRemark;//備註
+
+            //背景顏色
+            pWS.Cells["A" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(255, 255, 0));
+            pWS.Cells["B" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(230, 184, 183));
+            pWS.Cells["C" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["D" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["E" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["F" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["G" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(255, 192, 0));
+            pWS.Cells["H" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["I" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["J" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(216, 228, 188));
+            pWS.Cells["K" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["L" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["M" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["N" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["O" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["P" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+
+            pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
+
+            _totalStartRow++;
+            _totalStartRowStr = _totalStartRow.ToString();
+
+            List<string> _agent_ShareGrpLst = new List<string>();
+            List<GetRptSpecialMarkerCutPenaltyLstResult> _agentLineGrp_Lst = pLst.Where(s => s.wLineGrpName == "代理線組").ToList();
+            if (_agentLineGrp_Lst != null && _agentLineGrp_Lst.Count > 0) {
+                _agent_ShareGrpLst = _agentLineGrp_Lst.Select(s => s.wShareGrp).Distinct().ToList();
+                foreach (string _shareGrp in _agent_ShareGrpLst) {
+                    pWS.Cells["A" + _totalStartRowStr].Value = _shareGrp;//線組
+                    pWS.Cells["B" + _totalStartRowStr].Value = _agentLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wOutstanding_10k_Round ?? 0);//尚欠金額(四捨5入
+                    pWS.Cells["G" + _totalStartRowStr].Value = _agentLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wBelongTo_DirectCredit_DiffAmt_10k_Round ?? 0); ;//屬授信天期差金額(四捨5入)
+                    pWS.Cells["H" + _totalStartRowStr].Value = _agentLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp && s.wRollSource == "HOLD_COMM").Sum(p => p.wFreezeAmtOutstanding_10k_Round ?? 0);//HOLD佣不收
+                    pWS.Cells["I" + _totalStartRowStr].Value = pAA77770Lst.Where(s => s.wLineGrpName == "代理線組" && s.wShareGrp == _shareGrp).Select(p => p.wTranAmt_Round).FirstOrDefault();//AA77770凍結
+                    pWS.Cells["J" + _totalStartRowStr].Value = _agentLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wFreezeAmt_10k_Round ?? 0);//凍結金額(四捨5入)
+
+                    pWS.Cells["M" + _totalStartRowStr].Formula = String.Format("=B{0}-SUM(C{0}:L{0})", _totalStartRowStr);//總本金
+                    pWS.Cells["N" + _totalStartRowStr].Formula = String.Format("=M{0}*10", _totalStartRowStr);//當日利息數
+
+                    pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
+
+                    _totalStartRow++;
+                    _totalStartRowStr = _totalStartRow.ToString();
+                }
+
+                pWS.Cells["O" + (_totalStartRow - _agent_ShareGrpLst.Count).ToString()].Formula = String.Format("=SUM(N{0}:N{1})", _totalStartRow - _agent_ShareGrpLst.Count, _totalStartRow - 1);//總數
+                pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1 - _agent_ShareGrpLst.Count, 14, _totalStartRow - 2, 14).Merged = true;//合併
+            }
+
+            char[] _ALChars = "BCDEFGHIJKLMN".ToCharArray();
+            int _agentTotalSumStartRow = _totalStartRow - _agent_ShareGrpLst.Count;
+            int _agentTotalSumEndRow = _totalStartRow - 1;
+            string _agentTotalStartRowStr = _totalStartRowStr;
+            pWS.Cells["A" + _totalStartRowStr].Value = Lang.txtCompanyTotalAmt;//公司總數
+            foreach (var _char in _ALChars) {
+                if (_agent_ShareGrpLst.Count > 0) {
+                    pWS.Cells[_char.ToString() + _totalStartRowStr].Formula = String.Format("=SUM({0}{1}:{0}{2})", _char, _agentTotalSumStartRow, _agentTotalSumEndRow);
+                } else {
+                    pWS.Cells[_char.ToString() + _totalStartRowStr].Value = 0;
+                }
+                pWS.Cells[_char.ToString() + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
+            }
+            if (_agent_ShareGrpLst.Count > 0) {
+                pWS.Cells["O" + _totalStartRowStr].Formula = String.Format("=SUM(O{0})", _agentTotalSumStartRow);
+            } else {
+                pWS.Cells["O" + _totalStartRowStr].Value = 0;
+            }
+            pWS.Cells["O" + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
+
+            pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
+            pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));//背景顏色
+            #endregion
+
+            _totalStartRow = _totalStartRow + 2;
+            _totalStartRowStr = _totalStartRow.ToString();
+
+            #region 股東線組
+            pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Merged = true;//合併
+            pWS.Cells["A" + _totalStartRow.ToString()].Value = Lang.txtShareLineGrp;//股東線組
+            pWS.Cells["A" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(204, 192, 218));//背景顏色
+
+            _totalStartRow = _totalStartRow + 2;
+            _totalStartRowStr = _totalStartRow.ToString();
+
+            pWS.Cells["A" + _totalStartRowStr].Value = Lang.txtLineGrp;//線組
+            pWS.Cells["B" + _totalStartRowStr].Value = Lang.txtOutstanding_Round;//尚欠金額(四捨5入)
+            pWS.Cells["C" + _totalStartRowStr].Value = Lang.txtReducePenaltyRate;//減息率(或舊數)
+            pWS.Cells["D" + _totalStartRowStr].Value = "Credit";//Credit
+            pWS.Cells["E" + _totalStartRowStr].Value = Lang.txtCashM;//現金M
+            pWS.Cells["F" + _totalStartRowStr].Value = Lang.txtDayOrMonthSettle;//日結/月結數
+            pWS.Cells["G" + _totalStartRowStr].Value = Lang.txtBelongTo_DirectCredit_DiffAmt_Round;//屬授信天期差金額(四捨5入)
+            pWS.Cells["H" + _totalStartRowStr].Value = Lang.txtHoldCommNoCollect;//HOLD佣不收
+            pWS.Cells["I" + _totalStartRowStr].Value = Lang.txtAA77770FreezeAmt;//AA77770凍結
+            pWS.Cells["J" + _totalStartRowStr].Value = Lang.txtRptFreezeAmt_Round;//凍結金額(四捨5入)
+            pWS.Cells["K" + _totalStartRowStr].Value = Lang.txtChipFreezeAmt;//存卡凍結
+            pWS.Cells["L" + _totalStartRowStr].Value = Lang.txtCompNoCollect;//公司不收
+            pWS.Cells["M" + _totalStartRowStr].Value = Lang.txtTotalCapital;//總本金
+            pWS.Cells["N" + _totalStartRowStr].Value = Lang.txtCurDayPenalty;//當日利息數
+            pWS.Cells["P" + _totalStartRowStr].Value = Lang.txtRemark;//備註
+
+            //背景顏色
+            pWS.Cells["A" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(255, 255, 0));
+            pWS.Cells["B" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(230, 184, 183));
+            pWS.Cells["C" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["D" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["E" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["F" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["G" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(255, 192, 0));
+            pWS.Cells["H" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["I" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["J" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(216, 228, 188));
+            pWS.Cells["K" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["L" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["M" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["N" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["O" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+            pWS.Cells["P" + _totalStartRow.ToString()].Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));
+
+            pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
+
+            _totalStartRow++;
+            _totalStartRowStr = _totalStartRow.ToString();
+
+            List<string> _share_ShareGrpLst = new List<string>();
+            List<GetRptSpecialMarkerCutPenaltyLstResult> _shareLineGrp_Lst = pLst.Where(s => s.wLineGrpName == "股東線組").ToList();
+            if (_shareLineGrp_Lst != null && _shareLineGrp_Lst.Count > 0) {
+                _share_ShareGrpLst = _shareLineGrp_Lst.Select(s => s.wShareGrp).Distinct().ToList();
+                foreach (string _shareGrp in _share_ShareGrpLst) {
+                    pWS.Cells["A" + _totalStartRowStr].Value = _shareGrp;//線組
+                    pWS.Cells["B" + _totalStartRowStr].Value = _shareLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wOutstanding_10k_Round ?? 0);//尚欠金額(四捨5入
+                    pWS.Cells["G" + _totalStartRowStr].Value = _shareLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wBelongTo_DirectCredit_DiffAmt_10k_Round ?? 0); ;//屬授信天期差金額(四捨5入)
+                    pWS.Cells["H" + _totalStartRowStr].Value = _shareLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp && s.wRollSource == "HOLD_COMM").Sum(p => p.wFreezeAmtOutstanding_10k_Round ?? 0);//HOLD佣不收
+                    pWS.Cells["I" + _totalStartRowStr].Value = pAA77770Lst.Where(s => s.wLineGrpName == "股東線組" && s.wShareGrp == _shareGrp).Select(p => p.wTranAmt_Round).FirstOrDefault();//AA77770凍結
+                    pWS.Cells["J" + _totalStartRowStr].Value = _shareLineGrp_Lst.Where(s => s.wShareGrp == _shareGrp).Sum(p => p.wFreezeAmt_10k_Round ?? 0);//凍結金額(四捨5入)
+
+                    pWS.Cells["M" + _totalStartRowStr].Formula = String.Format("=B{0}-SUM(C{0}:L{0})", _totalStartRowStr);//總本金
+                    pWS.Cells["N" + _totalStartRowStr].Formula = String.Format("=M{0}*10", _totalStartRowStr);//當日利息數
+
+                    pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
+
+                    _totalStartRow++;
+                    _totalStartRowStr = _totalStartRow.ToString();
+                }
+
+                pWS.Cells["O" + (_totalStartRow - _share_ShareGrpLst.Count).ToString()].Formula = String.Format("=SUM(N{0}:N{1})", _totalStartRow - _share_ShareGrpLst.Count, _totalStartRow - 1);//總數
+                pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1 - _share_ShareGrpLst.Count, 14, _totalStartRow - 2, 14).Merged = true;//合併
+            }
+
+            int _shareTotalSumStartRow = _totalStartRow - _share_ShareGrpLst.Count;
+            int _shareTotalSumEndRow = _totalStartRow - 1;
+            string _shareTotalStartRowStr = _totalStartRowStr;
+
+            pWS.Cells["A" + _totalStartRowStr].Value = Lang.txtCompanyTotalAmt;//公司總數
+            foreach (var _char in _ALChars) {
+                if (_share_ShareGrpLst.Count > 0) {
+                    pWS.Cells[_char.ToString() + _totalStartRowStr].Formula = String.Format("=SUM({0}{1}:{0}{2})", _char, _shareTotalSumStartRow, _shareTotalSumEndRow);
+                } else {
+                    pWS.Cells[_char.ToString() + _totalStartRowStr].Value = 0;
+                }
+                pWS.Cells[_char.ToString() + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
+            }
+            if (_share_ShareGrpLst.Count > 0) {
+                pWS.Cells["O" + _totalStartRowStr].Formula = String.Format("=SUM(O{0})", _shareTotalSumStartRow);
+            } else {
+                pWS.Cells["O" + _totalStartRowStr].Value = 0;
+            }
+            pWS.Cells["O" + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
+
+            pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
+            pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.FillPattern.SetSolid(Color.FromArgb(146, 208, 80));//背景顏色
+            #endregion
+
+
+            _totalStartRow = _totalStartRow + 3;
+            _totalStartRowStr = _totalStartRow.ToString();
+
+            #region 綜合(代理+股東)
+            pWS.Cells["A" + _totalStartRowStr].Value = Lang.txtSumAgentAndShareAmt;//綜合(代理+股東)
+            _ALChars = "BCDEFGHIJKLMNO".ToCharArray();
+            foreach (var _char in _ALChars) {
+                pWS.Cells[_char.ToString() + _totalStartRowStr].Formula = String.Format("=SUM({0}{1},{0}{2})", _char, _agentTotalStartRowStr, _shareTotalStartRowStr);
+                pWS.Cells[_char.ToString() + _totalStartRowStr].Style.NumberFormat = ConstantString.STR_AMT_FORMAT_Zero;
+            }
+
+            pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);//加外邊框
+            pWS.Cells.GetSubrangeAbsolute(_totalStartRow - 1, 0, _totalStartRow - 1, 15).Style.FillPattern.SetSolid(Color.FromArgb(217, 217, 217));//背景顏色
+            #endregion
+        }
+
+        private void SetWorkSheetDetail(ExcelWorksheet pWS, List<GetRptSpecialMarkerCutPenaltyLstResult> pLst, string pCurrCode, string pLocationName, string pShowOverDueOnly, string pType) {
             List<string> agentCodes = (from p in pLst
                                        select p.wAgentCode).Distinct().ToList();
 
-            if (_pType == "Y") {
-                pWS.Cells["A1"].Value = __compGroupName + Lang.txtOpSpecMarkerCutPenaltyTotalRpt;
+            if (pType == "Y") {
+                pWS.Cells["A1"].Value = __compGroupName + Lang.typeROPSPECMARKERCUTPENALTYLSTRPT_Report;
                 pWS.Cells["B5"].Value = Lang.txtSPIOURefNo;
             }
 
-            if (_pType == "F")
-                pWS.Cells["A1"].Value = __compGroupName + Lang.txtForSpecMarkerCutPenaltyTotalRpt;
+            if (pType == "F")
+                pWS.Cells["A1"].Value = __compGroupName + Lang.typeRFORSPECMARKERCUTPENALTYLSTRPT_Report;
 
             pWS.Cells["E2"].Value = pCurrCode;
             pWS.Cells["B2"].Value = pLocationName;
@@ -353,7 +360,7 @@ namespace RollsMary.Data.Infos.Report {
                         pWS.Cells["A" + _rowId].Value = item.wCageCName;
                         pWS.Cells["B" + _rowId].Value = item.wLineGrpName;
                         pWS.Cells["C" + _rowId].Value = item.wShareGrp;
-                        if (_pType == "Y") {
+                        if (pType == "Y") {
                             pWS.Cells["D" + _rowId].Value = item.wOperateRefNo;
                         }
                         pWS.Cells["E" + _rowId].Value = item.wAgentCode_Display;
@@ -410,8 +417,8 @@ namespace RollsMary.Data.Infos.Report {
 
                     pWS.Cells["K" + startRow.ToString()].Value = Lang.txtSubTotal;
                     pWS.Cells["M" + startRow.ToString()].Value = ((int)_agent_Outstanding_10k_Total).ToString() + Lang.txt10K;
-                    pWS.Cells["N" + startRow.ToString()].Value = ((int)_agent_FreezeAmt_10k_Total).ToString() + Lang.txt10K;
-                    pWS.Cells["O" + startRow.ToString()].Value = ((int)_agent_FreezeAmtOutstanding_10k_Total).ToString() + Lang.txt10K;
+                    pWS.Cells["P" + startRow.ToString()].Value = ((int)_agent_FreezeAmt_10k_Total).ToString() + Lang.txt10K;
+                    pWS.Cells["S" + startRow.ToString()].Value = ((int)_agent_FreezeAmtOutstanding_10k_Total).ToString() + Lang.txt10K;
                     startRow++;
 
                 }
@@ -433,14 +440,11 @@ namespace RollsMary.Data.Infos.Report {
                 TotalCellFormat(pWS, startRow - 1);
 
                 //Hide column for non-F report
-                if (_pType != "F")
+                if (pType != "F")
                     pWS.Cells["V4"].Value = Lang.txtSite;
             } else {
                 pWS.Cells["A" + startRow.ToString()].Value = Lang.txtMsgNoRecord;
             }
-
-            return pWS;
-
         }
 
         private void HeaderCellFormat(ExcelWorksheet pWS) {
