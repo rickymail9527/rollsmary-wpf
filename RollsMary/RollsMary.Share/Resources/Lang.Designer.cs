@@ -11923,6 +11923,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 員工黑名單.
+        /// </summary>
+        public static string IsEmployeeBlackList {
+            get {
+                return ResourceManager.GetString("IsEmployeeBlackList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 集團黑名單.
         /// </summary>
         public static string IsGroupBlackList {
@@ -24495,6 +24504,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCancel {
             get {
                 return ResourceManager.GetString("txtCancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取消開戶.
+        /// </summary>
+        public static string txtCancelAcc {
+            get {
+                return ResourceManager.GetString("txtCancelAcc", resourceCulture);
             }
         }
         
@@ -45687,6 +45705,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNoContantAnalysis {
             get {
                 return ResourceManager.GetString("txtNoContantAnalysis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不能開戶.
+        /// </summary>
+        public static string txtNoCreateAcc {
+            get {
+                return ResourceManager.GetString("txtNoCreateAcc", resourceCulture);
             }
         }
         
