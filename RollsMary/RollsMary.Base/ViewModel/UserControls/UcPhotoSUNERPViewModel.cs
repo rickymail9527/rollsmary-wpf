@@ -35,7 +35,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         public Service.BaseRepository __repository = new Service.BaseRepository();
-        private GetDocumentByCategoryTypeResult __docResult = new GetDocumentByCategoryTypeResult();
+        private GetDocumentByCategoryTypeResult __docResult;
         private List<GetDocumentByCategoryTypeResult> __docResultLst = new List<GetDocumentByCategoryTypeResult>();
         public UcPhotoSUNERPViewModel(string title, string wCategory, string wRefTable, long? wRefID, string wFileType, bool isReadOnly = false, bool CanPopup = true) {
             if (!string.IsNullOrEmpty(title))

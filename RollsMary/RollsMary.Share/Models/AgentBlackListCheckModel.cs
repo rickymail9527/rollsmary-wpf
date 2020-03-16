@@ -9,5 +9,6 @@ namespace RollsMary.Share.Models {
         public string pAgentIDNo { get; set; }
         public DateTime? pAgentBirthDate { get; set; }
         public bool IsCheck { get; set; }
+        public object CheckResult { get; set; }
     }
 }

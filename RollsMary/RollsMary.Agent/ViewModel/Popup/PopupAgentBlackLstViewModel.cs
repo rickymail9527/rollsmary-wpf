@@ -88,15 +88,15 @@ namespace RollsMary.Agent.ViewModel.Popup {
         public BitmapImage Photo { get; set; }
         public GetDocumentByCategoryTypeResult PhotoResult { get; set; }
 
-        //private bool _VisPhoto = true;
-        //public bool VisPhoto {
-        //    get {
-        //        _VisPhoto = !(Photo == null);
-        //        return _VisPhoto;
-        //    }
-        //    set {
-        //        _VisPhoto = value;
-        //    }
-        //}
+        private bool _VisPhoto = true;
+        public bool VisPhoto {
+            get {
+                _VisPhoto = !(Photo == null);
+                return _VisPhoto;
+            }
+            set {
+                _VisPhoto = value;
+            }
+        }
     }
 }
