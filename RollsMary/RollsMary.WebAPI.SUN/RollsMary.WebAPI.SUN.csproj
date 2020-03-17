@@ -482,10 +482,8 @@
     <Compile Include="Models\ApiSUN\RequestModels\GetTotalCreditApplicationsRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByRowIDRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetGroupContact_ByAgentCodeInRt.cs" />
-    <Compile Include="Models\ApiSUN\RequestModels\SetBlackListListRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\SetCreditControlNoticeRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetAgentInfoByQRRt.cs" />
-    <Compile Include="Models\ApiSUN\RequestModels\SetDocumentRt.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByNoticeGrpRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByRowIDRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetGroupContact_ByAgentCodeInRp.cs" />
