@@ -5936,8 +5936,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             bool _isValid = true;
             string _docName = string.Empty;
             string _image = string.Empty;
-            List<SetDocumentResult> _rtnLst = null;
+            //char? _recordState = null;
+            List<SetDocumentWithThumbnailResult> _rtnLst = null;
             try {
+                if (_rt == null) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += "Record Not Found";
+                    _isValid = false;
+
+                }
                 if (_isValid) {
                     BaseJsonModel _baseJsonModel = new BaseJsonModel() {
                         TestMode = "",
@@ -5946,6 +5953,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     };
 
                     List<BlackListListData> _BlackListListData = new List<BlackListListData>();
+
                     foreach (var _item in _rt.Lst) {
                         _BlackListListData.Add(new BlackListListData() {
                             RefRID = _item.RefRID,
@@ -5955,35 +5963,36 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             BirthDate = _item.BirthDate,
                             IDTypeName = _item.IDTypeName,
                             IDNo = _item.IDNo,
-                            ProhibitEndDate = _item.ProhibitEndDate,
+                            ProhibitEndDate = (_item.ProhibitEndDate == "permanent") ? "2099-12-31" : _item.ProhibitEndDate,
+                            RecordState = _item.RecordState,
                             RecStatus = _item.RecStatus,
-                            State = _item.State,
                             Remark = _item.Remark
 
                         });
                     }
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     _pJson = JsonConvert.SerializeObject(_BlackListListData);
-                    List<SUN_SetBlackListResult> _resultLst = _dc_sun_sunerp.SUN_SetBlackList(_pBaseJson, _pJson, 10, 'N', ref __errCode, ref __errMsg).ToList();
+                    List<SUN_SetBlackListResult> _resultLst = _dc_sun_sunerp.SUN_SetBlackList(_pBaseJson, _pJson, 10, 'Y', ref __errCode, ref __errMsg).ToList();
                     //保存圖片
                     if (_resultLst.Any() && _resultLst.Count > 0) {
                         foreach (var item in _resultLst) {
                             _docName = _rt.Lst.Where(s => s.RefRID == item.RefRID).FirstOrDefault().BlackListName;
                             _image = _rt.Lst.Where(s => s.RefRID == item.RefRID).FirstOrDefault().ImageData;
+                            //_recordState = _rt.Lst.Where(s => s.RefRID == item.RefRID).FirstOrDefault().RecordState;
                             if (!string.IsNullOrEmpty(_image)) {
                                 GetDocumentResult docResult = new GetDocumentResult() {
                                     wStatus = 'A',
                                     wUpdDt = DateTime.UtcNow.AddHours(8),
                                     wUpdBy = 0,
-                                    wType = "",
+                                    wType = "PHOTO",
                                     wRefTable = "BlackList",
                                     wRefRID = Convert.ToInt64(item.RowID),
                                     wDocName = _docName,
-                                    wDocExt = "",
+                                    wDocExt = "jpg",
                                     wSizeType = 'O',
-                                    wCategory = "",
+                                    wCategory = "BLACKLIST",
                                     wCompNo = 10,
-                                    wCageCodeIn = ""
+                                    wCageCodeIn = "1000000001"
                                 };
 
                                 SetDocumentRt pSetDocumentRt = new SetDocumentRt() {
@@ -5997,8 +6006,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 _rtnLst = null;
                                 XElement pXML = null;
                                 string _pXMLStr = Transform.ToXML<GetDocumentResult>(pSetDocumentRt.pDocumentModel).InnerXml;
+
                                 pXML = XElement.Parse(_pXMLStr);
-                                _rtnLst = _dc.SetDocument(pXML, pSetDocumentRt.bActionType, pSetDocumentRt.bMainCompNo, new System.Data.Linq.Binary(pSetDocumentRt.pByteFile), 'N', pSetDocumentRt.bNonceToken, ref __errCode, ref __errMsg).ToList();
+                                _rtnLst = _dc_sun_sunerp.SetDocumentWithThumbnail(pXML, pSetDocumentRt.bActionType, 10, pSetDocumentRt.pByteFile, Utils.ResampleJPG(pSetDocumentRt.pByteFile, 750), Utils.ResampleJPG(pSetDocumentRt.pByteFile, 75), 'N', pSetDocumentRt.bNonceToken, ref __errCode, ref __errMsg).ToList();
                             }
                         }
                     }

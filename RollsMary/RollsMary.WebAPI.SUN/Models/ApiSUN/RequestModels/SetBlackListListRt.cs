@@ -41,15 +41,15 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels {
 
 
         [JsonProperty("expireDate")]
-        public DateTime? ProhibitEndDate { get; set; }
+        public string ProhibitEndDate { get; set; }
 
 
         [JsonProperty("recordState")]
-        public string RecStatus { get; set; }
+        public char? RecordState { get; set; }
 
 
         [JsonProperty("state")]
-        public string State { get; set; }
+        public string RecStatus { get; set; }
 
         [JsonProperty("remark")]
         public string Remark { get; set; }

@@ -2098,14 +2098,15 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         public string IDNo { get; set; }
 
-        public DateTime? ProhibitEndDate { get; set; }
+        public string ProhibitEndDate { get; set; }
+
+        public char? RecordState { get; set; }
 
         public string RecStatus { get; set; }
-
-        public string State { get; set; }
 
         public string Remark { get; set; }
 
         public string ImageData { get; set; }
     }
+
 }
