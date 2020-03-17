@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -540,7 +541,7 @@ namespace RollsMary.Agent.ViewModel {
 
                     _propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
                 }
-
+                UsrSMSTel_ByAgentCodeIn_Display.Where(x => x.TEL_GRP_OTHERS == 'A').Foreach(q => q.wSMSGrpDisplay = "TEL_GRP_OTHERS");
                 UcTelInputVM.InputDataList = new ObservableCollection<dynamic>(UsrSMSTel_ByAgentCodeIn_Display);
 
 
