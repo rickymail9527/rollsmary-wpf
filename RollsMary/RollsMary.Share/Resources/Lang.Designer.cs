@@ -72474,7 +72474,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口資料.
+        ///   Looks up a localized string similar to 投訴,意見,戶口跟進事件.
         /// </summary>
         public static string typeCRMDASH_AGENTCOMMENT_Core {
             get {

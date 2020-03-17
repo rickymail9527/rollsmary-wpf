@@ -13442,7 +13442,7 @@
     <value>入場</value>
   </data>
   <data name="typeCRMDASH_AGENTCOMMENT_Core" xml:space="preserve">
-    <value>戶口資料</value>
+    <value>投訴,意見,戶口跟進事件</value>
   </data>
   <data name="typeCRMDASH_AGENTCREDIT_Core" xml:space="preserve">
     <value>批額</value>
