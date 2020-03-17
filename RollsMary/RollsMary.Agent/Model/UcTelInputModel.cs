@@ -18,6 +18,7 @@ namespace RollsMary.Agent.Model {
                     TEL_GRP_OTHERS = 'A';
                 } else {
                     TEL_GRP_OTHERS = 'T';
+                    TEL_GRP_APP = 'T';
                     TEL_GRP_TEL = 'A';
                 }
             }
