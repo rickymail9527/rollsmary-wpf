@@ -603,44 +603,6 @@
                                 </DatePicker>
                             </StackPanel>
 
-                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIDType}" />
-                                <ComboBox
-                                    x:Name="cbIDType"
-                                    MinWidth="120"
-                                    DisplayMemberPath="Title"
-                                    ItemsSource="{x:Static opt:IDTypeOptionLst.Options}"
-                                    SelectedItem="{Binding Path=AgentDtlResult.wIDType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True, Converter={StaticResource StatusConverter}, ConverterParameter={x:Static opt:IDTypeOptionLst.Options}}"
-                                    SelectedValuePath="Key" />
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIDNo}" />
-                                <TextBox
-                                    x:Name="tbIDNo"
-                                    MaxLength="25"
-                                    Style="{StaticResource TextBoxStyle}">
-                                    <i:Interaction.Triggers>
-                                        <i:EventTrigger EventName="LostFocus">
-                                            <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
-                                        </i:EventTrigger>
-                                    </i:Interaction.Triggers>
-                                    <TextBox.Text>
-                                        <Binding
-                                            Mode="TwoWay"
-                                            NotifyOnValidationError="True"
-                                            Path="AgentDtlResult.wIDNo"
-                                            ValidatesOnExceptions="True" />
-                                    </TextBox.Text>
-                                </TextBox>
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtIDExpireDate}" />
-                                <DatePicker Style="{StaticResource DatePickerStyle}">
-                                    <DatePicker.SelectedDate>
-                                        <Binding
-                                            Mode="TwoWay"
-                                            NotifyOnValidationError="True"
-                                            Path="AgentDtlResult.wPassptExpiry"
-                                            ValidatesOnExceptions="True" />
-                                    </DatePicker.SelectedDate>
-                                </DatePicker>
-                            </StackPanel>
                             <StackPanel IsEnabled="{Binding IsEnabledBasicInfoB}">
                                 <StackPanel
                                     x:Name="spAgentTypeAndLevelType"
@@ -1345,6 +1307,44 @@
                                     Text="{Binding FollowByUsrCName}" />
                             </StackPanel>
 
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIDType}" />
+                                <ComboBox
+                                    x:Name="cbIDType"
+                                    MinWidth="120"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{x:Static opt:IDTypeOptionLst.Options}"
+                                    SelectedItem="{Binding Path=AgentDtlResult.wIDType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True, Converter={StaticResource StatusConverter}, ConverterParameter={x:Static opt:IDTypeOptionLst.Options}}"
+                                    SelectedValuePath="Key" />
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIDNo}" />
+                                <TextBox
+                                    x:Name="tbIDNo"
+                                    MaxLength="25"
+                                    Style="{StaticResource TextBoxStyle}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction CommandName="SimilarAgentExistsCommand" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                    <TextBox.Text>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wIDNo"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtIDExpireDate}" />
+                                <DatePicker Style="{StaticResource DatePickerStyle}">
+                                    <DatePicker.SelectedDate>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentDtlResult.wPassptExpiry"
+                                            ValidatesOnExceptions="True" />
+                                    </DatePicker.SelectedDate>
+                                </DatePicker>
+                            </StackPanel>
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                 <StackPanel IsEnabled="{Binding IsEnabledEmail}" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEmail}" />

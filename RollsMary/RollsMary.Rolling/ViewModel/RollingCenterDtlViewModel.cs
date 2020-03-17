@@ -57,9 +57,6 @@ namespace RollsMary.Rolling.ViewModel {
         private string _CityCode_Org = "";
         private bool __bInputBtnClicked = true;
 
-        //用於記錄Hit中的黑名單
-        private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
-
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROLLCENTERDTL;
@@ -142,10 +139,6 @@ namespace RollsMary.Rolling.ViewModel {
                 //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 增加紅色文字提示
                 LoadAgentProfileConditionSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
                 LoadAgentProfileOverdueMarkerSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
-                //2020-02-19 填寫戶口當戶口為黑名單時需要彈出提示並顯示
-                if (UcAgentVM.wIsEnabled) {
-                    LoadBlackListInfoByMatchKey(_UcCompanyVM.wCompNo, "AGENT", UcAgentVM.AgentData.wAgentCodeIn, "", null, null, null, null);
-                }
             }
 
 
@@ -2318,8 +2311,6 @@ namespace RollsMary.Rolling.ViewModel {
             pTM.wRateBase = 'D';
             pTM.wCanVoid = 'Y';
 
-            //是否中了黑名單
-            pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, null, null);
             TransferCentreModel pTCM = new TransferCentreModel();
             pTCM.pTM = pTM;
 
@@ -2466,7 +2457,8 @@ namespace RollsMary.Rolling.ViewModel {
                         rbm.PitRequest = new List<PitRequestModel>() { };
                         rbm.PitRequest.Add(new PitRequestModel() {
                             RowID = ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().ReferRID
-                            , PitTranRequestRID = ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID
+                            ,
+                            PitTranRequestRID = ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID
                         });
                     }
                 }
@@ -3051,8 +3043,7 @@ namespace RollsMary.Rolling.ViewModel {
                             }
                         }
                         ProgramCentreAgentLst = programCentreAgentLst;
-                        if(ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0)
-                        {
+                        if (ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0) {
                             ShowDialogMessage(Lang.txtAgentHaveProgramCentreMsg, DialogType.Warning);
                         }
                     } else {
@@ -3170,7 +3161,8 @@ namespace RollsMary.Rolling.ViewModel {
             if (RollTranDtl.wSetType == "KEY") {
 
                 GetRollingTranDtlByTranNoRt _rt = new GetRollingTranDtlByTranNoRt() {
-                    pTranNo = RollTranDtl.wTranNo, pRowID = RollTranDtl.RowID
+                    pTranNo = RollTranDtl.wTranNo,
+                    pRowID = RollTranDtl.RowID
                 };
                 GetRollTranDtlByTranNo_PrintRp _u = _repository.GetRollTranDtlByTranNo_Print(_rt);
 
@@ -4231,79 +4223,7 @@ namespace RollsMary.Rolling.ViewModel {
             SetSlipMulti(RollDtlLstBySection, true);
         }
 
-        //2020-02-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
-        private async void LoadBlackListInfoByMatchKey(int pCompNo, string pLogType, string pAgentCodeIn, string pCustFromDB, long? pCustomerRID, string pCustName, string pCustIDNo, DateTime? pCustBirthDate) {
-            if (!string.IsNullOrEmpty(pCustName) || !string.IsNullOrEmpty(pAgentCodeIn)) {
-                var _rp = await _repository.GetBlackListInfoByMatchKey(new GetBlackListInfoByMatchKeyRt { pCompNo = pCompNo, pLogType = pLogType, pAgentCodeIn = pAgentCodeIn, pCustFromDB = pCustFromDB, pCustomerRID = pCustomerRID, pCustName = pCustName, pCustIDNo = pCustIDNo, pCustBirthDate = pCustBirthDate });
-                if (_rp.msg == "OK") {
-                    //記錄有提示的黑名單
-                    bool _isMatch = (_rp.wLst != null && _rp.wLst.Count() > 0);
-                    AddBlackListMatch(pLogType, pAgentCodeIn, pCustomerRID, pCustName, _isMatch);
-                    if (_rp.wLst != null && _rp.wLst.Count() > 0) {
-                        string _blackListInfo = "";
-                        string _blackCName = "";
-                        if (pLogType == "AGENT") {
-                            _blackCName = Lang.txtAgentBlackCName;
-                        }
-                        if (pLogType == "CUST") {
-                            _blackCName = Lang.txtCustBlackCName;
-                        }
-                        foreach (var item in _rp.wLst) {
-                            string _blackBirthDate = "";
-                            if (item.BirthDate != null) {
-                                _blackBirthDate = ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE);
-                            }
-                            string _blackListLogCondition = "";
-                            _blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
-                            string _blackListType = "";
-                            _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
 
-                            _blackListInfo += string.Format("{0}: {1}, {2}: {3}, {4}: {5}, {6}: {7}, {8}: {9}, [{11}]\n",
-                                                   _blackCName, item.BlackListName,
-                                                   Lang.txtBlackListTransliterate, item.BlackListTransliterate,
-                                                   Lang.txtBlackListBirthDate, _blackBirthDate,
-                                                   Lang.txtBlackListIDNo, item.IDNo,
-                                                   Lang.txtBlackListLogCondition, _blackListLogCondition,
-                                                   Lang.txtBlackListType, _blackListType);
-                            // _blackListInfo = _blackListInfo + _blackCName + item.BlackListName + "，" + Lang.txtBlackListBirthDate + "：" + _blackBirthDate + " " + Lang.txtBlackListIDNo + "：" + item.IDNo + " " + Lang.txtBlackListType + "：" + _BlackListType + "\n";
-
-                        }
-                        ShowMessage(DialogType.PopupInfo, _blackListInfo, 6, false, Lang.msgBlackNotice);
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                }
-            }
-        }
-        /// <summary>
-        /// 記錄現時的戶口是否中了黑名單
-        /// </summary>
-        private void AddBlackListMatch(string pLogType, string pAgentCodeIn, long? pCustomerRID, string pCustName, bool pIsMatch) {
-            BlackListMatchModel _item = __blackListMatchList.Where(s => s.pLogType == pLogType && s.pAgentCodeIn == pAgentCodeIn && s.pCustomerRID == pCustomerRID && s.pCustName == pCustName).FirstOrDefault();
-            if (_item != null) {
-                __blackListMatchList.Remove(_item);
-            }
-            __blackListMatchList.Add(new BlackListMatchModel() {
-                pLogType = pLogType,
-                pAgentCodeIn = pAgentCodeIn,
-                pCustomerRID = pCustomerRID,
-                pCustName = pCustName,
-                IsMatch = pIsMatch
-            });
-        }
-
-        /// <summary>
-        /// Check是否黑名單記錄
-        /// </summary>
-        /// <param name="pAgentCodeIn"></param>
-        /// <returns></returns>
-        private bool CheckIsBlackListTran(string pAgentCodeIn, long? pCustomerRID, string pCustName) {
-            if (__blackListMatchList.Where(s => s.pLogType == "AGENT" && s.pAgentCodeIn == pAgentCodeIn && s.IsMatch == true).Count() > 0) {
-                return true;
-            }
-
-            return false;
-        }
         #endregion
 
 

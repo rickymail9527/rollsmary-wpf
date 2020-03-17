@@ -386,7 +386,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //CreatePopup(typeof(FollowStaffView), "FOLLOWSTAFF", new ModelBase() { bData = CustWinLossData }, true);
 
                 CreatePopup(typeof(UcPhotoEnlargeView), "PhotoEnlarge", new UploadFileModel() {
-                    pIsSUNERPDB = true,
                     wRefRID = __docResult.wRefRID.ToString(),
                     wDesc = __docResult.wDesc,
                     wFile = __docResult.wDocName + __docResult.wDocExt,
@@ -399,8 +398,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pPhotoGuid = wPhotoGuid,
                     wFileExt = __docResult.wDocExt,
                     wFileName = __docResult.wDocName,
-                    pAllByteFiles = __docResult.wRefTable == "mAgent" || __docResult.wRefTable == "mCustomer" || __docResult.wRefTable == "BlackList" ? wBytePhotoLst : null,
-                    wDocumentByCategoryTypeLst = __docResult.wRefTable == "mAgent" || __docResult.wRefTable == "mCustomer" || __docResult.wRefTable == "BlackList" ? __docResultLst : null,
+                    pAllByteFiles = __docResult.wRefTable == "mAgent" || __docResult.wRefTable == "mCustomer" ? wBytePhotoLst : null,
+                    wDocumentByCategoryTypeLst = __docResult.wRefTable == "mAgent" || __docResult.wRefTable == "mCustomer" ? __docResultLst : null,
                     pIsShowAddCommand = __IsShowAddCommand,
                     pIsShowDelCommand = __IsShowDelCommand
                 }, true, ActionType.EDIT);

@@ -2268,17 +2268,6 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetDocumentByGuidRp> GetDocumentByGuidSUNERPAsync(GetDocumentByGuidRt pRt) {
-            GetDocumentByGuidRp _rtn = new GetDocumentByGuidRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetDocumentByGuidSUNERPAsync(pRt);
-                } catch (Exception ex) {
-                    throw;
-                }
-            }
-            return _rtn;
-        }
 
         public async Task<GetMDAgentList_MDD_V2Rp> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt) {
             GetMDAgentList_MDD_V2Rp _rp = new GetMDAgentList_MDD_V2Rp();

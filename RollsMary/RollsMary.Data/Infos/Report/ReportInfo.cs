@@ -2644,18 +2644,6 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<DataContext.SUNERP.ReportContext.GetRptBlackListByFilterResult> GetVwBlackListByFilter(string pBlackListName, string pBlackListTransliterate, string pNationality, DateTime? pBeginBirthDate, DateTime? pEndBirthDate, string pIDTypeName, string pIDNo, string pBlackListType, DateTime? pProhibitBeginDate, DateTime? pProhibitEndDate) {
-            List<DataContext.SUNERP.ReportContext.GetRptBlackListByFilterResult> _rtnList = null;
-            try {
-                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
-                    _rtnList = _dc.GetRptBlackListByFilter(pBlackListName, pBlackListTransliterate, pNationality, pBeginBirthDate, pEndBirthDate, pIDTypeName, pIDNo, pBlackListType, pProhibitBeginDate, pProhibitEndDate).ToList();
-                }
-            } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("GetRptBlackListByFilter", _ex);
-                throw new Exception(_ex.Message);
-            }
-            return _rtnList;
-        }
 
         public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
                                                                 char? pShowOutStanding, int pPageSize, int pPageNum, string pCurrCode, string pRefTranNo, string pSort) {

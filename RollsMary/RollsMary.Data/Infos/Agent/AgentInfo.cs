@@ -797,6 +797,7 @@ namespace RollsMary.Data.Infos.Agent {
                 if (AcsUtils.IsOutputMessageOK(__errMsg, __errorCode)) {
                     __errMsg = "OK";
                 }
+
                 return row;
             }
         }
@@ -969,6 +970,7 @@ namespace RollsMary.Data.Infos.Agent {
                 if (__errorCode == 0) {
                     __errMsg = "OK";
                 }
+
                 var row = _dc.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
 
                 return row;
@@ -5173,7 +5175,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBlackListList(pRt.pBlackListName, pRt.pBlackListTransliterate, pRt.pNationality, pRt.pBeginBirthDate, pRt.pEndBirthDate, pRt.pIDTypeName, pRt.pIDNo, pRt.pBlackListType, pRt.pProhibitBeginDate, pRt.pProhibitEndDate, pRt.pRecStatus, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetBlackListList(pRt.pBlackListName, pRt.pBlackListTransliterate, pRt.pNationality, pRt.pBeginBirthDate, pRt.pEndBirthDate, pRt.pIDTypeName, pRt.pIDNo, pRt.pBlackListType, pRt.pProhibitBeginDate, pRt.pProhibitEndDate, pRt.bPageSize, pRt.bPageNum).ToList();
 
                     pMsg = "OK";
                     return _rtnList;
@@ -5215,7 +5217,7 @@ namespace RollsMary.Data.Infos.Agent {
                     };
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     _pJson = JsonConvert.SerializeObject(pRt.pBlackListData);
-                    _rtnRowId = _dc.SetProcessBlackList(_pBaseJson, _pJson, pRt.bMainCompNo, 'Y', ref pErrCode, ref pMsg).FirstOrDefault().RowID;
+                    _dc.SetProcessBlackList(_pBaseJson, _pJson, pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg);
                 }
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -5310,37 +5312,6 @@ namespace RollsMary.Data.Infos.Agent {
             }
 
             return _rtnList;
-        }
-
-        public List<DataContext.SUNERP.AgentContext.GetBlackListInfoByMatchKeyResult> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.AgentContext.GetBlackListInfoByMatchKeyResult> _rtn = null;
-
-            try {
-                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetBlackListInfoByMatchKey(pRt.pCompNo, pRt.pLogType, pRt.pAgentCodeIn, pRt.pCustFromDB, pRt.pCustomerRID, pRt.pCustName, pRt.pCustIDNo, pRt.pCustBirthDate).ToList();
-                }
-                pMsg = "OK";
-                return _rtn;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKey", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-        public List<DataContext.SUNERP.AgentContext.GetDocumentByCategoryTypeResult> GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.AgentContext.GetDocumentByCategoryTypeResult> _rtnList = null;
-            try {
-                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetDocumentByCategoryType(pRt.pRefRID, pRt.pCategory, pRt.pType, pRt.pSizeType, pRt.bPageSize, pRt.bPageNum).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                //AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
         }
     }
 }

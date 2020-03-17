@@ -1470,18 +1470,6 @@ namespace RollsMary.Rolling.Service {
         }
 
 
-        public async Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
-            GetBlackListInfoByMatchKeyRp _rtn = new GetBlackListInfoByMatchKeyRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBlackListInfoByMatchKeyAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-            }
-            return _rtn;
-        }
-
         public SetRollingCentreResumeRp SetRollingCentreResume(SetRollingCentreResumeRt pRt) {
             SetRollingCentreResumeRp _rtn = new SetRollingCentreResumeRp();
             using (var _client = CreateClient()) {

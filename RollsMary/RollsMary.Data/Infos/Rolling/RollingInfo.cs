@@ -3157,23 +3157,6 @@ namespace RollsMary.Data.Infos.Rolling {
         }
 
 
-        //2020-02-19 戶口名稱中有戶口黑名單時需要彈出提示
-        public List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyResult> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyResult> _rtn = null;
-
-            try {
-                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPRptConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetBlackListInfoByMatchKey(pRt.pCompNo, pRt.pLogType, pRt.pAgentCodeIn, pRt.pCustFromDB, pRt.pCustomerRID, pRt.pCustName, pRt.pCustIDNo, pRt.pCustBirthDate).ToList();
-                }
-                pMsg = "OK";
-                return _rtn;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKey", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
         #endregion
 
     }

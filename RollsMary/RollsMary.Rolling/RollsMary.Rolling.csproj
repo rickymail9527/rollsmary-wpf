@@ -541,9 +541,6 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentProfileConditionSetByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetBlackListInfoByMatchKeyRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetBPlayTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
