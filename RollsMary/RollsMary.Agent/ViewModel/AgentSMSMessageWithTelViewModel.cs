@@ -540,7 +540,7 @@ namespace RollsMary.Agent.ViewModel {
 
                     _propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
                 }
-
+                UsrSMSTel_ByAgentCodeIn_Display.Where(x => x.TEL_GRP_OTHERS == 'A').Foreach(q => q.wSMSGrpDisplay = "TEL_GRP_OTHERS");
                 UcTelInputVM.InputDataList = new ObservableCollection<dynamic>(UsrSMSTel_ByAgentCodeIn_Display);
 
 

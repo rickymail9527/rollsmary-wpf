@@ -80,8 +80,7 @@
                                     <CheckBox
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        IsChecked="{Binding TEL_GRP_TEL, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}"
-                                        IsEnabled="{Binding TEL_GRP_OTHERS, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_TTrue}}" />
+                                        IsChecked="{Binding TEL_GRP_TEL, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

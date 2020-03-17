@@ -13,11 +13,12 @@ namespace RollsMary.Agent.Model {
             set {
                 _wSMSGrpDisplay = value;
                 if (_wSMSGrpDisplay == "TEL_GRP_OTHERS") {
-                    TEL_GRP_TEL = 'T';
+                    TEL_GRP_TEL = 'A';
                     TEL_GRP_APP = 'T';
                     TEL_GRP_OTHERS = 'A';
                 } else {
                     TEL_GRP_OTHERS = 'T';
+                    TEL_GRP_TEL = 'A';
                 }
             }
         }
