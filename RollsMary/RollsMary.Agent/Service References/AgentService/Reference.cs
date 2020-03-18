@@ -57341,6 +57341,15 @@ namespace RollsMary.Agent.AgentService {
         private string IDTypeNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IsMatchBirthDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IsMatchIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IsMatchNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string LogConditionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -57348,6 +57357,12 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NationalityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Data.Linq.Binary PhotoDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PhotoUUIDField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -57516,6 +57531,45 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IsMatchBirthDate {
+            get {
+                return this.IsMatchBirthDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IsMatchBirthDateField, value) != true)) {
+                    this.IsMatchBirthDateField = value;
+                    this.RaisePropertyChanged("IsMatchBirthDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IsMatchIDNo {
+            get {
+                return this.IsMatchIDNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IsMatchIDNoField, value) != true)) {
+                    this.IsMatchIDNoField = value;
+                    this.RaisePropertyChanged("IsMatchIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IsMatchName {
+            get {
+                return this.IsMatchNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IsMatchNameField, value) != true)) {
+                    this.IsMatchNameField = value;
+                    this.RaisePropertyChanged("IsMatchName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string LogCondition {
             get {
                 return this.LogConditionField;
@@ -57550,6 +57604,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.NationalityField, value) != true)) {
                     this.NationalityField = value;
                     this.RaisePropertyChanged("Nationality");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Data.Linq.Binary PhotoData {
+            get {
+                return this.PhotoDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PhotoDataField, value) != true)) {
+                    this.PhotoDataField = value;
+                    this.RaisePropertyChanged("PhotoData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PhotoUUID {
+            get {
+                return this.PhotoUUIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PhotoUUIDField, value) != true)) {
+                    this.PhotoUUIDField = value;
+                    this.RaisePropertyChanged("PhotoUUID");
                 }
             }
         }
