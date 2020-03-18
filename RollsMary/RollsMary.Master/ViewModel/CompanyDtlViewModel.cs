@@ -448,10 +448,12 @@ namespace RollsMary.Master.ViewModel {
                 return false;
             }
 
-            if (CompanyResult.wPitTel_Display != "" && !IsPhoneNumber(CompanyResult.wPitTel_Display)) {
-                //msgTelFormatError
-                ShowMessage(DialogType.Caution, string.Format(Lang.msgTelFormatError, Lang.wTel));
-                return false;
+            if (CompanyResult.wPitTel_Display != null || !string.IsNullOrEmpty(CompanyResult.wPitTel_Display)) {
+                if (!IsPhoneNumber(CompanyResult.wPitTel_Display)) {
+                    //msgTelFormatError
+                    ShowMessage(DialogType.Caution, string.Format(Lang.msgTelFormatError, Lang.wTel));
+                    return false;
+                }
             }
 
             HashSet<string> hashName = new HashSet<string>();
@@ -539,7 +541,7 @@ namespace RollsMary.Master.ViewModel {
                 string[] splitPitTel = CompanyResult.wPitTel.Split('-');
 
                 if (CompanyResult.wPitTel != "") {
-                    if (splitPitTel.Length > 1) {
+                    if (splitPitTel.Length > 1 && splitPitTel[1] != "") {
                         CompanyResult.wPitDialCode = splitPitTel[0];
                         CompanyResult.wPitTel_Display = splitPitTel[1];
                     } else {
@@ -746,6 +748,7 @@ namespace RollsMary.Master.ViewModel {
                 return;
             CompanyResult.wUpdBy = base.UpdateUserRid ?? 0;
             string _wTel = "";
+            string _wPitTel = "";
             string _wSMSStaff = "";
             string _wSMSStaffCage = "";
             SetUsrSMSTelRt pRt = new SetUsrSMSTelRt();
@@ -824,8 +827,16 @@ namespace RollsMary.Master.ViewModel {
                 tmpCompanyCoverageData.Add(new GetCompanyCoverageResult() { RowID = id, wStatus = 'T', RecordState = "D" });
             }
 
+            if (string.IsNullOrEmpty(CompanyResult.wPitTel_Display)) {
+                _wPitTel = "";
+            } else if (CompanyResult.wPitDialCode.Contains("+")) {
+                _wPitTel = CompanyResult.wPitDialCode + $"-" + CompanyResult.wPitTel_Display;
+            } else {
+                _wPitTel = "+" + CompanyResult.wPitDialCode + $"-" + CompanyResult.wPitTel_Display;
+            }
+
             CompanyResult.wTel = _wTel;
-            CompanyResult.wPitTel = "+" + CompanyResult.wPitDialCode + $"-" + CompanyResult.wPitTel_Display;
+            CompanyResult.wPitTel = _wPitTel;
             CompanyResult.wSmsStaff = _wSMSStaff;
             CompanyResult.wSmsStaffCage = _wSMSStaffCage;
             string _rtn = await _repository.SetCompany(new List<GetCompany_ByRowIDResult>() { CompanyResult });
