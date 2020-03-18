@@ -211,6 +211,14 @@ namespace RollsMary.Share.Models {
         /// </summary>
         public bool wIsBlackListTran { get {return _wIsBlackListTran; } set { _wIsBlackListTran = value; } }
 
+        private char _wIsRecalStoreType = 'N';
+        /// <summary>
+        /// StoreType 如果轉帳需要修改重計
+        /// </summary>
+        public char wIsRecalStoreType { get { return _wIsRecalStoreType; } set { _wIsRecalStoreType = value; } }
+
+
+
         /// <summary>
         /// Transfer Detail
         /// </summary>

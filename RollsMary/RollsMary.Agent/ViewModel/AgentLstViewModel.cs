@@ -194,7 +194,8 @@ namespace RollsMary.Agent.ViewModel {
         public override bool Before_SearchCommand() {
             SearchStr = _spvm.GetSearchStr();
             __PageAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
-            if (_spvm.UcAgentCodeVM.AgentData != null || (_spvm.UcDateTimePeriodVM.wFmDate != null && _spvm.UcDateTimePeriodVM.wToDate != null) || (_spvm.UcDateTimePeriod2VM.wFmDate != null && _spvm.UcDateTimePeriod2VM.wToDate != null)) {
+            if (_spvm.UcAgentCodeVM.AgentData != null || (_spvm.UcDateTimePeriodVM.wFmDate != null || _spvm.UcDateTimePeriodVM.wToDate != null) || (_spvm.UcDateTimePeriod2VM.wFmDate != null || _spvm.UcDateTimePeriod2VM.wToDate != null)
+                || !string.IsNullOrEmpty(_spvm.wText1) || !string.IsNullOrEmpty(_spvm.wText2) || !string.IsNullOrEmpty(_spvm.wText3) || !string.IsNullOrEmpty(_spvm.wText4) || !string.IsNullOrEmpty(_spvm.wText5)) {
                 return base.Before_SearchCommand();
             } else {
                 ShowMessage(DialogType.Error, Lang.txtMsgPlsInputOneSearchField);

@@ -1621,6 +1621,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region MD戶口資料完善報表
+                case "MDAGENTDETAILINFO": //MD戶口資料完善報表
+                    _rpt = new ExRptMDAgentDetailInfo(__valCollect);
+                    break;
+                #endregion
+
 
                 #region VIP飯局/約會/應酬報表
                 case "VIPCONTACTTRANRPT":
@@ -1677,7 +1683,7 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptBlackListTranLog(__valCollect);
                     break;
                 #endregion
-				
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);
