@@ -188,6 +188,12 @@ namespace RollsMary.Share.Models {
         public string wRollingCentrePlayType { get { return _wRollingCentrePlayType; } set { _wRollingCentrePlayType = value; } }
 
         /// <summary>
+        /// ProgramCentre RID
+        /// </summary>
+        private long? _wProgramCentreRID = null;
+        public long? wProgramCentreRID { get { return _wProgramCentreRID; } set { _wProgramCentreRID = value; } }
+
+        /// <summary>
         /// SUNERP, 場面V3 PitTranRequest RID
         /// </summary>
         private long _wRequestRID = 0;
@@ -204,6 +210,14 @@ namespace RollsMary.Share.Models {
         /// 戶口或客人中了黑名單的, 要Log下來, 這個是用於記錄Client是有中了,並提示過
         /// </summary>
         public bool wIsBlackListTran { get {return _wIsBlackListTran; } set { _wIsBlackListTran = value; } }
+
+        private char _wIsRecalStoreType = 'N';
+        /// <summary>
+        /// StoreType 如果轉帳需要修改重計
+        /// </summary>
+        public char wIsRecalStoreType { get { return _wIsRecalStoreType; } set { _wIsRecalStoreType = value; } }
+
+
 
         /// <summary>
         /// Transfer Detail

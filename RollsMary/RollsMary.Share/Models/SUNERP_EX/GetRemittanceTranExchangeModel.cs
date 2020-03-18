@@ -94,5 +94,12 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public int RecordCount { get; set; }
 
         public char WithStore { get; set; }
+
+        public string FmAgentCodeIn { get; set; }
+        public string FmAgentCode_Display { get; set; }
+        public string FmCName { get; set; }
+        public string ToAgentCodeIn { get; set; }
+        public string ToAgentCode_Display { get; set; }
+        public string ToCName { get; set; }
     }
 }

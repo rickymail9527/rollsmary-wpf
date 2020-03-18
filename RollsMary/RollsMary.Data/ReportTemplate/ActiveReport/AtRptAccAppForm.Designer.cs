@@ -2070,9 +2070,10 @@
             // groupHeader1
             // 
             this.groupHeader1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
+            this.label53,
+            this.labelUniGrpTerms,
             this.SignData,
             this.label85,
-            this.label53,
             this.label84,
             this.label52,
             this.label54,
@@ -2086,8 +2087,7 @@
             this.txtCreateDate2,
             this.txtComp2,
             this.txtQ2_Transportation,
-            this.textBox4,
-            this.labelUniGrpTerms});
+            this.textBox4});
             this.groupHeader1.Height = 10.32525F;
             this.groupHeader1.KeepTogether = true;
             this.groupHeader1.Name = "groupHeader1";

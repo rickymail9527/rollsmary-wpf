@@ -3093,37 +3093,6 @@
       <Column Name="wOrgRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.CalcChipTranInterest" Method="CalcChipTranInterest">
-    <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
-    <Parameter Name="pMonth" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pConfirmUpdate" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pGenerateData" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pRowCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pRowCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pUpdDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pViewOnly" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pReCalAgentCode" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pBatchNo" Type="System.String" DbType="VarChar(17)" />
-    <Parameter Name="pRtnBatchNo" Type="System.String" DbType="NVarChar(30)" Direction="InOut" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
-    <ElementType Name="CalcChipTranInterestResult">
-      <Column Name="wRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wPeriod" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wInterest" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wNormInterst" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentCommByDrinkGrp" Method="GetAgentCommByDrinkGrp">
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -5143,6 +5112,38 @@
       <Column Name="wIsTransfer" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wExpGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wSettleInstantTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.CalcChipTranInterest" Method="CalcChipTranInterest">
+    <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
+    <Parameter Name="pMonth" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pConfirmUpdate" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pGenerateData" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pRowCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRowCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUpdDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pViewOnly" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pReCalAgentCode" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pBatchNo" Type="System.String" DbType="VarChar(17)" />
+    <Parameter Name="pRtnBatchNo" Type="System.String" DbType="NVarChar(30)" Direction="InOut" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <ElementType Name="CalcChipTranInterestResult">
+      <Column Name="wRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPeriod" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wInterest" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wNormInterst" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wLocaionName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

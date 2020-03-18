@@ -1,9 +1,10 @@
 ﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Agent.AgentService;
+using RollsMary.Agent.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 
 namespace RollsMary.Agent.ViewModel.UserControls {
 
@@ -20,9 +21,11 @@ namespace RollsMary.Agent.ViewModel.UserControls {
         }
 
         #region Binding
-
-        private DataList<GetUsrSMSTel_ByAgentCodeInResult> __inputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
-        public DataList<GetUsrSMSTel_ByAgentCodeInResult> InputDataList { get { return __inputDataList; } set { Set(() => InputDataList, ref __inputDataList, value); } }
+        private ObservableCollection<dynamic> __inputDataList;
+        public ObservableCollection<dynamic> InputDataList {
+            get { return __inputDataList; ; }
+            set { Set(() => InputDataList, ref __inputDataList, value); }
+        }
 
         public List<Share.Models.CountryCodeModel> CountryData { get { return SysInfo.CountryCode; } }
 
@@ -30,12 +33,12 @@ namespace RollsMary.Agent.ViewModel.UserControls {
 
         #region Command
 
-        private RelayCommand<GetUsrSMSTel_ByAgentCodeInResult> __delCommand = null;
+        private RelayCommand<UcTelInputModel> __delCommand = null;
 
-        public RelayCommand<GetUsrSMSTel_ByAgentCodeInResult> DelCommand {
+        public RelayCommand<UcTelInputModel> DelCommand {
             get {
                 if (__delCommand == null) {
-                    __delCommand = new RelayCommand<GetUsrSMSTel_ByAgentCodeInResult>((param) => this.OnDelCommand(param));
+                    __delCommand = new RelayCommand<UcTelInputModel>((param) => this.OnDelCommand(param));
                 }
                 return __delCommand;
             }
@@ -45,12 +48,12 @@ namespace RollsMary.Agent.ViewModel.UserControls {
 
         #region Function
 
-        public void AddData(GetUsrSMSTel_ByAgentCodeInResult item) {
+        public void AddData(UcTelInputModel item) {
             InputDataList.Add(item);
             RaisePropertyChanged("InputDataList");
         }
 
-        private void OnDelCommand(GetUsrSMSTel_ByAgentCodeInResult item) {
+        private void OnDelCommand(UcTelInputModel item) {
             InputDataList.Remove(item);
             RaisePropertyChanged("InputDataList");
         }

@@ -446,6 +446,8 @@
     <Content Include="ExcelTemplate\RptMDWinLossFormV5.xlsx" />
     <Content Include="ExcelTemplate\RptAgentAccTypeGInternalCond.xlsx" />
     <Content Include="ExcelTemplate\RptAgentAccTypeGUpDownLevel.xlsx" />
+    <Content Include="ExcelTemplate\RptSplitIOUPenaltyStatus.xlsx" />
+    <Content Include="ExcelTemplate\RptMDAgentDetailInfo.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -935,6 +937,7 @@
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerNewsRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestListCountRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetProgramCentreAgentRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPokerAgentRollInfoRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerReserveLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollDtl_ByRowIDRp.cs" />
@@ -1752,6 +1755,7 @@
     <Compile Include="ResponseModels\Store\GetBlackListInfoByMatchKeyRp.cs" />
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
     <Compile Include="ResponseModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRp.cs" />
+    <Compile Include="ResponseModels\Store\GetProgramCentreAgentRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetAgentWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetPropsChipTranListByRowIDRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranInfo_StoreRp.cs" />
@@ -2366,6 +2370,8 @@
           <DevelopmentServerPort>65175</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost/RollsMary.Wcf</IISUrl>
+          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
+          <IISAppRootUrl>http://localhost/RollsMary.Wcf</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

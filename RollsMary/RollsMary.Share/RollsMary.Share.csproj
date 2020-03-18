@@ -185,6 +185,7 @@
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
+    <Compile Include="Global\OptionLst\RollingIncludeProgramOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
     <Compile Include="Global\OptionLst\CompBlackOptionLst.cs" />
     <Compile Include="Global\OptionLst\HighDepositLvlOptLst.cs" />
@@ -1139,6 +1140,8 @@
     <Compile Include="Models\SqlParamModel.cs" />
     <Compile Include="Models\LocationCodeToTitleModel.cs" />
     <Compile Include="Models\ModelBase.cs" />
+    <Compile Include="Models\SUNAPP\SUNAppQRCodeDtlModel.cs" />
+    <Compile Include="Models\SUNAPP\SUNAppQRCodeModel.cs" />
     <Compile Include="Models\SUNAPP\SUNAppResultModel.cs" />
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SUNERP\GetTelebetGameHistByAdmissionIDModel.cs" />
@@ -1917,6 +1920,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\ChipReceipt2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Display.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

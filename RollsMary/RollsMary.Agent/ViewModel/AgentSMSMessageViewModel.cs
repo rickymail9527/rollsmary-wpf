@@ -391,8 +391,8 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
 
-                UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO"));
-                UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO"));
+                UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO" && q.wSMSGrp != "SMS_GRP_TELEBET"));
+                UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO" && q.wSMSGrp != "SMS_GRP_TELEBET"));
                 UcTelVM.SCSMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_SC"));
                 foreach (GetUsrSMSGroupSetResult result in UcTelVM.SMSData)
                     __SMSData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "SMS_UO", wStatus = result.wStatus, wAgentCodeIn = result.wAgentCodeIn });
@@ -526,6 +526,7 @@ namespace RollsMary.Agent.ViewModel {
                 IsBusy = true;
                 try {
                     List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = UsrSMSTel_ByUser.GetChange().ToList();
+                    List<GetUsrSMSGroupSetResult> _usrSMSGroupChangeList = UsrSMSGroupSet.GetChange().ToList();
                     GetAgentAccountTypeTranV2LstResult _agentAccountType = new GetAgentAccountTypeTranV2LstResult {
                         RowID = 0,
                         wDate = DateTime.UtcNow.AddHours(8),
@@ -542,9 +543,15 @@ namespace RollsMary.Agent.ViewModel {
                         wRollingAmt = 0,
                         wIsManual = 'Y'
                     };
-                    if (UsrSMSGroupSet.GetChange().ToList().Count() > 0) {
-                        UsrSMSGroupSet.GetChange().ToList().ForEach(q => q.wUpdBy = base.UpdateUserRid ?? 0);
-                        UsrSMSGroupSet.GetChange().ToList().ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
+
+                    if (_usrSMSTelChangeList.Count() > 0) {
+                        _usrSMSTelChangeList.ForEach(q => q.wUpdBy = base.UpdateUserRid);
+                        _usrSMSTelChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
+                    }
+
+                    if (_usrSMSGroupChangeList.Count() > 0) {
+                        _usrSMSGroupChangeList.ForEach(q => q.wUpdBy = base.UpdateUserRid ?? 0);
+                        _usrSMSGroupChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
                     }
                     //  List<GetUsrSMSGroupSetResult> _tmpSMSGroupSetLst = new List<GetUsrSMSGroupSetResult>();
                     var _rtn = await _repository.SetAgent(
@@ -696,9 +703,9 @@ namespace RollsMary.Agent.ViewModel {
                                 _contentChangeStr += "<wtxtAgentTelSMS_Exp> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_EXPENSE + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_EXPENSE + Environment.NewLine;
                             }
 
-                            if (CompareIsTelChange(oldTelNoModel.wTelSMS_TELEBET, newTelNoModel.wTelSMS_TELEBET)) {
-                                _contentChangeStr += "<wtxtAgentTelSMS_Telebet> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_TELEBET + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_TELEBET + Environment.NewLine;
-                            }
+                            //if (CompareIsTelChange(oldTelNoModel.wTelSMS_TELEBET, newTelNoModel.wTelSMS_TELEBET)) {
+                            //    _contentChangeStr += "<wtxtAgentTelSMS_Telebet> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_TELEBET + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_TELEBET + Environment.NewLine;
+                            //}
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_PROMO, newTelNoModel.wTelSMS_PROMO)) {
                                 _contentChangeStr += "<wtxtAgentTelSMS_Promo> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_PROMO + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_PROMO + Environment.NewLine;
                             }

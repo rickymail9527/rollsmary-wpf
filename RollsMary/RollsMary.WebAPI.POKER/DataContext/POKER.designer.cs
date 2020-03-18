@@ -351,15 +351,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			return ((ISingleResult<SetProcessDeviceIdentityMappingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerOTP")]
-		public ISingleResult<SetProcessPokerOTPResult> SetProcessPokerOTP([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerAgentRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPassword, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerAgentRowID, pDialCode, pTel, pAction, pPassword, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
-			pErrMsg = ((string)(result.GetParameterValue(6)));
-			return ((ISingleResult<SetProcessPokerOTPResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerLoginAccountLst")]
 		public ISingleResult<GetPokerLoginAccountLstResult> GetPokerLoginAccountLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pPassword)
 		{
@@ -384,6 +375,15 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			pPokerTranRID = ((System.Nullable<long>)(result.GetParameterValue(7)));
 			return ((ISingleResult<SetProcessPokerTranResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerOTP")]
+		public ISingleResult<SetProcessPokerOTPResult> SetProcessPokerOTP([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerAgentRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPassword, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCaptcha, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerAgentRowID, pDialCode, pTel, pAction, pPassword, pCaptcha, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((ISingleResult<SetProcessPokerOTPResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -7109,50 +7109,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		}
 	}
 	
-	public partial class SetProcessPokerOTPResult
-	{
-		
-		private long _RequestID;
-		
-		private System.Nullable<int> _OneTimePassword;
-		
-		public SetProcessPokerOTPResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestID", DbType="BigInt NOT NULL")]
-		public long RequestID
-		{
-			get
-			{
-				return this._RequestID;
-			}
-			set
-			{
-				if ((this._RequestID != value))
-				{
-					this._RequestID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OneTimePassword", DbType="Int")]
-		public System.Nullable<int> OneTimePassword
-		{
-			get
-			{
-				return this._OneTimePassword;
-			}
-			set
-			{
-				if ((this._OneTimePassword != value))
-				{
-					this._OneTimePassword = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetPokerLoginAccountLstResult
 	{
 		
@@ -7424,6 +7380,50 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessPokerOTPResult
+	{
+		
+		private long _RequestID;
+		
+		private System.Nullable<int> _OneTimePassword;
+		
+		public SetProcessPokerOTPResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestID", DbType="BigInt NOT NULL")]
+		public long RequestID
+		{
+			get
+			{
+				return this._RequestID;
+			}
+			set
+			{
+				if ((this._RequestID != value))
+				{
+					this._RequestID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OneTimePassword", DbType="Int")]
+		public System.Nullable<int> OneTimePassword
+		{
+			get
+			{
+				return this._OneTimePassword;
+			}
+			set
+			{
+				if ((this._OneTimePassword != value))
+				{
+					this._OneTimePassword = value;
 				}
 			}
 		}

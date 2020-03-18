@@ -314,6 +314,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Others.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\Place.cs">
+      <DependentUpon>Place.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Place.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -500,6 +503,7 @@
     <Compile Include="Extend\Accounting\GetGlVou_ByRowIDResult.cs" />
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentListResult.cs" />
     <Compile Include="Extend\Base\GetAgentCardResult.cs" />
     <Compile Include="Extend\Base\GetDocumentByCategoryDocTypeResult.cs" />
     <Compile Include="Extend\Base\GetSettleTranDtlSumDeduct_BaseResult.cs" />
@@ -770,6 +774,7 @@
     <Compile Include="Extend\SMS\SMSWinLossTripRecoveryModel.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_FreezeResult.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_GroupMResult.cs" />
+    <Compile Include="Extend\Store\GetCapitalTran_Store_RefNoResult.cs" />
     <Compile Include="Extend\Store\GetIVRActionVerifyRequestDtlByRid_StoreResult.cs" />
     <Compile Include="Extend\Store\GetRollTranForGroupMarkerInfoResult.cs" />
     <Compile Include="Extend\Store\GetIOUAllowFreeze_ByAgentResult.cs" />
@@ -815,6 +820,7 @@
     <Compile Include="Extend\WinLossReward.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />
     <Compile Include="Helpers\InitSysInfo.cs" />
+    <Compile Include="Helpers\SUNAPPSUtils.cs" />
     <Compile Include="Helpers\SUNERP_EXUtils.cs" />
     <Compile Include="Helpers\Ipad3BoUtils.cs" />
     <Compile Include="Helpers\SyncLogUtil.cs" />
@@ -850,9 +856,14 @@
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRoveTranDetail.cs" />
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListTranLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReportV2_Cage.cs" />
+    <Compile Include="Infos\Report\CutPenaltyReport\ExRptComMarkerCutPenaltyLstReport.cs" />
+    <Compile Include="Infos\Report\CutPenaltyReport\ExRptMarkerCutPenaltyLstReport.cs" />
+    <Compile Include="Infos\Report\CutPenaltyReport\ExRptSpecialMarkerCutPenaltyLstReport.cs" />
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
+    <Compile Include="Infos\Report\IOUPenalty\ExRptSplitIOUPenaltyStatus.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentDetailInfo.cs" />
     <Compile Include="Infos\Report\OperateReport\ExRptOperateReport.cs" />
     <Compile Include="Infos\Report\OtherReport\ChartSeriesModel.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentAccTypeGUpDownLevel.cs" />
@@ -2182,6 +2193,7 @@
     <Compile Include="RequestModels\Poker\SetProcessPokerTranRt.cs" />
     <Compile Include="RequestModels\Rolling\FundInRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetProgramCentreAgentRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCenterPitLstRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentProfileConditionSetByAgentCodeInRt.cs" />
@@ -2220,6 +2232,7 @@
     <Compile Include="RequestModels\Store\GetBPlayTranDtl_StoreRt.cs" />
     <Compile Include="RequestModels\Store\GetBlackListInfoByMatchKeyRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
+    <Compile Include="RequestModels\Store\GetProgramCentreAgentRt.cs" />
     <Compile Include="RequestModels\Store\GetTelebetPropsChipTranListByRowIDRt.cs" />
     <Compile Include="RequestModels\Store\SendOpTeleBetMonitoringSMSRt.cs" />
     <Compile Include="RequestModels\Store\SetIVRActionVerifyRequestDtlRt.cs" />
@@ -4085,7 +4098,9 @@
     <Compile Include="Settings.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Cert\CentriodClientCert.cer">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

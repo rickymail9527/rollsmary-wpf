@@ -580,6 +580,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetPokerAgentRollInfo")]
         GetPokerAgentRollInfoRp GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetProgramCentreAgent")]
+        GetProgramCentreAgentRp GetProgramCentreAgent(GetProgramCentreAgentRt pRt);
         #endregion
     }
 }
