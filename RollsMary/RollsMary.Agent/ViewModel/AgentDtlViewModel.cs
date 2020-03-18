@@ -633,7 +633,7 @@ namespace RollsMary.Agent.ViewModel {
             //2020-03-10 OP#37134, 是否check黑名單
             _IsCheckBlackListTran = CheckBlackListTran(AgentDtlResult.wCName, AgentDtlResult.wIDNo, AgentDtlResult.wBirthDate);
             if (PageActionType == ActionType.INSERT && !_IsCheckBlackListTran) {
-                return LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, "EMP", "", null, AgentDtlResult.wCName, AgentDtlResult.wIDNo, AgentDtlResult.wBirthDate);
+                return LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, "CREATE_ACCOUNT", "", null, AgentDtlResult.wCName, AgentDtlResult.wIDNo, AgentDtlResult.wBirthDate);
             }
 
             return base.Before_SaveCommand();
@@ -3426,7 +3426,7 @@ namespace RollsMary.Agent.ViewModel {
             if (PageActionType == ActionType.INSERT) {
                 if (e.PropertyName == "wCName" || e.PropertyName == "wIDNo" || e.PropertyName == "wBirthDate") {
                     if (!string.IsNullOrEmpty(AgentDtlResult.wCName) && (!string.IsNullOrEmpty(AgentDtlResult.wIDNo) || AgentDtlResult.wBirthDate != null)) {
-                        LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, "EMP", "", null, AgentDtlResult.wCName, AgentDtlResult.wIDNo, AgentDtlResult.wBirthDate);
+                        LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, "CREATE_ACCOUNT", "", null, AgentDtlResult.wCName, AgentDtlResult.wIDNo, AgentDtlResult.wBirthDate);
                     }
                 }
             }
