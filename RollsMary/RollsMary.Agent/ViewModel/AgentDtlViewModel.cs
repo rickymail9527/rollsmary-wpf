@@ -6288,7 +6288,7 @@ namespace RollsMary.Agent.ViewModel {
                     List<Popup.BlackListItem> _BlackListItem = new List<Popup.BlackListItem>();
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                         string _blackCName = Lang.txtAgentBlackCName;
-                        GetDocumentByCategoryTypeRp rpPhoto = new GetDocumentByCategoryTypeRp();
+                        //GetDocumentByCategoryTypeRp rpPhoto = new GetDocumentByCategoryTypeRp();
                         foreach (var item in _rp.wLst) {
                             string _blackBirthDate = "";
                             if (item.BirthDate != null) {
@@ -6300,9 +6300,19 @@ namespace RollsMary.Agent.ViewModel {
                             _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : RollsMary.Share.Global.OptionLst.LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
                             //獲取圖片
                             BitmapImage _image = null;
-                            rpPhoto = _repository.GetDocumentByCategoryType(new GetDocumentByCategoryTypeRt() { pRefRID = item.BlackListRID, pCategory = "", pType = "PHOTO", pSizeType = "M" });
-                            if (rpPhoto.wByteFileLst != null && rpPhoto.wByteFileLst.Length > 0) {
-                                wBytePhoto = rpPhoto.wByteFileLst[0];
+                            //rpPhoto = _repository.GetDocumentByCategoryType(new GetDocumentByCategoryTypeRt() { pRefRID = item.BlackListRID, pCategory = "", pType = "PHOTO", pSizeType = "M" });
+                            //if (rpPhoto.wByteFileLst != null && rpPhoto.wByteFileLst.Length > 0) {
+                            //    wBytePhoto = rpPhoto.wByteFileLst[0];
+                            //    using (var _ms = new MemoryStream(wBytePhoto)) {
+                            //        _image = new BitmapImage();
+                            //        _image.BeginInit();
+                            //        _image.CacheOption = BitmapCacheOption.OnLoad; // here
+                            //        _image.StreamSource = _ms;
+                            //        _image.EndInit();
+                            //    }
+                            //}
+                            if (item.PhotoData != null) {
+                                wBytePhoto = item.PhotoData.ToArray();
                                 using (var _ms = new MemoryStream(wBytePhoto)) {
                                     _image = new BitmapImage();
                                     _image.BeginInit();
@@ -6320,7 +6330,8 @@ namespace RollsMary.Agent.ViewModel {
                                                Lang.txtBlackListLogCondition, _blackListLogCondition,
                                                Lang.txtBlackListType, _blackListType),
                                 Photo = _image,
-                                PhotoResult = rpPhoto.wLst.FirstOrDefault()
+                                PhotoGuid = item.PhotoUUID
+                                // ,PhotoResult = rpPhoto.wLst.FirstOrDefault()
                             });
                         }
 

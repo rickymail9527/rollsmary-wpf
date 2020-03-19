@@ -1,5 +1,4 @@
 ﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
 using RollsMary.Base.Model;
 using RollsMary.Base.View.UserControls;
@@ -57,22 +56,22 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         private void OnPhotoClickCommand(BlackListItem item) {
-            GetDocumentByCategoryTypeResult _rt = new GetDocumentByCategoryTypeResult();
-            _rt = item.PhotoResult;
+            //GetDocumentByCategoryTypeResult _rt = new GetDocumentByCategoryTypeResult();
+            //_rt = item.PhotoResult;
             CreatePopup(typeof(UcPhotoEnlargeView), "PhotoEnlarge", new UploadFileModel() {
                 pIsSUNERPDB = true,
-                wRefRID = _rt.wRefRID.ToString(),
-                wDesc = _rt.wDesc,
-                wFile = _rt.wDocName + _rt.wDocExt,
-                RowID = _rt.RowID,
-                wStatus = _rt.wStatus,
-                wType = _rt.wType,
-                wRefTable = _rt.wRefTable,
-                wCategory = _rt.wCategory,
-                wByteFile = _rt.wFileData.ToArray(),
-                wFileExt = _rt.wDocExt,
-                wFileName = _rt.wDocName,
-                pPhotoGuid = _rt.wGuid,
+                //wRefRID = _rt.wRefRID.ToString(),
+                //wDesc = _rt.wDesc,
+                //wFile = _rt.wDocName + _rt.wDocExt,
+                //RowID = _rt.RowID,
+                //wStatus = _rt.wStatus,
+                //wType = _rt.wType,
+                //wRefTable = _rt.wRefTable,
+                //wCategory = _rt.wCategory,
+                //wByteFile = _rt.wFileData.ToArray(),
+                //wFileExt = _rt.wDocExt,
+                //wFileName = _rt.wDocName,
+                pPhotoGuid = item.PhotoGuid,
                 pAllByteFiles = null,
                 wDocumentByCategoryTypeLst = null,
                 pIsShowAddCommand = false,
@@ -86,7 +85,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
     public class BlackListItem {
         public string Text { get; set; }
         public BitmapImage Photo { get; set; }
-        public GetDocumentByCategoryTypeResult PhotoResult { get; set; }
+        public string PhotoGuid { get; set; }
 
         private bool _VisPhoto = true;
         public bool VisPhoto {
