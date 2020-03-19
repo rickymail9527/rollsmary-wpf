@@ -33552,5 +33552,22 @@
   <data name="txtCRMTransferRefundType_CHANGE" xml:space="preserve">
     <value>付款方式更改</value>
   </data>
-  
+  <data name="typeCASHTRANSFERREFUNDLST_Core" xml:space="preserve">
+    <value>退存卡申請管理</value>
+  </data>
+  <data name="txtCashTransferRefundTitle" xml:space="preserve">
+    <value>退存卡紀錄</value>
+  </data>
+  <data name="action_CANCEL_type" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="action_CONFIRM_type" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="action_PROCESS_type" xml:space="preserve">
+    <value>進行處理</value>
+  </data>
+	<data name="txtCashTransferDebitDt" xml:space="preserve">
+    <value>扣存卡日期</value>
+  </data>
 </root>

@@ -931,6 +931,7 @@
         public const string LEADINGSERVICELST = "LEADINGSERVICELST";
         public const string CASHTRANSFERLST = "CASHTRANSFERLST";
         public const string CASHTRANSFERDTL = "CASHTRANSFERDTL";
+        public const string CASHTRANSFERREFUNDLST = "CASHTRANSFERREFUNDLST";
 
         public const string TEAMMEMBERBYUSRLST = "TEAMMEMBERBYUSRLST";
         public const string TEAMMEMBERBYUSRDTL = "TEAMMEMBERBYUSRDTL";

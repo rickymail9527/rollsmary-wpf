@@ -167,6 +167,7 @@
     <Compile Include="ViewModel\BookingShowTicketDtlViewModel.cs" />
     <Compile Include="ViewModel\CashTransferDtlViewModel.cs" />
     <Compile Include="ViewModel\CashTransferLstViewModel.cs" />
+    <Compile Include="ViewModel\CashTransferRefundLstViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\DeptReqRoomLogViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\DeptRequestRoomViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\CalendarViewModel.cs" />
@@ -290,6 +291,9 @@
     </Compile>
     <Compile Include="View\DeptRequestRoom\WeekCalendarView.xaml.cs">
       <DependentUpon>WeekCalendarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CashTransferRefundLstView.xaml.cs">
+      <DependentUpon>CashTransferRefundLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ReqBookingManagementView.xaml.cs">
       <DependentUpon>ReqBookingManagementView.xaml</DependentUpon>
@@ -558,6 +562,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\DeptRequestRoom\WeekCalendarView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CashTransferRefundLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1178,7 +1186,13 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferLst_UserControlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferRefundLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferRefundLstRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferRefund_RefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferRefund_RefNoRp1.datasource">
