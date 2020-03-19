@@ -161,6 +161,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             var _rp = default(SetDeptRoomFollowQueryRp);
 
             try {
+                this.IsBusy = true;
+
                 var _rt = new SetDeptRoomFollowQueryRt {
                     pUserRID = LoginInfo.wUserRid.GetValueOrDefault(0),
                     pUpdBy = this.UpdateUserRid.GetValueOrDefault(0),
@@ -178,6 +180,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                     this.IsFollowQueryVisible = false;
                 }
+
+                this.IsBusy = false;
             }
         }
     }
