@@ -12418,6 +12418,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 電話長度錯誤，請重新輸入.
+        /// </summary>
+        public static string msg_IncorrectLengthofTelNo {
+            get {
+                return ResourceManager.GetString("msg_IncorrectLengthofTelNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 還沒保存,是否確認修改?.
         /// </summary>
         public static string msg_IsSaveAndChange {
@@ -72474,7 +72483,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口資料.
+        ///   Looks up a localized string similar to 投訴,意見,戶口跟進事件.
         /// </summary>
         public static string typeCRMDASH_AGENTCOMMENT_Core {
             get {
