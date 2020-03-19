@@ -2393,12 +2393,6 @@ namespace CRM.Data.Infos.Booking {
 
             return _lst;
         }
-
-        public List<GetPersonList_BookingResult> GetPersonList(ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetPersonList_Booking(), null, ref pMsg);
-
-            return _lst;
-        }
         #endregion
 
         #region 酒店
@@ -2515,7 +2509,6 @@ namespace CRM.Data.Infos.Booking {
 
             XElement pXMLBooking = this.CastToXML(pRt.pBookingResult, "DataSet", "SetBookingResult");
             XElement pXMLBookingRoom = this.CastToXML(pRt.pRoomBookingResult, "DataSet", "Record");
-            //XElement pXMLAdditionalExpense = this.CastToXML(pRt.pAdditionalExpenses, "DataSet", "AdditionalExpensesResult");
             XElement pXMLPassenger = this.CastToXML(pRt.pPassengerLst, "DataSet", "SetPassengerDetailsResult");
             XElement pXMLPassengerTravelDoc = this.CastToXML(pRt.pPassengerTravelDocLst, "DataSet", "SetPassengerTravelDocResult");
             XElement pXMLHotelCheckIn = this.CastToXML(pRt.pHotelDailyCheckInLst, "DataSet", "GetHotelDailyCheckInRecordByRoombookingIdResult");
@@ -2964,17 +2957,6 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetPassengerDuplicateValuesResult> GetPassengerDuplicateValues(GetPassengerDuplicateValuesRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetPassengerDuplicateValues(
-                pRt.pPassengerRid,
-                pRt.pBookingType,
-                pRt.pColumnName,
-                pRt.pValue
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
         public List<GetPassengerDetailsByAirTicketNoResult> GetPassengerDetailsByAirTicketNo(GetPassengerDetailsByAirTicketNoRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetPassengerDetailsByAirTicketNo(
                 pRt.pStatus,
@@ -3160,19 +3142,6 @@ namespace CRM.Data.Infos.Booking {
         #endregion
 
         #region 部門酒店訂房管理
-        // 酒店 RoomRequestSummary Filter Lst Result
-        public List<GetDeptRoomRequestHotelLstResult> GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomRequestHotelLst(
-                pRt.pDeptCd,
-                pRt.pRegionCd,
-                pRt.pHotelType,
-                pRt.pDate,
-                pRt.pLangCd
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
         public List<GetDeptRoomRequestSummaryLstResult> GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt, ref string pMsg) {
             var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
             var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomRequestSummaryLst(
@@ -3185,13 +3154,54 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+        public List<GetDeptReqRoomSummaryResult> GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt, ref string pMsg) {
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptReqRoomSummary(
+                XElement.Parse(pRt.pFilterXML)
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomCalendarSummaryResult> GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt, ref string pMsg) {
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomCalendarSummary(
+                 XElement.Parse(pRt.pFilterXML),
+                 pRt.pLangCd
+             ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt, ref string pMsg) {
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomWeekCalendarSummary(
+                XElement.Parse(pRt.pFilterXML),
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomRequestHotelLstResult> GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomRequestHotelLst(
+                pRt.pDeptCd,
+                pRt.pRegionCd,
+                pRt.pHotelType,
+                pRt.pDate,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
         public List<SetDeptRequsetRoomResult> SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt, ref int? pErrCode, ref string pMsg) {
             int? _errCode = 0;
             var _msg = string.Empty;
 
             XElement _xml = null;
-            if (pRt.pSetDeptReqRoomModel?.Count > 0)
-                _xml = XElement.Parse(Transform.ToXML(pRt.pSetDeptReqRoomModel).InnerXml);
+            if (pRt.pDeptReqRoom != null)
+                _xml = XElement.Parse(Transform.ToXML(new List<SetDeptRequsetRoomResult> { pRt.pDeptReqRoom }).InnerXml);
 
             var _lst = this.CRM_Set(_dc => _dc.SetDeptRequsetRoom(
                 _xml,
@@ -3250,41 +3260,6 @@ namespace CRM.Data.Infos.Booking {
         public List<GetDeptResponseRoomLstResult> GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetDeptResponseRoomLst(
                 pRt.pDeptReqRoomRid
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetDeptReqRoomSummaryResult> GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt, ref string pMsg) {
-            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
-            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptReqRoomSummary(
-                XElement.Parse(pRt.pFilterXML)
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetDeptRoomCalendarSummaryResult> GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt, ref string pMsg) {
-            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
-            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomCalendarSummary(
-                 XElement.Parse(pRt.pFilterXML),
-                 pRt.pLangCd
-             ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetDeptRoomEventLstResult> GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomEventLst(), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt, ref string pMsg) {
-            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
-            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomWeekCalendarSummary(
-                XElement.Parse(pRt.pFilterXML),
-                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;

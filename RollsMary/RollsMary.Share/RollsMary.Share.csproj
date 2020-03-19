@@ -1921,6 +1921,9 @@
   <ItemGroup>
     <Resource Include="Resources\Images\ChipReceipt2.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Display.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>

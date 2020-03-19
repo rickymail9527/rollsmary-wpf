@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -447,6 +447,7 @@
     <Content Include="ExcelTemplate\RptAgentAccTypeGInternalCond.xlsx" />
     <Content Include="ExcelTemplate\RptAgentAccTypeGUpDownLevel.xlsx" />
     <Content Include="ExcelTemplate\RptSplitIOUPenaltyStatus.xlsx" />
+    <Content Include="ExcelTemplate\RptMDAgentDetailInfo.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

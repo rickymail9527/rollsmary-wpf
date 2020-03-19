@@ -74220,6 +74220,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> wIsShareGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -74517,6 +74520,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIsShareGrpField.Equals(value) != true)) {
                     this.wIsShareGrpField = value;
                     this.RaisePropertyChanged("wIsShareGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowTel {
+            get {
+                return this.wIsShowTelField;
+            }
+            set {
+                if ((this.wIsShowTelField.Equals(value) != true)) {
+                    this.wIsShowTelField = value;
+                    this.RaisePropertyChanged("wIsShowTel");
                 }
             }
         }
@@ -91280,6 +91296,9 @@ namespace RollsMary.Agent.AgentService {
         private int wSeqField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wSunBindingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -91414,6 +91433,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wSeqField.Equals(value) != true)) {
                     this.wSeqField = value;
                     this.RaisePropertyChanged("wSeq");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
                 }
             }
         }

@@ -217,16 +217,6 @@
       <Column Name="wCharteredCost" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetPassengerDuplicateValues" Method="GetPassengerDuplicateValues">
-    <Parameter Name="pPassengerRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pBookingType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pColumnName" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pValue" Type="System.String" DbType="VarChar(100)" />
-    <ElementType Name="GetPassengerDuplicateValuesResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wDuplicateValue" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetHotelBookingsByRequestRid" Method="GetHotelBookingsByRequestRid">
     <Parameter Name="pRequestRid" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetHotelBookingsByRequestRidResult">
@@ -568,13 +558,6 @@
       <Column Name="wCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="ChName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetPersonList_Booking" Method="GetPersonList_Booking">
-    <ElementType Name="GetPersonList_BookingResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCode" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetRestaurantSettings_Booking" Method="GetRestaurantSettings_Booking">
@@ -5252,14 +5235,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetDeptReqRoomSummary" Method="GetDeptReqRoomSummary">
-    <Parameter Name="pFilterXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <ElementType Name="GetDeptReqRoomSummaryResult">
-      <Column Name="wUnFollowedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wUnCompletedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wUnGetKeyQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetCashTransfer" Method="SetCashTransfer">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pXMLTransferCentre" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -5925,13 +5900,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRollingWinLossForDeptRoom" Method="GetRollingWinLossForDeptRoom">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDeptReqRoomRid" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetRollingWinLossForDeptRoomResult">
-      <Column Name="wResult" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetDeptResponseRoom" Method="SetDeptResponseRoom">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
@@ -6244,75 +6212,6 @@
       <Column Name="wValue" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetDeptRequestRoomLst" Method="GetDeptRequestRoomLst">
-    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetDeptRequestRoomLstResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wRequestDepartment" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Name" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentIdentity" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentLevel" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentPortrait" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="wImportantLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wImportantColor" Type="System.String" DbType="VarChar(8) NOT NULL" CanBeNull="false" />
-      <Column Name="wTotalRollingAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wTotalBookedRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wEventType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wEventRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wHotelRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRoomRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wBigBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wTwinBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wSuiteRoom1Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wSuiteRoom2Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wSuiteRoom3Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wDayOfStay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wIsNewReqRoom" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsCancel" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wFollowedDeptCode" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wFollowedStaffRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wFollowedStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wFollowedStaffTelExt" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wFollowedStaffTelCountryCd" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wApplyDepartment" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wApplyStaffRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wApplyStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wApplyStaffTelExt" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wApplyStaffTelCountryCd" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRequestRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wUnCompletedRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCancelledRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCompletedNotReqRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCompletedReqRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCompletedRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentReqRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wIsBookingExpired" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wReqStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wCrtByEName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdByEName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="wGUID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="wIsExtRoom" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wIsTestMode" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetDeptRequsetRoomTestMode" Method="SetDeptRequsetRoomTestMode">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pRequestDept" Type="System.String" DbType="NVarChar(30)" />
@@ -6323,20 +6222,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SetDeptRequsetRoomTestModeResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetDeptRoomEventLst" Method="GetDeptRoomEventLst">
-    <ElementType Name="GetDeptRoomEventLstResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="wCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wBookingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wBookingEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="wColorRGB" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetHotelList" Method="GetHotelList">
@@ -6782,6 +6667,14 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRollingWinLossForDeptRoom" Method="GetRollingWinLossForDeptRoom">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDeptReqRoomRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetRollingWinLossForDeptRoomResult">
+      <Column Name="wResult" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" />
+      <Column Name="wLatestCheckIn" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetDeptRoomOptionLst" Method="GetDeptRoomOptionLst">
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pResult" Type="System.Xml.Linq.XElement" DbType="Xml" Direction="InOut" />
@@ -6817,6 +6710,79 @@
       <Column Name="FollowStaff" Type="System.String" DbType="NVarChar(64)" CanBeNull="true" />
       <Column Name="UnCompletedQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="CompletedQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDeptRequestRoomLst" Method="GetDeptRequestRoomLst">
+    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetDeptRequestRoomLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wRequestDepartment" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Name" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentIdentity" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentLevel" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentPortrait" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="wImportantLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wImportantColor" Type="System.String" DbType="VarChar(8) NOT NULL" CanBeNull="false" />
+      <Column Name="wTotalRollingAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wTotalBookedRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wBookedHotelLst" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
+      <Column Name="wEventType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wEventRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRoomRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wBigBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTwinBedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSuiteRoom1Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSuiteRoom2Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSuiteRoom3Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wDayOfStay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wIsNewReqRoom" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsCancel" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wFollowedDeptCode" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wFollowedStaffRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFollowedStaffDeskTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wFollowedStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wFollowedStaffTelExt" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wFollowedStaffTelCountryCd" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wApplyDepartment" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wApplyStaffRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wApplyStaffDeskTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wApplyStaffTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wApplyStaffTelExt" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wApplyStaffTelCountryCd" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRequestRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wUnCompletedRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCancelledRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompletedNotReqRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompletedReqRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompletedRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentReqRoomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wIsBookingExpired" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wReqStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtByCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtByEName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByEName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wGUID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="wIsExtRoom" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsTestMode" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetProgramLst" Method="GetProgramLst">
@@ -6935,6 +6901,20 @@
     <ElementType Name="GetProgramAgentLstResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDeptReqRoomSummary" Method="GetDeptReqRoomSummary">
+    <Parameter Name="pFilterXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetDeptReqRoomSummaryResult">
+      <Column Name="wUnFollowedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wUnCompletedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wPendingQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTUnFollowedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTUnCompletedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTPendingQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wPUnFollowedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wPUnCompletedQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wPPendingQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

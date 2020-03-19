@@ -61,5 +61,11 @@ namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
         public string CurrCode { get; set; }
         [JsonProperty("appliedAmt")]
         public decimal AppliedAmt { get; set; }
+        [JsonProperty("appliedBy")]
+        public long? AppliedBy { get; set; }
+        [JsonProperty("appliedByName")]
+        public string AppliedByName { get; set; }
+        [JsonProperty("appliedDt")]
+        public DateTime? AppliedDt { get; set; }
     }
 }

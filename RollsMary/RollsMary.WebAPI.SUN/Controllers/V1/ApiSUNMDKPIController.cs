@@ -197,7 +197,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
                     _dc.CommandTimeout = 300;
-                    List<SetProcessMDKPICommResult> _data = _dc.SetProcessMDKPIComm(_token_data.pUsrID, _token_data.pYearMth, 'Y', "API").ToList();
+                    List<SetProcessMDKPICommResult> _data = _dc.SetProcessMDKPIComm(_token_data.pUsrID, _token_data.pYearMth, 'Y', "API", "N").ToList();
 
                     if (_data.Count == 0) {
                         _rp.wCode = 999;
@@ -528,7 +528,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
                     _dc.CommandTimeout = 300;
-                    List<SetProcessMDKPICommResult> _data = _dc.SetProcessMDKPIComm(_token_data.pUsrID, _token_data.pYearMth, 'Y', "API").ToList();
+                    List<SetProcessMDKPICommResult> _data = _dc.SetProcessMDKPIComm(_token_data.pUsrID, _token_data.pYearMth, 'Y', "API", "N").ToList();
 
                     if (_data.Count == 0) {
                         _rp.wCode = 999;

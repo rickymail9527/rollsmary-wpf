@@ -4,7 +4,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace CRM.Booking.Model.DeptRequestRoom {
+namespace CRM.Booking.Model {
     public sealed class DeptRoomLogModel : MvvmObserver {
         private bool __isEditabled = true;
         [JsonIgnore]
@@ -44,14 +44,14 @@ namespace CRM.Booking.Model.DeptRequestRoom {
             set { this.SetValue(ref __remark, value); }
         }
 
-        private DateTime? __remarkDate = DateTime.Today;
+        private DateTime? __remarkDate = DateTime.Now.Date;
         [Required(ErrorMessage = nameof(Lang.txtRemarkDateTitle))]
         public DateTime? RemarkDate {
             get { return __remarkDate; }
             set { this.SetValue(ref __remarkDate, value); }
         }
 
-        private TimeSpan? __remarkTime = new TimeSpan(DateTime.Now.Hour, DateTime.Now.Minute, DateTime.Now.Second);
+        private TimeSpan? __remarkTime = DateTime.Now.TimeOfDay;
         [Required(ErrorMessage = nameof(Lang.txtRemarkTimeTitle))]
         public TimeSpan? RemarkTime {
             get { return __remarkTime; }

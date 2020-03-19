@@ -1700,7 +1700,7 @@ namespace CRM.Booking.ViewModel {
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsCancelVisible = false;
                     UcAdditionalExpensesDtlVM.IsNotCancelled = true;
 
-                    UcAdditionalExpensesDtlVM.IsPaymentMethod_DC = UcAdditionalExpensesDtlVM.ProgramRid <= 0;
+                    UcAdditionalExpensesDtlVM.IsPaymentMethod_DC = true;
                     UcAdditionalExpensesDtlVM.IsProgramIDEnabled = true;
                     break;
 

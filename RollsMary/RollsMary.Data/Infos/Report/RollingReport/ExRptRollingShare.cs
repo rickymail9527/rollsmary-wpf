@@ -38,17 +38,19 @@ namespace RollsMary.Data.Infos.Report.Rolling {
         /// <returns></returns>
         public byte[] CompGroupRollingShare_ExportExcelReport() {
             int _sBase = 10000;
+            string pIncludeProgramRolling = "N";
 
             if (__valCollect["pDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pDate"].ToString());
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+            if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\AtRptRollingShare_CompGroupTemp.xlsx";
             ReportInfo _info = new ReportInfo();
             try {
                 List<GetRptRollingShareResult> _lst = new List<GetRptRollingShareResult>();
 
-                _lst = _info.GetRptRollingShare(pTDate, pLineGrp, pIncludeInactiveAccount).ToList<GetRptRollingShareResult>();
+                _lst = _info.GetRptRollingShare(pTDate, pLineGrp, pIncludeInactiveAccount, pIncludeProgramRolling).ToList<GetRptRollingShareResult>();
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
@@ -108,9 +110,9 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         /*
                         2019-09-25_09:32:42 OP#33830 新月息報表修改
                           wGroupMthRollingPHPMthInt_Self NUMERIC(22,4) DEFAULT 0,
-		                wGroupMthRollingPHPMthInt_DnLv NUMERIC(22,4) DEFAULT 0,
-		                wGroupPHPMthInt NUMERIC(22,4) DEFAULT 0,
-		                wGroupPHPMthInt_DnLv NUMERIC(22,4) DEFAULT 0,
+                        wGroupMthRollingPHPMthInt_DnLv NUMERIC(22,4) DEFAULT 0,
+                        wGroupPHPMthInt NUMERIC(22,4) DEFAULT 0,
+                        wGroupPHPMthInt_DnLv NUMERIC(22,4) DEFAULT 0,
                         */
                         //J &  K 換爲 J本戶新月息達標轉碼數(萬) K下線新月息達標轉碼數(萬)
 

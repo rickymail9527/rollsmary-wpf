@@ -124,9 +124,7 @@
                                     PopupAnimation="Slide"
                                     PlacementTarget="{Binding ElementName=PART_Root}"
                                     IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
-                                    <Border Width="{Binding ActualWidth, ElementName=PART_Root}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
-                                        <ItemsPresenter x:Name="ItemsPresenter" />
-                                    </Border>
+                                    <ItemsPresenter x:Name="ItemsPresenter" />
                                 </Popup>
                             </Grid>
                         </ControlTemplate>
@@ -143,7 +141,7 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ComboBoxItem}">
-                                        <TextBlock HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                        <TextBlock Padding="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                                             <Run Text="   " FontSize="16" FontFamily="{IconFontFamily}" />
                                             <Run Text="{Binding Title}" />
                                         </TextBlock>
@@ -180,6 +178,7 @@
                     <DockPanel LastChildFill="False" Height="32" Margin="6,0,26,0">
                         <Button
                             DockPanel.Dock="Right"
+                            Cursor="Hand"
                             Width="90"
                             Height="26"
                             Style="{StaticResource StandardButtonStyle}"
@@ -196,6 +195,7 @@
                         </Button>
                         <Button
                             DockPanel.Dock="Right"
+                            Cursor="Hand"
                             Width="90"
                             Height="26"
                             Style="{StaticResource StandardButtonStyle}"
@@ -217,47 +217,72 @@
                                 <TextBlock Padding="10,0,0,0" Text="{x:Static lang:Lang.txtHelpTitle}" />
                             </TextBlock>
                         </Button>
-                        <ComboBox
-                            x:Name="CalendarSwitchButton"
-                            DockPanel.Dock="Right"
-                            Foreground="White"
-                            Height="26"
-                            Width="90"
-                            Cursor="Hand"
-                            HorizontalContentAlignment="Center"
-                            SelectedValue="{Binding SelectedCalendarView}"
-                            SelectedValuePath="Key"
-                            DisplayMemberPath="Title"
-                            Background="{StaticResource Faded_Purple_FF6B62B3}"
-                            Style="{StaticResource CalendarCombBoxStyle}"
-                            ItemsSource="{Binding CalendarViewLst, Mode=OneWay}"
-                            Visibility="{Binding IsWeekCalendarVisible, Converter={ValueToVisibility VisibleMode=VisibleOrHidden}, ConverterParameter='True'}" />
-                        <!--OP#344297，新增分配率顯示-->
-                        <Button
-                            DockPanel.Dock="Right"
-                            Width="90"
-                            Height="26"
-                            Style="{StaticResource StandardButtonStyle}"
-                            Background="{StaticResource Faded_Blue_FF2CA2DD}"
-                            Content="{x:Static lang:Lang.txtDeptReqRoomFollowSummary}"
-                            Visibility="{Binding IsFollowSummaryVisible,Converter={ValueToVisibility VisibleMode=VisibleOrHidden}, ConverterParameter='True'}">
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="Click">
-                                    <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
-                                        <crm_util:CallMethodAction.Parameter>
-                                            <i:ParameterCollection>
-                                                <i:Parameter Key="parent" Value="{Binding ElementName=RootGrid}" />
-                                                <i:Parameter Key="childrenType" Value="{x:Type local:DeptReqRoomFollowSummaryView}" />
-                                                <i:Parameter Key="parameter" Value="{Binding SelectedDept.Key}" />
-                                            </i:ParameterCollection>
-                                        </crm_util:CallMethodAction.Parameter>
-                                    </crm_util:CallMethodAction>
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                        </Button>
-
-                        <!--  預留一個Button寬度的間隔  -->
-                        <Rectangle DockPanel.Dock="Right" Width="90" />
+                        <DockPanel DockPanel.Dock="Right" LastChildFill="False" Width="360">
+                            <ComboBox
+                                x:Name="CalendarSwitchButton"
+                                DockPanel.Dock="Right"
+                                Foreground="White"
+                                Width="90"
+                                Height="26"
+                                Cursor="Hand"
+                                HorizontalContentAlignment="Center"
+                                Style="{StaticResource CalendarCombBoxStyle}"
+                                DisplayMemberPath="Title"
+                                SelectedValuePath="Key"
+                                SelectedValue="{Binding SelectedCalendarView}"
+                                Background="{StaticResource Faded_Purple_FF6B62B3}"
+                                ItemsSource="{Binding CalendarViewLst, Mode=OneWay}"
+                                Visibility="{Binding IsWeekCalendarVisible, Converter={ValueToVisibility VisibleMode=VisibleOrCollapsed}, ConverterParameter='True'}" />
+                            <!--  OP#344297，分配率  -->
+                            <Button
+                                DockPanel.Dock="Right"
+                                Cursor="Hand"
+                                Width="90"
+                                Height="26"
+                                Style="{StaticResource StandardButtonStyle}"
+                                Background="{StaticResource Faded_Blue_FF2CA2DD}"
+                                Content="{x:Static lang:Lang.txtDeptReqRoomFollowSummary}"
+                                Visibility="{Binding IsFollowSummaryVisible, Converter={ValueToVisibility VisibleMode=VisibleOrCollapsed}, ConverterParameter='True'}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="Click">
+                                        <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
+                                            <crm_util:CallMethodAction.Parameter>
+                                                <i:ParameterCollection>
+                                                    <i:Parameter Key="parent" Value="{Binding ElementName=RootGrid}" />
+                                                    <i:Parameter Key="childrenType" Value="{x:Type local:DeptReqRoomFollowSummaryView}" />
+                                                </i:ParameterCollection>
+                                            </crm_util:CallMethodAction.Parameter>
+                                        </crm_util:CallMethodAction>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </Button>
+                            <!--  OP#32993，訂房紀錄  -->
+                            <Button
+                                DockPanel.Dock="Right"
+                                Cursor="Hand"
+                                Width="90"
+                                Height="26"
+                                Style="{StaticResource StandardButtonStyle}"
+                                Background="{StaticResource Faded_Purple_FF9D61A9}"
+                                Visibility="{Binding IsDeptRoomLogVisible, Converter={ValueToVisibility VisibleMode=VisibleOrCollapsed}, ConverterParameter='True'}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="Click">
+                                        <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
+                                            <crm_util:CallMethodAction.Parameter>
+                                                <i:ParameterCollection>
+                                                    <i:Parameter Key="parent" Value="{Binding ElementName=RootGrid}" />
+                                                    <i:Parameter Key="childrenType" Value="{x:Type local:DeptReqRoomLogView}" />
+                                                </i:ParameterCollection>
+                                            </crm_util:CallMethodAction.Parameter>
+                                        </crm_util:CallMethodAction>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                                <TextBlock>
+                                    <Run Text="&#xF705;" FontSize="16" FontFamily="{IconFontFamily}" />
+                                    <Run Text="{x:Static lang:Lang.txtDeptReqRoomLogTitle}" />
+                                </TextBlock>
+                            </Button>
+                        </DockPanel>
                         <ListBox DockPanel.Dock="Right" Style="{StaticResource DeptListBoxStyle}" SelectedItem="{Binding SelectedDept}" ItemsSource="{Binding DeptLst, Mode=OneWay, IsAsync=True}" />
                         <TextBlock
                             FontSize="16"
@@ -303,12 +328,12 @@
                                     <Binding ElementName="CalendarSwitchButton" Path="SelectedValue" Converter="{Comparison}" ConverterParameter="Calendar" />
                                 </MultiBinding>
                             </StackPanel.Visibility>
-                            <local:CalendarView x:Name="Calendar" DataContext="{Binding CalendarVM, Mode=OneWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
+                            <local:CalendarView x:Name="Calendar" DataContext="{Binding CalendarVM}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
                         </StackPanel>
                         <!--  RoomRequestSummary  -->
                         <!--  DataContext Binding不能设置IsAsync=True，否则触发不到VM的Loaded事件  -->
                         <StackPanel Grid.Row="0" Grid.Column="0" Visibility="{Binding ElementName=CalendarPanel, Path=Visibility}">
-                            <local:RoomRequestSummaryView DataContext="{Binding RoomRequestSummaryVM, Mode=OneWay}" Height="{Binding ElementName=Calendar, Path=ActualHeight}" IsSummaryListVisible="{Binding ElementName=Calendar, Path=IsCalendarVisible, Mode=TwoWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
+                            <local:RoomRequestSummaryView DataContext="{Binding RoomRequestSummaryVM}" Height="{Binding ElementName=Calendar, Path=ActualHeight}" IsSummaryListVisible="{Binding ElementName=Calendar, Path=IsCalendarVisible, Mode=TwoWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
                         </StackPanel>
                         <!--  WeekCalendar（酒店房數列表）  -->
                         <!--  可見性：酒店房數列表可見 && (CalendarSwitchButton.SelectedValue="Hotel" || CalendarSwitchButton.SelectedValue="HotelRoom")  -->
@@ -321,7 +346,7 @@
                                 </MultiBinding>
                             </DockPanel.Visibility>
                             <local:WeekCalendarView
-                                DataContext="{Binding WeekCalendarVM, Mode=OneWay}"
+                                DataContext="{Binding WeekCalendarVM}"
                                 MaxHeight="{Binding ElementName=CalendarSwitchButton, Path=SelectedValue, Converter={ValueSelector TrueValue='515', FalseValue='Auto', Operator=NotEqual}, ConverterParameter='Hotel'}"
                                 MinHeight="{Binding RelativeSource={RelativeSource Self}, Path=IsWeekCalendarVisible, Converter={ValueSelector TrueValue='400', FalseValue='Auto'}, ConverterParameter='True'}"
                                 PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}"
@@ -329,8 +354,8 @@
                         </DockPanel>
 
                         <!--  RoomRequest  -->
-                        <DockPanel Grid.Row="3" Grid.ColumnSpan="3" Height="{Binding ElementName=BodyViewer, Path=ActualHeight, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=64}" Visibility="{Binding ElementName=CalendarSwitchButton, Path=SelectedValue, Converter={ValueToVisibility Operator=NotEqual, VisibleMode=VisibleOrCollapsed}, ConverterParameter='Hotel'}">
-                            <local:RoomRequestView x:Name="RoomRequest" DataContext="{Binding RoomRequestVM, Mode=OneWay}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
+                        <DockPanel Grid.Row="3" Grid.ColumnSpan="3" Height="{Binding ElementName=BodyViewer, Path=ActualHeight, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=80}" Visibility="{Binding ElementName=CalendarSwitchButton, Path=SelectedValue, Converter={ValueToVisibility Operator=NotEqual, VisibleMode=VisibleOrCollapsed}, ConverterParameter='Hotel'}">
+                            <local:RoomRequestView x:Name="RoomRequest" DataContext="{Binding RoomRequestVM}" PopupProxy.IsOpened="{Binding ElementName=BodyViewer, Path=(ScrollViewerProxy.CanScroll), Mode=OneWayToSource, Converter={StaticResource InverseBooleanConverter}}" />
                         </DockPanel>
                     </Grid>
                 </ScrollViewer>
