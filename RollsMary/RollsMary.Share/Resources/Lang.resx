@@ -33509,8 +33509,8 @@
   <data name="wAgentAccountType" xml:space="preserve">
     <value>身份</value>
   </data> 
-  <data name="txtSearchFollow" xml:space="preserve">
-    <value>搜索...</value>
+  <data name="txtFilterFollowStaff" xml:space="preserve">
+    <value>篩選...</value>
   </data>
   <data name="typeDEPTREQUESTROOM_FOLLOWSUMMARY_Core" xml:space="preserve">
     <value>分配率</value>
@@ -33566,5 +33566,4 @@
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
   </data>
->>>>>>> abbb19db5f67459d31c93497805cc1e5c49d7b4c
 </root>

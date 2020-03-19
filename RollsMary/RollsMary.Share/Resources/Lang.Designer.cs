@@ -33898,6 +33898,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 篩選....
+        /// </summary>
+        public static string txtFilterFollowStaff {
+            get {
+                return ResourceManager.GetString("txtFilterFollowStaff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 篩選.
         /// </summary>
         public static string txtFilterTitle {
@@ -57742,15 +57751,6 @@ namespace RollsMary.Share.Resources {
         public static string txtSearchDeposit {
             get {
                 return ResourceManager.GetString("txtSearchDeposit", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 搜索....
-        /// </summary>
-        public static string txtSearchFollow {
-            get {
-                return ResourceManager.GetString("txtSearchFollow", resourceCulture);
             }
         }
         

@@ -135,6 +135,7 @@
     <Compile Include="Model\DeptRequestRoom\DeptRequestRoomBaseModel.cs" />
     <Compile Include="Model\DeptRequestRoom\FilterModel.cs" />
     <Compile Include="Model\DeptRequestRoom\DeptRoomLogModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\FollowQueryModel.cs" />
     <Compile Include="Model\DeptRequestRoom\HotelRoomModel.cs" />
     <Compile Include="Model\DeptRequestRoom\IMChatMessageModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RoomRequestQtyFilterModel.cs" />
@@ -1214,12 +1215,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomActionLogByDeptRespRoomRidRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomCalendarSummaryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomEventLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomFollowQueryRp.datasource">
