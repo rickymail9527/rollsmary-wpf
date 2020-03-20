@@ -33551,4 +33551,7 @@
   <data name="typeSUNERP_PREFERENCESETTING_CORE" xml:space="preserve">
     <value>喜好設定</value>
   </data>
+  <data name="typeSUNERP_MDAGENTTYPEAPPROVE_CORE" xml:space="preserve">
+    <value>戶口AP判斷</value>
+  </data>
 </root>

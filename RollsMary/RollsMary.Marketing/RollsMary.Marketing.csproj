@@ -188,6 +188,7 @@
     <Compile Include="ViewModel\KPITeamTargetSettingViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoDtlViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
+    <Compile Include="ViewModel\MDAgentTypeApproveViewModel.cs" />
     <Compile Include="ViewModel\MDPeriodFollowViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
@@ -233,6 +234,9 @@
     </Compile>
     <Compile Include="View\MDVIPAgentFollowActionView.xaml.cs">
       <DependentUpon>MDVIPAgentFollowActionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDAgentTypeApproveView.xaml.cs">
+      <DependentUpon>MDAgentTypeApproveView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PopUp\PopUpMDAgentInfoDtlCefView.xaml.cs">
       <DependentUpon>PopUpMDAgentInfoDtlCefView.xaml</DependentUpon>
@@ -885,6 +889,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\MDVIPAgentFollowActionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MDAgentTypeApproveView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

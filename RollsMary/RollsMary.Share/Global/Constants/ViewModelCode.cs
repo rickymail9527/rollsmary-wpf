@@ -1078,6 +1078,7 @@
         public const string UCMDCHARTDINING = "UCMDCHARTDINING";
         public const string UCMDCHARTRETURNMCOMM = "UCMDCHARTRETURNMCOMM";
         public const string UCMDCHARTAPPOINTDINNER = "UCMDCHARTAPPOINTDINNER";
+        public const string SUNERP_MDAGENTTYPEAPPROVE = "SUNERP_MDAGENTTYPEAPPROVE";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";

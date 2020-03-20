@@ -2,8 +2,6 @@
 using System.Linq;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Linq;
 using System.Windows;
 using System.Windows.Forms.Integration;
 using RollsMary.Base.Model;
