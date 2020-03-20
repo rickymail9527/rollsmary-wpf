@@ -1,0 +1,6 @@
+﻿[SUNERP].[spq].[GetDocumentByGuid]
+[SUNERP].[spa].[SetDocument]
+[SUNERP].[spq].[GetBlackListList]
+[SUNERP].[spa].[SetProcessBlackList]
+[SUNERP].[spq].[GetBlackListInfoByMatchKey]
+[SUNERP].[apiSet].[SUN_SetBlackList]
