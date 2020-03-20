@@ -1,6 +1,8 @@
-﻿[SUNERP].[spq].[GetDocumentByGuid]
-[SUNERP].[spa].[SetDocument]
+﻿[SUNERP].[dbo].[BlackList].RefRID
 [SUNERP].[spq].[GetBlackListList]
 [SUNERP].[spa].[SetProcessBlackList]
 [SUNERP].[spq].[GetBlackListInfoByMatchKey]
+[SUNERP].[spa].[SetBlackList]
 [SUNERP].[apiSet].[SUN_SetBlackList]
+[SUNERP].[spq].[GetDocumentByGuid]
+[SUNERP].[spa].[SetDocument]
