@@ -12360,6 +12360,9 @@ namespace CRM.Booking.BookingService {
         private System.Nullable<System.DateTime> wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsHighlyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12432,6 +12435,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsHighly {
+            get {
+                return this.wIsHighlyField;
+            }
+            set {
+                if ((this.wIsHighlyField.Equals(value) != true)) {
+                    this.wIsHighlyField = value;
+                    this.RaisePropertyChanged("wIsHighly");
                 }
             }
         }
@@ -59767,6 +59783,9 @@ namespace CRM.Booking.BookingService {
         private System.Nullable<System.DateTime> wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsHighlyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -59829,6 +59848,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsHighly {
+            get {
+                return this.wIsHighlyField;
+            }
+            set {
+                if ((this.wIsHighlyField.Equals(value) != true)) {
+                    this.wIsHighlyField = value;
+                    this.RaisePropertyChanged("wIsHighly");
                 }
             }
         }
@@ -59960,6 +59992,9 @@ namespace CRM.Booking.BookingService {
         private System.Nullable<System.DateTime> wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsHighlyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -60025,6 +60060,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsHighly {
+            get {
+                return this.wIsHighlyField;
+            }
+            set {
+                if ((this.wIsHighlyField.Equals(value) != true)) {
+                    this.wIsHighlyField = value;
+                    this.RaisePropertyChanged("wIsHighly");
                 }
             }
         }

@@ -58,6 +58,12 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __remarkTime, value); }
         }
 
+        private bool __isHighly;
+        public bool IsHighly {
+            get { return __isHighly; }
+            set { this.SetValue(ref __isHighly, value); }
+        }
+
         private bool __status;
         [JsonIgnore]
         public bool Status {

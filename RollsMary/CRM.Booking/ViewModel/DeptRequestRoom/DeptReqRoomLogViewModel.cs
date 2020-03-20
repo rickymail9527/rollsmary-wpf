@@ -15,13 +15,19 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class DeptReqRoomLogViewModel : DeptRoomBase {
-        private string __agentCodeIn;
         private BackgroundWorker __bgWorker;
         private List<DeptRoomLogModel> __editDeptRoomLogHistory = new List<DeptRoomLogModel>();
+
+        private string __agentCodeIn;
+        public string AgentCodeIn {
+            get { return __agentCodeIn; }
+            set { this.SetValue(ref __agentCodeIn, value); }
+        }
 
         // 當前選中的訂房備註（保存、刪除需要用，Click界面保存、刪除Button會傳參數過來）
         public DeptRoomLogModel SelectedDeptRoomLog { get; set; }
@@ -60,6 +66,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public ICommand DeptRoomLogDeleteCommand => this.Binding_RelayCommand(CommandLst.DelCommand);
 
         public ICommand ReqRoomFollowSortCommand => new RelayCommand<object>(this.SortReqRoomFollow);
+
+        public ICommand ReqRoomLogSortCommand => new RelayCommand<object>(this.SortReqRoomLog);
         #endregion
 
         #region OVERRIDE
@@ -135,18 +143,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        public override bool Before_SearchCommand() {
-            if (string.IsNullOrWhiteSpace(this.__agentCodeIn)) {
-                ShowMessage(DialogType.Error, string.Format(Lang.msgNullEmptyOrWhiteSpaceError, Lang.txtAgentCodeInTitle));
-
-                return false;
-            }
-
-            return base.Before_SearchCommand();
-        }
-
         public override void Run_SearchCommand() {
-            this.LoadData(this.__agentCodeIn);
+            if (string.IsNullOrWhiteSpace(this.AgentCodeIn)) {
+                ShowMessage(DialogType.Error, string.Format(Lang.msgNullEmptyOrWhiteSpaceError, Lang.txtAgentCodeInTitle));
+            } else {
+                this.LoadData(this.AgentCodeIn);
+            }
         }
         #endregion
 
@@ -154,8 +156,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void Search(string agentCodeIn) {
             if (!this.IsSearchEnabled) {
                 ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED);
-            } else {
-                this.__agentCodeIn = agentCodeIn;
             }
         }
 
@@ -275,7 +275,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.DeptRoomLogLst.Clear();
 
             if (_rp?.msg == "OK") {
-                this.DeptRoomLogLst.AddRange(_rp.wLst?.Select(item => this.SetDeptRoomLogModel(item)));
+                this.DeptRoomLogLst.AddRange(_rp.wLst?.Select(item => this.SetDeptRoomLogModel(item)).OrderByDescending(item => item.IsHighly).ThenByDescending(item => item.RemarkDate).ThenByDescending(item => item.RemarkTime));
             } else {
                 if (_rp != null)
                     ShowMessage(DialogType.Error, _rp.msg);
@@ -327,6 +327,18 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 }
             }
         }
+
+        private void SortReqRoomLog(object param) {
+            if (param != null) {
+                var listView = (ListView)param.GetType().GetProperty("ListView").GetValue(param);
+                var propertyName = (string)param.GetType().GetProperty("PropertyName").GetValue(param);
+                var direction = (ListSortDirection)param.GetType().GetProperty("Direction").GetValue(param);
+
+                listView.Items.SortDescriptions.Clear();
+                listView.Items.SortDescriptions.Add(new SortDescription("IsHighly", ListSortDirection.Descending));
+                listView.Items.SortDescriptions.Add(new SortDescription(propertyName, direction));
+            }
+        }
         #endregion
 
         private SetDeptReqRoomLogRp SaveDeptReqRoomLog(DeptRoomLogModel deptRoomLog, char pActionType) {
@@ -350,6 +362,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 wAgentCodeIn = result.AgentCodeIn,
                 wRemark = result.Remark,
                 wRemarkDt = result.RemarkDate?.Date.Add(result.RemarkTime.GetValueOrDefault()).ToString("yyyy-MM-dd HH:mm:ss"),
+                wIsHighly = result.IsHighly ? 'Y' : 'N',
                 wStatus = 'A',
                 wCrtBy = pUpdBy,
                 wCrtDt = DateTime.Now,
@@ -367,6 +380,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 Remark = result.wRemark,
                 RemarkDate = _remarkDt.Date,
                 RemarkTime = new TimeSpan(_remarkDt.Hour, _remarkDt.Minute, _remarkDt.Second),
+                IsHighly = result.wIsHighly == 'Y',
                 Status = result.wStatus == 'Y',
                 UpdByDept = result.wUpdByDept,
                 UpdBy = result.wUpdByName,
@@ -385,6 +399,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 deptRoomLog.Remark = result.wRemark;
                 deptRoomLog.RemarkDate = _remarkDt.Date;
                 deptRoomLog.RemarkTime = new TimeSpan(_remarkDt.Hour, _remarkDt.Minute, _remarkDt.Second);
+                deptRoomLog.IsHighly = result.wIsHighly == 'Y';
                 deptRoomLog.Status = result.wStatus == 'Y';
                 deptRoomLog.UpdByDept = result.wUpdByDept;
                 deptRoomLog.UpdBy = result.wUpdByName;
