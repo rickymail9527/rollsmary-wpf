@@ -289,6 +289,7 @@
         public const string INACTIVEAGENTLST = "INACTIVEAGENTWHITELISTLST";
         public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
 
+        public const string SUNERP_PREFERENCESETTING = "SUNERP_PREFERENCESETTING";
 
         //User Control
         public const string USRDTL = "USRDTL";

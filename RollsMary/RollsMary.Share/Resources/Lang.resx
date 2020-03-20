@@ -33548,4 +33548,7 @@
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
   </data>
+  <data name="typeSUNERP_PREFERENCESETTING_CORE" xml:space="preserve">
+    <value>喜好設定</value>
+  </data>
 </root>
