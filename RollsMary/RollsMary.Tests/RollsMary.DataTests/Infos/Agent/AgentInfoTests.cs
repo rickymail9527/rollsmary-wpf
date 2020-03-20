@@ -5699,8 +5699,9 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentFollowDtlResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) // when wType = [STRUCTURE] skip this
+                        if (Func.IsUnitTestCase(_t.wType)) {                            
                             _rtnList = __info.GetAgentFollowDtl(JsonConvert.DeserializeObject<GetAgentFollowDtlRt>(_t.wInputJson), ref _rtnMsg);
+                        }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentFollowDtlResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {

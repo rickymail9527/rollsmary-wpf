@@ -764,7 +764,8 @@ namespace RollsMary.Data.Infos.OperateDb.Tests {
             }
         }
 
-
+        /* 
+         // This is Set_Check
         [Test()]
         public void EOperateSettleProcessTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "EOperateSettleProcess")) {
@@ -810,7 +811,7 @@ namespace RollsMary.Data.Infos.OperateDb.Tests {
                 Assert.Fail(msg);
             }
         }
-
+        */
 
         [Test()]
         public void GetOperateTranByRefNoTest() {

@@ -297,7 +297,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     List<SUNCRM_GetAgentCodeInResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SUNCRM_GetAgentCodeIn(rt.pAgentCodeIn, rt.pUsrId, ref _rtnMsg);
+                            _rtnList = __info.SUNCRM_GetAgentCodeIn(rt.pAgentCode, rt.pUsrId, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentCodeInResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -919,7 +919,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     List<SUNCRM_GetAgentListForSMSResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SUNCRM_GetAgentListForSMS(rt.pAgentCodeIn, rt.pUsrId, rt.pIsAllowWildcardSearch, ref _rtnMsg);
+                            _rtnList = __info.SUNCRM_GetAgentListForSMS(rt.pAgentCode, rt.pUsrId, rt.pIsAllowWildcardSearch, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentListForSMSResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -963,7 +963,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     List<SUNCRM_GetAgentListForSMS_CreditResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SUNCRM_GetAgentListForSMS_Credit(rt.pAgentCodeIn, rt.pSearchKeyword, rt.pUsrId, rt.pIsAllowWildcardSearch, ref _rtnMsg);
+                            _rtnList = __info.SUNCRM_GetAgentListForSMS_Credit(rt.pType, rt.pSearchKeyword, rt.pUsrId, rt.pIsAllowWildcardSearch, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentListForSMS_CreditResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1007,7 +1007,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     List<SUNCRM_GetAgentListForSMS_FollowResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SUNCRM_GetAgentListForSMS_Follow(rt.pAgentCodeIn, rt.pUsrId, rt.pIsAllowWildcardSearch, ref _rtnMsg);
+                            _rtnList = __info.SUNCRM_GetAgentListForSMS_Follow(rt.pAgentCode, rt.pUsrId, rt.pIsAllowWildcardSearch, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentListForSMS_FollowResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -1051,7 +1051,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     List<SUNCRM_GetAgentListForSMS_LabelResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.SUNCRM_GetAgentListForSMS_Label(rt.pAgentCodeIn, rt.pUsrId, rt.pIsAllowWildcardSearch, ref _rtnMsg);
+                            _rtnList = __info.SUNCRM_GetAgentListForSMS_Label(rt.pAgentCode, rt.pUsrId, rt.pIsAllowWildcardSearch, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNCRM_GetAgentListForSMS_LabelResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Transactions;
+using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.WebApiOperateDb.Tests {
     [TestFixture()]
@@ -462,8 +463,13 @@ namespace RollsMary.Data.Infos.WebApiOperateDb.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<OPDB_GetValue_GetRollingLatest3MonthsResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) // when wType = [STRUCTURE] skip this
-                            _rtnList = __info.OPDB_GetValue_GetRollingLatest3Months(JsonConvert.DeserializeObject<OPDB_GetValue_GetRollingLatest3MonthsRt>(_t.wInputJson), ref _rtnMsg);
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            OPDB_GetValue_GetRollingLatest3MonthsRt _rt = new OPDB_GetValue_GetRollingLatest3MonthsRt();
+                            TestCaseRt _utRt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
+                            XElement _pXml = XElement.Parse(_utRt.pXMLStr);
+                            _rt.pXML = _pXml;
+                            _rtnList = __info.OPDB_GetValue_GetRollingLatest3Months(_rt, ref _rtnMsg);
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(OPDB_GetValue_GetRollingLatest3MonthsResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

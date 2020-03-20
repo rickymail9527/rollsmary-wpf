@@ -39,7 +39,8 @@ namespace RollsMary.UnitTest.Models {
         public string pActionType { get; set; }
         public string pTelbCustId { get; set; }
         public long? pTelebetLogRid { get; set; }
-        public System.DateTime? pReserveRollingTime { get; set; } 
+        public System.DateTime? pReserveRollingTime { get; set; }
+        public string pXMLStr { get; set; }
 
     }
 }
