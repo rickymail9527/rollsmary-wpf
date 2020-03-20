@@ -25897,6 +25897,9 @@
   <data name="action_VIPROOM_Type" xml:space="preserve">
     <value>貴賓服務部</value>
   </data>
+  <data name="action_SERVICEREMARK_type" xml:space="preserve">
+    <value>服務備註</value>
+  </data>
   <data name="typeDEPTREQUESTROOM_LOG_Core" xml:space="preserve">
     <value>訂房備註</value>
   </data>
@@ -33565,5 +33568,8 @@
   </data>
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
+  </data>
+  <data name="txtDeptRoomServiceRemark" xml:space="preserve">
+    <value>服務備註：</value>
   </data>
 </root>

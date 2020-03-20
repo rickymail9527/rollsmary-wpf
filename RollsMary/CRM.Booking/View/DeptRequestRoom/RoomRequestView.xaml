@@ -968,28 +968,6 @@
                         </Setter>
                     </Style>
 
-                    <!--  積分消費  -->
-                    <Style x:Key="ExpPointsStyle" TargetType="{x:Type Control}">
-                        <Setter Property="Background" Value="{StaticResource Faded_LightBlue_FFD1EFFF}" />
-                        <Setter Property="Foreground" Value="{StaticResource Faded_Blue_FF347BCC}" />
-                        <Setter Property="Width" Value="100" />
-                        <Setter Property="Padding" Value="5" />
-                        <Setter Property="Margin" Value="0,0,5,0" />
-                        <Setter Property="BorderProxy.RadiusX" Value="8" />
-                        <Setter Property="BorderProxy.RadiusY" Value="8" />
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="{x:Type Control}">
-                                    <TextBlock Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" TextAlignment="Center">
-                                        <TextBlock FontWeight="Bold" Foreground="{StaticResource Faded_Black_FF4B515F}" Text="{TemplateBinding Tag}" />
-                                        <LineBreak />
-                                        <TextBlock Padding="0,6" Text="{Binding StringFormat='{}{0:#,##0.##}'}" />
-                                    </TextBlock>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-
                     <Style x:Key="RoomResponseViewStyle" TargetType="{x:Type Control}">
                         <Setter Property="Background" Value="{StaticResource Faded_Gray_FFF2F2F2}" />
                         <Setter Property="Template">
@@ -1072,12 +1050,6 @@
                                                 <Control DataContext="{Binding CompanyRollingLst[0]}" Style="{StaticResource CompanyRollingStyle}" />
                                                 <Control DataContext="{Binding CompanyRollingLst[1]}" Style="{StaticResource CompanyRollingStyle}" />
                                                 <Control DataContext="{Binding CompanyRollingLst[2]}" Style="{StaticResource CompanyRollingStyle}" />
-                                            </StackPanel>
-                                            <!--  消費積分  -->
-                                            <StackPanel Margin="14,5,0,0" VerticalAlignment="Top" DockPanel.Dock="Top" Orientation="Horizontal">
-                                                <Control DataContext="{Binding SharePointAmt}" Style="{StaticResource ExpPointsStyle}" Tag="{x:Static lang:Lang.txtExpPoint_DrinkShare}" />
-                                                <Control DataContext="{Binding NoSharePointAmt}" Style="{StaticResource ExpPointsStyle}" Tag="{x:Static lang:Lang.txtExpPoint_DrinkNoShare}" />
-                                                <Control DataContext="{Binding CommissionAmt}" Style="{StaticResource ExpPointsStyle}" Tag="{x:Static lang:Lang.txtExpPoint_Commission_10K}" />
                                             </StackPanel>
                                             <!--  最近入場日期  -->
                                             <TextBlock Margin="14,4,0,4" VerticalAlignment="Top" DockPanel.Dock="Top" Foreground="{StaticResource Faded_Blue_FF347BCC}">
@@ -1190,6 +1162,20 @@
                                                 </ScrollViewer>
                                             </DockPanel>
                                         </Border>
+
+                                        <!--  服務備註  -->
+                                        <StackPanel DockPanel.Dock="Bottom" DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=ListViewItem}}" Visibility="{Binding Source={StaticResource DataContextProxy}, Path=Value.IsServiceRemarkVisible, Converter={ValueToVisibility VisibleMode=VisibleOrCollapsed}, ConverterParameter='True'}">
+                                            <Rectangle Height="1" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
+                                            <TextBlock Padding="4,8" FontWeight="Bold" Foreground="{StaticResource TitleForeground}" Text="{x:Static lang:Lang.txtDeptRoomServiceRemark}" />
+                                            <TextBox
+                                                MinHeight="80"
+                                                MaxLength="500"
+                                                AcceptsReturn="True"
+                                                TextWrapping="Wrap"
+                                                VerticalContentAlignment="Top"
+                                                Text="{Binding ServiceRemark, Mode=TwoWay}"
+                                                Style="{StaticResource InputTextBoxStyle}" />
+                                        </StackPanel>
 
                                         <!--  派房記錄  -->
                                         <ListView x:Name="RoomResponseLst" VerticalAlignment="Top" skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource PopupProxy}, Path=Value, Converter={StaticResource Equal}, ConverterParameter='False'}" ItemsSource="{Binding RoomResponseLst, Mode=OneWay, IsAsync=True}">

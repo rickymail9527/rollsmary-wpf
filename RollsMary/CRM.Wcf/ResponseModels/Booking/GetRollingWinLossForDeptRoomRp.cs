@@ -14,10 +14,6 @@ namespace CRM.Wcf.ResponseModels.Booking {
         public CompanyRollingWinLoss[] CompanyRollingLst { get; set; }
 
         [DataMember]
-        [XmlElement("ExpPoint")]
-        public ExpPoint ExpPoint { get; set; }
-
-        [DataMember]
         public DateTime? wLatestCheckIn { get; set; }
     }
 
@@ -63,22 +59,6 @@ namespace CRM.Wcf.ResponseModels.Booking {
         [DataMember]
         [XmlAttribute]
         public decimal wWinLossRatio { get; set; }
-    }
-
-    [DataContract]
-    [XmlRoot("ExpPoint")]
-    public class ExpPoint {
-        [DataMember]
-        [XmlAttribute]
-        public decimal SharePointAmt { get; set; }
-
-        [DataMember]
-        [XmlAttribute]
-        public decimal NoSharePointAmt { get; set; }
-
-        [DataMember]
-        [XmlAttribute]
-        public decimal CommissionAmt { get; set; }
     }
 
     public class GetRollingWinLossForDeptRoomResult {

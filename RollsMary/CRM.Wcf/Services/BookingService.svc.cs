@@ -1726,7 +1726,6 @@ namespace CRM.Wcf.Services {
                 if (_result != null) {
                     _rp.GroupRollingLst = _result.GroupRollingLst;
                     _rp.CompanyRollingLst = _result.CompanyRollingLst;
-                    _rp.ExpPoint = _result.ExpPoint;
                 }
             }
 

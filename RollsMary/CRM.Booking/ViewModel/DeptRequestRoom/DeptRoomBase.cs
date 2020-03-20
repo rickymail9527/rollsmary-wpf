@@ -138,6 +138,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set { this.SetValue(ref __isActionLogVisible, value); }
         }
 
+        // 是否顯示服務備註
+        private static bool __isServiceRemarkVisible;
+        public bool IsServiceRemarkVisible {
+            get { return __isServiceRemarkVisible; }
+            set { this.SetValue(ref __isServiceRemarkVisible, value); }
+        }
+
         // 保存訂房
         public virtual ICommand SaveCommand => this.Binding_RelayCommand(CommandLst.SaveCommand);
         // 刪除訂房

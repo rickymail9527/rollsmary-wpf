@@ -1024,6 +1024,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 服務備註.
+        /// </summary>
+        public static string action_SERVICEREMARK_type {
+            get {
+                return ResourceManager.GetString("action_SERVICEREMARK_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 截更.
         /// </summary>
         public static string action_SHIFTCUT_type {
@@ -31392,6 +31401,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDeptRoomRequestTitle {
             get {
                 return ResourceManager.GetString("txtDeptRoomRequestTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 服務備註：.
+        /// </summary>
+        public static string txtDeptRoomServiceRemark {
+            get {
+                return ResourceManager.GetString("txtDeptRoomServiceRemark", resourceCulture);
             }
         }
         

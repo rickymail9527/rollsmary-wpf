@@ -105,27 +105,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        // 共通積分
-        private decimal __sharePointAmt;
-        public decimal SharePointAmt {
-            get { return __sharePointAmt; }
-            set { this.SetValue(ref __sharePointAmt, value); }
-        }
-
-        // 永利積分
-        private decimal __noSharePointAmt;
-        public decimal NoSharePointAmt {
-            get { return __noSharePointAmt; }
-            set { this.SetValue(ref __noSharePointAmt, value); }
-        }
-
-        // 佣金
-        private decimal __commissionAmt;
-        public decimal CommissionAmt {
-            get { return __commissionAmt; }
-            set { this.SetValue(ref __commissionAmt, value); }
-        }
-
         // 最後入場日期
         private DateTime? __latestCheckInDate;
         public DateTime? LatestCheckInDate {
@@ -445,13 +424,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                             item.RollingPercent = result.wWinLossRatio;
                         }
                     });
-                }
-
-                // 消費積分
-                if (_rp.ExpPoint != null) {
-                    this.SharePointAmt = _rp.ExpPoint.SharePointAmt;
-                    this.NoSharePointAmt = _rp.ExpPoint.NoSharePointAmt;
-                    this.CommissionAmt = _rp.ExpPoint.CommissionAmt;
                 }
 
                 // 最近入場日期

@@ -152,6 +152,8 @@ namespace CRM.Booking.ViewModels {
                     this.IsRoomAllotmentLinkVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "ROOMALLOTMENT");
                     // 是否顯示Action Log
                     this.IsActionLogVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "SHOWACTIONLOG");
+                    // 是否顯示服務備註
+                    this.IsServiceRemarkVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == "DEPTREQUESTROOM_ROOM" && item.wActionType == "SERVICEREMARK");
                     // 日曆圖表下拉列表是否可見
                     this.CalendarViewLst.Where(item => item.Key == "Calendar").Foreach(item => item.IsEnabled = this.IsCalendarVisible);
                     // 房數列表、總額列表下拉列表是否可見

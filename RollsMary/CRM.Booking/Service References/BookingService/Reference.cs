@@ -10975,6 +10975,9 @@ namespace CRM.Booking.BookingService {
         private long wRoomRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wServiceRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wStaffFollowedRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11322,6 +11325,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wRoomRidField.Equals(value) != true)) {
                     this.wRoomRidField = value;
                     this.RaisePropertyChanged("wRoomRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wServiceRemark {
+            get {
+                return this.wServiceRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wServiceRemarkField, value) != true)) {
+                    this.wServiceRemarkField = value;
+                    this.RaisePropertyChanged("wServiceRemark");
                 }
             }
         }
@@ -57356,6 +57372,9 @@ namespace CRM.Booking.BookingService {
         private long wRoomRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wServiceRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wStartDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -58063,6 +58082,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wRoomRidField.Equals(value) != true)) {
                     this.wRoomRidField = value;
                     this.RaisePropertyChanged("wRoomRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wServiceRemark {
+            get {
+                return this.wServiceRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wServiceRemarkField, value) != true)) {
+                    this.wServiceRemarkField = value;
+                    this.RaisePropertyChanged("wServiceRemark");
                 }
             }
         }
@@ -58926,9 +58958,6 @@ namespace CRM.Booking.BookingService {
         private CRM.Booking.BookingService.CompanyRollingWinLoss[] CompanyRollingLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Booking.BookingService.ExpPoint ExpPointField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Booking.BookingService.GroupRollingWinLoss[] GroupRollingLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -58941,16 +58970,6 @@ namespace CRM.Booking.BookingService {
             }
             set {
                 this.CompanyRollingLstField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Booking.BookingService.ExpPoint ExpPoint {
-            get {
-                return this.ExpPointField;
-            }
-            set {
-                this.ExpPointField = value;
             }
         }
         
@@ -58971,83 +58990,6 @@ namespace CRM.Booking.BookingService {
             }
             set {
                 this.wLatestCheckInField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ExpPoint", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
-    [System.SerializableAttribute()]
-    public partial class ExpPoint : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal CommissionAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal NoSharePointAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal SharePointAmtField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal CommissionAmt {
-            get {
-                return this.CommissionAmtField;
-            }
-            set {
-                if ((this.CommissionAmtField.Equals(value) != true)) {
-                    this.CommissionAmtField = value;
-                    this.RaisePropertyChanged("CommissionAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal NoSharePointAmt {
-            get {
-                return this.NoSharePointAmtField;
-            }
-            set {
-                if ((this.NoSharePointAmtField.Equals(value) != true)) {
-                    this.NoSharePointAmtField = value;
-                    this.RaisePropertyChanged("NoSharePointAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal SharePointAmt {
-            get {
-                return this.SharePointAmtField;
-            }
-            set {
-                if ((this.SharePointAmtField.Equals(value) != true)) {
-                    this.SharePointAmtField = value;
-                    this.RaisePropertyChanged("SharePointAmt");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }

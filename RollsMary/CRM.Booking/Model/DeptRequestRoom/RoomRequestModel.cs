@@ -678,6 +678,13 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __agentReqRoomQty, value); }
         }
 
+        // 服務備註
+        private string __serviceRemark;
+        public string ServiceRemark {
+            get { return __serviceRemark; }
+            set { this.SetValue(ref __serviceRemark, value); }
+        }
+
         // 創建人
         [JsonIgnore]
         public long CrtByRid { get; set; }

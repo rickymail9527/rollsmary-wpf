@@ -166,7 +166,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                                     if (item.DateType == DateType.Day) {
                                         _filterStr += $"{item.Title}：{item.SelectedDate.Value.ToString("yyyy-MM-dd")}  ";
                                     } else if (item.DateType == DateType.Range) {
-                                        _filterStr += $"{item.Title}：{item.StartDate.Value.ToString("yyyy-MM-dd")} {Lang.txtDateTo} {item.EndDate.Value.ToString("yyyy-MM-dd")}  ";
+                                        _filterStr += $"{item.Title}：{item.StartDate.Value.ToString("yyyy-MM-dd")} {Lang.txtDateTo} {(item.EndDate?.ToString("yyyy-MM-dd") ?? "~")}  ";
                                     }
                                     break;
                             }
@@ -1273,7 +1273,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 wIsCancel = result.IsCancel ? 'Y' : 'N',
                 wGUID = result.GUID,
                 wIsTestMode = result.IsTestMode ? 'Y' : 'N',
-                wIsExtRoom = 'N'
+                wIsExtRoom = 'N',
+                wServiceRemark = result.ServiceRemark ?? string.Empty,
             };
         }
 
@@ -1336,6 +1337,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomReq.UpdByCName = result.wUpdByCName;
                 roomReq.UpdByEName = result.wUpdByEName;
                 roomReq.IsTestMode = result.wIsTestMode == 'Y';
+                roomReq.ServiceRemark = result.wServiceRemark;
 
                 if (!string.IsNullOrWhiteSpace(result.wBookedHotelLst)) {
                     var _lst = XElement.Parse(result.wBookedHotelLst).Elements("Hotel").Select(item => new BookedHotelModel { HotelName = item.Attribute("wName").Value, BookedQty = item.Attribute("wRoomQty").Value.TryParse<int>() });
@@ -1410,6 +1412,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             roomReq.UpdByEName = result.wUpdByEName;
             roomReq.ApplyDeptCd = result.wApplyDepartment;
             roomReq.IsTestMode = result.wIsTestMode == 'Y';
+            roomReq.ServiceRemark = result.wServiceRemark;
 
             if (!string.IsNullOrWhiteSpace(result.wBookedHotelLst)) {
                 var _lst = XElement.Parse(result.wBookedHotelLst).Elements("Hotel").Select(item => new BookedHotelModel { HotelName = item.Attribute("wName").Value, BookedQty = item.Attribute("wRoomQty").Value.TryParse<int>() });
