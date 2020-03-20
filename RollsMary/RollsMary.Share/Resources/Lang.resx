@@ -33548,4 +33548,7 @@
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
   </data>
+  <data name="action_BLACKLIST_type" xml:space="preserve">
+    <value>黑名單</value>
+  </data>
 </root>
