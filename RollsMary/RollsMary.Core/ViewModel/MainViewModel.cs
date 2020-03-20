@@ -69,6 +69,7 @@ namespace RollsMary.Core.ViewModel {
         private SearchCRMBookingViewModel __searchCRMBookingVM = null;
         private DispatcherTimer __timer;
         private DispatcherTimer __telbTimer;
+        private DispatcherTimer __cashTransferRefundTimer;
         private DispatcherTimer __pitTimer;
         private DispatcherTimer __exchangeTimer;
         private bool __cardReaderInited = false;
@@ -96,6 +97,11 @@ namespace RollsMary.Core.ViewModel {
             __timer.Interval = TimeSpan.FromSeconds(10);
             __timer.Tick += timer_Tick;
             __timer.Start();
+
+            __cashTransferRefundTimer = new DispatcherTimer();
+            __cashTransferRefundTimer.Tick += CashTransferRefundTimer_Tick;
+            __cashTransferRefundTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
+            __cashTransferRefundTimer.Start();
 
             __pitTimer = new DispatcherTimer();
             __pitTimer.Tick += PitTimer_Tick;
@@ -199,6 +205,7 @@ namespace RollsMary.Core.ViewModel {
                     GetMonitorPhoto();
                     StartCageCardRead();
                 }
+                GetCashTransferRefundCount();
                 GetPitRequestCount();
                 GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
@@ -589,7 +596,7 @@ namespace RollsMary.Core.ViewModel {
 
 
                     } catch (Exception ex) {
-                        ShowMessage(DialogType.Error, ex.ToString());                        
+                        ShowMessage(DialogType.Error, ex.ToString());
                     }
 
                     __inputKeyStr = "";
@@ -1319,6 +1326,13 @@ namespace RollsMary.Core.ViewModel {
             set { Set(() => RemoteRollingStr, ref __remoteRollingStr, value); }
         }
 
+        private int __cashTransferRefundCnt = 0;
+
+        public int CashTransferRefundCnt {
+            get { return __cashTransferRefundCnt; }
+            set { Set(() => CashTransferRefundCnt, ref __cashTransferRefundCnt, value); }
+        }
+
         private int __pitCnt = 0;
 
         public int PitCnt {
@@ -1394,6 +1408,20 @@ namespace RollsMary.Core.ViewModel {
         public string CompNameStr {
             get { return __compNameStr; }
             set { Set(() => CompNameStr, ref __compNameStr, value); }
+        }
+
+        private SolidColorBrush __cashTransferRefundBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush CashTransferRefundBtnForegroundColor {
+            get { return __cashTransferRefundBtnForegroundColor; }
+            set { Set(() => CashTransferRefundBtnForegroundColor, ref __cashTransferRefundBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __cashTransferRefundBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush CashTransferRefundBtnBackgroundColor {
+            get { return __cashTransferRefundBtnBackgroundColor; }
+            set { Set(() => CashTransferRefundBtnBackgroundColor, ref __cashTransferRefundBtnBackgroundColor, value); }
         }
 
         private SolidColorBrush __pitBtnForegroundColor = new SolidColorBrush(Colors.White);
@@ -1765,6 +1793,7 @@ namespace RollsMary.Core.ViewModel {
                 __signalRHubService.UnRegisterListener();
                 __signalRHubService.RegisterListener();
 
+                GetCashTransferRefundCount();
                 GetPitRequestCount();
                 GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
@@ -1812,6 +1841,7 @@ namespace RollsMary.Core.ViewModel {
             Messenger.Default.Register<RemoveDynamicTypeMessage>(this, OnRemoveDynamicType);
 
             Messenger.Default.Register<MessengerAction>(this, OnNavigateLastViewMessage);
+            Messenger.Default.Register<UpdateCashTransferRefundCountMessage>(this, OnUpdateGetCashTransferRefundCountMessage);
             Messenger.Default.Register<UpdatePitRequestCountMessage>(this, OnUpdatePitRequestCountMessage);
             Messenger.Default.Register<UpdateRemittanceTranExchangeCountMessage>(this, OnUpdateRemittanceTranExchangeCountMessage);
 
@@ -2572,6 +2602,11 @@ namespace RollsMary.Core.ViewModel {
         private void OnUpdateTelebetV2CountMessage(UpdateTelebetV2CountMessage pMessage) {
             GetTelebetV2TranCount();
 
+        }
+
+
+        private void OnUpdateGetCashTransferRefundCountMessage(UpdateCashTransferRefundCountMessage pMessage) {
+            GetCashTransferRefundCount();
         }
 
         private void OnUpdatePitRequestCountMessage(UpdatePitRequestCountMessage pMessage) {
@@ -3657,6 +3692,23 @@ namespace RollsMary.Core.ViewModel {
             //}
         }
 
+        private async void GetCashTransferRefundCount() {
+            try {
+                GetCashTransferRefundCountRt _rt = new GetCashTransferRefundCountRt() { pStatusKeys = new string[2] { CashTransferRefundStatus.PENDING, CashTransferRefundStatus.PROCESSING } };
+                GetCashTransferRefundCountRp _u = await __repository.GetCashTransferRefundCountAsync(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.Result == null) {
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    } else {
+                        GetCashTransferRefundCountResult _data = _u.Result;
+                        CashTransferRefundCnt = _data.Total ?? 0;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
         private async void GetPitRequestCount() {
             try {
                 GetPitRequestCountRt _rt = new GetPitRequestCountRt() { pCompNo = LoginInfo.wCompNo, pCageCodeIn = LoginInfo.wCageCodeIn };
@@ -4067,7 +4119,7 @@ namespace RollsMary.Core.ViewModel {
 
         private void QR_OnAddNewIOUCommand() {
             if (UcAgentCdVMCardReader != null) {
-                CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTL, 
+                CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTL,
                     new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTL, bData = SunAppsQRCodeVlaue }, ActionType.INSERT);
                 OnClearAgentFromCardReader();
             }
@@ -4075,7 +4127,7 @@ namespace RollsMary.Core.ViewModel {
 
         private void QR_Call_FinancialCentre() {
             if (UcAgentCdVMCardReader != null) {
-                CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", 
+                CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN",
                     new FinancialCentreModel { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, pDisplayType = FinancialDisplayType.ALL, bData = SunAppsQRCodeVlaue }, true, ActionType.NONE, false);
                 OnClearAgentFromCardReader();
             }
@@ -4095,10 +4147,10 @@ namespace RollsMary.Core.ViewModel {
                            , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
                            , true, ActionType.NONE, false);
                     OnClearAgentFromCardReader();
-             
+
                 }
             }
-           
+
         }
 
         private void QR_Call_Settlement() {
@@ -4108,7 +4160,7 @@ namespace RollsMary.Core.ViewModel {
                 OnClearAgentFromCardReader();
             }
         }
-        
+
 
         private void OnClearAgentFromCardReader() {
             UcAgentCdVMCardReader = null;
@@ -4120,6 +4172,21 @@ namespace RollsMary.Core.ViewModel {
                 CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.CounterRollingView", ViewModelCode.COUNTERROLLING, _param, _param.bActionType);
                 //CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.CounterRollingView", ViewModelCode.COUNTERROLLING.ToString(), _param, true, _param.bActionType);
                 OnClearAgentFromCardReader();
+            }
+        }
+
+        private void CashTransferRefundTimer_Tick(object sender, EventArgs e) {
+            if (CashTransferRefundCnt > 0) {
+                if (Colors.Red.Equals(CashTransferRefundBtnBackgroundColor.Color)) {
+                    Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                    CashTransferRefundBtnBackgroundColor = new SolidColorBrush(color);
+                } else {
+                    CashTransferRefundBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                }
+            } else {
+                Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                CashTransferRefundBtnBackgroundColor = new SolidColorBrush(color);
+                CashTransferRefundBtnForegroundColor = new SolidColorBrush(Colors.White);
             }
         }
 
@@ -4505,6 +4572,17 @@ namespace RollsMary.Core.ViewModel {
                     _TelbV2Command = new RelayCommand(OnTelbV2Command);
                 }
                 return _TelbV2Command;
+            }
+        }
+
+        private ICommand _CashTransferRefundCommand;
+
+        public ICommand CashTransferRefundCommand {
+            get {
+                if (_CashTransferRefundCommand == null) {
+                    _CashTransferRefundCommand = new RelayCommand(OnCashTransferRefundCommand);
+                }
+                return _CashTransferRefundCommand;
             }
         }
 
@@ -4938,6 +5016,10 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnPokerAgentRollLstCommand() {
             CreatePage("RollsMary.Poker.dll", "RollsMary.Poker.View.PokerAgentRollLstView", ViewModelCode.POKERAGENTROLLLST, new ModelBase() { });
+        }
+
+        private void OnCashTransferRefundCommand() {
+            CreatePage("CRM.Booking.dll", "CRM.Booking.View.CashTransferRefundLstView", ViewModelCode.CASHTRANSFERLST, new ModelBase() { });
         }
 
         private void OnPitCommand() {
