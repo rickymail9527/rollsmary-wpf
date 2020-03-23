@@ -33572,4 +33572,7 @@
   <data name="txtDeptRoomServiceRemark" xml:space="preserve">
     <value>服務備註：</value>
   </data>
+  <data name="action_BLACKLIST_type" xml:space="preserve">
+    <value>黑名單</value>
+  </data>
 </root>
