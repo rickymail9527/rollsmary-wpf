@@ -33548,4 +33548,7 @@
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
   </data>
+  <data name="POKER_msgMissingData" xml:space="preserve">
+    <value>資料不齊全，請重新輸入</value>
+  </data>
 </root>

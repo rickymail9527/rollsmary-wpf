@@ -1805,7 +1805,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                     _dc.CommandTimeout = 45;
                     //string _tel = pRt.AreaCode + "-" + pRt.PhoneNo;
                     List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
-                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "CHECK", pRt.TPWD,pRt.VerificationCode, ref _errCode, ref _errMsg).ToList();
+                    _lst = _dc.SetProcessPokerOTP(pRt.AgentId, pRt.AreaCode.ToString(), pRt.PhoneNo.ToString(), "CHECK", pRt.TPWD, pRt.VerificationCode, ref _errCode, ref _errMsg).ToList();
                     if (_lst.Count() > 0) {
                         _rp.Message = "Success";
                         _rp.StatusCode = 200;
@@ -1872,38 +1872,42 @@ namespace RollsMary.WebAPI.POKER.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
+            if (string.IsNullOrEmpty(pRt.AreaCode) || string.IsNullOrEmpty(pRt.PhoneNo) || pRt.AgentId == 0) {
+                _rp.StatusCode = 427;
+                _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+            } else {
+                try {
+                    using (POKERDataContext _dc = new POKERDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        List<GetPokerAgentPWByRowIDResult> _pokerAgentLst = new List<GetPokerAgentPWByRowIDResult>();
+                        _pokerAgentLst = _dc.GetPokerAgentPWByRowID(pRt.AgentId).ToList();
+                        if (_pokerAgentLst.FirstOrDefault().Password != pRt.OldPassword) {
+                            _rp.StatusCode = 423;
+                            _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                        } else if (pRt.NewPassword != "" && pRt.NewPasswordConfirmation != "" && pRt.NewPassword != pRt.NewPasswordConfirmation) {
+                            _rp.StatusCode = 425;
+                            _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                        } else if (pRt.NewPassword == pRt.OldPassword) {
+                            _rp.StatusCode = 426;
+                            _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                        } else if (_pokerAgentLst != null) {
 
-            try {
-                using (POKERDataContext _dc = new POKERDataContext(__cs)) {
-                    _dc.CommandTimeout = 45;
-                    List<GetPokerAgentPWByRowIDResult> _pokerAgentLst = new List<GetPokerAgentPWByRowIDResult>();
-                    _pokerAgentLst = _dc.GetPokerAgentPWByRowID(pRt.AgentId).ToList();
-                    if (_pokerAgentLst.FirstOrDefault().Password != pRt.OldPassword) {
-                        _rp.StatusCode = 423;
-                        _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
-                    } else if (pRt.NewPassword != "" && pRt.NewPasswordConfirmation != "" && pRt.NewPassword != pRt.NewPasswordConfirmation) {
-                        _rp.StatusCode = 425;
-                        _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
-                    } else if (pRt.NewPassword == pRt.OldPassword) {
-                        _rp.StatusCode = 426;
-                        _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
-                    } else if (_pokerAgentLst != null) {
-
-                        List<SetProcessPokerAgent_PWDResult> _setAgentLst = new List<SetProcessPokerAgent_PWDResult>();
-                        _setAgentLst = _dc.SetProcessPokerAgent_PWD(pRt.AgentId, pRt.NewPassword, ref _errCode, ref _errMsg).ToList();
-                        _rp.code = _errCode.ToString();
-                        _rp.msg = _errMsg;
-                        _rp.Message = "Success";
-                        _rp.StatusCode = 200;
-                    } else {
-                        _rp.StatusCode = 424;
-                        _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                            List<SetProcessPokerAgent_PWDResult> _setAgentLst = new List<SetProcessPokerAgent_PWDResult>();
+                            _setAgentLst = _dc.SetProcessPokerAgent_PWD(pRt.AgentId, pRt.NewPassword, ref _errCode, ref _errMsg).ToList();
+                            _rp.code = _errCode.ToString();
+                            _rp.msg = _errMsg;
+                            _rp.Message = "Success";
+                            _rp.StatusCode = 200;
+                        } else {
+                            _rp.StatusCode = 424;
+                            _rp.Message = __errorLst.GetErrorMsgByCode(Convert.ToString(_rp.StatusCode));
+                        }
                     }
-                }
 
-            } catch (Exception _ex) {
-                _rp.code = "999";
-                _rp.msg = _ex.Message;
+                } catch (Exception _ex) {
+                    _rp.code = "999";
+                    _rp.msg = _ex.Message;
+                }
             }
             Logging("updatePassword", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0);
             return _rp;
@@ -2209,7 +2213,7 @@ namespace RollsMary.WebAPI.POKER.Info {
                         _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "SET", 0, 0, null, ref _errCode, ref _errMsg).ToList();
                     } else if (!string.IsNullOrEmpty(pRt.OPT)) {
                         List<SetProcessPokerOTPResult> _lst = new List<SetProcessPokerOTPResult>();
-                        _lst = _dc.SetProcessPokerOTP(0, _tokenInfo.TelCode, _tokenInfo.Tel, "CHECK", Convert.ToInt32(pRt.OPT),pRt.Captcha, ref _errCode, ref _errMsg).ToList();
+                        _lst = _dc.SetProcessPokerOTP(0, _tokenInfo.TelCode, _tokenInfo.Tel, "CHECK", Convert.ToInt32(pRt.OPT), pRt.Captcha, ref _errCode, ref _errMsg).ToList();
                         if (_lst.Count() > 0) {
                             _loginValid = true;
                             _lstByDeviceID = _dc.SetProcessDeviceIdentityMapping(pXML, "SET", 0, 0, null, ref _errCode, ref _errMsg).ToList();
