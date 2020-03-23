@@ -3167,6 +3167,51 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCashTransferRefundCountRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetCashTransferRefundCountRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] pStatusKeysField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string[] pStatusKeys {
+            get {
+                return this.pStatusKeysField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pStatusKeysField, value) != true)) {
+                    this.pStatusKeysField = value;
+                    this.RaisePropertyChanged("pStatusKeys");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetUserRt))]
@@ -10417,6 +10462,72 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.TitleField, value) != true)) {
                     this.TitleField = value;
                     this.RaisePropertyChanged("Title");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCashTransferRefundCountRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetCashTransferRefundCountRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Core.CoreService.GetCashTransferRefundCountResult ResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Core.CoreService.GetCashTransferRefundCountResult Result {
+            get {
+                return this.ResultField;
+            }
+            set {
+                this.ResultField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCashTransferRefundCountResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.CRMDataContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetCashTransferRefundCountResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> TotalField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> Total {
+            get {
+                return this.TotalField;
+            }
+            set {
+                if ((this.TotalField.Equals(value) != true)) {
+                    this.TotalField = value;
+                    this.RaisePropertyChanged("Total");
                 }
             }
         }
@@ -18374,6 +18485,12 @@ namespace RollsMary.Core.CoreService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetSMSDisplayTypeList", ReplyAction="http://tempuri.org/ICoreService/GetSMSDisplayTypeListResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetSMSDisplayTypeListRp> GetSMSDisplayTypeListAsync();
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetCashTransferRefundCount", ReplyAction="http://tempuri.org/ICoreService/GetCashTransferRefundCountResponse")]
+        RollsMary.Core.CoreService.GetCashTransferRefundCountRp GetCashTransferRefundCount(RollsMary.Core.CoreService.GetCashTransferRefundCountRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetCashTransferRefundCount", ReplyAction="http://tempuri.org/ICoreService/GetCashTransferRefundCountResponse")]
+        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetCashTransferRefundCountRp> GetCashTransferRefundCountAsync(RollsMary.Core.CoreService.GetCashTransferRefundCountRt rt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/SUNAPPS_GetQRCodeData", ReplyAction="http://tempuri.org/ICoreService/SUNAPPS_GetQRCodeDataResponse")]
         string SUNAPPS_GetQRCodeData(string pRt);
         
@@ -18918,6 +19035,14 @@ namespace RollsMary.Core.CoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetSMSDisplayTypeListRp> GetSMSDisplayTypeListAsync() {
             return base.Channel.GetSMSDisplayTypeListAsync();
+        }
+        
+        public RollsMary.Core.CoreService.GetCashTransferRefundCountRp GetCashTransferRefundCount(RollsMary.Core.CoreService.GetCashTransferRefundCountRt rt) {
+            return base.Channel.GetCashTransferRefundCount(rt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetCashTransferRefundCountRp> GetCashTransferRefundCountAsync(RollsMary.Core.CoreService.GetCashTransferRefundCountRt rt) {
+            return base.Channel.GetCashTransferRefundCountAsync(rt);
         }
         
         public string SUNAPPS_GetQRCodeData(string pRt) {

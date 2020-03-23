@@ -927,6 +927,17 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public async Task<GetCashTransferRefundCountRp> GetCashTransferRefundCountAsync(GetCashTransferRefundCountRt pRt) {
+            GetCashTransferRefundCountRp _rtn = new GetCashTransferRefundCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferRefundCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
         #region SUNAPPS
         public string SUNAPPS_GetQRCodeData(string pRt) {
             using (var _client = CreateClient()) {

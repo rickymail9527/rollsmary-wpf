@@ -1609,7 +1609,36 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetCashTransferRefundCountRp GetCashTransferRefundCount(GetCashTransferRefundCountRt rt) {
+            GetCashTransferRefundCountRp _rp = new GetCashTransferRefundCountRp();
+            try {
+                string _msg = String.Empty;
+                CoreInfo _info = new CoreInfo();
+                GetCashTransferRefundCountResult _value = _info.GetCashTransferRefundCount(rt, ref _msg);
+                _msg = DaoFactory.Instance.ReturnSuccessMsg(0, _msg);
 
+                if (!_msg.Equals(ResultMsg.OK.ToString())) {
+                    _rp.Result = null;
+                } else {
+                    _rp.Result = _value;
+                }
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (RequestException _re) {
+                string _exParam = String.Empty;
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "CoreService_GetCashTransferRefundCount", _re, _exParam);
+                _rp.msg = _re.Message;
+                _rp.Result = null;
+            } catch (Exception _ex) {
+                string _exParam = String.Empty;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "CoreService_GetCashTransferRefundCount", _ex, _exParam);
+                _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                _rp.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                _rp.Result = null;
+            }
+            return _rp;
+        }
         #region SUN APPS
         public string SUNAPPS_GetQRCodeData(string pRt) {
             string _rp = string.Empty;

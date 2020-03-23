@@ -704,7 +704,15 @@
                         <ei:CallMethodAction MethodName="FilterButton_Click" TargetObject="{Binding}" />
                     </i:EventTrigger>
                 </i:Interaction.Triggers>
-                <TextBlock>
+                <TextBlock RenderTransformOrigin="0.5,0.5">
+                    <TextBlock.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform/>
+                            <SkewTransform/>
+                            <RotateTransform Angle="-0.653"/>
+                            <TranslateTransform/>
+                        </TransformGroup>
+                    </TextBlock.RenderTransform>
                     <Run
                         FontFamily="{IconFontFamily}"
                         FontSize="16"

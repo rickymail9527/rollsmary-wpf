@@ -1235,6 +1235,21 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
+        public GetCashTransferRefundCountResult GetCashTransferRefundCount(GetCashTransferRefundCountRt pRt, ref string pMsg) {
+            GetCashTransferRefundCountResult _rtn;
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(__connectionStringCRM)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetCashTransferRefundCount(string.Join("|", pRt.pStatusKeys)).FirstOrDefault();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCashTransferRefundCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
         #region Private Function
 
         public Boolean GetSuncityGrpEmployeeID(String pUserWindowLoginId, ref string pRtnEmployeeID) {

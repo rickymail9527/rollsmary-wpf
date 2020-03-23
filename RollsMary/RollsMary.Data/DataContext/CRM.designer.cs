@@ -32,6 +32,12 @@ namespace RollsMary.Data.DataContext.CRMDataContext
     partial void OnCreated();
     #endregion
 		
+		public CRMDataContext() : 
+				base(global::RollsMary.Data.Properties.Settings.Default.CRMConnectionString2, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public CRMDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -75,6 +81,13 @@ namespace RollsMary.Data.DataContext.CRMDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserRid);
 			return ((ISingleResult<GetReqBookingQtyResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCashTransferRefundCount")]
+		public ISingleResult<GetCashTransferRefundCountResult> GetCashTransferRefundCount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pStatusKeys)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStatusKeys);
+			return ((ISingleResult<GetCashTransferRefundCountResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -709,6 +722,32 @@ namespace RollsMary.Data.DataContext.CRMDataContext
 				if ((this._wProgressQty != value))
 				{
 					this._wProgressQty = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCashTransferRefundCountResult
+	{
+		
+		private System.Nullable<int> _Total;
+		
+		public GetCashTransferRefundCountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Total", DbType="Int")]
+		public System.Nullable<int> Total
+		{
+			get
+			{
+				return this._Total;
+			}
+			set
+			{
+				if ((this._Total != value))
+				{
+					this._Total = value;
 				}
 			}
 		}

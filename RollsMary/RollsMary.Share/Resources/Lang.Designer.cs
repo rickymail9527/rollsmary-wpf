@@ -151,6 +151,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 取消.
+        /// </summary>
+        public static string action_CANCEL_type {
+            get {
+                return ResourceManager.GetString("action_CANCEL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 取消預訂.
         /// </summary>
         public static string Action_CancelBooking {
@@ -345,6 +354,15 @@ namespace RollsMary.Share.Resources {
         public static string action_COMPLETE_type {
             get {
                 return ResourceManager.GetString("action_COMPLETE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 完成.
+        /// </summary>
+        public static string action_CONFIRM_type {
+            get {
+                return ResourceManager.GetString("action_CONFIRM_type", resourceCulture);
             }
         }
         
@@ -786,6 +804,15 @@ namespace RollsMary.Share.Resources {
         public static string action_PRINT_type {
             get {
                 return ResourceManager.GetString("action_PRINT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 進行處理.
+        /// </summary>
+        public static string action_PROCESS_type {
+            get {
+                return ResourceManager.GetString("action_PROCESS_type", resourceCulture);
             }
         }
         
@@ -2469,6 +2496,15 @@ namespace RollsMary.Share.Resources {
         public static string Capital {
             get {
                 return ResourceManager.GetString("Capital", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 退存卡.
+        /// </summary>
+        public static string CashTransferRefundTitle {
+            get {
+                return ResourceManager.GetString("CashTransferRefundTitle", resourceCulture);
             }
         }
         
@@ -25499,6 +25535,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 扣存卡日期.
+        /// </summary>
+        public static string txtCashTransferDebitDt {
+            get {
+                return ResourceManager.GetString("txtCashTransferDebitDt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存卡轉賬單號.
         /// </summary>
         public static string txtCashTransferRefNo {
@@ -25522,6 +25567,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCashTransferRefundRefNo {
             get {
                 return ResourceManager.GetString("txtCashTransferRefundRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 退存卡紀錄.
+        /// </summary>
+        public static string txtCashTransferRefundTitle {
+            get {
+                return ResourceManager.GetString("txtCashTransferRefundTitle", resourceCulture);
             }
         }
         
@@ -70715,6 +70769,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCASHTRANSFERLST_Core {
             get {
                 return ResourceManager.GetString("typeCASHTRANSFERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 退存卡申請管理.
+        /// </summary>
+        public static string typeCASHTRANSFERREFUNDLST_Core {
+            get {
+                return ResourceManager.GetString("typeCASHTRANSFERREFUNDLST_Core", resourceCulture);
             }
         }
         
