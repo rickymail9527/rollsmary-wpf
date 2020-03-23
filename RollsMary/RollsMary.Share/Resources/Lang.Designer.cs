@@ -17368,11 +17368,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 存卡轉帳.
+        ///   Looks up a localized string similar to 存卡轉帳 - 扣存卡.
         /// </summary>
         public static string SMS_STORE_CRM_CASHTRANSFER {
             get {
                 return ResourceManager.GetString("SMS_STORE_CRM_CASHTRANSFER", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存卡轉帳 - 退存卡.
+        /// </summary>
+        public static string SMS_STORE_CRM_CASHTRANSFER_REFUND {
+            get {
+                return ResourceManager.GetString("SMS_STORE_CRM_CASHTRANSFER_REFUND", resourceCulture);
             }
         }
         

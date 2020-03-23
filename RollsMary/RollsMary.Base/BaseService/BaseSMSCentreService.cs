@@ -239,6 +239,8 @@ namespace RollsMary.Base.ViewModel {
                         else if (_result.wTransferType == TransferType.CHIP.ToString()) {
                             if (pViewModel == "CashTransferDtlViewModel")
                                 _SMSType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER;
+                            else if (pViewModel == "CashTransferRefundLstViewModel")
+                                _SMSType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER;
                             else if (pViewModel == "SettleInstant")
                                 _SMSType = SMSTemplateType.SMS_STORE;
                             else
