@@ -1,6 +1,5 @@
 ﻿using CRM.Data.DataContext.ReportDataContext;
 using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -79,24 +78,26 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[_row, 8].Value = item.wRespRoom;
                     //落實需求數量
                     ws.Cells[_row, 9].Value = item.wRespRoomQty;
-                    //訂單建立日期
-                    ws.Cells[_row, 10].Value = item.wCrtDT;
-                    //訂單回覆日期
-                    ws.Cells[_row, 11].Value = item.wConfirmDT;
-                    //訂單完成日期
-                    ws.Cells[_row, 12].Value = item.wCompleteDT;
-                    //回覆需時
-                    ws.Cells[_row, 13].Value = item.wConfirmInterval;
-                    //完成需時
-                    ws.Cells[_row, 14].Value = item.wCompleteInterval;
-                    //五粒數
-                    ws.Cells[_row, 15].Value = item.wReqRoomStatusQty;
-                    //入場需時
-                    ws.Cells[_row, 16].Value = item.wJoinPlaceInterval;
-                    //排隊需時
-                    ws.Cells[_row, 17].Value = item.wQueueInterval;
                     //續房
-                    ws.Cells[_row, 18].Value = item.wIsExtRoom == 'Y' ? Lang.txtTrue : Lang.txtFalse;
+                    ws.Cells[_row, 10].Value = item.wIsExtRoom;
+                    //訂單建立日期
+                    ws.Cells[_row, 11].Value = item.wCrtDT;
+                    //場館需求時間
+                    ws.Cells[_row, 12].Value = item.wPActionDT;
+                    //排隊時間
+                    ws.Cells[_row, 13].Value = item.wCS_RQActionDT;
+                    //CS確認時間
+                    ws.Cells[_row, 14].Value = item.wCS_RCActionDT;
+                    //CS更正時間
+                    ws.Cells[_row, 15].Value = item.wCS_RUActionDT;
+                    //訂單完成日期
+                    ws.Cells[_row, 16].Value = item.wCompleteDT;
+                    //回覆需時
+                    ws.Cells[_row, 17].Value = item.wConfirmInterval;
+                    //完成需時
+                    ws.Cells[_row, 18].Value = item.wCompleteInterval;
+                    //五粒數
+                    ws.Cells[_row, 19].Value = item.wReqRoomStatusQty;
 
                     if (!item.wReqRoom.Contains("\n") && !item.wReqRoom.Contains("\n"))
                         ws.Rows[_row].SetHeight(8, LengthUnit.Millimeter);

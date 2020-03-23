@@ -8,13 +8,6 @@ namespace RollsMary.Report.Helpers.CRMRptOptionLst {
         public AgentAccountTypeLst() {
             if (Options == null) {
                 Options = new List<Option> {
-                    new Option{Key="1",Title=Lang.global_txtAgentAccountType1 },
-                    new Option{Key="2",Title=Lang.global_txtAgentAccountType2 },
-                    new Option{Key="3",Title=Lang.global_txtAgentAccountType3 },
-                    new Option{Key="4",Title=Lang.global_txtAgentAccountType4 },
-                    new Option{Key="5",Title=Lang.global_txtAgentAccountType5 },
-                    new Option{Key="6",Title=Lang.global_txtAgentAccountType6 },
-                    new Option{Key="7",Title=Lang.global_txtAgentAccountType7 },
                     new Option{Key="S01",Title=Lang.global_txtAgentAccountType_S01 },
                     new Option{Key="S02",Title=Lang.global_txtAgentAccountType_S02 },
                     new Option{Key="A01",Title=Lang.global_txtAgentAccountType_A01 },

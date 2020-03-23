@@ -17666,9 +17666,17 @@ namespace CRM.Data.DataContext.ReportDataContext
 		
 		private int _wRespRoomQty;
 		
-		private string _wCrtDT;
+		private char _wIsExtRoom;
 		
-		private string _wConfirmDT;
+		private string _wPActionDT;
+		
+		private string _wCS_RQActionDT;
+		
+		private string _wCS_RCActionDT;
+		
+		private string _wCS_RUActionDT;
+		
+		private string _wCrtDT;
 		
 		private string _wCompleteDT;
 		
@@ -17677,12 +17685,6 @@ namespace CRM.Data.DataContext.ReportDataContext
 		private string _wCompleteInterval;
 		
 		private string _wReqRoomStatusQty;
-		
-		private string _wJoinPlaceInterval;
-		
-		private string _wQueueInterval;
-		
-		private char _wIsExtRoom;
 		
 		public GetRptDeptRequestRoomProgressResult()
 		{
@@ -17864,6 +17866,86 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsExtRoom", DbType="Char(1) NOT NULL")]
+		public char wIsExtRoom
+		{
+			get
+			{
+				return this._wIsExtRoom;
+			}
+			set
+			{
+				if ((this._wIsExtRoom != value))
+				{
+					this._wIsExtRoom = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPActionDT", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wPActionDT
+		{
+			get
+			{
+				return this._wPActionDT;
+			}
+			set
+			{
+				if ((this._wPActionDT != value))
+				{
+					this._wPActionDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCS_RQActionDT", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wCS_RQActionDT
+		{
+			get
+			{
+				return this._wCS_RQActionDT;
+			}
+			set
+			{
+				if ((this._wCS_RQActionDT != value))
+				{
+					this._wCS_RQActionDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCS_RCActionDT", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wCS_RCActionDT
+		{
+			get
+			{
+				return this._wCS_RCActionDT;
+			}
+			set
+			{
+				if ((this._wCS_RCActionDT != value))
+				{
+					this._wCS_RCActionDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCS_RUActionDT", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wCS_RUActionDT
+		{
+			get
+			{
+				return this._wCS_RUActionDT;
+			}
+			set
+			{
+				if ((this._wCS_RUActionDT != value))
+				{
+					this._wCS_RUActionDT = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDT", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
 		public string wCrtDT
 		{
@@ -17876,22 +17958,6 @@ namespace CRM.Data.DataContext.ReportDataContext
 				if ((this._wCrtDT != value))
 				{
 					this._wCrtDT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wConfirmDT", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string wConfirmDT
-		{
-			get
-			{
-				return this._wConfirmDT;
-			}
-			set
-			{
-				if ((this._wConfirmDT != value))
-				{
-					this._wConfirmDT = value;
 				}
 			}
 		}
@@ -17956,54 +18022,6 @@ namespace CRM.Data.DataContext.ReportDataContext
 				if ((this._wReqRoomStatusQty != value))
 				{
 					this._wReqRoomStatusQty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wJoinPlaceInterval", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string wJoinPlaceInterval
-		{
-			get
-			{
-				return this._wJoinPlaceInterval;
-			}
-			set
-			{
-				if ((this._wJoinPlaceInterval != value))
-				{
-					this._wJoinPlaceInterval = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueueInterval", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string wQueueInterval
-		{
-			get
-			{
-				return this._wQueueInterval;
-			}
-			set
-			{
-				if ((this._wQueueInterval != value))
-				{
-					this._wQueueInterval = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsExtRoom", DbType="Char(1) NOT NULL")]
-		public char wIsExtRoom
-		{
-			get
-			{
-				return this._wIsExtRoom;
-			}
-			set
-			{
-				if ((this._wIsExtRoom != value))
-				{
-					this._wIsExtRoom = value;
 				}
 			}
 		}
