@@ -13442,7 +13442,7 @@
     <value>入場</value>
   </data>
   <data name="typeCRMDASH_AGENTCOMMENT_Core" xml:space="preserve">
-    <value>戶口資料</value>
+    <value>投訴,意見,戶口跟進事件</value>
   </data>
   <data name="typeCRMDASH_AGENTCREDIT_Core" xml:space="preserve">
     <value>批額</value>
@@ -33541,5 +33541,14 @@
   </data>
   <data name="wBookDateTimeTo" xml:space="preserve">
     <value>完結時間</value>
-  </data>  
+  </data>
+  <data name="msgIVROrAPPCanNotBeNull" xml:space="preserve">
+    <value>IVR和綁定太陽城手機應用程式不能同時為空</value>
+  </data>
+  <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
+    <value>電話長度錯誤，請重新輸入</value>
+  </data>
+  <data name="action_BLACKLIST_type" xml:space="preserve">
+    <value>黑名單</value>
+  </data>
 </root>

@@ -19,6 +19,8 @@ namespace RollsMary.QueryNotification {
         private string __sunerpConnectionStr = ConfigurationManager.ConnectionStrings[SUNERP_CONNECTION_STR].ConnectionString;
         private bool __disposed = false;
 
+        NLog.Logger __logger = NLog.LogManager.GetCurrentClassLogger();
+
         ~Core() { // finalizer
             Dispose();
         }
@@ -37,21 +39,34 @@ namespace RollsMary.QueryNotification {
             SqlDependency.Stop(__crmConnectionStr);
             SqlDependency.Stop(__sunerpConnectionStr);
 
+            __logger.Info("stopped all SqlDependency");
+
             GC.SuppressFinalize(this);
         }
 
         public Core() {
-            if (string.IsNullOrEmpty(__connectionStr))
-                throw new Exception("Invalid Broker Connection String");
+            if (string.IsNullOrEmpty(__connectionStr)) {
+                string _errStr = "Invalid broker connection string";
+                __logger.Error(_errStr);
+                throw new Exception(_errStr);
+            }
 
+            __logger.Info("starting RollsMary SqlDependency...");
+            
             SqlDependency.Stop(__connectionStr);
             SqlDependency.Start(__connectionStr);
+
+            __logger.Info("starting CRM SqlDependency...");
 
             SqlDependency.Stop(__crmConnectionStr);
             SqlDependency.Start(__crmConnectionStr);
 
+            __logger.Info("starting SunERP SqlDependency...");
+
             SqlDependency.Stop(__sunerpConnectionStr);
             SqlDependency.Start(__sunerpConnectionStr);
+
+            __logger.Info("started all SqlDependency");
 
             __observeQueryLst = GetQueryNotification();
 

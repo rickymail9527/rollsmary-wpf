@@ -133,6 +133,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 黑名單.
+        /// </summary>
+        public static string action_BLACKLIST_type {
+            get {
+                return ResourceManager.GetString("action_BLACKLIST_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 關注.
         /// </summary>
         public static string action_BOOKMARK_type {
@@ -12418,6 +12427,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 電話長度錯誤，請重新輸入.
+        /// </summary>
+        public static string msg_IncorrectLengthofTelNo {
+            get {
+                return ResourceManager.GetString("msg_IncorrectLengthofTelNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 還沒保存,是否確認修改?.
         /// </summary>
         public static string msg_IsSaveAndChange {
@@ -14259,6 +14277,15 @@ namespace RollsMary.Share.Resources {
         public static string msgIVRNotAllowIVRAction {
             get {
                 return ResourceManager.GetString("msgIVRNotAllowIVRAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IVR和綁定太陽城手機應用程式不能同時為空.
+        /// </summary>
+        public static string msgIVROrAPPCanNotBeNull {
+            get {
+                return ResourceManager.GetString("msgIVROrAPPCanNotBeNull", resourceCulture);
             }
         }
         
@@ -72465,7 +72492,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口資料.
+        ///   Looks up a localized string similar to 投訴,意見,戶口跟進事件.
         /// </summary>
         public static string typeCRMDASH_AGENTCOMMENT_Core {
             get {
