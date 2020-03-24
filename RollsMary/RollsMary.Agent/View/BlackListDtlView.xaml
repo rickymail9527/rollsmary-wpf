@@ -78,7 +78,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5" >
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.ProhibitEndDate}" />
-                        <DatePicker Style="{StaticResource DatePickerStyle}" Focusable="{Binding IsEnabledProhibitEndDate}">
+                        <DatePicker Style="{StaticResource DatePickerStyle}" IsEnabled="{Binding IsEnabledProhibitEndDate}">
                             <DatePicker.SelectedDate>
                                 <Binding  Mode="TwoWay" NotifyOnValidationError="True"  Path="BlackListResult.ProhibitEndDate" ValidatesOnExceptions="True" />
                             </DatePicker.SelectedDate>
@@ -96,10 +96,6 @@
                                     ValidatesOnExceptions="True" />
                             </CheckBox.IsChecked>
                         </CheckBox>
-                        <!--<CheckBox
-                            VerticalAlignment="Center"
-                            Content="{x:Static lang:Lang.txtDisablePermanent}"
-                            IsChecked="{Binding IsDisablePermanent, Converter={StaticResource CheckBoxValConverter}}" />-->
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5" >
                         <TextBlock Text="{x:Static lang:Lang.RecStatus}" Style="{StaticResource LabelStyle}"/>
