@@ -33548,4 +33548,28 @@
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
   </data>
+  <data name="txtOldSetting" xml:space="preserve">
+    <value>舊設定</value>
+  </data>
+  <data name="txtNewSetting" xml:space="preserve">
+    <value>新設定</value>
+  </data>
+  <data name="txtAgentDtlUpdateType" xml:space="preserve">
+    <value>增/刪/改</value>
+  </data>
+  <data name="txtAgentDtlUpdateType_Insert" xml:space="preserve">
+    <value>增</value>
+  </data>
+  <data name="txtAgentDtlUpdateType_Delete" xml:space="preserve">
+    <value>刪</value>
+  </data>
+  <data name="txtAgentDtlUpdateType_Edit" xml:space="preserve">
+    <value>改</value>
+  </data>
+  <data name="txtChecked" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="txtUnChecked" xml:space="preserve">
+    <value>關</value>
+  </data>
 </root>

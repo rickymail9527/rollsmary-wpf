@@ -19861,6 +19861,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 增/刪/改.
+        /// </summary>
+        public static string txtAgentDtlUpdateType {
+            get {
+                return ResourceManager.GetString("txtAgentDtlUpdateType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 刪.
+        /// </summary>
+        public static string txtAgentDtlUpdateType_Delete {
+            get {
+                return ResourceManager.GetString("txtAgentDtlUpdateType_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 改.
+        /// </summary>
+        public static string txtAgentDtlUpdateType_Edit {
+            get {
+                return ResourceManager.GetString("txtAgentDtlUpdateType_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 增.
+        /// </summary>
+        public static string txtAgentDtlUpdateType_Insert {
+            get {
+                return ResourceManager.GetString("txtAgentDtlUpdateType_Insert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 消費批額.
         /// </summary>
         public static string txtAgentExpCredit {
@@ -25846,6 +25882,15 @@ namespace RollsMary.Share.Resources {
         public static string txtChartPieAgentCreditTran {
             get {
                 return ResourceManager.GetString("txtChartPieAgentCreditTran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開.
+        /// </summary>
+        public static string txtChecked {
+            get {
+                return ResourceManager.GetString("txtChecked", resourceCulture);
             }
         }
         
@@ -45493,6 +45538,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新設定.
+        /// </summary>
+        public static string txtNewSetting {
+            get {
+                return ResourceManager.GetString("txtNewSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新德州撲克上線戶口.
         /// </summary>
         public static string txtNewUpLvlPokerAgentCode {
@@ -46614,6 +46668,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOldCredit {
             get {
                 return ResourceManager.GetString("txtOldCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 舊設定.
+        /// </summary>
+        public static string txtOldSetting {
+            get {
+                return ResourceManager.GetString("txtOldSetting", resourceCulture);
             }
         }
         
@@ -65709,6 +65772,15 @@ namespace RollsMary.Share.Resources {
         public static string txtUMarkerAmount10K {
             get {
                 return ResourceManager.GetString("txtUMarkerAmount10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 關.
+        /// </summary>
+        public static string txtUnChecked {
+            get {
+                return ResourceManager.GetString("txtUnChecked", resourceCulture);
             }
         }
         
