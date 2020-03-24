@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -129,6 +129,15 @@ namespace RollsMary.Share.Resources {
         public static string action_BASICINFO_type {
             get {
                 return ResourceManager.GetString("action_BASICINFO_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 黑名單.
+        /// </summary>
+        public static string action_BLACKLIST_type {
+            get {
+                return ResourceManager.GetString("action_BLACKLIST_type", resourceCulture);
             }
         }
         
@@ -12423,6 +12432,15 @@ namespace RollsMary.Share.Resources {
         public static string Msg_ImportExistsCustomeForWaiting {
             get {
                 return ResourceManager.GetString("Msg_ImportExistsCustomeForWaiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 電話長度錯誤，請重新輸入.
+        /// </summary>
+        public static string msg_IncorrectLengthofTelNo {
+            get {
+                return ResourceManager.GetString("msg_IncorrectLengthofTelNo", resourceCulture);
             }
         }
         
@@ -72501,7 +72519,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口資料.
+        ///   Looks up a localized string similar to 投訴,意見,戶口跟進事件.
         /// </summary>
         public static string typeCRMDASH_AGENTCOMMENT_Core {
             get {
@@ -93937,6 +93955,15 @@ namespace RollsMary.Share.Resources {
         public static string wPinyin {
             get {
                 return ResourceManager.GetString("wPinyin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 場面座枱.
+        /// </summary>
+        public static string wPitTel {
+            get {
+                return ResourceManager.GetString("wPitTel", resourceCulture);
             }
         }
         

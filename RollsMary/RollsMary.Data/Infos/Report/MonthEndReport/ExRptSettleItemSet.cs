@@ -194,7 +194,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["J" + _rowId].Value = item.wAgentCode06;
                         _ws.Cells["K" + _rowId].Value = (item.wCommRate06 == 0) ? null : item.wCommRate06;
                         _ws.Cells["L" + _rowId].Value = (item.wDrinkRate06 == 0) ? null : item.wDrinkRate06;
-                        _ws.Cells["m" + _rowId].Value = item.wAgentCode05;
+                        _ws.Cells["M" + _rowId].Value = item.wAgentCode05;
                         _ws.Cells["N" + _rowId].Value = (item.wCommRate05 == 0) ? null : item.wCommRate05;
                         _ws.Cells["O" + _rowId].Value = (item.wDrinkRate05 == 0) ? null : item.wDrinkRate05;
                         _ws.Cells["P" + _rowId].Value = item.wAgentCode04;
