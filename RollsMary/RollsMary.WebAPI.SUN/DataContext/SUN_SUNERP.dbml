@@ -687,13 +687,6 @@
       <Column Name="UpdNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetTotalCreditApplications" Method="SUN_GetTotalCreditApplications">
-    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SUN_GetTotalCreditApplicationsResult">
-      <Column Name="KeyValue" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetCreditControlNotice_ByNoticeGrp" Method="SUN_GetCreditControlNotice_ByNoticeGrp">
     <Parameter Name="pNoticeGrp" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
@@ -926,44 +919,6 @@
       <Column Name="RecCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetCreditControlFollowReportByAgentCodeIn" Method="SUN_GetCreditControlFollowReportByAgentCodeIn">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pRecDate" Type="System.DateTime" DbType="Date" />
-    <ElementType Name="SUN_GetCreditControlFollowReportByAgentCodeInResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(70)" CanBeNull="true" />
-      <Column Name="UpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="UpLvlAgentCodeDisplay" Type="System.String" DbType="NVarChar(70)" CanBeNull="true" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="CreditFollowAssistantCName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="CreditFollowCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="RecStatusTitle" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="OverDueAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="RtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="FreezeAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="NextOverdueAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="PenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="DayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="CreditAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="ContactType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="ContactTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="ResponseStatus" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="ResponseStatusTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="LastContactDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="NextFollowDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="LastNoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="LastNoticeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="LastNoticeTitleCH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="Solution" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="Response" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="ResponseUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="Remark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="AgentLabel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="CreditNoticeRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetCreditControlDashboard" Method="SUN_GetCreditControlDashboard">
     <ElementType Name="SUN_GetCreditControlDashboardResult">
       <Column Name="RecType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
@@ -1111,6 +1066,85 @@
       <Column Name="SupervisorStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="PresidentSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="ApproverLst" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetTotalCreditApplications" Method="SUN_GetTotalCreditApplications">
+    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetTotalCreditApplicationsResult">
+      <Column Name="KeyValue" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NeedToBeFollowed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetCreditControlFollowReportByAgentCodeIn" Method="SUN_GetCreditControlFollowReportByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pRecDate" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="SUN_GetCreditControlFollowReportByAgentCodeInResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(70)" CanBeNull="true" />
+      <Column Name="UpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="UpLvlAgentCodeDisplay" Type="System.String" DbType="NVarChar(70)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="CreditFollowAssistantCName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="CreditFollowCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="RecStatusTitle" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="OverDueAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="RtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="FreezeAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="NextOverdueAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="PenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="DayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Penalty" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CreditAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="ContactType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="ContactTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ResponseStatus" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ResponseStatusTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LastContactDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="NextFollowDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="LastNoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="LastNoticeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LastNoticeTitleCH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Solution" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="Response" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ResponseUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="AgentLabel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CreditNoticeRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SolutionRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SolutionStatus" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="SolutionStatusTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="StartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="EndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="SolutionExpDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Postpone" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SolutionOverdueAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TargetRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TargetPenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RealRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RealPenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="HaveSolution" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="PresidentAppointment" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCreditControlContactPastSolution" Method="GetCreditControlContactPastSolution">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIsShowAll" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetCreditControlContactPastSolutionResult">
+      <Column Name="RowNum" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SolutionDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Solution" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="SolutionStatus" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="TargetRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TargetPenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="OverdueAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RealRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RealPenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="StartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="EndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Postpone" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SolutionStatusTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

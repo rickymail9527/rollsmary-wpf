@@ -4424,7 +4424,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         try {
 
-                            _rtn.result = _dc_sun_sunerp.SUN_SetCreditControlNotice("{}", json, 10, 'Y', ref ErrCode, ref pMsg).ToList();
+                            _rtn.result = _dc_api_sun_sunerp.SUN_SetCreditControlNotice("{}", json, 10, 'Y', ref ErrCode, ref pMsg).ToList();
 
 
                             if (ErrCode == 0) {
@@ -4647,6 +4647,66 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
 
         }
+
+
+
+        //12.8   GetCreditControlContactPastSolution  歷史方案
+
+        [HttpPost]
+        public GetCreditControlContactPastSolutionRp GetCreditControlContactPastSolution(GetCreditControlContactPastSolutionRt _rt)
+        {
+            GetCreditControlContactPastSolutionRp _rtn = new GetCreditControlContactPastSolutionRp();
+            bool _isValid = true;
+            try
+            {
+
+                //checking parameters
+                if (_rt != null)
+                {
+                    if (_rt.AgentCodeIn == "")
+                    {
+                        _isValid = false;
+                    }
+
+
+                    if (_isValid)
+                    {
+                        try
+                        {
+                                                    
+                            _rtn.result = _dc_api_sun_sunerp.GetCreditControlContactPastSolution(_rt.AgentCodeIn, _rt.IsShowAll).ToList();
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
+
+                        }
+                        catch (Exception _ex)
+                        {
+                            WriteEvtLog("GetCreditControlContactPastSolution", _ex);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message ;
+                        }
+
+                    }
+                    else
+                    {
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "Agent not find";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                WriteEvtLog("GetCreditControlContactPastSolution", ex);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
+            }
+            return _rtn;
+
+        }
+
 
 
         //----------------------------------------------------------------------------------------------------------------------------------------
