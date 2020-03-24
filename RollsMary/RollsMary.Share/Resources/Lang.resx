@@ -33545,6 +33545,16 @@
   <data name="msgIVROrAPPCanNotBeNull" xml:space="preserve">
     <value>IVR和綁定太陽城手機應用程式不能同時為空</value>
   </data>
+  <data name="IsEmployeeBlackList" xml:space="preserve">
+    <value>員工黑名單</value>
+  </data>
+  <data name="txtCancelAcc" xml:space="preserve">
+    <value>取消開戶</value>
+  </data>
+  <data name="txtNoCreateAcc" xml:space="preserve">
+    <value>不能開戶</value>
+  </data>
+
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
   </data>

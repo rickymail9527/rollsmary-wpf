@@ -1,4 +1,5 @@
-﻿using RollsMary.Agent.AgentService;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel.UserControls;
@@ -7,6 +8,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Windows;
 
 namespace RollsMary.Agent.ViewModel {
     /// <summary>
@@ -17,7 +19,9 @@ namespace RollsMary.Agent.ViewModel {
         public override void Cleanup() {
 
             base.Cleanup();
-
+            if (UcPhotooSUNERVM1 != null) {
+                UcPhotooSUNERVM1.ClearPhoto();
+            }
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<BlackListDtlViewModel>(TypeKey);
         }
 
@@ -38,6 +42,20 @@ namespace RollsMary.Agent.ViewModel {
 
 
         #region getters and setters
+
+        private RelayCommand _DateNeverCommand = null;
+
+        public RelayCommand DateNeverCommand {
+            get {
+                if (_DateNeverCommand == null) {
+                    _DateNeverCommand = new RelayCommand(
+                       () => this.OnDateNeverCommand(),
+                      () => true);
+                }
+                return _DateNeverCommand;
+            }
+        }
+
         private GetBlackList_ByRowIDResult _BlackListResult;
         public GetBlackList_ByRowIDResult BlackListResult {
             get { return _BlackListResult; }
@@ -93,6 +111,20 @@ namespace RollsMary.Agent.ViewModel {
         public bool VisCompNoBlackLst {
             get { return IsCompBlackList == "COMP"; }
         }
+
+
+        private UcPhotoSUNERPViewModel _ucPhotooSUNERVM1;
+        public UcPhotoSUNERPViewModel UcPhotooSUNERVM1 {
+            get {
+                if (_ucPhotooSUNERVM1 == null) {
+                    _ucPhotooSUNERVM1 = new UcPhotoSUNERPViewModel(Lang.txtUploadPhoto, "", "BlackList", null, FileType.PHOTO.ToString(), true);
+                    _ucPhotooSUNERVM1.borderThickness = 0;
+                    _ucPhotooSUNERVM1.isVisReadOnly = Visibility.Visible;
+                }
+                return _ucPhotooSUNERVM1;
+            }
+        }
+
         #endregion
 
         #region public Function
@@ -109,6 +141,11 @@ namespace RollsMary.Agent.ViewModel {
 
             LoadData();
             base.Preload();
+        }
+
+
+        private void OnDateNeverCommand() {
+            BlackListResult.ProhibitEndDate = null;
         }
 
         public override bool Before_SaveCommand() {
@@ -142,6 +179,7 @@ namespace RollsMary.Agent.ViewModel {
             //}
         }
 
+
         #endregion
 
         #region private Function        
@@ -156,6 +194,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (IsCompBlackList != "COMP") {
                     BlackListResult.BlackListCompNo = 0;
                 }
+                UcPhotooSUNERVM1.wRefRID = BlackListResult.RowID;
                 IsEnable = false;
 
             } else {
@@ -188,6 +227,11 @@ namespace RollsMary.Agent.ViewModel {
             }
             SetBaseRp _rtn = await _repository.SetBlackList(new List<GetBlackList_ByRowIDResult>() { BlackListResult }, bActionType == null ? ((EditAgentMessage)ParamIn).pActionType : bActionType.Value);
             if (_rtn.msg == "OK") {
+                // Add Photo
+                var _result = true;
+                if (UcPhotooSUNERVM1.NewPhoto == true) {
+                    _result &= UcPhotooSUNERVM1.SaveFile(_rtn.ReturnRowID.ToString(), base.UpdateUserRid);
+                }
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 base.Run_CloseCommand();
             } else {
