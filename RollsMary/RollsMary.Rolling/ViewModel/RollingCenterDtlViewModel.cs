@@ -869,6 +869,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        public string _wRemark = "";
+        public string wRemark {
+            get { return _wRemark;  }
+            set {
+                Set(() => wRemark, ref _wRemark, value);
+            }
+        }
+
         private decimal _wMthRate = 1;
         public decimal wMthRate {
             get { return RateType == 'D' ? 1 : _wMthRate; }
@@ -2399,7 +2407,9 @@ namespace RollsMary.Rolling.ViewModel {
                     wIOUAmt = wRollIOUAmt,
                     wCIOUAmt = wRollCIOUAmt,
                     wMIOUAmt = wRollMIOUAmt,
-                    wSetType = (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) ? "KEY" : "NORM"
+                    wSetType = (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) ? "KEY" : "NORM",
+                    wRemark = wRemark
+
 
                 });
 
@@ -2596,6 +2606,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wSettleCurrCode = _info.wSettleCurrCode;
                     agentStaffName = _info.wAgentStaffName;
                     wMthRate = _info.wFxRate;
+                    wRemark = _info.wRemark;
 
                     if (GetRollingCentreAgentInfoLst.FirstOrDefault().wCompNo != LoginInfo.wCompNo) {
                         Set_CommandEnable(CommandLst.SaveCommand, false);
@@ -3537,7 +3548,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wRollingBatchGuid = curBatchGuid,
                     wRollingCentrePlayType = "A",
                     wRollingAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                    RollingDtl = new TransferRollingModel() { wChipCode = wChipCode, wCurrCode = wCurrCode, wSettleCurrCode = wSettleCurrCode, wIsSkipNation = wIsSkipNation, wRateType = RateType, wMthRate = wMthRate },
+                    RollingDtl = new TransferRollingModel() { wChipCode = wChipCode, wCurrCode = wCurrCode, wSettleCurrCode = wSettleCurrCode, wIsSkipNation = wIsSkipNation, wRateType = RateType, wMthRate = wMthRate, wRemark = wRemark },
                     bFunctionCd = FunctionCd,
                     bFlowCd = FunctionCd,
                     wAmount = pAmount,
@@ -3604,7 +3615,7 @@ namespace RollsMary.Rolling.ViewModel {
                         wRollingCentrePlayType = "A",
                         wRollingAgentCodeIn = UcAgentVM.wAgentCodeIn,
                         wCurrCode = wCurrCode,
-                        RollingDtl = new TransferRollingModel() { wChipCode = wChipCode, wCurrCode = wCurrCode, wSettleCurrCode = wSettleCurrCode, wIsSkipNation = wIsSkipNation, wRateType = RateType, wMthRate = wMthRate },
+                        RollingDtl = new TransferRollingModel() { wChipCode = wChipCode, wCurrCode = wCurrCode, wSettleCurrCode = wSettleCurrCode, wIsSkipNation = wIsSkipNation, wRateType = RateType, wMthRate = wMthRate, wRemark = wRemark },
                         wAmount = pAmount,
                         MarkerActionType = pMarkerActionType,
                         wSettleCurrCode = wSettleCurrCode,
