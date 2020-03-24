@@ -1729,8 +1729,12 @@ namespace CRM.Wcf.Services {
                 }
             }
 
-            if (_lst?[0].wLatestCheckIn != null) {
-                _rp.wLatestCheckIn = _lst[0].wLatestCheckIn;
+            if (_lst?[0].wLatestCheckInDT != null) {
+                _rp.wLatestCheckInDT = _lst[0].wLatestCheckInDT;
+            }
+
+            if (_lst?[0].wLatestCheckinAmtHKD != null) {
+                _rp.wLatestCheckInAmt = _lst[0].wLatestCheckinAmtHKD;
             }
 
             _rp.msg = _msg;

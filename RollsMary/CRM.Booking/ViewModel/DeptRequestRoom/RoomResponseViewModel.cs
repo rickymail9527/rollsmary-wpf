@@ -112,6 +112,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set { this.SetValue(ref __latestCheckInDate, value); }
         }
 
+        // 最後入場金額 
+        private decimal? __latestCheckInAmt;
+        public decimal? LatestCheckInAmt {
+            get { return __latestCheckInAmt; }
+            set { this.SetValue(ref __latestCheckInAmt, value); }
+        }
+
         // 訂房回覆
         private ObservableCollection<RoomResponseModel> __roomResponseLst;
         public ObservableCollection<RoomResponseModel> RoomResponseLst {
@@ -427,7 +434,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 }
 
                 // 最近入場日期
-                this.LatestCheckInDate = _rp.wLatestCheckIn;
+                this.LatestCheckInDate = _rp.wLatestCheckInDT;
+                // 最後入場金額
+                this.LatestCheckInAmt = _rp.wLatestCheckInAmt == null ? null : _rp.wLatestCheckInAmt / 10000;
 
                 return true;
             }

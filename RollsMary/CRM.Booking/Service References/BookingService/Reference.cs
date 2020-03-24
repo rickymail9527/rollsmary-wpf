@@ -58961,7 +58961,10 @@ namespace CRM.Booking.BookingService {
         private CRM.Booking.BookingService.GroupRollingWinLoss[] GroupRollingLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wLatestCheckInField;
+        private System.Nullable<decimal> wLatestCheckInAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wLatestCheckInDTField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Booking.BookingService.CompanyRollingWinLoss[] CompanyRollingLst {
@@ -58984,12 +58987,22 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wLatestCheckIn {
+        public System.Nullable<decimal> wLatestCheckInAmt {
             get {
-                return this.wLatestCheckInField;
+                return this.wLatestCheckInAmtField;
             }
             set {
-                this.wLatestCheckInField = value;
+                this.wLatestCheckInAmtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wLatestCheckInDT {
+            get {
+                return this.wLatestCheckInDTField;
+            }
+            set {
+                this.wLatestCheckInDTField = value;
             }
         }
     }

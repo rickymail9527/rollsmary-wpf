@@ -14,7 +14,10 @@ namespace CRM.Wcf.ResponseModels.Booking {
         public CompanyRollingWinLoss[] CompanyRollingLst { get; set; }
 
         [DataMember]
-        public DateTime? wLatestCheckIn { get; set; }
+        public DateTime? wLatestCheckInDT { get; set; }
+
+        [DataMember]
+        public decimal? wLatestCheckInAmt { get; set; }
     }
 
     [DataContract]

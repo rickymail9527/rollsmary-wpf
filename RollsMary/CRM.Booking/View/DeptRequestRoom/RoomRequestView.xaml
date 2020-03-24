@@ -1056,6 +1056,9 @@
                                                 <Run Text="{x:Static lang:Lang.txtLastCheckinDt}" />
                                                 <Run Text="|" />
                                                 <Run Text="{Binding LatestCheckInDate, StringFormat={}{0:yyyy-MM-dd}}" />
+                                                <Run Text="{x:Static lang:Lang.global_txtAmount}" />
+                                                <Run Text="|" />
+                                                <Run Text="{Binding LatestCheckInAmt, StringFormat='{}{0:#,##0}'}" />
                                             </TextBlock>
                                         </DockPanel>
 

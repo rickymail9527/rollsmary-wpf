@@ -6575,14 +6575,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRollingWinLossForDeptRoom" Method="GetRollingWinLossForDeptRoom">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDeptReqRoomRid" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetRollingWinLossForDeptRoomResult">
-      <Column Name="wResult" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" />
-      <Column Name="wLatestCheckIn" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetDeptRoomOptionLst" Method="GetDeptRoomOptionLst">
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pResult" Type="System.Xml.Linq.XElement" DbType="Xml" Direction="InOut" />
@@ -6920,6 +6912,15 @@
       <Column Name="wIsTestMode" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wServiceRemark" Type="System.String" DbType="NVarChar(1024) NOT NULL" CanBeNull="false" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRollingWinLossForDeptRoom" Method="GetRollingWinLossForDeptRoom">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDeptReqRoomRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetRollingWinLossForDeptRoomResult">
+      <Column Name="wResult" Type="System.Xml.Linq.XElement" DbType="Xml" CanBeNull="true" />
+      <Column Name="wLatestCheckInDT" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLatestCheckinAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

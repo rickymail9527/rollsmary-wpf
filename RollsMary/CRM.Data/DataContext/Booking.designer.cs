@@ -1903,13 +1903,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<GetBookingRoomByBookingRidResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollingWinLossForDeptRoom")]
-		public ISingleResult<GetRollingWinLossForDeptRoomResult> GetRollingWinLossForDeptRoom([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDeptReqRoomRid)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDeptReqRoomRid);
-			return ((ISingleResult<GetRollingWinLossForDeptRoomResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomOptionLst")]
 		public int GetDeptRoomOptionLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] ref System.Xml.Linq.XElement pResult)
 		{
@@ -2014,6 +2007,13 @@ namespace CRM.Data.DataContext.BookingDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLFilter, pSort, pLangCd, pPageSize, pPageNum);
 			return ((ISingleResult<GetDeptRequestRoomLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollingWinLossForDeptRoom")]
+		public ISingleResult<GetRollingWinLossForDeptRoomResult> GetRollingWinLossForDeptRoom([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDeptReqRoomRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDeptReqRoomRid);
+			return ((ISingleResult<GetRollingWinLossForDeptRoomResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2342,7 +2342,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -11640,7 +11640,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -30612,7 +30612,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -49738,7 +49738,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentPortrait", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentPortrait", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wAgentPortrait
 		{
 			get
@@ -79408,7 +79408,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="Xml", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="Xml")]
 		public System.Xml.Linq.XElement wValue
 		{
 			get
@@ -85649,50 +85649,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetRollingWinLossForDeptRoomResult
-	{
-		
-		private System.Xml.Linq.XElement _wResult;
-		
-		private System.Nullable<System.DateTime> _wLatestCheckIn;
-		
-		public GetRollingWinLossForDeptRoomResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResult", DbType="Xml", CanBeNull=true)]
-		public System.Xml.Linq.XElement wResult
-		{
-			get
-			{
-				return this._wResult;
-			}
-			set
-			{
-				if ((this._wResult != value))
-				{
-					this._wResult = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatestCheckIn", DbType="Date")]
-		public System.Nullable<System.DateTime> wLatestCheckIn
-		{
-			get
-			{
-				return this._wLatestCheckIn;
-			}
-			set
-			{
-				if ((this._wLatestCheckIn != value))
-				{
-					this._wLatestCheckIn = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetDeptRoomFollowQueryResult
 	{
 		
@@ -89202,7 +89158,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentPortrait", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentPortrait", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wAgentPortrait
 		{
 			get
@@ -90094,6 +90050,68 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRollingWinLossForDeptRoomResult
+	{
+		
+		private System.Xml.Linq.XElement _wResult;
+		
+		private System.Nullable<System.DateTime> _wLatestCheckInDT;
+		
+		private System.Nullable<decimal> _wLatestCheckinAmtHKD;
+		
+		public GetRollingWinLossForDeptRoomResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResult", DbType="Xml")]
+		public System.Xml.Linq.XElement wResult
+		{
+			get
+			{
+				return this._wResult;
+			}
+			set
+			{
+				if ((this._wResult != value))
+				{
+					this._wResult = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatestCheckInDT", DbType="Date")]
+		public System.Nullable<System.DateTime> wLatestCheckInDT
+		{
+			get
+			{
+				return this._wLatestCheckInDT;
+			}
+			set
+			{
+				if ((this._wLatestCheckInDT != value))
+				{
+					this._wLatestCheckInDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatestCheckinAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wLatestCheckinAmtHKD
+		{
+			get
+			{
+				return this._wLatestCheckinAmtHKD;
+			}
+			set
+			{
+				if ((this._wLatestCheckinAmtHKD != value))
+				{
+					this._wLatestCheckinAmtHKD = value;
 				}
 			}
 		}
