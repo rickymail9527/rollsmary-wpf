@@ -5,6 +5,7 @@ using Rollsmary.WebAPI.Route.Models.ApiSUNERP;
 using RollsMary.Share.WebAPI.Helper;
 using RollsMary.Share.WebAPI.Models;
 using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Web;
@@ -50,6 +51,46 @@ namespace Rollsmary.WebAPI.Route.Controllers.V1 {
             }
 
             Logging("SetTurnoverTranBetHist", _now, JsonConvert.SerializeObject(lst), JsonConvert.SerializeObject(_rp), _rp.wCode == 0 ? 200 : 400, 0, string.Empty);
+            return Json(_rp);
+        }
+
+        //對槍手行動碼
+        [ActionName("getUserInfoByActionCode")]
+        [HttpPost]
+        public JsonResult<GetUserInfoByActionCodeRp> GetUserInfoByActionCode([FromBody] GetUserInfoByActionCodeRt pRt) {
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = "";
+
+            var _rp = new GetUserInfoByActionCodeRp() {
+                wCode = 0,
+                wMessage = string.Empty
+            };
+
+            if (pRt == null || string.IsNullOrEmpty(pRt.pActionCode)) {
+                _rp.wCode = 1000;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (ROUTEDataContext _dc = new ROUTEDataContext(__cs_api)) {
+                        _dc.CommandTimeout = 45;
+
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = "RollexSamLin";
+
+                        List<GetUserInfoByActionCodeResult> _lst = new List<GetUserInfoByActionCodeResult>();
+                        _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
+                        if (_lst.Any() && _errCode == 0) {
+                            _rp = _lst.FirstOrDefault().CastWithPropertyNames<GetUserInfoByActionCodeRp>();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+
+            Logging("GetUserInfoByActionCode", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _rp.wCode == 0 ? 200 : 400, 0, string.Empty);
             return Json(_rp);
         }
 
