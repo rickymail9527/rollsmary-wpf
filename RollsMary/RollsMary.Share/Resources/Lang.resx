@@ -33551,4 +33551,7 @@
   <data name="action_BLACKLIST_type" xml:space="preserve">
     <value>黑名單</value>
   </data>
+	<data name="wPitTel" xml:space="preserve">
+    <value>場面座枱</value>
+  </data>  
 </root>
