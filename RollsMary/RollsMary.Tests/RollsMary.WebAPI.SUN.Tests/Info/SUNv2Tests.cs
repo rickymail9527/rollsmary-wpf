@@ -68,7 +68,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentChipTranDtl(JsonConvert.DeserializeObject<GetAgentProfileChipTranDtlRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentChipTranDtlRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentChipTranDtlRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -112,7 +113,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentChipTranList(JsonConvert.DeserializeObject<GetAgentChipTranListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentChipTranListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentChipTranListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -156,7 +158,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentListByUpLvlAgentCodeIn(JsonConvert.DeserializeObject<GetAgentListByUpLvlAgentCodeInRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentListByUpLvlAgentCodeInRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentListByUpLvlAgentCodeInRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -200,7 +203,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileBPlayRatioCompList(JsonConvert.DeserializeObject<GetAgentProfileBPlayRatioCompListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileBPlayRatioCompListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileBPlayRatioCompListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -244,7 +248,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileBPlayRatioList(JsonConvert.DeserializeObject<GetAgentProfileBPlayRatioListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileBPlayRatioListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileBPlayRatioListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -288,7 +293,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileCommSetCompList(JsonConvert.DeserializeObject<GetAgentProfileCommSetCompListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileCommSetCompListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileCommSetCompListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -332,7 +338,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileCommSetCurrCodeList(JsonConvert.DeserializeObject<GetAgentProfileCommSetCurrCodeListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileCommSetCurrCodeListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileCommSetCurrCodeListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -376,7 +383,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileCommSetList(JsonConvert.DeserializeObject<GetAgentProfileCommSetListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileCommSetListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileCommSetListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -420,7 +428,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileCommSetLocationList(JsonConvert.DeserializeObject<GetAgentProfileCommSetLocationListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileCommSetLocationListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileCommSetLocationListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -464,7 +473,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileConditionSet(JsonConvert.DeserializeObject<GetAgentProfileConditionSetRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileConditionSetRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileConditionSetRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -508,7 +518,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileConditionSetList(JsonConvert.DeserializeObject<GetAgentProfileConditionSetListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileConditionSetListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileConditionSetListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -552,7 +563,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileCreditSetList(JsonConvert.DeserializeObject<GetAgentProfileCreditSetListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileCreditSetListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileCreditSetListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -596,7 +608,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileDownConditionSet(JsonConvert.DeserializeObject<GetAgentProfileDownConditionSetRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileDownConditionSetRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileDownConditionSetRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -640,7 +653,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileHoldChipTranList(JsonConvert.DeserializeObject<GetAgentProfileHoldChipTranListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileHoldChipTranListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileHoldChipTranListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -684,7 +698,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileOverdueMarkerSet(JsonConvert.DeserializeObject<GetAgentProfileOverdueMarkerSetRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileOverdueMarkerSetRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileOverdueMarkerSetRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -728,7 +743,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileSelfConditionSet(JsonConvert.DeserializeObject<GetAgentProfileSelfConditionSetRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileSelfConditionSetRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileSelfConditionSetRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -772,7 +788,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAgentProfileSetting(JsonConvert.DeserializeObject<GetAgentProfileSettingRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileSettingRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentProfileSettingRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -816,7 +833,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetAllCurrList(JsonConvert.DeserializeObject<GetAllCurrListRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAllCurrListRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAllCurrListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -860,7 +878,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetCurrListByCompNo(JsonConvert.DeserializeObject<GetCurrListByCompNoRt>(_t.wInputJson));
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCurrListByCompNoRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCurrListByCompNoRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";

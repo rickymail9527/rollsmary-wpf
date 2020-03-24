@@ -69,7 +69,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentInfoLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentInfoLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -122,6 +121,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object _rtnListfin = null;
                     AgentCheckInRankLst _result = null;
                     List<AgentCheckInRankLst> _rtnList = null;
                     try {
@@ -130,7 +130,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentCheckInRankLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentCheckInRankLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -192,7 +191,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentBFSummaryExpLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentBFSummaryExpLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -254,7 +252,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentBFSummaryPointLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentBFSummaryPointLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -316,7 +313,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentCardBalLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentCardBalLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -378,7 +374,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentCommissionLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentCommissionLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -603,7 +598,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentExpenseDetailLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentExpenseDetailLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -727,7 +721,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentSummaryPlaceByCageLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentSummaryPlaceByCageLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -789,7 +782,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentInterest>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentInterest();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -851,7 +843,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentLevelInfoLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentLevelInfoLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -913,7 +904,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentSummaryIOUDtlLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentSummaryIOUDtlLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -975,7 +965,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentMarkerInHKDLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentMarkerInHKDLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1037,7 +1026,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentIOURankLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentIOURankLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1099,7 +1087,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentSummaryIOULst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentSummaryIOULst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1347,7 +1334,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentNetPointInHKDLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentNetPointInHKDLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1409,7 +1395,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentPointLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentPointLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1472,7 +1457,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentPointDtlByMthLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentPointDtlByMthLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1696,7 +1680,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentRollingRankLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentRollingRankLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1757,7 +1740,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentSavingDetailLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentSavingDetailLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1818,7 +1800,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentSMSByPhoneNoBySequenceLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentSMSByPhoneNoBySequenceLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1879,7 +1860,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentSpecDiffCommDetailByTypeLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentSpecDiffCommDetailByTypeLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1940,7 +1920,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentSpecDiffCommissionLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentSpecDiffCommissionLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2014,7 +1993,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentSummaryLst), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content.data.ToList(); } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentSummaryLst), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -2060,7 +2040,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentSummaryDtlLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentSummaryDtlLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2121,7 +2100,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentSummaryInHKDLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentSummaryInHKDLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2182,7 +2160,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentWinlossRankLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentWinlossRankLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2243,7 +2220,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<CHIPIDtlLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new CHIPIDtlLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2304,7 +2280,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<LookUpLangLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new LookUpLangLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2365,7 +2340,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<CompCommDrinkDtlByAgentLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new CompCommDrinkDtlByAgentLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2481,7 +2455,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<FreezeDepositDtlLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new FreezeDepositDtlLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2542,7 +2515,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<FreezeMarkerDtlLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new FreezeMarkerDtlLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2603,7 +2575,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<FreezePenaltySummaryLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new FreezePenaltySummaryLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2719,7 +2690,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<PenaltySummaryLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new PenaltySummaryLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -3461,7 +3431,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<ShareRollingRankLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new ShareRollingRankLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -3522,7 +3491,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentCreditLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentCreditLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -3888,7 +3856,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentRollingByMonthLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentRollingByMonthLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -4068,17 +4035,20 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         if (_rtnList != null) {
                             string _msg = _rtnList.Content.wMessage;
 
-                            if (_msg == "QR code expired" || _msg == "Success") {
+                            if (_msg == "Success") {
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
+                            } else if (_msg != "") {
+                                _t.wRtnMsg = _msg;
+                                _rtnMsg = _msg;
                             } else {
-                                _t.wRtnMsg = "Return null";
-                                _rtnMsg = "Return null";
-                                _rtnList = null;
+                                _t.wRtnMsg = "Unknown";
+                                _rtnMsg = "Unknown";
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentInfoByQRRp), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentInfoByQRRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";

@@ -61,7 +61,6 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                         _rtnList = new List<TG_GetAgentBalLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new TG_GetAgentBalLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -128,7 +127,6 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                         _rtnList = new List<TG_GetRequestIDRemainTime>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new TG_GetRequestIDRemainTime();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);

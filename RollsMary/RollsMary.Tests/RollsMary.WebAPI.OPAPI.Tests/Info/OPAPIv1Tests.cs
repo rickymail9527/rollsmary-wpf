@@ -112,15 +112,16 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object _rtnListfin = null;
                     OPAPI_GetOpsCustBlackListInfo _result = null;
                     List<OPAPI_GetOpsCustBlackListInfo> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetOpsCustBlackListInfo(JsonConvert.DeserializeObject<OPAPI_GetOpsCustBlackListInfoRt>(_t.wInputJson));
+
                         _rtnList = new List<OPAPI_GetOpsCustBlackListInfo>();
                         if (_result != null) {
                             if (_result.wMsg == "") {
-                                _result = new OPAPI_GetOpsCustBlackListInfo();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {

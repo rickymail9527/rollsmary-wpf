@@ -68,7 +68,6 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
                         _rtnList = new List<AgentInfoLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentInfoLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -127,7 +126,6 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
                         _rtnList = new List<LookUpLangLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new LookUpLangLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -186,7 +184,6 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
                         _rtnList = new List<AgentSMSByPhoneNoBySequenceLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new AgentSMSByPhoneNoBySequenceLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);

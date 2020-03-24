@@ -130,7 +130,6 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                         _rtnList = new List<WsMsg>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new WsMsg();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -191,7 +190,6 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                         _rtnList = new List<WsMsg>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new WsMsg();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
