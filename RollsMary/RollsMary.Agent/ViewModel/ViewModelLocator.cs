@@ -106,6 +106,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 SimpleIoc.Default.Register<AgentSMSMessageViewModel>();
                 SimpleIoc.Default.Register<AgentSMSMessageWithTelViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupAgentDtlLogChangeViewModel>();
 
 
             } else {
@@ -182,6 +183,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 SimpleIoc.Default.Register<AgentSMSMessageViewModel>();
                 SimpleIoc.Default.Register<AgentSMSMessageWithTelViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupAgentDtlLogChangeViewModel>();
             }
 
 
@@ -582,6 +584,13 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupAgentDtlLogChangeViewModel PopupAgentDtlLogChangeView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupAgentDtlLogChangeViewModel>(pKey);
+            Popup.PopupAgentDtlLogChangeViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupAgentDtlLogChangeViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
             SimpleIoc.Default.Unregister<AgentDtlViewModel>();
@@ -658,6 +667,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupAgentAccountTypeDtlViewModel>();
             SimpleIoc.Default.Unregister<AgentSMSMessageViewModel>();
             SimpleIoc.Default.Unregister<AgentSMSMessageWithTelViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupAgentDtlLogChangeViewModel>();
         }
     }
 }
