@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Agent.AgentService;
+﻿using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel.UserControls;
@@ -43,16 +42,24 @@ namespace RollsMary.Agent.ViewModel {
 
         #region getters and setters
 
-        private RelayCommand _DateNeverCommand = null;
+        private string _IsDisablePermanent = "N";
+        public string IsDisablePermanent {
+            get { return _IsDisablePermanent; }
+            set {
+                Set(() => IsDisablePermanent, ref _IsDisablePermanent, value);
+                RaisePropertyChanged("IsEnabledProhibitEndDate");
+            }
+        }
 
-        public RelayCommand DateNeverCommand {
+        public bool IsEnabledProhibitEndDate {
             get {
-                if (_DateNeverCommand == null) {
-                    _DateNeverCommand = new RelayCommand(
-                       () => this.OnDateNeverCommand(),
-                      () => true);
+                if (IsDisablePermanent == "Y") {
+                    BlackListResult.ProhibitEndDate = null;
+                    return false;
+                } else {
+                    return true;
                 }
-                return _DateNeverCommand;
+
             }
         }
 
@@ -143,11 +150,6 @@ namespace RollsMary.Agent.ViewModel {
             base.Preload();
         }
 
-
-        private void OnDateNeverCommand() {
-            BlackListResult.ProhibitEndDate = null;
-        }
-
         public override bool Before_SaveCommand() {
             BlackListResult.BlackListType = IsCompBlackList;
             if (IsCompBlackList != "COMP") {
@@ -161,6 +163,9 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             } else if (BlackListResult.BlackListType == "COMP" && BlackListResult.BlackListCompNo == 0) {
                 ShowMessage(DialogType.Caution, Lang.global_msgInfoBlackListCompNo);
+                return false;
+            } else if (IsDisablePermanent == "N" && BlackListResult.ProhibitEndDate == null) {
+                ShowMessage(DialogType.Caution, Lang.global_msgInfoBlackListProhibitEndDate);
                 return false;
             }
 
@@ -190,6 +195,8 @@ namespace RollsMary.Agent.ViewModel {
             GetBlackList_ByRowIDRp _c = await _repository.GetBlackList_ByRowID((ParamIn == null) ? -1 : ((EditAgentMessage)ParamIn).RowId);
             BlackListResult = _c.wLst;
             if (BlackListResult != null) {
+                var _ProhibitEndDate = (BlackListResult.ProhibitEndDate == null) ? "" : ((DateTime)BlackListResult.ProhibitEndDate).ToString(ConstantString.STR_DATE);
+                IsDisablePermanent = (_ProhibitEndDate == ConstantString.STR_VALID_DATE_PERMANENT) ? "Y" : "N";
                 IsCompBlackList = BlackListResult.BlackListType;
                 if (IsCompBlackList != "COMP") {
                     BlackListResult.BlackListCompNo = 0;
@@ -199,6 +206,7 @@ namespace RollsMary.Agent.ViewModel {
 
             } else {
                 IsEnable = true;
+                IsDisablePermanent = "N";
                 BlackListResult = new GetBlackList_ByRowIDResult() {
                     BlackListName = "",
                     BlackListTransliterate = "",
@@ -221,7 +229,7 @@ namespace RollsMary.Agent.ViewModel {
             BlackListResult.UpdDT = DateTime.UtcNow.AddHours(8);
             BlackListResult.CrtTimestamp = DateTime.UtcNow.AddHours(8);
             BlackListResult.BirthDate = BlackListResult.BirthDate;
-            BlackListResult.ProhibitEndDate = (BlackListResult.ProhibitEndDate != null) ? BlackListResult.ProhibitEndDate : Convert.ToDateTime(ConstantString.STR_VALID_DATE_PERMANENT);
+            BlackListResult.ProhibitEndDate = (IsDisablePermanent == "N") ? BlackListResult.ProhibitEndDate : Convert.ToDateTime(ConstantString.STR_VALID_DATE_PERMANENT);
             if ((BlackListResult.RecStatus != 'T' && BlackListResult.RecStatus != 'I') || string.IsNullOrEmpty(BlackListResult.RecStatus.ToString())) {
                 BlackListResult.RecStatus = 'A';
             }

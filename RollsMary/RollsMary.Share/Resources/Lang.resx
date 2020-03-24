@@ -33564,4 +33564,7 @@
 	<data name="wPitTel" xml:space="preserve">
     <value>場面座枱</value>
   </data>  
+  <data name="global_msgInfoBlackListProhibitEndDate" xml:space="preserve">
+    <value>必須輸入禁止期限</value>
+  </data>
 </root>
