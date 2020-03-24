@@ -410,6 +410,9 @@ namespace CRM.Booking.Service {
         GetCashTransferRefund_RefNoRp GetCashTransferRefund_RefNo(GetCashTransferRefund_RefNoRt pRt);
 
         SetCashTransferRefundRp SetCashTransferRefund(SetCashTransferRefundRt pRt);
+
+        SetCashTransferRefundExchangeRp SetCashTransferRefundExchange(SetCashTransferRefundExchangeRt pRt);
+
         #endregion
 
         GetTravelAgencyInvoiceRp GetTravelAgencyInvoice(GetTravelAgencyInvoiceRt pRt);

@@ -1,14 +1,4 @@
-﻿using AcsFabric.Data.Helper;
-using CRM.Data.DataContext.BookingDataContext;
-using CRM.Data.Helpers;
-using CRM.Data.RequestModels.Booking;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
-using StackExchange.Redis;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data.Linq;
@@ -22,6 +12,16 @@ using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
+using AcsFabric.Data.Helper;
+using CRM.Data.DataContext.BookingDataContext;
+using CRM.Data.Helpers;
+using CRM.Data.RequestModels.Booking;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using StackExchange.Redis;
 
 namespace CRM.Data.Infos.Booking {
     public class BookingInfo {
@@ -3799,10 +3799,31 @@ namespace CRM.Data.Infos.Booking {
                 _xml,
                 pRt.bMainCompNo,
                 'Y',
-                pRt.bNonceToken,            
+                pRt.bNonceToken,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
+
+            pMsg = _msg;
+            return _lst;
+        }
+
+        public List<SetCashTransferRefundExchangeResult> SetCashTransferRefundExchange(SetCashTransferRefundExchangeRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetCashTransferRefundExchange(
+               pRt.pRowID,
+               pRt.bMainCompNo,
+               pRt.bMainCageCodeIn,
+               pRt.pCompNo,
+               pRt.bCageCodeIn,
+               'Y',
+               pRt.bNonceToken,
+               pRt.pUpdBy,
+               ref _errCode,
+                ref _msg
+                ), pRt, ref _msg);
 
             pMsg = _msg;
             return _lst;

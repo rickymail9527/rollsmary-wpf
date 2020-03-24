@@ -1,14 +1,14 @@
-﻿using CRM.Data.Infos.Booking;
+﻿using System;
+using System.IO;
+using System.Linq;
+using System.ServiceModel;
+using System.Xml.Serialization;
+using CRM.Data.Infos.Booking;
 using CRM.Data.Infos.Report;
 using CRM.Data.RequestModels.Booking;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Booking;
 using RollsMary.Share.Global.Constants;
-using System;
-using System.IO;
-using System.Linq;
-using System.ServiceModel;
-using System.Xml.Serialization;
 
 namespace CRM.Wcf.Services {
     // NOTE: You can use the "Rename" command on the "Refactor" menu to change the class name "BookingService" in code, svc and config file together.
@@ -2129,6 +2129,18 @@ namespace CRM.Wcf.Services {
             int? _errCode = 0;
 
             _rp.wLst = this.Invoke(_info => _info.SetCashTransferRefund(pRt, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public SetCashTransferRefundExchangeRp SetCashTransferRefundExchange(SetCashTransferRefundExchangeRt pRt) {
+            var _rp = new SetCashTransferRefundExchangeRp();
+            var _msg = string.Empty;
+            int? _errCode = 0;
+
+            _rp.wLst = this.Invoke(_info => _info.SetCashTransferRefundExchange(pRt, ref _errCode, ref _msg), ref _msg);
             _rp.ErrCode = _errCode;
             _rp.msg = _msg;
 

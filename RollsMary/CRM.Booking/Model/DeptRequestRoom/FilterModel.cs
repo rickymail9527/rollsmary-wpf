@@ -1,8 +1,8 @@
-﻿using Microstar.Navigator.MvvmSharp;
-using RollsMary.Share.Models;
-using System;
+﻿using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using Microstar.Navigator.MvvmSharp;
+using RollsMary.Share.Models;
 
 namespace CRM.Booking.Model {
     public class FilterModel : MvvmObserver {

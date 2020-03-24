@@ -13,6 +13,7 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:sdk="clr-namespace:RollsMary.Share.CRM.Controls;assembly=RollsMary.Share"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -22,6 +23,7 @@
     skin:ListViewSkin.ViewportWidth="0"
     Background="White"
     FontSize="14"
+    PopupProxy.IsOpened="False"
     SnapsToDevicePixels="True"
     TextOptions.TextRenderingMode="ClearType"
     mc:Ignorable="d">
@@ -30,6 +32,8 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/CalendarSkin.xaml" />
+                <ResourceDictionary Source="/RollsMary.Base;component/Skins/Buttons.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
@@ -37,9 +41,12 @@
             <!--  Converter  -->
             <converter:InverseBoolConverter x:Key="InverseBooleanConverter" />
             <converter:CalculationConverter x:Key="MinusCalculationConverter" OperatorType="Minus" />
+            <IsNullOrWhiteSpace x:Key="IsNullOrWhiteSpace" />
             <MultiBooleanOperator x:Key="And" Operation="And" />
+            <OptionSuggestionProvider x:Key="OptionSuggestionProvider" OptionType="KeyOrTitle" />
 
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+            <BindingProxy x:Key="PopupProxy" Value="{Binding ElementName=RoomRequest, Path=(PopupProxy.IsOpened), Mode=OneWayToSource}" />
 
             <Style x:Key="CashTransferRefundListBoxStyle" TargetType="{x:Type ListBox}">
                 <Setter Property="IsTabStop" Value="False" />
@@ -90,6 +97,45 @@
                         </Style>
                     </Setter.Value>
                 </Setter>
+            </Style>
+
+            <!--  Process, Confirm, Cancel Button  -->
+            <Style
+                x:Key="ControlButtonStyle"
+                BasedOn="{StaticResource StandardButtonStyle}"
+                TargetType="{x:Type Button}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Setter Property="SnapsToDevicePixels" Value="True" />
+                <Setter Property="UseLayoutRounding" Value="True" />
+                <Style.Triggers>
+                    <!--<Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.5" />
+                    </Trigger>-->
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter Property="RenderTransform">
+                            <Setter.Value>
+                                <ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--  可以選擇DatePicker，根據 IsEditabled、IsEdit狀態設置模板，只有兩者都為True時，才可以Edit  -->
+            <Style
+                x:Key="InputDatePickerStyle"
+                BasedOn="{StaticResource DatePickerStyle}"
+                TargetType="{x:Type DatePicker}">
+                <Setter Property="IsEnabled" Value="False" />
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEdit}" Value="True" />
+                            <Condition Binding="{Binding IsEditabled}" Value="True" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="IsEnabled" Value="True" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
             </Style>
 
             <!--  Filter ListBox  -->
@@ -416,12 +462,12 @@
     <DockPanel>
         <AdornerDecorator>
             <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
-                <!--<b:AdornerBehaviour.ShowAdorner>
+                <b:AdornerBehaviour.ShowAdorner>
                     <MultiBinding Converter="{StaticResource And}">
                         <Binding Path="IsBusy" />
-                        <Binding Path="IsBusy" />
+                        <Binding Path="ShowBusyCtrl" />
                     </MultiBinding>
-                </b:AdornerBehaviour.ShowAdorner>-->
+                </b:AdornerBehaviour.ShowAdorner>
                 <sdk:PageNavigator
                     Height="48"
                     CurrentPageNumber="{Binding PageNum, Mode=TwoWay}"
@@ -488,219 +534,300 @@
                         <ScrollViewer
                             x:Name="BodyViewer"
                             Padding="0,64,10,16"
-                            HorizontalScrollBarVisibility="Disabled"
+                            ScrollViewer.IsDeferredScrollingEnabled="True"
                             ScrollViewerProxy.CanScroll="True"
                             VerticalScrollBarVisibility="{Binding SelectedValue, ConverterParameter=Hotel, Converter={ValueSelector FalseValue=Auto, TrueValue=Disabled}, ElementName=CalendarSwitchButton}">
-                            <Grid>
-                                <DockPanel VerticalAlignment="Top">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Top">
                                     <ListBox
                                         MinHeight="48"
                                         Padding="16,0"
                                         Background="#FFE5E5E5"
                                         BorderBrush="#FFD5D5D6"
                                         BorderThickness="0,0,0,2"
-                                        DockPanel.Dock="Bottom"
                                         ItemsSource="{Binding FilterLst, Mode=OneWay}"
-                                        Style="{StaticResource FilterListBoxStyle}"
-                                        Visibility="{Binding IsFilterExpanded, Converter={ValueToVisibility}, ConverterParameter='True'}">
+                                        Style="{StaticResource FilterListBoxStyle}">
                                         <i:Interaction.Behaviors>
                                             <SortBehavior Direction="Ascending" PropertyName="Sort" />
                                         </i:Interaction.Behaviors>
                                     </ListBox>
-                                </DockPanel>
+                                    <Button
+                                        Width="70"
+                                        Height="26"
+                                        Margin="0,-40,-1700,10"
+                                        Background="{StaticResource Faded_Blue_FF347BCC}"
+                                        Cursor="Hand"
+                                        DockPanel.Dock="Right"
+                                        Style="{StaticResource StandardButtonStyle}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Click">
+                                                <ei:CallMethodAction MethodName="FilterButton_Click" TargetObject="{Binding}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBlock RenderTransformOrigin="0.5,0.5">
+                                            <TextBlock.RenderTransform>
+                                                <TransformGroup>
+                                                    <ScaleTransform />
+                                                    <SkewTransform />
+                                                    <RotateTransform Angle="-0.653" />
+                                                    <TranslateTransform />
+                                                </TransformGroup>
+                                            </TextBlock.RenderTransform>
+                                            <Run
+                                                FontFamily="{IconFontFamily}"
+                                                FontSize="16"
+                                                Text="&#xF70C;" />
+                                            <Run Text="" />
+                                            <Run Text="{x:Static lang:Lang.action_SEARCH_type}" />
+                                        </TextBlock>
+                                    </Button>
+                                </StackPanel>
+
                                 <!--  CashTransferRefundLst  -->
-                                <DockPanel VerticalAlignment="Bottom">
-                                    <ListView
-                                        skin:ListViewSkin.BindingScrollViewer="True"
-                                        ItemsSource="{Binding CashTransferRefundLstData, Mode=OneWay, IsAsync=True}"
-                                        ScrollViewer.HorizontalScrollBarVisibility="Hidden"
-                                        ScrollViewer.IsDeferredScrollingEnabled="True"
-                                        VirtualizingPanel.ScrollUnit="Pixel">
-                                        <ListView.Resources>
-                                            <SolidColorBrush x:Key="SelectedItem_BorderBrush" Color="#FF347BCC" />
-                                            <SolidColorBrush x:Key="SelectedItem_EnabledBackground" Color="#FFBEE2F8" />
-                                            <SolidColorBrush x:Key="SelectedItem_DisableBackground" Color="#20D74153" />
-                                            <SolidColorBrush x:Key="TitleForeground" Color="#FF614A0B" />
-                                            <SolidColorBrush x:Key="TitleBackground" Color="#FFDBF0EC" />
-                                            <SolidColorBrush x:Key="BorderBrush" Color="#FFD5D5D6" />
-                                            <Style TargetType="{x:Type ListViewItem}">
-                                                <Setter Property="Margin" Value="0" />
-                                                <Setter Property="Padding" Value="0" />
-                                                <Setter Property="MinHeight" Value="48" />
-                                                <Setter Property="BorderThickness" Value="0" />
-                                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                            </Style>
-                                        </ListView.Resources>
-                                        <ListView.View>
-                                            <GridView>
-                                                <GridViewColumn Width="140">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Text="{Binding wRefNo}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                    <GridViewColumnHeader
-                                                        SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
-                                                        SortBehavior.SortMethod="Manual"
-                                                        SortBehavior.SortProperty="RefNo">
-                                                        <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtCashTransferRefundRefNo}" />
-                                                    </GridViewColumnHeader>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="140">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock
-                                                                Margin="5,0,0,0"
-                                                                Style="{StaticResource TextStyle_Path}"
-                                                                Text="{Binding wInAgentCode_Display}">
-                                                                <TextBlock.InputBindings>
-                                                                    <MouseBinding
-                                                                        Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}"
-                                                                        CommandParameter="{Binding wInAgentCodeIn}"
-                                                                        MouseAction="LeftClick" />
-                                                                </TextBlock.InputBindings>
-                                                            </TextBlock>
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                    <GridViewColumnHeader
-                                                        SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
-                                                        SortBehavior.SortMethod="Manual"
-                                                        SortBehavior.SortProperty="InAgentCodeIn">
-                                                        <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtAgentCodeInTitle}" />
-                                                    </GridViewColumnHeader>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="140" Header="{x:Static lang:Lang.txtAgentNameTitle}">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Height="32" Text="{Binding wInCName, Mode=OneWay}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="140" Header="{x:Static lang:Lang.txtOutAgentCodeIn}">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock
-                                                                Margin="5,0,0,0"
-                                                                Style="{StaticResource TextStyle_Path}"
-                                                                Text="{Binding wOutAgentCode_Display}">
-                                                                <TextBlock.InputBindings>
-                                                                    <MouseBinding
-                                                                        Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}"
-                                                                        CommandParameter="{Binding wOutAgentCodeIn}"
-                                                                        MouseAction="LeftClick" />
-                                                                </TextBlock.InputBindings>
-                                                            </TextBlock>
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtRollingCenterList_CurrName}">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Height="32" Text="{Binding wCurrCode, Mode=OneWay}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_txtAmount10k}">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Height="32" Text="{Binding wAmount, Mode=OneWay}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_txtTypeCode}">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Height="32" Text="{Binding wType, Mode=OneWay}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.wReason}">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Height="32" Text="{Binding wRemark, Mode=OneWay}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="105">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Text="{Binding wCrtByCName}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                    <GridViewColumnHeader
-                                                        SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
-                                                        SortBehavior.SortMethod="Manual"
-                                                        SortBehavior.SortProperty="CrtByCName">
-                                                        <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtCashTransferRefundCrtBy}" />
-                                                    </GridViewColumnHeader>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="180" Header="{x:Static lang:Lang.wApplyDate}">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Height="32" Text="{Binding wCrtDt, Mode=OneWay}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtCashTransferRelatedRefNo}">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Height="32" Text="{Binding wCashTransferRefNo, Mode=OneWay}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="180" Header="{x:Static lang:Lang.txtCashTransferDebitDt}">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Height="32" Text="{Binding wDebitDt, Mode=OneWay}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="105">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Text="{Binding wStatus}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                    <GridViewColumnHeader
-                                                        SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
-                                                        SortBehavior.SortMethod="Manual"
-                                                        SortBehavior.SortProperty="Status">
-                                                        <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtStatusTitle}" />
-                                                    </GridViewColumnHeader>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="105">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Text="{Binding wUpdByCName}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                    <GridViewColumnHeader
-                                                        SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
-                                                        SortBehavior.SortMethod="Manual"
-                                                        SortBehavior.SortProperty="CrtByCName">
-                                                        <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.global_txtActionCode}" />
-                                                    </GridViewColumnHeader>
-                                                </GridViewColumn>
-                                                <GridViewColumn Width="180" Header="{x:Static lang:Lang.txtUpdt}">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Height="32" Text="{Binding wUpdDt, Mode=OneWay}" />
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                            </GridView>
-                                        </ListView.View>
-                                    </ListView>
-                                </DockPanel>
-                            </Grid>
+                                <ListView
+                                    skin:ListViewSkin.BindingScrollViewer="True"
+                                    DockPanel.Dock="Bottom"
+                                    ItemsSource="{Binding CashTransferRefundLstData, Mode=OneWay, IsAsync=True}"
+                                    ScrollViewer.IsDeferredScrollingEnabled="True"
+                                    VirtualizingPanel.ScrollUnit="Pixel">
+                                    <ListView.Resources>
+                                        <SolidColorBrush x:Key="TitleForeground" Color="Black" />
+                                        <SolidColorBrush x:Key="TitleBackground" Color="#B2C6EFFF" />
+                                        <SolidColorBrush x:Key="BorderBrush" Color="#FF050506" />
+
+                                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                                            <Setter Property="Height" Value="45" />
+                                            <Setter Property="FontWeight" Value="Bold" />
+                                            <Setter Property="Background" Value="{StaticResource TitleBackground}" />
+                                            <Setter Property="Foreground" Value="{StaticResource TitleForeground}" />
+                                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                                        </Style>
+
+                                        <Style TargetType="{x:Type ListViewItem}">
+                                            <Setter Property="Margin" Value="0" />
+                                            <Setter Property="Padding" Value="0" />
+                                            <Setter Property="MinHeight" Value="48" />
+                                            <Setter Property="BorderThickness" Value="0" />
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        </Style>
+                                    </ListView.Resources>
+                                    <ListView.View>
+                                        <GridView>
+                                            <GridViewColumn Width="140">
+                                                <GridViewColumnHeader
+                                                    SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
+                                                    SortBehavior.SortMethod="Manual"
+                                                    SortBehavior.SortProperty="RefNo">
+                                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtCashTransferRefundRefNo}" />
+                                                </GridViewColumnHeader>
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding wRefNo}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="140">
+                                                <GridViewColumnHeader
+                                                    SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
+                                                    SortBehavior.SortMethod="Manual"
+                                                    SortBehavior.SortProperty="InAgentCodeIn">
+                                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtAgentCodeInTitle}" />
+                                                </GridViewColumnHeader>
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock
+                                                            Margin="5,0,0,0"
+                                                            Style="{StaticResource TextStyle_Path}"
+                                                            Text="{Binding wInAgentCode_Display}">
+                                                            <TextBlock.InputBindings>
+                                                                <MouseBinding
+                                                                    Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}"
+                                                                    CommandParameter="{Binding wInAgentCodeIn}"
+                                                                    MouseAction="LeftClick" />
+                                                            </TextBlock.InputBindings>
+                                                        </TextBlock>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="140" Header="{x:Static lang:Lang.txtAgentNameTitle}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Height="19" Text="{Binding wInCName, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="140" Header="{x:Static lang:Lang.txtOutAgentCodeIn}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Height="19" Text="{Binding wOutAgentCode_Display, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtRollingCenterList_CurrName}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Height="19" Text="{Binding wCurrCode, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_txtAmount10k}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Height="19" Text="{Binding wAmount, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_txtTypeCode}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Height="19" Text="{Binding wType, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.wReason}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Height="19" Text="{Binding wRemark, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="105">
+                                                <GridViewColumnHeader
+                                                    SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
+                                                    SortBehavior.SortMethod="Manual"
+                                                    SortBehavior.SortProperty="CrtByCName">
+                                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtCashTransferRefundCrtBy}" />
+                                                </GridViewColumnHeader>
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding wCrtByCName}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="180" Header="{x:Static lang:Lang.wApplyDate}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Height="19" Text="{Binding wCrtDt, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtCashTransferRelatedRefNo}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Height="19" Text="{Binding wCashTransferRefNo, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="180" Header="{x:Static lang:Lang.txtCashTransferDebitDt}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Height="19" Text="{Binding wDebitDt, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="80">
+                                                <GridViewColumnHeader
+                                                    SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
+                                                    SortBehavior.SortMethod="Manual"
+                                                    SortBehavior.SortProperty="Status">
+                                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtStatusTitle}" />
+                                                </GridViewColumnHeader>
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <WrapPanel>
+                                                            <WrapPanel.Resources>
+                                                                <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
+                                                                    <Setter Property="BorderThickness" Value="1" />
+                                                                    <Setter Property="CornerRadius" Value="3" />
+                                                                    <Setter Property="Padding" Value="3" />
+                                                                    <Setter Property="Margin" Value="2,0" />
+                                                                </Style>
+                                                            </WrapPanel.Resources>
+                                                            <Border>
+                                                                <Border.Background>
+                                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                        <GradientStop Offset="0.5" Color="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMCashTransferRefundStatusLst.Options_Color}}" />
+                                                                    </LinearGradientBrush>
+                                                                </Border.Background>
+                                                                <TextBlock Foreground="#FFFFFF" Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMCashTransferRefundStatusLst.Options}}" />
+                                                            </Border>
+                                                        </WrapPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="105">
+                                                <GridViewColumnHeader
+                                                    SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}"
+                                                    SortBehavior.SortMethod="Manual"
+                                                    SortBehavior.SortProperty="CrtByCName">
+                                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.global_txtActionCode}" />
+                                                </GridViewColumnHeader>
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding wUpdByCName}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="180" Header="{x:Static lang:Lang.txtUpdt}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Height="19" Text="{Binding wUpdDt, Mode=OneWay}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Width="300">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                                            <Button
+                                                                Background="Transparent"
+                                                                BorderBrush="Transparent"
+                                                                BorderThickness="0"
+                                                                Command="{Binding Path=DataContext.ProcessRefundCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                CommandParameter="{Binding}"
+                                                                Cursor="Hand"
+                                                                Visibility="{Binding wIsForProcessing, Converter={ValueToVisibility}, ConverterParameter='True'}">
+                                                                <Image Margin="0,0,0,0" Source="/RollsMary.Share;Component/Resources/Images/btn_process.png" />
+                                                            </Button>
+                                                            <Button
+                                                                Background="Transparent"
+                                                                BorderBrush="Transparent"
+                                                                BorderThickness="0"
+                                                                Command="{Binding Path=DataContext.CancelRefundCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                CommandParameter="{Binding}"
+                                                                Cursor="Hand"
+                                                                Visibility="{Binding wHasProcessed, Converter={ValueToVisibility}, ConverterParameter='True'}">
+
+                                                                <Image
+                                                                    Width="28"
+                                                                    Height="28"
+                                                                    Margin="50,0,0,0"
+                                                                    Source="/RollsMary.Share;Component/Resources/Images/btn_cancel.png" />
+                                                            </Button>
+                                                            <Button
+                                                                Background="Transparent"
+                                                                BorderBrush="Transparent"
+                                                                BorderThickness="0"
+                                                                Command="{Binding Path=DataContext.ConfirmRefundCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                CommandParameter="{Binding}"
+                                                                Cursor="Hand"
+                                                                Visibility="{Binding wHasProcessed, Converter={ValueToVisibility}, ConverterParameter='True'}">
+
+                                                                <Image
+                                                                    Width="28"
+                                                                    Height="28"
+                                                                    Margin="-40,0,0,0"
+                                                                    Source="/RollsMary.Share;Component/Resources/Images/btn_complete.png" />
+                                                            </Button>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                        </GridView>
+                                    </ListView.View>
+                                </ListView>
+                            </DockPanel>
                         </ScrollViewer>
-                        <!--<ScrollBar
-                    Grid.Row="1"
-                    Maximum="{Binding ElementName=RoomRequest, Path=(skin:ListViewSkin.ScrollableWidth), Mode=OneWay}"
-                    Minimum="0"
-                    Orientation="Horizontal"
-                    ViewportSize="{Binding ElementName=RoomRequest, Path=(skin:ListViewSkin.ViewportWidth), Mode=OneWay}"
-                    Value="{Binding ElementName=RoomRequest, Path=(skin:ListViewSkin.HorizontalOffset), Mode=TwoWay}" />-->
                     </Grid>
                 </Grid>
             </DockPanel>

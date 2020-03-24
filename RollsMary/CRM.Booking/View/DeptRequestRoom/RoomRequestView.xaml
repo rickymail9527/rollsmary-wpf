@@ -696,6 +696,7 @@
                 Height="26"
                 Margin="0,0,20,0"
                 Background="{StaticResource Faded_Green_FF17B498}"
+                Click="Button_Click"
                 Cursor="Hand"
                 DockPanel.Dock="Right"
                 Style="{StaticResource StandardButtonStyle}">
@@ -707,10 +708,10 @@
                 <TextBlock RenderTransformOrigin="0.5,0.5">
                     <TextBlock.RenderTransform>
                         <TransformGroup>
-                            <ScaleTransform/>
-                            <SkewTransform/>
-                            <RotateTransform Angle="-0.653"/>
-                            <TranslateTransform/>
+                            <ScaleTransform />
+                            <SkewTransform />
+                            <RotateTransform Angle="-0.653" />
+                            <TranslateTransform />
                         </TransformGroup>
                     </TextBlock.RenderTransform>
                     <Run

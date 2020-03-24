@@ -84,6 +84,9 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
+    </Reference>
     <Reference Include="System.Web" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -133,6 +136,7 @@
     <Compile Include="Helper\OptionLst\HotelRoomLst.cs" />
     <Compile Include="Helper\OptionLst\RegionLst.cs" />
     <Compile Include="Helper\OptionLst\RequestRoomDeptLst.cs" />
+    <Compile Include="Helper\OptionLst\CashTransferRefundStatusLst.cs" />
     <Compile Include="Helper\OptionLst\RequestRoomStatusLst.cs" />
     <Compile Include="Helper\OptionLst\DeptRoomStaffLst.cs" />
     <Compile Include="Helper\SerializeLoginInfo.cs" />
@@ -142,6 +146,8 @@
     <Compile Include="Model\DeptRequestRoom\DeptRoomLogModel.cs" />
     <Compile Include="Model\DeptRequestRoom\HotelRoomModel.cs" />
     <Compile Include="Model\DeptRequestRoom\IMChatMessageModel.cs" />
+    <Compile Include="Model\Extend\GetCashTransferRefund_RefNoResult.cs" />
+    <Compile Include="Model\Extend\GetCashTransferRefundLstResult.cs" />
     <Compile Include="Model\PrivatePlaneRouteModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RollingModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RoomRequestModel.cs" />
@@ -786,6 +792,7 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\DataSources\CRM.Master.MasterService.GetChild_ByParentRIDRp.datasource" />
     <None Include="Properties\DataSources\CRM.Master.MasterService.GetCounterRp.datasource" />
     <None Include="Properties\DataSources\CRM.Master.MasterService.GetCRMLookUpRp.datasource" />
@@ -1424,6 +1431,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.SetCashTransferDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.SetCashTransferRefundExchangeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.SetCashTransferRefundRp.datasource">

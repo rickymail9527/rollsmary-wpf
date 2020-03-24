@@ -1,9 +1,9 @@
-﻿using CRM.Data.RequestModels.Booking;
+﻿using System.ServiceModel;
+using System.ServiceModel.Web;
+using CRM.Data.RequestModels.Booking;
 using CRM.Wcf.Behaviors;
 using CRM.Wcf.ResponseModels.Booking;
 using RollsMary.Share.Global.Constants;
-using System.ServiceModel;
-using System.ServiceModel.Web;
 
 namespace CRM.Wcf.Interfaces {
     // NOTE: You can use the "Rename" command on the "Refactor" menu to change the interface name "IBookingService" in both code and config file together.
@@ -976,6 +976,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCashTransferRefund")]
         SetCashTransferRefundRp SetCashTransferRefund(SetCashTransferRefundRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCashTransferRefundExchange")]
+        SetCashTransferRefundExchangeRp SetCashTransferRefundExchange(SetCashTransferRefundExchangeRt pRt);
         #endregion
 
         [OperationInspectorBehavior]

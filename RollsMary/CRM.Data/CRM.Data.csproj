@@ -368,6 +368,7 @@
     <Compile Include="RequestModels\Booking\GetSpaListRt.cs" />
     <Compile Include="RequestModels\Booking\GetTravelPackageTypeLstRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferDtlRt.cs" />
+    <Compile Include="RequestModels\Booking\SetCashTransferRefundExchangeRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferRefundRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptReqRoomLogRt.cs" />
