@@ -639,9 +639,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 修改確認.
         /// </summary>
-        public static string action_LOGCHANGED_type {
+        public static string action_LOGCHANGE_type {
             get {
-                return ResourceManager.GetString("action_LOGCHANGED_type", resourceCulture);
+                return ResourceManager.GetString("action_LOGCHANGE_type", resourceCulture);
             }
         }
         
