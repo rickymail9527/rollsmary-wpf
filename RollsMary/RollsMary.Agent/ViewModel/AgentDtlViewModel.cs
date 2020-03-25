@@ -5827,6 +5827,8 @@ namespace RollsMary.Agent.ViewModel {
                 }
             } else if (pActionType == "LOGCHANGE") {
                 var selectedAreas = OverseasAreaList.Where(x => x.wIsSelected == true);
+                var _orderNumTel = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options.Where(q => q.Key == "TEL_GRP_").FirstOrDefault().KeyID;
+                var _orderNumSMS = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options.Where(q => q.Key == "SMS_GRP_").FirstOrDefault().KeyID;
                 string _bindingSunAppTel = string.Empty;
                 string _newProvince = string.Empty;
                 string _newCity = string.Empty;
@@ -5856,11 +5858,11 @@ namespace RollsMary.Agent.ViewModel {
                     AgentExtResult.wCityDesc = UcNationVM.EnteredCity.wCName;
                 }
                 List<AgentUpdateInfoViewModel> _agentChangedField = new List<AgentUpdateInfoViewModel>();
-                _agentChangedField = CompareTwoModel(AgentDtlResult, AgentDtlResult_ORG);
+                _agentChangedField = CompareTwoModel(AgentDtlResult, AgentDtlResult_ORG, "AgentDtl");
                 List<AgentUpdateInfoViewModel> _agentExtChangedField = new List<AgentUpdateInfoViewModel>();
-                _agentExtChangedField = CompareTwoModel(AgentExtResult, AgentExtResult_ORG);
+                _agentExtChangedField = CompareTwoModel(AgentExtResult, AgentExtResult_ORG, "AgentExt");
                 List<AgentUpdateInfoViewModel> _agentAuthAccessChangedField = new List<AgentUpdateInfoViewModel>();
-                _agentAuthAccessChangedField = CompareTwoModel(AgentAuthAccessResult, AgentAuthAccessResult_ORG);
+                _agentAuthAccessChangedField = CompareTwoModel(AgentAuthAccessResult, AgentAuthAccessResult_ORG, "AgentAuthAccess");
 
                 Cal_UsrSMSTel_ByUser();
                 Cal_UsrSMSTel_ByAgentCodeIn();
@@ -5880,6 +5882,7 @@ namespace RollsMary.Agent.ViewModel {
                             Action = item.RecordState == "I" ? "INSERT" : (item.RecordState == "U" ? "EDIT" : "DELETE"),
                             OldVaue = item.RecordState == "I" ? "" : item.wDialCode + "-" + item.wTel + "(" + _optionList.Title + ")",
                             NewValue = item.RecordState == "I" ? item.wDialCode + "-" + item.wTel + "(" + _optionList.Title + ")" : "",
+                            OrderNum = _orderNumTel,
                         });
                     }
                 }
@@ -5887,12 +5890,14 @@ namespace RollsMary.Agent.ViewModel {
                 if (_usrSMSGroupChangedList.Count() > 0) {
                     foreach (GetUsrSMSGroupSetResult item in _usrSMSGroupChangedList) {
                         var _groupNameDisplay = Share.Global.OptionLst.SMSGroupTypeLst.Options_Agent.Where(q => q.Key == item.wSMSGrp).FirstOrDefault().Title;
+
                         _agentChangedField.Add(new AgentUpdateInfoViewModel {
                             Type = Lang.txtBasicInfo,
                             ObjectName = (item.wOutputType == "APP_UO" ? Lang.txtApp : Lang.global_btnSMS) + "(" + _groupNameDisplay + ")",
                             Action = "EDIT",
                             OldVaue = item.wStatus.ToString() == "A" ? Lang.txtUnChecked : Lang.txtChecked,
                             NewValue = item.wStatus.ToString() == "A" ? Lang.txtChecked : Lang.txtUnChecked,
+                            OrderNum = _orderNumSMS,
                         });
                     }
                 }
@@ -5914,6 +5919,7 @@ namespace RollsMary.Agent.ViewModel {
                             Action = "EDIT",
                             OldVaue = _rec.wStatus == "A" ? Lang.txtUnChecked : Lang.txtChecked,
                             NewValue = _rec.wStatus == "A" ? Lang.txtChecked : Lang.txtUnChecked,
+                            OrderNum = _orderNumSMS,
                         });
                     }
                 }
@@ -5928,11 +5934,12 @@ namespace RollsMary.Agent.ViewModel {
                             Action = "EDIT",
                             OldVaue = _orgItemCRM.wStatus == "A" ? Lang.txtUnChecked : Lang.txtChecked,
                             NewValue = _orgItemCRM.wStatus == "A" ? Lang.txtChecked : Lang.txtUnChecked,
+                            OrderNum = _orderNumSMS,
                         });
                     }
                 }
 
-                CreatePopup(typeof(View.Popup.PopupAgentDtlLogChangeView), ViewModelCode.AGENTLOGCHANGEDTL, new ModelBase() { bData = _agentChangedField }, true);
+                CreatePopup(typeof(View.Popup.PopupAgentDtlLogChangeView), ViewModelCode.AGENTLOGCHANGEDTL, new ModelBase() { bData = _agentChangedField.OrderBy(q => q.OrderNum).ToList() }, true);
             }
             //else if (pParam is EditAgentMessage) {
             //    Messenger.Default.Send<FunctionMessage>(new FunctionMessage() {
@@ -6463,7 +6470,7 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
-        public List<AgentUpdateInfoViewModel> CompareTwoModel(object _new, object _old) {
+        public List<AgentUpdateInfoViewModel> CompareTwoModel(object _new, object _old, string _resultType) {
 
             PropertyInfo[] properties = _new.GetType().GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
             List<AgentUpdateInfoViewModel> _changedField = new List<AgentUpdateInfoViewModel>();
@@ -6578,6 +6585,7 @@ namespace RollsMary.Agent.ViewModel {
                                     Action = "EDIT",
                                     OldVaue = OverseasTimesOthers_ORG,
                                     NewValue = OverseasTimesOthers,
+                                    OrderNum = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name).FirstOrDefault().KeyID,
                                 });
                             }
                             break;
@@ -6606,6 +6614,13 @@ namespace RollsMary.Agent.ViewModel {
                             break;
                     }
                     var _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name).FirstOrDefault();
+                    if (item.Name == "wProvinceDesc" && _resultType == "AgentDtl") {
+                        _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name && q.KeyID == 26).FirstOrDefault();
+                    } else if (item.Name == "wProvinceDesc" && _resultType == "AgentExt") {
+                        _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name && q.KeyID == 34).FirstOrDefault();
+                    } else {
+
+                    }
 
                     if (item.Name == "wRelateAgentCodeIn") {
                         _agentDtlResultNew = _agentDtlResultNew == null ? "" : wRelateAgentCodeDisplay;
@@ -6628,6 +6643,7 @@ namespace RollsMary.Agent.ViewModel {
                                 Action = "EDIT",
                                 OldVaue = _isCheckBoxType ? Lang.txtUnChecked : "",
                                 NewValue = _isCheckBoxType ? ((_agentDtlResultNew.ToString() == "Y" || _agentDtlResultNew.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultNew.ToString(),
+                                OrderNum = _optionList.KeyID,
                             });
                         }
                     } else if (_agentDtlResultNew == null && _agentDtlResultOld != null) {
@@ -6638,6 +6654,7 @@ namespace RollsMary.Agent.ViewModel {
                                 Action = "EDIT",
                                 OldVaue = _isCheckBoxType ? ((_agentDtlResultOld.ToString() == "Y" || _agentDtlResultOld.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultOld.ToString(),
                                 NewValue = _isCheckBoxType ? Lang.txtUnChecked : "",
+                                OrderNum = _optionList.KeyID,
                             });
                         }
                     } else if (_agentDtlResultNew != null && _agentDtlResultOld != null) {
@@ -6648,6 +6665,7 @@ namespace RollsMary.Agent.ViewModel {
                                 Action = "EDIT",
                                 OldVaue = _isCheckBoxType ? ((_agentDtlResultOld.ToString() == "Y" || _agentDtlResultOld.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultOld.ToString(),
                                 NewValue = _isCheckBoxType ? ((_agentDtlResultNew.ToString() == "Y" || _agentDtlResultNew.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultNew.ToString(),
+                                OrderNum = _optionList.KeyID,
                             });
                         }
                     }

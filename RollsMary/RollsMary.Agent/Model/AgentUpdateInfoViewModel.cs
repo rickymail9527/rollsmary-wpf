@@ -5,7 +5,6 @@
         public string Action { get; set; }
         public string OldVaue { get; set; }
         public string NewValue { get; set; }
-
-
+        public long? OrderNum { get; set; }
     }
 }

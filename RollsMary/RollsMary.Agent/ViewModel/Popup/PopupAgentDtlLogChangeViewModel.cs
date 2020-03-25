@@ -80,7 +80,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         public void Submit() {
-            Check_ActionCodeProcess("LOGCHANGED", new EditAgentMessage() { }, ViewModelCode.AGENTLOGCHANGEDTL);
+            Check_ActionCodeProcess("LOGCHANGE", new EditAgentMessage() { }, ViewModelCode.AGENTLOGCHANGEDTL);
 
         }
 
