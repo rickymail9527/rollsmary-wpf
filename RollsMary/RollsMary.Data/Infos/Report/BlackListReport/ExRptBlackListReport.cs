@@ -86,7 +86,12 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["G" + _rowNumStr].Value = item.IDNo;//證件編號
                         _tempWS.Cells["H" + _rowNumStr].Value = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title; ;//黑名單類型
                         _tempWS.Cells["I" + _rowNumStr].Value = item.wCName;//場館
-                        _tempWS.Cells["J" + _rowNumStr].Value = item.ProhibitEndDate == null ? "" : item.ProhibitEndDate.Value.ToString(ConstantString.STR_DATE);//禁止期限
+                        //禁止期限， 2099-12-31顯示爲永久
+                       string _ProhibitEndDateStr = (item.ProhibitEndDate == null) ? "" : ((DateTime)item.ProhibitEndDate).ToString(ConstantString.STR_DATE);
+                        if (_ProhibitEndDateStr != "") {
+                            _ProhibitEndDateStr = (_ProhibitEndDateStr == ConstantString.STR_VALID_DATE_PERMANENT) ? Lang.DatePermanent : _ProhibitEndDateStr;
+                        }
+                        _tempWS.Cells["J" + _rowNumStr].Value = _ProhibitEndDateStr;//禁止期限
                         _tempWS.Cells["K" + _rowNumStr].Value = item.wUpdCName;//經手人
                         _tempWS.Cells["L" + _rowNumStr].Value = item.Remark;//備註
                         _tempWS.Cells["M" + _rowNumStr].Value = item.UpdDT.ToString(ConstantString.STR_DATEMINUTE);  //更新日期 
