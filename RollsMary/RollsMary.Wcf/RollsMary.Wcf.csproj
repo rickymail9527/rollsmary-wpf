@@ -448,6 +448,7 @@
     <Content Include="ExcelTemplate\RptAgentAccTypeGUpDownLevel.xlsx" />
     <Content Include="ExcelTemplate\RptSplitIOUPenaltyStatus.xlsx" />
     <Content Include="ExcelTemplate\RptMDAgentDetailInfo.xlsx" />
+    <Content Include="ExcelTemplate\RptBlackList.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
