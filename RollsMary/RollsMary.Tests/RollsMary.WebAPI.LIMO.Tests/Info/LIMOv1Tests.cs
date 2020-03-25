@@ -120,8 +120,11 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_CustomerDailyRollingList _result = null;
                     List<LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetCustomerDailyRolling(JsonConvert.DeserializeObject<LIMO_GetCustomerDailyRollingRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            LIMO_GetCustomerDailyRollingRt _rt = JsonConvert.DeserializeObject<LIMO_GetCustomerDailyRollingRt>(_t.wInputJson);                         
+                            _rt.StartDatetime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
+                            _result = __info.GetCustomerDailyRolling(_rt);
+                        }
 
                         if (_result != null) {
                             if (_result.wMsg != "") {

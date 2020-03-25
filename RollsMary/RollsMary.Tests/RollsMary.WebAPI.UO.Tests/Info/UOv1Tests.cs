@@ -2291,17 +2291,16 @@ namespace RollsMary.WebAPI.UO.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     SubAgentInfoSummaryLst _result = null;
-                    List<SubAgentInfoSummaryLst> _rtnList = null;
+                    object _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetSubAgentInfoSummary(_t.wInputJson);
-                        _rtnList = new List<SubAgentInfoSummaryLst>();
+                                               
                         if (_result != null) {
-                            if (_result.wSuccess == true) {
-                                _result = new SubAgentInfoSummaryLst();
+                            if (_result.wSuccess == true) {                                
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
-                                _rtnList.Add(_result);
+                                _rtnList = _result;                               
                             } else if (_result.wMsg != null) {
                                 _t.wRtnMsg = _result.wMsg;
                                 _rtnMsg = _result.wMsg;

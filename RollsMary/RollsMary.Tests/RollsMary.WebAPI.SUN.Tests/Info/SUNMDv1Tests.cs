@@ -1383,24 +1383,26 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnListfin = null;
-                    JsonResult<GetRptRollingSumRp> _rtnList = null;
+                    //object _rtnListfin = null;
+                    object _rtnList = null;
+                    JsonResult<GetRptRollingSumRp> _rtnLst = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRptRollingSum(JsonConvert.DeserializeObject<GetRptRollingSumRt>(_t.wInputJson));
+                            _rtnLst = __info.GetRptRollingSum(JsonConvert.DeserializeObject<GetRptRollingSumRt>(_t.wInputJson));
 
-                        if (_rtnList != null) {
-                            if (_rtnList.Content.wCode == 0) {
+                        if (_rtnLst != null) {
+                            if (_rtnLst.Content.wCode == 0) {                                
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
-                            } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
-                                _rtnMsg = _rtnList.Content.wMessage;
-                                _rtnList = null;
+                                _rtnList = _rtnLst.Content.wLst;
+                            } else if (_rtnLst.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnLst.Content.wMessage;
+                                _rtnMsg = _rtnLst.Content.wMessage;
+                                _rtnLst = null;
                             } else {
                                 _t.wRtnMsg = "Wrong Parameter";
                                 _rtnMsg = "Wrong Parameter";
-                                _rtnList = null;
+                                _rtnLst = null;
                             }
                         }
 
