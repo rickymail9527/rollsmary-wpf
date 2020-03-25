@@ -4476,10 +4476,11 @@ namespace RollsMary.Agent.ViewModel {
             //    (LoginInfo.wDept == "DEVELOP" && AgentDtlResult.wAuthIdentity == "MDBOSS")) {
             else {
 
-
-                //Cal_UsrSMSTel_ByUser();
-                //Cal_UsrSMSTel_ByAgentCodeIn();
-                //Fill_SMSTel();
+                if (__isNew) {
+                    Cal_UsrSMSTel_ByUser();
+                    Cal_UsrSMSTel_ByAgentCodeIn();
+                    Fill_SMSTel();
+                }
 
                 // SaveCommand.RaiseCanExecuteChanged();
                 var selectedAreas = OverseasAreaList.Where(x => x.wIsSelected == true);
@@ -6466,7 +6467,6 @@ namespace RollsMary.Agent.ViewModel {
 
             PropertyInfo[] properties = _new.GetType().GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
             List<AgentUpdateInfoViewModel> _changedField = new List<AgentUpdateInfoViewModel>();
-            List<string> _ignoreList = new List<string>() { "wSMSTel", "wProvince", "wPlaceOfIssue", "wNationality", "wProvinceCode", "wProvince", "wCounty", "wCountyCode", "wCity", "wCityCode", "wCountry" };
             List<string> _checkBoxList = new List<string>() { "wSmallAmount","wIsManualAgentType","wIsBindingMobileSunApps","wIsNameCardProvided","wExpTerminate","wOverseasVIPExp",
                                                               "wOverseasVIPExp","wRollSMSUnderAgent","wLabelCashSecretPlay","wLabelCreditSecretPlay","wLabelIsFreeMargin","wIsExtGrp",
                                                               "wStoreLock","wStoreNoInt","wNoIVR","wStoreNegative","wInternalUse","wIsActivatePoker","wIsInsurePoker","wIsPokerMNotic","wExcludePokerComm","wIsSupremacy",
