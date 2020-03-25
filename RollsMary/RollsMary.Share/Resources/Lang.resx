@@ -33567,4 +33567,34 @@
   <data name="global_msgInfoBlackListProhibitEndDate" xml:space="preserve">
     <value>必須輸入禁止期限</value>
   </data>
+  <data name="txtOldSetting" xml:space="preserve">
+    <value>舊設定</value>
+  </data>
+  <data name="txtNewSetting" xml:space="preserve">
+    <value>新設定</value>
+  </data>
+  <data name="txtAgentDtlUpdateType" xml:space="preserve">
+    <value>增/刪/改</value>
+  </data>
+  <data name="txtAgentDtlUpdateType_Insert" xml:space="preserve">
+    <value>增</value>
+  </data>
+  <data name="txtAgentDtlUpdateType_Delete" xml:space="preserve">
+    <value>刪</value>
+  </data>
+  <data name="txtAgentDtlUpdateType_Edit" xml:space="preserve">
+    <value>改</value>
+  </data>
+  <data name="txtChecked" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="txtUnChecked" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="action_LOGCHANGE_type" xml:space="preserve">
+    <value>修改確認</value>
+  </data>
+  <data name="typeAGENTLOGCHANGEDTL_Core" xml:space="preserve">
+    <value>修改確認版面</value>
+  </data>
 </root>

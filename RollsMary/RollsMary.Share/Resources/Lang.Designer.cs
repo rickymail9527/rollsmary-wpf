@@ -646,6 +646,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 修改確認.
+        /// </summary>
+        public static string action_LOGCHANGE_type {
+            get {
+                return ResourceManager.GetString("action_LOGCHANGE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 登入.
         /// </summary>
         public static string action_LOGIN_type {
@@ -19888,6 +19897,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 增/刪/改.
+        /// </summary>
+        public static string txtAgentDtlUpdateType {
+            get {
+                return ResourceManager.GetString("txtAgentDtlUpdateType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 刪.
+        /// </summary>
+        public static string txtAgentDtlUpdateType_Delete {
+            get {
+                return ResourceManager.GetString("txtAgentDtlUpdateType_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 改.
+        /// </summary>
+        public static string txtAgentDtlUpdateType_Edit {
+            get {
+                return ResourceManager.GetString("txtAgentDtlUpdateType_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 增.
+        /// </summary>
+        public static string txtAgentDtlUpdateType_Insert {
+            get {
+                return ResourceManager.GetString("txtAgentDtlUpdateType_Insert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 消費批額.
         /// </summary>
         public static string txtAgentExpCredit {
@@ -25882,6 +25927,15 @@ namespace RollsMary.Share.Resources {
         public static string txtChartPieAgentCreditTran {
             get {
                 return ResourceManager.GetString("txtChartPieAgentCreditTran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開.
+        /// </summary>
+        public static string txtChecked {
+            get {
+                return ResourceManager.GetString("txtChecked", resourceCulture);
             }
         }
         
@@ -45529,6 +45583,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新設定.
+        /// </summary>
+        public static string txtNewSetting {
+            get {
+                return ResourceManager.GetString("txtNewSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新德州撲克上線戶口.
         /// </summary>
         public static string txtNewUpLvlPokerAgentCode {
@@ -46659,6 +46722,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOldCredit {
             get {
                 return ResourceManager.GetString("txtOldCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 舊設定.
+        /// </summary>
+        public static string txtOldSetting {
+            get {
+                return ResourceManager.GetString("txtOldSetting", resourceCulture);
             }
         }
         
@@ -65758,6 +65830,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 關.
+        /// </summary>
+        public static string txtUnChecked {
+            get {
+                return ResourceManager.GetString("txtUnChecked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不通用.
         /// </summary>
         public static string txtUnCommon {
@@ -69194,6 +69275,15 @@ namespace RollsMary.Share.Resources {
         public static string typeAGENTLOCKRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typeAGENTLOCKRPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 修改確認版面.
+        /// </summary>
+        public static string typeAGENTLOGCHANGEDTL_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTLOGCHANGEDTL_Core", resourceCulture);
             }
         }
         
