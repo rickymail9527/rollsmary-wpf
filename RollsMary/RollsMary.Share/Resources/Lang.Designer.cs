@@ -5497,6 +5497,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 必須輸入禁止期限.
+        /// </summary>
+        public static string global_msgInfoBlackListProhibitEndDate {
+            get {
+                return ResourceManager.GetString("global_msgInfoBlackListProhibitEndDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 必須輸入黑名單類型.
         /// </summary>
         public static string global_msgInfoBlackListType {

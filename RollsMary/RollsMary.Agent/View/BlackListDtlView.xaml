@@ -76,24 +76,28 @@
                             </ComboBox.SelectedValue>
                         </ComboBox>
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" >
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.ProhibitEndDate}" />
-                        <DatePicker Style="{StaticResource DatePickerStyle}">
+                        <DatePicker Style="{StaticResource DatePickerStyle}" IsEnabled="{Binding IsEnabledProhibitEndDate}">
                             <DatePicker.SelectedDate>
                                 <Binding  Mode="TwoWay" NotifyOnValidationError="True"  Path="BlackListResult.ProhibitEndDate" ValidatesOnExceptions="True" />
                             </DatePicker.SelectedDate>
                         </DatePicker>
-                        <Button
-                           x:Name="btnNever"
-                           Width="65"
-                           Margin="0,0,3,0"
-                           HorizontalAlignment="Right"
-                           Command="{Binding DateNeverCommand}"
-                           Content="{x:Static lang:Lang.txtDisablePermanent}" />
+                        <CheckBox
+                             VerticalAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Content="{x:Static lang:Lang.txtDisablePermanent}">
+                            <CheckBox.IsChecked>
+                                <Binding
+                                    Converter="{StaticResource CheckBoxValConverter}"
+                                    Mode="TwoWay"
+                                    NotifyOnValidationError="True"
+                                    Path="IsDisablePermanent"
+                                    ValidatesOnExceptions="True" />
+                            </CheckBox.IsChecked>
+                        </CheckBox>
                     </StackPanel>
-
-
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" >
                         <TextBlock Text="{x:Static lang:Lang.RecStatus}" Style="{StaticResource LabelStyle}"/>
                         <ComboBox x:Name="bStatus" ItemsSource="{x:Static opt:ActiveStatusLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="120" IsEnabled="True">
                             <ComboBox.SelectedValue>
