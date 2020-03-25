@@ -637,6 +637,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 修改確認.
+        /// </summary>
+        public static string action_LOGCHANGED_type {
+            get {
+                return ResourceManager.GetString("action_LOGCHANGED_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 登入.
         /// </summary>
         public static string action_LOGIN_type {
@@ -69221,6 +69230,15 @@ namespace RollsMary.Share.Resources {
         public static string typeAGENTLOCKRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typeAGENTLOCKRPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 修改確認版面.
+        /// </summary>
+        public static string typeAGENTLOGCHANGEDTL_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTLOGCHANGEDTL_Core", resourceCulture);
             }
         }
         

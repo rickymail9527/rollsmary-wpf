@@ -33572,4 +33572,10 @@
   <data name="txtUnChecked" xml:space="preserve">
     <value>關</value>
   </data>
+  <data name="action_LOGCHANGED_type" xml:space="preserve">
+    <value>修改確認</value>
+  </data>
+  <data name="typeAGENTLOGCHANGEDTL_Core" xml:space="preserve">
+    <value>修改確認版面</value>
+  </data>
 </root>
