@@ -5859,6 +5859,7 @@ namespace RollsMary.Agent.ViewModel {
                 var selectedAreas = OverseasAreaList.Where(x => x.wIsSelected == true);
                 var _orderNumTel = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options.Where(q => q.Key == "TEL_GRP_").FirstOrDefault().KeyID;
                 var _orderNumSMS = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options.Where(q => q.Key == "SMS_GRP_").FirstOrDefault().KeyID;
+                var _orderNumRelation = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options.Where(q => q.Key == "wRelation").FirstOrDefault().KeyID;
                 string _bindingSunAppTel = string.Empty;
                 string _newProvince = string.Empty;
                 string _newCity = string.Empty;
@@ -5967,6 +5968,19 @@ namespace RollsMary.Agent.ViewModel {
                             OrderNum = _orderNumSMS,
                         });
                     }
+                }
+
+                bool _relation = !String.IsNullOrEmpty(AgentDtlResult.wRelation) || !String.IsNullOrEmpty(AgentDtlResult.wRelativeName) || !String.IsNullOrEmpty(AgentDtlResult.wRelativeDepartment);
+                bool _relation_ORG = !String.IsNullOrEmpty(AgentDtlResult_ORG.wRelation) || !String.IsNullOrEmpty(AgentDtlResult_ORG.wRelativeName) || !String.IsNullOrEmpty(AgentDtlResult_ORG.wRelativeDepartment);
+                if (_relation != _relation_ORG) {
+                    _agentChangedField.Add(new AgentUpdateInfoViewModel {
+                        Type = Lang.txtOther,
+                        ObjectName = Lang.txtRelativesEmployedBySuncityGroup,
+                        Action = "EDIT",
+                        OldVaue = _relation_ORG ? Lang.txtStatusYes : Lang.txtStatusNo,
+                        NewValue = _relation ? Lang.txtStatusYes : Lang.txtStatusNo,
+                        OrderNum = _orderNumRelation,
+                    });
                 }
 
                 CreatePopup(typeof(View.Popup.PopupAgentDtlLogChangeView), ViewModelCode.AGENTLOGCHANGEDTL, new ModelBase() { bData = _agentChangedField.OrderBy(q => q.OrderNum).ToList() }, true);
@@ -6630,12 +6644,15 @@ namespace RollsMary.Agent.ViewModel {
                                                               "wAu_Charged_Car","wAu_Place_Expense_Cate_F","wAu_Signthe_Bill","wAu_Boat","wAu_Show_Ticket","wAu_Ticket","wAu_Flight","Au_Private_Plane_Booking",
                                                               "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark"
             };
+            List<string> _dateTypeList = new List<string>() { "wCreateDate", "wShareJoinDate", "wBirthDate", "wTerminateDate", "wPassptExpiry", "wExpireDatetime" };
             bool _isCheckBoxType = false;
+            bool _isDateTimeType = false;
             var _agentDtlFieldNameOptLst = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options;
 
             foreach (System.Reflection.PropertyInfo item in properties) {
                 if (_agentDtlFieldNameOptLst.Where(q => q.Key == item.Name).Count() > 0) {
                     _isCheckBoxType = _checkBoxList.Contains(item.Name);
+                    _isDateTimeType = _dateTypeList.Contains(item.Name);
                     object _agentDtlResultNew = item.GetValue(_new, null);
                     object _agentDtlResultOld = item.GetValue(_old, null);
                     if (_agentDtlResultNew != null) {
@@ -6742,11 +6759,10 @@ namespace RollsMary.Agent.ViewModel {
                             _agentDtlResultNew = _agentDtlResultNew == null ? "" : OverseasFrequencyList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
                             _agentDtlResultOld = _agentDtlResultOld == null ? "" : OverseasFrequencyList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
                             break;
-                        case "wRelation":
-
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.TrueFalseOptLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.TrueFalseOptLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
-                            break;
+                        //case "wRelation":
+                        //    _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.TrueFalseOptLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
+                        //    _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.TrueFalseOptLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
+                        //    break;
                         case "wTelebetCurrCode":
                             _agentDtlResultNew = _agentDtlResultNew == null ? "" : _agentDtlResultNew == null ? "" : CurrCodeSource.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
                             _agentDtlResultOld = _agentDtlResultOld == null ? "" : CurrCodeSource.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
@@ -6762,6 +6778,11 @@ namespace RollsMary.Agent.ViewModel {
                         default:
                             break;
                     }
+                    if (_isDateTimeType) {
+                        _agentDtlResultNew = _agentDtlResultNew == null ? "" : DateTime.Parse(_agentDtlResultNew.ToString()).ToString("yyyy/MM/dd");
+                        _agentDtlResultOld = _agentDtlResultOld == null ? "" : DateTime.Parse(_agentDtlResultOld.ToString()).ToString("yyyy/MM/dd");
+                    }
+
                     var _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name).FirstOrDefault();
                     if (item.Name == "wProvinceDesc" && _resultType == "AgentDtl") {
                         _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name && q.KeyID == 26).FirstOrDefault();
