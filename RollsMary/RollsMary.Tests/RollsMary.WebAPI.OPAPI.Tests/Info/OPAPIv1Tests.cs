@@ -177,7 +177,6 @@ namespace RollsMary.WebAPI.OPAPI.Info.Tests {
                         _rtnList = new List<OperateTableHisList>();
                         if (_result != null) {
                             if (_result.wMsg == "") {
-                                _result = new OperateTableHisList();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                             } else {
