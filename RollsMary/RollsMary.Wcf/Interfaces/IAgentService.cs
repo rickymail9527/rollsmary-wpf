@@ -1253,7 +1253,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentTypeLabelElite")]
         GetAgentTypeLabelEliteRp GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt);
-    
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummaryProfileNotifyByAgentCodeIn")]
@@ -1287,6 +1287,16 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CheckAgentIsCategoryInActiveWhiteList")]
         CheckAgentIsCategoryInActiveWhiteListRp CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListInfoByMatchKey")]
+        GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByCategoryType")]
+        GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pRt);
 
     }
 }

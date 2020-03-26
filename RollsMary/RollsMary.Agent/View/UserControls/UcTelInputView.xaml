@@ -47,13 +47,13 @@
                                         <ComboBox
                                             DisplayMemberPath="Title"
                                             ItemsSource="{x:Static opt:TelTypeLst.Options}"
-                                            SelectedValue="{Binding wSMSGrp}"
+                                            SelectedValue="{Binding wSMSGrpDisplay}"
                                             SelectedValuePath="Key"
                                             Visibility="{Binding wType, Converter={converter:ComparisonToValueConverter CompareType=Contains, TrueValue={x:Static Visibility.Visible}, FalseValue={x:Static Visibility.Collapsed}, NullEmptyValue={x:Static Visibility.Visible}}, ConverterParameter=AGENT|STORE}" />
                                         <ComboBox
                                             DisplayMemberPath="Title"
                                             ItemsSource="{x:Static opt:AuthTelTypeLst.Options}"
-                                            SelectedValue="{Binding wSMSGrp}"
+                                            SelectedValue="{Binding wSMSGrpDisplay}"
                                             SelectedValuePath="Key"
                                             Visibility="{Binding wType, Converter={converter:ComparisonToValueConverter CompareType=Contains, TrueValue={x:Static Visibility.Visible}, FalseValue={x:Static Visibility.Collapsed}, NullEmptyValue={x:Static Visibility.Visible}}, ConverterParameter=AUTH}" />
                                     </StackPanel>
@@ -80,7 +80,7 @@
                                     <CheckBox
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        IsChecked="{Binding wIsIVR, Converter={StaticResource CheckBoxValConverter}}" />
+                                        IsChecked="{Binding TEL_GRP_TEL, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -90,7 +90,8 @@
                                     <CheckBox
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        IsChecked="{Binding wSunBinding, Converter={StaticResource CheckBoxValConverter}}" />
+                                        IsChecked="{Binding TEL_GRP_APP, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}"
+                                        IsEnabled="{Binding TEL_GRP_OTHERS, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_TTrue}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
