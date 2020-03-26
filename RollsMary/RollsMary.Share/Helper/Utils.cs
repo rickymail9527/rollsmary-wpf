@@ -1929,5 +1929,9 @@ namespace RollsMary.Share {
             //}
         }
 
+        public static string ToSMSLvl3Tag(this string str, string format = "<wtxt{0}>") {
+            return string.Format(format, str);
+        }
+
     }
 }

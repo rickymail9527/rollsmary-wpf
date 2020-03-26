@@ -30,10 +30,10 @@ namespace SMSEngine {
             Func<decimal, string> formatAmtWithString = SCalc.formatAmtWithString;
             Func<decimal, string> formatHKGAmtWithString = SCalc.formatHKGAmtWithString;
             Func<string, string> CurruncyToLangStr = SCalc.CurruncyToLangStr;
-            Func<string, string,string> ConvertUsrID = SCalc.ConvertUsrID;
+            Func<string, string, string> ConvertUsrID = SCalc.ConvertUsrID;
             Func<DateTime, string, string, string> ConvertDateFormat = SCalc.ConvertDateFormat;
             Func<string, string, string> ConvertIOUReturnType = SCalc.ConvertIOUReturnType;
-            Func<string,string> ConvertIOUReturnLst = SCalc.ConvertIOUReturnLst;
+            Func<string, string> ConvertIOUReturnLst = SCalc.ConvertIOUReturnLst;
             Func<string, string> ConvertIOUReturnLstHKG = SCalc.ConvertIOUReturnLstHKG;
 
             return new Dictionary<string, Delegate>() {
@@ -59,8 +59,8 @@ namespace SMSEngine {
                 {"AsInt", AsInt},
                 {"AsDecimal", AsDecimal},
                 {"AsDateTime", AsDateTime},
-                { "ConvertIOUReturnLst",ConvertIOUReturnLst},
-                { "ConvertIOUReturnLstHKG",ConvertIOUReturnLstHKG}
+                {"ConvertIOUReturnLst", ConvertIOUReturnLst},
+                {"ConvertIOUReturnLstHKG", ConvertIOUReturnLstHKG}
             };
         }
 
@@ -92,8 +92,7 @@ namespace SMSEngine {
                 var matchTemplateList = TemplateTypeExpand(dv2.wTemplateType);
                 if (!dv2.wRecipientType.HasValue) {
                     throw new ArgumentNullException("column: wRecipientType, RowId:" + dv2.RowID);
-                }
-                else {
+                } else {
                     ptl2List.AddRange(matchTemplateList.Select(r => new SMSStage2Model() {
                         RowID = dv2.RowID,
                         wLang = dv2.wLang,
@@ -144,8 +143,7 @@ namespace SMSEngine {
                     }
                     var paramsList2 = pData.Select(r => new Parameter(r.Key, r.Value)).ToArray();
                     result = interpreter.Eval(pExpression, paramsList2);
-                }
-                catch (Exception _ex) {
+                } catch (Exception _ex) {
                     throw _ex;
                 }
             }
@@ -195,21 +193,18 @@ namespace SMSEngine {
             List<TemplateType> templateTypeList = new List<TemplateType>();
             if (pStr == "GLOBAL" || string.IsNullOrWhiteSpace(pStr)) {
                 templateTypeList.Add(TemplateType.GLOBAL);
-            }
-            else {
+            } else {
                 if (__TemplateStartWithList == null) {
                     __TemplateStartWithList = Enum.GetNames(typeof(TemplateType)).ToList();
                 }
                 if (GeneralTemplateCategoryList.Contains(pStr)) {
                     templateTypeList = __TemplateStartWithList.Where(r => r.StartsWith(pStr)).Select(r => (TemplateType)Enum.Parse(typeof(TemplateType), r)).ToList();
-                }
-                else {
+                } else {
                     TemplateType type1;
                     bool isSuccess = Enum.TryParse<TemplateType>(pStr, out type1);
                     if (isSuccess) {
                         templateTypeList.Add(type1);
-                    }
-                    else {
+                    } else {
                         //failed
                         Debug.WriteLine("TemplateTypeExpand: Error TemplateType " + pStr);
                     }
@@ -238,8 +233,7 @@ namespace SMSEngine {
 
             if (!string.IsNullOrEmpty(midstr) && !string.IsNullOrEmpty(endstr)) {
                 result = "globalvar.GlobalSet(\"" + midstr + "\", " + endstr + ")";
-            }
-            else {
+            } else {
                 result = pStr;
             }
             return result;

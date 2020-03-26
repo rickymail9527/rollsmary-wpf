@@ -2,6 +2,7 @@
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -71,9 +72,9 @@ namespace RollsMary.Share.Models.SMS {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
                     if (wStoreAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey.ToSMSLvl3Tag();
                     else if (wStoreAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey.ToSMSLvl3Tag();
                 }
                 //轉換
                 //foreach (string currKey in wStoreChangeAmtDict.Keys) {
@@ -483,11 +484,11 @@ namespace RollsMary.Share.Models.SMS {
                                 }
                                 //<wtxtRtnPanaltyAmt>
                                 if (result.wAmount > 0 || result.wAmount * -1 > 0) {
-                                    _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + result.wCurrCode + ": " + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(result.wAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'));
+                                    _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + result.wCurrCode.ToSMSLvl3Tag() + "：" + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(result.wAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'));
                                     _rtnIOUCount++;
                                 }
                                 if (result.wPenaltyRtnAmount > 0 || result.wPenaltyRtnAmount * -1 > 0) {
-                                    _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + (result.wCurrCode + ": " + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(result.wPenaltyRtnAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')));
+                                    _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + (result.wCurrCode.ToSMSLvl3Tag() + "：" + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(result.wPenaltyRtnAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')));
                                     _rtnPenaltyCount++;
                                 }
                             } else {
@@ -499,7 +500,7 @@ namespace RollsMary.Share.Models.SMS {
                         _rtn += string.IsNullOrEmpty(_rtnIOU) ? "" : ("\r\n" + _rtnIOU);
                         _rtn += (string.IsNullOrEmpty(_rtnPenalty) ? "" : ((string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + "<wtxtRtnPanaltyAmt>" + "\r\n" + _rtnPenalty));
                         if (_iouAmount != decimal.Zero) {
-                            _rtn += ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + "<wtxtWithdrawM>: " + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(_iouAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currCode;
+                            _rtn += ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + "<wtxtWithdrawM>：" + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(_iouAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currCode;
                         }
                     }
                 }
@@ -528,9 +529,9 @@ namespace RollsMary.Share.Models.SMS {
                     }
                     if (_multiStoreAmountLst.Count > 0) {
                         string _msgStoretttl = "";
-                        foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
+                        foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
                             //_rtn = "<wtxt" + _multiStoretotalAmt.wCurrCode + ">" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                            _rtn += (string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + _multiStoretotalAmt.wCurrCode + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                            _rtn += (string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + _multiStoretotalAmt.wCurrCode.ToSMSLvl3Tag() + "：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                         }
                     }
                 }
