@@ -4305,6 +4305,10 @@ namespace RollsMary.Agent.ViewModel {
             // IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "CHK_AGENTCODE" && x.wCode == "V"));
 
             List<string> _areasList = (AgentDtlResult.wOverseasArea ?? "").Split(',').ToList();
+            foreach (mLookupModel _lu in OverseasAreaList) {
+                _lu.wIsSelected = false;
+            }
+
             foreach (string _a in _areasList) {
                 foreach (mLookupModel _lu in OverseasAreaList) {
                     if (_a.Contains("OTHERS")) {
@@ -6650,195 +6654,205 @@ namespace RollsMary.Agent.ViewModel {
             var _agentDtlFieldNameOptLst = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options;
 
             foreach (System.Reflection.PropertyInfo item in properties) {
-                if (_agentDtlFieldNameOptLst.Where(q => q.Key == item.Name).Count() > 0) {
-                    _isCheckBoxType = _checkBoxList.Contains(item.Name);
-                    _isDateTimeType = _dateTypeList.Contains(item.Name);
-                    object _agentDtlResultNew = item.GetValue(_new, null);
-                    object _agentDtlResultOld = item.GetValue(_old, null);
-                    if (_agentDtlResultNew != null) {
-                        if (_agentDtlResultNew.ToString() == "") {
-                            _agentDtlResultNew = null;
+                try {
+                    if (_agentDtlFieldNameOptLst.Where(q => q.Key == item.Name).Count() > 0) {
+                        _isCheckBoxType = _checkBoxList.Contains(item.Name);
+                        _isDateTimeType = _dateTypeList.Contains(item.Name);
+                        object _agentDtlResultNew = item.GetValue(_new, null);
+                        object _agentDtlResultOld = item.GetValue(_old, null);
+                        if (_agentDtlResultNew != null) {
+                            if (_agentDtlResultNew.ToString() == "") {
+                                _agentDtlResultNew = null;
+                            }
                         }
-                    }
-                    if (_agentDtlResultOld != null) {
-                        if (_agentDtlResultOld.ToString() == "") {
-                            _agentDtlResultOld = null;
+                        if (_agentDtlResultOld != null) {
+                            if (_agentDtlResultOld.ToString() == "") {
+                                _agentDtlResultOld = null;
+                            }
                         }
-                    }
-                    switch (item.Name) {
-                        case "wSex":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.SexOptLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.SexOptLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
-                            break;
+                        switch (item.Name) {
+                            case "wSex":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.SexOptLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.SexOptLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
+                                break;
 
-                        case "wAgentType":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : AgentTypeList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : AgentTypeList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
-                            break;
-                        case "wLevelType":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : AgentLevelList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : AgentLevelList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
-                            break;
-                        case "wAcctType":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : AgentAcctTypeList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : AgentAcctTypeList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
-                            break;
-                        case "wAppliedBy":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : AgentAppliedByList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : AgentAppliedByList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
-                            break;
-                        case "wLang1":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : AgentLangList.Where(q => q.wLangCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wCName;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : AgentLangList.Where(q => q.wLangCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wCName;
-                            break;
-                        //case "wAccountType":
-                        //    _agentDtlResultNew = AgentAccountTypeLst.Where(q => q.Key == (_agentDtlResultNew.ToString() ?? "")).FirstOrDefault().Title;
-                        //    _agentDtlResultOld = AgentAccountTypeLst.Where(q => q.Key == (_agentDtlResultOld.ToString() ?? "")).FirstOrDefault().Title;
-                        //    break;
-                        case "wWrittenLang":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : WrittenLangList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : WrittenLangList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
-                            break;
-                        case "wContactMethod":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : ContactMethodList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : ContactMethodList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
-                            break;
-                        case "wStatus":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.AgentStatusLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.AgentStatusLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
-                            break;
-                        case "wIDType":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.IDTypeOptionLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.IDTypeOptionLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
-                            break;
-                        case "wOverseasArea":
-                            List<string> _areasListNew = (_agentDtlResultNew.ToString()).Split(',').ToList();
-                            List<string> _areasListOld = (_agentDtlResultOld.ToString()).Split(',').ToList();
-                            if (!string.IsNullOrEmpty(_agentDtlResultNew.ToString())) {
-                                for (int i = 0; i < _areasListNew.Count(); i++) {
-                                    if (_areasListNew[i].Contains("OTHERS")) {
-                                        OverseasTimesOthers = _areasListNew[i].Replace("OTHERS|", "").Replace("|", "");
+                            case "wAgentType":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : AgentTypeList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : AgentTypeList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
+                                break;
+                            case "wLevelType":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : AgentLevelList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : AgentLevelList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
+                                break;
+                            case "wAcctType":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : AgentAcctTypeList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : AgentAcctTypeList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
+                                break;
+                            case "wAppliedBy":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : AgentAppliedByList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : AgentAppliedByList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
+                                break;
+                            case "wLang1":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : AgentLangList.Where(q => q.wLangCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wCName;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : AgentLangList.Where(q => q.wLangCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wCName;
+                                break;
+                            //case "wAccountType":
+                            //    _agentDtlResultNew = AgentAccountTypeLst.Where(q => q.Key == (_agentDtlResultNew.ToString() ?? "")).FirstOrDefault().Title;
+                            //    _agentDtlResultOld = AgentAccountTypeLst.Where(q => q.Key == (_agentDtlResultOld.ToString() ?? "")).FirstOrDefault().Title;
+                            //    break;
+                            case "wWrittenLang":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : WrittenLangList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : WrittenLangList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
+                                break;
+                            case "wContactMethod":
+                                List<string> newContactMethodLst = _agentDtlResultNew.ToString().Split(',').ToList();
+                                foreach (string newContactMethod in newContactMethodLst) {
+                                    _agentDtlResultNew += _agentDtlResultNew == null ? "" : ContactMethodList.Where(q => q.wCode == (newContactMethod)).FirstOrDefault().wTitle + " ";
+                                }
+                                List<string> oldContactMethodLst = _agentDtlResultOld.ToString().Split(',').ToList();
+                                foreach (string oldContactMethod in oldContactMethodLst) {
+                                    _agentDtlResultOld += _agentDtlResultOld == null ? "" : ContactMethodList.Where(q => q.wCode == (oldContactMethod)).FirstOrDefault().wTitle + " ";
+                                }
+                                break;
+                            case "wStatus":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.AgentStatusLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.AgentStatusLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
+                                break;
+                            case "wIDType":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.IDTypeOptionLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.IDTypeOptionLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
+                                break;
+                            case "wOverseasArea":
+                                List<string> _areasListNew = (_agentDtlResultNew.ToString()).Split(',').ToList();
+                                List<string> _areasListOld = (_agentDtlResultOld.ToString()).Split(',').ToList();
+                                if (!string.IsNullOrEmpty(_agentDtlResultNew.ToString())) {
+                                    for (int i = 0; i < _areasListNew.Count(); i++) {
+                                        if (_areasListNew[i].Contains("OTHERS")) {
+                                            OverseasTimesOthers = _areasListNew[i].Replace("OTHERS|", "").Replace("|", "");
+                                        } else {
+                                            _areasListNew[i] = OverseasAreaList.Where(q => q.wCode == _areasListNew[i]).FirstOrDefault().wTitle;
+                                        }
+                                    }
+                                    _agentDtlResultNew = string.Join(",", _areasListNew);
+                                    if (string.IsNullOrEmpty(OverseasTimesOthers)) {
+                                        _agentDtlResultNew = _agentDtlResultNew.ToString().Replace("OTHERS|", "").Replace("|", "");
                                     } else {
-                                        _areasListNew[i] = OverseasAreaList.Where(q => q.wCode == _areasListNew[i]).FirstOrDefault().wTitle;
+                                        _agentDtlResultNew = _agentDtlResultNew.ToString().Replace("OTHERS|", "").Replace("|", "").Replace(OverseasTimesOthers, "");
                                     }
                                 }
-                                _agentDtlResultNew = string.Join(",", _areasListNew);
-                                if (string.IsNullOrEmpty(OverseasTimesOthers)) {
-                                    _agentDtlResultNew = _agentDtlResultNew.ToString().Replace("OTHERS|", "").Replace("|", "");
-                                } else {
-                                    _agentDtlResultNew = _agentDtlResultNew.ToString().Replace("OTHERS|", "").Replace("|", "").Replace(OverseasTimesOthers, "");
-                                }
-                            }
-                            if (!string.IsNullOrEmpty(_agentDtlResultOld.ToString())) {
-                                for (int i = 0; i < _areasListOld.Count(); i++) {
-                                    if (_areasListOld[i].Contains("OTHERS")) {
-                                        OverseasTimesOthers_ORG = _areasListNew[i].Replace("OTHERS|", "").Replace("|", "");
+                                if (!string.IsNullOrEmpty(_agentDtlResultOld.ToString())) {
+                                    for (int i = 0; i < _areasListOld.Count(); i++) {
+                                        if (_areasListOld[i].Contains("OTHERS")) {
+                                            OverseasTimesOthers_ORG = _areasListOld[i].Replace("OTHERS|", "").Replace("|", "");
+                                        } else {
+                                            _areasListOld[i] = OverseasAreaList.Where(q => q.wCode == _areasListOld[i]).FirstOrDefault().wTitle;
+                                        }
+                                    }
+                                    _agentDtlResultOld = string.Join(",", _areasListOld);
+                                    if (string.IsNullOrEmpty(OverseasTimesOthers_ORG)) {
+                                        _agentDtlResultOld = _agentDtlResultOld.ToString().Replace("OTHERS|", "").Replace("|", "");
                                     } else {
-                                        _areasListOld[i] = OverseasAreaList.Where(q => q.wCode == _areasListOld[i]).FirstOrDefault().wTitle;
+                                        _agentDtlResultOld = _agentDtlResultOld.ToString().Replace("OTHERS|", "").Replace("|", "").Replace(OverseasTimesOthers_ORG, "");
                                     }
                                 }
-                                _agentDtlResultOld = string.Join(",", _areasListOld);
-                                if (string.IsNullOrEmpty(OverseasTimesOthers_ORG)) {
-                                    _agentDtlResultOld = _agentDtlResultOld.ToString().Replace("OTHERS|", "").Replace("|", "");
-                                } else {
-                                    _agentDtlResultOld = _agentDtlResultOld.ToString().Replace("OTHERS|", "").Replace("|", "").Replace(OverseasTimesOthers_ORG, "");
+                                if (OverseasTimesOthers_ORG != OverseasTimesOthers) {
+                                    _changedField.Add(new AgentUpdateInfoViewModel {
+                                        Type = Lang.txtOther,
+                                        ObjectName = Lang.txtArea + "(" + Lang.txtRemark + ")",
+                                        Action = "EDIT",
+                                        OldVaue = OverseasTimesOthers_ORG,
+                                        NewValue = OverseasTimesOthers,
+                                        OrderNum = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name).FirstOrDefault().KeyID,
+                                    });
                                 }
-                            }
-                            if (OverseasTimesOthers_ORG != OverseasTimesOthers) {
+                                break;
+                            case "wOverseasFrequency":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : OverseasFrequencyList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : OverseasFrequencyList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
+                                break;
+                            //case "wRelation":
+                            //    _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.TrueFalseOptLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
+                            //    _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.TrueFalseOptLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
+                            //    break;
+                            case "wTelebetCurrCode":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : _agentDtlResultNew == null ? "" : CurrCodeSource.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : CurrCodeSource.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
+                                break;
+                            case "wTelbCashType":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.TelbCashTypeLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.TelbCashTypeLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
+                                break;
+                            case "wAuthIdentity":
+                                _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
+                                _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
+                                break;
+                            default:
+                                break;
+                        }
+                        if (_isDateTimeType) {
+                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : DateTime.Parse(_agentDtlResultNew.ToString()).ToString("yyyy/MM/dd");
+                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : DateTime.Parse(_agentDtlResultOld.ToString()).ToString("yyyy/MM/dd");
+                        }
+
+                        var _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name).FirstOrDefault();
+                        if (item.Name == "wProvinceDesc" && _resultType == "AgentDtl") {
+                            _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name && q.KeyID == 26).FirstOrDefault();
+                        } else if (item.Name == "wProvinceDesc" && _resultType == "AgentExt") {
+                            _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name && q.KeyID == 34).FirstOrDefault();
+                        } else {
+
+                        }
+
+                        if (item.Name == "wRelateAgentCodeIn") {
+                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : wRelateAgentCodeDisplay;
+                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : wRelateAgentCodeDisplay_ORG;
+                        }
+                        if (item.Name == "wIntroducerCodeIn") {
+                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : wIntroducerCodeDisplay;
+                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : wIntroducerCodeDisplay_ORG;
+                        }
+                        if (item.Name == "wIntroducerCodeIn2") {
+                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : wIntroducerCodeDisplay2;
+                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : wIntroducerCodeDisplay2_ORG;
+                        }
+
+                        if (_agentDtlResultNew != null && _agentDtlResultOld == null) {
+                            if (_agentDtlResultNew.ToString() != "") {
                                 _changedField.Add(new AgentUpdateInfoViewModel {
-                                    Type = Lang.txtOther,
-                                    ObjectName = Lang.txtArea + "(" + Lang.txtRemark + ")",
+                                    Type = _optionList.wDescr,
+                                    ObjectName = _optionList.Title,
                                     Action = "EDIT",
-                                    OldVaue = OverseasTimesOthers_ORG,
-                                    NewValue = OverseasTimesOthers,
-                                    OrderNum = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name).FirstOrDefault().KeyID,
+                                    OldVaue = _isCheckBoxType ? Lang.txtUnChecked : "",
+                                    NewValue = _isCheckBoxType ? ((_agentDtlResultNew.ToString() == "Y" || _agentDtlResultNew.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultNew.ToString(),
+                                    OrderNum = _optionList.KeyID,
                                 });
                             }
-                            break;
-                        case "wOverseasFrequency":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : OverseasFrequencyList.Where(q => q.wCode == (_agentDtlResultNew.ToString())).FirstOrDefault().wTitle;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : OverseasFrequencyList.Where(q => q.wCode == (_agentDtlResultOld.ToString())).FirstOrDefault().wTitle;
-                            break;
-                        //case "wRelation":
-                        //    _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.TrueFalseOptLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
-                        //    _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.TrueFalseOptLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
-                        //    break;
-                        case "wTelebetCurrCode":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : _agentDtlResultNew == null ? "" : CurrCodeSource.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : CurrCodeSource.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
-                            break;
-                        case "wTelbCashType":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.TelbCashTypeLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.TelbCashTypeLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
-                            break;
-                        case "wAuthIdentity":
-                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_agentDtlResultNew.ToString())).FirstOrDefault().Title;
-                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
-                            break;
-                        default:
-                            break;
-                    }
-                    if (_isDateTimeType) {
-                        _agentDtlResultNew = _agentDtlResultNew == null ? "" : DateTime.Parse(_agentDtlResultNew.ToString()).ToString("yyyy/MM/dd");
-                        _agentDtlResultOld = _agentDtlResultOld == null ? "" : DateTime.Parse(_agentDtlResultOld.ToString()).ToString("yyyy/MM/dd");
-                    }
-
-                    var _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name).FirstOrDefault();
-                    if (item.Name == "wProvinceDesc" && _resultType == "AgentDtl") {
-                        _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name && q.KeyID == 26).FirstOrDefault();
-                    } else if (item.Name == "wProvinceDesc" && _resultType == "AgentExt") {
-                        _optionList = _agentDtlFieldNameOptLst.Where(q => q.Key == item.Name && q.KeyID == 34).FirstOrDefault();
-                    } else {
-
-                    }
-
-                    if (item.Name == "wRelateAgentCodeIn") {
-                        _agentDtlResultNew = _agentDtlResultNew == null ? "" : wRelateAgentCodeDisplay;
-                        _agentDtlResultOld = _agentDtlResultOld == null ? "" : wRelateAgentCodeDisplay_ORG;
-                    }
-                    if (item.Name == "wIntroducerCodeIn") {
-                        _agentDtlResultNew = _agentDtlResultNew == null ? "" : wIntroducerCodeDisplay;
-                        _agentDtlResultOld = _agentDtlResultOld == null ? "" : wIntroducerCodeDisplay_ORG;
-                    }
-                    if (item.Name == "wIntroducerCodeIn2") {
-                        _agentDtlResultNew = _agentDtlResultNew == null ? "" : wIntroducerCodeDisplay2;
-                        _agentDtlResultOld = _agentDtlResultOld == null ? "" : wIntroducerCodeDisplay2_ORG;
-                    }
-
-                    if (_agentDtlResultNew != null && _agentDtlResultOld == null) {
-                        if (_agentDtlResultNew.ToString() != "") {
-                            _changedField.Add(new AgentUpdateInfoViewModel {
-                                Type = _optionList.wDescr,
-                                ObjectName = _optionList.Title,
-                                Action = "EDIT",
-                                OldVaue = _isCheckBoxType ? Lang.txtUnChecked : "",
-                                NewValue = _isCheckBoxType ? ((_agentDtlResultNew.ToString() == "Y" || _agentDtlResultNew.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultNew.ToString(),
-                                OrderNum = _optionList.KeyID,
-                            });
-                        }
-                    } else if (_agentDtlResultNew == null && _agentDtlResultOld != null) {
-                        if (_agentDtlResultOld.ToString() != "") {
-                            _changedField.Add(new AgentUpdateInfoViewModel {
-                                Type = _optionList.wDescr,
-                                ObjectName = _optionList.Title,
-                                Action = "EDIT",
-                                OldVaue = _isCheckBoxType ? ((_agentDtlResultOld.ToString() == "Y" || _agentDtlResultOld.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultOld.ToString(),
-                                NewValue = _isCheckBoxType ? Lang.txtUnChecked : "",
-                                OrderNum = _optionList.KeyID,
-                            });
-                        }
-                    } else if (_agentDtlResultNew != null && _agentDtlResultOld != null) {
-                        if (!_agentDtlResultNew.Equals(_agentDtlResultOld)) {
-                            _changedField.Add(new AgentUpdateInfoViewModel {
-                                Type = _optionList.wDescr,
-                                ObjectName = _optionList.Title,
-                                Action = "EDIT",
-                                OldVaue = _isCheckBoxType ? ((_agentDtlResultOld.ToString() == "Y" || _agentDtlResultOld.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultOld.ToString(),
-                                NewValue = _isCheckBoxType ? ((_agentDtlResultNew.ToString() == "Y" || _agentDtlResultNew.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultNew.ToString(),
-                                OrderNum = _optionList.KeyID,
-                            });
+                        } else if (_agentDtlResultNew == null && _agentDtlResultOld != null) {
+                            if (_agentDtlResultOld.ToString() != "") {
+                                _changedField.Add(new AgentUpdateInfoViewModel {
+                                    Type = _optionList.wDescr,
+                                    ObjectName = _optionList.Title,
+                                    Action = "EDIT",
+                                    OldVaue = _isCheckBoxType ? ((_agentDtlResultOld.ToString() == "Y" || _agentDtlResultOld.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultOld.ToString(),
+                                    NewValue = _isCheckBoxType ? Lang.txtUnChecked : "",
+                                    OrderNum = _optionList.KeyID,
+                                });
+                            }
+                        } else if (_agentDtlResultNew != null && _agentDtlResultOld != null) {
+                            if (!_agentDtlResultNew.Equals(_agentDtlResultOld)) {
+                                _changedField.Add(new AgentUpdateInfoViewModel {
+                                    Type = _optionList.wDescr,
+                                    ObjectName = _optionList.Title,
+                                    Action = "EDIT",
+                                    OldVaue = _isCheckBoxType ? ((_agentDtlResultOld.ToString() == "Y" || _agentDtlResultOld.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultOld.ToString(),
+                                    NewValue = _isCheckBoxType ? ((_agentDtlResultNew.ToString() == "Y" || _agentDtlResultNew.ToString() == "True") ? Lang.txtChecked : Lang.txtUnChecked) : _agentDtlResultNew.ToString(),
+                                    OrderNum = _optionList.KeyID,
+                                });
+                            }
                         }
                     }
+                } catch (System.Exception _ex) {
+
                 }
             }
 
