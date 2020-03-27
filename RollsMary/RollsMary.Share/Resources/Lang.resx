@@ -33569,4 +33569,7 @@
   <data name="CashTransferRefundTitle" xml:space="preserve">
     <value>退存卡</value>
   </data>
+	<data name="typeCASHTRANSFERREFUNDLST_SETTING_Core" xml:space="preserve">
+    <value>退存卡申請管理設定</value>
+  </data>
 </root>

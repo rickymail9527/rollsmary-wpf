@@ -35,6 +35,9 @@ namespace CRM.Booking.ViewModel {
 
         private readonly IBookingRepository __repository = new BookingRepository();
 
+        private Visibility _VisShowSetting;
+        public Visibility VisShowSetting { get { return _VisShowSetting; } set { Set(() => VisShowSetting, ref _VisShowSetting, value); } }
+
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -46,7 +49,7 @@ namespace CRM.Booking.ViewModel {
                     __pageVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
                             case nameof(__pageVM.PageSize):
-                                this.FilterButton_Click(null, null);
+                                this.FilterButton_Click();
                                 break;
                             case nameof(__pageVM.PageNum):
                                 this.LoadData();
@@ -81,6 +84,8 @@ namespace CRM.Booking.ViewModel {
 
         #region Commands
         private RelayCommand<string> __Base_PopPageCommand;
+        private object obj;
+
         public RelayCommand<string> Base_PopPageCommand {
             get {
                 if (__Base_PopPageCommand == null) {
@@ -90,9 +95,12 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        public RelayCommand<object> SettingCommand { get; set; }
+        public RelayCommand<object> FilterCommand { get; set; }
         public RelayCommand<object> ProcessRefundCommand { get; set; }
         public RelayCommand<object> ConfirmRefundCommand { get; set; }
         public RelayCommand<object> CancelRefundCommand { get; set; }
+
 
 
         //private ICommand __sortCommand;
@@ -104,9 +112,12 @@ namespace CRM.Booking.ViewModel {
         #region CONSTRUCTOR
         public CashTransferRefundLstViewModel() {
             this.InitialDefaultFilter();
+            FilterCommand = new RelayCommand<object>((param) => FilterButton_Click());
+            SettingCommand = new RelayCommand<object>((param) => OnSettingCommand());
             ProcessRefundCommand = new RelayCommand<object>((param) => OnProcessRefundCommand(param, "PROCESS"));
             ConfirmRefundCommand = new RelayCommand<object>((param) => OnProcessRefundCommand(param, "CONFIRM"));
             CancelRefundCommand = new RelayCommand<object>((param) => OnProcessRefundCommand(param, "CANCEL"));
+
             this.LoadStatusLst();
         }
         #endregion CONSTRUCTOR
@@ -114,6 +125,8 @@ namespace CRM.Booking.ViewModel {
         #region OVERRIDE FUNCTIONS
         public override void Preload() {
             base.Preload();
+            //var param = ((ModelBase)ParamIn);
+            //var recType = param.bType;
 
             LoadData();
         }
@@ -167,43 +180,7 @@ namespace CRM.Booking.ViewModel {
         #endregion FILTER
 
         #region PUBLIC FUNCTIONS
-        public void FilterButton_Click(object sender, RoutedEventArgs e) {
-            var filterLst = this.FilterLst;
-            foreach (var item in filterLst) {
 
-                switch (item.Name) {
-                    case "RefNo":
-                        __refNo = item.Text ?? item.Text;
-                        break;
-                    case "InAgentCodeIn":
-                        __inAgentCodeIn = item.Text ?? item.Text;
-                        break;
-                    case "CrtDt":
-                        __crtFmDate = item.StartDate ?? item.StartDate;
-                        __crtToDate = item.EndDate ?? item.EndDate;
-                        break;
-                    case "CashTransferRefNo":
-                        __cashTransferFmDate = item.Text ?? item.Text;
-                        break;
-                    case "DebitDt":
-                        __transferFmDate = item.StartDate;
-                        __transferToDate = item.EndDate;
-                        break;
-                    case "Status":
-                        if (item.SelectedItem != null) {
-                            __status = item.SelectedItem.Key.ToString();
-                        } else {
-                            __status = null;
-                        }
-                        break;
-                    case "OutAgentCodeIn":
-                        __outAgentCodeIn = item.Text ?? item.Text;
-                        break;
-                }
-
-            }
-            this.PageVM.PageNum = 1;
-        }
 
 
 
@@ -290,6 +267,53 @@ namespace CRM.Booking.ViewModel {
                 IsBusy = false;
             }
 
+        }
+
+        private void FilterButton_Click() {
+            var filterLst = this.FilterLst;
+            foreach (var item in filterLst) {
+
+                switch (item.Name) {
+                    case "RefNo":
+                        __refNo = item.Text ?? item.Text;
+                        break;
+                    case "InAgentCodeIn":
+                        __inAgentCodeIn = item.Text ?? item.Text;
+                        break;
+                    case "CrtDt":
+                        __crtFmDate = item.StartDate ?? item.StartDate;
+                        __crtToDate = item.EndDate ?? item.EndDate;
+                        break;
+                    case "CashTransferRefNo":
+                        __cashTransferFmDate = item.Text ?? item.Text;
+                        break;
+                    case "DebitDt":
+                        __transferFmDate = item.StartDate;
+                        __transferToDate = item.EndDate;
+                        break;
+                    case "Status":
+                        if (item.SelectedItem != null) {
+                            __status = item.SelectedItem.Key.ToString();
+                        } else {
+                            __status = null;
+                        }
+                        break;
+                    case "OutAgentCodeIn":
+                        __outAgentCodeIn = item.Text ?? item.Text;
+                        break;
+                }
+
+            }
+            this.PageVM.PageNum = 1;
+        }
+
+        private void OnSettingCommand() {
+
+            CreatePopup("RollsMary.Master.dll", "RollsMary.Master.View.EditableLookUpItemLstCefView", "",
+                                new ModelBase {
+                                    bType = "CASH_TRANSFER_REFUND",
+                                },
+                                true, ActionType.INSERT, true, false);
         }
 
         private void OnProcessRefundCommand(object param, string caseType) {
