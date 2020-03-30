@@ -672,7 +672,7 @@
                                             <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_txtTypeCode}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <TextBlock Height="19" Text="{Binding wType, Mode=OneWay}" />
+                                                        <TextBlock Text="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMTransferRefundTypeOptLst.Options}}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
