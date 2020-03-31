@@ -54,7 +54,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == ViewModelCode.AGENTLOGCHANGEDTL) {
-                ParamOut = new ModelBase() { bFunctionCd = ViewModelCode.AGENTLOGCHANGEDTL };
+                ParamOut = new ModelBase() { bFunctionCd = ViewModelCode.AGENTLOGCHANGEDTL, bData = base.UpdateAuthRid };
                 base.Run_CloseCommand(PopupResultType.Success);
             }
         }
@@ -80,7 +80,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         public void Submit() {
-            Check_ActionCodeProcess("LOGCHANGE", new EditAgentMessage() { }, ViewModelCode.AGENTLOGCHANGEDTL);
+            Check_ActionCodeProcess("LOGCHANGE", new ModelBase() { }, ViewModelCode.AGENTLOGCHANGEDTL);
 
         }
 

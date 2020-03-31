@@ -947,6 +947,11 @@ namespace RollsMary.Agent.ViewModel {
             set {
                 Set(() => wRelation, ref __wRelation, value);
                 HasRelation = wRelation == "F" ? false : true;
+                if (wRelation == "F") {
+                    AgentDtlResult.wRelation = "";
+                    AgentDtlResult.wRelativeDepartment = "";
+                    AgentDtlResult.wRelativeName = "";
+                }
             }
         }
 
@@ -4498,7 +4503,9 @@ namespace RollsMary.Agent.ViewModel {
                 AgentDtlResult.wOverseasArea = _selectedAreas;
                 AgentDtlResult.wUpdBy = base.UpdateUserRid ?? 0;
                 AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
-                AgentDtlResult.wAuthBy = base.UpdateAuthRid ?? 0;
+                if (__isNew) {
+                    AgentDtlResult.wAuthBy = base.UpdateAuthRid ?? 0;
+                }
                 AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
                 AgentDtlResult.wIsShareGrp = AgentDtlResult.wIsShareGrp == 'N' ? ' ' : AgentDtlResult.wIsShareGrp;
                 if (UcNationVM.EnteredCountry != null) {
@@ -5311,7 +5318,7 @@ namespace RollsMary.Agent.ViewModel {
                                     pAgentCode_Display = _newAgent.wAgentCode_Display,
                                     pCName = _newAgent.wCName,
                                     pUpdBy = base.UpdateUserRid,
-                                    pAuthoize = base.UpdateAuthRid,
+                                    pAuthoize = AgentDtlResult.wAuthBy,
                                 };
                                 string msg = await _repository.SetNegativeStoreSendEmail(_rt);
                                 if (msg != "OK") {
@@ -5453,7 +5460,7 @@ namespace RollsMary.Agent.ViewModel {
                                     SetBaseRp _rtnStatusSMS = await _repository.SetProcessAgentStatusChangeSMS(new SetProcessAgentStatusChangeSMSRt() {
                                         pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                                         pUpdBy = base.UpdateUserRid,
-                                        pAuthBy = base.UpdateAuthRid,
+                                        pAuthBy = AgentDtlResult.wAuthBy,
                                     });
 
                                     if (_rtnStatusSMS.msg != "OK") {
@@ -5747,8 +5754,12 @@ namespace RollsMary.Agent.ViewModel {
                     LoadUsrSMSTel_ByUser(AgentDtlResult.wAgentCodeIn);
                     LoadUsrSMSTel_ByAgentCodeIn(AgentDtlResult.wAgentCodeIn);
                 } else if (pFunctionCd == ViewModelCode.AGENTLOGCHANGEDTL) {
-                    SaveData();
-                    base.Run_SaveCommand();
+                    if (pRtn.bData != null) {
+                        long? _updateAuthRid = (long)pRtn.bData;
+                        AgentDtlResult.wAuthBy = _updateAuthRid;
+                        SaveData();
+                        base.Run_SaveCommand();
+                    }
                 }
             } else {
                 if (FunctionCd == "PopupIVR") {

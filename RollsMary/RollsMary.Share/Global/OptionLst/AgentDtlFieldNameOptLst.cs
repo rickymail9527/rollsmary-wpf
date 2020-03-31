@@ -135,42 +135,42 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "wLabelCreditSecretPlay", Title = Lang.wLabelCreditSecretPlay, wDescr = Lang.txtAgentGeneralLabel, KeyID = 101 });
             __lst.Add(new Option() { Key = "wLabelIsFreeMargin", Title = Lang.wLabelIsFreeMargin, wDescr = Lang.txtAgentGeneralLabel, KeyID = 102 });
             __lst.Add(new Option() { Key = "wIsExtGrp", Title = Lang.wIsExtGrp, wDescr = Lang.txtAgentGeneralLabel, KeyID = 103 });
-
+            __lst.Add(new Option() { Key = "wSunAppTransferLimit", Title = Lang.wSunAppTransferLimit, wDescr = Lang.txtAgentGeneralLabel, KeyID = 104 });
 
             //特別設定
-            __lst.Add(new Option() { Key = "wStoreLock", Title = Lang.wStoreLock, wDescr = Lang.txtAgentSpecialLabel, KeyID = 104 });
-            __lst.Add(new Option() { Key = "wStoreNoInt", Title = Lang.wStoreNoInt, wDescr = Lang.txtAgentSpecialLabel, KeyID = 105 });
-            __lst.Add(new Option() { Key = "wNoIVR", Title = Lang.wNoIVR, wDescr = Lang.txtAgentSpecialLabel, KeyID = 106 });
-            __lst.Add(new Option() { Key = "wStoreNegative", Title = Lang.wStoreNegative, wDescr = Lang.txtAgentSpecialLabel, KeyID = 107 });
-            __lst.Add(new Option() { Key = "wStoreNegativeAmt", Title = Lang.wStoreNegative, wDescr = Lang.txtAgentSpecialLabel, KeyID = 108 });
-            __lst.Add(new Option() { Key = "wInternalUse", Title = Lang.wIsInternalUse, wDescr = Lang.txtAgentSpecialLabel, KeyID = 109 });
-            __lst.Add(new Option() { Key = "wStoreOutPeriodLimit", Title = Lang.wStoreOutPeriodLimit, wDescr = Lang.txtAgentSpecialLabel, KeyID = 110 });
-            __lst.Add(new Option() { Key = "wStoreOutPeriodLimitAmt", Title = Lang.wStoreOutPeriodLimit, wDescr = Lang.txtAgentSpecialLabel, KeyID = 111 });
-            __lst.Add(new Option() { Key = "wStoreOutOneTimeLimit", Title = Lang.wStoreOutOneTimeLimit, wDescr = Lang.txtAgentSpecialLabel, KeyID = 112 });
-            __lst.Add(new Option() { Key = "wStoreOutOneTimeLimitAmt", Title = Lang.wStoreOutOneTimeLimit, wDescr = Lang.txtAgentSpecialLabel, KeyID = 113 });
-            __lst.Add(new Option() { Key = "wIsActivatePoker", Title = Lang.txtIsActivatePoker, wDescr = Lang.txtAgentSpecialLabel, KeyID = 114 });
-            __lst.Add(new Option() { Key = "wIsInsurePoker", Title = Lang.txtIsInsurePoker, wDescr = Lang.txtAgentSpecialLabel, KeyID = 115 });
-            __lst.Add(new Option() { Key = "wIsPokerMNotic", Title = Lang.txtIsPokerMNotic, wDescr = Lang.txtAgentSpecialLabel, KeyID = 116 });
-            __lst.Add(new Option() { Key = "wExcludePokerComm", Title = Lang.txtExcludePokerComm, wDescr = Lang.txtAgentSpecialLabel, KeyID = 117 });
+            __lst.Add(new Option() { Key = "wStoreLock", Title = Lang.wStoreLock, wDescr = Lang.txtAgentSpecialLabel, KeyID = 105 });
+            __lst.Add(new Option() { Key = "wStoreNoInt", Title = Lang.wStoreNoInt, wDescr = Lang.txtAgentSpecialLabel, KeyID = 106 });
+            __lst.Add(new Option() { Key = "wNoIVR", Title = Lang.wNoIVR, wDescr = Lang.txtAgentSpecialLabel, KeyID = 107 });
+            __lst.Add(new Option() { Key = "wStoreNegative", Title = Lang.wStoreNegative, wDescr = Lang.txtAgentSpecialLabel, KeyID = 108 });
+            __lst.Add(new Option() { Key = "wStoreNegativeAmt", Title = Lang.wStoreNegative, wDescr = Lang.txtAgentSpecialLabel, KeyID = 109 });
+            __lst.Add(new Option() { Key = "wInternalUse", Title = Lang.wIsInternalUse, wDescr = Lang.txtAgentSpecialLabel, KeyID = 110 });
+            __lst.Add(new Option() { Key = "wStoreOutPeriodLimit", Title = Lang.wStoreOutPeriodLimit, wDescr = Lang.txtAgentSpecialLabel, KeyID = 111 });
+            __lst.Add(new Option() { Key = "wStoreOutPeriodLimitAmt", Title = Lang.wStoreOutPeriodLimit, wDescr = Lang.txtAgentSpecialLabel, KeyID = 112 });
+            __lst.Add(new Option() { Key = "wStoreOutOneTimeLimit", Title = Lang.wStoreOutOneTimeLimit, wDescr = Lang.txtAgentSpecialLabel, KeyID = 113 });
+            __lst.Add(new Option() { Key = "wStoreOutOneTimeLimitAmt", Title = Lang.wStoreOutOneTimeLimit, wDescr = Lang.txtAgentSpecialLabel, KeyID = 114 });
+            __lst.Add(new Option() { Key = "wIsActivatePoker", Title = Lang.txtIsActivatePoker, wDescr = Lang.txtAgentSpecialLabel, KeyID = 115 });
+            __lst.Add(new Option() { Key = "wIsInsurePoker", Title = Lang.txtIsInsurePoker, wDescr = Lang.txtAgentSpecialLabel, KeyID = 116 });
+            __lst.Add(new Option() { Key = "wIsPokerMNotic", Title = Lang.txtIsPokerMNotic, wDescr = Lang.txtAgentSpecialLabel, KeyID = 117 });
+            __lst.Add(new Option() { Key = "wExcludePokerComm", Title = Lang.txtExcludePokerComm, wDescr = Lang.txtAgentSpecialLabel, KeyID = 118 });
 
             //特別會員類型設定
-            __lst.Add(new Option() { Key = "wIsSupremacy", Title = Lang.wIsSupremacy, wDescr = Lang.txtAgentSpecialAccountTypeLabel, KeyID = 118 });
+            __lst.Add(new Option() { Key = "wIsSupremacy", Title = Lang.wIsSupremacy, wDescr = Lang.txtAgentSpecialAccountTypeLabel, KeyID = 119 });
 
             //SMS and TEL
-            __lst.Add(new Option() { Key = "TEL_GRP_TEL", Title = "IVR", wDescr = "", KeyID = 119 });
-            __lst.Add(new Option() { Key = "TEL_GRP_APP", Title = Lang.txtIsBindingMobileSunApps, wDescr = "", KeyID = 120 });
-            __lst.Add(new Option() { Key = "TEL_GRP_OTHERS", Title = Lang.txtOther, wDescr = "", KeyID = 121 });
+            __lst.Add(new Option() { Key = "TEL_GRP_TEL", Title = "IVR", wDescr = "", KeyID = 120 });
+            __lst.Add(new Option() { Key = "TEL_GRP_APP", Title = Lang.txtIsBindingMobileSunApps, wDescr = "", KeyID = 121 });
+            __lst.Add(new Option() { Key = "TEL_GRP_OTHERS", Title = Lang.txtOther, wDescr = "", KeyID = 122 });
 
-            __lst.Add(new Option() { Key = "SMS_GRP_ACCOUNT", Title = Lang.type_SMS_GRP_ACCOUNT, wDescr = "", KeyID = 122 });
-            __lst.Add(new Option() { Key = "SMS_GRP_COMMISSION", Title = Lang.type_SMS_GRP_COMMISSION, wDescr = "", KeyID = 123 });
-            __lst.Add(new Option() { Key = "SMS_GRP_EXPENSE", Title = Lang.type_SMS_GRP_EXPENSE, wDescr = "", KeyID = 124 });
-            __lst.Add(new Option() { Key = "SMS_GRP_BOOKING", Title = Lang.type_SMS_GRP_BOOKING, wDescr = "", KeyID = 125 });
-            __lst.Add(new Option() { Key = "SMS_GRP_IOU", Title = Lang.type_SMS_GRP_IOU, wDescr = "", KeyID = 126 });
-            __lst.Add(new Option() { Key = "SMS_GRP_OTHER", Title = Lang.type_SMS_GRP_OTHER, wDescr = "", KeyID = 127 });
-            __lst.Add(new Option() { Key = "SMS_GRP_PROMO", Title = Lang.type_SMS_GRP_PROMO, wDescr = "", KeyID = 128 });
-            __lst.Add(new Option() { Key = "SMS_GRP_ROLLING", Title = Lang.type_SMS_GRP_ROLLING, wDescr = "", KeyID = 129 });
-            __lst.Add(new Option() { Key = "SMS_GRP_STORE", Title = Lang.type_SMS_GRP_STORE, wDescr = "", KeyID = 130 });
-            __lst.Add(new Option() { Key = "SMS_GRP_TELEBET", Title = Lang.type_SMS_GRP_TELEBET, wDescr = "", KeyID = 131 });
+            __lst.Add(new Option() { Key = "SMS_GRP_ACCOUNT", Title = Lang.type_SMS_GRP_ACCOUNT, wDescr = "", KeyID = 123 });
+            __lst.Add(new Option() { Key = "SMS_GRP_COMMISSION", Title = Lang.type_SMS_GRP_COMMISSION, wDescr = "", KeyID = 124 });
+            __lst.Add(new Option() { Key = "SMS_GRP_EXPENSE", Title = Lang.type_SMS_GRP_EXPENSE, wDescr = "", KeyID = 125 });
+            __lst.Add(new Option() { Key = "SMS_GRP_BOOKING", Title = Lang.type_SMS_GRP_BOOKING, wDescr = "", KeyID = 126 });
+            __lst.Add(new Option() { Key = "SMS_GRP_IOU", Title = Lang.type_SMS_GRP_IOU, wDescr = "", KeyID = 127 });
+            __lst.Add(new Option() { Key = "SMS_GRP_OTHER", Title = Lang.type_SMS_GRP_OTHER, wDescr = "", KeyID = 128 });
+            __lst.Add(new Option() { Key = "SMS_GRP_PROMO", Title = Lang.type_SMS_GRP_PROMO, wDescr = "", KeyID = 129 });
+            __lst.Add(new Option() { Key = "SMS_GRP_ROLLING", Title = Lang.type_SMS_GRP_ROLLING, wDescr = "", KeyID = 130 });
+            __lst.Add(new Option() { Key = "SMS_GRP_STORE", Title = Lang.type_SMS_GRP_STORE, wDescr = "", KeyID = 131 });
+            __lst.Add(new Option() { Key = "SMS_GRP_TELEBET", Title = Lang.type_SMS_GRP_TELEBET, wDescr = "", KeyID = 132 });
 
 
 
