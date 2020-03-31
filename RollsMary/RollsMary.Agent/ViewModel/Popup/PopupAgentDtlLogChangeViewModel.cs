@@ -41,16 +41,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
             set { Set(() => AgentChangedFieldList, ref _agentChangedFieldList, value); }
         }
 
-        private PopupAgentDtlLogModel __agentDtlLogModel;
-        public PopupAgentDtlLogModel AgentDtlLogModel {
-            get { return __agentDtlLogModel; }
-            set {
-                if (__agentDtlLogModel != value) {
-                    __agentDtlLogModel = value;
-                }
-            }
-        }
-
         #region Function
         private async void LoadData() {
             try {
@@ -62,21 +52,22 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pFunctionCd == ViewModelCode.AGENTLOGCHANGEDTL) {
-                AgentDtlLogModel = new PopupAgentDtlLogModel();
-                AgentDtlLogModel.pAuthBy = base.UpdateAuthRid ?? 0;
-                ParamOut = new ModelBase() { bData = AgentDtlLogModel };
-                base.Run_CloseCommand(PopupResultType.Success);
-            }
-        }
+        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+        //    if (pFunctionCd == ViewModelCode.AGENTLOGCHANGEDTL) {
+        //        AgentDtlLogModel = new PopupAgentDtlLogModel();
+        //        AgentDtlLogModel.pUpdBy = base.UpdateUserRid ?? 0;
+        //        AgentDtlLogModel.pAuthBy = base.UpdateAuthRid ?? 0;
+        //        ParamOut = new ModelBase() { bData = AgentDtlLogModel };
+        //        base.Run_CloseCommand(PopupResultType.Success);
+        //    }
+        //}
 
         protected RelayCommand __SubmitCommand;
         public RelayCommand SubmitCommand {
             get {
                 return __SubmitCommand ??
                        (__SubmitCommand =
-                           new RelayCommand(() => Submit())
+                           new RelayCommand(() => PopupClose(true))
                        );
             }
             //get {
@@ -92,19 +83,19 @@ namespace RollsMary.Agent.ViewModel.Popup {
             get {
                 return __CancelCommand ??
                        (__CancelCommand =
-                           new RelayCommand(() => Cancel())
+                           new RelayCommand(() => PopupClose(false))
                        );
             }
         }
 
-        public void Submit() {
-            Check_ActionCodeProcess("LOGCHANGE", new EditAgentMessage() { }, ViewModelCode.AGENTLOGCHANGEDTL);
+        //public void Submit() {
+        //    Check_ActionCodeProcess("LOGCHANGE", new EditAgentMessage() { }, ViewModelCode.AGENTLOGCHANGEDTL);
 
-        }
+        //}
 
-        public void Cancel() {
-            base.Run_CloseCommand();
-        }
+        //public void Cancel() {
+        //    base.Run_CloseCommand();
+        //}
         #endregion
 
 

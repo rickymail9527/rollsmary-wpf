@@ -153,7 +153,6 @@
     <Compile Include="Helper\MenuHandler.cs" />
     <Compile Include="Model\GetBlackListListResult.cs" />
     <Compile Include="Model\AgentUpdateInfoViewModel.cs" />
-    <Compile Include="Model\PopupAgentDtlLogModel.cs" />
     <Compile Include="Model\UcTelInputModel.cs" />
     <Compile Include="Model\AgentAuthAccessModel.cs" />
     <Compile Include="Model\AgentSummaryCreditInfoModel.cs" />

@@ -643,12 +643,145 @@ namespace RollsMary.Agent.ViewModel {
                 return LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, "CREATE_ACCOUNT", "", null, AgentDtlResult.wCName, AgentDtlResult.wIDNo, AgentDtlResult.wBirthDate);
             }
 
+            bool rtn = true;
             if (!__isNew) {
-                Check_ActionCodeProcess("LOGCHANGE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.AGENTDTL);
+                //rtn = Check_ActionCodeProcess("LOGCHANGE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.AGENTDTL);
+                //return false;
+                var selectedAreas = OverseasAreaList.Where(x => x.wIsSelected == true);
+                var _orderNumTel = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options.Where(q => q.Key == "TEL_GRP_").FirstOrDefault().KeyID;
+                var _orderNumSMS = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options.Where(q => q.Key == "SMS_GRP_").FirstOrDefault().KeyID;
+                var _orderNumRelation = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options.Where(q => q.Key == "wRelation").FirstOrDefault().KeyID;
+                string _bindingSunAppTel = string.Empty;
+                string _newProvince = string.Empty;
+                string _newCity = string.Empty;
+                string _newCounty = string.Empty;
+
+                string _selectedAreas = string.Join(",", selectedAreas.Select(s => s.wCode));
+                _selectedAreas += (!string.IsNullOrEmpty(OverseasTimesOthers)) ? ((!string.IsNullOrEmpty(_selectedAreas) ? "," : "") + "OTHERS|" + OverseasTimesOthers + "|") : "";
+
+                AgentDtlResult.wRelateAgentCodeIn = UcAgentCdVM1.wAgentCodeIn;
+                AgentDtlResult.wIntroducerCodeIn = UcAgentCdVM2.wAgentCodeIn;
+                AgentDtlResult.wIntroducerCodeIn2 = UcAgentCdVM3.wAgentCodeIn;
+                wRelateAgentCodeDisplay = UcAgentCdVM1.wAgentCode_DisPlay;
+                wIntroducerCodeDisplay = UcAgentCdVM2.wAgentCode_DisPlay;
+                wIntroducerCodeDisplay2 = UcAgentCdVM3.wAgentCode_DisPlay;
+                AgentDtlResult.wOverseasArea = _selectedAreas;
+                AgentDtlResult.wIsShareGrp = AgentDtlResult.wIsShareGrp == 'N' ? ' ' : AgentDtlResult.wIsShareGrp;
+                if (UcNationVM.EnteredCountry != null) {
+                    AgentDtlResult.wNationalityDesc = UcNationVM.EnteredCountry.wCName ?? "";
+                }
+                if (UcNationVM.EnteredProvince != null) {
+                    AgentExtResult.wProvinceDesc = UcNationVM.EnteredProvince.wCName;
+                }
+                if (UcNationVM.EnteredCounty != null) {
+                    AgentExtResult.wCountyDesc = UcNationVM.EnteredCounty.wCName;
+                }
+                if (UcNationVM.EnteredCity != null) {
+                    AgentExtResult.wCityDesc = UcNationVM.EnteredCity.wCName;
+                }
+                List<AgentUpdateInfoViewModel> _agentChangedField = new List<AgentUpdateInfoViewModel>();
+                _agentChangedField = CompareTwoModel(AgentDtlResult, AgentDtlResult_ORG, "AgentDtl");
+                List<AgentUpdateInfoViewModel> _agentExtChangedField = new List<AgentUpdateInfoViewModel>();
+                _agentExtChangedField = CompareTwoModel(AgentExtResult, AgentExtResult_ORG, "AgentExt");
+                List<AgentUpdateInfoViewModel> _agentAuthAccessChangedField = new List<AgentUpdateInfoViewModel>();
+                _agentAuthAccessChangedField = CompareTwoModel(AgentAuthAccessResult, AgentAuthAccessResult_ORG, "AgentAuthAccess");
+
+                Cal_UsrSMSTel_ByUser();
+                Cal_UsrSMSTel_ByAgentCodeIn();
+                Fill_SMSTel();
+                List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangedList = UsrSMSTel_ByUser.GetChange().ToList();
+                List<GetUsrSMSGroupSetResult> _usrSMSGroupChangedList = UsrSMSGroupSet.GetChange().ToList();
+
+                if (UcTelInputVM != null && UcTelInputVM.InputDataList != null) {
+                    _usrSMSTelChangedList.AddRange(UsrSMSTel_ByAgentCodeIn.GetChange().Where(w => w.RecordState != "N").Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
+                }
+                if (_usrSMSTelChangedList.Count() > 0) {
+                    foreach (GetUsrSMSTel_ByUserResult item in _usrSMSTelChangedList) {
+                        var _optionList = Share.Global.OptionLst.AgentDtlFieldNameOptLst.Options.Where(q => q.Key == item.wSMSGrp).FirstOrDefault();
+                        _agentChangedField.Add(new AgentUpdateInfoViewModel {
+                            Type = Lang.txtBasicInfo,
+                            ObjectName = item.wSMSGrp.StartsWith("SMS_GRP_") ? Lang.txtSMSTypeSet : Lang.global_txtTel,
+                            Action = item.RecordState == "I" ? "INSERT" : (item.RecordState == "U" ? "EDIT" : "DELETE"),
+                            OldVaue = item.RecordState == "I" ? "" : item.wDialCode + "-" + item.wTel + "(" + _optionList.Title + ")",
+                            NewValue = item.RecordState == "I" ? item.wDialCode + "-" + item.wTel + "(" + _optionList.Title + ")" : "",
+                            OrderNum = _orderNumTel,
+                        });
+                    }
+                }
+
+                if (_usrSMSGroupChangedList.Count() > 0) {
+                    foreach (GetUsrSMSGroupSetResult item in _usrSMSGroupChangedList) {
+                        var _groupNameDisplay = Share.Global.OptionLst.SMSGroupTypeLst.Options_Agent.Where(q => q.Key == item.wSMSGrp).FirstOrDefault().Title;
+
+                        _agentChangedField.Add(new AgentUpdateInfoViewModel {
+                            Type = Lang.txtBasicInfo,
+                            ObjectName = (item.wOutputType == "APP_UO" ? Lang.txtApp : Lang.global_btnSMS) + "(" + _groupNameDisplay + ")",
+                            Action = "EDIT",
+                            OldVaue = item.wStatus.ToString() == "A" ? Lang.txtUnChecked : Lang.txtChecked,
+                            NewValue = item.wStatus.ToString() == "A" ? Lang.txtChecked : Lang.txtUnChecked,
+                            OrderNum = _orderNumSMS,
+                        });
+                    }
+                }
+
+                if (_agentExtChangedField.Count() > 0) {
+                    _agentChangedField.AddRange(_agentExtChangedField);
+                }
+
+                if (_agentAuthAccessChangedField.Count() > 0) {
+                    _agentChangedField.AddRange(_agentAuthAccessChangedField);
+                }
+
+                foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSEXPData) {
+                    var _orgItem = __SMSEXPData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault();
+                    if (_orgItem.wStatus != _rec.wStatus) {
+                        _agentChangedField.Add(new AgentUpdateInfoViewModel {
+                            Type = Lang.txtBasicInfo,
+                            ObjectName = Lang.txtEXPSMS + "(" + _rec.wTemplateTypeName + ")",
+                            Action = "EDIT",
+                            OldVaue = _rec.wStatus == "A" ? Lang.txtUnChecked : Lang.txtChecked,
+                            NewValue = _rec.wStatus == "A" ? Lang.txtChecked : Lang.txtUnChecked,
+                            OrderNum = _orderNumSMS,
+                        });
+                    }
+                }
+
+
+                foreach (GetCRMAgentSMSPreferenceResult _recCRM in UcTelVM.SMSCRMData) {
+                    var _orgItemCRM = __SMSCRMData.Where(x => x.wTemplateType == _recCRM.wTemplateType).FirstOrDefault();
+                    if (_orgItemCRM.wStatus != _recCRM.wStatus) {
+                        _agentChangedField.Add(new AgentUpdateInfoViewModel {
+                            Type = Lang.txtBasicInfo,
+                            ObjectName = Lang.txtCRMSMS + "(" + _orgItemCRM.wTemplateTypeName + ")",
+                            Action = "EDIT",
+                            OldVaue = _orgItemCRM.wStatus == "A" ? Lang.txtUnChecked : Lang.txtChecked,
+                            NewValue = _orgItemCRM.wStatus == "A" ? Lang.txtChecked : Lang.txtUnChecked,
+                            OrderNum = _orderNumSMS,
+                        });
+                    }
+                }
+
+                bool _relation = !String.IsNullOrEmpty(AgentDtlResult.wRelation) || !String.IsNullOrEmpty(AgentDtlResult.wRelativeName) || !String.IsNullOrEmpty(AgentDtlResult.wRelativeDepartment);
+                bool _relation_ORG = !String.IsNullOrEmpty(AgentDtlResult_ORG.wRelation) || !String.IsNullOrEmpty(AgentDtlResult_ORG.wRelativeName) || !String.IsNullOrEmpty(AgentDtlResult_ORG.wRelativeDepartment);
+                if (_relation != _relation_ORG) {
+                    _agentChangedField.Add(new AgentUpdateInfoViewModel {
+                        Type = Lang.txtOther,
+                        ObjectName = Lang.txtRelativesEmployedBySuncityGroup,
+                        Action = "EDIT",
+                        OldVaue = _relation_ORG ? Lang.txtStatusYes : Lang.txtStatusNo,
+                        NewValue = _relation ? Lang.txtStatusYes : Lang.txtStatusNo,
+                        OrderNum = _orderNumRelation,
+                    });
+                }
+
+                rtn = CreatePopup(typeof(View.Popup.PopupAgentDtlLogChangeView), ViewModelCode.AGENTLOGCHANGEDTL, new ModelBase() { bData = _agentChangedField.OrderBy(q => q.OrderNum).ToList() });
+            } //else {
+            if (!rtn) {
+                ShowMessage(DialogType.Information, Lang.global_btnCancel);
                 return false;
-            } else {
-                return base.Before_SaveCommand();
             }
+            return base.Before_SaveCommand();
+            //}
         }
 
         public override void Run_SaveCommand() {
@@ -4538,8 +4671,9 @@ namespace RollsMary.Agent.ViewModel {
                 AgentDtlResult.wOverseasArea = _selectedAreas;
                 AgentDtlResult.wUpdBy = base.UpdateUserRid ?? 0;
                 AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
-                //AgentDtlResult.wAuthBy = base.UpdateAuthRid ?? 0; //Carey auth form popup agent dtl log
-                AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
+
+                AgentDtlResult.wAuthBy = base.UpdateAuthRid ?? 0;
+
                 AgentDtlResult.wIsShareGrp = AgentDtlResult.wIsShareGrp == 'N' ? ' ' : AgentDtlResult.wIsShareGrp;
                 if (UcNationVM.EnteredCountry != null) {
                     AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
@@ -4717,7 +4851,7 @@ namespace RollsMary.Agent.ViewModel {
                                     wBindingSunAppTel = "",
                                     wStoreOutOneTimeLimitAmt = Decimal.Zero,
                                     wStoreOutPeriodLimitAmt = Decimal.Zero,
-                                    wSunAppTransferLimit = 1000000,
+                                    //wSunAppTransferLimit = 1000000,
                                     wAuRemark = 'N',
                                     wIsSpecialCreateAcct = "N",
                                     wIsSpecialCreateQualified = "I"
@@ -5351,8 +5485,7 @@ namespace RollsMary.Agent.ViewModel {
                                     pAgentCode_Display = _newAgent.wAgentCode_Display,
                                     pCName = _newAgent.wCName,
                                     pUpdBy = base.UpdateUserRid,
-                                    //pAuthoize = base.UpdateAuthRid,
-                                    pAuthoize = AgentDtlResult.wAuthBy,
+                                    pAuthoize = base.UpdateAuthRid,
                                 };
                                 string msg = await _repository.SetNegativeStoreSendEmail(_rt);
                                 if (msg != "OK") {
@@ -5494,8 +5627,7 @@ namespace RollsMary.Agent.ViewModel {
                                     SetBaseRp _rtnStatusSMS = await _repository.SetProcessAgentStatusChangeSMS(new SetProcessAgentStatusChangeSMSRt() {
                                         pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                                         pUpdBy = base.UpdateUserRid,
-                                        //pAuthBy = base.UpdateAuthRid,
-                                        pAuthBy = AgentDtlResult.wAuthBy,
+                                        pAuthBy = base.UpdateAuthRid,
                                     });
 
                                     if (_rtnStatusSMS.msg != "OK") {
@@ -5788,14 +5920,14 @@ namespace RollsMary.Agent.ViewModel {
                     LoadUsrSMSGeoupSet(AgentDtlResult.wAgentCodeIn);
                     LoadUsrSMSTel_ByUser(AgentDtlResult.wAgentCodeIn);
                     LoadUsrSMSTel_ByAgentCodeIn(AgentDtlResult.wAgentCodeIn);
-                } else if (pFunctionCd == ViewModelCode.AGENTLOGCHANGEDTL) {
-                    if (pRtn.bData is PopupAgentDtlLogModel) {
-                        PopupAgentDtlLogModel _data = (PopupAgentDtlLogModel)pRtn.bData;
-                        AgentDtlResult.wAuthBy = _data.pAuthBy ?? 0;
-                        SaveData();
-                        base.Run_SaveCommand();
-                    }
-                }
+                } //else if (pFunctionCd == ViewModelCode.AGENTLOGCHANGEDTL) {
+                  //if (pRtn.bData is PopupAgentDtlLogModel) {
+                  //    PopupAgentDtlLogModel _data = (PopupAgentDtlLogModel)pRtn.bData;
+                  //    AgentDtlResult.wAuthBy = _data.pAuthBy ?? 0;
+                  //    SaveData();
+                  //    base.Run_SaveCommand();
+                  //}
+                  //}
             } else {
                 if (FunctionCd == "PopupIVR") {
                     if (__currentIVRPwd != "") {
@@ -5918,7 +6050,8 @@ namespace RollsMary.Agent.ViewModel {
                 List<GetUsrSMSGroupSetResult> _usrSMSGroupChangedList = UsrSMSGroupSet.GetChange().ToList();
 
                 if (UcTelInputVM != null && UcTelInputVM.InputDataList != null) {
-                    _usrSMSTelChangedList.AddRange(UsrSMSTel_ByAgentCodeIn.GetChange().Where(w => w.RecordState != "N").Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
+                    _usrSMSTelChangedList.AddRange(UsrSMSTel_ByAgentCodeIn.GetChange().Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
+                    //_usrSMSTelChangedList.AddRange(UsrSMSTel_ByAgentCodeIn.GetChange().Where(w => w.RecordState != "N").Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
                 }
                 if (_usrSMSTelChangedList.Count() > 0) {
                     foreach (GetUsrSMSTel_ByUserResult item in _usrSMSTelChangedList) {
