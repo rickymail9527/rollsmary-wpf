@@ -6594,7 +6594,7 @@ namespace RollsMary.Agent.ViewModel {
                             if (!string.IsNullOrEmpty(_agentDtlResultOld.ToString())) {
                                 for (int i = 0; i < _areasListOld.Count(); i++) {
                                     if (_areasListOld[i].Contains("OTHERS")) {
-                                        OverseasTimesOthers_ORG = _areasListNew[i].Replace("OTHERS|", "").Replace("|", "");
+                                        OverseasTimesOthers_ORG = _areasListOld[i].Replace("OTHERS|", "").Replace("|", "");
                                     } else {
                                         _areasListOld[i] = OverseasAreaList.Where(q => q.wCode == _areasListOld[i]).FirstOrDefault().wTitle;
                                     }
