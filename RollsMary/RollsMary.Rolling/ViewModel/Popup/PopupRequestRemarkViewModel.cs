@@ -109,7 +109,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private async void Save_Data(SetPitRequestCageActionRt pRt) {
             if (pRt.pRecStatus == "W") {
-                pRt.pUpdBy = UpdateUserRid ?? 0;
+                pRt.pUpdBy = UpdatedUserRID ?? 0;
             }
             if (pRt.pUpdBy == UpdatedUserRID) {
                 string _rtn = await _repository.SetPitRequestCageAction(pRt);
