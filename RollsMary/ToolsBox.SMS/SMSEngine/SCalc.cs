@@ -204,8 +204,10 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
             string _msgStoretttl = "";
             string[] _multiCurrAmt = pCash.Split("||".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
             for (int i = 0; i < _multiCurrAmt.Length; i++) {
-                MultiCurrAmt _multiStoretotalAmount = new MultiCurrAmt();
                 string[] _multiCurrAmtLst = _multiCurrAmt[i].Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                if (_multiCurrAmtLst[0].Equals("TWD"))
+                    continue;
+                MultiCurrAmt _multiStoretotalAmount = new MultiCurrAmt();
                 _multiStoretotalAmount.wCurrCode = _multiCurrAmtLst[0];
                 _multiStoretotalAmount.wAmount = Convert.ToDecimal(_multiCurrAmtLst[1]);
                 //if (_multiStoretotalAmount.wAmount != 0) {
@@ -229,24 +231,23 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
         }
         public static string formatAmtWithString(decimal pAmount) {
             if (pAmount >= 1000000000) {
-                return (pAmount / 1000000000).ToString("#,##0.#########") + " <wtxtBillion>";
+                return (pAmount / 1000000000).ToString("#,##0.#########") + "<wtxtBillion>";
             } else {
-                return (pAmount / 1000000).ToString("#,##0.######") + " <wtxtMil>";
+                return (pAmount / 1000000).ToString("#,##0.######") + "<wtxtMil>";
             }
         }
 
         public static string formatHKGAmtWithString(decimal pAmount) {
             if (pAmount >= 100000000) {
-                return (pAmount / 100000000).ToString("#,##0.########") + " <wtxtOneHundM>";
+                return (pAmount / 100000000).ToString("#,##0.########") + "<wtxtOneHundM>";
             } else {
-                return (pAmount / 10000).ToString("#,##0.####") + " <wtxtTenK>";
+                return (pAmount / 10000).ToString("#,##0.####") + "<wtxtTenK>";
             }
         }
 
         public static string ConvertIOUReturnLst(string pIOURtnStr) {
             string wtxtRefNo = "";
             List<MultiIOURtn> _multiRtnAmountLst = new List<MultiIOURtn>();
-            string _msgStoretttl = "";
             string[] _multiCurrAmt = pIOURtnStr.Split("||".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
             for (int i = 0; i < _multiCurrAmt.Length; i++) {
                 MultiIOURtn _multiRtnAmount = new MultiIOURtn();

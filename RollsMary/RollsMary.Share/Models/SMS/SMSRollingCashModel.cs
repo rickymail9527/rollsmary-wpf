@@ -44,7 +44,10 @@ namespace RollsMary.Share.Models.SMS {
 
         public System.Nullable<decimal> wRollingCashRtnAmt { get; set; }
 
-        public string wCurrCode { get; set; }
+        public string wCurrCodeDisplay { get; private set; }
+
+        public string _wCurrCode { get; set; }
+        public string wCurrCode { get { return _wCurrCode; } set { _wCurrCode = value; wCurrCodeDisplay = _wCurrCode?.ToSMSLvl3Tag(); } }
 
         public string wBPlayRefNo { get; set; }
 

@@ -270,10 +270,9 @@ namespace RollsMary.Share.Models.SMS {
                     }
                 }
                 if (_multiStoreAmountLst.Count > 0) {
-                    string _msgStoretttl = "";
                     foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
                         //_rtn = "<wtxt" + _multiStoretotalAmt.wCurrCode + ">" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                        _rtn += (string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + _multiStoretotalAmt.wCurrCode + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                        _rtn += (string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + _multiStoretotalAmt.wCurrCodeDisplay + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                     }
                 }
 

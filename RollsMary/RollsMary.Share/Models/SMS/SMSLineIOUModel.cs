@@ -134,29 +134,29 @@ namespace RollsMary.Share.Models.SMS {
                         if (wAgentLevel != 1)
                             _group = "";
 
-                        _rtn += Environment.NewLine + wAgentCode + _group + Environment.NewLine + "<wtxtTtlOutStanding>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(((wIOUMacauOutstandingHKD + wIOUGlobalOutstandingCashHKD + wSIOUGlobalOutstandingYellowHKD +
-                                  wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD" + Environment.NewLine;
+                        _rtn += Environment.NewLine + wAgentCode + _group + Environment.NewLine + "(<wtxtHKD>)" + Environment.NewLine + "<wtxtTtlOutStanding>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(((wIOUMacauOutstandingHKD + wIOUGlobalOutstandingCashHKD + wSIOUGlobalOutstandingYellowHKD +
+                                  wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         if (wIOUMacauOutstandingHKD != 0)
-                            _rtn += "<wtxtLocationOptMacau>" + "<wtxtSMSCage>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUMacauOutstandingHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD" + Environment.NewLine;
+                            _rtn += "<wtxtLocationOptMacau>" + "<wtxtSMSCage>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUMacauOutstandingHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         if (wIOUForeignOutstandingHKD != 0)
-                            _rtn += "<wtxtForeign>" + "<wtxtSMSCage>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUForeignOutstandingHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD" + Environment.NewLine;
+                            _rtn += "<wtxtForeign>" + "<wtxtSMSCage>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUForeignOutstandingHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         if (wSIOUGlobalOutstandingYellowHKD != 0)
-                            _rtn += "<wtxtOperating>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingYellowHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD" + Environment.NewLine;
+                            _rtn += "<wtxtOperating>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingYellowHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         if (wSIOUGlobalOutstandingForeignHKD != 0)
-                            _rtn += "<wtxtForeign>" + "<wtxtSMSPoint>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingForeignHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD" + Environment.NewLine;
+                            _rtn += "<wtxtForeign>" + "<wtxtSMSPoint>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingForeignHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         if (wIOUGlobalOutstandingCashHKD != 0)
-                            _rtn += "<wtxtPersonal>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUGlobalOutstandingCashHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD" + Environment.NewLine;
+                            _rtn += "<wtxtPersonal>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUGlobalOutstandingCashHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         if (wFreezeAmtHKD != 0)
-                            _rtn += "<wtxtIOUFreeze>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wFreezeAmtHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD" + Environment.NewLine;
+                            _rtn += "<wtxtIOUFreeze>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wFreezeAmtHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         if (wIOUPenalty != 0)
-                            _rtn += "<wtxtPenaltyTtl>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUPenalty), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD" + Environment.NewLine;
+                            _rtn += "<wtxtPenaltyTtl>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wIOUPenalty), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         /* old IOU
                         if (wType == "") {
@@ -188,7 +188,7 @@ namespace RollsMary.Share.Models.SMS {
 
 
                                     _rtn += "<wtxtTtlOutStanding>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase((((wIOUMacauOutstandingHKD + wIOUGlobalOutstandingCashHKD + wSIOUGlobalOutstandingYellowHKD +
-                                  wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD) - wFreezeAmtHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD";
+                                  wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD) - wFreezeAmtHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " <wtxtHKD>";
                                 } else {
                                     _rtn = Environment.NewLine + wAgentCode + _group + Environment.NewLine;
                                     //Multi Markert Ttl
@@ -235,7 +235,7 @@ namespace RollsMary.Share.Models.SMS {
                                         _rtn += "<wtxtForeign>" + "<wtxtSMSPoint>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingForeignHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                                     _rtn += "<wtxtTtlOutStanding>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase((((wIOUMacauOutstandingHKD + wIOUGlobalOutstandingCashHKD + wSIOUGlobalOutstandingYellowHKD +
-                                        wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD) - wFreezeAmtHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD";
+                                        wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD) - wFreezeAmtHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " <wtxtHKD>";
                                 }
                             } else {
                                 string _group = "<wtxtGroup>";
@@ -260,7 +260,7 @@ namespace RollsMary.Share.Models.SMS {
                                     _rtn += "<wtxtForeign>" + "<wtxtSMSPoint>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingForeignHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                                 _rtn += "<wtxtTtlOutStanding>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase((((wIOUMacauOutstandingHKD + wIOUGlobalOutstandingCashHKD + wSIOUGlobalOutstandingYellowHKD +
-                                  wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD) - wFreezeAmtHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD";
+                                  wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD) - wFreezeAmtHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " <wtxtHKD>";
                             }
                         } else if (wType == "F") {
                             string _group = "<wtxtGroup>";
@@ -287,7 +287,7 @@ namespace RollsMary.Share.Models.SMS {
                                 _rtn += "<wtxtForeign>" + "<wtxtSMSPoint>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingForeignHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                             _rtn += "<wtxtTtlOutStanding>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase((((wIOUMacauOutstandingHKD + wIOUGlobalOutstandingCashHKD + wSIOUGlobalOutstandingYellowHKD +
-                                  wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD) - wFreezeAmtHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD";
+                                  wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD) - wFreezeAmtHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " <wtxtHKD>";
                         } else {
                             string _group = "<wtxtGroup>";
                             if (wAgentLevel != 1)
@@ -313,7 +313,7 @@ namespace RollsMary.Share.Models.SMS {
                                 _rtn += "<wtxtForeign>" + "<wtxtSMSPoint>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wSIOUGlobalOutstandingForeignHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                             _rtn += "<wtxtTtlOutStanding>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase((((wIOUMacauOutstandingHKD + wIOUGlobalOutstandingCashHKD + wSIOUGlobalOutstandingYellowHKD +
-                                   wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD) - wFreezeAmtHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD";
+                                   wSIOUGlobalOutstandingForeignHKD + wIOUForeignOutstandingHKD) - wFreezeAmtHKD))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " <wtxtHKD>";
                         }*/
                     } else { //V2
                         string _group = "<wtxtGroup>";
@@ -339,7 +339,7 @@ namespace RollsMary.Share.Models.SMS {
                             _rtn += "<wtxtForeign>" + "<wtxtUpLvLineTotalM>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(wTTLOutstanding_F_loan + wTTLOutstanding_F_NSettle), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + Environment.NewLine;
 
                         _rtn += "<wtxtTtlOutStanding>" + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase((((wTTLOutstanding_CAP + wTTLOutstanding_IO + wTTLOutstanding_CH + wTTLOutstanding_Y_loan + wTTLOutstanding_Y_NSettle + wTTLOutstanding_F_loan + wTTLOutstanding_F_NSettle)
-                            - wTTLIOUFreezeAmt))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " HKD";
+                            - wTTLIOUFreezeAmt))), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " <wtxtHKD>";
                     }
                 }
                 return _rtn;

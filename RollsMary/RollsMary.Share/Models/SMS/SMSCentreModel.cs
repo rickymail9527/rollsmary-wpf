@@ -68,13 +68,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wChipBAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wStoreAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wStoreAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey.ToSMSLvl3Tag();
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wStoreAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey.ToSMSLvl3Tag();
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 //轉換
                 //foreach (string currKey in wStoreChangeAmtDict.Keys) {
@@ -82,9 +84,9 @@ namespace RollsMary.Share.Models.SMS {
                 //        rtnStr += "  ";
                 //    rtnStr += "(";
                 //    if (wStoreChangeAmtDict[currKey] > 0)
-                //        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                //        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currCodeDisplay;
                 //    else if (wStoreChangeAmtDict[currKey] < 0)
-                //        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                //        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currCodeDisplay;
                 //    rtnStr += ")";
                 //}
                 return rtnStr;
@@ -120,13 +122,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wChipIAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wChipIAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wChipIAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wChipIAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -135,13 +139,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wCapitalFAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalFAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalFAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalFAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -150,13 +156,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wCapitalMAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalMAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalMAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalMAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -165,13 +173,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wCapitalHAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalHAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalHAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalHAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -180,13 +190,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wCapitalCAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalCAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalCAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalCAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -195,13 +207,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wCapitalSAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalSAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalSAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalSAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -210,13 +224,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wCapitalOAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalOAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalOAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalOAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -226,13 +242,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wCapitalGAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalGAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalGAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalGAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -255,23 +273,26 @@ namespace RollsMary.Share.Models.SMS {
         public string wRollBackChipBAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wStoreAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wStoreAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wStoreAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 //轉換
                 foreach (string currKey in wStoreChangeAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
                     rtnStr += "(";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wStoreChangeAmtDict[currKey] > 0)
-                        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currCodeDisplay;
                     else if (wStoreChangeAmtDict[currKey] < 0)
-                        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currCodeDisplay;
                     rtnStr += ")";
                 }
                 return rtnStr;
@@ -282,13 +303,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wRollBackChipIAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wChipIAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wChipIAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wChipIAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -297,13 +320,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wRollBackCapitalFAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalFAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalFAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalFAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -312,13 +337,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wRollBackCapitalMAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalMAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalMAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalMAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -327,13 +354,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wRollBackCapitalHAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalHAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalHAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalHAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -342,13 +371,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wRollBackCapitalCAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalCAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalCAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalCAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -357,13 +388,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wRollBackCapitalSAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalSAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalSAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalSAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -372,13 +405,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wRollBackCapitalOAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalOAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalOAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalOAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -388,13 +423,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wRollBackCapitalGAmountStr {
             get {
                 string rtnStr = "";
+                string currCodeDisplay;
                 foreach (string currKey in wCapitalGAmtDict.Keys) {
                     if (!string.IsNullOrEmpty(rtnStr))
                         rtnStr += "  ";
+                    currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalGAmtDict[currKey] > 0)
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtWithdraw>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     else if (wCapitalGAmtDict[currKey] < 0)
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                        rtnStr += "<wtxtDeposit>" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                 }
                 return rtnStr;
             }
@@ -484,16 +521,16 @@ namespace RollsMary.Share.Models.SMS {
                                 }
                                 //<wtxtRtnPanaltyAmt>
                                 if (result.wAmount > 0 || result.wAmount * -1 > 0) {
-                                    _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + result.wCurrCode.ToSMSLvl3Tag() + "：" + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(result.wAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'));
+                                    _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + result.wCurrCodeDisplay + "：" + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(result.wAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'));
                                     _rtnIOUCount++;
                                 }
                                 if (result.wPenaltyRtnAmount > 0 || result.wPenaltyRtnAmount * -1 > 0) {
-                                    _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + (result.wCurrCode.ToSMSLvl3Tag() + "：" + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(result.wPenaltyRtnAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')));
+                                    _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + (result.wCurrCodeDisplay + "：" + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(result.wPenaltyRtnAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')));
                                     _rtnPenaltyCount++;
                                 }
                             } else {
                                 _iouAmount += result.wAmount ?? decimal.Zero;
-                                currCode = result.wCurrCode;
+                                currCode = result.wCurrCodeDisplay;
                             }
                         }
                         _rtn += string.IsNullOrEmpty(_rtnIOU) ? "" : ((string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + _strReturnType);
