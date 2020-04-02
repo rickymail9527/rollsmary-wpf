@@ -823,11 +823,7 @@ namespace RollsMary.Rolling.ViewModel {
                             ShowMessage(DialogType.WarningConfirm, Lang.txtMsgHavingItemInProgress);
                         }
                     } else {
-                        if (base.UpdateUserRid != base.UpdateAuthRid) {
-                            Save_Data(_rt);
-                        } else {
-                            ShowMessage(DialogType.WarningConfirm, Lang.global_msgConflictAuth);
-                        }
+                        Save_Data(_rt);
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
