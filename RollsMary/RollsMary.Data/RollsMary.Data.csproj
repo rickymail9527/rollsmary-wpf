@@ -862,6 +862,7 @@
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
     <Compile Include="Infos\Report\IOUPenalty\ExRptSplitIOUPenaltyStatus.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentLossRecover.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentDetailInfo.cs" />
     <Compile Include="Infos\Report\OperateReport\ExRptOperateReport.cs" />

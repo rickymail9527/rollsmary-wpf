@@ -19447,6 +19447,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 會籍身份.
+        /// </summary>
+        public static string txtAgentAccountType {
+            get {
+                return ResourceManager.GetString("txtAgentAccountType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 太陽客戶.
         /// </summary>
         public static string txtAgentAccountType1 {
@@ -19542,6 +19551,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentAccTypeS {
             get {
                 return ResourceManager.GetString("txtAgentAccTypeS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 活躍.
+        /// </summary>
+        public static string txtAgentActive {
+            get {
+                return ResourceManager.GetString("txtAgentActive", resourceCulture);
             }
         }
         
@@ -20010,6 +20028,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentIDNotExisted {
             get {
                 return ResourceManager.GetString("txtAgentIDNotExisted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不活躍.
+        /// </summary>
+        public static string txtAgentInactive {
+            get {
+                return ResourceManager.GetString("txtAgentInactive", resourceCulture);
             }
         }
         
@@ -41267,6 +41294,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMDAgentList {
             get {
                 return ResourceManager.GetString("txtMDAgentList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD戶口復甦報表.
+        /// </summary>
+        public static string txtMDAgentLossRecover {
+            get {
+                return ResourceManager.GetString("txtMDAgentLossRecover", resourceCulture);
             }
         }
         
@@ -75548,6 +75584,15 @@ namespace RollsMary.Share.Resources {
         public static string typeMDAGENTINFOENQUIRYHISTORYRPT_Report {
             get {
                 return ResourceManager.GetString("typeMDAGENTINFOENQUIRYHISTORYRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD戶口復甦報表.
+        /// </summary>
+        public static string typeMDAGENTLOSSRECOVER_Report {
+            get {
+                return ResourceManager.GetString("typeMDAGENTLOSSRECOVER_Report", resourceCulture);
             }
         }
         

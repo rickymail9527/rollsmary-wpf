@@ -1,7 +1,7 @@
-﻿using RollsMary.Base.Helpers;
+﻿using System.Collections.Generic;
+using RollsMary.Base.Helpers;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
 
 namespace RollsMary.Report.Helpers.RptOptionLst {
     public class AgentAccountTypeLst : OptionLstBase {
@@ -21,6 +21,7 @@ namespace RollsMary.Report.Helpers.RptOptionLst {
                 Options.Add(new Option() { Key = "A04", Title = Lang.global_txtAgentAccountType_A04 });
                 Options.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S01 });
                 Options.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S02 });
+                Options.Add(new Option() { Key = "", Title = Lang.txtAll });
             }
         }
     }

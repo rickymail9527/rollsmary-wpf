@@ -33547,5 +33547,20 @@
   </data>
 	<data name="wPitTel" xml:space="preserve">
     <value>場面座枱</value>
-  </data>  
+  </data>
+	<data name="txtMDAgentLossRecover" xml:space="preserve">
+    <value>MD戶口復甦報表</value>
+  </data>
+	<data name="txtAgentActive" xml:space="preserve">
+    <value>活躍</value>
+  </data>
+	<data name="txtAgentInactive" xml:space="preserve">
+    <value>不活躍</value>
+  </data>
+	<data name="txtAgentAccountType" xml:space="preserve">
+    <value>會籍身份</value>
+  </data>
+	<data name="typeMDAGENTLOSSRECOVER_Report" xml:space="preserve">
+    <value>MD戶口復甦報表</value>
+  </data>
 </root>

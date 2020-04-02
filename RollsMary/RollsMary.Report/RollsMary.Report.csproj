@@ -127,6 +127,7 @@
     <Compile Include="Helpers\RptOptionLst\AgentAccSpecialIdentityLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ChipTypeAllLst.cs" />
     <Compile Include="Helpers\RptOptionLst\AgentAccountTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RptAgentStatusLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranCategoryLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranDeptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranStatusLst.cs" />

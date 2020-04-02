@@ -1,4 +1,6 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Web;
+using GemBox.Spreadsheet;
 using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.Report.CounterReport;
 using RollsMary.Data.Infos.Report.MarketingReport;
@@ -7,8 +9,6 @@ using RollsMary.Data.Infos.Report.Rolling;
 using RollsMary.Data.Infos.Report.Store;
 using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
-using System;
-using System.Web;
 
 namespace RollsMary.Data.Infos {
 
@@ -1664,7 +1664,6 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-
                 #region 
                 case "POKERCOUNTERBAL":
                     _rpt = new ExRptRptPokerCounterBal(__valCollect);
@@ -1681,6 +1680,12 @@ namespace RollsMary.Data.Infos {
                 //OP#26107,2019-08-26 黑名單報表
                 case "RCUSTBLACKLISTTRANLOGRPT":
                     _rpt = new ExRptBlackListTranLog(__valCollect);
+                    break;
+                #endregion
+
+                #region MD戶口復甦報表
+                case "MDAGENTLOSSRECOVER":
+                    _rpt = new ExRptMDAgentLossRecover(__valCollect);
                     break;
                 #endregion
 
