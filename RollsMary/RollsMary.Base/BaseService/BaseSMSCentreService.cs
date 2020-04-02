@@ -240,7 +240,7 @@ namespace RollsMary.Base.ViewModel {
                             if (pViewModel == "CashTransferDtlViewModel")
                                 _SMSType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER;
                             else if (pViewModel == "CashTransferRefundLstViewModel")
-                                _SMSType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER;
+                                _SMSType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER_REFUND;
                             else if (pViewModel == "SettleInstant")
                                 _SMSType = SMSTemplateType.SMS_STORE;
                             else
