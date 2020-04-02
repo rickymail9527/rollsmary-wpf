@@ -20,8 +20,12 @@ namespace CRM.Marketing.Helper {
             __callbackVM.ShowMessage(DialogType.Information, Lang.global_msgSuccess);
         }
 
-        public void showFailMessage(string errmsg) {
-            __callbackVM.ShowMessage(DialogType.Error, Lang.global_msgFail + "," + errmsg);
+        public void showSaveFailMessage() {
+            __callbackVM.ShowMessage(DialogType.Error, Lang.global_msgFail);
+        }
+
+        public void showFailMessage(string errorMsg) {
+            __callbackVM.ShowMessage(DialogType.Error, errorMsg);
         }
 
         public void popupAgentSummary(string agentCodeIn) {

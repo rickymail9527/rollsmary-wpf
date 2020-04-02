@@ -77,6 +77,7 @@ namespace RollsMary.Core.ViewModel {
         private IXDListener __listener;
         private IXDBroadcast __broadcast;
         private bool __isQREnabled = false;
+        private string __DB_Connect = "";
 
         private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
 
@@ -87,6 +88,11 @@ namespace RollsMary.Core.ViewModel {
 
         //Constructor
         public MainViewModel(Service.ICoreRepository pICoreRepository, ISignalRHubService pSignalRHubService) {
+            if (App.GetWebConfigValue("IsDowntimeMode") == "Y") {
+                __DB_Connect = "LiveDowntime";
+            } else {
+                __DB_Connect = SysInfo.mSysTable.Where(q => q.wItemCode == "DB_CONNECT").Select(s => s.wValue).FirstOrDefault();
+            }
             __repository = pICoreRepository;
             __signalRHubService = pSignalRHubService;
             RegisterMessages();
@@ -1583,11 +1589,13 @@ namespace RollsMary.Core.ViewModel {
 
         public LinearGradientBrush DB_Connect_Color {
             get {
-                switch (SysInfo.mSysTable.Where(q => q.wItemCode == "DB_CONNECT").Select(s => s.wValue).FirstOrDefault()) {
+                switch (__DB_Connect) {
                     case "V2":
                         return Application.Current.FindResource("Brush_Global_ButtonV2") as LinearGradientBrush;
                     case "UAT":
                         return Application.Current.FindResource("Brush_Global_ButtonUAT") as LinearGradientBrush;
+                    case "LiveDowntime":
+                        return Application.Current.FindResource("Brush_Global_ButtonLiveDownTime") as LinearGradientBrush;
                     default:
                         return Application.Current.FindResource("Brush_Global_Button") as LinearGradientBrush;
                 };
