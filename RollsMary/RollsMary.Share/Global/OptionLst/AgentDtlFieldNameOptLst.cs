@@ -135,7 +135,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "wLabelCreditSecretPlay", Title = Lang.wLabelCreditSecretPlay, wDescr = Lang.txtAgentGeneralLabel, KeyID = 101 });
             __lst.Add(new Option() { Key = "wLabelIsFreeMargin", Title = Lang.wLabelIsFreeMargin, wDescr = Lang.txtAgentGeneralLabel, KeyID = 102 });
             __lst.Add(new Option() { Key = "wIsExtGrp", Title = Lang.wIsExtGrp, wDescr = Lang.txtAgentGeneralLabel, KeyID = 103 });
-
+            __lst.Add(new Option() { Key = "wSunAppTransferLimit", Title = Lang.wSunAppTransferLimit, wDescr = Lang.txtAgentGeneralLabel, KeyID = 132 });
 
             //特別設定
             __lst.Add(new Option() { Key = "wStoreLock", Title = Lang.wStoreLock, wDescr = Lang.txtAgentSpecialLabel, KeyID = 104 });

@@ -2716,6 +2716,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0)); ;
                         SendChangedPwdSMS(__PageAgentCodeIn);
                         PopupClose(true);
+                        return;
                     }
                 }
             }

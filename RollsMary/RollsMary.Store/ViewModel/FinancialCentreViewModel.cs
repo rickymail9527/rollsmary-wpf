@@ -3725,15 +3725,15 @@ namespace RollsMary.Store.ViewModel {
                                         wCurrCode = _Fm_CurrCode,
                                         wFxRate = _Fm_FxRate,
                                         wFxRateToHKD = _Fm_FxRateToHKD,
-                                        wRefNo = "",
+                                        wRefNo = item.wRefNo,
                                         wRemark = _Final_Remark,
                                         wSysRemark = wSysRemark_Org,
                                         CapitalDtl = new CapitalTranDtl() {
                                             DtlID = _tmpDtlCount
                                             ,
-                                            wIOURefNo = item.wRefNo
+                                            wIOURefNo = item.wIOURefNo
                                             ,
-                                            wIOURid = item.wIOURid
+                                            wIOURid = item.wIOURid ?? 0
                                             ,
                                             wIOUType = item.wIOUType
                                             ,
@@ -6392,9 +6392,10 @@ namespace RollsMary.Store.ViewModel {
 
                 //Search and fill back the amt to iou
                 if (FinancialServiceType == "WITHDRAWAL" && FinancialActionType == "REPAYMENT") {
-   
-                    foreach (GetIOUOutstandingByAgentResult item in Repayment_Full_Data.Where(q => q.wRefNo == _data.wRefNo)) {
-                        item.wInputIOURtnAmt = Capital_Freeze_Data.Where(q => q.wRefNo == _data.wRefNo && q.wWithdrawAmt > 0).Sum(s => s.wWithdrawAmt);
+                    if (Repayment_Full_Data != null ) {
+                        foreach (GetIOUOutstandingByAgentResult item in Repayment_Full_Data.Where(q => q.wRefNo == _data.wIOURefNo)) {
+                            item.wInputIOURtnAmt = Capital_Freeze_Data.Where(q => q.wIOURefNo == _data.wIOURefNo && q.wWithdrawAmt > 0).Sum(s => s.wWithdrawAmt);
+                        }
                     }
                 }
             }
