@@ -23922,6 +23922,8 @@ namespace RollsMary.Data.DataContext
 		
 		private string _wReqAgentCode_Display;
 		
+		private string _wDebitAgentCodeIn;
+		
 		private string _wDebitAgentName;
 		
 		private string _wDebitAgentCode_Display;
@@ -24146,7 +24148,7 @@ namespace RollsMary.Data.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCoordinator", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCoordinator", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
 		public string wCoordinator
 		{
 			get
@@ -24238,6 +24240,22 @@ namespace RollsMary.Data.DataContext
 				if ((this._wReqAgentCode_Display != value))
 				{
 					this._wReqAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDebitAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wDebitAgentCodeIn
+		{
+			get
+			{
+				return this._wDebitAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wDebitAgentCodeIn != value))
+				{
+					this._wDebitAgentCodeIn = value;
 				}
 			}
 		}

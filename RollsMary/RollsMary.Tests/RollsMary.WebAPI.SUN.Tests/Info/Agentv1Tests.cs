@@ -6,6 +6,7 @@ using RollsMary.UnitTest.Models;
 using RollsMary.WebAPI.SUN.Controllers.V1;
 using RollsMary.WebAPI.SUN.DomainService.Agent;
 using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
+using RollsMary.WebAPI.SUN.DomainService.AgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
@@ -29,9 +30,10 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         string __testProcessID = null;
         private static AutoMapperBase _autoMapperBase = new AutoMapperBase();
         private static IAgentRepository _agentRepository = new AgentRepository();
+        private static IAgentMDRepository _agentMDRepository = new AgentMDRepository(_autoMapperBase);
         private static BaseInfo _baseInfo = new BaseInfo();
         private static DocumentRepository _documentRepository = new DocumentRepository(_autoMapperBase);
-        private IAgentService _agentService = new DomainService.Agent.AgentService(_agentRepository, _baseInfo, _documentRepository);
+        private IAgentService _agentService = new DomainService.Agent.AgentService(_agentRepository, _agentMDRepository, _baseInfo, _documentRepository);
 
         [OneTimeSetUp]
         public void Setup() {

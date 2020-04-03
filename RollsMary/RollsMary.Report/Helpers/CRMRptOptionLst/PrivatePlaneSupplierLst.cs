@@ -33,10 +33,8 @@ namespace RollsMary.Report.Helpers.CRMRptOptionLst {
                 //hotel
                 {
                     var request = new GetHotel_ReportRt() {
-                        pStatus = 'A',
-                        bLangCd = LoginInfo.wUsrSysLang,
-                        bPageNum = 1,
-                        bPageSize = 999
+                        pLangCd = LoginInfo.wUsrSysLang,
+                        bIp = LoginInfo.wCurrentIp
                     };
                     var repository = new CRMReportRepository();
                     var response = repository.GetHotel(request);

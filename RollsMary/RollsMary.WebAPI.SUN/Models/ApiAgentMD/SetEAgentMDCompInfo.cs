@@ -5,107 +5,105 @@ using RollsMary.WebAPI.SUN.Validator.CreditApplication;
 using System;
 using System.Xml.Serialization;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
-{
+namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
     [Serializable]
     [XmlRoot("Record")]
     [JsonObject]
     [Validator(typeof(SetEAgentMDCompInfoValidator))]
-    public class SetEAgentMDCompInfo
-    {
+    public class SetEAgentMDCompInfo {
         [XmlAttribute]
         [JsonProperty("rowID")]
         public long RowID { get; set; }
         [XmlAttribute]
         [JsonProperty("workInfo")]
-        public string wWorkInfo { get; set; }
-		[XmlAttribute]
+        public string WorkInfo { get; set; }
+        [XmlAttribute]
         [JsonProperty("position")]
-        public string wPosition { get; set; }
-		[XmlAttribute]
+        public string Position { get; set; }
+        [XmlAttribute]
         [JsonProperty("compName")]
-        public string wCompName { get; set; }
-		[XmlAttribute]
+        public string CompName { get; set; }
+        [XmlAttribute]
         [JsonProperty("isListed")]
-        public string wIsListed { get; set; }
-		[XmlAttribute]
+        public string IsListed { get; set; }
+        [XmlAttribute]
         [JsonProperty("listedNo")]
-        public string wListedNo { get; set; }
-		[XmlAttribute]
+        public string ListedNo { get; set; }
+        [XmlAttribute]
         [JsonProperty("compNationality")]
-        public string wCompNationality { get; set; }
+        public string CompNationality { get; set; }
         [XmlAttribute]
         [JsonProperty("compScale")]
-        public string wCompScale { get; set; }
-		[XmlAttribute]
+        public string CompScale { get; set; }
+        [XmlAttribute]
         [JsonProperty("establishment")]
-        public string wEstablishment { get; set; }
-		[XmlAttribute]
+        public string Establishment { get; set; }
+        [XmlAttribute]
         [JsonProperty("compType")]
-        public string wCompType { get; set; }
-		[XmlAttribute]
+        public string CompType { get; set; }
+        [XmlAttribute]
         [JsonProperty("compAsset")]
-        public string wCompAsset { get; set; }
-		[XmlAttribute]
+        public string CompAsset { get; set; }
+        [XmlAttribute]
         [JsonProperty("hasAssetCert")]
-        public string wHasAssetCert { get; set; }
-		[XmlAttribute]
+        public string HasAssetCert { get; set; }
+        [XmlAttribute]
         [JsonProperty("nationality")]
-        public string wNationality { get; set; }
+        public string Nationality { get; set; }
         [XmlAttribute]
         [JsonProperty("provinceCode")]
-        public string wProvinceCode { get; set; }
+        public string ProvinceCode { get; set; }
         [XmlAttribute]
         [JsonProperty("cityCode")]
-        public string wCityCode { get; set; }
+        public string CityCode { get; set; }
         [XmlAttribute]
         [JsonProperty("countyCode")]
-        public string wCountyCode { get; set; }
+        public string CountyCode { get; set; }
         [XmlAttribute]
         [JsonProperty("streetCode")]
-        public string wStreetCode { get; set; }
+        public string StreetAddr { get; set; }
         [XmlAttribute]
         [JsonProperty("house")]
-        public string wHouse { get; set; }
+        public string HouseAddr { get; set; }
         [XmlAttribute]
         [JsonProperty("building")]
-        public string wBuilding { get; set; }
-		[XmlAttribute]
+        public string BuildingAddr { get; set; }
+        [XmlAttribute]
         [JsonProperty("floor")]
-        public string wFloor { get; set; }
+        public string FloorAddr { get; set; }
         [XmlAttribute]
         [JsonProperty("block")]
-        public string wBlock { get; set; }
-		[XmlAttribute]
+        public string BlockAddr { get; set; }
+        [XmlAttribute]
         [JsonProperty("postCode")]
-        public string wPostCode { get; set; }
-		[XmlAttribute]
+        public string PostCode { get; set; }
+        [XmlAttribute]
         [JsonProperty("businessType")]
-        public string wBusinessType { get; set; }
+        public string BusinessType { get; set; }
         [XmlAttribute]
         [JsonProperty("businessCategory")]
-        public string wBusinessCategory { get; set; }
+        public string BusinessCategory { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public string wCountryCode { get; set; }
+        public string CountryCode { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public string wDialCode { get; set; }
+        public string DialCode { get; set; }
         [XmlIgnore]
         [JsonProperty("countryDialCode")]
         public string CountryDialCode { get; set; }
         [XmlAttribute]
         [JsonProperty("tel")]
-        public string wTel { get; set; }
+        public string Tel { get; set; }
         [XmlAttribute]
         [JsonIgnore]
-        public string wStatus = "A";
+        public string RecStatus = "A";
         [XmlAttribute]
         [JsonProperty("remark")]
-        public string wRemark { get; set; }
+        public string Remark { get; set; }
         [XmlAttribute]
         [JsonProperty("registeredFund")]
-        public string wRegisteredFund { get; set; }
+        public string RegisteredFund { get; set; }
         [XmlAttribute]
         [JsonProperty("recordStatus")]
         public RecordStatus RecordState { get; set; }

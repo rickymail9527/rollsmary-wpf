@@ -664,12 +664,13 @@ namespace RollsMary.Agent.ViewModel {
                     ShowUpLvlShare = value.wUpLvCapitalAmt > 0;
                     ShowUpLvlShareInt = value.wUpLvMthInterestAmt > 0;
                     ShowUpLvlNew = System.DateTime.UtcNow.AddHours(8).Subtract((value.wUpLvCreateDate ?? DateTime.Now)).Days < 15;
-                    ShowUpLvlHighDeposit = (value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
+                    ShowUpLvlHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvlUpLv); //(value.wUpLvStoreCashChip + value.wMthInterestAmt) >= 10000000;
                     ShowAccountType = !string.IsNullOrEmpty(value.wAccountType);
                     ShowShare = (value.wCapitalAmt > 0);
                     ShowShareInt = (value.wMthInterestAmt > 0);
                     ShowNew = (System.DateTime.UtcNow.AddHours(8).Subtract(value.wCreateDate).Days < 15);
-                    ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
+                    //ShowHighDeposit = ((value.wGrpTotAmt_Cash + value.wMthInterestAmt) >= 10000000);
+                    ShowHighDeposit = !string.IsNullOrWhiteSpace(value.wHighDepositLvl);//2019-10-24,OP#34362,查數易添加大額，高額，巨額 label
                     ShowMarketLevelType = (value.wMarketLevelType != "EMPTY");
                     ShowLevelType = (!string.IsNullOrEmpty(value.wLevelType));
                     ShowAgentType = (!string.IsNullOrEmpty(value.wAgentType));
@@ -6772,7 +6773,8 @@ namespace RollsMary.Agent.ViewModel {
                         pCompNo = __UcCompanyVM.wCompNo,
                         pChipCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wChipCode,
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wCurrCode,
-                        pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType
+                        pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType,
+                        pShowSubLevel = wRbStanda ? "N" : "Y"
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {

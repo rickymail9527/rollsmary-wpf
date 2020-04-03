@@ -3673,6 +3673,9 @@ namespace RollsMary.Marker.MarkerService {
         private System.Nullable<char> wIsDirectCreditAccField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsPokerPropsUnlimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3707,6 +3710,18 @@ namespace RollsMary.Marker.MarkerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wPokerCreditAmtOrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerPropsCreditAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerPropsCreditAmtOrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wPokerPropsUnlimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPokerProsCreditAmtDiffField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
@@ -4437,6 +4452,19 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsPokerPropsUnlimit {
+            get {
+                return this.wIsPokerPropsUnlimitField;
+            }
+            set {
+                if ((this.wIsPokerPropsUnlimitField.Equals(value) != true)) {
+                    this.wIsPokerPropsUnlimitField = value;
+                    this.RaisePropertyChanged("wIsPokerPropsUnlimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLineGrp {
             get {
                 return this.wLineGrpField;
@@ -4588,6 +4616,58 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wPokerCreditAmtOrgField.Equals(value) != true)) {
                     this.wPokerCreditAmtOrgField = value;
                     this.RaisePropertyChanged("wPokerCreditAmtOrg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerPropsCreditAmt {
+            get {
+                return this.wPokerPropsCreditAmtField;
+            }
+            set {
+                if ((this.wPokerPropsCreditAmtField.Equals(value) != true)) {
+                    this.wPokerPropsCreditAmtField = value;
+                    this.RaisePropertyChanged("wPokerPropsCreditAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerPropsCreditAmtOrg {
+            get {
+                return this.wPokerPropsCreditAmtOrgField;
+            }
+            set {
+                if ((this.wPokerPropsCreditAmtOrgField.Equals(value) != true)) {
+                    this.wPokerPropsCreditAmtOrgField = value;
+                    this.RaisePropertyChanged("wPokerPropsCreditAmtOrg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wPokerPropsUnlimit {
+            get {
+                return this.wPokerPropsUnlimitField;
+            }
+            set {
+                if ((this.wPokerPropsUnlimitField.Equals(value) != true)) {
+                    this.wPokerPropsUnlimitField = value;
+                    this.RaisePropertyChanged("wPokerPropsUnlimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPokerProsCreditAmtDiff {
+            get {
+                return this.wPokerProsCreditAmtDiffField;
+            }
+            set {
+                if ((this.wPokerProsCreditAmtDiffField.Equals(value) != true)) {
+                    this.wPokerProsCreditAmtDiffField = value;
+                    this.RaisePropertyChanged("wPokerProsCreditAmtDiff");
                 }
             }
         }

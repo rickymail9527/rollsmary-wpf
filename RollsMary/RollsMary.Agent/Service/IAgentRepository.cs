@@ -169,6 +169,7 @@ namespace RollsMary.Agent.Service {
         Task<GetExpTranByAgentCageRp> GetExpTranByAgentCageTask(GetExpTranByAgentCageRt pRt);
         Task<GetAgentCompanyStoreCardRp> GetAgentCompanyStoreCard(GetAgentCompanyStoreCardRt pRt);
         Task<GetAgentExpCreditRp> GetAgentExpCredit(GetAgentExpCreditRt pRt);
+        Task<GetAgentPointExpCreditRp> GetAgentPointExpCredit(GetAgentPointExpCreditRt pRt);
         GetAgentExtByAgentCodeInRp GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt);
         Task<GetAgentExtByAgentCodeInRp> GetAgentExtByAgentCodeInAsync(GetAgentExtByAgentCodeInRt pRt);
 
@@ -406,11 +407,15 @@ namespace RollsMary.Agent.Service {
         Task<GetAgentUpLvlAccountTypeByAgentCodeInRp> GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt);
         Task<GetAgentAccountTypeLabelRp> GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt);
         Task<GetAgentTypeLabelEliteRp> GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt);
-    
+
         Task<SendTelbAgentResetWebPasswordSMSRp> SendTelbAgentResetWebPasswordSMSAsync(SendTelbAgentResetWebPasswordSMSRt pRt);
-        DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt);
+        SetBaseRp ImmediatelyAgentAccountTypeUpDownV4(ImmediatelyAgentAccountTypeUpDownV4Rt pRt);
 
         CheckAgentIsCategoryInActiveWhiteListRp CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt);
+
+        GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+
+        GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
 
     }
 }

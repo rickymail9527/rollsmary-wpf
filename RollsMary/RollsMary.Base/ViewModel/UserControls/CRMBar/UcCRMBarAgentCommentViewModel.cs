@@ -9,6 +9,8 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Windows.Input;
+
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
     public class UcCRMBarAgentCommentViewModel : ViewModelBase {
 
@@ -35,7 +37,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         #region commands
-
+        private ICommand _PopPageCommand;
+        public ICommand PopPageCommand {
+            get {
+                if (_PopPageCommand == null) {
+                    _PopPageCommand = new RelayCommand<object>((param) => PopPage(param));
+                }
+                return _PopPageCommand;
+            }
+        }
 
         #endregion commands
 
@@ -243,7 +253,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (wCommentType != pCommentType)
                 wCommentType = pCommentType;
             if (IsShowTab) {
-                IsBusy = true;
+                //IsBusy = true;
                 GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
                     AgentCodeIn = pAgentCodeIn,
                     CommentType = pCommentType
@@ -260,7 +270,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);
                 } finally {
-                    IsBusy = false;
+                    //IsBusy = false;
                 }
             }
         }
@@ -269,6 +279,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             List<CommentItem> rst = new List<CRMBar.CommentItem>();
             foreach (SUNCRM_GetAgentCommentResult item in pLst) {
                 rst.Add(new CommentItem() {
+                    RowID = item.RowID,
+                    wRefNo = item.wRefNo,
+                    wType = item.wType,
                     wSubject = item.wSubject != string.Empty ? item.wSubject + " | " : string.Empty,
                     wContent = item.wContent,
                     wUpdDt = Lang.txtLastUpdate + " : " + item.wUpdDt.ToString(ConstantString.STR_DATEMINUTE),
@@ -296,18 +309,43 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     break;
             }
         }
+
+        private void PopPage(object pValue) {
+            string _pPage = (pValue as object[])[0].ToString();
+            string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
+            object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
+            CommentItem _rec = _pRecord as CommentItem;
+            switch (_pPage) {
+                case "ViewComplainDtl":
+                    if (_rec.wType == "C") {
+                        ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.CORPEVENTLST, bRowID = _rec.RowID ?? 0 };
+                        CreatePopup("CRM.Other.dll", "CRM.Other.View.ComplaintDtlView", this.FunctionCd, _param, true, ActionType.UPDATE);
+
+                    } else {
+                        ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ADVICELST, bRowID = _rec.RowID ?? 0 };
+                        CreatePopup("CRM.Other.dll", "CRM.Other.View.AdviceDtlView", this.FunctionCd, _param, true, ActionType.UPDATE);
+                    }
+
+                    break;
+
+
+
+            }
+        }
         #endregion private functions
     }
 
     public class CommentItem {
+
         public string wSubject { get; set; }
         public string wContent { get; set; }
         public string wUpdDt { get; set; }
         public string wComplaintStatus { get; set; }
         public string wStatusColor { get; set; }
         public string wUpdCName { get; set; }
-
-
+        public string wRefNo { get; set; }
+        public long? RowID { get; set; }
+        public string wType { get; set; }
 
     }
 }

@@ -136,6 +136,8 @@ namespace RollsMary.Rolling.Service {
 
         Task<GetBPlayTranDtlRp> GetBPlayTranDtlAsync(GetBPlayTranDtlRt pRt);
 
+        GetBPlayTranDtlRp GetBPlayTranDtl(GetBPlayTranDtlRt pRt);
+
         Task<GetAgentIsCreateQualifiedRp> GetAgentIsCreateQualifiedAsync(GetAgentIsCreateQualifiedRt pRt);
 
         GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt);
@@ -178,7 +180,10 @@ namespace RollsMary.Rolling.Service {
 
         Task<GetPitRequestListRp> GetPitRequestList(GetPitRequestListRt pRt);
 
+        GetPitRequestListCountRp GetPitRequestListCount(GetPitRequestListCountRt pRt);
+
         Task<string> SetPitRequestCageAction(SetPitRequestCageActionRt pRt);
+        Task<string> SetPitRequestCageIVR(SetPitRequestCageIVRRt pRt);
         Task<SetRollingCentreRtnLastMthRollingRp> SetRollingCentreRtnLastMthRollingAsync(SetRollingCentreRtnLastMthRollingRt pRt);
 
         GetRollingCentreExchangeLogRp GetRollingCentreExchangeLog(GetRollingCentreExchangeLogRt pRt);
@@ -213,5 +218,6 @@ namespace RollsMary.Rolling.Service {
         Task<GetAgentProfileConditionSetByAgentCodeInRp> GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt);
 
         Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
+        Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
     }
 }

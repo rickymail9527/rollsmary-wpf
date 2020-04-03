@@ -3463,6 +3463,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<System.DateTime> wBookDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wBookDateTimeToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3496,10 +3499,10 @@ namespace RollsMary.Place.PlaceService {
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wUpdByField;
+        private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wUpdDtField;
+        private System.DateTime wUpdDtField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -3585,6 +3588,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wBookDateTimeField.Equals(value) != true)) {
                     this.wBookDateTimeField = value;
                     this.RaisePropertyChanged("wBookDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wBookDateTimeTo {
+            get {
+                return this.wBookDateTimeToField;
+            }
+            set {
+                if ((this.wBookDateTimeToField.Equals(value) != true)) {
+                    this.wBookDateTimeToField = value;
+                    this.RaisePropertyChanged("wBookDateTimeTo");
                 }
             }
         }
@@ -3733,7 +3749,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wUpdBy {
+        public long wUpdBy {
             get {
                 return this.wUpdByField;
             }
@@ -3746,7 +3762,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wUpdDt {
+        public System.DateTime wUpdDt {
             get {
                 return this.wUpdDtField;
             }
@@ -32106,6 +32122,15 @@ namespace RollsMary.Place.PlaceService {
         private bool wIsRollTranKeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowCapticalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowTableCheckOutField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowWinLossField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsTripField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -32820,6 +32845,45 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wIsRollTranKeyField.Equals(value) != true)) {
                     this.wIsRollTranKeyField = value;
                     this.RaisePropertyChanged("wIsRollTranKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowCaptical {
+            get {
+                return this.wIsShowCapticalField;
+            }
+            set {
+                if ((this.wIsShowCapticalField.Equals(value) != true)) {
+                    this.wIsShowCapticalField = value;
+                    this.RaisePropertyChanged("wIsShowCaptical");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowTableCheckOut {
+            get {
+                return this.wIsShowTableCheckOutField;
+            }
+            set {
+                if ((this.wIsShowTableCheckOutField.Equals(value) != true)) {
+                    this.wIsShowTableCheckOutField = value;
+                    this.RaisePropertyChanged("wIsShowTableCheckOut");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowWinLoss {
+            get {
+                return this.wIsShowWinLossField;
+            }
+            set {
+                if ((this.wIsShowWinLossField.Equals(value) != true)) {
+                    this.wIsShowWinLossField = value;
+                    this.RaisePropertyChanged("wIsShowWinLoss");
                 }
             }
         }
@@ -33649,6 +33713,15 @@ namespace RollsMary.Place.PlaceService {
         private bool wIsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowCapticalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsShowWinLossField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLastUpdateUsrCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -34398,6 +34471,45 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wIsSelectedField.Equals(value) != true)) {
                     this.wIsSelectedField = value;
                     this.RaisePropertyChanged("wIsSelected");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowCaptical {
+            get {
+                return this.wIsShowCapticalField;
+            }
+            set {
+                if ((this.wIsShowCapticalField.Equals(value) != true)) {
+                    this.wIsShowCapticalField = value;
+                    this.RaisePropertyChanged("wIsShowCaptical");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowRolling {
+            get {
+                return this.wIsShowRollingField;
+            }
+            set {
+                if ((this.wIsShowRollingField.Equals(value) != true)) {
+                    this.wIsShowRollingField = value;
+                    this.RaisePropertyChanged("wIsShowRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsShowWinLoss {
+            get {
+                return this.wIsShowWinLossField;
+            }
+            set {
+                if ((this.wIsShowWinLossField.Equals(value) != true)) {
+                    this.wIsShowWinLossField = value;
+                    this.RaisePropertyChanged("wIsShowWinLoss");
                 }
             }
         }

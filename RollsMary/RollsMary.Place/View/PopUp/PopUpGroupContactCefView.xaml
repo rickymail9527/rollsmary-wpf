@@ -14,7 +14,7 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     mc:Ignorable="d ignore">
-    <DockPanel x:Name="Container" LastChildFill="True" MinHeight="400" MinWidth="400">
+    <DockPanel x:Name="Container" LastChildFill="True" Height="500" Width="1000">
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>

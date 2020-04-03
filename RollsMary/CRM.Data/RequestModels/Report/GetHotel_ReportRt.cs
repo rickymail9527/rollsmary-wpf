@@ -1,10 +1,10 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Report {
     [DataContract]
-    public class GetHotel_ReportRt : BaseListRt {
-
+    public class GetHotel_ReportRt : BaseRt {
         [DataMember]
-        public char pStatus { get; set; }
+        public string pLangCd { get; set; }
     }
 }

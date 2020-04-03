@@ -447,6 +447,18 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         public string wResult { get; set; }
     }
 
+    public class SenSendSunPeopleIMMessageRt {
+        [JsonProperty("requestNo")]
+        public string pRequestNo { get; set; }
+
+        [JsonProperty("sender")]
+        public string pSender { get; set; }
+    }
+
+    public class SenSendSunPeopleIMMessageRp : SUNVIPApiResponseBase {
+
+    }
+
     public class DateTimeConverter : IsoDateTimeConverter {
         private IsoDateTimeConverter dtConverter;
 

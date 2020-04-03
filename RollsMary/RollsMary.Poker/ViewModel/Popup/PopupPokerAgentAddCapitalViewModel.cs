@@ -219,14 +219,14 @@ namespace RollsMary.Poker.ViewModel.Popup {
             }
         }
 
-        private string __IsAgent;
-        public string IsAgent {
+        private string __IsAgentSelfBet;
+        public string IsAgentSelfBet {
             get {
-                return __IsAgent;
+                return __IsAgentSelfBet;
             }
             set {
-                Set(() => IsAgent, ref __IsAgent, value);
-                PlayType = value == "Y" ? "AGENT" : "PLAYER";
+                Set(() => IsAgentSelfBet, ref __IsAgentSelfBet, value);
+                PlayType = value == "N" ? "AGENT" : "GAMBLERS";
                 if (value == "Y") {
                     CustType = "";
                     CustIDType = "";
@@ -574,11 +574,17 @@ namespace RollsMary.Poker.ViewModel.Popup {
                 return false;
             }
 
-
-            if (CustRID == 0 && (CustIDType == "" || CustIDNo == "" || CustCName == "") && IsAgent == "N") {
+            if (CustRID == 0 && (CustIDType == "" || CustIDNo == "" || CustCName == "") && IsCust) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
+
+            if (CustRID == 0 && CustCName == "" && !IsCust) {
+                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+                return false;
+            }
+
+
 
             if (ParamIn.bData != null && ParamIn.bType == "NewPlayer") {
                 GetPokerTran_ByRowIDResult __PokerTranData = ParamIn.bData as GetPokerTran_ByRowIDResult;
@@ -617,7 +623,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
 
 
                     Operator = "OWNER";
-                    IsAgent = "Y";
+                    IsAgentSelfBet = "Y";
                     IsVisCustInfo = false;
                 } else {
                     var __obj = ParamIn.bData as GetPokerTranAgentLstResult;
@@ -757,7 +763,7 @@ namespace RollsMary.Poker.ViewModel.Popup {
                     PokerTranAgentRollStatus = "A",
                     CompNo = PokerAgentRollData.CompNo,
                     CageCodeIn = PokerAgentRollData.CageCodeIn,
-                    PlayType = IsAgent == "Y" ? "AGENT" : "PLAYER",
+                    PlayType = IsAgentSelfBet == "N" ? "AGENT" : "GAMBLERS",
                     CustType = CustType,
                     CustRid = CustRID,
                     CustCName = CustCName,

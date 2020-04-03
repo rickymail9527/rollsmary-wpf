@@ -61,6 +61,31 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string company_name { get; set; }
         public string agent_tiers { get; set; }
         public char is_activate_poker { get; set; }
+        public string mthend_account_type_name { get; set; }
+        public string mthend_account_subtype_name { get; set; }
+        public string mthend_account_type_code { get; set; }
+        public char? arrears_100_days { get; set; }
+        public DateTime? membership_due_dateTime { get; set; }
+        public DateTime? membership_level_dueDateTime { get; set; }
+        public char? bigPlayer_1000 { get; set; }
+        public char? bigPlayer_3000 { get; set; }
+        public char? bigPlayer_5000 { get; set; }
+
+        public List<AgentFollower> agentFollower { get; set; }
+    }
+    public class AgentFollower {
+        public List<MdMainFollowerGroup> mdMainFollowerGroup { get; set; }
+        public List<VipMainFollowerGroup> vipMainFollowerGroup { get; set; }
+    }
+    public class MdMainFollowerGroup {
+        public string mdMainFollwer { get; set; }
+    }
+    public class VipMainFollowerGroup {
+        public string vipMainFollwer { get; set; }
+
+    }
+    public class AgentFollowerList {
+        public string wAgentCodeIn { get; set; }
     }
 
 
@@ -2055,5 +2080,32 @@ namespace RollsMary.WebAPI.SUN.Models {
             wImage = new byte[0];
 
         }
+    }
+
+    public class BlackListListData {
+        public long RefRID { get; set; }
+
+        public string BlackListName { get; set; }
+
+        public string BlackListTransliterate { get; set; }
+
+        public string Nationality { get; set; }
+
+
+        public DateTime? BirthDate { get; set; }
+
+        public string IDTypeName { get; set; }
+
+        public string IDNo { get; set; }
+
+        public string ProhibitEndDate { get; set; }
+
+        public char? RecordState { get; set; }
+
+        public string RecStatus { get; set; }
+
+        public string Remark { get; set; }
+
+        public string ImageData { get; set; }
     }
 }

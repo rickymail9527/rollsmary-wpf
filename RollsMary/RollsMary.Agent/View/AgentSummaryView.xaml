@@ -1597,7 +1597,7 @@
                                                     <GradientStop Offset="0.5" Color="#E19400" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
+                                            <TextBlock Text="{Binding AgentSummaryData.wHighDepositLvlUpLv, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:HighDepositLvlOptLst.Options}}" />
                                         </Border>
                                     </StackPanel>
                                 </Border>
@@ -1739,7 +1739,7 @@
                                                     <GradientStop Offset="0.5" Color="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
+                                            <TextBlock Foreground="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
                                         </Border>
                                         <Border Visibility="{Binding ShowShareInt, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
@@ -1775,7 +1775,7 @@
                                                     <GradientStop Offset="0.5" Color="#E19400" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
+                                            <TextBlock Text="{Binding AgentSummaryData.wHighDepositLvl, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:HighDepositLvlOptLst.Options}}" />
                                         </Border>
                                         <Border Visibility="{Binding ShowMarketLevelType, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
@@ -3042,6 +3042,14 @@
                                         </MultiBinding>
                                     </Button.CommandParameter>
                                 </Button>
+                                <!--  2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額  -->
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtExpCreditTotalAmt}" />
+                                <TextBlock
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{Binding ExpCreditTotalAmt}"
+                                    TextAlignment="Left" />
+                                <!--  2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額  END  -->
+
 
                                 <!--  月結按尊華會卡  -->
                                 <!--  2019-06-05 只需要顯示尊悅尊盈，不需要顯示尊華會  -->
@@ -6034,8 +6042,8 @@
                                     <GridView>
                                         <GridViewColumn DisplayMemberBinding="{Binding wCardNo}" Header="{x:Static lang:Lang.global_txtMemberCardNo}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wFullCName}" Header="{x:Static lang:Lang.global_txtCName}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wIdNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wTelNo}" Header="{x:Static lang:Lang.global_txtTel}" />
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wIdNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />-->
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wTelNo}" Header="{x:Static lang:Lang.global_txtTel}" />-->
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCardExp_Int}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>

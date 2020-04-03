@@ -309,9 +309,6 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRequestNoForShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRoom_ShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotel_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

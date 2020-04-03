@@ -265,7 +265,15 @@ namespace CRM.Master.ViewModel {
             try {
                 DataList<Option> _hotelLst = new DataList<Option>();
 
-                GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
+                var _rt = new GetHotelRt {
+                    pStatus = 'A',
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                GetHotelRp _u = __repository.GetHotel(_rt);
 
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
                     foreach (GetHotel_MasterResult _result in _u.wLst) {

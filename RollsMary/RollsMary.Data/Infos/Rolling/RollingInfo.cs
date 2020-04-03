@@ -20,6 +20,7 @@ namespace RollsMary.Data.Infos.Rolling {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string SUNERPRptConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
 
         public string SetRollingCentreSourceStatus(SetRollingCentreSourceStatusRt pRt, ref string pMsg) {
             int? _errorCode = 0;
@@ -27,7 +28,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _obj = _dc.SetRollingCentreSourceStatus(pRt.BaseJsonString, pRt.jsonString,pRt.bMainCompNo, pRt.ReturnResultSet, ref _errorCode, ref pMsg);
+                    _obj = _dc.SetRollingCentreSourceStatus(pRt.BaseJsonString, pRt.jsonString, pRt.bMainCompNo, pRt.ReturnResultSet, ref _errorCode, ref pMsg);
                 }
                 return pMsg;
             } catch (Exception _ex) {
@@ -35,7 +36,7 @@ namespace RollsMary.Data.Infos.Rolling {
                 AcsUtils.WriteEvtLog("SetRollingCentreSourceStatus", _ex);
                 throw new Exception(_ex.Message);
             }
-            
+
         }
         public List<GetRollingCenterPitLstResult> GetRollingCenterPitLst(GetRollingCenterPitLstRt pRt, ref string pMsg) {
             List<GetRollingCenterPitLstResult> _rtnList = new List<GetRollingCenterPitLstResult>();
@@ -2593,7 +2594,19 @@ namespace RollsMary.Data.Infos.Rolling {
                     string _pXMLDtlStr = Transform.ToXML<RollingCentreChipIDtlModel>(pRt.pRollingDtlXML).InnerXml;
                     pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
 
-                    _rtnList = _dc.SetRollingCentreChipI_Withdraw(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                    XElement pPitRequest = null;
+                    List<PitRequestModel> _pitRequest = new List<PitRequestModel>();
+                    _pitRequest.Add(new PitRequestModel() {
+                        RowID = pRt.pPitTranRequestRefRID,
+                        PitTranRequestRID = pRt.pPitTranRequestRID
+                    });
+
+                    if (_pitRequest != null) {
+                        string _pPitXMLStr = Transform.ToXML<PitRequestModel>(_pitRequest).InnerXml;
+                        pPitRequest = XElement.Parse(_pPitXMLStr);
+                    }
+
+                    _rtnList = _dc.SetRollingCentreChipI_Withdraw(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, pPitRequest, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
                 }
 
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -2734,6 +2747,21 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<GetPitRequestListCountResult> GetPitRequestListCount(GetPitRequestListCountRt pRt, ref string pMsg) {
+            List<GetPitRequestListCountResult> _rtnList = null;
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetPitRequestListCount(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public string SetPitRequestCageAction(SetPitRequestCageActionRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
@@ -2744,6 +2772,23 @@ namespace RollsMary.Data.Infos.Rolling {
                     pMsg = "OK";
                 }
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetPitRequestCageIVR(SetPitRequestCageIVRRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetPitRequestCageIVR(pRt.pCompNo, pRt.pRequestRID, pRt.pIVR, pRt.pSettleUUID, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
                 return pMsg;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -3097,7 +3142,37 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<DataContext.SUNERP.RollingContext.GetProgramCentreAgentResult> GetProgramCentreAgent(GetProgramCentreAgentRt pRt, out string pMsg) {
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPRptConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    pMsg = "OK";
+                    return _dc.GetProgramCentreAgent(pRt.pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetProgramCentreAgent", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
+        //2020-02-19 戶口名稱中有戶口黑名單時需要彈出提示
+        public List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyResult> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPRptConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetBlackListInfoByMatchKey(pRt.pCompNo, pRt.pLogType, pRt.pAgentCodeIn, pRt.pCustFromDB, pRt.pCustomerRID, pRt.pCustName, pRt.pCustIDNo, pRt.pCustBirthDate).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKey", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion
 
     }

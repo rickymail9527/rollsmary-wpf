@@ -368,7 +368,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentcodeInLstModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
-                                _result = new AgentcodeInLstModel();
+                               // _result = new AgentcodeInLstModel();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -494,7 +494,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentComplexSMSModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
-                                _result = new AgentComplexSMSModel();
+                                //_result = new AgentComplexSMSModel();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -1187,7 +1187,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<AgentListForSMSModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
-                                _result = new AgentListForSMSModel();
+                                //_result = new AgentListForSMSModel();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2236,7 +2236,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                         _rtnList = new List<IsAgentFollowModel>();
                         if (_result != null) {
                             if (_result.Code == "01") {
-                                _result = new IsAgentFollowModel();
+                                //_result = new IsAgentFollowModel();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -2969,6 +2969,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             //without sp
         }
 
+        /*
         [Test()]
         public void GetEAgentMDCompInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetEAgentMDCompInfo")) {
@@ -3022,7 +3023,9 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 Assert.Fail(msg);
             }
         }
+        */
 
+        /*
         [Test()]
         public void GetEAgentMDLstTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetEAgentMDLst")) {
@@ -3076,6 +3079,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 Assert.Fail(msg);
             }
         }
+        */
 
         [Test()]
         public void SetUserEnquiryLogTest() {
@@ -3129,6 +3133,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             }
         }
 
+        /*
         [Test()]
         public void GetEAgentMDOtherInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetEAgentMDOtherInfo")) {
@@ -3182,6 +3187,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 Assert.Fail(msg);
             }
         }
+        */
 
         [OneTimeTearDown]
         public void AfterAllTest() {

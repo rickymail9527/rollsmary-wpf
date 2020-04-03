@@ -108,6 +108,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[_row, 22].Value = item.wUpdDt?.ToString("yyyy-MM-dd HH:mm:ss");
                     // 狀態
                     ws.Cells[_row, 23].Value = item.wStatus;
+                    // 送客原因
+                    ws.Cells[_row, 24].Value = item.wGiftReason;
 
                     _row++;
                 }

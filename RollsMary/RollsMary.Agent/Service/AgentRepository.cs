@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-
 namespace RollsMary.Agent.Service {
 
     public class AgentRepository : IAgentRepository {
@@ -1543,6 +1542,20 @@ namespace RollsMary.Agent.Service {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = await _client.GetAgentExpCreditAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetAgentPointExpCreditRp> GetAgentPointExpCredit(GetAgentPointExpCreditRt pRt) {
+            GetAgentPointExpCreditRp _rtn = new GetAgentPointExpCreditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentPointExpCreditAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -3360,11 +3373,11 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt) {
-            DailyAgentAccountTypeUpDownV3Rp _rtn = new DailyAgentAccountTypeUpDownV3Rp();
+        public SetBaseRp ImmediatelyAgentAccountTypeUpDownV4(ImmediatelyAgentAccountTypeUpDownV4Rt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.DailyAgentAccountTypeUpDownV3(pRt);
+                    _rtn = _client.ImmediatelyAgentAccountTypeUpDownV4(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -3381,6 +3394,44 @@ namespace RollsMary.Agent.Service {
                     throw _ex;
                 }
             }
+            return _rtn;
+        }
+
+
+        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
+            GetBlackListInfoByMatchKeyRp _rtn = new GetBlackListInfoByMatchKeyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBlackListInfoByMatchKey(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt) {
+            GetDocumentByCategoryTypeRp _rtn = new GetDocumentByCategoryTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetDocumentByCategoryType(pGetDocumentByCategoryTypeRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rtn.wLst) {
+                            System.Data.Linq.Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            //  wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
+                } catch (Exception) {
+                    throw;
+                }
+            }
+
             return _rtn;
         }
     }

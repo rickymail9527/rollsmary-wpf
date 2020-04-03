@@ -1701,8 +1701,7 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = _info.getRollingCentreSpecialSet(pRt, ref _msg);
                 _rp.msg = _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
@@ -1718,11 +1717,75 @@ namespace RollsMary.Wcf.Services {
                 _rtn.wResult = _info.setProcessRollingCentreSpecialSet(pRt, ref _errCode, ref _msg).FirstOrDefault();
                 _rtn.msg = _msg;
                 _rtn.ErrCode = _errCode;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
                 _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
+            return _rtn;
+        }
+
+        public GetEditableLookUpItemTypesRp GetEditableLookUpItemTypes() {
+            GetEditableLookUpItemTypesRp _rp = new GetEditableLookUpItemTypesRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetEditableLookUpItemTypes(ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetEditableLookUpItemRp GetEditableLookUpItem(GetEditableLookUpItemRt pRt) {
+            GetEditableLookUpItemRp _rp = new GetEditableLookUpItemRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetEditableLookUpItem(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetLookUpItemByRowIDRp GetLookUpItemByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt) {
+            GetLookUpItemByRowIDRp _rp = new GetLookUpItemByRowIDRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wData = _info.GetLookUpItemByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
+        public string SetLookUpItem(SetLookUpItemRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            string _rtn = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn = _info.SetLookUpItem(pRt, ref _ErrCode, ref _msg);
+            } catch (Exception _ex) {
+                _rtn = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
             return _rtn;
         }
         #region sunerp UsrSMSTel

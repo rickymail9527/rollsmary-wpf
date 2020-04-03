@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.CISCO.DataContext
     #endregion
 		
 		public CoreDataContext() : 
-				base(global::RollsMary.WebAPI.CISCO.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -3960,11 +3960,15 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 		
 		private string _wIsHighlyValued;
 		
+		private string _wIsAuCar;
+		
+		private string _wIsFreezeService;
+		
 		public SC_GetCallerInfoResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
 		public string wType
 		{
 			get
@@ -4140,7 +4144,7 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountType", DbType="VarChar(10)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountType", DbType="VarChar(20)")]
 		public string wAccountType
 		{
 			get
@@ -4156,7 +4160,7 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeName", DbType="NVarChar(50)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
 		public string wAccountTypeName
 		{
 			get
@@ -4184,6 +4188,38 @@ namespace RollsMary.WebAPI.CISCO.DataContext
 				if ((this._wIsHighlyValued != value))
 				{
 					this._wIsHighlyValued = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAuCar", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsAuCar
+		{
+			get
+			{
+				return this._wIsAuCar;
+			}
+			set
+			{
+				if ((this._wIsAuCar != value))
+				{
+					this._wIsAuCar = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsFreezeService", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsFreezeService
+		{
+			get
+			{
+				return this._wIsFreezeService;
+			}
+			set
+			{
+				if ((this._wIsFreezeService != value))
+				{
+					this._wIsFreezeService = value;
 				}
 			}
 		}

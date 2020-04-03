@@ -1,4 +1,5 @@
-﻿using RollsMary.Data.DataContext.BaseContext;
+﻿
+using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.RequestModels.Base;
 using RollsMary.Data.RequestModels.CRMBar;
 using RollsMary.Wcf.Behaviors;
@@ -612,6 +613,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentBenefitToList")]
+        BenefitToListRp GetAgentBenefitToList(GetAgentCRMBarByKeyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SUNCRM_GetAgentScheduleByDate")]
         SUNCRM_GetAgentScheduleByDateRp SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt);
 
@@ -784,6 +790,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByGuidSUNERP")]
+        GetDocumentByGuidRp GetDocumentByGuidSUNERP(GetDocumentByGuidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMDAgentList_MDD_V2")]
         GetMDAgentList_MDD_V2Rp GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt);
 
@@ -892,6 +903,15 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCard")]
         GetAgentCardRp GetAgentCard(GetAgentCardRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSuggestCompAmount")]
+        GetAgentSuggestCompAmountRp GetSuggestCompAmount(GetSuggestCompAmountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallModifyBenefits")]
+        CallModifyBenefitsRp CallModifyBenefits(CallModifyBenefitsRt pRt);
 
         #region "SUNERP"
         [OperationInspectorBehavior]
@@ -908,6 +928,26 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetDocumentSUNERP")]
         SetDocumentRp SetDocumentSUNERP(SetDocumentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLookUpItemListByTypes")]
+        GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNCRM_GetAgentCalendar")]
+        SUNCRM_GetAgentCalendarRp SUNCRM_GetAgentCalendar(SUNCRM_GetAgentCalendarRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNCRM_GetAgentActivityList")]
+        SUNCRM_GetAgentActivityListRp SUNCRM_GetAgentActivityList(SUNCRM_GetAgentActivityListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNCRM_GetAgentActivityCount")]
+        SUNCRM_GetAgentActivityCountRp SUNCRM_GetAgentActivityCount(SUNCRM_GetAgentActivityCountRt pRt);
         #endregion
     }
 }

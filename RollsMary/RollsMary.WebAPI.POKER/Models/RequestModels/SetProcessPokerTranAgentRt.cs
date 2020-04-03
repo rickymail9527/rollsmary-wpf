@@ -14,6 +14,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "table_rid")]
         public long? TableRID { get; set; }
 
+        [JsonProperty(PropertyName = "new_table_rid")]
+        public long? NewTableRID { get; set; }
+
         [JsonProperty(PropertyName = "seat_id")]
         public int? SeatID { get; set; }
 
@@ -97,6 +100,9 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
 
         [JsonProperty(PropertyName = "updated_at")]
         public DateTime? UpdDT { get; set; }
+
+        [JsonProperty(PropertyName = "contact_list")]
+        public List<ContactItem> ContactLst { get; set; }
     }
 
     public class SetProcessPokerTranAgentItem {
@@ -163,5 +169,23 @@ namespace RollsMary.WebAPI.POKER.Models.RequestModels {
         [JsonProperty(PropertyName = "record_state")]
         public string RecordState { get; set; }
 
+    }
+
+    public class ContactItem {
+
+        [JsonProperty(PropertyName = "cust_rid")]
+        public long? CustRID { get; set; }
+
+        [JsonProperty(PropertyName = "ext_type")]
+        public string ExtType { get; set; }
+
+        [JsonProperty(PropertyName = "ext_value")]
+        public string ExtValue { get; set; }
+
+        [JsonProperty(PropertyName = "void_by")]
+        public long? VoidBy { get; set; }
+
+        [JsonProperty(PropertyName = "void_at")]
+        public DateTime? VoidDT { get; set; }
     }
 }

@@ -9,7 +9,6 @@ namespace CRM.Master.Provider {
     public class DepartureSuggestionProvider : ISuggestionProvider {
         public DepartureSuggestionProvider() {
             DepartmentLst = RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept;
-
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

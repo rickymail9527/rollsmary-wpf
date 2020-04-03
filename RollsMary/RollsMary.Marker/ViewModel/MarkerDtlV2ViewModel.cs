@@ -172,6 +172,8 @@ namespace RollsMary.Marker.ViewModel {
         #endregion Command
 
         #region Binding
+        private long __wRequestRID;
+        public long wRequestRID { get { return __wRequestRID; } set { Set(() => wRequestRID, ref __wRequestRID, value); } }
 
         private string __wRollingBatchGuid;
         public string wRollingBatchGuid { get { return __wRollingBatchGuid; } set { Set(() => wRollingBatchGuid, ref __wRollingBatchGuid, value); } }
@@ -277,6 +279,10 @@ namespace RollsMary.Marker.ViewModel {
                         break;
 
                     case "POKER":
+                        IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Poker);
+                        break;
+
+                    case "POKERPROS":
                         IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_Poker);
                         break;
                 }
@@ -1262,10 +1268,15 @@ namespace RollsMary.Marker.ViewModel {
 
         public bool Vis_MarkerActionType {
             get {
-                if (string.IsNullOrEmpty(MarkerActionType))
+                if (string.IsNullOrEmpty(MarkerActionType)) {
                     return true;
-                else
-                    return MarkerActionType != "POKER";
+                } else
+                    if (MarkerActionType == "POKER" || MarkerActionType == "POKERPROS") {
+                    return false;
+                } else {
+                    return true;
+                }
+
             }
         }
 
@@ -1275,6 +1286,15 @@ namespace RollsMary.Marker.ViewModel {
                     return false;
                 else
                     return MarkerActionType == "POKER";
+            }
+        }
+
+        public bool Vis_PokerProsActionTypeLst {
+            get {
+                if (string.IsNullOrEmpty(MarkerActionType))
+                    return false;
+                else
+                    return MarkerActionType == "POKERPROS";
             }
         }
         #endregion Visibility
@@ -1361,6 +1381,7 @@ namespace RollsMary.Marker.ViewModel {
                 PageMarkerType = ((MarkerModel)ParamIn).wMarkerType;
             } else if (ParamIn is IVRActionVerifyRequestModel || ParamIn is FinancialCentreModel) {
                 PageMarkerType = MarkerType.IOU;
+                wRequestRID = ((FinancialCentreModel)ParamIn).RequestRID;
             } else {
                 switch (ParamIn.bFunctionCd) {
                     case "MARKERDTLV2":
@@ -1524,6 +1545,12 @@ namespace RollsMary.Marker.ViewModel {
                     UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                     //UcAgentVM.wIsEnabled = false;
                 }
+
+                if (ParamIn.bData is SUNAppQRCodeDtlModel) {
+                    UcAmountVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
+                    UcAmountVM.wAmount = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                }
+
                 __isFromIVRAction = false;
                 if (ParamIn.bFunctionCd == "MARKERIVR") {
                     string[] _amt = ParamIn.bMsg.Split(';');
@@ -1571,9 +1598,14 @@ namespace RollsMary.Marker.ViewModel {
 
                     //POKER
                     if (ParamIn.bFunctionCd == ViewModelCode.POKERCENTREDTL || ParamIn.bFunctionCd == ViewModelCode.POKERAGENTROLLLST) {
-                        MarkerActionType = "POKER";
+                        if (ParamIn.bType == "POKERPROS") {
+                            MarkerActionType = "POKERPROS";
+                        } else {
+                            MarkerActionType = "POKER";
+                        }
                         RaisePropertyChanged("Vis_MarkerActionType");
                         RaisePropertyChanged("Vis_PokerActionTypeLst");
+                        RaisePropertyChanged("Vis_PokerProsActionTypeLst");
                         string[] _amt = ParamIn.bMsg.Split(';');
                         UcAmountVM.wCurrCode = _amt[0];
                         UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
@@ -1968,6 +2000,7 @@ namespace RollsMary.Marker.ViewModel {
             pTM.wRollingCentrePlayType = wRollingCentrePlayType;
             pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
             pTM.RollingDtl = RollingDtl;
+            pTM.wRequestRID = wRequestRID;
             //是否中了黑名單
             pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
 
@@ -3143,7 +3176,7 @@ namespace RollsMary.Marker.ViewModel {
 
                                 #region POKER
 
-                                if (_startAgentLv == i && MarkerActionType == "POKER") {
+                                if (_startAgentLv == i && (MarkerActionType == "POKER" || MarkerActionType == "POKERPROS")) {
 
                                     _Bal = 0;
                                     _Bal = _AgentSummaryCredit.wRealOutstanding_POKER_Bal;
@@ -3683,7 +3716,7 @@ namespace RollsMary.Marker.ViewModel {
 
                                 #region POKER
 
-                                if (_startAgentLv == i && MarkerActionType == "POKER") {
+                                if (_startAgentLv == i && (MarkerActionType == "POKER" || MarkerActionType == "POKERPROS")) {
 
                                     _Bal = 0;
                                     _Bal = _AgentSummaryCredit.wRealOutstanding_POKER_Bal;
@@ -4723,4 +4756,3 @@ namespace RollsMary.Marker.ViewModel {
     }
     #endregion private functions
 }
-

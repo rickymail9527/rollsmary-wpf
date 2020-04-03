@@ -59,6 +59,14 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetMUsr_ById(pRt));
         }
 
+        public GetProgramAgentLstRp GetProgramAgentLst(GetProgramAgentLstRt pRt) {
+            return this.Invoke(_client => _client.GetProgramAgentLst(pRt));
+        }
+
+        public GetProgramLstRp GetProgramLst(GetProgramLstRt pRt) {
+            return this.Invoke(_client => _client.GetProgramLst(pRt));
+        }
+
         #region 其他消費
         public ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long pBookingRid, ActionType pType) {
             return this.Invoke(_client => _client.ActionBookingAdditionalExpenses(pRt, pBookingRid, pType));
@@ -486,16 +494,12 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetHotelChangeCheckInListByRoomBookingRid(pRt));
         }
 
-        public GetRoomAllotmentDailyRecordRp GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt pRt) {
-            return this.Invoke(_client => _client.GetRoomAllotmentDailyRecord(pRt));
+        public GetHotelAllotmentDailyLstRp GetHotelAllotmentDailyLst(GetHotelAllotmentDailyLstRt pRt) {
+            return this.Invoke(_client => _client.GetHotelAllotmentDailyLst(pRt));
         }
 
         public SetRoomAllotmentDailyRecordRp SetRoomAllotmentDailyRecord(SetRoomAllotmentDailyRecordRt pRt, ActionType pType) {
             return this.Invoke(_client => _client.SetRoomAllotmentDailyRecord(pRt, pType));
-        }
-
-        public GetHotelAllotmentDailyRecordRp GetHotelAllotmentDailyRecord(GetHotelAllotmentDailyRecordRt pRt) {
-            return this.Invoke(_client => _client.GetHotelAllotmentDailyRecord(pRt));
         }
 
         public GetRoomPricingDetailsByRoomIdAllotmentIdRp GetRoomPricingDetailsByRoomIdAllotmentId(GetRoomPricingDetailsByRoomIdAllotmentIdRt pRt) {
@@ -506,7 +510,7 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetHotelDailyCheckInRecordByRoombookingId(pRt));
         }
 
-        public GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt) {
+        public GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentNoServiceCounterRt pRt) {
             return this.Invoke(_client => _client.GetRoomAllotmentNoServiceCounter(pRt));
         }
 
@@ -714,6 +718,10 @@ namespace CRM.Booking.Service {
 
         public SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt) {
             return this.Invoke(_client => _client.SetDeptRequsetRoomTestMode(pRt));
+        }
+
+        public GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt) {
+            return this.Invoke(_client => _client.GetDeptReqRoomFollowSummary(pRt));
         }
         #endregion
 

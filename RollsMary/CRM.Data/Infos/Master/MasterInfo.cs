@@ -802,7 +802,7 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetSpaDetail(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                pMsg = "OK";
+                pMsg = string.IsNullOrWhiteSpace(pMsg) ? "OK" : pMsg;
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -1006,7 +1006,7 @@ namespace CRM.Data.Infos.Master {
                     XElement pXML = null;
                     string _pXMLStr = ToXMLForAllotmentHotel(pRt.pResult).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    result = _dc.ActionAllotmentHotel(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pAllotmentHotelRid, ref pErrCode, ref pMsg).ToList();
+                    result = _dc.ActionAllotmentHotel(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, ref pAllotmentHotelRid, ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1027,7 +1027,7 @@ namespace CRM.Data.Infos.Master {
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<SetHotelResult>(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetHotel(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
+                    _rtnLst = _dc.SetHotel(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1048,7 +1048,7 @@ namespace CRM.Data.Infos.Master {
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<SetHotelRoomResult>(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetHotelRoom(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
+                    _rtnLst = _dc.SetHotelRoom(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1069,7 +1069,7 @@ namespace CRM.Data.Infos.Master {
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<SetHotelRoomPricingResult>(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetHotelRoomPricing(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
+                    _rtnLst = _dc.SetHotelRoomPricing(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1087,7 +1087,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotelRoomPricing(pRt.pHotelRid, pRt.pHotelRoomRid, pRt.pIsSpecialDate, pRt.pCurrCode, pRt.pStartDate, pRt.pEndDate, pRt.pwStatus, pRt.pCrtDt, pRt.pSort, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetHotelRoomPricing(pRt.pHotelRid, pRt.pHotelRoomRid, pRt.pIsSpecialDate, pRt.pCurrCode, pRt.pStartDate, pRt.pEndDate, pRt.pStatus, pRt.pCrtDt, pRt.pSort, pRt.pLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1143,7 +1143,7 @@ namespace CRM.Data.Infos.Master {
                     XElement pXML = null;
                     string _pXMLStr = ToXML(pRt.pResult).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    result = _dc.ActionRoomAllotment(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pRoomAllotmentNameRid, ref pErrCode, ref pMsg).ToList();
+                    result = _dc.ActionRoomAllotment(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, ref pRoomAllotmentNameRid, ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1175,7 +1175,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRoomAllotment_Master(pRt.pName, pRt.pCode, pRt.pStatus, pRt.pwServiceCounterRid, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum, pRt.pwHotelRid).ToList();
+                    _rtnList = _dc.GetRoomAllotment_Master(pRt.pName, pRt.pCode, pRt.pStatus, pRt.pLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

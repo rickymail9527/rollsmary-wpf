@@ -1575,6 +1575,39 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
+        public string SetPitRequestCageIVR(SetPitRequestCageIVRRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            string _rtn = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rtn = _info.SetPitRequestCageIVR(pRt, ref _ErrCode, ref _msg);
+            } catch (Exception _ex) {
+                _rtn = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rtn;
+        }
+
+
+        public GetPitRequestListCountRp GetPitRequestListCount(GetPitRequestListCountRt pRt) {
+            GetPitRequestListCountRp _rp = new GetPitRequestListCountRp();
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetPitRequestListCount(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetRollingCentreExchangeLogRp GetRollingCentreExchangeLog(GetRollingCentreExchangeLogRt pRt) {
             GetRollingCentreExchangeLogRp _rp = new GetRollingCentreExchangeLogRp();
             string _msg = String.Empty;
@@ -1802,6 +1835,22 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
+            GetBlackListInfoByMatchKeyRp _rp = new GetBlackListInfoByMatchKeyRp();
+
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetBlackListInfoByMatchKey(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
 
         #region SUNERP
 
@@ -1866,6 +1915,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetProgramCentreAgentRp GetProgramCentreAgent(GetProgramCentreAgentRt pRt) {
+            GetProgramCentreAgentRp _rp = new GetProgramCentreAgentRp();
+            string _msg = null;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetProgramCentreAgent(pRt, out _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = string.Format("{0}{1}", (_ex.Message ?? string.Empty), (_msg ?? string.Empty));
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion
 
     }

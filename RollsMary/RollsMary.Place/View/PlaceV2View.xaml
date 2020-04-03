@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -22,7 +23,7 @@
     <local:BaseCore.Resources>
         <FrameworkElement x:Key="ProxyElement" DataContext="{Binding}" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-
+        <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
         <Style
             x:Key="ToolTipStyle"
             BasedOn="{StaticResource {x:Type ToolTip}}"
@@ -751,14 +752,9 @@
                                                             <DataGridTemplateColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <Grid>
-                                                                        <Button
-                                                                            Command="{Binding Path=DataContext.PopGroupContactViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                                            CommandParameter="{Binding}"
-                                                                            IsEnabled="{Binding wIsCustomerExist}">
+                                                                        <Button Command="{Binding Path=DataContext.PopGroupContactViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}">
                                                                             <Button.Style>
-                                                                                <Style BasedOn="{StaticResource GridGroupContactButton}" TargetType="Button">
-                                                                                <Setter Property="IsEnabled" Value="False" />                                                                                
-                                                                            </Style>
+                                                                                <Style BasedOn="{StaticResource GridGroupContactButton}" TargetType="Button" />
                                                                             </Button.Style>
                                                                         </Button>
                                                                     </Grid>
@@ -1247,7 +1243,37 @@
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
 
-                                                        <DataGridTextColumn Binding="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.Capital}" />
+                                                        <!--<DataGridTextColumn Binding="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.Capital}" />-->
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.Capital}">
+                                                            <DataGridTemplateColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <TextBlock
+                                                                            Margin="5,0,0,0"
+                                                                            Text="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                            Visibility="{Binding wIsShowCaptical, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                        <TextBlock
+                                                                            Margin="15,0,0,0"
+                                                                            Style="{StaticResource TextStyle_Path}"
+                                                                            Text="*"
+                                                                            Visibility="{Binding wIsShowCaptical, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                                                            <TextBlock.InputBindings>
+                                                                                <MouseBinding Command="{Binding DataContext.ShowAmtCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                                    <MouseBinding.CommandParameter>
+                                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                            <Binding Source="ShowCapital" />
+                                                                                            <Binding Source="" />
+                                                                                            <Binding />
+                                                                                        </MultiBinding>
+                                                                                    </MouseBinding.CommandParameter>
+                                                                                </MouseBinding>
+                                                                            </TextBlock.InputBindings>
+                                                                        </TextBlock>
+                                                                    </StackPanel>
+                                                                </DataTemplate>
+                                                            </DataGridTemplateColumn.CellTemplate>
+                                                        </DataGridTemplateColumn>
+
                                                         <DataGridTextColumn Binding="{Binding wPlaceCount}" Header="{x:Static lang:Lang.wNumberOfPeople}" />
 
 
@@ -1345,7 +1371,7 @@
                                                                 </Style>
                                                             </DataGridTemplateColumn.HeaderStyle>
 
-                                                            <DataGridTemplateColumn.CellTemplate>
+                                                            <!--<DataGridTemplateColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <TextBlock
                                                                         Foreground="{Binding wWinLossColor}"
@@ -1353,9 +1379,80 @@
                                                                         Text="{Binding Path=wCustWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                                 </DataTemplate>
                                                             </DataGridTemplateColumn.CellTemplate>
+                                                        </DataGridTemplateColumn>-->
+
+
+
+                                                            <DataGridTemplateColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <TextBlock
+                                                                            Foreground="{Binding wWinLossColor}"
+                                                                            Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                            Text="{Binding Path=wCustWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                            Visibility="{Binding wIsShowWinLoss, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                        <TextBlock
+                                                                            Margin="15,0,0,0"
+                                                                            Style="{StaticResource TextStyle_Path}"
+                                                                            Text="*"
+                                                                            Visibility="{Binding wIsShowWinLoss, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                                                            <TextBlock.InputBindings>
+                                                                                <MouseBinding Command="{Binding DataContext.ShowAmtCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                                    <MouseBinding.CommandParameter>
+                                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                            <Binding Source="ShowWinloss" />
+                                                                                            <Binding Source="" />
+                                                                                            <Binding />
+                                                                                        </MultiBinding>
+                                                                                    </MouseBinding.CommandParameter>
+                                                                                </MouseBinding>
+                                                                            </TextBlock.InputBindings>
+                                                                        </TextBlock>
+                                                                    </StackPanel>
+                                                                </DataTemplate>
+                                                            </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
 
-                                                        <DataGridTextColumn Binding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtRollTran}" />
+
+
+
+
+
+                                                        <!--<DataGridTextColumn Binding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtRollTran}" />-->
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.global_txtRollTran}">
+                                                            <DataGridTemplateColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <TextBlock
+                                                                            Margin="5,0,0,0"
+                                                                            Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                            Visibility="{Binding wIsShowRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                        <TextBlock
+                                                                            Margin="15,0,0,0"
+                                                                            Style="{StaticResource TextStyle_Path}"
+                                                                            Text="*"
+                                                                            Visibility="{Binding wIsShowRolling, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                                                            <TextBlock.InputBindings>
+                                                                                <MouseBinding Command="{Binding DataContext.ShowAmtCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                                    <MouseBinding.CommandParameter>
+                                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                            <Binding Source="ShowRolling" />
+                                                                                            <Binding Source="" />
+                                                                                            <Binding />
+                                                                                        </MultiBinding>
+                                                                                    </MouseBinding.CommandParameter>
+                                                                                </MouseBinding>
+                                                                            </TextBlock.InputBindings>
+                                                                        </TextBlock>
+                                                                    </StackPanel>
+                                                                </DataTemplate>
+                                                            </DataGridTemplateColumn.CellTemplate>
+                                                        </DataGridTemplateColumn>
+
+
+
+
+
 
                                                         <DataGridTemplateColumn Width="80" Header="{x:Static lang:Lang.wStatus}">
 
@@ -1494,7 +1591,7 @@
                                                                                     DisplayMemberBinding="{Binding Path=wRealStartTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}"
                                                                                     Header="{x:Static lang:Lang.txtCheckIn}" />
 
-                                                                                <GridViewColumn Header="{x:Static lang:Lang.Capital}">
+                                                                                <!--<GridViewColumn Header="{x:Static lang:Lang.Capital}">
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <StackPanel Orientation="Horizontal">
@@ -1506,14 +1603,58 @@
                                                                                             </StackPanel>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>-->
+
+                                                                                <GridViewColumn Header="{x:Static lang:Lang.Capital}">
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <StackPanel Orientation="Horizontal">
+                                                                                                <TextBlock
+                                                                                                    MinWidth="200"
+                                                                                                    MaxWidth="250"
+                                                                                                    Text="{Binding wCapitalRemark}"
+                                                                                                    TextWrapping="Wrap"
+                                                                                                    Visibility="{Binding wIsShowCaptical, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                                                <TextBlock
+                                                                                                    Margin="15,0,0,0"
+                                                                                                    Style="{StaticResource TextStyle_Path}"
+                                                                                                    Text="*"
+                                                                                                    Visibility="{Binding wIsShowCaptical, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                                                                                    <TextBlock.InputBindings>
+                                                                                                        <MouseBinding Command="{Binding DataContext.ShowAmtCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                                                            <MouseBinding.CommandParameter>
+                                                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                                                    <Binding Source="SubShowCapital" />
+                                                                                                                    <Binding Source="" />
+                                                                                                                    <Binding />
+                                                                                                                </MultiBinding>
+                                                                                                            </MouseBinding.CommandParameter>
+                                                                                                        </MouseBinding>
+                                                                                                    </TextBlock.InputBindings>
+                                                                                                </TextBlock>
+                                                                                            </StackPanel>
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
-
-
 
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding Path=wRealeNDTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}"
                                                                                     Header="{x:Static lang:Lang.txtOutSite}" />
+
+                                                                                <!--<GridViewColumn Header="{x:Static lang:Lang.txtLeaveTable}">
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <StackPanel Orientation="Horizontal">
+                                                                                                <TextBlock
+                                                                                                    MinWidth="200"
+                                                                                                    MaxWidth="250"
+                                                                                                    Text="{Binding wLeaveRemark}"
+                                                                                                    TextWrapping="Wrap" />
+                                                                                            </StackPanel>
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>-->
 
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtLeaveTable}">
                                                                                     <GridViewColumn.CellTemplate>
@@ -1523,7 +1664,25 @@
                                                                                                     MinWidth="200"
                                                                                                     MaxWidth="250"
                                                                                                     Text="{Binding wLeaveRemark}"
-                                                                                                    TextWrapping="Wrap" />
+                                                                                                    TextWrapping="Wrap"
+                                                                                                    Visibility="{Binding wIsShowTableCheckOut, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                                                <TextBlock
+                                                                                                    Margin="15,0,0,0"
+                                                                                                    Style="{StaticResource TextStyle_Path}"
+                                                                                                    Text="*"
+                                                                                                    Visibility="{Binding wIsShowTableCheckOut, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                                                                                    <TextBlock.InputBindings>
+                                                                                                        <MouseBinding Command="{Binding DataContext.ShowAmtCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                                                            <MouseBinding.CommandParameter>
+                                                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                                                    <Binding Source="SubShowTableCheckOutAmt" />
+                                                                                                                    <Binding Source="" />
+                                                                                                                    <Binding />
+                                                                                                                </MultiBinding>
+                                                                                                            </MouseBinding.CommandParameter>
+                                                                                                        </MouseBinding>
+                                                                                                    </TextBlock.InputBindings>
+                                                                                                </TextBlock>
                                                                                             </StackPanel>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
@@ -1572,7 +1731,7 @@
                                                                                     Header="{x:Static lang:Lang.wFollowStaff}" />
 
 
-                                                                                <GridViewColumn Header="{x:Static lang:Lang.txtWinLoss}">
+                                                                                <!--<GridViewColumn Header="{x:Static lang:Lang.txtWinLoss}">
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <StackPanel Orientation="Horizontal">
@@ -1580,15 +1739,50 @@
                                                                                             </StackPanel>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>-->
+
+                                                                                <GridViewColumn Header="{x:Static lang:Lang.txtLeaveTable}">
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <StackPanel Orientation="Horizontal">
+                                                                                                <TextBlock
+                                                                                                    Foreground="{Binding wWinLossTxtColor}"
+                                                                                                    Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                                    Visibility="{Binding wIsShowWinLoss, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                                                <TextBlock
+                                                                                                    Margin="15,0,0,0"
+                                                                                                    Style="{StaticResource TextStyle_Path}"
+                                                                                                    Text="*"
+                                                                                                    Visibility="{Binding wIsShowWinLoss, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                                                                                    <TextBlock.InputBindings>
+                                                                                                        <MouseBinding Command="{Binding DataContext.ShowAmtCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                                                            <MouseBinding.CommandParameter>
+                                                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                                                    <Binding Source="SubShowWinloss" />
+                                                                                                                    <Binding Source="" />
+                                                                                                                    <Binding />
+                                                                                                                </MultiBinding>
+                                                                                                            </MouseBinding.CommandParameter>
+                                                                                                        </MouseBinding>
+                                                                                                    </TextBlock.InputBindings>
+                                                                                                </TextBlock>
+                                                                                            </StackPanel>
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
+
+
+
+
 
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding wAdmissionID}"
                                                                                     Header="{x:Static lang:Lang.txtSession}" />
 
-                                                                                <GridViewColumn Width="auto" 
-                                                                                    DisplayMemberBinding="{Binding wIsUsedRouteMachine, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options}}" 
+                                                                                <GridViewColumn
+                                                                                    Width="auto"
+                                                                                    DisplayMemberBinding="{Binding wIsUsedRouteMachine, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options}}"
                                                                                     Header="{x:Static lang:Lang.global_txtGunnerMachine}" />
 
                                                                                 <GridViewColumn
@@ -1662,6 +1856,3 @@
         </DockPanel>
     </DockPanel>
 </local:BaseCore>
-
-
-

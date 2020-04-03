@@ -3,16 +3,15 @@ using CRM.Master.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
-    /// <summary>
-    /// CRM > 基本管理 > 證件簽發地管理
-    /// </summary>
     public class RoomAllotmentQtyWithDtlMappingViewModel : ViewModelBase {
         public override void Cleanup() {
             base.Cleanup();
@@ -20,105 +19,94 @@ namespace CRM.Master.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomAllotmentQtyWithDtlMappingViewModel>(TypeKey);
             /**************************************************************/
         }
-        #region private properties
+
+        #region PRIVATE FIELDS
         private IMasterRepository __repository;
-        private GetAllotmentHotelDtlResult _oldRoomAllotmentQtyWithDtlMappingData;
-        #endregion private properties
+        #endregion
 
-        private ObservableCollection<Option> __roomAllotNameList;
-        public ObservableCollection<Option> RoomAllotNameList {
-            get { return this.__roomAllotNameList; }
-            set {
-                Set(() => RoomAllotNameList, ref __roomAllotNameList, value);
-                RaisePropertyChanged("RoomAllotNameList");
-            }
+        #region PROPERTY
+        private ObservableCollection<Option> __roomAllotNameLst;
+        public ObservableCollection<Option> RoomAllotNameLst {
+            get { return __roomAllotNameLst ?? (__roomAllotNameLst = new ObservableCollection<Option>()); }
+            set { Set(() => RoomAllotNameLst, ref __roomAllotNameLst, value); }
         }
 
-        private GetAllotmentHotelDtlResult __RoomAllotmentQtyWithDtlMappingData;
-        public GetAllotmentHotelDtlResult RoomAllotmentQtyWithDtlMappingData {
-            get { return __RoomAllotmentQtyWithDtlMappingData; }
-            set {
-                Set(() => RoomAllotmentQtyWithDtlMappingData, ref __RoomAllotmentQtyWithDtlMappingData, value);
-                RaisePropertyChanged("RoomAllotmentQtyWithDtlMappingData");
-            }
+        private GetAllotmentHotelDtlResult __oldRoomAllotmentQtyResult = new GetAllotmentHotelDtlResult();
+        private GetAllotmentHotelDtlResult __roomAllotmentQtyResult;
+        public GetAllotmentHotelDtlResult RoomAllotmentQtyResult {
+            get { return __roomAllotmentQtyResult ?? (__roomAllotmentQtyResult = new GetAllotmentHotelDtlResult()); }
+            set { Set(() => RoomAllotmentQtyResult, ref __roomAllotmentQtyResult, value); }
         }
+        #endregion
 
+        #region CONSTRUCTOR
         public RoomAllotmentQtyWithDtlMappingViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
         }
+        #endregion
 
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROOMALLOTMENTQTYWITHDTLMAPPING;
             ModuleTitle = "ROOMALLOTMENTQTYWITHDTLMAPPING";
             TitleName = Lang.typeROOMALLOTMENTQTYWITHDTLMAPPING_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
 
-            _oldRoomAllotmentQtyWithDtlMappingData = new GetAllotmentHotelDtlResult();
-            RoomAllotmentQtyWithDtlMappingData = new GetAllotmentHotelDtlResult();
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+            this.OnLoaded();
+        }
 
-            } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                ObservableCollection<GetAllotmentHotelDtlResult> record = ParamIn.bData as ObservableCollection<GetAllotmentHotelDtlResult>;
-                if (record != null && record.Count > 0)
-                    RoomAllotmentQtyWithDtlMappingData.wSeqNo = record.Max(obj => obj.wSeqNo) + 1;// (from obj in record select obj.wSeqNo).fir
-                else {
-                    RoomAllotmentQtyWithDtlMappingData.wSeqNo = 1;
-                }
-                _oldRoomAllotmentQtyWithDtlMappingData.wSeqNo = RoomAllotmentQtyWithDtlMappingData.wSeqNo;
+        private void OnLoaded() {
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                var _lst = ParamIn.bData as ObservableCollection<GetAllotmentHotelDtlResult>;
+                RoomAllotmentQtyResult.wSeqNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
+                __oldRoomAllotmentQtyResult.wSeqNo = RoomAllotmentQtyResult.wSeqNo;
             }
 
-            LoadRoomAllotmentNameList();
+            LoadRoomAllotmentNameLst();
 
             base.Preload();
         }
 
-        #region Command
-
-        #region ResetCommand
         public override void Run_ResetCommand() {
-            RoomAllotmentQtyWithDtlMappingData = new GetAllotmentHotelDtlResult();
+            RoomAllotmentQtyResult = new GetAllotmentHotelDtlResult();
             base.Run_ResetCommand();
         }
-        #endregion
 
-        #region SaveCommand
         public override bool Before_SaveCommand() {
-            if (RoomAllotmentQtyWithDtlMappingData.wAllotmentGroupRid.Equals(0)) {
+            if (RoomAllotmentQtyResult.wAllotmentGroupRid == 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantityDtl, " " + Lang.txtRoomAllotmentName)));
                 IsDirty = false;
                 return false;
             }
+
             return base.Before_SaveCommand();
         }
 
         public override void Run_SaveCommand() {
             try {
-                RoomAllotmentQtyWithDtlMappingData.wRoomAllotmentName = (from roomAltName in RoomAllotNameList where roomAltName.Key == RoomAllotmentQtyWithDtlMappingData.wAllotmentGroupRid.ToString() select roomAltName.Title).FirstOrDefault();
-                RoomAllotmentQtyWithDtlMappingData.wCrtDt = DateTime.Now;
-                RoomAllotmentQtyWithDtlMappingData.wUpdBy = base.UpdateUserRid ?? 0;
-                RoomAllotmentQtyWithDtlMappingData.wCrtBy = base.UpdateUserRid ?? 0;
-                ParamIn.bData = RoomAllotmentQtyWithDtlMappingData;
+                RoomAllotmentQtyResult.wRoomAllotmentName = RoomAllotNameLst.FirstOrDefault(item => item.Key == RoomAllotmentQtyResult.wAllotmentGroupRid.ToString()).Title;
+                RoomAllotmentQtyResult.wCrtDt = DateTime.Now;
+                RoomAllotmentQtyResult.wUpdBy = base.UpdateUserRid ?? 0;
+                RoomAllotmentQtyResult.wCrtBy = base.UpdateUserRid ?? 0;
+                ParamIn.bData = RoomAllotmentQtyResult;
                 ParamOut = ParamIn;
                 Run_CloseCommand(true);
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "RoomAllotmentQtyWithDtlMapping", ParamIn.bActionType.ToString(), ex.Message));
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "RoomAllotmentQtyWithDtlMapping", ParamIn.bActionType.ToString(), e.Message));
             } finally {
                 IsBusy = false;
             }
+
             base.Run_SaveCommand();
         }
-        #endregion
 
-        #region CloseCommand
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
                 IsDirty = CompareRoomAllotmentQty();
@@ -130,53 +118,44 @@ namespace CRM.Master.ViewModel {
             return result;
         }
         #endregion
-        #endregion
 
-        private bool CompareRoomAllotmentQty() {
-            if (RoomAllotmentQtyWithDtlMappingData.wAllotmentGroupRid != _oldRoomAllotmentQtyWithDtlMappingData.wAllotmentGroupRid)
-                return true;
-            else if (RoomAllotmentQtyWithDtlMappingData.wFriQty != _oldRoomAllotmentQtyWithDtlMappingData.wFriQty)
-                return true;
-            else if (RoomAllotmentQtyWithDtlMappingData.wMonQty != _oldRoomAllotmentQtyWithDtlMappingData.wMonQty)
-                return true;
-            else if (RoomAllotmentQtyWithDtlMappingData.wTueQty != _oldRoomAllotmentQtyWithDtlMappingData.wTueQty)
-                return true;
-            else if (RoomAllotmentQtyWithDtlMappingData.wWedQty != _oldRoomAllotmentQtyWithDtlMappingData.wWedQty)
-                return true;
-            else if (RoomAllotmentQtyWithDtlMappingData.wThuQty != _oldRoomAllotmentQtyWithDtlMappingData.wThuQty)
-                return true;
-            else if (RoomAllotmentQtyWithDtlMappingData.wSatQty != _oldRoomAllotmentQtyWithDtlMappingData.wSatQty)
-                return true;
-            else if (RoomAllotmentQtyWithDtlMappingData.wSunQty != _oldRoomAllotmentQtyWithDtlMappingData.wSunQty)
-                return true;
+        private async void LoadRoomAllotmentNameLst() {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
 
-
-            return false;
-        }
-        private async void LoadRoomAllotmentNameList() {
-
-            ObservableCollection<Option> _RoomAllotNameList = new ObservableCollection<Option>();
-            GetRoomAllotmentRt _rt = new GetRoomAllotmentRt() {
-                pStatus = 'A',
+            var _rt = new GetRoomAllotmentRt() {
+                pStatus = "A",
                 bPageNum = 1,
-                bPageSize = 999,
+                bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
-            GetRoomAllotmentRp _rp = await __repository.GetRoomAllotmentAsync(_rt);
 
-            _RoomAllotNameList.Add(new Option { Title = string.Empty, Key = " " });
+            var _rp = await Task.Run(() => __repository.GetRoomAllotment(_rt));
 
-            if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
+            var _oldLst = ParamIn.bData as ObservableCollection<GetAllotmentHotelDtlResult>;
+            _lst.AddRange(_rp?.wLst?.Where(item => _oldLst == null || _oldLst.Count(x => x.wAllotmentGroupRid == item.RowID) == 0).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-                ObservableCollection<GetAllotmentHotelDtlResult> temp = ParamIn.bData as ObservableCollection<GetAllotmentHotelDtlResult>;
-                foreach (GetRoomAllotment_MasterResult result in _rp.wLst) {
-                    if ((temp == null) || ((temp != null) && (!(temp.Any(t => t.wAllotmentGroupRid == result.RowID)))))
-                        _RoomAllotNameList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
+            RoomAllotNameLst = _lst;
+        }
 
-                }
-            }
+        private bool CompareRoomAllotmentQty() {
+            if (RoomAllotmentQtyResult.wAllotmentGroupRid != __oldRoomAllotmentQtyResult.wAllotmentGroupRid)
+                return true;
+            else if (RoomAllotmentQtyResult.wFriQty != __oldRoomAllotmentQtyResult.wFriQty)
+                return true;
+            else if (RoomAllotmentQtyResult.wMonQty != __oldRoomAllotmentQtyResult.wMonQty)
+                return true;
+            else if (RoomAllotmentQtyResult.wTueQty != __oldRoomAllotmentQtyResult.wTueQty)
+                return true;
+            else if (RoomAllotmentQtyResult.wWedQty != __oldRoomAllotmentQtyResult.wWedQty)
+                return true;
+            else if (RoomAllotmentQtyResult.wThuQty != __oldRoomAllotmentQtyResult.wThuQty)
+                return true;
+            else if (RoomAllotmentQtyResult.wSatQty != __oldRoomAllotmentQtyResult.wSatQty)
+                return true;
+            else if (RoomAllotmentQtyResult.wSunQty != __oldRoomAllotmentQtyResult.wSunQty)
+                return true;
 
-            RoomAllotNameList = _RoomAllotNameList;
+            return false;
         }
     }
 }

@@ -2308,6 +2308,44 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        //2019-10-24 OP#34366 [新會籍] 查數易介面內新增禮遇清單 call api 
+        public BenefitToListRp GetAgentBenefitToList(GetAgentCRMBarByKeyRt pRt) {
+            BenefitToListRp _rp = new BenefitToListRp();
+            List<BenefitToList_Data> _BenefitToList_Data = new List<BenefitToList_Data>();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                List<RollsMary.Data.Api.ResponseModels.BenefitToList_Data> _rtnResult = new List<RollsMary.Data.Api.ResponseModels.BenefitToList_Data>();
+                _rtnResult = _info.GetAgentBenefitToList(pRt, ref _msg);
+                if (_rtnResult != null && _rtnResult.Count > 0) {
+                    foreach (var item in _rtnResult) {
+                        _BenefitToList_Data.Add(new BenefitToList_Data() {
+                            id = item.id,
+                            user_condition_name = item.user_condition_name,
+                            user_condition_value = item.user_condition_value,
+                            benefit_category = item.benefit_category,
+                            benefit_type_name = item.benefit_type_name,
+                            benefit_type_icon_url = item.benefit_type_icon_url,
+                            count_total = (item.count_total == -1) ? Share.Resources.Lang.txtUnlimited : item.count_total.ToString(),
+                            count_unused = (item.count_unused == -1) ? Share.Resources.Lang.txtUnlimited : item.count_unused.ToString(),
+                            count_exchanging = item.count_exchanging,
+                            count_exchanged = item.count_exchanged
+
+                        });
+                    }
+                }
+                if (_BenefitToList_Data != null) {
+                    _rp.wData = _BenefitToList_Data;
+                }
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
         public SUNCRM_GetAgentScheduleByDateRp SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt) {
             SUNCRM_GetAgentScheduleByDateRp _rp = new SUNCRM_GetAgentScheduleByDateRp();
 
@@ -2974,6 +3012,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
+        public GetDocumentByGuidRp GetDocumentByGuidSUNERP(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rp = new GetDocumentByGuidRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetDocumentByGuidSUNERP(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+
         public GetMDAgentList_MDD_V2Rp GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt) {
             GetMDAgentList_MDD_V2Rp _rp = new GetMDAgentList_MDD_V2Rp();
             string _msg = string.Empty;
@@ -3164,6 +3219,42 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentSuggestCompAmountRp GetSuggestCompAmount(GetSuggestCompAmountRt pRt) {
+            GetAgentSuggestCompAmountRp _rp = new GetAgentSuggestCompAmountRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                decimal? sCompAmount, sThisMthCompAmount;
+                _info.GetSuggestCompAmount(pRt, ref _msg, out sCompAmount, out sThisMthCompAmount);
+                _rp.CompAmount = sCompAmount;
+                _rp.ThisMthCompAmount = sThisMthCompAmount;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public CallModifyBenefitsRp CallModifyBenefits(CallModifyBenefitsRt pRt) {
+            CallModifyBenefitsRp _rp = new CallModifyBenefitsRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _info.CallModifyBenefits(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
         #region "SUNERP"
         public GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt) {
             GetDocumentByCategoryDocTypeRp _rp = new GetDocumentByCategoryDocTypeRp();
@@ -3215,6 +3306,73 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = null;
             }
 
+            return _rp;
+        }
+
+        public GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt) {
+            GetLookUpItemListByTypesRp _rp = new GetLookUpItemListByTypesRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wResult = _info.GetLookUpItemListByTypes(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wResult.Sum(r => r.Value.Count);
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+        #endregion  "SUNERP"
+
+        #region "SUNERP Warehouse"
+        public SUNCRM_GetAgentCalendarRp SUNCRM_GetAgentCalendar(SUNCRM_GetAgentCalendarRt pRt) {
+            SUNCRM_GetAgentCalendarRp _rp = new SUNCRM_GetAgentCalendarRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.SUNCRM_GetAgentCalendar(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public SUNCRM_GetAgentActivityListRp SUNCRM_GetAgentActivityList(SUNCRM_GetAgentActivityListRt pRt) {
+            SUNCRM_GetAgentActivityListRp _rp = new SUNCRM_GetAgentActivityListRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.SUNCRM_GetAgentActivityList(pRt, ref _msg, out var redisKeyExist);
+                _rp.RedisKeyExist = redisKeyExist;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst?.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public SUNCRM_GetAgentActivityCountRp SUNCRM_GetAgentActivityCount(SUNCRM_GetAgentActivityCountRt pRt) {
+            SUNCRM_GetAgentActivityCountRp _rp = new SUNCRM_GetAgentActivityCountRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wResult = _info.SUNCRM_GetAgentActivityCount(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wResult.Values.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
             return _rp;
         }
         #endregion  "SUNERP"

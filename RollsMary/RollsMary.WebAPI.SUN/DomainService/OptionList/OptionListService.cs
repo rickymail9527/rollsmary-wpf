@@ -1,19 +1,20 @@
 ﻿using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
-using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
-using RollsMary.WebAPI.SUN.Global;
-using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 
-namespace RollsMary.WebAPI.SUN.DomainService.OptionList
-{
-    public class OptionListService : IOptionListService
-    {
-        private readonly Dictionary<OptionListKey, OptionListRepository> FactoryKeyMap = new Dictionary<OptionListKey, OptionListRepository>()
+namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
+    public class OptionListService : IOptionListService {
+        private static readonly Dictionary<OptionListKey, string> LOOKUP_KEYS_MAP = new Dictionary<OptionListKey, string>() {
+            { OptionListKey.EMPLOYSTATUS, LookupType.EMPLOYSTATUS}, {OptionListKey.ISLISTED, LookupType.YESNO }, {OptionListKey.COMPSCALE, LookupType.COMPSCALE },
+            { OptionListKey.ENTERPRISETYPE, LookupType.ENTERPRISETYPE }, {OptionListKey.JOBCATEGORY, LookupType.JOBCATEGORY }, {OptionListKey.JOBTYPE, LookupType.JOBTYPE },
+            { OptionListKey.TURNOVER, LookupType.TURNOVER }, {OptionListKey.HASPROOFASSETS, LookupType.HASNOT }, {OptionListKey.DOC_TYPE_AGENTMD, LookupType.DOC_TYPE_AGENTMD },
+            { OptionListKey.CREDITTYPE, LookupType.CREDIT_APP_CREDIT_TYPE }, { OptionListKey.MDCOMP, LookupType.MDCOMP },
+            { OptionListKey.MD_GAMBLING_TYPE, LookupType.MD_GAMBLING_TYPE }, { OptionListKey.NSLN_REC_TYPE, LookupType.NSLN_REC_TYPE },
+            { OptionListKey.NSLN_REC_STATUS, LookupType.NSLN_REC_STATUS }
+        };
+
+        private static readonly Dictionary<OptionListKey, OptionListRepository> FactoryKeyMap = new Dictionary<OptionListKey, OptionListRepository>()
         {
             {OptionListKey.CURRCODE, new CurrencyOptionRepository() },
             {OptionListKey.ADDRESS, new AddressListOptionRepository(4) },
@@ -24,39 +25,41 @@ namespace RollsMary.WebAPI.SUN.DomainService.OptionList
             {OptionListKey.COUNTY, new CountryDtlOptionRepository(ConstantString.COUNTY_LEVEL) },
             {OptionListKey.COUNTRYDTL, new CountryDtlOptionRepository(null) },
             {OptionListKey.COUNTRYDIALCODE, new CountryDialOptionRepository() },
-            {OptionListKey.MDCOMP, new LookupOptionRepository($"|{LookupType.MDCOMP}|") },
-            {OptionListKey.LOYALITYRATING, new LoyalityRatingOptionRepository() }
+            {OptionListKey.LOYALITYRATING, new LoyalityRatingOptionRepository() },
+            {OptionListKey.COMPANY, new CompanyOptionRepository() }
         };
 
-        public Dictionary<OptionListKey, List<OptionView>> GetOptionListBy<T>(List<OptionListKey> pKeys, params T[] param)
-        {
+        public Dictionary<OptionListKey, List<OptionView>> GetOptionListBy<T>(List<OptionListKey> pKeys, params T[] param) {
             Dictionary<OptionListKey, List<OptionView>> result = new Dictionary<OptionListKey, List<OptionView>>();
-            List<Option> staticOptions;
-            foreach (OptionListKey key in pKeys)
-            {
-                if (result.ContainsKey(key))
-                    continue;
-                if (StaticOptions.OptionListDict.TryGetValue(key, out staticOptions))
-                {
-                    result.Add(key, staticOptions.Select(opt => new OptionView() { Key = opt.Key, Title = opt.Title }).ToList());
-                }
-                else
-                {
+            List<OptionListKey> lookUpKeyList = new List<OptionListKey>();
+            foreach (OptionListKey key in pKeys) {
+                if (LOOKUP_KEYS_MAP.Keys.Any(k => k == key)) {
+                    lookUpKeyList.Add(key);
+                } else if (!result.ContainsKey(key)) {
                     result.Add(key, FactoryKeyMap[key]?.GenerateOptions<T>(param));
                 }
+            }
+            var repo = new LookupOptionRepository();
+            if (lookUpKeyList.Any()) {
+                AddLookUpResult(result, LOOKUP_KEYS_MAP, lookUpKeyList, repo.GenerateOptions($"|{string.Join("|", lookUpKeyList.Distinct().Select(key => LOOKUP_KEYS_MAP[key]))}|"));
             }
             return result;
         }
 
-        public List<OptionView> GetOptionListBy<T>(OptionListKey pKey, params T[] param)
-        {
-            List<Option> staticOptions;
-            if (StaticOptions.OptionListDict.TryGetValue(pKey, out staticOptions))
-            {
-                return staticOptions.Select(opt => new OptionView() { Key = opt.Key, Title = opt.Title }).ToList();
+        private void AddLookUpResult(Dictionary<OptionListKey, List<OptionView>> pFinalResult, Dictionary<OptionListKey, string> pLookKeysMap, List<OptionListKey> pKeyList, List<OptionView> pLookUpResult) {
+            var mapResult = pLookUpResult.GroupBy(r => r.RecType).ToDictionary(r => r.Key, r => r.ToList());
+            foreach (var key in pKeyList) {
+                if (!pFinalResult.ContainsKey(key)) {
+                    pFinalResult.Add(key, mapResult[pLookKeysMap[key]]);
+                }
             }
-            else
-            {
+        }
+
+        public List<OptionView> GetOptionListBy<T>(OptionListKey pKey, params T[] param) {
+            if (LOOKUP_KEYS_MAP.Keys.Any(k => k == pKey)) {
+                var repo = new LookupOptionRepository();
+                return repo.GenerateOptions($"|{LOOKUP_KEYS_MAP[pKey]}|");
+            } else {
                 return FactoryKeyMap[pKey]?.GenerateOptions<T>(param);
             }
         }

@@ -299,7 +299,22 @@ namespace RollsMary.Master.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.txtMsgOnlyEnglishCharacterAllowed);
                 return false;
             }
+
+            //2019-12-13 OP#35774, 權限加停用,有用戶使用情況下不能停用
+            if (((EditRoleMessage)ParamIn).pActionType == 'U' && RoleResult.wStatus == 'T' && RoleResult.wUserCount > 0) {
+                ShowMessage(DialogType.Warning, Lang.msgErrorRoleUserCount);
+                return false;
+            }
             return base.Before_SaveCommand();
+        }
+
+        public override bool Before_DelCommand() {
+            if (((EditRoleMessage)ParamIn).pActionType == 'U' && RoleResult.wUserCount > 0) {
+                ShowMessage(DialogType.Warning, Lang.msgErrorRoleUserCountDel);
+                return false;
+            }
+
+            return base.Before_DelCommand();
         }
 
         public override void Run_SaveCommand() {
@@ -331,7 +346,7 @@ namespace RollsMary.Master.ViewModel {
             }
 
             if (((EditRoleMessage)ParamIn).pActionType == 'I') {
-                RoleResult = new GetRole_ByRowIDResult() { wCompNo = LoginInfo.wCompNo, wCageCodeIn = LoginInfo.wCageCodeIn };
+                RoleResult = new GetRole_ByRowIDResult() { wCompNo = LoginInfo.wCompNo, wCageCodeIn = LoginInfo.wCageCodeIn, wStatus = 'A' };
                 UcListVM.SelectedItem = UcListVM.ItemList.Where(p => p.Key == "1").FirstOrDefault();
 
                 Set_CommandEnable(CommandLst.DelCommand, false);

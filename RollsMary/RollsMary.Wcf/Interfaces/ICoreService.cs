@@ -1,4 +1,5 @@
-﻿using RollsMary.Data.RequestModels.Core;
+﻿using RollsMary.Data.Helpers;
+using RollsMary.Data.RequestModels.Core;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Core;
 using System.ServiceModel;
@@ -380,5 +381,17 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetHoldChipTranCount")]
         GetHoldChipTranCountRp GetHoldChipTranCount(GetHoldChipTranCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSDisplayTypeList")]
+        GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
+
+        #region SUNAPPS
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNAPPS_GetQRCodeData")]
+        string SUNAPPS_GetQRCodeData(string pRt);
+        #endregion
     }
 }

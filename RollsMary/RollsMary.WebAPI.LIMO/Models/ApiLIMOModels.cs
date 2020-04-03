@@ -72,7 +72,23 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string HiddenBossName { get; set; }
             public string wAuthIdentity { get; set; }
             public string AgentType { get; set; }
-
+            public string MthendName { get; set; }
+            public string MthendSubname { get; set; }
+            public string MthendCode { get; set; }
+            public char? Arrears100Days { get; set; }
+            public string MembershipDueDateTime { get; set; }
+            public string MembershipLevelDueDateTime { get; set; }
+            public char? BigPlayer1000 { get; set; }
+            public char? BigPlayer3000 { get; set; }
+            public char? BigPlayer5000 { get; set; }
+            public string AccountTypeName { get; set; }
+            public string AccountTypeSubName { get; set; }
+            public char? IsAuthFreeCar { get; set; }
+            public char? IsAuthChargedCar { get; set; }
+            public char? DeFreezeGift { get; set; }
+            public char? DeFreezeService { get; set; }
+            public char? FreezeGift { get; set; }
+            public char? FreezeService { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {
@@ -138,6 +154,23 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string HiddenBossName { get; set; }
             public string wAuthIdentity { get; set; }
             public string AgentType { get; set; }
+            public string MthendName { get; set; }
+            public string MthendSubname { get; set; }
+            public string MthendCode { get; set; }
+            public char? Arrears100Days { get; set; }
+            public string MembershipDueDateTime { get; set; }
+            public string MembershipLevelDueDateTime { get; set; }
+            public char? BigPlayer1000 { get; set; }
+            public char? BigPlayer3000 { get; set; }
+            public char? BigPlayer5000 { get; set; }
+            public string AccountTypeName { get; set; }
+            public string AccountTypeSubName { get; set; }
+            public char? IsAuthFreeCar { get; set; }
+            public char? IsAuthChargedCar { get; set; }
+            public char? DeFreezeGift { get; set; }
+            public char? DeFreezeService { get; set; }
+            public char? FreezeGift { get; set; }
+            public char? FreezeService { get; set; }
             public List<RemarkHistory> RemarkHistoryList { get; set; }
 
             public class RemarkHistory {
@@ -177,13 +210,15 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string Period { get; set; }
             public int RollHeadCount_Current { get; set; }
             public int RollHeadCount_LastMth { get; set; }
-            public decimal HKDRollingMth { get; set; }
+            public decimal LocalRollingMth { get; set; }
+            public decimal ForeignRollingMth { get; set; }
             public List<Rolling> RollList { get; set; }
 
             public class Rolling {
                 public string Date { get; set; }
                 public int RollHeadCount { get; set; }
-                public decimal HKDRolling { get; set; }
+                public decimal LocalRolling { get; set; }
+                public decimal ForeignRolling { get; set; }
                 public string UpdDatetime { get; set; }
             }
         }
@@ -290,5 +325,27 @@ namespace RollsMary.WebAPI.LIMO.Models {
         }
 
     }
+
+    public class LIMO_GetProgramCentreAgentList : WsMsg {
+        public List<LIMO_GetProgramCentreAgent> Data { get; set; }
+
+        public LIMO_GetProgramCentreAgentList() {
+            this.Reset();
+        }
+
+        public override void Reset() {
+            base.Reset();
+        }
+
+        public class LIMO_GetProgramCentreAgent {
+            public long RowID { get; set; }
+            public string RefNo { get; set; }
+            public string ProgramName { get; set; }
+            public char RecStatus { get; set; }
+        }
+
+    }
+
+
 
 }

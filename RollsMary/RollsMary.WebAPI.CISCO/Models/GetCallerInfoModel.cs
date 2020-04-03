@@ -63,6 +63,12 @@ namespace RollsMary.WebAPI.CISCO.Models {
         [JsonProperty(PropertyName = "is_highly_valued")]
         public string wIsHighlyValued { get; set; }
 
+        [JsonProperty(PropertyName = "is_au_car")]
+        public string wIsAuCar { get; set; } = "N";
+
+        [JsonProperty(PropertyName = "is_freeze_service")]
+        public string wIsFreezeService { get; set; } = "N";
+
         [JsonProperty(PropertyName = "record_count")]
         public int wRecordCount { get; set; }
 

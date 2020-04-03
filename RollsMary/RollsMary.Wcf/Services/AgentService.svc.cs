@@ -2135,6 +2135,22 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        //2019-10-18 OP#34202 Add消費總額度
+        public GetAgentPointExpCreditRp GetAgentPointExpCredit(GetAgentPointExpCreditRt pRt) {
+            GetAgentPointExpCreditRp _rp = new GetAgentPointExpCreditRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentPointExpCredit(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
 
         public GetDLAgentExpCreditRp GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt) {
             GetDLAgentExpCreditRp _rp = new GetDLAgentExpCreditRp();
@@ -3720,13 +3736,28 @@ namespace RollsMary.Wcf.Services {
 
         public GetImagesWithoutThumbRp GetImagesWithoutThumb() {
             GetImagesWithoutThumbRp _rp = new GetImagesWithoutThumbRp();
-            string _msg = String.Empty;
+            SetDocument_AgentRp _SetDocRp = new SetDocument_AgentRp();
+            DateTime _startTime = DateTime.UtcNow.AddHours(8);
 
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
             try {
                 AgentInfo _info = new AgentInfo();
                 _rp.wLst = _info.GetImagesWithoutThumb();
+                AcsUtils.WriteEvtLog("GetImagesWithoutThum", "Start time : " + _startTime + " Count : " + _rp.wLst.Count);
+                GetDocumentByIdRp _DocRp = new GetDocumentByIdRp();
                 _rp.wRecordCount = _rp.wLst.Count;
+                if (_rp.wLst.Count > 0) {
+                    foreach (var _img in _rp.wLst) {
+                        _DocRp.wRtn = _info.GetDocumentById(_img.RowID ?? 0);
+                        _SetDocRp.wLst = _info.SetDocumentWithThumbnail_Resize(_DocRp.wRtn, ref _ErrCode, ref _msg);
+                        _SetDocRp.wRecordCount = _rp.wLst.Count;
+                        _SetDocRp.ErrCode = _ErrCode;
+                        _SetDocRp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                    }
+                }
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                AcsUtils.WriteEvtLog("GetImagesWithoutThum", "Start time : " + _startTime + " Count : " + _rp.wLst.Count + " EndTime : " + DateTime.UtcNow.AddHours(8));
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
@@ -4366,19 +4397,18 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public DailyAgentAccountTypeUpDownV3Rp DailyAgentAccountTypeUpDownV3(DailyAgentAccountTypeUpDownV3Rt pRt) {
-            DailyAgentAccountTypeUpDownV3Rp _rp = new DailyAgentAccountTypeUpDownV3Rp();
+        public ResponseModels.SetBaseRp ImmediatelyAgentAccountTypeUpDownV4(ImmediatelyAgentAccountTypeUpDownV4Rt pRt) {
+            ResponseModels.SetBaseRp _rp = new ResponseModels.SetBaseRp();
             string _msg = String.Empty;
             int? _ErrCode = 0;
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.DailyAgentAccountTypeUpDownV3(pRt, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
+                _info.ImmediatelyAgentAccountTypeUpDownV4(pRt, ref _ErrCode, ref _msg);
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
+                _rp.ReturnRowID = 0;
             }
 
             return _rp;
@@ -4394,6 +4424,48 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = _info.CheckAgentIsCategoryInActiveWhiteList(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
+            GetBlackListInfoByMatchKeyRp _rp = new GetBlackListInfoByMatchKeyRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetBlackListInfoByMatchKey(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pRt) {
+            GetDocumentByCategoryTypeRp _rp = new GetDocumentByCategoryTypeRp();
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetDocumentByCategoryType(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
+                byte[] byteArray = null;
+                //if (_rp.wLst.Count > 0) {
+                //foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
+                //    Binary bin = wResult.wFileData;
+                //    _rp.wByteFileLst.Add(bin.ToArray());
+                //}
+                //}
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;

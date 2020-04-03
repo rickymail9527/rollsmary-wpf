@@ -105,21 +105,8 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_EXPENSE.ToString(), Title = Lang.SMS_EXPENSE });
 
             //SUNERP SMS
-            _lst.Add(new Option() { Key = SMSTemplateType.MD_TRIP.ToString(), Title = "SUNERP" + Lang.txtMD_TripSMS });
-            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKIN.ToString(), Title = "SUNERP" + Lang.txtOpenSMS });
-            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_CHECKOUT.ToString(), Title = "SUNERP" + Lang.txtOutSMS });
-            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_TRIP.ToString(), Title = "SUNERP" + Lang.txtSMS_TRIP });
-            _lst.Add(new Option() { Key = SMSTemplateType.TABLEROLL.ToString(), Title = "SUNERP" + Lang.txtRollWinLoss });
-
-            _lst.Add(new Option() { Key = SMSTemplateType.PITTRAN_RELATED_AGENT.ToString(), Title = Lang.SMS_PITTRAN_RELATED_AGENT });
-            _lst.Add(new Option() { Key = SMSTemplateType.REMITTANCETRAN.ToString(), Title = Lang.SMS_REMITTANCETRAN });
-
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECREDITSET.ToString(), Title = Lang.txtSMSAgentProfileCreditSet });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY.ToString(), Title = Lang.txtSMSAgentProfileConditionSet_MarkerReturnDay });
-            _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKIN.ToString(), Title = Lang.txtPokerCheckIn });
-            _lst.Add(new Option() { Key = SMSTemplateType.POKER_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
-            _lst.Add(new Option() { Key = SMSTemplateType.POKERTRAN_CHECKIN.ToString(), Title = Lang.txtPokerCheckIn });
-            _lst.Add(new Option() { Key = SMSTemplateType.POKERTRAN_CHECKOUT.ToString(), Title = Lang.txtPokerCheckOut });
 
 
 

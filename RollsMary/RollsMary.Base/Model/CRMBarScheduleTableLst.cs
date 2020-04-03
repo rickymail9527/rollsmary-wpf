@@ -97,6 +97,24 @@ namespace RollsMary.Base.Model {
             }
         }
 
+        private bool _wIsGaming;
+        public bool wIsGaming {
+            get { return _wIsGaming; }
+            set {
+                _wIsGaming = value;
+                OnPropertyChanged("wIsGaming");
+            }
+        }
+
+        private bool _wIsPoker;
+        public bool wIsPoker {
+            get { return _wIsPoker; }
+            set {
+                _wIsPoker = value;
+                OnPropertyChanged("wIsPoker");
+            }
+        }
+
         private bool _wIsTel;
         public bool wIsTel {
             get { return _wIsTel; }
@@ -151,6 +169,87 @@ namespace RollsMary.Base.Model {
             }
         }
 
+        private bool _wIsTicket;
+        public bool wIsTicket {
+            get { return _wIsTicket; }
+            set {
+                _wIsTicket = value;
+                OnPropertyChanged("wIsTicket");
+            }
+        }
+
+        private bool _wIsRestaurant;
+        public bool wIsRestaurant {
+            get { return _wIsRestaurant; }
+            set {
+                _wIsRestaurant = value;
+                OnPropertyChanged("wIsRestaurant");
+            }
+        }
+
+        private bool _wIsHelicopter;
+        public bool wIsHelicopter {
+            get { return _wIsHelicopter; }
+            set {
+                _wIsHelicopter = value;
+                OnPropertyChanged("wIsHelicopter");
+            }
+        }
+
+        private bool _wIsFerry;
+        public bool wIsFerry {
+            get { return _wIsFerry; }
+            set {
+                _wIsFerry = value;
+                OnPropertyChanged("wIsFerry");
+            }
+        }
+
+        private bool _wIsStarService;
+        public bool wIsStarService {
+            get { return _wIsStarService; }
+            set {
+                _wIsStarService = value;
+                OnPropertyChanged("wIsStarService");
+            }
+        }
+
+        private bool _wIsCheckinService;
+        public bool wIsCheckinService {
+            get { return _wIsCheckinService; }
+            set {
+                _wIsCheckinService = value;
+                OnPropertyChanged("wIsCheckinService");
+            }
+        }
+
+        private bool _wIsPickupService;
+        public bool wIsPickupService {
+            get { return _wIsPickupService; }
+            set {
+                _wIsPickupService = value;
+                OnPropertyChanged("wIsPickupService");
+            }
+        }
+
+        private bool _wIsYacht;
+        public bool wIsYacht {
+            get { return _wIsYacht; }
+            set {
+                _wIsYacht = value;
+                OnPropertyChanged("wIsYacht");
+            }
+        }
+
+        private bool _wIsTrain;
+        public bool wIsTrain {
+            get { return _wIsTrain; }
+            set {
+                _wIsTrain = value;
+                OnPropertyChanged("wIsTrain");
+            }
+        }
+
         private bool _wIsOther;
         public bool wIsOther {
             get { return _wIsOther; }
@@ -166,6 +265,24 @@ namespace RollsMary.Base.Model {
             set {
                 _wIsComplain = value;
                 OnPropertyChanged("wIsComplain");
+            }
+        }
+
+        private bool _wIsAdvice;
+        public bool wIsAdvice {
+            get { return _wIsAdvice; }
+            set {
+                _wIsAdvice = value;
+                OnPropertyChanged("wIsAdvice");
+            }
+        }
+
+        private bool _wIsRequest;
+        public bool wIsRequest {
+            get { return _wIsRequest; }
+            set {
+                _wIsRequest = value;
+                OnPropertyChanged("wIsRequest");
             }
         }
 

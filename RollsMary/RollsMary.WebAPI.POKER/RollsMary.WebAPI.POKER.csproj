@@ -46,17 +46,19 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="JWT, Version=5.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\JWT.5.3.1\lib\net46\JWT.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
-      <Private>True</Private>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
-      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
+    <Reference Include="NLog">
+      <HintPath>..\packages\NLog.4.5.8\lib\netstandard2.0\NLog.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -108,16 +110,25 @@
     <Compile Include="Info\DataAccessObject.cs" />
     <Compile Include="Models\ApiPokerMapping.cs" />
     <Compile Include="Models\ApiPokerModels.cs" />
+    <Compile Include="Models\RequestModels\GetForgotPasswordRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerAgentAddCapitalDtlRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerInsTranEditRt.cs" />
+    <Compile Include="Models\RequestModels\GetPokerLoginAccountRt.cs" />
+    <Compile Include="Models\RequestModels\GetPokerPlayerByTelRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerPlayerSummaryRt.cs" />
     <Compile Include="Models\RequestModels\EncryptRt.cs" />
+    <Compile Include="Models\RequestModels\GetPokerSwitchAccountInfoRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerTableSeatLstRt.cs" />
     <Compile Include="Models\RequestModels\GetUserInfoByActionCodeRt.cs" />
     <Compile Include="Models\RequestModels\AgentLoginRt.cs" />
     <Compile Include="Models\RequestModels\GenInsuranceRationRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerEndRt.cs" />
+    <Compile Include="Models\RequestModels\SetNewLoginPasswordRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerAddCapitalRequestRt.cs" />
+    <Compile Include="Models\RequestModels\SetProcessDeviceIdentityMappingRt.cs" />
+    <Compile Include="Models\RequestModels\SetSendTPWDRt.cs" />
+    <Compile Include="Models\RequestModels\ValidateTPWDRt.cs" />
+    <Compile Include="Models\RequestModels\SetLoginPasswordRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerRollingCardRt.cs" />
     <Compile Include="Models\RequestModels\SetPokerInsTranDtlRt.cs" />
     <Compile Include="Models\RequestModels\GetPokerReserveLstRt.cs" />
@@ -130,8 +141,13 @@
     <Compile Include="Models\RequestModels\SetProcessPokerReserveRt.cs" />
     <Compile Include="Models\RequestModels\SetProcessPokerTranAgentRt.cs" />
     <Compile Include="Models\RequestModels\SetProcessPokerTranPokerRt.cs" />
+    <Compile Include="Models\ResponseModels\CheckAppChangeRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerAgentAddCapitalDtlRp.cs" />
+    <Compile Include="Models\ResponseModels\GetOneTimePasswordRp.cs" />
+    <Compile Include="Models\ResponseModels\GetPokerLoginAccountRp.cs" />
+    <Compile Include="Models\ResponseModels\GetPokerPlayerByTelRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerReserveLstRp.cs" />
+    <Compile Include="Models\ResponseModels\GetPokerSwitchAccountInfoRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTableSeatLstRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTranAgentCapitalLstByTableRidRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerTranAgentLstRp.cs" />
@@ -147,7 +163,12 @@
     <Compile Include="Models\ResponseModels\GetPokerInsTranDtlRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerEndRp.cs" />
     <Compile Include="Models\ResponseModels\GetPokerInsTranEditRp.cs" />
+    <Compile Include="Models\ResponseModels\SetSendTPWDRp.cs" />
+    <Compile Include="Models\ResponseModels\ResetPasswordRp.cs" />
+    <Compile Include="Models\ResponseModels\GetForgotPasswordRp.cs" />
     <Compile Include="Models\ResponseModels\SetPokerRollingCardRp.cs" />
+    <Compile Include="Models\TokenHelper.cs" />
+    <Compile Include="Models\TokenInfo.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
@@ -196,6 +217,10 @@
       <Project>{6F647B59-DF08-4CEF-BEE0-EB9DAE39259D}</Project>
       <Name>AcsFabric.Data</Name>
     </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
+      <Name>RollsMary.Data</Name>
+    </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share.WebAPI\RollsMary.Share.WebAPI.csproj">
       <Project>{8e18055f-4020-433c-897a-b6cadb8d7702}</Project>
       <Name>RollsMary.Share.WebAPI</Name>
@@ -203,6 +228,10 @@
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
       <Name>RollsMary.Share</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
+      <Project>{FE2515E9-941F-4A96-A592-B0D96A7A0DBE}</Project>
+      <Name>RollsMary.SMS</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

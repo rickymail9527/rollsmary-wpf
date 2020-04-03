@@ -463,10 +463,21 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestList")]
         GetPitRequestListRp GetPitRequestList(GetPitRequestListRt rt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestListCount")]
+        GetPitRequestListCountRp GetPitRequestListCount(GetPitRequestListCountRt rt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetPitRequestCageAction")]
         string SetPitRequestCageAction(SetPitRequestCageActionRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPitRequestCageIVR")]
+        string SetPitRequestCageIVR(SetPitRequestCageIVRRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -547,6 +558,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentrePoker")]
         SetRollingCentrePokerRp SetRollingCentrePoker(SetRollingCentrePokerRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListInfoByMatchKey")]
+        GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+
         #region SUNERP
 
         [OperationInspectorBehavior]
@@ -569,6 +585,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetPokerAgentRollInfo")]
         GetPokerAgentRollInfoRp GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetProgramCentreAgent")]
+        GetProgramCentreAgentRp GetProgramCentreAgent(GetProgramCentreAgentRt pRt);
         #endregion
     }
 }

@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls">
 
     <ResourceDictionary.MergedDictionaries>
@@ -173,7 +174,7 @@
                             <GradientStop Offset="0.5" Color="#E19400" />
                         </LinearGradientBrush>
                     </Border.Background>
-                    <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
+                    <TextBlock Text="{Binding UcAgentCdVM.wAgentHighDepositLvl, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:HighDepositLvlOptLst.Options}}" />
                 </Border>
                 <Border x:Name="brdStoreLock" Visibility="{Binding UcAgentCdVM.isVisbrdStoreLock}">
                     <Border.Background>

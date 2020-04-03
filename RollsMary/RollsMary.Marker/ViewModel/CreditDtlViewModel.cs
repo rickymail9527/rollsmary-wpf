@@ -1,7 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marker.MarkerService;
-using RollsMary.Marker.Model;
 using RollsMary.Marker.Service;
 using RollsMary.Marker.View;
 using RollsMary.Share.Global;
@@ -330,6 +329,9 @@ namespace RollsMary.Marker.ViewModel {
                 CreditTranData.wIsDirectCreditAcc = obj.wIsDirectCreditAcc;
                 CreditTranData.wExtGrpCreditAmtOrg = CreditTranData.wExtGrpCreditAmt = obj.wExtGrpCreditAmt;
                 CreditTranData.wPokerCreditAmtOrg = CreditTranData.wPokerCreditAmt = obj.wPokerCreditAmt;
+                CreditTranData.wPokerPropsCreditAmtOrg = CreditTranData.wPokerPropsCreditAmt = obj.wPokerPropsCreditAmt;
+                CreditTranData.wIsPokerPropsUnlimit = obj.wIsPokerPropsUnlimit;
+                CreditTranData.wPokerPropsUnlimit = obj.wIsPokerPropsUnlimit ? 'Y' : 'N';
                 CreditTranData.wCreditPresetAmt = obj.wCreditPresetAmt;
                 if (!IsNotCentralCredit) {
                     CreditTranData.wUpdBy = obj.wUpdBy;
@@ -719,7 +721,7 @@ namespace RollsMary.Marker.ViewModel {
             if (__ApplicationRefRID != null) {
                 CreditTranData.wCreditAppRid = long.Parse(__ApplicationRefRID);
             }
-
+            CreditTranData.wPokerPropsUnlimit = CreditTranData.wIsPokerPropsUnlimit ? 'Y' : 'N';
             CreditTranData.wCentralCreditUpdBy = (IsNotCentralCredit) ? null : UpdateUserRid;
             CreditTranData.wCentralCreditUpdDt = (IsNotCentralCredit) ? (DateTime?)null : DateTime.UtcNow.AddHours(8);
 

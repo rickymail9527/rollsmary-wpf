@@ -95,6 +95,8 @@ namespace RollsMary.Queue {
                 CallApi_SunFace(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.NOTIFYURL) {
                 CallApi_NotifyUrl(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.MaryOther) {
+                CallApi_MaryOther(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -137,7 +139,8 @@ namespace RollsMary.Queue {
             string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS", "TELEBET_WALLET_CUST_FUND_OUT_SMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS",
             "MDMONITORLSTSMS","OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS","AGENTSPECIALCREATESMS", "AGENTSPECIALCREATEREMINDSMS","SCMV3_OP_TELEBET_MONITORING_SMS","SCMV3_START_TELEBETTING_SMS","SCMV3_TELB_NEWCUSTOMER_SMS","SCMV3_TELB_RESENDPW_SMS","SCMV3_TELB_RESETPW_SMS",
             "SCMV3_TELB_AGENT_WEBPW_SMS","SCMV3_TELB_EXIT_SMS","SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS","SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS","SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS","SCMV3_TELEBET_EXCHANGE","SCMV3_TELB_AGENT_DAILY_SUM_SMS","SCMV3_EASYBET_AGENT_DAILY_SMS","SCMV3_TELB_DATA_MONITORING_SMS","SCMV3_EASYBET_SUNPEOPLE_DAILY_SMS",
-            "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS","AGENTPROFILECREDITSET_SMS","POKER_ACTIONSHIFTCUT_PROCESS","SCMV3_TELB_AGENT_RESET_WEBPW_SMS","AGENTPROFILECONDITIONSET_MARKERRETURNDAY_SMS"};
+            "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS","AGENTPROFILECREDITSET_SMS","POKER_ACTIONSHIFTCUT_PROCESS","SCMV3_TELB_AGENT_RESET_WEBPW_SMS","AGENTPROFILECONDITIONSET_MARKERRETURNDAY_SMS",
+            "SMSIOUFOROVEROUTSTANDINGHALF","AGENTACCOUNTTYPE_G_SMS", "SMSPITTRAN_10MLOSS"};
 
             //因為有些類似call api的需要多次Retry,就需要加到_retryProcsType裡面
             //注意：如果是call多次sp,不建議retry,因為暫時沒做RollBack處理
@@ -303,6 +306,28 @@ namespace RollsMary.Queue {
                             }
 
                             ProcessExpDaily(pDate, pSettleYearMth, pAgentCodeIn);
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
+                    case "DAILYEXPSMS_V3":
+                        try {
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            string pSettleYearMth = "";
+                            pAgentCodeIn = string.Empty;
+
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pDate")) {
+                                    pDate = DateTime.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                } else if (spParam.StartsWith("@pAgentCodeIn")) {
+                                    pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                } else if (spParam.StartsWith("@pSettleYearMth")) {
+                                    pSettleYearMth = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                }
+                            }
+
+                            ProcessExpDailyV3(pDate, pSettleYearMth, pAgentCodeIn);
                         } catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
@@ -1627,9 +1652,85 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
                         break;
+                    case "SMSIOUFOROVEROUTSTANDINGHALF":
+                        try {
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            int beginIndex;
+                            string pGuidStr = null;
+                            string pIsSpecialStr = null;
+                            foreach (string spParam in spParamLst) {
+                                beginIndex = spParam.IndexOf("\'");
+                                if (spParam.StartsWith("@pGuid")) {
+                                    pGuidStr = spParam.Substring(beginIndex + 1, spParam.LastIndexOf("\'") - 1 - beginIndex);
+                                } else if (spParam.StartsWith("@pIsSpecial")) {
+                                    pIsSpecialStr = spParam.Substring(beginIndex + 1, spParam.LastIndexOf("\'") - 1 - beginIndex);
+                                }
+                            }
+                            int? errCode = 0;
+                            string errMsg = string.Empty;
+                            __info.SetSMSQueProcsIOUForOverOutstandingHalf(pGuidStr, pIsSpecialStr == null ? (bool?)null : (pIsSpecialStr.Equals("1") ? true : false), ref errCode, ref errMsg);
+                            if (errCode != 0) {
+                                throw new Exception(string.Format("{0}: {1}", errCode, errMsg));
+                            }
+                            __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
+                    case "AGENTACCOUNTTYPE_G_SMS"://R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS
+                        try {
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
 
+                            string _pIsSendVIPFollow = string.Empty;
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pRowID")) {
+                                    pRowID = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                                } else if (spParam.StartsWith("@pIsSendVIPFollow")) {
+                                    _pIsSendVIPFollow = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                }
+                            }
+                            ProcessAgentAccountType_GSMS(pRowID, _pIsSendVIPFollow);
+                            __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
 
+                    case "SMSPITTRAN_10MLOSS":
+                        try {
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            int beginIndex;
+                            string pRowIDStr = null;
+                            string pUUIDStr = null;
+                            foreach (string spParam in spParamLst) {
+                                beginIndex = spParam.IndexOf("\'");
+                                if (spParam.StartsWith("@pRowID")) {
+                                    pRowIDStr = spParam.Substring(beginIndex + 1, spParam.LastIndexOf("\'") - 1 - beginIndex);
+                                } else if (spParam.StartsWith("@pUUID")) {
+                                    pUUIDStr = spParam.Substring(beginIndex + 1, spParam.LastIndexOf("\'") - 1 - beginIndex);
+                                }
+                            }
+                            int? errCode = 0;
+                            string errMsg = string.Empty;
+                            long rowID;
+                            if (!string.IsNullOrEmpty(pRowIDStr)) {
+                                long.TryParse(pRowIDStr, out rowID);
+                            } else {
+                                rowID = 0;
+                            }
+                            __info.SetSMSQueProcsPitTran10MLoss(rowID, pUUIDStr, ref errCode, ref errMsg);
+                            if (errCode != 0) {
+                                throw new Exception(string.Format("{0}: {1}", errCode, errMsg));
+                            }
+                            __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
                 }
             } else {
                 bool _isSuccess = false;
@@ -1950,6 +2051,11 @@ namespace RollsMary.Queue {
                 pIsFind = true;
                 ProcessRestApi(pData);
             }
+        }
+
+        private void CallApi_MaryOther(GetApiLogQueueResult pData, ref bool pIsFind) {
+            pIsFind = true;
+            ProcessMaryOtherApi(pData);
         }
 
         private void CallApi_ApiLogDbJob(GetApiLogQueueResult pData, ref bool pIsFind) {

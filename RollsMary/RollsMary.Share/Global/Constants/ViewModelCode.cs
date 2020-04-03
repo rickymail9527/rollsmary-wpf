@@ -55,6 +55,8 @@
         public const string AGENT_FOLLOWHISTORY = "AGENT_FOLLOWHISTORY";
         public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
         public const string POPUPIOUREJECT = "POPUPIOUREJECT";
+        public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
+        public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
 
         //Place
         public const string PLACE = "PLACE";
@@ -75,7 +77,7 @@
         public const string PLACE_MDCONTACTNOTES = "PLACE_MDCONTACTNOTES";
         public const string PLACEV2MEETUP = "PLACEV2MEETUP";
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
-        public const string CEFSHARP = "CefSharpTest";
+        public const string SUNERP_PIT = "SUNERP_PIT";
         public const string CEFPITREGISTER = "CefPitRegister";
         public const string CEFTABLEFOLLOWMANAGEMENT = "CefTableFollowManagement";
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";
@@ -343,7 +345,7 @@
         public const string UCTRIPLIST = "UCTRIPLIST";
         public const string UCCASHTRANSFER = "UCCASHTRANSFER";
         public const string UCRELATEDCASHTRANSFER = "UCRELATEDCASHTRANSFER";
-
+        public const string UCEDITABLELOOKUPITEM = "UCEDITABLELOOKUPITEM";
         //CreditControl
         public const string CREDITCONTROLLST = "CREDITCONTROLLST";
         public const string CREDITCONTROLLSTV2 = "CREDITCONTROLLSTV2";
@@ -934,6 +936,8 @@
         public const string TEAMMEMBERBYUSRLST = "TEAMMEMBERBYUSRLST";
         public const string TEAMMEMBERBYUSRDTL = "TEAMMEMBERBYUSRDTL";
 
+        public const string CAPITALTRAN_H_LST_BOOKING = "CAPITALTRAN_H_LST_BOOKING";
+
         //CRM LOOKUP
         public const string LOOKUPLST_RELATE = "LOOKUPLST_RELATE";
         public const string LOOKUPDTL_RELATE = "LOOKUPDTL_RELATE";
@@ -1341,7 +1345,14 @@
         public const string SUNERP_REMITTANCE_EXCHANGE = "SUNERP_REMITTANCE_EXCHANGE";
         public const string SUNERP_REMITTANCE_CANCEL = "SUNERP_REMITTANCE_CANCEL";
         public const string SUNERP_REMITTANCE_EXCHANGE_CONFIRM = "SUNERP_REMITTANCE_EXCHANGE_CONFIRM";
+        public const string SUNERP_OTHERCONTACT = "SUNERP_OTHERCONTACT";
 
+        //SUNERP LookUpItem
+        public const string EDITABLELOOKUPITEMLST = "EDITABLELOOKUPITEMLST";
+        public const string EDITABLELOOKUPITEMDTL = "EDITABLELOOKUPITEMDTL";
 
+        //SUNERP Program
+        public const string SUNERP_PROGRAMMANAGEMENT = "SUNERP_PROGRAMMANAGEMENT";
+        public const string SUNERP_PROGRAMSETTING = "SUNERP_PROGRAMSETTING";
     }
 }

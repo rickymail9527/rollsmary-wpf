@@ -77,13 +77,6 @@ namespace CRM.Wcf.Interfaces {
         GetHotel_ShareRp GetHotel(GetHotel_ShareRt pRt);
         #endregion
 
-        #region HotelRoom
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRoomRecord")]
-        GetHotelRoom_ShareRp GetHotelRoom(GetHotelRoom_ShareRt pRt);
-        #endregion
-
         #region RoomAllotment
         [OperationInspectorBehavior]
         [OperationContract]

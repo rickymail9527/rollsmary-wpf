@@ -304,6 +304,8 @@ namespace RollsMary.Base.Service {
 
         Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt);
 
+        Task<GetDocumentByGuidRp> GetDocumentByGuidSUNERPAsync(GetDocumentByGuidRt pRt);
+
         Task<GetMDAgentList_MDD_V2Rp> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt);
         Task<GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt);
 
@@ -324,6 +326,8 @@ namespace RollsMary.Base.Service {
         Task<SetApiGoogleTranslateRp> SetApiGoogleTranslate(SetApiGoogleTranslateRt pRt);
         GetPreviewPrintOutInfoRp GetPreviewPrintOutInfo(GetPreviewPrintOutInfoRt pRt);
 
+        Task<CallModifyBenefitsRp> CallModifyBenefitsAsync(CallModifyBenefitsRt pRt);
+
         #region "SUNERP"
         Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);
 
@@ -336,6 +340,18 @@ namespace RollsMary.Base.Service {
         Task<SetDocumentRp> SetDocumentSUNERPAsync(SetDocumentRt pSetDocumentRt);
 
         SetDocumentRp SetDocumentSUNERP(SetDocumentRt pSetDocumentRt);
+
+        Task<GetAgentSuggestCompAmountRp> GetSuggestCompAmountAsync(GetSuggestCompAmountRt pRt);
+
+        GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt);
         #endregion  "SUNERP"
+
+        #region "SUNERP Warehouse"
+        Task<SUNCRM_GetAgentCalendarRp> SUNCRM_GetAgentCalendarAsync(SUNCRM_GetAgentCalendarRt pRt);
+
+        SUNCRM_GetAgentActivityListRp SUNCRM_GetAgentActivityList(SUNCRM_GetAgentActivityListRt pRt);
+
+        SUNCRM_GetAgentActivityCountRp SUNCRM_GetAgentActivityCount(SUNCRM_GetAgentActivityCountRt pRt);
+        #endregion "SUNERP Warehouse"
     }
 }

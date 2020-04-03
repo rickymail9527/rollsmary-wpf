@@ -49,6 +49,8 @@ namespace RollsMary.WebAPI.LIMO.Models {
         public string Remark { get; set; }
         [DataMember]
         public string AuthorizerName { get; set; }
+        [DataMember]
+        public long ProgramCentreRID { get; set; }
     }
 
 
@@ -203,6 +205,12 @@ namespace RollsMary.WebAPI.LIMO.Models {
     public class LIMO_GetServiceCounterRt {
         [DataMember]
         public DateTime? LstUpdDt { get; set; }
+    }
+
+    [DataContract]
+    public class LIMO_GetProgramCentreAgentRt {
+        [DataMember]
+        public string AgentCodeIn { get; set; }
     }
 
 }
