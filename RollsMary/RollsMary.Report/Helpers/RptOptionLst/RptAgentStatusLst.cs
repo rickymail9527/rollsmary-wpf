@@ -10,7 +10,6 @@ namespace RollsMary.Report.Helpers.RptOptionLst {
                 Options = new List<Option>();
                 Options.Add(new Option() { Key = "A", Title = Lang.txtAgentActive });
                 Options.Add(new Option() { Key = "I", Title = Lang.txtAgentInactive });
-                Options.Add(new Option() { Key = "", Title = Lang.txtAll });
             }
         }
     }
