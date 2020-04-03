@@ -2633,7 +2633,7 @@ namespace RollsMary.Agent.ViewModel {
                 _smsModel.SMSType = SMSTemplateType.SMS_WELCOME;
                 _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                 _smsModel.ActionType = 'I';
-                _smsModel.pUpdBy = !__isNew ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid ?? 0;
+                _smsModel.pUpdBy = (!__isNew && AgentDtlLogModel != null) ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid ?? 0;
                 smsModelList.Add(_smsModel);
             }
         }
@@ -2649,7 +2649,7 @@ namespace RollsMary.Agent.ViewModel {
                 _smsModel.SMSType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
                 _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                 _smsModel.ActionType = 'I';
-                _smsModel.pUpdBy = !__isNew ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid ?? 0;
+                _smsModel.pUpdBy = (!__isNew && AgentDtlLogModel != null) ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid ?? 0;
                 _smsModel.pSMSAgentFollowUpdModel = _model;
                 smsModelList.Add(_smsModel);
             });
@@ -2676,7 +2676,7 @@ namespace RollsMary.Agent.ViewModel {
                         _smsModel.SMSType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF;
                         _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                         _smsModel.ActionType = 'I';
-                        _smsModel.pUpdBy = !__isNew ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid ?? 0;
+                        _smsModel.pUpdBy = (!__isNew && AgentDtlLogModel != null) ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid ?? 0;
                         _smsModel.pResult = _result.wTemplateType;
                         smsModelList.Add(_smsModel);
                     }
@@ -2697,7 +2697,7 @@ namespace RollsMary.Agent.ViewModel {
                 _smsModel.SMSType = SMSTemplateType.SMS_WELCOME_UPAGENT_NOTICE;
                 _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                 _smsModel.ActionType = 'I';
-                _smsModel.pUpdBy = !__isNew ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid ?? 0;
+                _smsModel.pUpdBy = (!__isNew && AgentDtlLogModel != null) ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid ?? 0;
                 smsModelList.Add(_smsModel);
             }
         }
@@ -2718,7 +2718,7 @@ namespace RollsMary.Agent.ViewModel {
                             _smsModel.SMSType = SMSTemplateType.SMS_WELCOME_LVL4TO9;
                             _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                             _smsModel.ActionType = 'I';
-                            _smsModel.pUpdBy = !__isNew ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid ?? 0;
+                            _smsModel.pUpdBy = (!__isNew && AgentDtlLogModel != null) ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid ?? 0;
                             smsModelList.Add(_smsModel);
                         }
 
@@ -4624,12 +4624,12 @@ namespace RollsMary.Agent.ViewModel {
                     };
 
                     if (_usrSMSTelChangeList.Count() > 0) {
-                        _usrSMSTelChangeList.ForEach(q => q.wUpdBy = !__isNew ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid);
+                        _usrSMSTelChangeList.ForEach(q => q.wUpdBy = (!__isNew && AgentDtlLogModel != null) ? AgentDtlLogModel.pUpdBy : base.UpdateUserRid);
                         _usrSMSTelChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
                     }
 
                     if (_usrSMSGroupChangeList.Count() > 0) {
-                        _usrSMSGroupChangeList.ForEach(q => q.wUpdBy = !__isNew ? (AgentDtlLogModel.pUpdBy ?? 0) : base.UpdateUserRid ?? 0);
+                        _usrSMSGroupChangeList.ForEach(q => q.wUpdBy = (!__isNew && AgentDtlLogModel != null) ? (AgentDtlLogModel.pUpdBy ?? 0) : base.UpdateUserRid ?? 0);
                         _usrSMSGroupChangeList.ForEach(q => q.wUpdDt = DateTime.UtcNow.AddHours(8));
                     }
                     var _rtn = await _repository.SetAgent(
@@ -5843,7 +5843,7 @@ namespace RollsMary.Agent.ViewModel {
                             pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                             pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
                             pType = AgentDtlResult.wType,
-                            pUpdBy = !__isNew ? (AgentDtlLogModel.pUpdBy ?? 0) : base.UpdateUserRid ?? 0
+                            pUpdBy = base.UpdateUserRid ?? 0
 
                         });
                     } else {
@@ -5852,7 +5852,7 @@ namespace RollsMary.Agent.ViewModel {
                             pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                             pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
                             pType = AgentDtlResult.wType,
-                            pUpdBy = !__isNew ? (AgentDtlLogModel.pUpdBy ?? 0) : base.UpdateUserRid ?? 0
+                            pUpdBy =  base.UpdateUserRid ?? 0
 
                         });
                     }
@@ -5867,7 +5867,7 @@ namespace RollsMary.Agent.ViewModel {
                             pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                             pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
                             pType = AgentDtlResult.wType,
-                            pUpdBy = !__isNew ? (AgentDtlLogModel.pUpdBy ?? 0) : base.UpdateUserRid ?? 0
+                            pUpdBy = base.UpdateUserRid ?? 0
                         });
                     } else {
                         rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
@@ -5875,7 +5875,7 @@ namespace RollsMary.Agent.ViewModel {
                             pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                             pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
                             pType = AgentDtlResult.wType,
-                            pUpdBy = !__isNew ? (AgentDtlLogModel.pUpdBy ?? 0) : base.UpdateUserRid ?? 0
+                            pUpdBy = base.UpdateUserRid ?? 0
                         });
                     }
                     if (rtnResult)

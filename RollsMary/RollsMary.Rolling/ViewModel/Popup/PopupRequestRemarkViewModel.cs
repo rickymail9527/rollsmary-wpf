@@ -109,15 +109,19 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         private async void Save_Data(SetPitRequestCageActionRt pRt) {
             if (pRt.pRecStatus == "W") {
-                pRt.pUpdBy = UpdateUserRid ?? 0;
+                pRt.pUpdBy = UpdatedUserRID ?? 0;
             }
             if (pRt.pUpdBy == UpdatedUserRID) {
-                string _rtn = await _repository.SetPitRequestCageAction(pRt);
-                if (_rtn == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    Run_CloseCommand(PopupResultType.Success);
+                if (UpdatedUserRID != UpdateAuthRid) {
+                    string _rtn = await _repository.SetPitRequestCageAction(pRt);
+                    if (_rtn == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        Run_CloseCommand(PopupResultType.Success);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn);
+                    }
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn);
+                    ShowMessage(DialogType.WarningConfirm, Lang.global_msgConflictAuth);
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
