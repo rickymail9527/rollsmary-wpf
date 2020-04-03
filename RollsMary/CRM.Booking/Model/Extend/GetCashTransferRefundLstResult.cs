@@ -36,5 +36,21 @@
                 RaisePropertyChanged("RecordState");
             }
         }
+
+        private decimal _wFormatAmount;
+
+        public decimal wFormatAmount {
+            get {
+                return _wFormatAmount;
+            }
+
+            set {
+                _wFormatAmount = value;
+                RaisePropertyChanged("wFormatAmount");
+            }
+        }
+
+
+
     }
 }

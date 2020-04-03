@@ -27,7 +27,7 @@ namespace CRM.Booking.ViewModel {
         private string __outAgentCodeIn;
         private DateTime? __crtFmDate;
         private DateTime? __crtToDate;
-        private string __cashTransferFmDate;
+        private string __cashTransferRefNo;
         private DateTime? __transferFmDate;
         private DateTime? __transferToDate;
         private string __status;
@@ -225,7 +225,7 @@ namespace CRM.Booking.ViewModel {
                     pOutAgentCodeIn = __outAgentCodeIn,
                     pCrtFmDate = __crtFmDate,
                     pCrtToDate = __crtToDate,
-                    pCashTransferRefNo = __cashTransferFmDate,
+                    pCashTransferRefNo = __cashTransferRefNo,
                     pTransferFmDate = __transferFmDate,
                     pTransferToDate = __transferToDate,
                     pStatus = __status,
@@ -249,6 +249,7 @@ namespace CRM.Booking.ViewModel {
                                     info.wHasProcessed = true;
                                     break;
                             }
+                            info.wFormatAmount = info.wAmount / 10000;
                         }
                         __pageVM.TotalRecord = CashTransferRefundLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     } else {
@@ -281,15 +282,36 @@ namespace CRM.Booking.ViewModel {
                         __inAgentCodeIn = item.Text ?? item.Text;
                         break;
                     case "CrtDt":
-                        __crtFmDate = item.StartDate ?? item.StartDate;
-                        __crtToDate = item.EndDate ?? item.EndDate;
+                        if (item.StartDate == null && item.EndDate == null) {
+                            __crtFmDate = null;
+                        } else if (item.StartDate.HasValue && item.EndDate == null) {
+                            __crtFmDate = item.StartDate;
+                            __crtToDate = null;
+                        } else if (item.StartDate == null && item.EndDate.HasValue) {
+                            __crtFmDate = null;
+                            __crtToDate = item.EndDate.Value.Date.AddDays(1);
+                        } else {
+                            __crtFmDate = item.StartDate;
+                            __crtToDate = item.EndDate.Value.Date.AddDays(1);
+                        }
                         break;
                     case "CashTransferRefNo":
-                        __cashTransferFmDate = item.Text ?? item.Text;
+                        __cashTransferRefNo = item.Text ?? item.Text;
                         break;
                     case "DebitDt":
-                        __transferFmDate = item.StartDate;
-                        __transferToDate = item.EndDate;
+                        if (item.StartDate == null && item.EndDate == null) {
+                            __transferFmDate = null;
+                            __transferToDate = null;
+                        } else if (item.StartDate.HasValue && item.EndDate == null) {
+                            __transferFmDate = item.StartDate;
+                            __transferToDate = null;
+                        } else if (item.StartDate == null && item.EndDate.HasValue) {
+                            __transferFmDate = null;
+                            __transferToDate = item.EndDate.Value.Date.AddDays(1);
+                        } else {
+                            __transferFmDate = item.StartDate;
+                            __transferToDate = item.EndDate.Value.Date.AddDays(1);
+                        }
                         break;
                     case "Status":
                         if (item.SelectedItem != null) {

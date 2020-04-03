@@ -539,7 +539,7 @@
                             Padding="0,64,10,16"
                             ScrollViewer.IsDeferredScrollingEnabled="True"
                             ScrollViewerProxy.CanScroll="True"
-                            VerticalScrollBarVisibility="{Binding SelectedValue, ConverterParameter=Hotel, Converter={ValueSelector FalseValue=Auto, TrueValue=Disabled}, ElementName=CalendarSwitchButton}">
+                            VirtualizingPanel.ScrollUnit="Pixel">
                             <DockPanel>
                                 <StackPanel DockPanel.Dock="Top">
                                     <ListBox
@@ -589,11 +589,10 @@
 
                                 <!--  CashTransferRefundLst  -->
                                 <ListView
-                                    skin:ListViewSkin.BindingScrollViewer="True"
                                     DockPanel.Dock="Bottom"
                                     ItemsSource="{Binding CashTransferRefundLstData, Mode=OneWay, IsAsync=True}"
-                                    ScrollViewer.IsDeferredScrollingEnabled="True"
-                                    VirtualizingPanel.ScrollUnit="Pixel">
+                                    ScrollViewer.CanContentScroll="False"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible">
                                     <ListView.Resources>
                                         <SolidColorBrush x:Key="TitleForeground" Color="Black" />
                                         <SolidColorBrush x:Key="TitleBackground" Color="#B2C6EFFF" />
@@ -665,7 +664,7 @@
                                             <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_txtAmount10k}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <TextBlock Height="19" Text="{Binding wAmount, Mode=OneWay}" />
+                                                        <TextBlock Height="19" Text="{Binding wFormatAmount, Mode=OneWay}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
@@ -749,7 +748,7 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="300">
+                                            <GridViewColumn Width="250">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
