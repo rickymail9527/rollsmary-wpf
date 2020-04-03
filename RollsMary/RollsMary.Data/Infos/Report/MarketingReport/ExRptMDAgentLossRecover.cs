@@ -44,7 +44,7 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                         _tempWS.Cells["A" + _rowNumStr].Value = item.wAgentCodeIn;
                         _tempWS.Cells["B" + _rowNumStr].Value = item.wAgentCode_Old;
                         _tempWS.Cells["C" + _rowNumStr].Value = item.wAgentCName;
-                        _tempWS.Cells["D" + _rowNumStr].Value = item.wAgentType;
+                        _tempWS.Cells["D" + _rowNumStr].Value = item.wAgentType == null ? null : Share.Global.OptionLst.AgentGamblersOptLst.Options.Where(x => x.Key.Equals(item.wAgentType)).Select(x => x.Title).FirstOrDefault();
                         _tempWS.Cells["E" + _rowNumStr].Value = item.wAccountType == null ? "-" : Share.Global.OptionLst.AgentAccountTypeLst.Options_All.Where(x => x.Key.Equals(item.wAccountType)).Select(x => x.Title).FirstOrDefault(); ;
                         _tempWS.Cells["F" + _rowNumStr].Value = item.wCreateDate == null ? "-" : item.wCreateDate.ToString(ConstantString.STR_DATE);
                         _tempWS.Cells["G" + _rowNumStr].Value = item.wTeamName;
