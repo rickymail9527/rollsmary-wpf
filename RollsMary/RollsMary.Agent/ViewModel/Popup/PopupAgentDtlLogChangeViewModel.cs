@@ -54,7 +54,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == ViewModelCode.AGENTLOGCHANGEDTL) {
-                ParamOut = new ModelBase() { bFunctionCd = ViewModelCode.AGENTLOGCHANGEDTL, bData = base.UpdateAuthRid };
+                ParamOut = new ModelBase() {
+                    bFunctionCd = ViewModelCode.AGENTLOGCHANGEDTL,
+                    bData = new Dictionary<string, long> { { "pUpdBy", base.UpdateUserRid ?? 0 }, { "pAuthBy", base.UpdateAuthRid ?? 0 } }
+                };
                 base.Run_CloseCommand(PopupResultType.Success);
             }
         }
