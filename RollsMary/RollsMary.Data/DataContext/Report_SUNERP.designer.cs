@@ -985,11 +985,11 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 		
 		private System.Nullable<System.DateTime> _ReceiveSMSDT;
 		
-		private System.Nullable<decimal> _RollingAmtWithDownlineHKD_ThisMonth;
+		private System.Nullable<decimal> _RollingAmtWithDownlineHKD_10K_ThisMonth;
 		
-		private System.Nullable<decimal> _RollingAmtWithDownlineHKD_Pre1Month;
+		private System.Nullable<decimal> _RollingAmtWithDownlineHKD_10K_Pre1Month;
 		
-		private System.Nullable<decimal> _RollingAmtWithDownlineHKD_Pre2Month;
+		private System.Nullable<decimal> _RollingAmtWithDownlineHKD_10K_Pre2Month;
 		
 		private System.Nullable<int> _RollingDay_ThisMonth;
 		
@@ -999,21 +999,21 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 		
 		private System.Nullable<int> _IOUOverDayWithDownline;
 		
-		private System.Nullable<decimal> _RollingAmtOnGameMaxHKD_ThisMonth;
+		private System.Nullable<decimal> _RollingAmtOnGameMaxHKD_10K_ThisMonth;
 		
-		private System.Nullable<decimal> _RollingAmtOnGameMaxHKD_Pre1Month;
+		private System.Nullable<decimal> _RollingAmtOnGameMaxHKD_10K_Pre1Month;
 		
-		private System.Nullable<decimal> _RollingAmtOnGameMaxHKD_Pre2Month;
+		private System.Nullable<decimal> _RollingAmtOnGameMaxHKD_10K_Pre2Month;
 		
-		private System.Nullable<decimal> _RollingAmtOnGameMaxHKD_Pre3Month;
+		private System.Nullable<decimal> _RollingAmtOnGameMaxHKD_10K_Pre3Month;
 		
-		private System.Nullable<decimal> _RollingAmtHKD_ThisMonth;
+		private System.Nullable<decimal> _RollingAmtHKD_10K_ThisMonth;
 		
-		private System.Nullable<decimal> _RollingAmtHKD_Pre1Month;
+		private System.Nullable<decimal> _RollingAmtHKD_10K_Pre1Month;
 		
-		private System.Nullable<decimal> _RollingAmtHKD_Pre2Month;
+		private System.Nullable<decimal> _RollingAmtHKD_10K_Pre2Month;
 		
-		private System.Nullable<decimal> _RollingAmtHKD_Pre3Month;
+		private System.Nullable<decimal> _RollingAmtHKD_10K_Pre3Month;
 		
 		private string _IsSpecialAccountTypeCond1_ThisMonth;
 		
@@ -1023,17 +1023,17 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 		
 		private System.Nullable<int> _SpecialAccountTypeCond1Count;
 		
-		private System.Nullable<decimal> _WinLossHKD_ThisMonth;
+		private System.Nullable<decimal> _WinLossHKD_10K_ThisMonth;
 		
-		private System.Nullable<decimal> _WinLossHKD_Pre1Month;
+		private System.Nullable<decimal> _WinLossHKD_10K_Pre1Month;
 		
-		private System.Nullable<decimal> _WinLossHKD_Pre2Month;
+		private System.Nullable<decimal> _WinLossHKD_10K_Pre2Month;
 		
 		private System.Nullable<System.DateTime> _SpecialAccountTypeCond2LastDate;
 		
 		private System.Nullable<int> _SpecialAccountTypeCond2Count;
 		
-		private System.Nullable<decimal> _WinLossHKD_PreYear;
+		private System.Nullable<decimal> _WinLossHKD_10K_PreYear;
 		
 		private string _RelateAgentStr;
 		
@@ -1669,50 +1669,50 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtWithDownlineHKD_ThisMonth", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtWithDownlineHKD_ThisMonth
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtWithDownlineHKD_10K_ThisMonth", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtWithDownlineHKD_10K_ThisMonth
 		{
 			get
 			{
-				return this._RollingAmtWithDownlineHKD_ThisMonth;
+				return this._RollingAmtWithDownlineHKD_10K_ThisMonth;
 			}
 			set
 			{
-				if ((this._RollingAmtWithDownlineHKD_ThisMonth != value))
+				if ((this._RollingAmtWithDownlineHKD_10K_ThisMonth != value))
 				{
-					this._RollingAmtWithDownlineHKD_ThisMonth = value;
+					this._RollingAmtWithDownlineHKD_10K_ThisMonth = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtWithDownlineHKD_Pre1Month", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtWithDownlineHKD_Pre1Month
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtWithDownlineHKD_10K_Pre1Month", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtWithDownlineHKD_10K_Pre1Month
 		{
 			get
 			{
-				return this._RollingAmtWithDownlineHKD_Pre1Month;
+				return this._RollingAmtWithDownlineHKD_10K_Pre1Month;
 			}
 			set
 			{
-				if ((this._RollingAmtWithDownlineHKD_Pre1Month != value))
+				if ((this._RollingAmtWithDownlineHKD_10K_Pre1Month != value))
 				{
-					this._RollingAmtWithDownlineHKD_Pre1Month = value;
+					this._RollingAmtWithDownlineHKD_10K_Pre1Month = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtWithDownlineHKD_Pre2Month", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtWithDownlineHKD_Pre2Month
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtWithDownlineHKD_10K_Pre2Month", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtWithDownlineHKD_10K_Pre2Month
 		{
 			get
 			{
-				return this._RollingAmtWithDownlineHKD_Pre2Month;
+				return this._RollingAmtWithDownlineHKD_10K_Pre2Month;
 			}
 			set
 			{
-				if ((this._RollingAmtWithDownlineHKD_Pre2Month != value))
+				if ((this._RollingAmtWithDownlineHKD_10K_Pre2Month != value))
 				{
-					this._RollingAmtWithDownlineHKD_Pre2Month = value;
+					this._RollingAmtWithDownlineHKD_10K_Pre2Month = value;
 				}
 			}
 		}
@@ -1781,130 +1781,130 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtOnGameMaxHKD_ThisMonth", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtOnGameMaxHKD_ThisMonth
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtOnGameMaxHKD_10K_ThisMonth", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtOnGameMaxHKD_10K_ThisMonth
 		{
 			get
 			{
-				return this._RollingAmtOnGameMaxHKD_ThisMonth;
+				return this._RollingAmtOnGameMaxHKD_10K_ThisMonth;
 			}
 			set
 			{
-				if ((this._RollingAmtOnGameMaxHKD_ThisMonth != value))
+				if ((this._RollingAmtOnGameMaxHKD_10K_ThisMonth != value))
 				{
-					this._RollingAmtOnGameMaxHKD_ThisMonth = value;
+					this._RollingAmtOnGameMaxHKD_10K_ThisMonth = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtOnGameMaxHKD_Pre1Month", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtOnGameMaxHKD_Pre1Month
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtOnGameMaxHKD_10K_Pre1Month", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtOnGameMaxHKD_10K_Pre1Month
 		{
 			get
 			{
-				return this._RollingAmtOnGameMaxHKD_Pre1Month;
+				return this._RollingAmtOnGameMaxHKD_10K_Pre1Month;
 			}
 			set
 			{
-				if ((this._RollingAmtOnGameMaxHKD_Pre1Month != value))
+				if ((this._RollingAmtOnGameMaxHKD_10K_Pre1Month != value))
 				{
-					this._RollingAmtOnGameMaxHKD_Pre1Month = value;
+					this._RollingAmtOnGameMaxHKD_10K_Pre1Month = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtOnGameMaxHKD_Pre2Month", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtOnGameMaxHKD_Pre2Month
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtOnGameMaxHKD_10K_Pre2Month", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtOnGameMaxHKD_10K_Pre2Month
 		{
 			get
 			{
-				return this._RollingAmtOnGameMaxHKD_Pre2Month;
+				return this._RollingAmtOnGameMaxHKD_10K_Pre2Month;
 			}
 			set
 			{
-				if ((this._RollingAmtOnGameMaxHKD_Pre2Month != value))
+				if ((this._RollingAmtOnGameMaxHKD_10K_Pre2Month != value))
 				{
-					this._RollingAmtOnGameMaxHKD_Pre2Month = value;
+					this._RollingAmtOnGameMaxHKD_10K_Pre2Month = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtOnGameMaxHKD_Pre3Month", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtOnGameMaxHKD_Pre3Month
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtOnGameMaxHKD_10K_Pre3Month", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtOnGameMaxHKD_10K_Pre3Month
 		{
 			get
 			{
-				return this._RollingAmtOnGameMaxHKD_Pre3Month;
+				return this._RollingAmtOnGameMaxHKD_10K_Pre3Month;
 			}
 			set
 			{
-				if ((this._RollingAmtOnGameMaxHKD_Pre3Month != value))
+				if ((this._RollingAmtOnGameMaxHKD_10K_Pre3Month != value))
 				{
-					this._RollingAmtOnGameMaxHKD_Pre3Month = value;
+					this._RollingAmtOnGameMaxHKD_10K_Pre3Month = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtHKD_ThisMonth", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtHKD_ThisMonth
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtHKD_10K_ThisMonth", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtHKD_10K_ThisMonth
 		{
 			get
 			{
-				return this._RollingAmtHKD_ThisMonth;
+				return this._RollingAmtHKD_10K_ThisMonth;
 			}
 			set
 			{
-				if ((this._RollingAmtHKD_ThisMonth != value))
+				if ((this._RollingAmtHKD_10K_ThisMonth != value))
 				{
-					this._RollingAmtHKD_ThisMonth = value;
+					this._RollingAmtHKD_10K_ThisMonth = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtHKD_Pre1Month", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtHKD_Pre1Month
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtHKD_10K_Pre1Month", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtHKD_10K_Pre1Month
 		{
 			get
 			{
-				return this._RollingAmtHKD_Pre1Month;
+				return this._RollingAmtHKD_10K_Pre1Month;
 			}
 			set
 			{
-				if ((this._RollingAmtHKD_Pre1Month != value))
+				if ((this._RollingAmtHKD_10K_Pre1Month != value))
 				{
-					this._RollingAmtHKD_Pre1Month = value;
+					this._RollingAmtHKD_10K_Pre1Month = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtHKD_Pre2Month", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtHKD_Pre2Month
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtHKD_10K_Pre2Month", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtHKD_10K_Pre2Month
 		{
 			get
 			{
-				return this._RollingAmtHKD_Pre2Month;
+				return this._RollingAmtHKD_10K_Pre2Month;
 			}
 			set
 			{
-				if ((this._RollingAmtHKD_Pre2Month != value))
+				if ((this._RollingAmtHKD_10K_Pre2Month != value))
 				{
-					this._RollingAmtHKD_Pre2Month = value;
+					this._RollingAmtHKD_10K_Pre2Month = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtHKD_Pre3Month", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> RollingAmtHKD_Pre3Month
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmtHKD_10K_Pre3Month", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmtHKD_10K_Pre3Month
 		{
 			get
 			{
-				return this._RollingAmtHKD_Pre3Month;
+				return this._RollingAmtHKD_10K_Pre3Month;
 			}
 			set
 			{
-				if ((this._RollingAmtHKD_Pre3Month != value))
+				if ((this._RollingAmtHKD_10K_Pre3Month != value))
 				{
-					this._RollingAmtHKD_Pre3Month = value;
+					this._RollingAmtHKD_10K_Pre3Month = value;
 				}
 			}
 		}
@@ -1973,50 +1973,50 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossHKD_ThisMonth", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> WinLossHKD_ThisMonth
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossHKD_10K_ThisMonth", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> WinLossHKD_10K_ThisMonth
 		{
 			get
 			{
-				return this._WinLossHKD_ThisMonth;
+				return this._WinLossHKD_10K_ThisMonth;
 			}
 			set
 			{
-				if ((this._WinLossHKD_ThisMonth != value))
+				if ((this._WinLossHKD_10K_ThisMonth != value))
 				{
-					this._WinLossHKD_ThisMonth = value;
+					this._WinLossHKD_10K_ThisMonth = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossHKD_Pre1Month", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> WinLossHKD_Pre1Month
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossHKD_10K_Pre1Month", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> WinLossHKD_10K_Pre1Month
 		{
 			get
 			{
-				return this._WinLossHKD_Pre1Month;
+				return this._WinLossHKD_10K_Pre1Month;
 			}
 			set
 			{
-				if ((this._WinLossHKD_Pre1Month != value))
+				if ((this._WinLossHKD_10K_Pre1Month != value))
 				{
-					this._WinLossHKD_Pre1Month = value;
+					this._WinLossHKD_10K_Pre1Month = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossHKD_Pre2Month", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> WinLossHKD_Pre2Month
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossHKD_10K_Pre2Month", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> WinLossHKD_10K_Pre2Month
 		{
 			get
 			{
-				return this._WinLossHKD_Pre2Month;
+				return this._WinLossHKD_10K_Pre2Month;
 			}
 			set
 			{
-				if ((this._WinLossHKD_Pre2Month != value))
+				if ((this._WinLossHKD_10K_Pre2Month != value))
 				{
-					this._WinLossHKD_Pre2Month = value;
+					this._WinLossHKD_10K_Pre2Month = value;
 				}
 			}
 		}
@@ -2053,18 +2053,18 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossHKD_PreYear", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> WinLossHKD_PreYear
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLossHKD_10K_PreYear", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> WinLossHKD_10K_PreYear
 		{
 			get
 			{
-				return this._WinLossHKD_PreYear;
+				return this._WinLossHKD_10K_PreYear;
 			}
 			set
 			{
-				if ((this._WinLossHKD_PreYear != value))
+				if ((this._WinLossHKD_10K_PreYear != value))
 				{
-					this._WinLossHKD_PreYear = value;
+					this._WinLossHKD_10K_PreYear = value;
 				}
 			}
 		}

@@ -108,31 +108,31 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["AJ" + _sRow].Value = _item.IsHighDeposit_1000;//大額1000	
                         //_tempWS.Cells["AJ" + _sRow].Value = _item.IsNearlyDown;//將降級 
                         //_tempWS.Cells["AK" + _sRow].Value = (_item.ReceiveSMSDT == null) ? "" : ((DateTime)_item.ReceiveSMSDT).ToString(ConstantString.STR_DATE);//收到SMS時間
-                        _tempWS.Cells["AK" + _sRow].Value = (_item.RollingAmtWithDownlineHKD_ThisMonth == null) ? "" : _item.RollingAmtWithDownlineHKD_ThisMonth.Value.ToString(ConstantString.STR_AMT_FORMAT);//本月本戶連下線轉碼
-                        _tempWS.Cells["AL" + _sRow].Value = (_item.RollingAmtWithDownlineHKD_Pre1Month == null) ? "" : _item.RollingAmtWithDownlineHKD_Pre1Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上月本戶連下線轉碼
-                        _tempWS.Cells["AM" + _sRow].Value = (_item.RollingAmtWithDownlineHKD_Pre2Month == null) ? "" : _item.RollingAmtWithDownlineHKD_Pre2Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上月本戶連下線轉碼
+                        _tempWS.Cells["AK" + _sRow].Value = (_item.RollingAmtWithDownlineHKD_10K_ThisMonth == null) ? "" : _item.RollingAmtWithDownlineHKD_10K_ThisMonth.Value.ToString(ConstantString.STR_AMT_FORMAT);//本月本戶連下線轉碼（萬）
+                        _tempWS.Cells["AL" + _sRow].Value = (_item.RollingAmtWithDownlineHKD_10K_Pre1Month == null) ? "" : _item.RollingAmtWithDownlineHKD_10K_Pre1Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上月本戶連下線轉碼（萬）
+                        _tempWS.Cells["AM" + _sRow].Value = (_item.RollingAmtWithDownlineHKD_10K_Pre2Month == null) ? "" : _item.RollingAmtWithDownlineHKD_10K_Pre2Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上月本戶連下線轉碼（萬）
                         _tempWS.Cells["AN" + _sRow].Value = _item.RollingDay_ThisMonth;//本戶本月轉碼日數
                         _tempWS.Cells["AO" + _sRow].Value = _item.RollingDay_Pre1Month;//本戶上月轉碼日數
                         _tempWS.Cells["AP" + _sRow].Value = _item.RollingDay_Pre2Month;//本戶上上月轉碼日數
                         _tempWS.Cells["AQ" + _sRow].Value = _item.IOUOverDayWithDownline;//最長欠M天數 (現有的全線MARKER單最長欠M天數)
-                        _tempWS.Cells["AR" + _sRow].Value = (_item.RollingAmtOnGameMaxHKD_ThisMonth == null) ? "" : _item.RollingAmtOnGameMaxHKD_ThisMonth.Value.ToString(ConstantString.STR_AMT_FORMAT);//本月單場最高轉碼
-                        _tempWS.Cells["AS" + _sRow].Value = (_item.RollingAmtOnGameMaxHKD_Pre1Month == null) ? "" : _item.RollingAmtOnGameMaxHKD_Pre1Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上月單場最高轉碼
-                        _tempWS.Cells["AT" + _sRow].Value = (_item.RollingAmtOnGameMaxHKD_Pre2Month == null) ? "" : _item.RollingAmtOnGameMaxHKD_Pre2Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上月單場最高轉碼
-                        _tempWS.Cells["AU" + _sRow].Value = (_item.RollingAmtOnGameMaxHKD_Pre3Month == null) ? "" : _item.RollingAmtOnGameMaxHKD_Pre3Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上上月單場最高轉碼
-                        _tempWS.Cells["AV" + _sRow].Value = (_item.RollingAmtHKD_ThisMonth == null) ? "" : _item.RollingAmtHKD_ThisMonth.Value.ToString(ConstantString.STR_AMT_FORMAT);//本月累計轉碼
-                        _tempWS.Cells["AW" + _sRow].Value = (_item.RollingAmtHKD_Pre1Month == null) ? "" : _item.RollingAmtHKD_Pre1Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上月累計轉碼
-                        _tempWS.Cells["AX" + _sRow].Value = (_item.RollingAmtHKD_Pre2Month == null) ? "" : _item.RollingAmtHKD_Pre2Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上月累計轉碼
-                        _tempWS.Cells["AY" + _sRow].Value = (_item.RollingAmtHKD_Pre3Month == null) ? "" : _item.RollingAmtHKD_Pre3Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上上月累計轉碼
+                        _tempWS.Cells["AR" + _sRow].Value = (_item.RollingAmtOnGameMaxHKD_10K_ThisMonth == null) ? "" : _item.RollingAmtOnGameMaxHKD_10K_ThisMonth.Value.ToString(ConstantString.STR_AMT_FORMAT);//本月單場最高轉碼（萬）
+                        _tempWS.Cells["AS" + _sRow].Value = (_item.RollingAmtOnGameMaxHKD_10K_Pre1Month == null) ? "" : _item.RollingAmtOnGameMaxHKD_10K_Pre1Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上月單場最高轉碼（萬）
+                        _tempWS.Cells["AT" + _sRow].Value = (_item.RollingAmtOnGameMaxHKD_10K_Pre2Month == null) ? "" : _item.RollingAmtOnGameMaxHKD_10K_Pre2Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上月單場最高轉碼（萬）
+                        _tempWS.Cells["AU" + _sRow].Value = (_item.RollingAmtOnGameMaxHKD_10K_Pre3Month == null) ? "" : _item.RollingAmtOnGameMaxHKD_10K_Pre3Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上上月單場最高轉碼（萬）
+                        _tempWS.Cells["AV" + _sRow].Value = (_item.RollingAmtHKD_10K_ThisMonth == null) ? "" : _item.RollingAmtHKD_10K_ThisMonth.Value.ToString(ConstantString.STR_AMT_FORMAT);//本月累計轉碼（萬）
+                        _tempWS.Cells["AW" + _sRow].Value = (_item.RollingAmtHKD_10K_Pre1Month == null) ? "" : _item.RollingAmtHKD_10K_Pre1Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上月累計轉碼（萬）
+                        _tempWS.Cells["AX" + _sRow].Value = (_item.RollingAmtHKD_10K_Pre2Month == null) ? "" : _item.RollingAmtHKD_10K_Pre2Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上月累計轉碼（萬）
+                        _tempWS.Cells["AY" + _sRow].Value = (_item.RollingAmtHKD_10K_Pre3Month == null) ? "" : _item.RollingAmtHKD_10K_Pre3Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上上月累計轉碼（萬）
                         _tempWS.Cells["AZ" + _sRow].Value = _item.IsSpecialAccountTypeCond1_ThisMonth;//本月是否符合特批條件1
                         _tempWS.Cells["BA" + _sRow].Value = _item.IsSpecialAccountTypeCond1_Pre1Month;//上月是否符合特批條件1
                         _tempWS.Cells["BB" + _sRow].Value = (_item.SpecialAccountTypeCond1LastDate == null) ? "" : _item.SpecialAccountTypeCond1LastDate.Value.ToString(ConstantString.STR_DATE);//最后一次特批條件1日期
                         _tempWS.Cells["BC" + _sRow].Value = _item.SpecialAccountTypeCond1Count;//總特批條件1次數
-                        _tempWS.Cells["BD" + _sRow].Value = (_item.WinLossHKD_ThisMonth == null) ? "" : _item.WinLossHKD_ThisMonth.Value.ToString(ConstantString.STR_AMT_FORMAT) + Lang.tenk;//本月累積下水
-                        _tempWS.Cells["BE" + _sRow].Value = (_item.WinLossHKD_Pre1Month == null) ? "" : _item.WinLossHKD_Pre1Month.Value.ToString(ConstantString.STR_AMT_FORMAT) + Lang.tenk;//上月累積下水
-                        _tempWS.Cells["BF" + _sRow].Value = (_item.WinLossHKD_Pre2Month == null) ? "" : _item.WinLossHKD_Pre2Month.Value.ToString(ConstantString.STR_AMT_FORMAT) + Lang.tenk;//上上月累積下水
+                        _tempWS.Cells["BD" + _sRow].Value = (_item.WinLossHKD_10K_ThisMonth == null) ? "" : _item.WinLossHKD_10K_ThisMonth.Value.ToString(ConstantString.STR_AMT_FORMAT);//本月累積下水（萬）
+                        _tempWS.Cells["BE" + _sRow].Value = (_item.WinLossHKD_10K_Pre1Month == null) ? "" : _item.WinLossHKD_10K_Pre1Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上月累積下水（萬）
+                        _tempWS.Cells["BF" + _sRow].Value = (_item.WinLossHKD_10K_Pre2Month == null) ? "" : _item.WinLossHKD_10K_Pre2Month.Value.ToString(ConstantString.STR_AMT_FORMAT);//上上月累積下水（萬）
                         _tempWS.Cells["BG" + _sRow].Value = (_item.SpecialAccountTypeCond2LastDate == null) ? "" : _item.SpecialAccountTypeCond2LastDate.Value.ToString(ConstantString.STR_DATE);//最后一次特批條件2日期
                         _tempWS.Cells["BH" + _sRow].Value = _item.SpecialAccountTypeCond2Count;//總特批條件2次數
-                        _tempWS.Cells["BI" + _sRow].Value = (_item.WinLossHKD_PreYear == null) ? "" : _item.WinLossHKD_PreYear.Value.ToString(ConstantString.STR_AMT_FORMAT) + Lang.tenk;//上年度累計下水
+                        _tempWS.Cells["BI" + _sRow].Value = (_item.WinLossHKD_10K_PreYear == null) ? "" : _item.WinLossHKD_10K_PreYear.Value.ToString(ConstantString.STR_AMT_FORMAT);//上年度累計下水（萬）
                         _tempWS.Cells["BJ" + _sRow].Value = (_item.LevelDate == null) ? "" : (_item.LevelDate.Value.ToString(ConstantString.STR_DATE) == ConstantString.STR_VALID_DATE_PERMANENT) ? Lang.DatePermanent : _item.LevelDate.Value.ToString(ConstantString.STR_DATE); ;//身份層級到期日
 
                         _tempWS.Cells["BK" + _sRow].Value = _item.RelateAgentStr;//相關戶口
