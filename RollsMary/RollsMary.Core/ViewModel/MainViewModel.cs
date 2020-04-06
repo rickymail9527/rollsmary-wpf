@@ -1916,8 +1916,13 @@ namespace RollsMary.Core.ViewModel {
                             IsPopupButton = true,
                             pParam = _tkt.TargetPageParam
                         });
+                        try {
+                            _Popup.Owner = Application.Current.Windows[Application.Current.Windows.Count - 2];
+                        } catch {
+                            _Popup.Owner = Application.Current.Windows[0];
 
-                        _Popup.Owner = Application.Current.Windows[Application.Current.Windows.Count - 2];
+                        }
+
 
                         _viewModel.Preload();
                         UpdateValuesWithViewModelData(_view);
