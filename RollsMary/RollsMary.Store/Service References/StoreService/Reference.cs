@@ -26602,7 +26602,10 @@ namespace RollsMary.Store.StoreService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wIOURidField;
+        private string wIOURefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wIOURidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIOUTypeField;
@@ -26689,7 +26692,20 @@ namespace RollsMary.Store.StoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wIOURid {
+        public string wIOURefNo {
+            get {
+                return this.wIOURefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIOURefNoField, value) != true)) {
+                    this.wIOURefNoField = value;
+                    this.RaisePropertyChanged("wIOURefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wIOURid {
             get {
                 return this.wIOURidField;
             }

@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-
 namespace RollsMary.Agent.Service {
 
     public class AgentRepository : IAgentRepository {
@@ -3395,6 +3394,44 @@ namespace RollsMary.Agent.Service {
                     throw _ex;
                 }
             }
+            return _rtn;
+        }
+
+
+        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
+            GetBlackListInfoByMatchKeyRp _rtn = new GetBlackListInfoByMatchKeyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBlackListInfoByMatchKey(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt) {
+            GetDocumentByCategoryTypeRp _rtn = new GetDocumentByCategoryTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetDocumentByCategoryType(pGetDocumentByCategoryTypeRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rtn.wLst) {
+                            System.Data.Linq.Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            //  wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
+                } catch (Exception) {
+                    throw;
+                }
+            }
+
             return _rtn;
         }
     }

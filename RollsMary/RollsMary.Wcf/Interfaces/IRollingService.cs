@@ -558,6 +558,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentrePoker")]
         SetRollingCentrePokerRp SetRollingCentrePoker(SetRollingCentrePokerRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListInfoByMatchKey")]
+        GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+
         #region SUNERP
 
         [OperationInspectorBehavior]

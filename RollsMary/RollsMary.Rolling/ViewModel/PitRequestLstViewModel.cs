@@ -158,9 +158,19 @@ namespace RollsMary.Rolling.ViewModel {
         public RelayCommand<object> Base_PopPageCommand {
             get {
                 if (__Base_PopPageCommand == null) {
-                    __Base_PopPageCommand = new RelayCommand<object>((param) => CreatePopup_AgentSummary(param));
+                    __Base_PopPageCommand = new RelayCommand<object>((param) => CreatePopup_AgentSummary_Normal(param));
                 }
                 return __Base_PopPageCommand;
+            }
+        }
+
+        private RelayCommand<object> __Base_PopPageCommand_WorkStart;
+        public RelayCommand<object> Base_PopPageCommand_WorkStart {
+            get {
+                if (__Base_PopPageCommand_WorkStart == null) {
+                    __Base_PopPageCommand_WorkStart = new RelayCommand<object>((param) => CreatePopup_AgentSummary_WorkStart(param));
+                }
+                return __Base_PopPageCommand_WorkStart;
             }
         }
 
@@ -1215,8 +1225,12 @@ namespace RollsMary.Rolling.ViewModel {
             SysInfo.IVR.wIVRpw = "";
             SysInfo.IVR.wAgentCode_Display = "";
         }
+        private void CreatePopup_AgentSummary_Normal(object pData) {
+            PitTicketItemModel_Normal _record = pData as PitTicketItemModel_Normal;
+            CreatePopup_AgentSummary(_record.AgentCodeIn);
+        }
 
-        private void CreatePopup_AgentSummary(object pData) {
+        private void CreatePopup_AgentSummary_WorkStart(object pData) {
             PitTicketItemModel_WorkStart _record = pData as PitTicketItemModel_WorkStart;
             AccessToAgentSummaryRID = _record.RowID;
             bool _RtnResult = true;

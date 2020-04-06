@@ -103,6 +103,16 @@
         <GradientStop Offset="0.5" Color="#074380" />
     </LinearGradientBrush>
 
+    <!--  LIVEDownTime  -->
+    <LinearGradientBrush x:Key="Brush_Global_ButtonLiveDownTime" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#EB3013" />
+        <GradientStop Offset="0.5" Color="#C72A12" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush_Global_ButtonLiveDownTimeOver" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#C72A12" />
+        <GradientStop Offset="0.5" Color="#A3220F" />
+    </LinearGradientBrush>
+
     <!--  UAT  -->
     <LinearGradientBrush x:Key="Brush_Global_ButtonUAT" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0" Color="#C5D20D" />

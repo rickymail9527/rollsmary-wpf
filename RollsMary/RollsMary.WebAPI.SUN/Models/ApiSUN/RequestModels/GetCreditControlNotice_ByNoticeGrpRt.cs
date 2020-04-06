@@ -4,7 +4,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels {
     public class GetCreditControlNotice_ByNoticeGrpRt {
         [JsonProperty("noticeGrp")]
         public string NoticeGrp { get; set; }
-        [JsonProperty("userID")]
+        [JsonProperty("usrID")]
         public long UsrID { get; set; }
 
         [JsonProperty("approveStatusKeys")]
