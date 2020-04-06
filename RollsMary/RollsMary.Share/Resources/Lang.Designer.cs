@@ -21337,6 +21337,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 數據已扣除凍結.
+        /// </summary>
+        public static string txtAmtExculdeFreezeAmt {
+            get {
+                return ResourceManager.GetString("txtAmtExculdeFreezeAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 扣除凍結數.
         /// </summary>
         public static string txtAmtWithoutFreeze {
@@ -35038,6 +35047,15 @@ namespace RollsMary.Share.Resources {
         public static string txtFreezeOutstanding_Round {
             get {
                 return ResourceManager.GetString("txtFreezeOutstanding_Round", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 凍結 本戶連下線(本戶).
+        /// </summary>
+        public static string txtFreezeOwnWithDownLine {
+            get {
+                return ResourceManager.GetString("txtFreezeOwnWithDownLine", resourceCulture);
             }
         }
         

@@ -4,7 +4,7 @@
     Microsoft ResX Schema 
     
     Version 2.0
-    
+ 
     The primary goals of this format is to allow a simple XML format 
     that is mostly human readable. The generation and parsing of the 
     various data types are done through the TypeConverter classes 
@@ -33577,5 +33577,11 @@
   </data>
   <data name="typeAGENTLOGCHANGEDTL_Core" xml:space="preserve">
     <value>修改確認版面</value>
+  </data>
+  <data name="txtAmtExculdeFreezeAmt" xml:space="preserve">
+    <value>數據已扣除凍結</value>
+  </data>
+  <data name="txtFreezeOwnWithDownLine" xml:space="preserve">
+    <value>凍結 本戶連下線(本戶)</value>
   </data>
 </root>
