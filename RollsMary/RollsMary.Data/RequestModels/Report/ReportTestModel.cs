@@ -454,6 +454,14 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pShowPenaltyOpt { get; set; }
         public string pIsShowRtn { get; set; }
         public string pIncludeProgramRolling { get; set; }
-
+        public string pBlackListName { get; set; }
+        public string pBlackListTransliterate { get; set; }
+        public string pNationality { get; set; }
+        public DateTime? pBeginBirthDate { get; set; }
+        public DateTime? pEndBirthDate { get; set; }
+        public string pIDTypeName { get; set; }        
+        public string pBlackListType { get; set; }
+        public DateTime? pProhibitBeginDate { get; set; }
+        public DateTime? pProhibitEndDate { get; set; }
     }
 }

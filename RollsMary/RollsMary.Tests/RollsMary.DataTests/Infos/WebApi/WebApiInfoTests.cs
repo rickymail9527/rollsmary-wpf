@@ -11748,7 +11748,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     List<LIMO_GetCustomerProfileResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-                            _t.wInputJson = _t.wInputJson.Replace("<<CurStartDate>>", DateTime.Now.AddHours(-1).ToString("yyyy-MM-dd hh:mm:ss"));
+                            _t.wInputJson = _t.wInputJson.Replace("<<CurStartDate>>", DateTime.Now.AddDays(-30).ToString("yyyy-MM-dd hh:mm:ss"));
                             _t.wInputJson = _t.wInputJson.Replace("<<CurEndDate>>", DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss"));
                             _rtnList = __info.LIMO_GetCustomerProfile(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileRt>(_t.wInputJson), ref _rtnMsg);
                         }
