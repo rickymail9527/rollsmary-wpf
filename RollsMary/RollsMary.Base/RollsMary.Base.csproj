@@ -197,6 +197,7 @@
     <Compile Include="Helpers\ShortSearchPanelDataTemplateSelector.cs" />
     <Compile Include="Helpers\WaterMarkTextHelper.cs" />
     <Compile Include="Model\CalendarControl.cs" />
+    <Compile Include="Model\ApprovalFilterModel.cs" />
     <Compile Include="Model\CRMBarScheduleLst.cs" />
     <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
