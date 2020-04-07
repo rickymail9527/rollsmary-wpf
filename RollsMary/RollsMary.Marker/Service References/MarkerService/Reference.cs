@@ -42,6 +42,7 @@ namespace RollsMary.Marker.MarkerService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marker.MarkerService.GetAgentCapitalRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marker.MarkerService.GetIOUTran_BySearchRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marker.MarkerService.GetCreditTranPresetByAgentCodeInRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marker.MarkerService.GetCreditApplicationListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marker.MarkerService.SetCreditTranPresetRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marker.MarkerService.GetTelebetTranDtlRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marker.MarkerService.GetIOUTranForRoveRefNoRt))]
@@ -2311,6 +2312,77 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
                     this.pCurrCodeField = value;
                     this.RaisePropertyChanged("pCurrCode");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditApplicationListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marker")]
+    [System.SerializableAttribute()]
+    public partial class GetCreditApplicationListRt : RollsMary.Marker.MarkerService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCreditTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool pIsCompletedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Global.Constants.CreditApplicationStatus[] pRecStatusKeysField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCreditType {
+            get {
+                return this.pCreditTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCreditTypeField, value) != true)) {
+                    this.pCreditTypeField = value;
+                    this.RaisePropertyChanged("pCreditType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool pIsCompleted {
+            get {
+                return this.pIsCompletedField;
+            }
+            set {
+                if ((this.pIsCompletedField.Equals(value) != true)) {
+                    this.pIsCompletedField = value;
+                    this.RaisePropertyChanged("pIsCompleted");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Global.Constants.CreditApplicationStatus[] pRecStatusKeys {
+            get {
+                return this.pRecStatusKeysField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRecStatusKeysField, value) != true)) {
+                    this.pRecStatusKeysField = value;
+                    this.RaisePropertyChanged("pRecStatusKeys");
                 }
             }
         }
@@ -41163,6 +41235,135 @@ namespace RollsMary.Marker.MarkerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditApplicationListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Marker")]
+    [System.SerializableAttribute()]
+    public partial class GetCreditApplicationListRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Marker.MarkerService.GetCreditApplicationListResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Marker.MarkerService.GetCreditApplicationListResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditApplicationListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.MarkerContext")]
+    [System.SerializableAttribute()]
+    public partial class GetCreditApplicationListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AppliedAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> CreditExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime EffectiveDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal AppliedAmt {
+            get {
+                return this.AppliedAmtField;
+            }
+            set {
+                if ((this.AppliedAmtField.Equals(value) != true)) {
+                    this.AppliedAmtField = value;
+                    this.RaisePropertyChanged("AppliedAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> CreditExpiryDate {
+            get {
+                return this.CreditExpiryDateField;
+            }
+            set {
+                if ((this.CreditExpiryDateField.Equals(value) != true)) {
+                    this.CreditExpiryDateField = value;
+                    this.RaisePropertyChanged("CreditExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime EffectiveDate {
+            get {
+                return this.EffectiveDateField;
+            }
+            set {
+                if ((this.EffectiveDateField.Equals(value) != true)) {
+                    this.EffectiveDateField = value;
+                    this.RaisePropertyChanged("EffectiveDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RefNo {
+            get {
+                return this.RefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RefNoField, value) != true)) {
+                    this.RefNoField = value;
+                    this.RaisePropertyChanged("RefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditTranPresetByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Marker")]
     [System.SerializableAttribute()]
     public partial class GetCreditTranPresetByRowIDRp : RollsMary.Base.BaseService.BaseListRp {
@@ -45722,6 +45923,12 @@ namespace RollsMary.Marker.MarkerService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetCreditTranPresetByAgentCodeIn", ReplyAction="http://tempuri.org/IMarkerService/GetCreditTranPresetByAgentCodeInResponse")]
         System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetCreditTranPresetByAgentCodeInRp> GetCreditTranPresetByAgentCodeInAsync(RollsMary.Marker.MarkerService.GetCreditTranPresetByAgentCodeInRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetCreditApplicationList", ReplyAction="http://tempuri.org/IMarkerService/GetCreditApplicationListResponse")]
+        RollsMary.Marker.MarkerService.GetCreditApplicationListRp GetCreditApplicationList(RollsMary.Marker.MarkerService.GetCreditApplicationListRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetCreditApplicationList", ReplyAction="http://tempuri.org/IMarkerService/GetCreditApplicationListResponse")]
+        System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetCreditApplicationListRp> GetCreditApplicationListAsync(RollsMary.Marker.MarkerService.GetCreditApplicationListRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetCreditTranPresetByRowID", ReplyAction="http://tempuri.org/IMarkerService/GetCreditTranPresetByRowIDResponse")]
         RollsMary.Marker.MarkerService.GetCreditTranPresetByRowIDRp GetCreditTranPresetByRowID(RollsMary.Marker.MarkerService.GetByRowIdRt pRt);
         
@@ -46334,6 +46541,14 @@ namespace RollsMary.Marker.MarkerService {
         
         public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetCreditTranPresetByAgentCodeInRp> GetCreditTranPresetByAgentCodeInAsync(RollsMary.Marker.MarkerService.GetCreditTranPresetByAgentCodeInRt pRt) {
             return base.Channel.GetCreditTranPresetByAgentCodeInAsync(pRt);
+        }
+        
+        public RollsMary.Marker.MarkerService.GetCreditApplicationListRp GetCreditApplicationList(RollsMary.Marker.MarkerService.GetCreditApplicationListRt pRt) {
+            return base.Channel.GetCreditApplicationList(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetCreditApplicationListRp> GetCreditApplicationListAsync(RollsMary.Marker.MarkerService.GetCreditApplicationListRt pRt) {
+            return base.Channel.GetCreditApplicationListAsync(pRt);
         }
         
         public RollsMary.Marker.MarkerService.GetCreditTranPresetByRowIDRp GetCreditTranPresetByRowID(RollsMary.Marker.MarkerService.GetByRowIdRt pRt) {

@@ -345,6 +345,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUnCompletedApprovedCreditApplicationCount")]
+        GetUnCompletedApprovedCreditApplicationCountRp GetUnCompletedApprovedCreditApplicationCount(GetUnCompletedApprovedCreditApplicationCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestCount")]
         GetPitRequestCountRp GetPitRequestCount(GetPitRequestCountRt pRt);
         [OperationInspectorBehavior]

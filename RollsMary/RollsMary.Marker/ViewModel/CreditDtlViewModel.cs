@@ -27,7 +27,7 @@ namespace RollsMary.Marker.ViewModel {
         #region private properties
         private IMarkerRepository __repository;
         private bool __IsAgentSummary = false;
-        private string __ApplicationRefRID;
+        private long __ApplicationRefRID;
         #endregion private properties
 
         public override void Set_ViewModel() {
@@ -58,7 +58,7 @@ namespace RollsMary.Marker.ViewModel {
                 }
                 if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL) {
                     __IsAgentSummary = true;
-                    __ApplicationRefRID = ParamIn.bRefNo;
+                    __ApplicationRefRID = long.Parse(ParamIn.bRefNo);
                     __prevCurrCode = ParamIn.bCurrCode;
                     LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
                 }
@@ -175,6 +175,23 @@ namespace RollsMary.Marker.ViewModel {
             set { Set(() => IsCreditTranTmpGridBusy, ref __IsCreditTranTmpGridBusy, value); }
         }
 
+        private ObservableCollection<GetCreditApplicationListResult> __CreditApplicationList;
+        public ObservableCollection<GetCreditApplicationListResult> CreditApplicationList {
+            get { return __CreditApplicationList; }
+            set { Set(() => CreditApplicationList, ref __CreditApplicationList, value); }
+        }
+
+        private bool __IsCreditApplicationGridBusy;
+
+        public bool IsCreditApplicationGridBusy {
+            get { return __IsCreditApplicationGridBusy; }
+            set { Set(() => IsCreditApplicationGridBusy, ref __IsCreditApplicationGridBusy, value); }
+        }
+
+        private bool isCreditApplicationSelected;
+
+        private GetCreditApplicationListResult selectedCreditApplication;
+
         private ObservableCollection<Option> __CreditTranURemarkOptList;
         public ObservableCollection<Option> CreditTranURemarkOptList {
             get { return __CreditTranURemarkOptList; }
@@ -201,7 +218,19 @@ namespace RollsMary.Marker.ViewModel {
         private bool __isNotCentralCredit;
         public bool IsNotCentralCredit {
             get { return __isNotCentralCredit; }
-            set { Set(() => IsNotCentralCredit, ref __isNotCentralCredit, value); }
+            set {
+                Set(() => IsNotCentralCredit, ref __isNotCentralCredit, value);
+                if (!IsNotCentralCredit)
+                    IsCreditCapitalAmtEnabled = false;
+            }
+        }
+
+        private bool __isCreditCapitalAmtEnabled;
+        public bool IsCreditCapitalAmtEnabled {
+            get { return __isCreditCapitalAmtEnabled; }
+            set {
+                Set(() => IsCreditCapitalAmtEnabled, ref __isCreditCapitalAmtEnabled, value);
+            }
         }
         #endregion
 
@@ -256,6 +285,16 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
+        private RelayCommand<GetCreditApplicationListResult> __SelectCreditApplicationCommand;
+        public RelayCommand<GetCreditApplicationListResult> SelectCreditApplicationCommand {
+            get {
+                if (__SelectCreditApplicationCommand == null) {
+                    __SelectCreditApplicationCommand = new RelayCommand<GetCreditApplicationListResult>((pRecord) => SelectCreditApplication(pRecord));
+                }
+                return __SelectCreditApplicationCommand;
+            }
+        }
+
         private ICommand __RefreshCreditTranCommand;
         public ICommand RefreshCreditTranCommand {
             get {
@@ -263,6 +302,16 @@ namespace RollsMary.Marker.ViewModel {
                     __RefreshCreditTranCommand = new RelayCommand(() => LoadCreditTranTmp(UcAgentCodeVM.wAgentCodeIn, wCurrCode));
                 }
                 return __RefreshCreditTranCommand;
+            }
+        }
+
+        private ICommand __RefreshCreditApplicationCommand;
+        public ICommand RefreshCreditApplicationCommand {
+            get {
+                if (__RefreshCreditApplicationCommand == null) {
+                    __RefreshCreditApplicationCommand = new RelayCommand(() => LoadApprovedCreditApplications(UcAgentCodeVM.wAgentCodeIn));
+                }
+                return __RefreshCreditApplicationCommand;
             }
         }
         #endregion
@@ -396,6 +445,7 @@ namespace RollsMary.Marker.ViewModel {
             }
 
             this.LoadCreditTranTmp(CreditTranData.wAgentCodeIn, CreditTranData.wCurrCode);
+            LoadApprovedCreditApplications(CreditTranData.wAgentCodeIn);
         }
 
         private string __prevCurrCode = "";
@@ -527,6 +577,28 @@ namespace RollsMary.Marker.ViewModel {
 
         private void EditCreditTranTmp(GetCreditTranPresetByAgentCodeInResult pRecord) {
             this.PopupCreditTranTmp(pRecord.RowID, ActionType.EDIT);
+        }
+
+        private void SelectCreditApplication(GetCreditApplicationListResult pRecord) {
+            if (selectedCreditApplication != null)
+                selectedCreditApplication.IsSelected = false;
+            if (selectedCreditApplication != null && selectedCreditApplication.RowID == pRecord.RowID) {
+                selectedCreditApplication = null;
+                if (IsNotCentralCredit) {
+                    IsCreditCapitalAmtEnabled = true;
+                }
+            } else {
+                pRecord.IsSelected = true;
+                selectedCreditApplication = pRecord;
+                CreditTranData.wCreditCapitalAmtDiff = pRecord.AppliedAmt;
+                IsCreditCapitalAmtEnabled = false;
+                if (!isCreditApplicationSelected) {
+                    var ciouOpt = CreditTranURemarkOptList.Where(r => r.Key.Equals("CIOU")).FirstOrDefault();
+                    ciouOpt.IsSelected = true;
+                    isCreditApplicationSelected = true;
+                }
+            }
+            CreditTranData.wCreditCapitalAmt = CreditTranData.wCreditCapitalAmtOrg + CreditTranData.wCreditCapitalAmtDiff + CreditTranData.wCreditCapitalPresetAmt;
         }
 
         private void PopupCreditTranTmp(long pRowID, ActionType pActionType) {
@@ -709,6 +781,26 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
+        private async void LoadApprovedCreditApplications(string pAgentCodeIn) {
+            IsCreditApplicationGridBusy = true;
+            try {
+                GetCreditApplicationListRt _rt = new GetCreditApplicationListRt();
+                _rt.pAgentCodeIn = pAgentCodeIn;
+                _rt.pCreditType = CreditApplicationCreditType.LONG_TERM;
+                _rt.pRecStatusKeys = new CreditApplicationStatus[] { CreditApplicationStatus.APPROVED };
+                _rt.pIsCompleted = false;
+
+                CreditApplicationList = null;
+
+                GetCreditApplicationListRp _rp = await __repository.GetCreditApplicationListAsync(_rt);
+                if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
+                    CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(_rp.wLst);
+                }
+            } finally {
+                IsCreditApplicationGridBusy = false;
+            }
+        }
+
         private async void SaveData() {
             //var s = CreditTranData;
 
@@ -717,10 +809,7 @@ namespace RollsMary.Marker.ViewModel {
                 CreditTranData.wAuthBy = UpdateAuthRid;
             }
 
-            __ApplicationRefRID = "10000000010002";
-            if (__ApplicationRefRID != null) {
-                CreditTranData.wCreditAppRid = long.Parse(__ApplicationRefRID);
-            }
+            CreditTranData.wCreditAppRid = __ApplicationRefRID;
             CreditTranData.wPokerPropsUnlimit = CreditTranData.wIsPokerPropsUnlimit ? 'Y' : 'N';
             CreditTranData.wCentralCreditUpdBy = (IsNotCentralCredit) ? null : UpdateUserRid;
             CreditTranData.wCentralCreditUpdDt = (IsNotCentralCredit) ? (DateTime?)null : DateTime.UtcNow.AddHours(8);

@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -28002,6 +28002,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 金額(萬).
+        /// </summary>
+        public static string txtCreditApplicationAppliedAmtTitle {
+            get {
+                return ResourceManager.GetString("txtCreditApplicationAppliedAmtTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 申請單號.
+        /// </summary>
+        public static string txtCreditApplicationRefNoTitle {
+            get {
+                return ResourceManager.GetString("txtCreditApplicationRefNoTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 結束日期沒有存值。.
+        /// </summary>
+        public static string txtCreditApplicationTempExpiryDateNullMsg {
+            get {
+                return ResourceManager.GetString("txtCreditApplicationTempExpiryDateNullMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 批額約見.
         /// </summary>
         public static string txtCreditAppointment {
@@ -40475,6 +40502,15 @@ namespace RollsMary.Share.Resources {
         public static string txtLongtermAndPresetCreditRecord {
             get {
                 return ResourceManager.GetString("txtLongtermAndPresetCreditRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 長期批額申請列表.
+        /// </summary>
+        public static string txtLongTermCreditApplicationTitle {
+            get {
+                return ResourceManager.GetString("txtLongTermCreditApplicationTitle", resourceCulture);
             }
         }
         
@@ -63678,6 +63714,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 臨時批額申請列表.
+        /// </summary>
+        public static string txtTempCreditApplicationTitle {
+            get {
+                return ResourceManager.GetString("txtTempCreditApplicationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 臨批.
         /// </summary>
         public static string txtTempIOU {
@@ -82957,6 +83002,15 @@ namespace RollsMary.Share.Resources {
         public static string uIOUWarnLst {
             get {
                 return ResourceManager.GetString("uIOUWarnLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批額.
+        /// </summary>
+        public static string UnCompletedApprovedCreditApplicationTitle {
+            get {
+                return ResourceManager.GetString("UnCompletedApprovedCreditApplicationTitle", resourceCulture);
             }
         }
         

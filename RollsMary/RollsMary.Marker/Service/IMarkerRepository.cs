@@ -123,6 +123,8 @@ namespace RollsMary.Marker.Service {
 
         Task<GetCreditTranPresetByAgentCodeInRp> GetCreditTranPresetByAgentCodeIn(GetCreditTranPresetByAgentCodeInRt pRt);
 
+        Task<GetCreditApplicationListRp> GetCreditApplicationListAsync(GetCreditApplicationListRt pRt);
+
         Task<GetCreditTranPresetByRowIDRp> GetCreditTranPresetByRowID(GetByRowIdRt pRt);
 
         Task<SetCreditTranPresetRp> SetCreditTranPreset(SetCreditTranPresetRt pRt);

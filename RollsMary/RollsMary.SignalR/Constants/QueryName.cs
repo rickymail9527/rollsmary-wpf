@@ -28,6 +28,7 @@
         public const string CRM_ReqBookingFilterLog = "ReqBookingFilterLog";
 
         //SUNERP
+        public const string CreditApplication = "CreditApplication";
         public const string PitRequest = "PitRequest";
         public const string PitShift = "PitShift";
 

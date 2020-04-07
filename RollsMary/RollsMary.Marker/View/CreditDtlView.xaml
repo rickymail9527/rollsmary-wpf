@@ -21,6 +21,7 @@
         <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl3" />
     </local:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
@@ -289,7 +290,7 @@
                                         x:Name="numCreditCapitalAmt"
                                         Grid.Row="2"
                                         Grid.Column="3"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}">
                                         <i:Interaction.Triggers>
@@ -1209,6 +1210,52 @@
                                                 <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranPresetStatusLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
                                                 <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+                                </AdornerDecorator>
+                            </StackPanel>
+                        </Border>
+
+                        <Border
+                            Width="auto"
+                            Margin="10,0,0,0"
+                            BorderBrush="LightBlue"
+                            BorderThickness="1"
+                            DockPanel.Dock="Right">
+                            <StackPanel>
+                                <DockPanel DockPanel.Dock="Top" LastChildFill="False">
+                                    <TextBlock
+                                        DockPanel.Dock="Left"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtLongTermCreditApplicationTitle}" />
+                                </DockPanel>
+
+                                <AdornerDecorator>
+                                    <b:ListViewEx
+                                        Margin="5,0,0,0"
+                                        VerticalAlignment="Stretch"
+                                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl3}"
+                                        b:AdornerBehaviour.ShowAdorner="{Binding IsCreditApplicationGridBusy}"
+                                        ItemsSource="{Binding CreditApplicationList}">
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridViewColumn Header="">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <RadioButton Margin="10,5,0,0" GroupName="CA" IsChecked="{Binding IsSelected}">
+                                                                <i:Interaction.Triggers>
+                                                                    <i:EventTrigger EventName="Click">
+                                                                        <i:InvokeCommandAction Command="{Binding DataContext.SelectCreditApplicationCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
+                                                CommandParameter="{Binding}"/>
+                                                                    </i:EventTrigger>
+                                                                </i:Interaction.Triggers>
+                                                            </RadioButton>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtCreditApplicationRefNoTitle}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding AppliedAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCreditApplicationAppliedAmtTitle}" />
                                             </GridView>
                                         </b:ListViewEx.View>
                                     </b:ListViewEx>
