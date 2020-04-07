@@ -2,6 +2,7 @@
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -269,10 +270,11 @@ namespace RollsMary.Share.Models.SMS {
                         _multiStoreAmountLst.Add(_multiStoretotalAmount);
                     }
                 }
-                if (_multiStoreAmountLst.Count > 0) {
+                if (_multiStoreAmountLst.Any()) {
+                    _multiStoreAmountLst = _multiStoreAmountLst.OrderBy(r => r.wSeq).ToList();
                     foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
                         //_rtn = "<wtxt" + _multiStoretotalAmt.wCurrCode + ">" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                        _rtn += (string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + _multiStoretotalAmt.wCurrCodeDisplay + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                        _rtn += (string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + _multiStoretotalAmt.wCurrCodeDisplay + "：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                     }
                 }
 
