@@ -1,19 +1,22 @@
-﻿using CefSharp;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using System.Windows.Forms.Integration;
+using CefSharp;
+using RollsMary.Base.Model;
 using RollsMary.Others.Helper;
 using RollsMary.Others.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Linq;
-using System.Windows;
-using System.Windows.Forms.Integration;
 
 namespace RollsMary.Others.ViewModel {
 
     public class ApprovalCefViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
+        private ApprovalFilterModel _filter;
 
         public override void Cleanup() {
             base.Cleanup();
@@ -47,6 +50,7 @@ namespace RollsMary.Others.ViewModel {
                         if (args.Frame.IsMain) {
                             _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
                             _winFormsBrowser.ExecuteScriptAsync($"setRoleFunctionList('{SerializeLoginInfo.SerializeRoleFunctionList()}')");
+                            _winFormsBrowser.ExecuteScriptAsync($"setApprovalFilterInfo('{SerializeFilterInfo.ToJson(_filter)}')");
                         }
                     };
                 }
@@ -67,6 +71,18 @@ namespace RollsMary.Others.ViewModel {
             WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "approval");
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
+
+            _filter = new ApprovalFilterModel {
+                agentCode = "",
+                agentName = "",
+                appliedReason = "",
+                createdDateMax = "",
+                createdDateMin = "",
+                creditType = "",
+                recStatusKeys = new List<string> { "APPROVED" },
+                refNo = "",
+                states = new List<string> { "UNCOMPLETED" }
+            };
             //RegisterMessage();
             base.Preload();
         }
