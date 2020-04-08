@@ -655,6 +655,25 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty("requestFigure")]
         public RequestFigureModel[] pRequestFigureLst { get; set; }
     }
+
+    public class GetMDAgentTypeApproveListRt {
+        [JsonProperty("recStatus")]
+        public string pRecStatus { get; set; }
+    }
+
+    public class SetMDAgentTypeApproveAgentTypeRt {
+        [JsonProperty("requestRID")]
+        public long pRequestRID { get; set; }
+
+        [JsonProperty("agentType")]
+        public string pAgentType { get; set; }
+
+        [JsonProperty("agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+
+        [JsonProperty("updBy")]
+        public long pUpdBy { get; set; }
+    }
     #endregion
 
     #region Response Models
@@ -860,6 +879,16 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class GetAssistantMonitorSummaryRp : SUNMDApiResponseBase {
         [JsonProperty("result")]
         public GetAssistantMonitorSummaryModel[] wResult { get; set; }
+    }
+
+    public class GetMDAgentTypeApproveListRp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public List<GetMDAgentTypeApproveListModel> wLst { get; set; }
+    }
+
+    public class SetMDAgentTypeApproveAgentTypeRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public SetMDAgentTypeApproveAgentTypeModel wResult { get; set; }
     }
     #endregion
 
@@ -2452,6 +2481,52 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty("value")]
         public int wCount { get; set; }
+    }
+
+    public class GetMDAgentTypeApproveListModel {
+        [JsonProperty("rowID")]
+        public long RowID { get; set; }
+
+        [JsonProperty("agentCodeIn")]
+        public string AgentCodeIn { get; set; }
+
+        [JsonProperty("agentCode_Display")]
+        public string AgentCode_Display { get; set; }
+
+        [JsonProperty("agentCName")]
+        public string AgentCName { get; set; }
+
+        [JsonProperty("refNo")]
+        public string RefNo { get; set; }
+
+        [JsonProperty("agentType")]
+        public string AgentType { get; set; }
+
+        [JsonProperty("recStatus")]
+        public string RecStatus { get; set; }
+
+        [JsonProperty("remark")]
+        public string Remark { get; set; }
+
+        [JsonProperty("crtTimestamp")]
+        public DateTime CrtTimestamp { get; set; }
+
+        [JsonProperty("updDT")]
+        public DateTime UpdDT { get; set; }
+
+        [JsonProperty("updCName")]
+        public string UpdCName { get; set; }
+
+        [JsonProperty("approvedCName")]
+        public string ApprovedCName { get; set; }
+
+        [JsonProperty("teamCName")]
+        public string TeamCName { get; set; }
+    }
+
+    public class SetMDAgentTypeApproveAgentTypeModel {
+        [JsonProperty(PropertyName = "rowID")]
+        public long RowID { get; set; }
     }
     #endregion
 
