@@ -26,4 +26,7 @@ AS
                 AND p_t.wProcessType = @pProcessType
                 AND p_t.wStatus = 'A';
     END;
+
+
+
 GO

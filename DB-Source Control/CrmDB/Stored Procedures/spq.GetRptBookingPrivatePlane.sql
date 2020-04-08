@@ -127,8 +127,7 @@ AS
                      ),
                 mAirPort
                   AS ( SELECT   RowID ,
-                                CASE WHEN @pLangCd = 'en-gb'
-                                     THEN ( ma.wEName + ', ' + city.wName )
+                                CASE WHEN @pLangCd = 'en-gb' THEN ( ma.wEName + ', ' + city.wName )
                                      ELSE ( ma.wCName + ', ' + city.wName )
                                 END AS wAirPortName
                        FROM     [dbo].[mAirport] AS ma
@@ -178,8 +177,7 @@ AS
             FROM    [dbo].eBookingPrivatePlane ebpp
                     INNER JOIN dbo.eBooking AS eb ON eb.RowID = ebpp.wBookingRid
                     LEFT JOIN [RollsMary].[dbo].[eExpTran] AS eExp ON eExp.wReferId = CAST(eb.RowID AS VARCHAR(40))
-                                                              AND eExp.wExpGroup IN (
-                                                              'CRM', 'RCRM' )
+                                                                      AND eExp.wExpGroup IN ( 'CRM', 'RCRM' )
                     INNER JOIN mServiceCounter AS dsc ON dsc.RowID = eb.wDebitCounterRid --扣數櫃檯
                     INNER JOIN mServiceCounter rsc ON rsc.RowID = eb.wReqCounterRid  --要求櫃檯
                     LEFT JOIN mUsr AS usr ON usr.RowID = ebpp.wUpdBy
@@ -231,4 +229,6 @@ AS
             ORDER BY eb.wRefNo DESC ,
                     eExp.wDate DESC;
     END;
+
+
 GO

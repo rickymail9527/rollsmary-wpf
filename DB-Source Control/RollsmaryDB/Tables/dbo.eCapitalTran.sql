@@ -257,8 +257,8 @@ BEGIN
 		UPDATE
 			#Inserted
 		SET
-			wTotSetAmt = @wTotSetAmt,
-			wTotSetAmtHKD = @wTotSetAmt * ISNULL(wFxRate,1),
+			--wTotSetAmt = @wTotSetAmt,
+			--wTotSetAmtHKD = @wTotSetAmt * ISNULL(wFxRate,1),
 			wGrpTotAmt = @wGrpTotAmt,
 			wGrpTotAmtHKD = @wGrpTotAmt * ISNULL(wFxRate,1)
 		WHERE

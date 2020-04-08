@@ -41,7 +41,7 @@ EXEC spq.GetCorpEventGuestLst 1, '1000010180', 'en-GB', 9999, 1
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ceg.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ceg.wCrtBy
                        WHERE    ceg.wCorpEventRid = @pCorpEventRid
-                                AND ceg.wAgentCodeIn = @pAgentCodeIn 
+                                AND ceg.wAgentCodeIn = @pAgentCodeIn
                      ),
                 tCount
                   AS ( SELECT   wRecordCount = COUNT(*)

@@ -54,7 +54,7 @@ CREATE TABLE [dbo].[eCreditTran]
 [wPokerCreditAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wPokerCreditAmt] DEFAULT ((0)),
 [wPokerCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wPokerCreditAmtDiff] DEFAULT ((0)),
 [wPokerPropsCreditAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [D_eCreditTran_wPokerPropsCreditAmt] DEFAULT ((0)),
-[wPokerPropsUnlimit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_eCreditTran_wPokerPropsUnlimit] DEFAULT ('N'),
+[wPokerPropsUnlimit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [D_eCreditTran_wPokerPropsUnlimit] DEFAULT ('N'),
 [wPokerProsCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [D_eCreditTran_wPokerProsCreditAmtDiff] DEFAULT ((0))
 ) ON [PRIMARY]
 GO
@@ -202,7 +202,6 @@ BEGIN
 		END		
 	END
 END
-
 GO
 SET QUOTED_IDENTIFIER ON
 GO

@@ -51,8 +51,8 @@ AS
                                 END AS wCreatedByCName
                        FROM     mShow AS ms
                                 LEFT JOIN [CRM].dbo.[mLookUp] look ON look.wCode = ms.wVenue
-                                                              AND look.wLangCd = @pwLangCd
-                                                              AND wType = 'REGION'
+                                                                      AND look.wLangCd = @pwLangCd
+                                                                      AND wType = 'REGION'
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ms.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ms.wCrtBy
                        WHERE    ( @pwName = ''
@@ -77,6 +77,10 @@ AS
 		  FETCH NEXT @pPageSize ROWS ONLY;
 
     END;
+
+
+
+
 
 
 GO

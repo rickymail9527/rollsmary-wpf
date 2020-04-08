@@ -365,4 +365,5 @@ BEGIN
 		DROP TABLE #tmpCurrRate
 END
 
+
 GO

@@ -20,14 +20,14 @@ AS
                   AS ( SELECT   ctu.RowID ,
                                 ctu.wContactTranRid ,
                                 ctu.wUsrRid ,
-								CASE WHEN @pLangCd = 'en-GB' THEN u_ctu.wName
+                                CASE WHEN @pLangCd = 'en-GB' THEN u_ctu.wName
                                      ELSE u_ctu.wCName
-								END AS wUsrName,
-								CASE WHEN @pLangCd = 'en-GB' THEN c.wEName
+                                END AS wUsrName ,
+                                CASE WHEN @pLangCd = 'en-GB' THEN c.wEName
                                      ELSE c.wCName
-								END AS wCompName,
-								ctu.wDeptCd,
-								lu.wTitle AS wDeptName,
+                                END AS wCompName ,
+                                ctu.wDeptCd ,
+                                lu.wTitle AS wDeptName ,
                                 ctu.wStatus ,
                                 ctu.wCrtDt ,
                                 ctu.wCrtBy ,
@@ -42,10 +42,11 @@ AS
                        FROM     dbo.eContactTranUsr ctu
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = ctu.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_cb ON u_cb.RowID = ctu.wCrtBy
-								LEFT JOIN RollsMary.dbo.mUsr u_ctu ON u_ctu.RowID = ctu.wUsrRid
-								LEFT JOIN RollsMary.dbo.mCompany c ON c.wCompNo = u_ctu.wCompNo
-								LEFT JOIN CRM.dbo.mLookUp lu ON lu.wType = 'DEPARTMENT' AND lu.wLangCd = @pLangCd
-								AND lu.wCode = ctu.wDeptCd
+                                LEFT JOIN RollsMary.dbo.mUsr u_ctu ON u_ctu.RowID = ctu.wUsrRid
+                                LEFT JOIN RollsMary.dbo.mCompany c ON c.wCompNo = u_ctu.wCompNo
+                                LEFT JOIN CRM.dbo.mLookUp lu ON lu.wType = 'DEPARTMENT'
+                                                                AND lu.wLangCd = @pLangCd
+                                                                AND lu.wCode = ctu.wDeptCd
                        WHERE    ctu.wContactTranRid = @pContactTranRid
                                 AND ctu.wStatus = @pStatus
                      ),
@@ -63,4 +64,8 @@ AS
         OPTION  ( RECOMPILE );
 
     END;
+
+
+
+
 GO

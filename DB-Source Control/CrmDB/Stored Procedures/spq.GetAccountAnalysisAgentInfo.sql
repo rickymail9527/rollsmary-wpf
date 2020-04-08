@@ -15,9 +15,7 @@ AS
 	;
         WITH    cteAgentBal
                   AS ( SELECT   wAgentCodeIn ,
-                                wCapital = ISNULL(SUM(ab.wCapitalAmt
-                                                      + ab.wForeignCapitalAmt),
-                                                  0)
+                                wCapital = ISNULL(SUM(ab.wCapitalAmt + ab.wForeignCapitalAmt), 0)
                        FROM     RollsMary.dbo.mAgentBal ab
                        WHERE    ab.wAgentCodeIn = @pAgentCodeIn
                        GROUP BY wAgentCodeIn
@@ -36,8 +34,7 @@ AS
 		-- Follow Team
                     wFollowTeamName = t.wName ,
 		-- Share holder
-                    wIsShareholder = CASE WHEN ISNULL(ab.wCapital, 0) > 0
-                                          THEN 'Y'
+                    wIsShareholder = CASE WHEN ISNULL(ab.wCapital, 0) > 0 THEN 'Y'
                                           ELSE 'N'
                                      END ,
 		-- Level
@@ -61,11 +58,15 @@ AS
                                                            AND aOwn.wAuthIdentity = 'OWNER'
                                                            AND aOwn.wStatus = 'A'
                     LEFT JOIN RollsMary.dbo.mAgentFollow af ON ae.wAgentCodeIn = af.wAgentCodeIn
-                                                              AND a.wStatus = 'A'
-                    LEFT JOIN RollsMary.dbo.mTeam t ON af.wTeamRid = t.RowId
+                                                               AND a.wStatus = 'A'
+                    LEFT JOIN RollsMary.dbo.mTeam t ON af.wTeamRid = t.RowID
                     LEFT JOIN cteAgentBal ab ON a.wAgentCodeIn = ab.wAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent aUp ON a.wUpLvlAgentCodeIn = aUp.wAgentCodeIn
             WHERE   a.wAgentCodeIn = @pAgentCodeIn;
 
     END;
+
+
+
+
 GO

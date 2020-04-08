@@ -30,7 +30,7 @@ AS
         SET @pXML.modify('delete (/Record/Detail)')
         -- dbo.eReqBooking(轉<DataSet><Record ... /></DataSet>)
         SET @vReqBookingXML = CONCAT('<DataSet>', CONVERT(NVARCHAR(MAX), @pXML), '</DataSet>');
-        
+
         -- 批核、拒絕，直接Get一次db的data
         --------------------------------------------------------------------------------------------------
         -- dbo.eReqBooking
@@ -45,15 +45,15 @@ AS
                    tmp.wUpdBy,
                    tmp.RecordState
             FROM (
-                SELECT  RowID           = T.tmp.value('@RowID',         'BIGINT'),
-	                    wGUID           = T.tmp.value('@wGUID',         'VARCHAR(36)'),
-	                    wBookingType    = T.tmp.value('@wBookingType',  'VARCHAR(30)'),
-	                    wAgentCodeIn    = T.tmp.value('@wAgentCodeIn',  'VARCHAR(14)'),
-	                    wReqDeptCd      = T.tmp.value('@wReqDeptCd',    'VARCHAR(30)'),
-	                    wReqUserRid     = T.tmp.value('@wReqUserRid',   'BIGINT'),
-	                    wReqStatus      = T.tmp.value('@wReqStatus',    'VARCHAR(10)'),
-	                    wUpdBy          = T.tmp.value('@wUpdBy',        'BIGINT'),
-                        RecordState     = T.tmp.value('@RecordState',   'CHAR(1)')
+                SELECT  RowID           = T.tmp.value('@RowID',             'BIGINT'),
+	                    wGUID           = T.tmp.value('@wGUID',             'VARCHAR(36)'),
+	                    wBookingType    = T.tmp.value('@wBookingType',      'VARCHAR(30)'),
+	                    wAgentCodeIn    = T.tmp.value('@wAgentCodeIn',      'VARCHAR(14)'),
+	                    wReqDeptCd      = T.tmp.value('@wReqDeptCd',        'VARCHAR(30)'),
+	                    wReqUserRid     = T.tmp.value('@wReqUserRid',       'BIGINT'),
+	                    wReqStatus      = T.tmp.value('@wReqStatus',        'VARCHAR(10)'),
+	                    wUpdBy          = T.tmp.value('@wUpdBy',            'BIGINT'),
+                        RecordState     = T.tmp.value('@RecordState',       'CHAR(1)')
                 FROM @vReqBookingXML.nodes('DataSet/Record') T(tmp)
             ) tmp
             INNER JOIN dbo.eReqBooking rb WITH(NOLOCK) ON rb.RowID = tmp.RowID
@@ -70,37 +70,37 @@ AS
         SET @vXML = (
             SELECT  tmp.RowID,
                     tmp.wGUID,
-                    wHotelRid       = ISNULL(NULLIF(tmp.wHotelRid, 0),      rbh.wHotelRid),
-                    wHotelRoomRid   = ISNULL(NULLIF(tmp.wHotelRoomRid, 0),  rbh.wHotelRoomRid),
-                    wCheckInDate    = ISNULL(NULLIF(tmp.wCheckInDate, ''),  rbh.wCheckInDate),
+                    wHotelRid       = ISNULL(NULLIF(tmp.wHotelRid, 0), rbh.wHotelRid),
+                    wHotelRoomRid   = ISNULL(NULLIF(tmp.wHotelRoomRid, 0), rbh.wHotelRoomRid),
+                    wCheckInDate    = ISNULL(NULLIF(tmp.wCheckInDate, ''), rbh.wCheckInDate),
                     wCheckOutDate   = ISNULL(NULLIF(tmp.wCheckOutDate, ''), rbh.wCheckOutDate),
                     wBigBedRoomQty  = ISNULL(NULLIF(tmp.wBigBedRoomQty, 0), rbh.wBigBedRoomQty),
-                    wTwinBedRoomQty = ISNULL(NULLIF(tmp.wTwinBedRoomQty,0), rbh.wTwinBedRoomQty),
+                    wTwinBedRoomQty = ISNULL(NULLIF(tmp.wTwinBedRoomQty, 0), rbh.wTwinBedRoomQty),
                     wSuiteRoom1Qty  = ISNULL(NULLIF(tmp.wSuiteRoom1Qty, 0), rbh.wSuiteRoom1Qty),
                     wSuiteRoom2Qty  = ISNULL(NULLIF(tmp.wSuiteRoom2Qty, 0), rbh.wSuiteRoom2Qty),
                     wSuiteRoom3Qty  = ISNULL(NULLIF(tmp.wSuiteRoom3Qty, 0), rbh.wSuiteRoom3Qty),
-                    wRemark         = ISNULL(NULLIF(tmp.wRemark, ''),       rbh.wRemark)
+                    wRemark         = ISNULL(NULLIF(tmp.wRemark, ''), rbh.wRemark)
             FROM (
-                SELECT  RowID           = T.tmp.value('@RowID',             'BIGINT'),
-	                    wGUID           = T.tmp.value('@wGUID',             'VARCHAR(36)'),
-	                    wHotelRid       = T.tmp.value('@wHotelRid',         'BIGINT'),
-	                    wHotelRoomRid   = T.tmp.value('@wHotelRoomRid',     'BIGINT'),
-	                    wCheckInDate    = T.tmp.value('@wCheckInDate',      'VARCHAR(20)'),
-	                    wCheckOutDate   = T.tmp.value('@wCheckOutDate',     'VARCHAR(20)'),
-	                    wBigBedRoomQty  = T.tmp.value('@wBigBedRoomQty',    'INT'),
-	                    wTwinBedRoomQty = T.tmp.value('@wTwinBedRoomQty',   'INT'),
-	                    wSuiteRoom1Qty  = T.tmp.value('@wSuiteRoom1Qty',    'INT'),
-	                    wSuiteRoom2Qty  = T.tmp.value('@wSuiteRoom2Qty',    'INT'),
-	                    wSuiteRoom3Qty  = T.tmp.value('@wSuiteRoom3Qty',    'INT'),
-	                    wRemark         = T.tmp.value('@wRemark',           'NVARCHAR(4000)')
+                SELECT  RowID               = T.tmp.value('@RowID',             'BIGINT'),
+	                    wGUID               = T.tmp.value('@wGUID',             'VARCHAR(36)'),
+	                    wHotelRid           = T.tmp.value('@wHotelRid',         'BIGINT'),
+	                    wHotelRoomRid       = T.tmp.value('@wHotelRoomRid',     'BIGINT'),
+	                    wCheckInDate        = T.tmp.value('@wCheckInDate',      'VARCHAR(20)'),
+	                    wCheckOutDate       = T.tmp.value('@wCheckOutDate',     'VARCHAR(20)'),
+	                    wBigBedRoomQty      = T.tmp.value('@wBigBedRoomQty',    'INT'),
+	                    wTwinBedRoomQty     = T.tmp.value('@wTwinBedRoomQty',   'INT'),
+	                    wSuiteRoom1Qty      = T.tmp.value('@wSuiteRoom1Qty',    'INT'),
+	                    wSuiteRoom2Qty      = T.tmp.value('@wSuiteRoom2Qty',    'INT'),
+	                    wSuiteRoom3Qty      = T.tmp.value('@wSuiteRoom3Qty',    'INT'),
+	                    wRemark             = T.tmp.value('@wRemark',           'NVARCHAR(4000)')
                 FROM @vReqBookingHotelXML.nodes('DataSet/Record') T(tmp)
             ) tmp
             INNER JOIN dbo.eReqBookingHotel rbh WITH(NOLOCK) ON rbh.RowID = tmp.RowID
             INNER JOIN dbo.eReqBooking rb WITH(NOLOCK) ON rb.RowID = rbh.wReqBookingRid
             INNER JOIN (
-                SELECT  RowID       = T.tmp.value('@RowID',         'BIGINT'),
-	                    wReqStatus  = T.tmp.value('@wReqStatus',    'VARCHAR(10)'),
-                        RecordState = T.tmp.value('@RecordState',   'CHAR(1)')
+                SELECT  RowID           = T.tmp.value('@RowID',             'BIGINT'),
+	                    wReqStatus      = T.tmp.value('@wReqStatus',        'VARCHAR(10)'),
+                        RecordState     = T.tmp.value('@RecordState',       'CHAR(1)')
                 FROM @vReqBookingXML.nodes('DataSet/Record') T(tmp)
             ) tmp_rb ON tmp_rb.RowID = rb.RowID
             WHERE tmp_rb.RecordState = 'D' -- 刪除
@@ -169,7 +169,7 @@ AS
                     SET @vReqBookingXML.modify('delete (/DataSet/Record/@wRefNo)');
                     SET @vReqBookingXML.modify('insert (attribute wRefNo {sql:variable("@sRefNo")}) into (/DataSet/Record)[1]');
                 END
-                
+
                 DECLARE @vResult TABLE(RowID BIGINT NOT NULL);
 
                 INSERT INTO @vResult ( RowID )

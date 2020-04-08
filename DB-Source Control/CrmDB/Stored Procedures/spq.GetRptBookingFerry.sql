@@ -113,21 +113,20 @@ AS
                                 mr.wRouteTo AS wRouteToCode ,
                                 lpTo.wTitle AS wRouteTo ,
                                 wIsTwoWay ,
-                                CASE WHEN wIsTwoWay = 'Y'
-                                     THEN lpFrom.wTitle + '<->' + lpTo.wTitle
+                                CASE WHEN wIsTwoWay = 'Y' THEN lpFrom.wTitle + '<->' + lpTo.wTitle
                                      ELSE lpFrom.wTitle + '->' + lpTo.wTitle
                                 END AS wRouteTitle
                        FROM     [CRM].[dbo].mRoute mr
                                 INNER JOIN mLookUp lpFrom ON lpFrom.wCode = mr.wRouteFrom
                                                              AND lpFrom.wLangCd = @pLangCd
                                                              AND ( (mr.wVehicle = 'FERRY'
-                                                              AND lpFrom.wType = 'FERRY_ROUTE_LOCATION')
-                                                              )
+                                                                   AND lpFrom.wType = 'FERRY_ROUTE_LOCATION')
+                                                                 )
                                 INNER JOIN mLookUp lpTo ON lpTo.wCode = mr.wRouteTo
                                                            AND lpTo.wLangCd = @pLangCd
                                                            AND ( (mr.wVehicle = 'FERRY'
-                                                              AND lpTo.wType = 'FERRY_ROUTE_LOCATION')
-                                                              )
+                                                                 AND lpTo.wType = 'FERRY_ROUTE_LOCATION')
+                                                               )
                      ),
                 eBookingFerry
                   AS ( SELECT   *
@@ -184,8 +183,7 @@ AS
             FROM    eBookingFerry AS ebf
                     INNER JOIN dbo.eBooking AS eb ON eb.RowID = ebf.wBookingRid
                     LEFT JOIN [RollsMary].[dbo].[eExpTran] AS eExp ON eExp.wReferId = CAST(eb.RowID AS VARCHAR(40))
-                                                              AND eExp.wExpGroup IN (
-                                                              'CRM', 'RCRM' )    --对数表
+                                                                      AND eExp.wExpGroup IN ( 'CRM', 'RCRM' )    --对数表
                     INNER JOIN mServiceCounter AS dsc ON dsc.RowID = eb.wDebitCounterRid --扣數櫃檯
                     INNER JOIN mServiceCounter rsc ON rsc.RowID = eb.wReqCounterRid  --要求櫃檯
                     INNER JOIN mUsr AS usr ON usr.RowID = ebf.wUpdBy
@@ -209,4 +207,6 @@ AS
             ORDER BY eb.wRefNo DESC ,
                     eExp.wDate DESC;
     END;
+
+
 GO

@@ -72,8 +72,7 @@ AS
                     FROM    #sDataSet_SetAlterationOfShare;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
                             UPDATE  #sDataSet_SetAlterationOfShare
                             SET     RowID = @sRowID
                             WHERE   wRowNum = @sRuningIndex;
@@ -179,8 +178,7 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -192,8 +190,7 @@ AS
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 	
         EXEC sp_xml_removedocument @sDocHandle;
@@ -201,5 +198,7 @@ AS
         IF OBJECT_ID('tempdb..#sDataSet_SetAlterationOfShare') IS NOT NULL
             DROP TABLE #sDataSet_SetAlterationOfShare;
     END;
+
+
 
 GO

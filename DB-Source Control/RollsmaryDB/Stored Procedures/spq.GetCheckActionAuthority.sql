@@ -297,7 +297,7 @@ Result
            NULL AS wUpdateUserRid,
            NULL AS wUpdateUserId,
            NULL AS wUpdateUserDomain,
-           wCheckField,
+           wCheckField, 
            wOperator,
            wValue,
            wEventType

@@ -34,26 +34,29 @@ BEGIN
 
 		1.1 拎審批版面 既 幕佬/戶主 
 		1.2 拎哂 幕佬, 戶主 有關既Docment
-		1.3 出 RESULT
+		1.3 拎走 O size (如果有S SIZE)
+		1.4 出 RESULT
 	
 	*/
 
 	-- 0.1 Declare Variable
 	DECLARE @sRowID BIGINT = @pRowID
 
-	/*
+	--/*
 	DECLARE @sResult TABLE
 	(
-		NoticeRID			BIGINT,
 		AgentCodeIn			VARCHAR(14),
-		AgentNameDisplay	NVARCHAR(100), -- CName + NickName
-		AuthIdentity		VARCHAR(10), -- BOSS / OWNER
-		DocumentData		VARBINARY(MAX),
-		DocumentType		VARCHAR(20), -- PHOTO/ID/PASSPORT
-		DocName				NVARCHAR(100),
-		DocExt				VARCHAR(5)
+		AgentNameDisplay	NVARCHAR(100), -- 名稱 -- CName + NickName
+		AuthIdentity		VARCHAR(10), -- 身份 (幕老/戶主) -- BOSS / OWNER
+		DocumentData		VARBINARY(MAX), -- 檔案內容
+		DocumentType		VARCHAR(20), -- 檔案類型 -- PHOTO/ID/PASSPORT
+		DocName				NVARCHAR(100), -- 檔案名稱
+		DocExt				VARCHAR(5) -- 檔案  副檔名 (e.g.: jpg, png)
 	)
-	*/
+
+	SELECT * from @sResult
+	return
+	--*/
 
 	-- 0.2 Declare Tables
 	CREATE TABLE #sAgentList(
@@ -61,6 +64,17 @@ BEGIN
 		AgentCodeIn			VARCHAR(14),
 		AgentNameDisplay	NVARCHAR(100),
 		AuthIdentity		VARCHAR(10)
+	)
+
+	CREATE TABLE #sDocumentListAllSizes(
+		RefRID				BIGINT,
+		DocumentData		VARBINARY(MAX),
+		DocumentType		VARCHAR(20),
+		DocName				NVARCHAR(100),
+		DocExt				VARCHAR(5),
+		DocSizeType			CHAR(1),
+		DocumentTypeSeqNo	INT,
+		UpdDT				DATETIME2(7)
 	)
 
 	CREATE TABLE #sDocumentList(
@@ -97,23 +111,31 @@ BEGIN
 	ma2.wAuthIdentity IN ('BOSS', 'OWNER')
 
 
+
 	-- 1.2 拎哂 幕佬, 戶主 有關既Docment
-	INSERT INTO #sDocumentList
+	INSERT INTO #sDocumentListAllSizes
 	(
-	    RowNum,
-		RefRID,
+	    RefRID,
 	    DocumentData,
 	    DocumentType,
-		DocName,
-		DocExt
+	    DocName,
+	    DocExt,
+	    DocSizeType,
+		DocumentTypeSeqNo,
+		UpdDT
 	)
 	SELECT 
-	ROW_NUMBER() OVER (PARTITION BY ed.wRefRID, ed.wType ORDER BY ed.wUpdDt DESC) AS RowNum,
 	ed.wRefRID AS RefRID,
 	ed.wFileData AS DocumentData,
 	ed.wType AS DocumentType,
 	ed.wDocName AS DocName,
-	ed.wDocExt AS DocExt
+	ed.wDocExt AS DocExt,
+	ed.wSizeType AS DocSizeType,
+	CASE WHEN ed.wType = 'PHOTO' THEN 1
+		 WHEN ed.wType = 'ID' THEN 2
+		 ELSE 3
+	END AS DocumentTypeSeqNo,
+	ed.wUpdDt AS UpdDT
 	FROM RollsMary_Doc.dbo.eDocument ed
 	INNER JOIN #sAgentList sal
 		ON  ed.wRefRID = sal.AgentRID
@@ -125,51 +147,54 @@ BEGIN
             ed.wRefTable = 'mAgent'
 			AND 
 			ed.wStatus = 'A'
-	
-	 SELECT * FROM #sDocumentList
+			AND 
+			ed.wSizeType IN ('O', 'S')
 
-	-- 1.3 出 RESULT
+	-- 1.3 delete O size when there are S size
+	DELETE sdlas
+	FROM #sDocumentListAllSizes sdlas
+	INNER JOIN #sDocumentListAllSizes sdlas2
+		ON sdlas.RefRID = sdlas2.RefRID AND sdlas.DocumentType = sdlas2.DocumentType AND sdlas2.DocSizeType = 'S'
+	WHERE
+    sdlas.DocSizeType = 'O'
+	AND
+    sdlas2.RefRID IS NOT NULL
+
+
+
+
+	INSERT INTO #sDocumentList
+	(
+	    RowNum,
+		RefRID,
+	    DocumentData,
+	    DocumentType,
+		DocName,
+		DocExt
+	)
 	SELECT 
-	sal.AgentRID,
+	ROW_NUMBER() OVER (PARTITION BY sdlas.RefRID ORDER BY sdlas.DocumentTypeSeqNo, sdlas.UpdDT DESC) AS RowNum,
+	sdlas.RefRID,
+	sdlas.DocumentData,
+	sdlas.DocumentType,
+	sdlas.DocName,
+	sdlas.DocExt
+	FROM #sDocumentListAllSizes sdlas
+	
+	
+
+	-- 1.4 出 RESULT
+	SELECT 
 	sal.AgentCodeIn,
 	sal.AgentNameDisplay,
 	sal.AuthIdentity,
-	CASE WHEN sdl.RefRID IS NOT NULL THEN sdl.DocumentData -- 
-	ELSE
-		CASE WHEN sdl2.RefRID IS NOT NULL 
-		THEN sdl2.DocumentData
-		ELSE sdl3.DocumentData
-		END
-	END AS DocumentData,
-	CASE WHEN sdl.RefRID IS NOT NULL THEN sdl.DocumentType -- 
-	ELSE
-		CASE WHEN sdl2.RefRID IS NOT NULL 
-		THEN sdl2.DocumentType
-		ELSE sdl3.DocumentType
-		END
-	END AS DocumentType,
-	CASE WHEN sdl.RefRID IS NOT NULL THEN sdl.DocName -- 
-	ELSE
-		CASE WHEN sdl2.RefRID IS NOT NULL 
-		THEN sdl2.DocName
-		ELSE sdl3.DocName
-		END
-	END AS DocName,
-	CASE WHEN sdl.RefRID IS NOT NULL THEN sdl.DocExt -- 
-	ELSE
-		CASE WHEN sdl2.RefRID IS NOT NULL 
-		THEN sdl2.DocExt
-		ELSE sdl3.DocExt
-		END
-	END AS wDocExt
+	sdl.DocumentData,
+	sdl.DocumentType,
+	sdl.DocName,
+	sdl.DocExt
 	FROM #sAgentList sal
 	LEFT JOIN #sDocumentList sdl
-		ON sdl.RefRID = sal.AgentRID AND sdl.DocumentType = 'PHOTO' AND sdl.RowNum = 1
-	LEFT JOIN #sDocumentList sdl2
-		ON sdl2.RefRID = sal.AgentRID AND sdl2.DocumentType = 'ID' AND sdl2.RowNum = 1
-	LEFT JOIN #sDocumentList sdl3
-		ON sdl3.RefRID = sal.AgentRID AND sdl3.DocumentType = 'ID' AND sdl3.RowNum = 1
-			 
+		ON sdl.RefRID = sal.AgentRID AND sdl.RowNum = 1
 
 
 
@@ -177,6 +202,9 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAgentList') IS NOT NULL
 		DROP TABLE #sAgentList
 
+	IF OBJECT_ID('tempdb..#sDocumentListAllSizes') IS NOT NULL
+		DROP TABLE #sDocumentListAllSizes
+			
 	IF OBJECT_ID('tempdb..#sDocumentList') IS NOT NULL
 		DROP TABLE #sDocumentList
 	

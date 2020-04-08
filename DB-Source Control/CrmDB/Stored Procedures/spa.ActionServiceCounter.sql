@@ -34,17 +34,11 @@ AS
 
             IF @pActionType <> 'D'
                 BEGIN
-                    EXEC [spa].[SetServiceCounter] @pXML, @pActionType,
-                        @pMainCompNo, @pNonceToken, 'N', @pStrCounterId OUTPUT,
-                        @pErrCode OUTPUT, @pErrMsg OUTPUT; 	 													      
-                    EXEC [spa].[SetServiceCounterContact] @pXML, @pActionType,
-                        @pMainCompNo, @pNonceToken, 'N', @pStrCounterId,
-                        @pErrCode OUTPUT, @pErrMsg OUTPUT; 			    			   
+                    EXEC [spa].[SetServiceCounter] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pStrCounterId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 	 													      
+                    EXEC [spa].[SetServiceCounterContact] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pStrCounterId, @pErrCode OUTPUT, @pErrMsg OUTPUT; 			    			   
                 END;
             ELSE
-                EXEC [spa].[SetServiceCounter] @pXML, @pActionType,
-                    @pMainCompNo, @pNonceToken, 'N', @pStrCounterId OUTPUT,
-                    @pErrCode OUTPUT, @pErrMsg OUTPUT; 	 													      
+                EXEC [spa].[SetServiceCounter] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pStrCounterId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 	 													      
 											    			
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
@@ -73,8 +67,7 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -86,12 +79,13 @@ AS
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 
 
     END;
+
+
 
 
 

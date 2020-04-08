@@ -38,7 +38,7 @@ AS
                                 mpr.wCrtBy ,
                                 mpr.wUpdDt ,
                                 mpr.wUpdBy ,
-								mpr.wStatus,
+                                mpr.wStatus ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
                                      ELSE usr.wCName
                                 END AS wUpdByCName ,
@@ -46,8 +46,7 @@ AS
                                      ELSE crusr.wCName
                                 END AS wCreatedByCName ,
                                 rp.wRefRID ,
-                                ( CASE WHEN rp.wRefRID > 0
-                                       THEN ma.wUpLvlAgentCodeIn
+                                ( CASE WHEN rp.wRefRID > 0 THEN ma.wUpLvlAgentCodeIn
                                        ELSE rp.wAgentCodeIn
                                   END ) AS wAgentCodeIn
                        FROM     [CRM].[dbo].mPersonRelationship mpr
@@ -81,4 +80,7 @@ AS
 			FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;
+
+
+
 GO

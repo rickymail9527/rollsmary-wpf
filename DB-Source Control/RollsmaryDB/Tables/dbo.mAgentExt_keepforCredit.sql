@@ -30,7 +30,7 @@ CREATE TABLE [dbo].[mAgentExt_keepforCredit]
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mAgentExt__wUpdD__6D3C1430] DEFAULT ([dbo].[fnUTC8Now]()),
 [wIsSupremacy] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wIsSu__6E303869] DEFAULT ('N')
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[mAgentExt_keepforCredit] ADD CONSTRAINT [PK__mAgentExt_keepforCredit__A23A7F57CEABF2AD] PRIMARY KEY CLUSTERED  ([wAgentCodeIn]) ON [PRIMARY]
 GO

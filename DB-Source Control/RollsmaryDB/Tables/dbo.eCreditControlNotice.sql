@@ -25,7 +25,7 @@ CREATE TABLE [dbo].[eCreditControlNotice]
 [wLastReturnDate] [date] NOT NULL CONSTRAINT [DF_eCreditControlNotice_wLastReturnDate] DEFAULT ('1900-01-01'),
 [wLastReturnAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditControlNotice_wLastReturnAmt] DEFAULT ((0)),
 [wNotice] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCreditControlNotice_wNotice] DEFAULT ('')
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eCreditControlNotice] ADD CONSTRAINT [PK__eCreditC__FFEE745190DA4E79] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO

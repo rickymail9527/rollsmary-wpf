@@ -12,7 +12,7 @@ CREATE TABLE [dbo].[eQueProcs]
 [wUpdBy] [bigint] NULL,
 [wResponse] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wPriority] [int] NOT NULL CONSTRAINT [DF__eQueProcs__wPrio__2AF88430] DEFAULT ((5))
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eQueProcs] ADD CONSTRAINT [PK__eQueProc__FFEE745187F9B8F9] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO

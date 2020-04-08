@@ -53,7 +53,7 @@ AS
                 AND EXISTS ( SELECT 1
                              FROM   dbo.eContactTranUsr ctu
                                     INNER JOIN #sDataSet_SetContactTranUsr tmp ON ctu.wContactTranRid = tmp.wContactTranRid
-                                                              AND ctu.wUsrRid = tmp.wUsrRid )
+                                                                                  AND ctu.wUsrRid = tmp.wUsrRid )
                 BEGIN
                     THROW 50001, 'User already exists, cannot insert duplicated user for the same contact', 1;
                 END;
@@ -72,8 +72,7 @@ AS
                     FROM    #sDataSet_SetContactTranUsr;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetContactTranUsr
                             SET     RowID = @sRowID
@@ -87,7 +86,7 @@ AS
                             ( RowID ,
                               wContactTranRid ,
                               wUsrRid ,
-							  wDeptCd ,
+                              wDeptCd ,
                               wStatus ,
                               wCrtDt ,
                               wCrtBy ,
@@ -99,7 +98,7 @@ AS
                                     RowID = s.RowID ,
                                     wContactTranRid = s.wContactTranRid ,
                                     wUsrRid = s.wUsrRid ,
-									wDeptCd = s.wDeptCd ,
+                                    wDeptCd = s.wDeptCd ,
                                     wStatus = s.wStatus ,
                                     wCrtDt = dbo.fnUTC8Now() ,
                                     wCrtBy = s.wCrtBy ,
@@ -114,7 +113,7 @@ AS
                         SET     -- PRINT [dbo].[fnGetAllFieldNameInTable]('eContactTranUsr', '', 'N', '', 'Y', 'tmp')                                
                                 wContactTranRid = tmp.wContactTranRid ,
                                 wUsrRid = tmp.wUsrRid ,
-								wDeptCd = tmp.wDeptCd ,
+                                wDeptCd = tmp.wDeptCd ,
                                 wStatus = tmp.wStatus ,
                                 wCrtDt = tmp.wCrtDt ,
                                 wCrtBy = tmp.wCrtBy ,
@@ -161,16 +160,13 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
-                        @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;
@@ -181,5 +177,9 @@ AS
         IF OBJECT_ID('tempdb..#sDataSet_SetContactTranUsr') IS NOT NULL
             DROP TABLE #sDataSet_SetContactTranUsr;
     END;
+
+
+
+
 
 GO

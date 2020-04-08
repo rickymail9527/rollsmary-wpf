@@ -67,8 +67,7 @@ AS
 		
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 
                             SET @pTicketCollRId = @sRowID;
 					
@@ -124,11 +123,11 @@ AS
                                 [wUpdDt] = dbo.fnUTC8Now()
                         FROM    dbo.eTicketCollection AS etc
                                 INNER JOIN #sDataSet_SetTicketCollection tcDataSet ON ( etc.RowID = tcDataSet.RowID
-                                                              AND @pBookingRid <= 0
-                                                              )
-                                                              OR ( etc.wBookingRid = @pBookingRid
-                                                              AND @pBookingRid > 0
-                                                              )
+                                                                                        AND @pBookingRid <= 0
+                                                                                      )
+                                                                                      OR ( etc.wBookingRid = @pBookingRid
+                                                                                           AND @pBookingRid > 0
+                                                                                         )
                                 LEFT JOIN RollsMary.dbo.mUsr u ON tcDataSet.wUpdBy = u.RowID;
                     END;
 
@@ -163,16 +162,13 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
-                                  @vCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT,
-                        @vErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;
@@ -184,4 +180,7 @@ AS
         IF OBJECT_ID('tempdb..#sDataSet_SetTicketCollection') IS NOT NULL
             DROP TABLE #sDataSet_SetTicketCollection;
     END;
+
+
+
 GO

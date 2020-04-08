@@ -75,8 +75,7 @@ AS
                     FROM    #sDataLog;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
                             UPDATE  #sDataLog
                             SET     RowID = @sRowID
@@ -182,16 +181,13 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
-                                  @vCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT,
-                        @vErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;
@@ -203,4 +199,5 @@ AS
         IF OBJECT_ID('tempdb..#sDataLog') IS NOT NULL
             DROP TABLE #sDataLog;		    	
     END;
+
 GO

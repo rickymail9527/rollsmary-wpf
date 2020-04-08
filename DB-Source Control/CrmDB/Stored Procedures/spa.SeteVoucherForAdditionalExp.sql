@@ -110,8 +110,7 @@ AS
             FROM    #sDataSet_SeteVoucher;
             WHILE @sRuningIndex <= @sRecCount
                 BEGIN
-                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                        @sRowID OUTPUT;
+                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
                     UPDATE  #sDataSet_SeteVoucher2
                     SET     RowID = @sRowID
@@ -219,8 +218,7 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -232,8 +230,7 @@ AS
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 	
         EXEC sp_xml_removedocument @sDocHandle;
@@ -245,5 +242,7 @@ AS
             DROP TABLE #sDataSet_SeteVoucher2;
 			
     END;
+
+
 
 GO

@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[mAgentPhoto]
 [wPassportDt] [datetime2] NULL,
 [wAppFormDt] [datetime2] NULL,
 [wSignatureDt] [datetime2] NULL
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[mAgentPhoto] ADD CONSTRAINT [PK__mAgentPhoto__3864608B] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO

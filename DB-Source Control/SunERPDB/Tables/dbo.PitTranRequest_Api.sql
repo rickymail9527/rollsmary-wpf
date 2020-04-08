@@ -28,6 +28,7 @@ CREATE TABLE [dbo].[PitTranRequest_Api]
 [ShowType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_ShowType] DEFAULT (''),
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_CurrCode] DEFAULT (''),
 [Amt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRequest_Api_Amt] DEFAULT ((0)),
+[CancelReason] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_CancelReason] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
 ) ON [OLTP_DFG]

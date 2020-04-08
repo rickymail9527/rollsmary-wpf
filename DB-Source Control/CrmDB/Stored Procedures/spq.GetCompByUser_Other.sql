@@ -18,13 +18,17 @@ AS
 
         SELECT  CASE WHEN @pLangCd = 'en-gb' THEN c.wEName
                      ELSE c.wCName
-                END AS wCompName,
-				c.wCompNo
+                END AS wCompName ,
+                c.wCompNo
         FROM    RollsMary.dbo.mCompany c
                 INNER JOIN RollsMary.dbo.mUsr u ON c.wCompNo = u.wCompNo
         WHERE   u.wUsrId = @pUserId
                 AND u.wStatus = 'Active'
                 AND c.wStatus = 'A';
     END;
+
+
+
+
 
 GO

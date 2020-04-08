@@ -150,7 +150,22 @@ BEGIN
 					DEALLOCATE cur2
 
 				END	     
-
+				SELECT
+	            	-- Can use dbo.fnGetAllFieldNameInTable('eCreditTran','','N','N','N','') to get below string
+					RowID,wCompNo,wCageCodeIn,wCurDateTime,wAgentCodeIn,
+						wType,wCreditDay,wCreditAmt,wCapitalAmt,wMthInterestAmt,
+						wPercent,wGuarantorCodeIn,wCreateDate,wRemark,wUpdBy,
+						wUpdDt,wCreditCapitalAmt,wStatus,wURemark,wMasterCasinoCreditAmt,
+						wCashLoanAmt,wCreditAmtYellow,wCreditAmtForeign,wCreditYellow_Type,wCreditForeign_Type,
+						wCreditAmtDiff,wCapitalAmtDiff,wMthInterestAmtDiff,wCreditCapitalAmtDiff,wMasterCasinoCreditAmtDiff,
+						wCashLoanAmtDiff,wCreditAmtYellowDiff,wCreditAmtForeignDiff,wURemarkDiff,wCreditYellow_TypeDiff,
+						wCreditForeign_TypeDiff,wIOUContractNo,wAuthBy,wLocationGrp,wCurrCode,
+						wExpiryDateTime,wForeignCapitalAmt,wForeignCapitalAmtDiff,wFxRate,wShareDate,wCreditExpiryDate,ISNULL(wExtGrpCreditAmt, 0), ISNULL(wExtGrpCreditAmtDiff, 0),
+						wCentralCreditUpdBy, wCentralCreditUpdDt, ISNULL(wCreditPresetAmt, 0),ISNULL(wPokerCreditAmt,0),ISNULL(wPokerCreditAmtDiff,0),
+						ISNULL(wPokerPropsCreditAmt,0),ISNULL(wPokerProsCreditAmtDiff,0),wPokerPropsUnlimit
+				FROM
+					#sDataSet_SetCreditTran
+				WHERE wRowNum = @cRowNum;
 				-- MAIN Logic here, example here is inserting dataset to eCreditTran
 				INSERT INTO 
 					[dbo].[eCreditTran](RowID,wCompNo,wCageCodeIn,wCurDateTime,wAgentCodeIn,

@@ -18,8 +18,7 @@ AS
                 msc.wName AS wServiceCounterName ,
                 v.wCounterRid wServiceCounterRid ,
                 v.wBookingRid ,
-                ( CASE WHEN mclg.wLineGrpCompEName <> ''
-                       THEN ISNULL(mclg.wLineGrpCompEName, '')
+                ( CASE WHEN mclg.wLineGrpCompEName <> '' THEN ISNULL(mclg.wLineGrpCompEName, '')
                        ELSE ISNULL(mclg.wLineGrpCompCName, '')
                   END ) AS wLineGrp ,
                 v.wCurrCode ,
@@ -36,12 +35,16 @@ AS
                 LEFT JOIN dbo.mVoucher m ON m.RowID = v.wVoucherRid
                 LEFT JOIN dbo.mServiceCounter msc ON msc.RowID = m.wCounterRID
                 LEFT JOIN [RollsMary].[dbo].mCompanyLineGrp mclg ON mclg.RowID = m.wCorporateRID
-                                                              AND mclg.wExpireYearMth = ''
-                                                              AND mclg.wLineGrp != ''
+                                                                    AND mclg.wExpireYearMth = ''
+                                                                    AND mclg.wLineGrp != ''
         WHERE   ( @pwBookingRid = ''
                   OR @pwBookingRid IS NULL
                   OR @pwBookingRid = v.wBookingRid
                 );
 
     END;
+
+
+
+
 GO

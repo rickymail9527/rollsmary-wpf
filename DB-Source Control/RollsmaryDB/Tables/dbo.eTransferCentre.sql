@@ -19,7 +19,7 @@ CREATE TABLE [dbo].[eTransferCentre]
 [wSMSRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCanVoid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eTransfer__wCanV__74918687] DEFAULT ('N'),
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTransferCentre_wType] DEFAULT ('')
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eTransferCentre] ADD CONSTRAINT [PK__eTransfe__E9433AAA3D76647B] PRIMARY KEY CLUSTERED  ([wGuid]) ON [PRIMARY]
 GO

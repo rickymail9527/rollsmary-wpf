@@ -6,11 +6,11 @@ CREATE PROCEDURE [spa].[SetPersonInfo]
     (
       @pXML XML ,
       @pActionType CHAR(1) , -- I/U/D
-      @pMainCompNo INT,
-	  @pNonceToken VARCHAR(64),
-	  @pReturnResultSet CHAR(1) = 'N',
-	  @pPersonRid BigINT OUTPUT,
-	  @pErrCode INT = 0 OUTPUT ,
+      @pMainCompNo INT ,
+      @pNonceToken VARCHAR(64) ,
+      @pReturnResultSet CHAR(1) = 'N' ,
+      @pPersonRid BIGINT OUTPUT ,
+      @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) = '' OUTPUT
 	)
 AS
@@ -20,7 +20,7 @@ AS
 		---- SELECT TOP 1 * FROM mPerson;
 
 
-	    DECLARE @sThisTableName VARCHAR(50) = 'mPerson' , -- For RowID
+        DECLARE @sThisTableName VARCHAR(50) = 'mPerson' , -- For RowID
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
@@ -29,7 +29,7 @@ AS
 			
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );
 
-		SET @sBeginTranCount = @@trancount;
+        SET @sBeginTranCount = @@trancount;
         SELECT  @pErrCode = 0 ,
                 @pErrMsg = '';
 	    
@@ -65,85 +65,82 @@ AS
 		 --better don't put everything within try, for example
 	     --getting mSysTable value
 	     --getting currency, period, mCompany ...
-	  BEGIN TRY
+        BEGIN TRY
 		    -- Try to make the transaction scope as small as possible to reduce locking
 	
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;      
-        IF @pActionType = 'I'
-            BEGIN
+            IF @pActionType = 'I'
+                BEGIN
 			-- Set RowID by Sequence
-                UPDATE  #sDataSet_SetPerson
-                SET     RowID = 0;
-                SELECT  @sRecCount = COUNT(*)
-                FROM    #sDataSet_SetPerson;
-                WHILE @sRuningIndex <= @sRecCount
-                    BEGIN
-                        EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                            @sRowID OUTPUT;
+                    UPDATE  #sDataSet_SetPerson
+                    SET     RowID = 0;
+                    SELECT  @sRecCount = COUNT(*)
+                    FROM    #sDataSet_SetPerson;
+                    WHILE @sRuningIndex <= @sRecCount
+                        BEGIN
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
-                        UPDATE  #sDataSet_SetPerson
-                        SET     RowID = @sRowID
-                        WHERE   wRowNum = @sRuningIndex;
-                        SET @sRuningIndex = @sRuningIndex + 1;
-                    END;  
+                            UPDATE  #sDataSet_SetPerson
+                            SET     RowID = @sRowID
+                            WHERE   wRowNum = @sRuningIndex;
+                            SET @sRuningIndex = @sRuningIndex + 1;
+                        END;  
 
-				SET @pPersonRid =@sRowID;
+                    SET @pPersonRid = @sRowID;
 				
 			-- MAIN Logic here, example here is inserting dataset to eIOUPenalty
-                INSERT  INTO dbo.[mPerson]
-                        (
-							[RowID],
-							[wAgentCodeIn],
-							[wCName],
-							[wEName],
-							[wNickname],
-							[wRole],
-							[wSpeakLangCd],
-							[wWritenLangCd],
-							[wGender],
-							[wBirthdate],
-							[wNationality],
-							[wProvince],
-							[wAddress],
-							[wTelBusiness],
-							[wTelHome],
-							[wTelOther],
-							[wStatus],
-							[wCrtBy],
-							[wCrtDt],
-							[wUpdBy],
-							[wUpdDt]
+                    INSERT  INTO dbo.[mPerson]
+                            ( [RowID] ,
+                              [wAgentCodeIn] ,
+                              [wCName] ,
+                              [wEName] ,
+                              [wNickname] ,
+                              [wRole] ,
+                              [wSpeakLangCd] ,
+                              [wWritenLangCd] ,
+                              [wGender] ,
+                              [wBirthdate] ,
+                              [wNationality] ,
+                              [wProvince] ,
+                              [wAddress] ,
+                              [wTelBusiness] ,
+                              [wTelHome] ,
+                              [wTelOther] ,
+                              [wStatus] ,
+                              [wCrtBy] ,
+                              [wCrtDt] ,
+                              [wUpdBy] ,
+                              [wUpdDt]
 							    
-						)
-                        SELECT
-	            	            s.RowID ,
-								s.wAgentCodeIn ,
-								s.wCName ,
-								s.wEName ,
-								s.wNickname ,
-								s.wRole ,
-								s.wSpeakLangCd ,
-								s.wWritenLangCd ,
-								s.wGender ,
-								s.wBirthdate ,
-								s.wNationality ,
-								s.wProvince ,
-								s.wAddress ,
-								s.wTelBusiness ,
-								s.wTelHome ,
-								s.wTelOther ,
-								s.wStatus ,
-								s.wUpdBy ,
-								dbo.fnUTC8Now(),
-								s.wUpdBy ,
-								dbo.fnUTC8Now()
-                        FROM    #sDataSet_SetPerson s;
-            END;
+						    )
+                            SELECT  s.RowID ,
+                                    s.wAgentCodeIn ,
+                                    s.wCName ,
+                                    s.wEName ,
+                                    s.wNickname ,
+                                    s.wRole ,
+                                    s.wSpeakLangCd ,
+                                    s.wWritenLangCd ,
+                                    s.wGender ,
+                                    s.wBirthdate ,
+                                    s.wNationality ,
+                                    s.wProvince ,
+                                    s.wAddress ,
+                                    s.wTelBusiness ,
+                                    s.wTelHome ,
+                                    s.wTelOther ,
+                                    s.wStatus ,
+                                    s.wUpdBy ,
+                                    dbo.fnUTC8Now() ,
+                                    s.wUpdBy ,
+                                    dbo.fnUTC8Now()
+                            FROM    #sDataSet_SetPerson s;
+                END;
             
-			IF @sBeginTranCount = 0
+            IF @sBeginTranCount = 0
                 AND @@trancount > 0
                 BEGIN
                     COMMIT;
@@ -154,7 +151,7 @@ AS
                 SELECT  RowID
                 FROM    #sDataSet_SetPerson;
        
-        RETURN;
+            RETURN;
     
         END TRY
         BEGIN CATCH
@@ -174,8 +171,7 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -187,13 +183,16 @@ AS
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 	
         EXEC sp_xml_removedocument @sDocHandle;		
 		
-		IF OBJECT_ID('tempdb..#sDataSet_SetPerson') IS NOT NULL
-			DROP TABLE #sDataSet_SetPerson
-END;
+        IF OBJECT_ID('tempdb..#sDataSet_SetPerson') IS NOT NULL
+            DROP TABLE #sDataSet_SetPerson
+    END;
+
+
+
+
 GO

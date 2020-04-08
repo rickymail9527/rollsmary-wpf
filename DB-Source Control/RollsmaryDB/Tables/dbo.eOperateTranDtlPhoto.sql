@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[eOperateTranDtlPhoto]
 [wImportRID] [bigint] NULL,
 [wGameSet] [int] NULL CONSTRAINT [DF__eOperateT__wGame__77CAB889] DEFAULT ((1)),
 [wTableName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wTabl__78BEDCC2] DEFAULT ('')
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 WITH
 (
 DATA_COMPRESSION = PAGE

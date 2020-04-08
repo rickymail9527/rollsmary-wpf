@@ -7,7 +7,7 @@ CREATE PROCEDURE [spq].[GetSuggestedNotice]
 AS
 BEGIN
 	
---	SET NOCOUNT ON;
+	SET NOCOUNT ON;
 	/*
 		Create @result Table(
 			SuggestedTitle VARCHAR(30),
@@ -26,7 +26,7 @@ BEGIN
 		@sAgentCodeIn			VARCHAR(14) = @pAgentCodeIn,
 		@sSuggestedGrp			VARCHAR(30) = '',
 		@sSuggestedTitle		VARCHAR(30) = '',
-		@sSuugestedTitleCN		NVARCHAR(30) = ''
+		@sSuggestedTitleCN		NVARCHAR(30) = ''
 
 	CREATE TABLE #sCreditControlSolutionStatus (
 	RowNum      INT,
@@ -67,50 +67,12 @@ BEGIN
 	)
 
 
-	--過期天數,,要計而家仲未還得清既數?
-
-	CREATE TABLE #sIOUTran (
-	RowID BIGINT, 
-	wCreditDay INT,
-	wCheckOutDateTime DATETIME2(7), 
-	wCurDateTime DATETIME2(7), 
-	wStatus char(1),
-	wAmount numeric(18, 4), 
-	wTotSetAmt numeric(18, 4), 
-	wRateType char(1),
-	wFxRate numeric(12, 6), 
-	wRefNo varchar(15),
-	wDate DATE, 
-	wAgentCodeIn varchar(14), 
-	wTranType varchar(5), 
-	wCurrCode varchar(3)
-	
-	)
-
 	CREATE TABLE #sLastRtnDate (
 	RowNum	BIGINT,
 	wType	VARCHAR(15),
 	wRefNo	VARCHAR(15),
 	wDate	DATE,
 	wCurDateTime DATETIME2(7)
-	)
-
-	CREATE TABLE #sSpecialIOUTran (
-	RowID BIGINT, 
-	wCreditDay INT,
-	wCheckOutDateTime DATETIME2(7), 
-	wCurDateTime DATETIME2(7), 
-	wStatus char(1),
-	wAmount numeric(18, 4), 
-	wTotSetAmt numeric(18, 4), 
-	wRateType char(1),
-	wFxRate numeric(12, 6), 
-	wRefNo varchar(15),
-	wDate DATE, 
-	wAgentCodeIn varchar(14), 
-	wTranType varchar(5), 
-	wCurrCode varchar(3),
-	wSettleCurrCode varchar(3)
 	)
 
 
@@ -123,7 +85,8 @@ BEGIN
 	@sPresidentAppointment	CHAR(1),
 	@sNoIOU					CHAR(1) = 'Y',
 	@sSolutionStatus		VARCHAR(15) ,
-	@sToday					DATE = dbo.fnUTC8Now()
+	@sToday					DATE = dbo.fnUTC8Now(),
+	@sPostpone				INT = 0
 
 
 	INSERT INTO #smAgentIOU
@@ -251,18 +214,19 @@ BEGIN
 
 
 
-	SELECT TOP 1 @sNoticeDate = NoticeDate FROM dbo.CreditControlNotice WHERE AgentCodeIn = @sAgentCodeIn
-	ORDER BY CrtTimestamp desc
+	SELECT TOP 1 @sNoticeDate = ccn.NoticeDate FROM dbo.CreditControlNotice ccn
+	WHERE ccn.AgentCodeIn = @sAgentCodeIn
+	ORDER BY ccn.CrtTimestamp desc
 
 	
-	SELECT @sVaildContactRID = RowID, 
-	@sAppointmentStatus = AppointmentStatus,
-	@sCannotContactDate = CannotContactDate,
-	@sHaveSolution = HaveSolution,
-	@sPresidentAppointment = PresidentAppointment
-	FROM dbo.CreditControlContact
-	WHERE AgentCodeIn = @sAgentCodeIn AND
-	RecStatus = 'A'
+	SELECT @sVaildContactRID = ccc.RowID, 
+	@sAppointmentStatus = ccc.AppointmentStatus,
+	@sCannotContactDate = ccc.CannotContactDate,
+	@sHaveSolution = ccc.HaveSolution,
+	@sPresidentAppointment = ccc.PresidentAppointment
+	FROM dbo.CreditControlContact ccc
+	WHERE ccc.AgentCodeIn = @sAgentCodeIn AND
+	ccc.RecStatus = 'A'
 
 	INSERT INTO #sCREDIT_NOTICE_GRP
 	(
@@ -295,14 +259,17 @@ BEGIN
 	    RowID,
 	    SolutionStatus
 	)
-	SELECT * FROM cteSolutionStatus 
-	WHERE cteSolutionStatus.SolutionStatus = 'FAIL'
+	SELECT  css.RowNum,
+            css.RowID,
+            css.SolutionStatus FROM cteSolutionStatus css
+	WHERE css.SolutionStatus = 'FAIL'
 		
 
 	SELECT @sFailSolutionCount = COUNT(1)
 	FROM #sCreditControlSolutionStatus
 
-	SELECT TOP 1 @sSolutionStatus = SolutionStatus
+	
+	SELECT TOP 1 @sSolutionStatus = SolutionStatus, @sPostpone = Postpone
 	FROM dbo.CreditControlSolution 
 	WHERE AgentCodeIn = @sAgentCodeIn AND RecStatus = 'A'
 
@@ -351,7 +318,7 @@ BEGIN
 	END
 
 	--8.無方案戶口 (沒有方案)
-	IF @sCannotContactDate IS NOT NULL AND DATEADD(DAY, 7, @sCannotContactDate) <= @sNoticeDate BEGIN
+	IF @sHaveSolution = 'N' BEGIN
 	SELECT @sSuggestedTitle = 'NOSOLUTIONACC'      		
 	GOTO casegroup
 	END
@@ -372,9 +339,7 @@ BEGIN
 	END
 
 	--11.方案拖延戶口 (有方案跟進中戶口  有延期)
-	IF (SELECT COUNT(1) 
-	FROM dbo.CreditControlSolution 
-	WHERE  AgentCodeIn = @sAgentCodeIn AND RecStatus = 'A' AND Postpone > 0 AND SolutionStatus = 'FOLLOWUP') > 0 
+	IF ( @sPostpone > 0 AND @sSolutionStatus = 'FOLLOWUP') 
 	BEGIN
 	SELECT @sSuggestedTitle = 'SOLUTIONPROCRASTACC'      		
 	GOTO casegroup
@@ -418,9 +383,7 @@ BEGIN
 
 
 	--16.方案跟進中戶口 (有方案跟進中戶口)
-	IF (SELECT COUNT(1) 
-	FROM dbo.CreditControlSolution 
-	WHERE  AgentCodeIn = @sAgentCodeIn AND RecStatus = 'A' AND SolutionStatus = 'FOLLOWUP') > 0 
+	IF (@sSolutionStatus = 'FOLLOWUP')  
 	BEGIN
 	SELECT @sSuggestedTitle = 'SOLUTIONFOLLOWUPACC'      		
 	GOTO casegroup
@@ -433,7 +396,7 @@ BEGIN
 	IF  @sAppointmentStatus = 'SUCCESS' AND @sHaveSolution = 'Y' AND @sNoIOU = 'N' BEGIN
 	SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 	WHERE Title = N'關注客戶追蹤群'
-	SELECT @sSuugestedTitleCN = N'關注客戶追蹤群'
+	SELECT @sSuggestedTitleCN = N'關注客戶追蹤群'
 	GOTO caseOutput
 	END
 
@@ -441,7 +404,7 @@ BEGIN
 	IF  @sAppointmentStatus = 'FAIL' AND @sOverDueDays30To9999 = 'Y' AND @sLastRtnDays46To9999 = 'Y' AND @sNoIOU = 'N' BEGIN
 	SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 	WHERE Title = N'加重不達標群'
-	SELECT @sSuugestedTitleCN = N'加重不達標群'
+	SELECT @sSuggestedTitleCN = N'加重不達標群'
 	GOTO caseOutput
 	END
 
@@ -449,7 +412,7 @@ BEGIN
 	IF  @sAppointmentStatus = 'INPROGRESS'  AND @sNoIOU = 'N' BEGIN
 	SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 	WHERE Title = N'安排約見客戶追蹤群'
-	SELECT @sSuugestedTitleCN = N'安排約見客戶追蹤群'
+	SELECT @sSuggestedTitleCN = N'安排約見客戶追蹤群'
 	GOTO caseOutput
 	END
 
@@ -458,7 +421,7 @@ BEGIN
 	(SELECT COUNT(1) FROM #sAgentLabelSnapshot WHERE LabelCode = 'LITIGATEACC') > 0 BEGIN
 	SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 	WHERE Title = N'客戶訴訟群組'
-	SELECT @sSuugestedTitleCN = N'客戶訴訟群組'
+	SELECT @sSuggestedTitleCN = N'客戶訴訟群組'
 	GOTO caseOutput
 	END
 	
@@ -466,7 +429,7 @@ BEGIN
 	IF  @sAppointmentStatus = 'SUCCESS' AND @sSolutionStatus = 'FAIL' AND @sNoIOU = 'N' BEGIN
 	SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 	WHERE Title = N'老闆約見後方案不達標群'
-	SELECT @sSuugestedTitleCN = N'老闆約見後方案不達標群'
+	SELECT @sSuggestedTitleCN = N'老闆約見後方案不達標群'
 	GOTO caseOutput
 	END
 
@@ -476,7 +439,7 @@ BEGIN
 	BEGIN
 	SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 	WHERE Title = N'資產處置中群'
-	SELECT @sSuugestedTitleCN = N'資產處置中群'
+	SELECT @sSuggestedTitleCN = N'資產處置中群'
 	GOTO caseOutput
 	END
 
@@ -487,7 +450,7 @@ BEGIN
 			BEGIN
 			SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 			WHERE Title = N'股東過期100天以上追蹤群'
-			SELECT @sSuugestedTitleCN = N'股東過期100天以上追蹤群'
+			SELECT @sSuggestedTitleCN = N'股東過期100天以上追蹤群'
 			GOTO caseOutput
 			END
 
@@ -496,7 +459,7 @@ BEGIN
 			BEGIN
 			SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 			WHERE Title = N'股東過期60天以上追蹤群'
-			SELECT @sSuugestedTitleCN = N'股東過期60天以上追蹤群'
+			SELECT @sSuggestedTitleCN = N'股東過期60天以上追蹤群'
 			GOTO caseOutput
 			END
 
@@ -505,7 +468,7 @@ BEGIN
 			BEGIN
 			SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 			WHERE Title = N'股東過期30天以上追蹤群'
-			SELECT @sSuugestedTitleCN = N'股東過期30天以上追蹤群'
+			SELECT @sSuggestedTitleCN = N'股東過期30天以上追蹤群'
 			GOTO caseOutput
 			END
 		END
@@ -515,7 +478,7 @@ BEGIN
 			BEGIN
 			SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 			WHERE Title = N'代理過期100天以上追蹤群'
-			SELECT @sSuugestedTitleCN = N'代理過期100天以上追蹤群'
+			SELECT @sSuggestedTitleCN = N'代理過期100天以上追蹤群'
 			GOTO caseOutput
 			END
 	--11. 代理過期60天以上追蹤群	(身份代理,過期天數:60至99,無還款天數:1至45,標籖:顯示有簽碼戶口)
@@ -523,7 +486,7 @@ BEGIN
 			BEGIN
 			SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 			WHERE Title = N'代理過期60天以上追蹤群'
-			SELECT @sSuugestedTitleCN = N'代理過期60天以上追蹤群'
+			SELECT @sSuggestedTitleCN = N'代理過期60天以上追蹤群'
 			GOTO caseOutput
 			END
 
@@ -532,7 +495,7 @@ BEGIN
 			BEGIN
 			SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 			WHERE Title = N'代理過期30天以上追蹤群'
-			SELECT @sSuugestedTitleCN = N'代理過期30天以上追蹤群'
+			SELECT @sSuggestedTitleCN = N'代理過期30天以上追蹤群'
 			GOTO caseOutput
 			END
 		END
@@ -543,7 +506,7 @@ BEGIN
 			BEGIN
 			SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 			WHERE Title = N'玩家過期100天以上追蹤群'
-			SELECT @sSuugestedTitleCN = N'玩家過期100天以上追蹤群'
+			SELECT @sSuggestedTitleCN = N'玩家過期100天以上追蹤群'
 			GOTO caseOutput
 			END
 
@@ -552,7 +515,7 @@ BEGIN
 			BEGIN
 			SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 			WHERE Title = N'玩家過期60天以上追蹤群'
-			SELECT @sSuugestedTitleCN = N'玩家過期60天以上追蹤群'
+			SELECT @sSuggestedTitleCN = N'玩家過期60天以上追蹤群'
 			GOTO caseOutput
 			END
 
@@ -561,7 +524,7 @@ BEGIN
 			BEGIN
 			SELECT @sSuggestedGrp = RecCode FROM #sCREDIT_NOTICE_GRP	
 			WHERE Title = N'玩家過期30天以上追蹤群'
-			SELECT @sSuugestedTitleCN = N'玩家過期30天以上追蹤群'
+			SELECT @sSuggestedTitleCN = N'玩家過期30天以上追蹤群'
 			GOTO caseOutput
 			END
 		END
@@ -571,8 +534,8 @@ BEGIN
 	
 	------------------------------------------------------------------
 	caseOutput:
-	SELECT @sSuggestedTitle AS SuggestedTitle, @sSuggestedGrp AS SuggestedGrp, @sSuugestedTitleCN AS SuugestedTitleCN
-
+	--SELECT @sSuggestedTitle AS SuggestedTitle, @sSuggestedGrp AS SuggestedGrp, @sSuggestedTitleCN AS SuggestedTitleCN
+	SELECT @sSuggestedTitle AS SuggestedTitle, @sSuggestedGrp AS SuggestedGrp
 
 	
 	IF OBJECT_ID('tempdb..#sCreditControlSolutionStatus') IS NOT NULL
@@ -582,11 +545,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCREDIT_NOTICE_GRP') IS NOT NULL
         DROP TABLE #sCREDIT_NOTICE_GRP;
 	IF OBJECT_ID('tempdb..#smAgentIOU') IS NOT NULL
-        DROP TABLE #smAgentIOU;	
-	IF OBJECT_ID('tempdb..#sIOUTran') IS NOT NULL
-		DROP TABLE #sIOUTran;	
-	IF OBJECT_ID('tempdb..#sSpecialIOUTran') IS NOT NULL
-		DROP TABLE #sSpecialIOUTran;	
+        DROP TABLE #smAgentIOU;		
 	IF OBJECT_ID('tempdb..#sOverDueMarker') IS NOT NULL
 		DROP TABLE #sOverDueMarker;	
 	IF OBJECT_ID('tempdb..#sLastRtnDate') IS NOT NULL

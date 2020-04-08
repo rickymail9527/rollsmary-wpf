@@ -20,7 +20,7 @@ AS
 	
         WITH    cteData
                   AS ( SELECT   i_t.RowID ,
-                                i_t.wCategoryRid ,                               
+                                i_t.wCategoryRid ,
                                 i_t.wCName ,
                                 i_t.wEName ,
                                 i_t.wPrice ,
@@ -41,7 +41,7 @@ AS
                                     )
                                 AND ( @pBarcode = ''
                                       OR i_t.wBarcode = @pBarcode
-                                    )                               
+                                    )
                                 AND ( @pIsSerialItem = ' '
                                       OR i_t.wIsSerialItem = @pIsSerialItem
                                     )
@@ -62,4 +62,7 @@ AS
 	FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;
+
+
+
 GO

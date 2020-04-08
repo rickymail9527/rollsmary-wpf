@@ -27,24 +27,20 @@ AS
                 mf.wParentCd ,
                 mf.wSort ,
                 mp.wSort AS wParentSort ,
-                [RollsMary].[dbo].[fnRptCanPrintOrExport](mf.wFunctionCd,
-                                                          'PRINT',
-                                                          mrf.wRoleRid) AS wCanPrint ,
-                [RollsMary].[dbo].[fnRptCanPrintOrExport](mf.wFunctionCd,
-                                                          'EXPORT',
-                                                          mrf.wRoleRid) AS wCanExport ,
+                [RollsMary].[dbo].[fnRptCanPrintOrExport](mf.wFunctionCd, 'PRINT', mrf.wRoleRid) AS wCanPrint ,
+                [RollsMary].[dbo].[fnRptCanPrintOrExport](mf.wFunctionCd, 'EXPORT', mrf.wRoleRid) AS wCanExport ,
                 CASE WHEN mfa.wActionType IS NULL THEN 'N'
                      ELSE 'Y'
                 END AS wCheckAgent
         FROM    [RollsMary].[dbo].[mFunction] AS mf
                 LEFT JOIN [RollsMary].[dbo].[mRoleFunction] AS mrf ON mf.wFunctionCd = mrf.wFunctionCd
-                                                              AND mf.wActionType = mrf.wActionType
-                                                              AND mrf.wRoleRid = @dRoleRid
+                                                                      AND mf.wActionType = mrf.wActionType
+                                                                      AND mrf.wRoleRid = @dRoleRid
                 LEFT JOIN [RollsMary].[dbo].[mUsr] AS mu ON mu.wRoleCd = mrf.wRoleCd
                 LEFT OUTER JOIN [RollsMary].[dbo].[mFunction] AS mp ON mp.wFunctionCd = mf.wParentCd
-                                                              AND mp.wActionType = 'EXPORT'
+                                                                       AND mp.wActionType = 'EXPORT'
                 LEFT JOIN [RollsMary].[dbo].[mFunction] AS mfa ON mfa.wFunctionCd = mf.wFunctionCd
-                                                              AND mfa.wActionType = 'RPT_CHECK_AGENT'
+                                                                  AND mfa.wActionType = 'RPT_CHECK_AGENT'
         WHERE   mf.wStatus = 'A'
                 AND mf.wActionType = 'CRMREPORT'
                 AND mrf.wStatus = 'A'
@@ -75,11 +71,12 @@ AS
 
         EXEC [spa].[WriteErrorLog]
 	--(
-            @pMainCompNo = NULL, @pCompNo = NULL,
-            @pLogCode = '[spq].[GetReportList]' -- Name of stored procedure or predined event code
+            @pMainCompNo = NULL, @pCompNo = NULL, @pLogCode = '[spq].[GetReportList]' -- Name of stored procedure or predined event code
             , @pLogInfo = @ErrMsg -- User define log message
             , @pRtnCode = @dRtnCode OUTPUT, @pErrMsg = @ErrMsg OUTPUT;
 	--)
         RAISERROR (@ErrMsg, @ErrSeverity, 1);
     END CATCH;
+
+
 GO

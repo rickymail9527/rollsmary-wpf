@@ -35,7 +35,7 @@ AS
                                 mta.wIsCheckIn ,
                                 mta.wIsVisa ,
                                 mta.wIsTravelPac ,
-								mta.wIsOtherExp,
+                                mta.wIsOtherExp ,
                                 mta.wSeqNo ,
                                 mta.wStatus ,
                                 mta.wCrtDt ,
@@ -78,4 +78,8 @@ AS
 
 
     END;
+
+
+
+
 GO

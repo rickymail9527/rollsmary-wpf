@@ -46,8 +46,8 @@ AS
                                 END AS wCreatedByCName
                        FROM     dbo.mRestaurant mrs
                                 LEFT JOIN mLookUp lupr ON lupr.wCode = mrs.wRegion
-                                                           AND lupr.wType = 'REGION'
-                                                           AND lupr.wLangCd = @pwLangCd  
+                                                          AND lupr.wType = 'REGION'
+                                                          AND lupr.wLangCd = @pwLangCd  
   --inner join mLookUp lupc on lupc.wCode = mh.wCurrCode AND lupc.wType = 'CURRENCY' AND lupc.wLangCd = @pwLangCd  
                                 LEFT JOIN mLookUp lupl ON mrs.wLevel = lupl.wCode
                                                           AND lupl.wType = 'RESTAURANT_LEVEL'
@@ -77,4 +77,8 @@ AS
   
   
   
+
+
+
+
 GO

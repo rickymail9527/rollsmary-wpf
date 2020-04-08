@@ -14,7 +14,7 @@ CREATE TABLE [dbo].[eBPlayExchangeLog]
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBPlayExc__wStat__4DB4832C] DEFAULT ('A'),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRequestLog] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eBPlayExchangeLog] ADD CONSTRAINT [PK_eBPlayExchangeLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO

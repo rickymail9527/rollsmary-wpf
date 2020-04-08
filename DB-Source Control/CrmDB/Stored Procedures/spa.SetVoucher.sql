@@ -3,15 +3,15 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetVoucher]
-(
-  @pXML XML ,
-  @pActionType CHAR(1) , -- I/U/D
-  @pMainCompNo INT ,
-  @pNonceToken VARCHAR(64) ,
-  @pReturnResultSet CHAR(1) = 'N',
-  @pErrCode INT = 0 OUTPUT ,
-  @pErrMsg NVARCHAR(200) = '' OUTPUT
-)
+    (
+      @pXML XML ,
+      @pActionType CHAR(1) , -- I/U/D
+      @pMainCompNo INT ,
+      @pNonceToken VARCHAR(64) ,
+      @pReturnResultSet CHAR(1) = 'N' ,
+      @pErrCode INT = 0 OUTPUT ,
+      @pErrMsg NVARCHAR(200) = '' OUTPUT
+    )
 AS
     BEGIN
         SET NOCOUNT ON;	
@@ -48,34 +48,35 @@ AS
 			  wUpdDt DATETIME2(7)
 	    );	
     
-			DECLARE @errorMsg varchar(max);	
+        DECLARE @errorMsg VARCHAR(MAX);	
 			--- Voucher Required Field Validation
-			IF  @pActionType IN ('I', 'U') BEGIN
-			select @errorMsg = CASE 
-									WHEN sv.wCounterRID < 0 THEN 'Service Counter is Missing'
-									WHEN RTRIM(ISNULL(sv.wVoucherType,'')) = '' THEN 'Voucher Type is Missing' 
-									WHEN RTRIM(ISNULL(sv.wVoucherCurrCode,'')) = '' THEN 'Currency is Missing' 
-									WHEN sv.wVoucherValue < 0 THEN 'Voucher Value is Missing'
-									WHEN sv.wVoucherRefNo < 0 THEN 'Voucher Number is Missing'
-									WHEN RTRIM(ISNULL(sv.wVoucherStatus,'')) = '' THEN 'Voucher Status is Missing'
-								END
-			from #sDataSet_SetVoucher sv
-			END
-			IF @errorMsg <> ''
-				throw 50001, @errorMsg, 1;	
+        IF @pActionType IN ( 'I', 'U' )
+            BEGIN
+                SELECT  @errorMsg = CASE WHEN sv.wCounterRID < 0 THEN 'Service Counter is Missing'
+                                         WHEN RTRIM(ISNULL(sv.wVoucherType, '')) = '' THEN 'Voucher Type is Missing'
+                                         WHEN RTRIM(ISNULL(sv.wVoucherCurrCode, '')) = '' THEN 'Currency is Missing'
+                                         WHEN sv.wVoucherValue < 0 THEN 'Voucher Value is Missing'
+                                         WHEN sv.wVoucherRefNo < 0 THEN 'Voucher Number is Missing'
+                                         WHEN RTRIM(ISNULL(sv.wVoucherStatus, '')) = '' THEN 'Voucher Status is Missing'
+                                    END
+                FROM    #sDataSet_SetVoucher sv
+            END
+        IF @errorMsg <> ''
+            THROW 50001, @errorMsg, 1;	
 			--- Voucher Required Field Validation end
 
 			--- Voucher Delete Validation
-			ELSE IF @pActionType = 'D' BEGIN
-			select @errorMsg = CASE
-									WHEN mvr.wVoucherStatus = ('C') THEN 'Voucher can not be deleted if Status Code is '+ mvr.wVoucherStatus
-								END
-				from mVoucher mvr INNER JOIN
-				#sDataSet_SetVoucher mv on mvr.RowID=mv.RowID			   
-			END
+        ELSE
+            IF @pActionType = 'D'
+                BEGIN
+                    SELECT  @errorMsg = CASE WHEN mvr.wVoucherStatus = ( 'C' ) THEN 'Voucher can not be deleted if Status Code is ' + mvr.wVoucherStatus
+                                        END
+                    FROM    mVoucher mvr
+                            INNER JOIN #sDataSet_SetVoucher mv ON mvr.RowID = mv.RowID			   
+                END
 
-			IF @errorMsg <> ''
-			throw 50001, @errorMsg, 1;
+        IF @errorMsg <> ''
+            THROW 50001, @errorMsg, 1;
 			--- Voucher Delete Validation end
 
 	     --better don't put everything within try,
@@ -95,8 +96,7 @@ AS
                     FROM    #sDataSet_SetVoucher;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetVoucher
                             SET     RowID = @sRowID
@@ -115,30 +115,29 @@ AS
                               [wVoucherCurrCode] ,
                               [wRemark] ,
                               [wVoucherStatus] ,
-							  [wStatus],
+                              [wStatus] ,
                               [wUpdBy] ,
                               [wUpdDt]
                             )
-                            SELECT	            	
-                              s.RowID ,
-                              s.wCounterRID ,
-                              s.wCorporateRID ,
-                              s.wVoucherRefNo ,
-                              s.wVoucherType ,
-                              s.wVoucherValue ,
-                              s.wVoucherCurrCode ,
-                              s.wRemark ,
-                              s.wVoucherStatus ,
-							  s.wStatus,
-                              s.wUpdBy ,
-                              dbo.fnUTC8Now()
-                            FROM #sDataSet_SetVoucher s;
+                            SELECT  s.RowID ,
+                                    s.wCounterRID ,
+                                    s.wCorporateRID ,
+                                    s.wVoucherRefNo ,
+                                    s.wVoucherType ,
+                                    s.wVoucherValue ,
+                                    s.wVoucherCurrCode ,
+                                    s.wRemark ,
+                                    s.wVoucherStatus ,
+                                    s.wStatus ,
+                                    s.wUpdBy ,
+                                    dbo.fnUTC8Now()
+                            FROM    #sDataSet_SetVoucher s;
                 END;
-				ELSE IF @pActionType = 'U'
+            ELSE
+                IF @pActionType = 'U'
                     BEGIN
-							UPDATE  mcv
-							SET    
-                                mcv.wCounterRID = tmp.wCounterRID ,
+                        UPDATE  mcv
+                        SET     mcv.wCounterRID = tmp.wCounterRID ,
                                 mcv.wCorporateRID = tmp.wCorporateRID ,
                                 mcv.wVoucherRefNo = tmp.wVoucherRefNo ,
                                 mcv.wVoucherType = tmp.wVoucherType ,
@@ -146,20 +145,22 @@ AS
                                 mcv.wVoucherCurrCode = tmp.wVoucherCurrCode ,
                                 mcv.wRemark = tmp.wRemark ,
                                 mcv.wVoucherStatus = tmp.wVoucherStatus ,
-								mcv.wStatus=tmp.wStatus,
+                                mcv.wStatus = tmp.wStatus ,
                                 mcv.wUpdBy = tmp.wUpdBy ,
                                 mcv.wUpdDt = dbo.fnUTC8Now()
-								FROM dbo.mVoucher AS mcv
+                        FROM    dbo.mVoucher AS mcv
                                 INNER JOIN #sDataSet_SetVoucher tmp ON mcv.RowID = tmp.RowID
-								WHERE mcv.RowID = tmp.RowID;
+                        WHERE   mcv.RowID = tmp.RowID;
                     END;
                 ELSE
                     IF @pActionType = 'D'
                         BEGIN
-							UPDATE dbo.[mVoucher] set wVoucherStatus='C',wStatus='T', wUpdDt = dbo.fnUTC8Now()
-							WHERE RowID IN (
-                                    SELECT  RowID
-                                    FROM    #sDataSet_SetVoucher)
+                            UPDATE  dbo.[mVoucher]
+                            SET     wVoucherStatus = 'C' ,
+                                    wStatus = 'T' ,
+                                    wUpdDt = dbo.fnUTC8Now()
+                            WHERE   RowID IN ( SELECT   RowID
+                                               FROM     #sDataSet_SetVoucher )
                         END;
 	
             IF @sBeginTranCount = 0
@@ -192,8 +193,7 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -205,14 +205,16 @@ AS
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 	
         EXEC sp_xml_removedocument @sDocHandle;		
 		
-		IF OBJECT_ID('tempdb..#sDataSet_SetVoucher') IS NOT NULL
-			DROP TABLE #sDataSet_SetVoucher
+        IF OBJECT_ID('tempdb..#sDataSet_SetVoucher') IS NOT NULL
+            DROP TABLE #sDataSet_SetVoucher
 
     END;
+
+
+
 GO

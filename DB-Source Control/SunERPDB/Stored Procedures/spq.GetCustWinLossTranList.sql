@@ -103,8 +103,12 @@ AS
 		SELECT * FROM @rtn sr;
 		RETURN;
 		--*/
-		DECLARE @sOpNewDbFlow  VARCHAR(1);
+		DECLARE @sOpNewDbFlow  VARCHAR(1),
+		@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) = 0 THEN 10 WHEN @pPageSize = -1 THEN 999 ELSE @pPageSize END,
+		@sPageNum INT = CASE WHEN ISNULL(@pPageNum , 0) <= 0 THEN 1 ELSE @pPageNum END;
+
 		SET @sOpNewDbFlow =  RollsMary.[dbo].[fnGetIsOpNewDbFlow]();
+		
 
         SET @pSort = CASE WHEN ISNULL(@pSort, '') = ''
                           THEN '|wStartTime_DESC|'
@@ -653,8 +657,8 @@ AS
 						THEN cd.wWinLoss
                     END													
 			--cd.wStartTime DESC
-                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS					
-	FETCH NEXT @pPageSize ROWS ONLY
+                    OFFSET @sPageSize * ( @sPageNum - 1 ) ROWS					
+	FETCH NEXT @sPageSize ROWS ONLY
         OPTION  ( RECOMPILE )
 
         SET @pMsg = ''

@@ -65,8 +65,7 @@ AS
                                         WHERE   RecordState = 'I'
                                                 AND wRowNum = @sRuningIndex )
                                 BEGIN
-                                    EXEC spq.GetRowID @pMainCompNo,
-                                        @sThisTableName, @sRowID OUTPUT;
+                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
                                     UPDATE  #sDataSet_SetStockInventory
                                     SET     RowID = @sRowID
                                     WHERE   wRowNum = @sRuningIndex;
@@ -121,7 +120,7 @@ AS
                         FROM    #sDataSet_SetStockInventory
                         WHERE   RecordState = 'D' )
                 BEGIN			
-                   UPDATE  si_t
+                    UPDATE  si_t
                     SET     wStatus = 'T' ,
                             wUpdDt = @sNow
                     FROM    [dbo].[eStockInventory] si_t
@@ -152,7 +151,7 @@ AS
                 @sErrMessageLog NVARCHAR(4000);
         
             SET @sErrorNum = ERROR_NUMBER();
-			SET @pErrCode = ERROR_NUMBER();
+            SET @pErrCode = ERROR_NUMBER();
             SET @sCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @sProcedureName = OBJECT_NAME(@@PROCID);
@@ -170,9 +169,7 @@ AS
                         ROLLBACK;
 
                     -- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
-                        @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;             			
@@ -183,6 +180,10 @@ AS
         IF OBJECT_ID('tempdb..#sDataSet_SetStockInventory') IS NOT NULL
             DROP TABLE #sDataSet_SetStockInventory;
     END;
+
+
+
+
 
 
 

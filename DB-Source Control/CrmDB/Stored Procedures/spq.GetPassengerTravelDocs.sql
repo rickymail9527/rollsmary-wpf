@@ -31,8 +31,8 @@ AS
                                                               OR RowID = @pPassengerRid
                                                             )
                                                             AND ( @pRoomBookingRid IS NULL
-                                                              OR wRoomBookingRid = @pRoomBookingRid
-                                                              )
+                                                                  OR wRoomBookingRid = @pRoomBookingRid
+                                                                )
                                                             AND wStatus = 'A'
                                                    ) PSD ON PSD.RowID = PSDT.wPassengerDetailsRid
                              ),
@@ -63,8 +63,8 @@ AS
                                                               OR wBookingRid = @pBookingRid
                                                             )
                                                             AND ( @pPassengerRid IS NULL
-                                                              OR RowID = @pPassengerRid
-                                                              )
+                                                                  OR RowID = @pPassengerRid
+                                                                )
                                                    ) PSD ON PSD.RowID = PSDT.wPassengerDetailsRid
                                                             AND wStatus = 'A'
                              ),
@@ -81,4 +81,7 @@ AS
 		FETCH NEXT @pPageSize ROWS ONLY;
             END;
     END;
+
+
+
 GO

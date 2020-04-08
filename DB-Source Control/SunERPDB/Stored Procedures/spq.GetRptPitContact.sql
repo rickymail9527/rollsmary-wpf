@@ -50,6 +50,7 @@ BEGIN
 	--		CrtTimestamp				DATETIME2(7), -- 接觸時間
 	--		AgentCodeIn					VARCHAR(14),
 	--		AgentCodeDisplay			NVARCHAR(30), -- 戶口號碼
+	--		AgentCName					nvarchar(200), -- 戶口名稱
 	--		AgentOwnerCName				nvarchar(1000), -- 戶主名稱 -- OP# 37442 "客人名稱" 改為 "戶主名稱" 內容也是
 	--		CapitalDisplay				NVARCHAR(2000), -- 本金
 	--		ContactPersonDisplay		NVARCHAR(100), -- 接觸對象 -- addded on 02/04/2020 april 
@@ -89,7 +90,8 @@ BEGIN
 		CrtTimestamp				DATETIME2(7),
 		AgentCodeIn					VARCHAR(14),
 		AgentCodeDisplay			NVARCHAR(30),
-		AgentOwnerCName				NVARCHAR(200), -- updated on 03/04/2020 
+		AgentCName					NVARCHAR(200), -- updated on 03/04/2020 
+		AgentOwnerCName				NVARCHAR(2000), -- updated on 03/04/2020 
 		CapitalDisplay				NVARCHAR(2000),
 		ContactPersonDisplay		NVARCHAR(100), -- 接觸對象 -- addded on 02/04/2020 april 
 		ContactCodeDisplay			NVARCHAR(1000),
@@ -354,6 +356,22 @@ BEGIN
 	
 
 	-- 1.5  Join 埋 #sTmpPitTran, #sTmpPitContact , #sTmpContactContent , INSERT 去 #sTmpResult
+	
+	;WITH  
+	cteAgentList AS (
+		SELECT DISTINCT
+		AgentCodeIn
+		FROM #sTmpPitTran AS stpt
+	),
+	cteOwnerNames AS (
+		SELECT
+		cal.AgentCodeIn,
+		ISNULL(STRING_AGG( ma.wCName, ','), N'') AS AgentOwnerCName
+		FROM cteAgentList cal 
+        INNER JOIN RollsMary.dbo.mAgent ma ON ma.wUpLvlAgentCodeIn = cal .AgentCodeIn AND ma.wAuthIdentity = 'OWNER'
+		GROUP BY
+		cal.AgentCodeIn
+	)
 	INSERT INTO #sTmpResult ( 
 		RowID ,
 		PitTranRID ,
@@ -363,6 +381,7 @@ BEGIN
 		CrtTimestamp ,
 		AgentCodeIn ,
 		AgentCodeDisplay ,
+		AgentCName,
 		AgentOwnerCName ,
 		CapitalDisplay ,
 		ContactPersonDisplay, -- 接觸對象 -- addded on 02/04/2020 april 
@@ -387,7 +406,8 @@ BEGIN
         stpc.CrtTimestamp,
 		pt.AgentCodeIn,
 		ma.wAgentCode_Display,
-		ISNULL(ma2.wCName, N'') AS AgentOwnerCName,
+		ISNULL(ma.wCName, N'') AS AgentCName,
+		ISNULL(ma2.AgentOwnerCName, N'') AS AgentOwnerCName,
 		'' AS CapitalDisplay,
 		CASE WHEN stpc.PitAuthType = 'CUST' THEN N'客人: ' 
 			WHEN stpc.PitAuthType = 'OWNER' THEN N'戶主: '
@@ -410,7 +430,7 @@ BEGIN
 	FROM #sTmpPitContact stpc 
 	INNER JOIN #sTmpPitTran pt ON pt.RowID = stpc.PitTranRID 
 	INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = pt.AgentCodeIn
-	LEFT JOIN RollsMary.dbo.mAgent ma2 ON ma2.wUpLvlAgentCodeIn = ma.wAgentCodeIn AND ma2.wAuthIdentity = 'OWNER' -- added on 03/04/2020 
+	LEFT JOIN cteOwnerNames ma2 ON ma2.AgentCodeIn = pt.AgentCodeIn -- added on 03/04/2020 
 	LEFT JOIN #sTmpContactContent stcc ON stcc.PitContactRID = stpc.PitContactRID AND stcc.Step = stpc.Step
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = stpc.UpdBy
 	LEFT JOIN dbo.LookUpItem lui ON stpc.ContactCode = lui.RecCode AND lui.RecType = 'PIT_CONTACT_TYPE' AND lui.RecStatus = 'A'
@@ -483,6 +503,7 @@ BEGIN
         st.CrtTimestamp,
         st.AgentCodeIn,
         st.AgentCodeDisplay,
+		st.AgentCName,
         st.AgentOwnerCName,
         ISNULL(spt.CapitalDisplay, N'') AS CapitalDisplay,
 		st.ContactPersonDisplay,

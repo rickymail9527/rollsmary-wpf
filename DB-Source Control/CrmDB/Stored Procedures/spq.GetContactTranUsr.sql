@@ -2,8 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetContactTranUsr]
-    @pRowID BIGINT
+CREATE PROCEDURE [spq].[GetContactTranUsr] @pRowID BIGINT
 AS
     BEGIN
         SET NOCOUNT ON;
@@ -14,7 +13,7 @@ AS
         SELECT  ctu.RowID ,
                 ctu.wContactTranRid ,
                 ctu.wUsrRid ,
-				ctu.wDeptCd,
+                ctu.wDeptCd ,
                 ctu.wStatus ,
                 ctu.wCrtDt ,
                 ctu.wCrtBy ,
@@ -23,4 +22,8 @@ AS
         FROM    dbo.eContactTranUsr ctu
         WHERE   ctu.RowID = @pRowID;
     END;
+
+
+
+
 GO

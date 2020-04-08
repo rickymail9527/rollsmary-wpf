@@ -41,4 +41,6 @@ AS
         WHERE   BH.wBookingRid = @pwBookingRid;    
     END;
 
+
+
 GO

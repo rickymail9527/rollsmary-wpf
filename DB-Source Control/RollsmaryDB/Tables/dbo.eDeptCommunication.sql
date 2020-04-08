@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[eDeptCommunication]
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_eDeptCommuncation_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
 [wUpdBy] [bigint] NOT NULL,
 [wCreateBy] [bigint] NOT NULL
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[eDeptCommunication] ADD CONSTRAINT [PK_eDeptCommuncation] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO

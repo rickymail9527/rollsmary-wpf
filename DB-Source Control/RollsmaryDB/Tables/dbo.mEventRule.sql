@@ -7,7 +7,7 @@ CREATE TABLE [dbo].[mEventRule]
 [wCalQuery] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mEventRul__wStat__3640E501] DEFAULT ('A'),
 [wGiftType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[mEventRule] ADD CONSTRAINT [PK__mEventRu__FFEE7451B9576B00] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO

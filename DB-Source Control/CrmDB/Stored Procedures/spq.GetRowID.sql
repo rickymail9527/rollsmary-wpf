@@ -36,18 +36,17 @@ AS
         IF @sSeqExists = 0
             BEGIN
     	-- CREATE
-                SET @sDynamicSql = CONCAT('CREATE SEQUENCE ', @sSeqName,
-                                          ' START WITH 10000 INCREMENT BY 1 MINVALUE 10000 MAXVALUE 99999999999999');
+                SET @sDynamicSql = CONCAT('CREATE SEQUENCE ', @sSeqName, ' START WITH 10000 INCREMENT BY 1 MINVALUE 10000 MAXVALUE 99999999999999');
                 EXEC sp_executesql @sDynamicSql;
             END;
 
-        SET @sDynamicSql = CONCAT('select @sNextValue = next value for ',
-                                  @sSeqName);
-        EXEC sp_executesql @sDynamicSql, N'@sNextValue bigint output',
-            @sNextValue OUTPUT;
+        SET @sDynamicSql = CONCAT('select @sNextValue = next value for ', @sSeqName);
+        EXEC sp_executesql @sDynamicSql, N'@sNextValue bigint output', @sNextValue OUTPUT;
 	
         SET @pReturnRID = CONCAT(@sCompNo, FORMAT(@sNextValue, '0000000000'));
     END;
+
+
 
 
 GO

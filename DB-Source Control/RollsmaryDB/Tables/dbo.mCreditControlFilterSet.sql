@@ -7,7 +7,7 @@ CREATE TABLE [dbo].[mCreditControlFilterSet]
 [wFilterSQLStr] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCreditControlFilterSet_wOperator] DEFAULT (''),
 [wDesc] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCreditControlFilterSet_wDesc] DEFAULT (''),
 [wDesc_Eng] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCreditControlFilterSet_wDesc1] DEFAULT ('')
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[mCreditControlFilterSet] ADD CONSTRAINT [PK_mCreditControlFilterSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO

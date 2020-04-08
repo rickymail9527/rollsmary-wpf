@@ -31,12 +31,10 @@ AS
                                         mhr.wUpdDt ,
                                         mhr.wUpdBy ,
                                         ALLOT.wRoomRid ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN usr.wName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
                                              ELSE usr.wCName
                                         END AS wUpdByCName ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN crusr.wName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
                                              ELSE crusr.wCName
                                         END AS wCreatedByCName
                                FROM     dbo.mAllotmentGroup mhr
@@ -82,12 +80,10 @@ AS
                                         mhr.wUpdDt ,
                                         mhr.wUpdBy ,
                                         CAST(0 AS BIGINT) AS wRoomRid ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN usr.wName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
                                              ELSE usr.wCName
                                         END AS wUpdByCName ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN crusr.wName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
                                              ELSE crusr.wCName
                                         END AS wCreatedByCName
                                FROM     dbo.mAllotmentGroup mhr
@@ -114,4 +110,7 @@ AS
             END;
 
     END;
+
+
+
 GO
