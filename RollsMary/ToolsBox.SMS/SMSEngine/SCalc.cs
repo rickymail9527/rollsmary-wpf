@@ -114,7 +114,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
 
                 foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
                     if (_multiStoretotalAmt.wCurrCode == "TWD")
-                        break;
+                        continue;
 
                     _msgStoretttl += Environment.NewLine;
                     //_msgStoretttl += "<wtxt" + _multiStoretotalAmt.wCurrCode + ">: ";
@@ -157,7 +157,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                 //}
             }
             if (_multiStoreAmountLst.Count() > 0) {
-                foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
+                foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
                     _msgStoretttl += "<wtxtUpLvTotalM>：";
                     if (pLangCode == "zh-TW") {
                         _msgStoretttl += formatHKGAmtWithString(_multiStoretotalAmt.wAmount);
@@ -185,7 +185,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                 //}
             }
             if (_multiStoreAmountLst.Count() > 0) {
-                foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
+                foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
                     _msgStoretttl += "<wtxtUpLvLineTotalM><wtxtWithDownLv>：";
                     if (pLangCode == "zh-TW") {
                         _msgStoretttl += formatHKGAmtWithString(_multiStoretotalAmt.wAmount);
@@ -215,7 +215,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                 //}
             }
             if (_multiStoreAmountLst.Count() > 0) {
-                foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
+                foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
                     //if (_multiStoretotalAmt.wCurrCode != "USD") {
                     _msgStoretttl += _multiStoretotalAmt.wCurrCode.ToSMSLvl3Tag() + "：";
                     if (pLangCode == "zh-TW") {
@@ -419,6 +419,9 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
 
             public int wSeq {
                 get {
+                    if (wCurrCode == "VND")
+                        wCurrCode = "DONG";
+
                     return (int)Enum.Parse(typeof(Currency), wCurrCode);
                 }
             }
